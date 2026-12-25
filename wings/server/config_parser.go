@@ -1,0 +1,70 @@
+package server
+
+import (
+	"os"
+	"runtime"
+
+	"errors"
+	"golang.org/x/sync/errgroup"
+
+	"github.com/pterodactyl/wings/parser"
+)
+
+// UpdateConfigurationFiles updates all the defined configuration files for
+// a server automatically to ensure that they always use the specified values.
+func (s *Server) UpdateConfigurationFiles() {
+	var g errgroup.Group
+	g.SetLimit(runtime.NumCPU())
+
+	s.Log().Debug("acquiring process configuration files...")
+	files := s.ProcessConfiguration().ConfigurationFiles
+	s.Log().Debug("acquired process configuration files")
+	for _, cf := range files {
+		f := cf
+
+		g.Go(func() error {
+			// Carry on with the other files if updating this one panics.
+			defer func() {
+				if r := recover(); r != nil {
+					s.Log().Error("recovered from panic while updating configuration file", "file_name", f.FileName, "panic", r)
+				}
+			}()
+
+			if f.Parser == parser.File {
+				if _, err := s.Filesystem().StatInfo(f.FileName); errors.Is(err, os.ErrNotExist) {
+					s.Log().Debug("skipping text configuration file that does not exist yet", "file_name", f.FileName)
+					return nil
+				}
+			}
+
+			// Writes to the file count against the server's disk limit.
+			file, err := s.Filesystem().Touch(f.FileName, os.O_RDWR|os.O_CREATE)
+			if err != nil {
+				s.Log().Error("failed to open file for configuration", "file_name", f.FileName, "error", err)
+				return nil
+			}
+			closed := false
+			defer func() {
+				if !closed {
+					_ = file.Close()
+				}
+			}()
+
+			if err := f.Parse(file); err != nil {
+				s.Log().Error("failed to parse and update server configuration file", "error", err)
+			}
+			closed = true
+			if err := file.Close(); err != nil {
+				s.Log().Error("failed to close configuration file", "file_name", f.FileName, "error", err)
+			}
+			if err := s.Filesystem().Chown(f.FileName); err != nil {
+				s.Log().Warn("failed to set the owner of configuration file", "file_name", f.FileName, "error", err)
+			}
+
+			s.Log().Debug("finished processing server configuration file", "file_name", f.FileName)
+			return nil
+		})
+	}
+
+	_ = g.Wait()
+}
