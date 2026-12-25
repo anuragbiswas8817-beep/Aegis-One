@@ -896,8 +896,11 @@ service_start() {
     for candidate in "$unit" "${unit%.service}.service"; do
       units="$(systemctl list-unit-files "$candidate" --no-legend 2>/dev/null)" || continue
       if awk -v unit="$candidate" '$1 == unit && $2 != "not-found" && $2 != "masked" { found=1 } END { exit(found ? 0 : 1) }' <<<"$units"; then
-        systemctl enable --now "$candidate"
-        return 0
+        if systemctl enable --now "$candidate"; then
+          return 0
+        fi
+        warn "Could not start system service named: $candidate"
+        return 1
       fi
     done
   done
@@ -911,12 +914,35 @@ service_enable() {
   systemctl enable "$@"
 }
 
+start_mariadb_with_service() {
+  if ! command -v service >/dev/null 2>&1; then
+    warn "The service command is unavailable for MariaDB."
+    return 1
+  fi
+  if [[ "$EUID" -eq 0 ]]; then
+    service mariadb start
+  elif command -v sudo >/dev/null 2>&1; then
+    sudo service mariadb start
+  else
+    warn "Cannot run 'sudo service mariadb start' because sudo is unavailable."
+    return 1
+  fi
+}
+
 start_panel_data_services() {
   is_true "$AEGISONE_SKIP_SERVICES" && return 0
   local attempt=""
   local database_ready=false
   if is_true "$AEGISONE_MANAGE_DATABASE"; then
-    service_start mariadb
+    if ! service_start mariadb; then
+      warn "MariaDB service was not started by systemctl."
+    fi
+    if ! db_admin -e 'SELECT 1' >/dev/null 2>&1; then
+      warn "MariaDB is not responding; trying 'service mariadb start'."
+      if ! start_mariadb_with_service; then
+        warn "The service fallback could not start MariaDB."
+      fi
+    fi
     for attempt in {1..30}; do
       if db_admin -e 'SELECT 1' >/dev/null 2>&1; then
         database_ready=true
@@ -924,13 +950,21 @@ start_panel_data_services() {
       fi
       sleep 1
     done
-    is_true "$database_ready" || die "MariaDB did not become ready. Check its service logs and root credentials."
+    is_true "$database_ready" || die "MariaDB did not become ready after systemctl and service start attempts. Check that mariadb.service is installed and running, then check its logs and root credentials."
   fi
 
   if is_true "$AEGISONE_MANAGE_REDIS"; then
     case "$OS_ID" in
-      ubuntu|debian) service_start redis-server redis ;;
-      *) service_start redis valkey ;;
+      ubuntu|debian)
+        if ! service_start redis-server redis; then
+          warn "Redis service was not started; checking whether it is already running."
+        fi
+        ;;
+      *)
+        if ! service_start redis valkey; then
+          warn "Redis service was not started; checking whether it is already running."
+        fi
+        ;;
     esac
   fi
 
@@ -1375,8 +1409,16 @@ start_php_fpm() {
   local version=""
   version="$($PHP_BIN -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;' 2>/dev/null)"
   case "$OS_ID" in
-    ubuntu|debian) service_start "php$version-fpm" php-fpm ;;
-    *) service_start php-fpm ;;
+    ubuntu|debian)
+      if ! service_start "php$version-fpm" php-fpm; then
+        die "PHP-FPM service could not be found or started."
+      fi
+      ;;
+    *)
+      if ! service_start php-fpm; then
+        die "PHP-FPM service could not be found or started."
+      fi
+      ;;
   esac
 }
 
@@ -1496,7 +1538,9 @@ install_wings() {
   write_wings_service
   configure_wings_node
   if [[ -s "$WINGS_CONFIG_DIR/config.yml" ]]; then chmod 600 "$WINGS_CONFIG_DIR/config.yml"; fi
-  service_start docker
+  if ! service_start docker; then
+    die "Docker service could not be found or started. Wings requires Docker."
+  fi
   if [[ -s "$WINGS_CONFIG_DIR/config.yml" ]]; then
     service_enable wings
     if ! is_true "$AEGISONE_SKIP_SERVICES"; then systemctl restart wings; fi
