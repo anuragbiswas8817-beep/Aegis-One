@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\Extensions;
+namespace AegisOne\Events\Extensions;
 
-use Pterodactyl\Events\Event;
+use AegisOne\Events\Event;
 
 class ExtensionRemoved extends Event
 {

@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application\Eggs;
+namespace AegisOne\Http\Controllers\Api\Application\Eggs;
 
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
-use Pterodactyl\Http\Requests\Api\Application\Eggs\GetEggRequest;
-use Pterodactyl\Http\Requests\Api\Application\Eggs\GetEggsRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Application\EggResource;
-use Pterodactyl\Models\Egg;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Controllers\Api\Application\ApplicationApiController;
+use AegisOne\Http\Requests\Api\Application\Eggs\GetEggRequest;
+use AegisOne\Http\Requests\Api\Application\Eggs\GetEggsRequest;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Application\EggResource;
+use AegisOne\Models\Egg;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 

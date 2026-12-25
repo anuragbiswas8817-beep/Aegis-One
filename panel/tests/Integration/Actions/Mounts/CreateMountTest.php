@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Mounts\CreateMountTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Mounts\CreateMountTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Mounts\CreatesMounts;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Mounts\CreatesMounts;
+use AegisOne\Models\Mount;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 
@@ -38,8 +38,8 @@ test('mounts created without the http api meet the same rules', function (array 
     'a description that is too long' => [['description' => str_repeat('a', 192)], 'description'],
     'a missing source' => [['source' => null], 'source'],
     'a relative source' => [['source' => 'mnt/source'], 'source'],
-    'a source inside the wings configuration' => [['source' => '/etc/pterodactyl/config.yml'], 'source'],
-    'a source that resolves to a whole volumes directory' => [['source' => '/var/lib/pterodactyl/volumes/abc/..'], 'source'],
+    'a source inside the wings configuration' => [['source' => '/etc/aegisone/config.yml'], 'source'],
+    'a source that resolves to a whole volumes directory' => [['source' => '/var/lib/aegisone/volumes/abc/..'], 'source'],
     'a missing target' => [['target' => null], 'target'],
     'a target that is the container directory' => [['target' => '/home/container/'], 'target'],
     'a read only flag that is not a boolean' => [['read_only' => 'yes'], 'read_only'],
@@ -56,13 +56,13 @@ test('values are coerced the way laravel validates them', function (int|string $
 
 test('a mount keeps its paths as given and gets a uuid', function (): void {
     $mount = $this->app->make(CreatesMounts::class)->create(mount([
-        'source' => '/var/lib/pterodactyl/volumes/34eddb08-887e-4a6e-b0f1-e4e249b3181c/plugins',
+        'source' => '/var/lib/aegisone/volumes/34eddb08-887e-4a6e-b0f1-e4e249b3181c/plugins',
         'target' => '/home/container/plugins',
         'description' => '',
     ]));
 
     $mount->refresh();
-    expect($mount->source)->toBe('/var/lib/pterodactyl/volumes/34eddb08-887e-4a6e-b0f1-e4e249b3181c/plugins')
+    expect($mount->source)->toBe('/var/lib/aegisone/volumes/34eddb08-887e-4a6e-b0f1-e4e249b3181c/plugins')
         ->and($mount->target)->toBe('/home/container/plugins')
         ->and($mount->description)->toBeNull()
         ->and($mount->uuid)->toBeUuid();

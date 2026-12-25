@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions;
+namespace AegisOne\Extensions;
 
 use Hashids\Hashids as VendorHashids;
 use Illuminate\Support\Arr;
-use Pterodactyl\Contracts\Extensions\HashidsInterface;
+use AegisOne\Contracts\Extensions\HashidsInterface;
 
 class Hashids extends VendorHashids implements HashidsInterface
 {

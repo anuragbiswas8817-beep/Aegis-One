@@ -2,6 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Nodes;
+namespace AegisOne\Http\Requests\Api\Application\Nodes;
 
 class GetNodeRequest extends GetNodesRequest {}

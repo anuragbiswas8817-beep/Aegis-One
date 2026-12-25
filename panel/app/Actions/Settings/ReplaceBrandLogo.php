@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Settings;
+namespace AegisOne\Actions\Settings;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Contracts\Settings\ReplacesBrandLogo;
-use Pterodactyl\Models\Setting;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
-use Pterodactyl\Services\Extensions\ExtensionSettingValueGuard;
+use AegisOne\Contracts\Settings\ReplacesBrandLogo;
+use AegisOne\Models\Setting;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Services\Extensions\ExtensionSettingValueGuard;
 use Throwable;
 
 final readonly class ReplaceBrandLogo implements ReplacesBrandLogo

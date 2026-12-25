@@ -674,8 +674,8 @@ export type AdminSettingsResponse = {
     general: {
         'app:name': string;
         'app:logo': string | null;
-        'pterodactyl:auth:2fa_required': 0 | 1 | 2;
-        'pterodactyl:client_features:avatars:enabled': boolean;
+        'aegisone:auth:2fa_required': 0 | 1 | 2;
+        'aegisone:client_features:avatars:enabled': boolean;
         'app:locale': string;
     };
     mail: {
@@ -692,11 +692,11 @@ export type AdminSettingsResponse = {
         'recaptcha:enabled': boolean;
         'recaptcha:secret_key': string;
         'recaptcha:website_key': string;
-        'pterodactyl:guzzle:timeout': number;
-        'pterodactyl:guzzle:connect_timeout': number;
-        'pterodactyl:client_features:allocations:enabled': boolean;
-        'pterodactyl:client_features:allocations:range_start': number | null;
-        'pterodactyl:client_features:allocations:range_end': number | null;
+        'aegisone:guzzle:timeout': number;
+        'aegisone:guzzle:connect_timeout': number;
+        'aegisone:client_features:allocations:enabled': boolean;
+        'aegisone:client_features:allocations:range_start': number | null;
+        'aegisone:client_features:allocations:range_end': number | null;
     };
     meta: {
         load_environment_only: boolean;
@@ -2414,7 +2414,7 @@ export type AdminCreateEggRequest = {
      */
     description?: string | null;
     /**
-     * Docker images available to this resource. One image per line, optionally prefixed with a display name and a pipe (<code>Java 21|ghcr.io/pterodactyl/yolks:java_21</code>). Each must be at most 191 characters and match the regex /^[\w#\.\/\- ]*\|?~?[\w\.\/\-:@ ]*$/.
+     * Docker images available to this resource. One image per line, optionally prefixed with a display name and a pipe (<code>Java 21|ghcr.io/aegisone/yolks:java_21</code>). Each must be at most 191 characters and match the regex /^[\w#\.\/\- ]*\|?~?[\w\.\/\-:@ ]*$/.
      */
     docker_images: string;
     /**
@@ -2466,7 +2466,7 @@ export type AdminUpdateEggRequest = {
      */
     description?: string | null;
     /**
-     * Docker images available to this resource. One image per line, optionally prefixed with a display name and a pipe (<code>Java 21|ghcr.io/pterodactyl/yolks:java_21</code>). Each must be at most 191 characters and match the regex /^[\w#\.\/\- ]*\|?~?[\w\.\/\-:@ ]*$/.
+     * Docker images available to this resource. One image per line, optionally prefixed with a display name and a pipe (<code>Java 21|ghcr.io/aegisone/yolks:java_21</code>). Each must be at most 191 characters and match the regex /^[\w#\.\/\- ]*\|?~?[\w\.\/\-:@ ]*$/.
      */
     docker_images: string;
     /**
@@ -2615,25 +2615,25 @@ export type AdminUpdateAdvancedSettingsRequest = {
      */
     'recaptcha:website_key': string;
     /**
-     * The pterodactyl:guzzle:timeout. Must be between 1 and 60.
+     * The aegisone:guzzle:timeout. Must be between 1 and 60.
      */
-    'pterodactyl:guzzle:timeout': number;
+    'aegisone:guzzle:timeout': number;
     /**
-     * The pterodactyl:guzzle:connect timeout. Must be between 1 and 60.
+     * The aegisone:guzzle:connect timeout. Must be between 1 and 60.
      */
-    'pterodactyl:guzzle:connect_timeout': number;
+    'aegisone:guzzle:connect_timeout': number;
     /**
-     * The pterodactyl:client features:allocations:enabled.
+     * The aegisone:client features:allocations:enabled.
      */
-    'pterodactyl:client_features:allocations:enabled': 'true' | 'false';
+    'aegisone:client_features:allocations:enabled': 'true' | 'false';
     /**
-     * The pterodactyl:client features:allocations:range start. This field is required when <code>pterodactyl:client_features:allocations:enabled</code> is <code>true</code>. Must be between 1024 and 65535.
+     * The aegisone:client features:allocations:range start. This field is required when <code>aegisone:client_features:allocations:enabled</code> is <code>true</code>. Must be between 1024 and 65535.
      */
-    'pterodactyl:client_features:allocations:range_start'?: number | null;
+    'aegisone:client_features:allocations:range_start'?: number | null;
     /**
-     * The pterodactyl:client features:allocations:range end. This field is required when <code>pterodactyl:client_features:allocations:enabled</code> is <code>true</code>. Must be between 1024 and 65535.
+     * The aegisone:client features:allocations:range end. This field is required when <code>aegisone:client_features:allocations:enabled</code> is <code>true</code>. Must be between 1024 and 65535.
      */
-    'pterodactyl:client_features:allocations:range_end'?: number | null;
+    'aegisone:client_features:allocations:range_end'?: number | null;
 };
 
 export type AdminCreateDatabaseHostRequest = {
@@ -3956,7 +3956,7 @@ export type AdminListEggCatalogResponseBody = {
          */
         category: string;
         /**
-         * The egg page on eggs.pterodactyl.io.
+         * The egg page on eggs.aegisone.io.
          */
         source_url: string;
     }>;

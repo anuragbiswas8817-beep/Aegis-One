@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Eggs\EggShareControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Eggs\EggShareControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Contracts\Eggs\ExportsEggs;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Contracts\Eggs\ExportsEggs;
+use AegisOne\Models\Egg;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 error when accessed by a user that is not a root administrator. */
@@ -71,7 +71,7 @@ test('non admin forbidden', function (string $method, string $routeName) {
 function bungeecordEgg(): Egg
 {
     /** @var Egg $egg */
-    $egg = Egg::query()->where('author', 'support@pterodactyl.io')->where('name', 'Bungeecord')->firstOrFail();
+    $egg = Egg::query()->where('author', 'support@aegisone.io')->where('name', 'Bungeecord')->firstOrFail();
 
     return $egg;
 }

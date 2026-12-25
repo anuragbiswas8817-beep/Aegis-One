@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Tags;
+namespace AegisOne\Http\Requests\Api\Admin\Tags;
 
 use Illuminate\Support\Arr;
-use Pterodactyl\Actions\Tags\CreateTag;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Actions\Tags\CreateTag;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
 
 class StoreTagRequest extends AdminApiRequest
 {

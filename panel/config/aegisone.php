@@ -22,7 +22,7 @@ return [
     |
     | Each panel installation is assigned a unique UUID to identify the
     | author of custom services, and make upgrades easier by identifying
-    | standard Pterodactyl shipped services.
+    | standard AegisOne shipped services.
     */
 
     'service' => [
@@ -94,7 +94,7 @@ return [
 
     'cdn' => [
         'cache_time' => 60,
-        'url' => 'https://cdn.pterodactyl.io/releases/latest.json',
+        'url' => 'https://cdn.aegisone.io/releases/latest.json',
     ],
 
     /*
@@ -107,23 +107,23 @@ return [
 
     'client_features' => [
         'databases' => [
-            'enabled' => (bool) env('PTERODACTYL_CLIENT_DATABASES_ENABLED', true),
-            'allow_random' => (bool) env('PTERODACTYL_CLIENT_DATABASES_ALLOW_RANDOM', true),
+            'enabled' => (bool) env('AEGISONE_CLIENT_DATABASES_ENABLED', true),
+            'allow_random' => (bool) env('AEGISONE_CLIENT_DATABASES_ALLOW_RANDOM', true),
         ],
 
         'schedules' => [
             // The total number of tasks that can exist for any given schedule at once.
-            'per_schedule_task_limit' => (int) env('PTERODACTYL_PER_SCHEDULE_TASK_LIMIT', 10),
+            'per_schedule_task_limit' => (int) env('AEGISONE_PER_SCHEDULE_TASK_LIMIT', 10),
         ],
 
         'allocations' => [
-            'enabled' => (bool) env('PTERODACTYL_CLIENT_ALLOCATIONS_ENABLED', false),
-            'range_start' => env('PTERODACTYL_CLIENT_ALLOCATIONS_RANGE_START'),
-            'range_end' => env('PTERODACTYL_CLIENT_ALLOCATIONS_RANGE_END'),
+            'enabled' => (bool) env('AEGISONE_CLIENT_ALLOCATIONS_ENABLED', false),
+            'range_start' => env('AEGISONE_CLIENT_ALLOCATIONS_RANGE_START'),
+            'range_end' => env('AEGISONE_CLIENT_ALLOCATIONS_RANGE_END'),
         ],
 
         'avatars' => [
-            'enabled' => (bool) env('PTERODACTYL_CLIENT_AVATARS_ENABLED', false),
+            'enabled' => (bool) env('AEGISONE_CLIENT_AVATARS_ENABLED', false),
         ],
     ],
 
@@ -136,7 +136,7 @@ return [
     */
 
     'files' => [
-        'max_edit_size' => (int) env('PTERODACTYL_FILES_MAX_EDIT_SIZE', 1024 * 1024 * 4),
+        'max_edit_size' => (int) env('AEGISONE_FILES_MAX_EDIT_SIZE', 1024 * 1024 * 4),
     ],
 
     /*
@@ -166,7 +166,7 @@ return [
     */
 
     'assets' => [
-        'use_hash' => (bool) env('PTERODACTYL_USE_ASSET_HASH', false),
+        'use_hash' => (bool) env('AEGISONE_USE_ASSET_HASH', false),
     ],
 
     /*
@@ -179,9 +179,9 @@ return [
 
     'email' => [
         // Should an email be sent to a server owner once their server has completed it's first install process?
-        'send_install_notification' => (bool) env('PTERODACTYL_SEND_INSTALL_NOTIFICATION', true),
+        'send_install_notification' => (bool) env('AEGISONE_SEND_INSTALL_NOTIFICATION', true),
         // Should an email be sent to a server owner whenever their server is reinstalled?
-        'send_reinstall_notification' => (bool) env('PTERODACTYL_SEND_REINSTALL_NOTIFICATION', true),
+        'send_reinstall_notification' => (bool) env('AEGISONE_SEND_REINSTALL_NOTIFICATION', true),
     ],
 
     /*
@@ -189,14 +189,14 @@ return [
     | Telemetry Settings
     |--------------------------------------------------------------------------
     |
-    | This section controls the telemetry sent by Pterodactyl.
+    | This section controls the telemetry sent by AegisOne.
     */
 
     'telemetry' => [
-        'enabled' => (bool) env('PTERODACTYL_TELEMETRY_ENABLED', true),
+        'enabled' => (bool) env('AEGISONE_TELEMETRY_ENABLED', true),
     ],
 
     'features' => [
-        'new_server_identifiers' => (bool) env('PTERODACTYL_USE_SERVER_IDENTIFIERS', false),
+        'new_server_identifiers' => (bool) env('AEGISONE_USE_SERVER_IDENTIFIERS', false),
     ],
 ];

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client;
+namespace AegisOne\Http\Controllers\Api\Client;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -13,12 +13,12 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Users\DisablesTwoFactor;
-use Pterodactyl\Contracts\Users\SetsUpTwoFactor;
-use Pterodactyl\Contracts\Users\TogglesTwoFactor;
-use Pterodactyl\Exceptions\Http\Base\InvalidPasswordProvidedException;
-use Pterodactyl\Http\Requests\Api\Client\Account\DisableTwoFactorRequest;
-use Pterodactyl\Http\Requests\Api\Client\Account\EnableTwoFactorRequest;
+use AegisOne\Contracts\Users\DisablesTwoFactor;
+use AegisOne\Contracts\Users\SetsUpTwoFactor;
+use AegisOne\Contracts\Users\TogglesTwoFactor;
+use AegisOne\Exceptions\Http\Base\InvalidPasswordProvidedException;
+use AegisOne\Http\Requests\Api\Client\Account\DisableTwoFactorRequest;
+use AegisOne\Http\Requests\Api\Client\Account\EnableTwoFactorRequest;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Throwable;
 
@@ -28,7 +28,7 @@ class TwoFactorController extends ClientApiController
 {
     private const array TWO_FACTOR_SETUP_EXAMPLE = [
         'data' => [
-            'image_url_data' => 'otpauth://totp/Pterodactyl:user@example.com?secret=EXAMPLESECRET&issuer=Pterodactyl',
+            'image_url_data' => 'otpauth://totp/AegisOne:user@example.com?secret=EXAMPLESECRET&issuer=AegisOne',
             'secret' => 'EXAMPLESECRET',
         ],
     ];

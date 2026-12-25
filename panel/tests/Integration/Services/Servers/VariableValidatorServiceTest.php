@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Servers\VariableValidatorServiceTest;
+namespace AegisOne\Tests\Pest\Integration\Services\Servers\VariableValidatorServiceTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Servers\VariableValidatorService;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Models\Egg;
+use AegisOne\Models\User;
+use AegisOne\Services\Servers\VariableValidatorService;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 beforeEach(function () {
     /* @noinspection PhpFieldAssignmentTypeMismatchInspection */
-    $this->egg = Egg::query()->where('author', 'support@pterodactyl.io')->where('name', 'Bungeecord')->firstOrFail();
+    $this->egg = Egg::query()->where('author', 'support@aegisone.io')->where('name', 'Bungeecord')->firstOrFail();
 });
 test('environment variables can be validated', function () {
     $egg = $this->cloneEggAndVariables($this->egg);
@@ -89,5 +89,5 @@ function getService(): VariableValidatorService
 {
     return (function () {
         return $this->app->make(VariableValidatorService::class);
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }

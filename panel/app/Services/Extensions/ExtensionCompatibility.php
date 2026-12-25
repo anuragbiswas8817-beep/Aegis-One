@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace AegisOne\Services\Extensions;
 
 use Composer\Semver\Semver;
 use Illuminate\Support\Collection;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
 
 final class ExtensionCompatibility
 {

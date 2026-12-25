@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Tags;
+namespace AegisOne\Services\Tags;
 
 use Illuminate\Database\ConnectionInterface;
-use Pterodactyl\Enum\EggSpecificTags;
-use Pterodactyl\Rules\TagSlug;
+use AegisOne\Enum\EggSpecificTags;
+use AegisOne\Rules\TagSlug;
 use UnexpectedValueException;
 
 /**

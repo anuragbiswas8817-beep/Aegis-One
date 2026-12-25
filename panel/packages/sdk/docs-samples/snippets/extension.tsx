@@ -1,4 +1,4 @@
-import { definePterodactylExtension, type ViewProps } from '@pterodactyl/sdk';
+import { defineAegisOneExtension, type ViewProps } from '@aegisone/sdk';
 
 // #region override
 /** A layer over the server card: it keeps the layers below and adds a note. */
@@ -12,7 +12,7 @@ function ServerCard({ Default, model }: ViewProps<'dashboard.serverCard'>) {
 }
 // #endregion override
 
-export default definePterodactylExtension({
+export default defineAegisOneExtension({
     setup({ views }) {
         // #region setup
         views.override('dashboard.serverCard', ServerCard);

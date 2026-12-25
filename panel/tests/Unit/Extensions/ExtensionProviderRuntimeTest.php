@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Extensions\ExtensionProviderRuntimeTest;
+namespace AegisOne\Tests\Pest\Unit\Extensions\ExtensionProviderRuntimeTest;
 
 use Closure;
 use Illuminate\Console\Scheduling\Schedule;
@@ -17,31 +17,31 @@ use Illuminate\Support\Facades\Route;
 use InvalidArgumentException;
 use Mockery;
 use Mockery\MockInterface;
-use Pterodactyl\Actions\Extensions\InstallExtension;
-use Pterodactyl\Actions\Extensions\RemoveExtension;
-use Pterodactyl\Actions\Extensions\ReplaceExtensionSettingFile;
-use Pterodactyl\Actions\Extensions\SetExtensionEnabled;
-use Pterodactyl\Actions\Extensions\UpdateExtensionSettings;
-use Pterodactyl\Actions\Themes\ActivateTheme;
-use Pterodactyl\Contracts\Extensions\InstallsExtensions;
-use Pterodactyl\Contracts\Extensions\RemovesExtensions;
-use Pterodactyl\Contracts\Extensions\ReplacesExtensionSettingFiles;
-use Pterodactyl\Contracts\Extensions\SetsExtensionEnabled;
-use Pterodactyl\Contracts\Extensions\UpdatesExtensionSettings;
-use Pterodactyl\Contracts\Servers\DeletesServers;
-use Pterodactyl\Contracts\Themes\ActivatesThemes;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Extensions\ExtensionProvider;
-use Pterodactyl\Http\Middleware\EnsureExtensionIsAvailable;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Extensions\ExtensionActionDecorators;
-use Pterodactyl\Services\Extensions\ExtensionConsoleRegistry;
-use Pterodactyl\Services\Extensions\ExtensionHeadTags;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Helpers\AssetHashService;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Actions\Extensions\InstallExtension;
+use AegisOne\Actions\Extensions\RemoveExtension;
+use AegisOne\Actions\Extensions\ReplaceExtensionSettingFile;
+use AegisOne\Actions\Extensions\SetExtensionEnabled;
+use AegisOne\Actions\Extensions\UpdateExtensionSettings;
+use AegisOne\Actions\Themes\ActivateTheme;
+use AegisOne\Contracts\Extensions\InstallsExtensions;
+use AegisOne\Contracts\Extensions\RemovesExtensions;
+use AegisOne\Contracts\Extensions\ReplacesExtensionSettingFiles;
+use AegisOne\Contracts\Extensions\SetsExtensionEnabled;
+use AegisOne\Contracts\Extensions\UpdatesExtensionSettings;
+use AegisOne\Contracts\Servers\DeletesServers;
+use AegisOne\Contracts\Themes\ActivatesThemes;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Extensions\ExtensionProvider;
+use AegisOne\Http\Middleware\EnsureExtensionIsAvailable;
+use AegisOne\Models\Server;
+use AegisOne\Services\Extensions\ExtensionActionDecorators;
+use AegisOne\Services\Extensions\ExtensionConsoleRegistry;
+use AegisOne\Services\Extensions\ExtensionHeadTags;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionManifestValidator;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Helpers\AssetHashService;
+use AegisOne\Tests\TestCase;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -49,7 +49,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Throwable;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(TestCase::class);
 
@@ -164,9 +164,9 @@ test('only bound panel contracts can be wrapped', function (string $contract): v
     'a concrete action' => [CoreDeleter::class],
     'a framework contract' => [\Illuminate\Contracts\Cache\Repository::class],
     'a missing interface' => [DeletesServers::class.'Missing'],
-    'an unbound panel interface' => [\Pterodactyl\Contracts\Models\Identifiable::class],
-    'a shared panel service' => [\Pterodactyl\Contracts\Extensions\HashidsInterface::class],
-    'an interface outside the contracts namespace' => [\Pterodactyl\Services\Extensions\Contracts\ManagesExtensionSettings::class],
+    'an unbound panel interface' => [\AegisOne\Contracts\Models\Identifiable::class],
+    'a shared panel service' => [\AegisOne\Contracts\Extensions\HashidsInterface::class],
+    'an interface outside the contracts namespace' => [\AegisOne\Services\Extensions\Contracts\ManagesExtensionSettings::class],
 ]);
 
 test('the actions that manage extensions and themes cannot be wrapped and keep resolving to core', function (string $contract, string $implementation): void {
@@ -417,7 +417,7 @@ function extensions(string ...$identifiers): void
         });
         $this->app->instance(ExtensionRepository::class, $repository);
         $this->app->instance('extension-test.repository', true);
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 /** @param array<string, mixed> $manifest */
@@ -469,7 +469,7 @@ function provider(string $identifier, array $manifest = []): ExtensionProvider
                 $this->registerPermissions($description, $keys);
             }
         };
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 function writeRouteFile(string $filename, string $uri, string $name): string
@@ -485,7 +485,7 @@ function writeRouteFile(string $filename, string $uri, string $name): string
         PHP);
 
         return $path;
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 /** A route file that scopes its parameter through Route::pattern() and Route::bind(). */
@@ -504,7 +504,7 @@ function writeBindingRouteFile(): string
         PHP);
 
         return $path;
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 final class CoreDeleter implements DeletesServers

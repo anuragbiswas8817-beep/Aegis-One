@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Exceptions\ApiErrorResponseTest;
+namespace AegisOne\Tests\Pest\Unit\Exceptions\ApiErrorResponseTest;
 
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Exceptions\ApiErrorResponse;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Exceptions\ApiErrorResponse;
+use AegisOne\Tests\TestCase;
 use RuntimeException;
 use Throwable;
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Models\Setting;
+use AegisOne\Models\Setting;
 
 return new class extends Migration
 {

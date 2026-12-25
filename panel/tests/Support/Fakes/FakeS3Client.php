@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Support\Fakes;
+namespace AegisOne\Tests\Support\Fakes;
 
 use Aws\Result;
 use Aws\S3\Exception\S3Exception;

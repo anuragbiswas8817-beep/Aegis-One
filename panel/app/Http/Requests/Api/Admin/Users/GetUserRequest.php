@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Users;
+namespace AegisOne\Http\Requests\Api\Admin\Users;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
 
 class GetUserRequest extends AdminApiRequest
 {

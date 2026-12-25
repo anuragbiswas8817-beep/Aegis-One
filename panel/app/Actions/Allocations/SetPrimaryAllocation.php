@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Allocations;
+namespace AegisOne\Actions\Allocations;
 
-use Pterodactyl\Contracts\Allocations\SetsPrimaryAllocations;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Allocations\SetsPrimaryAllocations;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Server;
 
 final class SetPrimaryAllocation implements SetsPrimaryAllocations
 {

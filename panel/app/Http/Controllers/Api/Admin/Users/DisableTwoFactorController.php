@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Users;
+namespace AegisOne\Http\Controllers\Api\Admin\Users;
 
 use Illuminate\Http\Response;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Users\DisablesTwoFactor;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Users\DisableTwoFactorRequest;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Users\DisablesTwoFactor;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Users\DisableTwoFactorRequest;
+use AegisOne\Models\User;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Users', 'Create, update, retrieve, and delete panel users.')]

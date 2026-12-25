@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Themes;
+namespace AegisOne\Contracts\Themes;
 
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
 
 interface ActivatesThemes
 {

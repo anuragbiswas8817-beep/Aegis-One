@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\ApiKeys;
+namespace AegisOne\Http\Requests\Api\Admin\ApiKeys;
 
-use Pterodactyl\Actions\Api\CreateApiKey;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Actions\Api\CreateApiKey;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
 
 class StoreApiKeyRequest extends AdminApiRequest
 {

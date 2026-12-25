@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Activity;
+namespace AegisOne\Services\Activity;
 
 use Closure;
 use Ramsey\Uuid\Uuid;

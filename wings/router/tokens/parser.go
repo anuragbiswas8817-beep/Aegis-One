@@ -3,7 +3,7 @@ package tokens
 import (
 	"github.com/golang-jwt/jwt/v5"
 
-	"github.com/pterodactyl/wings/config"
+	"github.com/aegisone/wings/config"
 )
 
 type TokenData interface {

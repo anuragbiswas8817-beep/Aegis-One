@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Extensions;
+namespace AegisOne\Console\Commands\Extensions;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Contracts\Extensions\InstallsExtensions;
-use Pterodactyl\Exceptions\Extensions\ExtensionAlreadyInstalledException;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionDirectories;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionUrlDownloader;
+use AegisOne\Contracts\Extensions\InstallsExtensions;
+use AegisOne\Exceptions\Extensions\ExtensionAlreadyInstalledException;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Services\Extensions\ExtensionDirectories;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionUrlDownloader;
 
 #[Description('Install an extension package into the extensions directory.')]
 #[Signature('p:extension:install

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Rules\UsernameTest;
+namespace AegisOne\Tests\Pest\Unit\Rules\UsernameTest;
 
-use Pterodactyl\Rules\Username;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Rules\Username;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 /**

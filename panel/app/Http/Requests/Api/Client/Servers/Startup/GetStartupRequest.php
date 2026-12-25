@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Startup;
+namespace AegisOne\Http\Requests\Api\Client\Servers\Startup;
 
-use Pterodactyl\Contracts\Http\ClientPermissionsRequest;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Contracts\Http\ClientPermissionsRequest;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
 
 class GetStartupRequest extends ClientApiRequest implements ClientPermissionsRequest
 {

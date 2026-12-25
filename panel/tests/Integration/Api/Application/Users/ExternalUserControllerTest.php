@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\Users\ExternalUserControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Application\Users\ExternalUserControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('get remote user', function () {

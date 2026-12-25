@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Remote\Backups;
+namespace AegisOne\Http\Controllers\Api\Remote\Backups;
 
 use Illuminate\Http\JsonResponse;
-use Pterodactyl\Contracts\Backups\CompletesBackups;
-use Pterodactyl\Contracts\Backups\RestoresBackupStatuses;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Http\Requests\Api\Remote\RemoteRequestNode;
-use Pterodactyl\Http\Requests\Api\Remote\ReportBackupCompleteRequest;
-use Pterodactyl\Http\Requests\Api\Remote\ReportBackupRestoreRequest;
-use Pterodactyl\Models\Backup;
+use AegisOne\Contracts\Backups\CompletesBackups;
+use AegisOne\Contracts\Backups\RestoresBackupStatuses;
+use AegisOne\Exceptions\Http\HttpForbiddenException;
+use AegisOne\Http\Controllers\Controller;
+use AegisOne\Http\Requests\Api\Remote\RemoteRequestNode;
+use AegisOne\Http\Requests\Api\Remote\ReportBackupCompleteRequest;
+use AegisOne\Http\Requests\Api\Remote\ReportBackupRestoreRequest;
+use AegisOne\Models\Backup;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Throwable;
 

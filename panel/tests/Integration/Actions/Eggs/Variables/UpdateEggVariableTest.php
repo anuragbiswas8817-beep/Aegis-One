@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Eggs\Variables\UpdateEggVariableTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Eggs\Variables\UpdateEggVariableTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Eggs\UpdatesEggVariables;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Eggs\UpdatesEggVariables;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Tags;
+namespace AegisOne\Actions\Tags;
 
-use Pterodactyl\Contracts\Tags\DeletesTags;
-use Pterodactyl\Enum\EggSpecificTags;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Tag;
+use AegisOne\Contracts\Tags\DeletesTags;
+use AegisOne\Enum\EggSpecificTags;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Models\Tag;
 
 final readonly class DeleteTag implements DeletesTags
 {

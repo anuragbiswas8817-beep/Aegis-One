@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Daemon;
+namespace AegisOne\Services\Daemon;
 
 use Illuminate\Http\Client\Response;
-use Pterodactyl\Models\Node;
+use AegisOne\Models\Node;
 
 final readonly class NodeClient
 {

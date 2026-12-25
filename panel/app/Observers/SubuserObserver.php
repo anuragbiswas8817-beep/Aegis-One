@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Observers;
+namespace AegisOne\Observers;
 
-use Pterodactyl\Events\Subuser\Created;
-use Pterodactyl\Events\Subuser\Creating;
-use Pterodactyl\Events\Subuser\Deleted;
-use Pterodactyl\Events\Subuser\Deleting;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Notifications\AddedToServer;
-use Pterodactyl\Notifications\RemovedFromServer;
+use AegisOne\Events\Subuser\Created;
+use AegisOne\Events\Subuser\Creating;
+use AegisOne\Events\Subuser\Deleted;
+use AegisOne\Events\Subuser\Deleting;
+use AegisOne\Models\Subuser;
+use AegisOne\Notifications\AddedToServer;
+use AegisOne\Notifications\RemovedFromServer;
 
 class SubuserObserver
 {

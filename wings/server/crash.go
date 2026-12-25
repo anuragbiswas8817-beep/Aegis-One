@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/environment"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/environment"
 )
 
 type CrashHandler struct {

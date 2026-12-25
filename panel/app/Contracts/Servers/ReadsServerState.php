@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Servers;
+namespace AegisOne\Contracts\Servers;
 
-use Pterodactyl\Data\ServerState;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Models\Server;
+use AegisOne\Data\ServerState;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Models\Server;
 
 interface ReadsServerState
 {

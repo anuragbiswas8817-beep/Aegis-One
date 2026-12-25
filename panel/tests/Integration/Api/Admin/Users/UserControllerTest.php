@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Users\UserControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Users\UserControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\Assert;
-use Pterodactyl\Contracts\Users\DisablesTwoFactor;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Contracts\Users\DisablesTwoFactor;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 const ADMIN_USER_ATTRIBUTES = ['id', 'external_id', 'uuid', 'username', 'email', 'first_name', 'last_name', 'language', 'root_admin', '2fa', 'image', 'servers_count', 'subuser_of_count', 'created_at', 'updated_at'];

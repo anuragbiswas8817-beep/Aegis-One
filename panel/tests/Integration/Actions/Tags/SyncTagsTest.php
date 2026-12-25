@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Tags\SyncTagsTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Tags\SyncTagsTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Tags\SyncsTags;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Tags\SyncsTags;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Node;
+use AegisOne\Models\Tag;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

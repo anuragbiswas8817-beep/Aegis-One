@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Jobs\Schedule;
+namespace AegisOne\Jobs\Schedule;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Bus\Queueable;
@@ -11,11 +11,11 @@ use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Backups\InitiatesBackups;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
+use AegisOne\Contracts\Backups\InitiatesBackups;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Task;
 use Throwable;
 
 class RunTaskJob implements ShouldQueue

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Base;
+namespace AegisOne\Http\Controllers\Base;
 
 use Illuminate\Contracts\Translation\Loader;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Translation\Translator;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Http\Requests\Base\LocaleRequest;
+use AegisOne\Http\Controllers\Controller;
+use AegisOne\Http\Requests\Base\LocaleRequest;
 use UnexpectedValueException;
 
 class LocaleController extends Controller

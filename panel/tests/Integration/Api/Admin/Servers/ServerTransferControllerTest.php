@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Servers\ServerTransferControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Servers\ServerTransferControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonTransfer;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonTransfer;
 
 uses(AdminApiIntegrationTestCase::class);
 test('server can be transferred', function (bool $nullAdditional): void {

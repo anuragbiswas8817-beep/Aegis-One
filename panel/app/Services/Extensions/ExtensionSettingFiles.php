@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace AegisOne\Services\Extensions;
 
 use DOMComment;
 use DOMDocument;
@@ -13,7 +13,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Models\ExtensionSetting;
+use AegisOne\Models\ExtensionSetting;
 use UnexpectedValueException;
 
 /**

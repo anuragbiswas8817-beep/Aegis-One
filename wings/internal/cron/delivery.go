@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"slices"
 
-	"github.com/pterodactyl/wings/internal/database"
-	"github.com/pterodactyl/wings/internal/models"
-	"github.com/pterodactyl/wings/remote"
+	"github.com/aegisone/wings/internal/database"
+	"github.com/aegisone/wings/internal/models"
+	"github.com/aegisone/wings/remote"
 )
 
 const (

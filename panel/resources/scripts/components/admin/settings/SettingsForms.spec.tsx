@@ -26,8 +26,8 @@ const settings: AdminSettings = {
     general: {
         'app:name': 'Panel',
         'app:logo': null,
-        'pterodactyl:auth:2fa_required': 0,
-        'pterodactyl:client_features:avatars:enabled': false,
+        'aegisone:auth:2fa_required': 0,
+        'aegisone:client_features:avatars:enabled': false,
         'app:locale': 'en',
     },
     mail: {
@@ -44,11 +44,11 @@ const settings: AdminSettings = {
         'recaptcha:enabled': false,
         'recaptcha:secret_key': '',
         'recaptcha:website_key': '',
-        'pterodactyl:guzzle:timeout': 10,
-        'pterodactyl:guzzle:connect_timeout': 5,
-        'pterodactyl:client_features:allocations:enabled': false,
-        'pterodactyl:client_features:allocations:range_start': null,
-        'pterodactyl:client_features:allocations:range_end': null,
+        'aegisone:guzzle:timeout': 10,
+        'aegisone:guzzle:connect_timeout': 5,
+        'aegisone:client_features:allocations:enabled': false,
+        'aegisone:client_features:allocations:range_start': null,
+        'aegisone:client_features:allocations:range_end': null,
     },
     meta: { load_environment_only: true, show_recaptcha_warning: false },
 };

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\NetworkAllocationControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\NetworkAllocationControllerTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('updatePermissionsDataProvider', fn (): array => [[[]], [[Permissions::AllocationUpdate->value]]]);

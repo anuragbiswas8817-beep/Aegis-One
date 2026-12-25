@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionPermissionRegistryTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionPermissionRegistryTest;
 
 use InvalidArgumentException;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Services\Extensions\ExtensionPermissionRegistry;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 test('registers an extension permission group under ext.<id>', function (): void {

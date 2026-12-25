@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace AegisOne\Services\Extensions;
 
 use Illuminate\Contracts\Container\ContextualAttribute;
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
-use Pterodactyl\Extensions\Attributes\ApplicationApi;
-use Pterodactyl\Extensions\Fields;
+use AegisOne\Extensions\Attributes\ApplicationApi;
+use AegisOne\Extensions\Fields;
 use ReflectionAttribute;
 use ReflectionClass;
 use ReflectionMethod;

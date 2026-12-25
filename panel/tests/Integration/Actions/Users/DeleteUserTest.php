@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Users\DeleteUserTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Users\DeleteUserTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Storage;
-use Pterodactyl\Contracts\Users\DeletesUsers;
-use Pterodactyl\Contracts\Users\ReplacesUserAvatars;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Users\DeletesUsers;
+use AegisOne\Contracts\Users\ReplacesUserAvatars;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Jobs\RevokeSftpAccessJob;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 beforeEach(function () {

@@ -10,8 +10,8 @@ import (
 
 	"errors"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/environment"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/environment"
 )
 
 // To avoid confusion when working with mounts, assume that a server.Mount has not been properly

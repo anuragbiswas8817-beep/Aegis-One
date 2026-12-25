@@ -1,9 +1,9 @@
-import { Main, useThemeSettings, type ViewProps } from '@pterodactyl/sdk/theme';
+import { Main, useThemeSettings, type ViewProps } from '@aegisone/sdk/theme';
 import type { ThemeSettings } from './theme-types';
 
 /**
  * The sign-in pages beside the brand and the "tagline" setting. It imports only
- * `@pterodactyl/sdk/theme`, so the sign-in screen renders without loading the full SDK.
+ * `@aegisone/sdk/theme`, so the sign-in screen renders without loading the full SDK.
  */
 export default function AuthLayout({ model, children }: ViewProps<'layout.auth'>) {
     // #region read

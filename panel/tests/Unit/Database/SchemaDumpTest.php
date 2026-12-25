@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Database\SchemaDumpTest;
+namespace AegisOne\Tests\Pest\Unit\Database\SchemaDumpTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 test('every mysql family connection loads the same schema dump on a fresh install', function (string $connection): void {

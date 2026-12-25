@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Servers;
+namespace AegisOne\Http\Requests\Api\Application\Servers;
 
-use Pterodactyl\Actions\Servers\UpdateServerBuild;
-use Pterodactyl\Models\Server;
+use AegisOne\Actions\Servers\UpdateServerBuild;
+use AegisOne\Models\Server;
 
 class UpdateServerBuildConfigurationRequest extends ServerWriteRequest
 {
@@ -34,7 +34,7 @@ class UpdateServerBuildConfigurationRequest extends ServerWriteRequest
             // Legacy rules to maintain backwards compatable API support without requiring
             // a major version bump.
             //
-            // @see https://github.com/pterodactyl/panel/issues/1500
+            // @see https://github.com/aegisone/panel/issues/1500
             'memory' => $this->requiredToOptional('memory', $rules['memory']),
             'swap' => $this->requiredToOptional('swap', $rules['swap']),
             'io' => $this->requiredToOptional('io', $rules['io']),
@@ -122,7 +122,7 @@ class UpdateServerBuildConfigurationRequest extends ServerWriteRequest
      * compatability with the old API endpoint while also supporting a more correct API
      * call.
      *
-     * @see https://github.com/pterodactyl/panel/issues/1500
+     * @see https://github.com/aegisone/panel/issues/1500
      *
      * @param  ValidationRuleSet  $rules
      * @return ValidationRuleSet

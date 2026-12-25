@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Scribe\OpenApi;
+namespace AegisOne\Extensions\Scribe\OpenApi;
 
 use BackedEnum;
 use Closure;
@@ -12,15 +12,15 @@ use Illuminate\Support\Str;
 use Knuckles\Camel\Extraction\Response as ExtractedResponse;
 use Knuckles\Camel\Output\OutputEndpointData;
 use Knuckles\Scribe\Writing\OpenApiSpecGenerators\OpenApiGenerator;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Extensions\Scribe\Support\PterodactylDocumentation;
-use Pterodactyl\Http\Middleware\Api\Admin\RequireSessionAuthentication;
-use Pterodactyl\Models\Permission;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
-use Pterodactyl\Services\Themes\ThemeSetting;
+use AegisOne\Extensions\Scribe\Attributes\ResponseField;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Extensions\Scribe\Support\AegisOneDocumentation;
+use AegisOne\Http\Middleware\Api\Admin\RequireSessionAuthentication;
+use AegisOne\Models\Permission;
+use AegisOne\Services\Extensions\ExtensionPermissionRegistry;
+use AegisOne\Services\Extensions\ExtensionSettingDefinition;
+use AegisOne\Services\Extensions\ExtensionSettings;
+use AegisOne\Services\Themes\ThemeSetting;
 use ReflectionAttribute;
 use ReflectionClass;
 use ReflectionMethod;
@@ -32,7 +32,7 @@ use UnitEnum;
  * @phpstan-type OpenApiDocument array{components: array{schemas: array<string, array<mixed>>, securitySchemes: array<string, mixed>, ...}, paths?: array<string, array<string, mixed>>, ...}
  * @phpstan-type FieldMetadata array{description: ?string, type: ?string, required: ?bool, example: mixed, enum: mixed, nullable: ?bool, schema: array<mixed>}
  */
-class PterodactylOpenApiGenerator extends OpenApiGenerator
+class AegisOneOpenApiGenerator extends OpenApiGenerator
 {
     /** @var array<string, string>|null */
     private ?array $operationIds = null;
@@ -216,7 +216,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
                     }
 
                     try {
-                        $schemas[$attributes] = PterodactylDocumentation::schemaForValue($attributeValues);
+                        $schemas[$attributes] = AegisOneDocumentation::schemaForValue($attributeValues);
                     } catch (UnexpectedValueException $exception) {
                         throw new UnexpectedValueException("Unable to infer the {$attributes} schema for {$endpoint->uri}.", $exception->getCode(), previous: $exception);
                     }
@@ -563,7 +563,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
     /** @return array<mixed> */
     private function adminServerVariableAttributesSchema(): array
     {
-        $schema = PterodactylDocumentation::schemaForValue([
+        $schema = AegisOneDocumentation::schemaForValue([
             'id' => 1,
             'egg_id' => 1,
             'name' => 'Server Jar File',
@@ -590,7 +590,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
     /** @return array<mixed> */
     private function adminThemeSettingAttributesSchema(): array
     {
-        $schema = PterodactylDocumentation::schemaForValue([
+        $schema = AegisOneDocumentation::schemaForValue([
             'key' => 'navigation',
             'type' => 'select',
             'label' => 'Navigation',
@@ -636,7 +636,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
                     'properties' => [
                         'image_url_data' => [
                             'type' => 'string',
-                            'example' => 'otpauth://totp/Pterodactyl:user@example.com?secret=EXAMPLESECRET&issuer=Pterodactyl',
+                            'example' => 'otpauth://totp/AegisOne:user@example.com?secret=EXAMPLESECRET&issuer=AegisOne',
                         ],
                         'secret' => [
                             'type' => 'string',
@@ -1429,7 +1429,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
         if (isset($endpoint->bodyParameters['environment'])) {
             $properties['environment'] = [
                 'type' => 'object',
-                'description' => PterodactylDocumentation::fieldDescription('environment'),
+                'description' => AegisOneDocumentation::fieldDescription('environment'),
                 'additionalProperties' => ['type' => 'string'],
                 'example' => ['SERVER_JARFILE' => 'server.jar'],
             ];
@@ -1439,9 +1439,9 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
             if (isset($endpoint->bodyParameters[$name])) {
                 $properties[$name] = [
                     'type' => 'array',
-                    'description' => PterodactylDocumentation::fieldDescription($name),
+                    'description' => AegisOneDocumentation::fieldDescription($name),
                     'items' => ['type' => 'string'],
-                    'example' => PterodactylDocumentation::fieldExample($name, 'string[]'),
+                    'example' => AegisOneDocumentation::fieldExample($name, 'string[]'),
                 ];
             }
         }
@@ -1449,14 +1449,14 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
         if (isset($endpoint->bodyParameters['permissions'])) {
             $properties['permissions'] = [
                 ...$this->permissionsSchema(),
-                'description' => PterodactylDocumentation::fieldDescription('permissions'),
+                'description' => AegisOneDocumentation::fieldDescription('permissions'),
             ];
         }
 
         if (isset($endpoint->bodyParameters['preferences.language']) && is_array(data_get($properties, 'preferences.properties'))) {
             Arr::set($properties, 'preferences.properties.language', [
                 'type' => 'string',
-                'description' => PterodactylDocumentation::fieldDescription('preferences.language'),
+                'description' => AegisOneDocumentation::fieldDescription('preferences.language'),
                 'example' => 'en',
             ]);
         }
@@ -1493,12 +1493,12 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
 
         Arr::set($properties, 'deploy.properties.dedicated_ip', [
             'type' => 'boolean',
-            'description' => PterodactylDocumentation::fieldDescription('deploy.dedicated_ip'),
+            'description' => AegisOneDocumentation::fieldDescription('deploy.dedicated_ip'),
             'example' => false,
         ]);
         Arr::set($properties, 'deploy.properties.tags', [
             'type' => 'array',
-            'description' => PterodactylDocumentation::fieldDescription('deploy.tags'),
+            'description' => AegisOneDocumentation::fieldDescription('deploy.tags'),
             'items' => [
                 'oneOf' => [
                     ['type' => 'integer'],
@@ -1568,7 +1568,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
         if (isset($properties['default_locale'])) {
             $properties['default_locale'] = [
                 'type' => 'string',
-                'description' => PterodactylDocumentation::fieldDescription('default_locale'),
+                'description' => AegisOneDocumentation::fieldDescription('default_locale'),
                 'example' => 'en',
             ];
         }
@@ -1587,7 +1587,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
             'type' => 'string',
             'nullable' => true,
             'enum' => ['tls', 'ssl', null],
-            'description' => PterodactylDocumentation::fieldDescription('smtp.encryption'),
+            'description' => AegisOneDocumentation::fieldDescription('smtp.encryption'),
             'example' => 'tls',
         ]);
     }
@@ -1671,7 +1671,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
             && is_array($schema['example'] ?? null)
             && isset($schema['example'][0])
         ) {
-            $schema['items'] = PterodactylDocumentation::schemaForValue($schema['example'][0]);
+            $schema['items'] = AegisOneDocumentation::schemaForValue($schema['example'][0]);
         }
 
         foreach (['properties', 'items', 'additionalProperties', 'oneOf', 'anyOf', 'allOf'] as $key) {
@@ -1730,7 +1730,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
             && is_array($schema['example'] ?? null)
             && is_array($schema['example'][0] ?? null)
         ) {
-            $schema['items'] = PterodactylDocumentation::schemaForValue($schema['example'][0]);
+            $schema['items'] = AegisOneDocumentation::schemaForValue($schema['example'][0]);
         }
 
         foreach ($schema as &$value) {
@@ -1832,26 +1832,26 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
     private function relationshipValueSchema(OutputEndpointData $endpoint, string $name, mixed $relationship, array $knownComponents): array
     {
         if (! is_array($relationship)) {
-            return PterodactylDocumentation::schemaForValue($relationship);
+            return AegisOneDocumentation::schemaForValue($relationship);
         }
 
         if (($relationship['object'] ?? null) === 'list') {
             $item = data_get($relationship, 'data.0');
             if (is_array($item) && is_string($item['object'] ?? null)) {
                 return $this->relationshipRefSchema($endpoint, $knownComponents, 'list', $name, $item['object'])
-                    ?? PterodactylDocumentation::schemaForValue($relationship);
+                    ?? AegisOneDocumentation::schemaForValue($relationship);
             }
 
             return $this->relationshipRefSchema($endpoint, $knownComponents, 'list', $name)
-                ?? PterodactylDocumentation::schemaForValue($relationship);
+                ?? AegisOneDocumentation::schemaForValue($relationship);
         }
 
         if (is_string($relationship['object'] ?? null) && is_array($relationship['attributes'] ?? null)) {
             return $this->relationshipRefSchema($endpoint, $knownComponents, 'item', $name, $relationship['object'])
-                ?? PterodactylDocumentation::schemaForValue($relationship);
+                ?? AegisOneDocumentation::schemaForValue($relationship);
         }
 
-        return PterodactylDocumentation::schemaForValue($relationship);
+        return AegisOneDocumentation::schemaForValue($relationship);
     }
 
     /**
@@ -1993,13 +1993,13 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
      */
     private function metaSchema(array $meta): array
     {
-        $properties = array_map(PterodactylDocumentation::schemaForValue(...), $meta);
+        $properties = array_map(AegisOneDocumentation::schemaForValue(...), $meta);
 
         if (isset($properties['docker_images'])) {
             $properties['docker_images'] = [
                 'type' => 'object',
                 'additionalProperties' => ['type' => 'string'],
-                'example' => ['Java 23' => 'ghcr.io/pterodactyl/yolks:java_23'],
+                'example' => ['Java 23' => 'ghcr.io/aegisone/yolks:java_23'],
             ];
         }
 
@@ -2141,7 +2141,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
     /** @return array<mixed> */
     private function adminNodeConfigurationSchema(): array
     {
-        return PterodactylDocumentation::schemaForValue([
+        return AegisOneDocumentation::schemaForValue([
             'debug' => false,
             'uuid' => '1b19cf3f-2f89-4f88-a81e-321e7fe326bc',
             'token_id' => 'abcd1234',
@@ -2157,7 +2157,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
                 'upload_limit' => 100,
             ],
             'system' => [
-                'data' => '/var/lib/pterodactyl/volumes',
+                'data' => '/var/lib/aegisone/volumes',
                 'sftp' => [
                     'bind_port' => 2022,
                 ],
@@ -2170,7 +2170,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
     /** @return array<mixed> */
     private function adminNodeDeployTokenSchema(): array
     {
-        return PterodactylDocumentation::schemaForValue([
+        return AegisOneDocumentation::schemaForValue([
             'node' => 1,
             'token' => 'ptla_1234567890abcdef',
             'panel_url' => 'https://panel.example.com',
@@ -2181,7 +2181,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
     /** @return array<mixed> */
     private function adminNodeSystemInformationSchema(): array
     {
-        return PterodactylDocumentation::schemaForValue([
+        return AegisOneDocumentation::schemaForValue([
             'architecture' => 'amd64',
             'cpu_count' => 8,
             'kernel_version' => '6.8.0',
@@ -2200,7 +2200,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
             'css' => 'green',
         ];
 
-        return PterodactylDocumentation::schemaForValue([
+        return AegisOneDocumentation::schemaForValue([
             'disk' => $metric,
             'memory' => $metric,
         ]);
@@ -2393,15 +2393,15 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
                     'required' => [
                         'app:name',
                         'app:logo',
-                        'pterodactyl:auth:2fa_required',
-                        'pterodactyl:client_features:avatars:enabled',
+                        'aegisone:auth:2fa_required',
+                        'aegisone:client_features:avatars:enabled',
                         'app:locale',
                     ],
                     'properties' => [
-                        'app:name' => ['type' => 'string', 'example' => 'Pterodactyl'],
+                        'app:name' => ['type' => 'string', 'example' => 'AegisOne'],
                         'app:logo' => ['type' => 'string', 'nullable' => true, 'example' => null],
-                        'pterodactyl:auth:2fa_required' => ['type' => 'integer', 'enum' => [0, 1, 2], 'example' => 0],
-                        'pterodactyl:client_features:avatars:enabled' => ['type' => 'boolean', 'example' => false],
+                        'aegisone:auth:2fa_required' => ['type' => 'integer', 'enum' => [0, 1, 2], 'example' => 0],
+                        'aegisone:client_features:avatars:enabled' => ['type' => 'boolean', 'example' => false],
                         'app:locale' => ['type' => 'string', 'example' => 'en'],
                     ],
                 ],
@@ -2430,7 +2430,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
                         'mail:mailers:smtp:username' => ['type' => 'string', 'nullable' => true, 'example' => 'panel@example.com'],
                         'mail:mailers:smtp:password' => ['type' => 'string', 'example' => ''],
                         'mail:from:address' => ['type' => 'string', 'example' => 'panel@example.com'],
-                        'mail:from:name' => ['type' => 'string', 'nullable' => true, 'example' => 'Pterodactyl'],
+                        'mail:from:name' => ['type' => 'string', 'nullable' => true, 'example' => 'AegisOne'],
                     ],
                 ],
                 'advanced' => [
@@ -2439,21 +2439,21 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
                         'recaptcha:enabled',
                         'recaptcha:secret_key',
                         'recaptcha:website_key',
-                        'pterodactyl:guzzle:timeout',
-                        'pterodactyl:guzzle:connect_timeout',
-                        'pterodactyl:client_features:allocations:enabled',
-                        'pterodactyl:client_features:allocations:range_start',
-                        'pterodactyl:client_features:allocations:range_end',
+                        'aegisone:guzzle:timeout',
+                        'aegisone:guzzle:connect_timeout',
+                        'aegisone:client_features:allocations:enabled',
+                        'aegisone:client_features:allocations:range_start',
+                        'aegisone:client_features:allocations:range_end',
                     ],
                     'properties' => [
                         'recaptcha:enabled' => ['type' => 'boolean', 'example' => false],
                         'recaptcha:secret_key' => ['type' => 'string', 'example' => ''],
                         'recaptcha:website_key' => ['type' => 'string', 'example' => 'website'],
-                        'pterodactyl:guzzle:timeout' => ['type' => 'integer', 'example' => 15],
-                        'pterodactyl:guzzle:connect_timeout' => ['type' => 'integer', 'example' => 5],
-                        'pterodactyl:client_features:allocations:enabled' => ['type' => 'boolean', 'example' => false],
-                        'pterodactyl:client_features:allocations:range_start' => ['type' => 'integer', 'nullable' => true, 'example' => null],
-                        'pterodactyl:client_features:allocations:range_end' => ['type' => 'integer', 'nullable' => true, 'example' => null],
+                        'aegisone:guzzle:timeout' => ['type' => 'integer', 'example' => 15],
+                        'aegisone:guzzle:connect_timeout' => ['type' => 'integer', 'example' => 5],
+                        'aegisone:client_features:allocations:enabled' => ['type' => 'boolean', 'example' => false],
+                        'aegisone:client_features:allocations:range_start' => ['type' => 'integer', 'nullable' => true, 'example' => null],
+                        'aegisone:client_features:allocations:range_end' => ['type' => 'integer', 'nullable' => true, 'example' => null],
                     ],
                 ],
                 'meta' => [
@@ -2479,8 +2479,8 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
                 'latest' => ['type' => 'string', 'example' => '1.0.0'],
                 'is_latest' => ['type' => 'boolean', 'example' => true],
                 'daemon' => ['type' => 'string', 'example' => '1.0.0'],
-                'discord' => ['type' => 'string', 'example' => 'https://pterodactyl.io/discord'],
-                'donations' => ['type' => 'string', 'example' => 'https://github.com/sponsors/pterodactyl'],
+                'discord' => ['type' => 'string', 'example' => 'https://aegisone.io/discord'],
+                'donations' => ['type' => 'string', 'example' => 'https://github.com/sponsors/aegisone'],
             ],
         ];
     }

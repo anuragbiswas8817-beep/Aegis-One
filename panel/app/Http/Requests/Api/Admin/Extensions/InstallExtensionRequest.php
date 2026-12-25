@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Extensions;
+namespace AegisOne\Http\Requests\Api\Admin\Extensions;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
 use UnexpectedValueException;
 
 class InstallExtensionRequest extends AdminApiRequest

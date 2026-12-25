@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace AegisOne\Actions\Servers;
 
-use Pterodactyl\Contracts\Servers\UpdatesServerDockerImage;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Servers\UpdatesServerDockerImage;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Server;
 
 final readonly class UpdateServerDockerImage implements UpdatesServerDockerImage
 {

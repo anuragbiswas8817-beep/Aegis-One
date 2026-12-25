@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs;
+namespace AegisOne\Actions\Eggs;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Eggs\CreatesEggs;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Rules\DockerImageList;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use AegisOne\Contracts\Eggs\CreatesEggs;
+use AegisOne\Models\Egg;
+use AegisOne\Rules\DockerImageList;
+use AegisOne\Services\Extensions\ExtensionFields;
+use AegisOne\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class CreateEgg implements CreatesEggs
 {
@@ -89,7 +89,7 @@ final readonly class CreateEgg implements CreatesEggs
                 'docker_images' => self::dockerImages(Arr::string($validated, 'docker_images')),
                 'force_outgoing_ip' => $validated['force_outgoing_ip'] ?? false,
                 'features' => $validated['features'] ?? [],
-                'author' => Config::string('pterodactyl.service.author'),
+                'author' => Config::string('aegisone.service.author'),
             ]);
             $this->extensions->save($egg, $extensions);
 

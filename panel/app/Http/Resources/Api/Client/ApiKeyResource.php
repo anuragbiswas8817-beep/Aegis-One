@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Client;
+namespace AegisOne\Http\Resources\Api\Client;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Models\ApiKey;
+use AegisOne\Extensions\Scribe\Attributes\ResponseField;
+use AegisOne\Models\ApiKey;
 
 /**
  * @extends ClientResource<ApiKey>

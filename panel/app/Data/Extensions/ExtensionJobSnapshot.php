@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Data\Extensions;
+namespace AegisOne\Data\Extensions;
 
 final readonly class ExtensionJobSnapshot
 {

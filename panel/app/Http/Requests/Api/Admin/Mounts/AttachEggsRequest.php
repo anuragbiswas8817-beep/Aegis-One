@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Mounts;
+namespace AegisOne\Http\Requests\Api\Admin\Mounts;
 
 use Closure;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Actions\Mounts\AttachEggsToMount;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Validation\Concerns\ValidatesArrayExistence;
+use AegisOne\Actions\Mounts\AttachEggsToMount;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Models\Egg;
+use AegisOne\Validation\Concerns\ValidatesArrayExistence;
 
 class AttachEggsRequest extends AdminApiRequest
 {

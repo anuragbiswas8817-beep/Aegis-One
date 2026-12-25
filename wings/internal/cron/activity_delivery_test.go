@@ -18,12 +18,12 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/internal/database"
-	"github.com/pterodactyl/wings/internal/models"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/internal/database"
+	"github.com/aegisone/wings/internal/models"
+	"github.com/aegisone/wings/remote"
+	"github.com/aegisone/wings/server"
+	"github.com/aegisone/wings/system"
 )
 
 const (

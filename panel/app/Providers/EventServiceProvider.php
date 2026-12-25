@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Providers;
+namespace AegisOne\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
-use Pterodactyl\Events\Server\Installed as ServerInstalledEvent;
-use Pterodactyl\Listeners\AuthenticationListener;
-use Pterodactyl\Listeners\RevocationListener;
-use Pterodactyl\Listeners\TwoFactorListener;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Notifications\ServerInstalled as ServerInstalledNotification;
-use Pterodactyl\Observers\ServerObserver;
-use Pterodactyl\Observers\SubuserObserver;
-use Pterodactyl\Observers\UserObserver;
+use AegisOne\Events\Server\Installed as ServerInstalledEvent;
+use AegisOne\Listeners\AuthenticationListener;
+use AegisOne\Listeners\RevocationListener;
+use AegisOne\Listeners\TwoFactorListener;
+use AegisOne\Models\Server;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
+use AegisOne\Notifications\ServerInstalled as ServerInstalledNotification;
+use AegisOne\Observers\ServerObserver;
+use AegisOne\Observers\SubuserObserver;
+use AegisOne\Observers\UserObserver;
 
 class EventServiceProvider extends ServiceProvider
 {

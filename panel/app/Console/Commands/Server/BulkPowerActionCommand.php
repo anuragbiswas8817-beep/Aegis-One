@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Server;
+namespace AegisOne\Console\Commands\Server;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
@@ -10,9 +10,9 @@ use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\Factory as ValidatorFactory;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Server;
 
 #[Description('Perform bulk power management on large groupings of servers or nodes at once.')]
 #[Signature('p:server:bulk-power

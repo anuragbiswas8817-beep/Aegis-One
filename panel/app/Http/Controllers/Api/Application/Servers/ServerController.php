@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application\Servers;
+namespace AegisOne\Http\Controllers\Api\Application\Servers;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -13,21 +13,21 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Servers\CreatesServers;
-use Pterodactyl\Contracts\Servers\DeletesServers;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Service\Deployment\NoViableAllocationException;
-use Pterodactyl\Exceptions\Service\Deployment\NoViableNodeException;
-use Pterodactyl\Extensions\Scribe\Attributes\ExtensionFieldsParam;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
-use Pterodactyl\Http\Requests\Api\Application\Servers\GetServerRequest;
-use Pterodactyl\Http\Requests\Api\Application\Servers\GetServersRequest;
-use Pterodactyl\Http\Requests\Api\Application\Servers\ServerWriteRequest;
-use Pterodactyl\Http\Requests\Api\Application\Servers\StoreServerRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Application\ServerResource;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Servers\CreatesServers;
+use AegisOne\Contracts\Servers\DeletesServers;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Exceptions\Service\Deployment\NoViableAllocationException;
+use AegisOne\Exceptions\Service\Deployment\NoViableNodeException;
+use AegisOne\Extensions\Scribe\Attributes\ExtensionFieldsParam;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Controllers\Api\Application\ApplicationApiController;
+use AegisOne\Http\Requests\Api\Application\Servers\GetServerRequest;
+use AegisOne\Http\Requests\Api\Application\Servers\GetServersRequest;
+use AegisOne\Http\Requests\Api\Application\Servers\ServerWriteRequest;
+use AegisOne\Http\Requests\Api\Application\Servers\StoreServerRequest;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Application\ServerResource;
+use AegisOne\Models\Server;
 use Spatie\QueryBuilder\QueryBuilder;
 use Throwable;
 
@@ -54,7 +54,7 @@ class ServerController extends ApplicationApiController
     #[QueryParam('filter[uuidShort]', 'string', 'Filter servers by short UUID identifier.', required: false, example: '4fcb1f44')]
     #[QueryParam('filter[name]', 'string', 'Filter servers by name.', required: false, example: 'Minecraft Server')]
     #[QueryParam('filter[description]', 'string', 'Filter servers by description.', required: false, example: 'Production')]
-    #[QueryParam('filter[image]', 'string', 'Filter servers by Docker image.', required: false, example: 'ghcr.io/pterodactyl/yolks:java_23')]
+    #[QueryParam('filter[image]', 'string', 'Filter servers by Docker image.', required: false, example: 'ghcr.io/aegisone/yolks:java_23')]
     #[QueryParam('filter[external_id]', 'string', 'Filter servers by external identifier.', required: false, example: 'billing-server-42')]
     #[QueryParam('search', 'string', 'Search term accepted by the list request. Must not exceed 100 characters.', required: false, example: 'minecraft')]
     #[QueryParam('sort', 'string', 'Sort servers by id or uuid. Prefix with "-" for descending order.', required: false, example: '-id', enum: ['id', '-id', 'uuid', '-uuid'])]

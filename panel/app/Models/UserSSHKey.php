@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace AegisOne\Models;
 
 use Carbon\CarbonImmutable;
 use Database\Factories\UserSSHKeyFactory;

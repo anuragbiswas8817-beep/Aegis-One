@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\ThemeDocumentTest;
+namespace AegisOne\Tests\Pest\Integration\Http\ThemeDocumentTest;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Testing\TestResponse;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Themes\ThemeRepository;
-use Pterodactyl\Services\Themes\ThemeResolver;
-use Pterodactyl\Tests\Integration\Http\HttpTestCase;
+use AegisOne\Models\Extension;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Themes\ThemeRepository;
+use AegisOne\Services\Themes\ThemeResolver;
+use AegisOne\Tests\Integration\Http\HttpTestCase;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(HttpTestCase::class);
 
@@ -51,7 +51,7 @@ function installTheme(string $id, array $theme = []): void
         File::put($directory.'/dist/theme.css', ':root{}');
         Extension::query()->create(['identifier' => $id, 'version' => '1.0.0', 'enabled' => true]);
         $this->app->make(ExtensionRepository::class)->flushDiscovery();
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 function aurora(): void

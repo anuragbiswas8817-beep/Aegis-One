@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Tags\TagControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Tags\TagControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Node;
+use AegisOne\Models\Tag;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 test('tag crud', function () {

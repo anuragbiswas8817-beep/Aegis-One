@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\ArchTest;
+namespace AegisOne\Tests\Pest\Unit\ArchTest;
 
 use Illuminate\Auth\AuthManager;
 use Illuminate\Console\Command;
@@ -32,14 +32,14 @@ use PhpParser\Node\Expr\Variable;
 use PhpParser\Node\Identifier;
 use PhpParser\NodeFinder;
 use PhpParser\ParserFactory;
-use Pterodactyl\Exceptions\ApiErrorResponse;
-use Pterodactyl\Extensions\ExtensionProvider;
-use Pterodactyl\Http\Requests\Api\Remote\RemoteRequestNode;
-use Pterodactyl\Http\Resources\Api\Admin\UserResource as AdminUserResource;
-use Pterodactyl\Http\Resources\Api\Client\UserResource as ClientUserResource;
-use Pterodactyl\Http\Resources\Api\Concerns\FormatsActivityLogs;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Tags\TagBackfiller;
+use AegisOne\Exceptions\ApiErrorResponse;
+use AegisOne\Extensions\ExtensionProvider;
+use AegisOne\Http\Requests\Api\Remote\RemoteRequestNode;
+use AegisOne\Http\Resources\Api\Admin\UserResource as AdminUserResource;
+use AegisOne\Http\Resources\Api\Client\UserResource as ClientUserResource;
+use AegisOne\Http\Resources\Api\Concerns\FormatsActivityLogs;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Tags\TagBackfiller;
 use ReflectionClass;
 use ReflectionMethod;
 use Throwable;
@@ -56,23 +56,23 @@ arch()->preset()->security()->ignoring([
 ]);
 
 arch('strict types and comparisons everywhere')
-    ->expect('Pterodactyl')
+    ->expect('AegisOne')
     ->toUseStrictTypes()
     ->toUseStrictEquality();
 
 arch('no sleeping, debugging, or environment reads outside config')
     ->expect(['sleep', 'usleep', 'dd', 'ddd', 'dump', 'ray', 'exit', 'env'])
     ->not->toBeUsed()
-    ->ignoring('Pterodactyl\Tests');
+    ->ignoring('AegisOne\Tests');
 
 // One rule per namespace: Pest silently passes multi-target expect([...]) here.
 foreach ([
-    'Pterodactyl\Actions' => [],
-    'Pterodactyl\Console' => [],
-    'Pterodactyl\Http' => [],
+    'AegisOne\Actions' => [],
+    'AegisOne\Console' => [],
+    'AegisOne\Http' => [],
     // Deliberate seams: the tags migration hands the backfiller the connection it
     // runs on, and the extension repository resolves during provider boot.
-    'Pterodactyl\Services' => [TagBackfiller::class, ExtensionRepository::class],
+    'AegisOne\Services' => [TagBackfiller::class, ExtensionRepository::class],
 ] as $namespace => $seams) {
     arch("{$namespace} uses facades for framework services")
         ->expect($namespace)
@@ -91,128 +91,128 @@ foreach ([
 }
 
 arch('controllers')
-    ->expect('Pterodactyl\Http\Controllers')
+    ->expect('AegisOne\Http\Controllers')
     ->classes()
     ->toHaveSuffix('Controller');
 
 arch('only controllers are named Controller')
-    ->expect('Pterodactyl')
+    ->expect('AegisOne')
     ->not->toHaveSuffix('Controller')
-    ->ignoring('Pterodactyl\Http\Controllers');
+    ->ignoring('AegisOne\Http\Controllers');
 
 arch('form requests are named Request')
-    ->expect('Pterodactyl\Http\Requests')
+    ->expect('AegisOne\Http\Requests')
     ->classes()
     ->toHaveSuffix('Request')
     ->ignoring(RemoteRequestNode::class);
 
 arch('form requests extend FormRequest')
-    ->expect('Pterodactyl\Http\Requests')
+    ->expect('AegisOne\Http\Requests')
     ->classes()
     ->toExtend(FormRequest::class)
     ->ignoring(RemoteRequestNode::class);
 
 arch('form requests declare rules')
-    ->expect('Pterodactyl\Http\Requests')
+    ->expect('AegisOne\Http\Requests')
     ->classes()
     ->toHaveMethod('rules')
     ->ignoring(RemoteRequestNode::class);
 
 arch('form requests live in Http\Requests')
-    ->expect('Pterodactyl')
+    ->expect('AegisOne')
     ->not->toExtend(FormRequest::class)
-    ->ignoring('Pterodactyl\Http\Requests');
+    ->ignoring('AegisOne\Http\Requests');
 
 arch('middleware')
-    ->expect('Pterodactyl\Http\Middleware')
+    ->expect('AegisOne\Http\Middleware')
     ->classes()
     ->toHaveMethod('handle');
 
 arch('models')
-    ->expect('Pterodactyl\Models')
+    ->expect('AegisOne\Models')
     ->classes()
     ->toExtend(Model::class)
     ->ignoring([
-        'Pterodactyl\Models\Attributes',
-        'Pterodactyl\Models\Builders',
-        'Pterodactyl\Models\Filters',
-        'Pterodactyl\Models\Objects',
-        'Pterodactyl\Models\Traits',
+        'AegisOne\Models\Attributes',
+        'AegisOne\Models\Builders',
+        'AegisOne\Models\Filters',
+        'AegisOne\Models\Objects',
+        'AegisOne\Models\Traits',
     ]);
 
 arch('models live in Models')
-    ->expect('Pterodactyl')
+    ->expect('AegisOne')
     ->not->toExtend(Model::class)
-    ->ignoring('Pterodactyl\Models');
+    ->ignoring('AegisOne\Models');
 
 arch('exceptions')
-    ->expect('Pterodactyl\Exceptions')
+    ->expect('AegisOne\Exceptions')
     ->classes()
     ->toImplement(Throwable::class)
     ->ignoring(ApiErrorResponse::class);
 
 arch('exceptions live in Exceptions')
-    ->expect('Pterodactyl')
+    ->expect('AegisOne')
     ->not->toImplement(Throwable::class)
-    ->ignoring('Pterodactyl\Exceptions');
+    ->ignoring('AegisOne\Exceptions');
 
 arch('console commands')
-    ->expect('Pterodactyl\Console\Commands')
+    ->expect('AegisOne\Console\Commands')
     ->classes()
     ->toHaveSuffix('Command')
     ->toExtend(Command::class)
     ->toHaveMethod('handle');
 
 arch('commands live in Console\Commands')
-    ->expect('Pterodactyl')
+    ->expect('AegisOne')
     ->not->toExtend(Command::class)
-    ->ignoring('Pterodactyl\Console\Commands');
+    ->ignoring('AegisOne\Console\Commands');
 
 arch('jobs')
-    ->expect('Pterodactyl\Jobs')
+    ->expect('AegisOne\Jobs')
     ->classes()
     ->toImplement(ShouldQueue::class)
     ->toHaveMethod('handle');
 
 arch('notifications')
-    ->expect('Pterodactyl\Notifications')
+    ->expect('AegisOne\Notifications')
     ->classes()
     ->toExtend(Notification::class);
 
 arch('notifications live in Notifications')
-    ->expect('Pterodactyl')
+    ->expect('AegisOne')
     ->not->toExtend(Notification::class)
-    ->ignoring('Pterodactyl\Notifications');
+    ->ignoring('AegisOne\Notifications');
 
 arch('service providers')
-    ->expect('Pterodactyl\Providers')
+    ->expect('AegisOne\Providers')
     ->classes()
     ->toHaveSuffix('ServiceProvider')
     ->toExtend(ServiceProvider::class);
 
 // ExtensionProvider is the base class every extension's own provider extends.
 arch('service providers live in Providers')
-    ->expect('Pterodactyl')
+    ->expect('AegisOne')
     ->not->toExtend(ServiceProvider::class)
-    ->ignoring(['Pterodactyl\Providers', ExtensionProvider::class]);
+    ->ignoring(['AegisOne\Providers', ExtensionProvider::class]);
 
 arch('policies')
-    ->expect('Pterodactyl\Policies')
+    ->expect('AegisOne\Policies')
     ->classes()
     ->toHaveSuffix('Policy');
 
 arch('enums and traits')
-    ->expect('Pterodactyl\Enum')
+    ->expect('AegisOne\Enum')
     ->toBeEnums();
 
 arch('traits')
-    ->expect('Pterodactyl\Traits')
+    ->expect('AegisOne\Traits')
     ->toBeTraits();
 
 // Dropping missing values would also turn arrays with numeric keys into lists, so Laravel's
 // conditional attributes are off limits in API resources.
 arch('api resources never drop missing values')
-    ->expect('Pterodactyl\Http\Resources\Api')
+    ->expect('AegisOne\Http\Resources\Api')
     ->not->toUse([MissingValue::class, MergeValue::class, PotentiallyMissing::class]);
 
 test('api resources never use laravel conditional attributes or response wrapping', function (): void {

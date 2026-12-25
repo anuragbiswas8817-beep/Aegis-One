@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Allocations;
+namespace AegisOne\Http\Requests\Api\Application\Allocations;
 
-use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use AegisOne\Http\Requests\Api\Application\ApplicationApiRequest;
+use AegisOne\Services\Acl\Api\AdminAcl;
 
 class DeleteAllocationRequest extends ApplicationApiRequest
 {

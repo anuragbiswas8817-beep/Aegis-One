@@ -5,9 +5,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/pterodactyl/wings/internal/database"
-	"github.com/pterodactyl/wings/internal/models"
-	"github.com/pterodactyl/wings/server"
+	"github.com/aegisone/wings/internal/database"
+	"github.com/aegisone/wings/internal/models"
+	"github.com/aegisone/wings/server"
 )
 
 const maxDedupEntries = 4096

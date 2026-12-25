@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Activity\ActivityControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Activity\ActivityControllerTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 

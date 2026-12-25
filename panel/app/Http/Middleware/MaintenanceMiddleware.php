@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware;
+namespace AegisOne\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
 use InvalidArgumentException;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
 use Symfony\Component\HttpFoundation\Response;
 
 class MaintenanceMiddleware

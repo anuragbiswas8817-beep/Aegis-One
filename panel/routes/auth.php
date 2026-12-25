@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
-use Pterodactyl\Http\Controllers\Auth\ForgotPasswordController;
-use Pterodactyl\Http\Controllers\Auth\LoginCheckpointController;
-use Pterodactyl\Http\Controllers\Auth\LoginController;
-use Pterodactyl\Http\Controllers\Auth\ResetPasswordController;
+use AegisOne\Http\Controllers\Auth\ForgotPasswordController;
+use AegisOne\Http\Controllers\Auth\LoginCheckpointController;
+use AegisOne\Http\Controllers\Auth\LoginController;
+use AegisOne\Http\Controllers\Auth\ResetPasswordController;
 
 /*
 |--------------------------------------------------------------------------

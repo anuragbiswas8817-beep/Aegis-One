@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Databases;
+namespace AegisOne\Actions\Databases;
 
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Pterodactyl\Contracts\Databases\CreatesDatabases;
-use Pterodactyl\Exceptions\Repository\DuplicateDatabaseNameException;
-use Pterodactyl\Exceptions\Service\Database\DatabaseClientFeatureNotEnabledException;
-use Pterodactyl\Exceptions\Service\Database\TooManyDatabasesException;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Helpers\Utilities;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
+use AegisOne\Contracts\Databases\CreatesDatabases;
+use AegisOne\Exceptions\Repository\DuplicateDatabaseNameException;
+use AegisOne\Exceptions\Service\Database\DatabaseClientFeatureNotEnabledException;
+use AegisOne\Exceptions\Service\Database\TooManyDatabasesException;
+use AegisOne\Extensions\DynamicDatabaseConnection;
+use AegisOne\Facades\Activity;
+use AegisOne\Helpers\Utilities;
+use AegisOne\Models\Database;
+use AegisOne\Models\Server;
+use AegisOne\Services\Databases\DatabaseHostGateway;
 use Throwable;
 
 final class CreateDatabase implements CreatesDatabases
@@ -30,7 +30,7 @@ final class CreateDatabase implements CreatesDatabases
      */
     public const array REMOTE = ['required', 'string', 'regex:/^[\w\-\/.%:]+$/'];
 
-    /** @see \Pterodactyl\Support\DatabaseName::generateUnique() */
+    /** @see \AegisOne\Support\DatabaseName::generateUnique() */
     private const string MATCH_NAME_REGEX = '/^(s[\d]+_)(.*)$/';
 
     private bool $validateDatabaseLimit = true;
@@ -65,7 +65,7 @@ final class CreateDatabase implements CreatesDatabases
 
     public function create(Server $server, array $input): Database
     {
-        throw_unless(config('pterodactyl.client_features.databases.enabled'), DatabaseClientFeatureNotEnabledException::class);
+        throw_unless(config('aegisone.client_features.databases.enabled'), DatabaseClientFeatureNotEnabledException::class);
 
         if ($this->validateDatabaseLimit) {
             throw_if(($server->database_limit) !== null && $server->databases()->count() >= $server->database_limit, TooManyDatabasesException::class);

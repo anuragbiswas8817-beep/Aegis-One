@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Providers;
+namespace AegisOne\Providers;
 
 use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\ServiceProvider;
-use Pterodactyl\Models\User;
+use AegisOne\Models\User;
 
 class BroadcastServiceProvider extends ServiceProvider
 {

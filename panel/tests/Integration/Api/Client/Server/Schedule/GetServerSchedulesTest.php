@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Schedule\GetServerSchedulesTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\Schedule\GetServerSchedulesTest;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Task;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 /**

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Service;
+namespace AegisOne\Exceptions\Service;
 
-use Pterodactyl\Exceptions\DisplayException;
+use AegisOne\Exceptions\DisplayException;
 
 /**
  * Exception thrown when something goes over a defined limit, such as allocated

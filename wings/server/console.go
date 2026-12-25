@@ -5,8 +5,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/system"
 )
 
 // appName is a local cache variable to avoid having to make expensive copies of

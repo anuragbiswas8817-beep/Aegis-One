@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Databases;
+namespace AegisOne\Contracts\Databases;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Service\Database\DatabaseClientFeatureNotEnabledException;
-use Pterodactyl\Exceptions\Service\Database\NoSuitableDatabaseHostException;
-use Pterodactyl\Exceptions\Service\Database\TooManyDatabasesException;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\Server;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Exceptions\Service\Database\DatabaseClientFeatureNotEnabledException;
+use AegisOne\Exceptions\Service\Database\NoSuitableDatabaseHostException;
+use AegisOne\Exceptions\Service\Database\TooManyDatabasesException;
+use AegisOne\Models\Database;
+use AegisOne\Models\Server;
 use Throwable;
 
 interface DeploysServerDatabases

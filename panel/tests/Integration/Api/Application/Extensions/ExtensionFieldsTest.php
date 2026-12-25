@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\Extensions\ExtensionFieldsTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Application\Extensions\ExtensionFieldsTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Extensions\Attributes\ApplicationApi;
-use Pterodactyl\Extensions\Fields;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionFieldRegistry;
-use Pterodactyl\Services\Extensions\ExtensionRegistration;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use AegisOne\Extensions\Attributes\ApplicationApi;
+use AegisOne\Extensions\Fields;
+use AegisOne\Models\Extension;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionFieldRegistry;
+use AegisOne\Services\Extensions\ExtensionRegistration;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
 
 uses(ApplicationApiIntegrationTestCase::class);
 

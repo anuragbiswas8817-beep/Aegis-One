@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace AegisOne\Services\Extensions;
 
 use Closure;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use InvalidArgumentException;
-use Pterodactyl\Rules\ValidExtensionSettingColor;
-use Pterodactyl\Rules\ValidExtensionSettingType;
+use AegisOne\Rules\ValidExtensionSettingColor;
+use AegisOne\Rules\ValidExtensionSettingType;
 
 class ExtensionSettingDefinition
 {

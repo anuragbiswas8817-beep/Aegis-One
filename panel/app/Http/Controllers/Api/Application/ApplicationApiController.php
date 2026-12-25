@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application;
+namespace AegisOne\Http\Controllers\Api\Application;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Http\Controllers\Controller;
+use AegisOne\Http\Controllers\Controller;
 
 abstract class ApplicationApiController extends Controller
 {

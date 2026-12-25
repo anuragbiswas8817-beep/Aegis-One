@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers;
+namespace AegisOne\Http\Requests\Api\Client\Servers;
 
-use Pterodactyl\Contracts\Http\ClientPermissionsRequest;
-use Pterodactyl\Contracts\Servers\ReadsServerLogs;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Contracts\Http\ClientPermissionsRequest;
+use AegisOne\Contracts\Servers\ReadsServerLogs;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
 
 class GetServerLogsRequest extends ClientApiRequest implements ClientPermissionsRequest
 {

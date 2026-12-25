@@ -68,5 +68,5 @@ jobs:
           no-cache: true
           push: true
           tags: |
-            ghcr.io/pterodactyl/panel:latest
-            ghcr.io/pterodactyl/panel:${{ steps.release.outputs.tag }}
+            ghcr.io/aegisone/panel:latest
+            ghcr.io/aegisone/panel:${{ steps.release.outputs.tag }}

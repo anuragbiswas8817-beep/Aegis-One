@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Helpers;
+namespace AegisOne\Services\Helpers;
 
 use Carbon\CarbonImmutable;
 use Exception;
 use GuzzleHttp\Client;
 use Illuminate\Contracts\Cache\Repository as CacheRepository;
-use Pterodactyl\Exceptions\Service\Helper\CdnVersionFetchingException;
+use AegisOne\Exceptions\Service\Helper\CdnVersionFetchingException;
 
 class SoftwareVersionService
 {
-    public const string VERSION_CACHE_KEY = 'pterodactyl:versioning_data';
+    public const string VERSION_CACHE_KEY = 'aegisone:versioning_data';
 
     /** @var SoftwareVersionData|null */
     private ?array $result = null;
@@ -46,7 +46,7 @@ class SoftwareVersionService
      */
     public function getDiscord(): string
     {
-        return $this->versionData()['discord'] ?? 'https://pterodactyl.io/discord';
+        return $this->versionData()['discord'] ?? 'https://aegisone.io/discord';
     }
 
     /**
@@ -87,9 +87,9 @@ class SoftwareVersionService
      */
     protected function cacheVersionData(): array
     {
-        $cached = $this->cache->remember(self::VERSION_CACHE_KEY, CarbonImmutable::now()->addMinutes(config()->integer('pterodactyl.cdn.cache_time', 60)), function (): array {
+        $cached = $this->cache->remember(self::VERSION_CACHE_KEY, CarbonImmutable::now()->addMinutes(config()->integer('aegisone.cdn.cache_time', 60)), function (): array {
             try {
-                $response = $this->client->request('GET', config()->string('pterodactyl.cdn.url'), ['timeout' => 5, 'connect_timeout' => 2]);
+                $response = $this->client->request('GET', config()->string('aegisone.cdn.url'), ['timeout' => 5, 'connect_timeout' => 2]);
 
                 if ($response->getStatusCode() === 200) {
                     $data = json_decode($response->getBody()->__toString(), true, flags: JSON_THROW_ON_ERROR);

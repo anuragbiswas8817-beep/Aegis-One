@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Integration\Api\Fixtures;
+namespace AegisOne\Tests\Integration\Api\Fixtures;
 
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
@@ -20,35 +20,35 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Assert;
-use Pterodactyl\Contracts\Eggs\ExportsEggs;
-use Pterodactyl\Contracts\Extensions\HashidsInterface;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Facades\Hashids;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerTransfer;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Models\User;
-use Pterodactyl\Models\UserSSHKey;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Services\Eggs\EggCatalogService;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
-use Pterodactyl\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Contracts\Eggs\ExportsEggs;
+use AegisOne\Contracts\Extensions\HashidsInterface;
+use AegisOne\Extensions\DynamicDatabaseConnection;
+use AegisOne\Facades\Hashids;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\ApiKey;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Database;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
+use AegisOne\Models\Location;
+use AegisOne\Models\Mount;
+use AegisOne\Models\Node;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Server;
+use AegisOne\Models\ServerTransfer;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\Tag;
+use AegisOne\Models\Task;
+use AegisOne\Models\User;
+use AegisOne\Models\UserSSHKey;
+use AegisOne\Services\Acl\Api\AdminAcl;
+use AegisOne\Services\Databases\DatabaseHostGateway;
+use AegisOne\Services\Eggs\EggCatalogService;
+use AegisOne\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use AegisOne\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
+use AegisOne\Tests\TestCase;
 use Ramsey\Uuid\Generator\RandomGeneratorInterface;
 use Ramsey\Uuid\Uuid;
 use Ramsey\Uuid\UuidFactory;
@@ -291,14 +291,14 @@ final class ApiFixtureWorld
             'http.rate_limit.client' => 10000,
             'http.rate_limit.application' => 10000,
             'http.rate_limit.admin' => 10000,
-            'pterodactyl.features.new_server_identifiers' => false,
-            'pterodactyl.service.author' => 'eggs@example.test',
-            'pterodactyl.client_features.databases.enabled' => true,
-            'pterodactyl.client_features.databases.allow_random' => true,
-            'pterodactyl.client_features.allocations.enabled' => true,
-            'pterodactyl.client_features.allocations.range_start' => 25560,
-            'pterodactyl.client_features.allocations.range_end' => 25580,
-            'pterodactyl.client_features.schedules.per_schedule_task_limit' => 10,
+            'aegisone.features.new_server_identifiers' => false,
+            'aegisone.service.author' => 'eggs@example.test',
+            'aegisone.client_features.databases.enabled' => true,
+            'aegisone.client_features.databases.allow_random' => true,
+            'aegisone.client_features.allocations.enabled' => true,
+            'aegisone.client_features.allocations.range_start' => 25560,
+            'aegisone.client_features.allocations.range_end' => 25580,
+            'aegisone.client_features.schedules.per_schedule_task_limit' => 10,
             'database.connections.dynamic' => config('database.connections.mysql'),
         ]);
 
@@ -378,7 +378,7 @@ final class ApiFixtureWorld
                 'name' => 'Paper',
                 'description' => 'A Minecraft server',
                 'category' => 'games',
-                'downloadUrl' => 'https://raw.githubusercontent.com/pterodactyl/game-eggs/main/paper.json',
+                'downloadUrl' => 'https://raw.githubusercontent.com/aegisone/game-eggs/main/paper.json',
             ]]);
         }
 
@@ -469,7 +469,7 @@ final class ApiFixtureWorld
             'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 8192, 'memory_overallocate' => 0, 'disk' => 102400,
             'disk_overallocate' => -1, 'upload_size' => 100, 'daemon_token_id' => 'alphatokenid0001',
             'daemon_token' => Crypt::encrypt(str_repeat('a', Node::DAEMON_TOKEN_LENGTH)), 'daemonListen' => 8080, 'daemonSFTP' => 2022,
-            'daemonBase' => '/var/lib/pterodactyl/volumes', ...$stamps,
+            'daemonBase' => '/var/lib/aegisone/volumes', ...$stamps,
         ]);
         Node::factory()->create([
             'id' => 2, 'uuid' => 'd0de0002-0000-4000-8000-000000000002', 'public' => false, 'name' => 'node-beta',
@@ -495,7 +495,7 @@ final class ApiFixtureWorld
             Allocation::factory()->create(['id' => $id, 'node_id' => $node, 'ip' => $ip, 'ip_alias' => $alias, 'port' => $port, 'server_id' => null, 'notes' => $notes, ...$stamps]);
         }
 
-        DatabaseHost::factory()->create(['id' => 1, 'name' => 'primary-db', 'host' => '10.0.0.5', 'port' => 3306, 'username' => 'pterodactyl', 'max_databases' => 10, 'node_id' => 1, ...$stamps]);
+        DatabaseHost::factory()->create(['id' => 1, 'name' => 'primary-db', 'host' => '10.0.0.5', 'port' => 3306, 'username' => 'aegisone', 'max_databases' => 10, 'node_id' => 1, ...$stamps]);
         DatabaseHost::factory()->create(['id' => 2, 'name' => 'empty-host', 'host' => 'db2.example.test', 'port' => 3307, 'username' => 'admin', 'max_databases' => null, 'node_id' => null, ...$stamps]);
 
         Tag::factory()->create(['id' => 1, 'name' => 'stored minecraft name', 'slug' => 'minecraft', 'color' => null, 'legacy_nest_id' => 1, ...$stamps]);
@@ -516,7 +516,7 @@ final class ApiFixtureWorld
             'name' => 'Paper',
             'description' => 'High performance Minecraft server.',
             'features' => ['eula', 'java_version'],
-            'docker_images' => ['Java 21' => 'ghcr.io/pterodactyl/yolks:java_21', 'Java 17' => 'ghcr.io/pterodactyl/yolks:java_17'],
+            'docker_images' => ['Java 21' => 'ghcr.io/aegisone/yolks:java_21', 'Java 17' => 'ghcr.io/aegisone/yolks:java_17'],
             'file_denylist' => [],
             'update_url' => null,
             'config_files' => '{"server.properties":{"parser":"properties","find":{"server-ip":"0.0.0.0","server-port":"{{server.build.default.port}}"}}}',
@@ -525,7 +525,7 @@ final class ApiFixtureWorld
             'config_stop' => 'stop',
             'config_from' => null,
             'startup' => 'java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}',
-            'script_container' => 'ghcr.io/pterodactyl/installers:alpine',
+            'script_container' => 'ghcr.io/aegisone/installers:alpine',
             'copy_script_from' => null,
             'script_entry' => 'ash',
             'script_is_privileged' => true,
@@ -540,7 +540,7 @@ final class ApiFixtureWorld
             'name' => 'Paper Child',
             'description' => null,
             'features' => null,
-            'docker_images' => ['Java 21' => 'ghcr.io/pterodactyl/yolks:java_21'],
+            'docker_images' => ['Java 21' => 'ghcr.io/aegisone/yolks:java_21'],
             'file_denylist' => ['*.secret', 'config/private.yml'],
             'update_url' => null,
             'config_files' => null,
@@ -616,7 +616,7 @@ final class ApiFixtureWorld
                 'name' => 'Survival', 'description' => 'Main survival world', 'status' => null, 'skip_scripts' => false,
                 'owner_id' => self::OWNER, 'memory' => 2048, 'swap' => 512, 'disk' => 10240, 'io' => 500, 'cpu' => 200,
                 'threads' => '0-3', 'oom_disabled' => true, 'allocation_id' => 1, 'egg_id' => 1,
-                'startup' => 'java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}', 'image' => 'ghcr.io/pterodactyl/yolks:java_21',
+                'startup' => 'java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}', 'image' => 'ghcr.io/aegisone/yolks:java_21',
                 'allocation_limit' => 5, 'database_limit' => 5, 'backup_limit' => 5, 'installed_at' => self::CREATED,
             ],
             [
@@ -624,7 +624,7 @@ final class ApiFixtureWorld
                 'name' => 'Creative', 'description' => '', 'status' => Server::STATUS_INSTALLING, 'skip_scripts' => true,
                 'owner_id' => self::OWNER, 'memory' => 1024, 'swap' => 0, 'disk' => 5120, 'io' => 500, 'cpu' => 0,
                 'threads' => null, 'oom_disabled' => false, 'allocation_id' => 3, 'egg_id' => 2,
-                'startup' => 'java -jar {{SERVER_JARFILE}}', 'image' => 'ghcr.io/pterodactyl/yolks:java_17',
+                'startup' => 'java -jar {{SERVER_JARFILE}}', 'image' => 'ghcr.io/aegisone/yolks:java_17',
                 'allocation_limit' => null, 'database_limit' => 0, 'backup_limit' => 0, 'installed_at' => null,
             ],
             [
@@ -632,7 +632,7 @@ final class ApiFixtureWorld
                 'name' => 'Admin Lab', 'description' => 'Testing ground', 'status' => null, 'skip_scripts' => false,
                 'owner_id' => self::ADMIN, 'memory' => 512, 'swap' => -1, 'disk' => 1024, 'io' => 10, 'cpu' => 50,
                 'threads' => null, 'oom_disabled' => true, 'allocation_id' => 8, 'egg_id' => 1,
-                'startup' => 'java -jar {{SERVER_JARFILE}}', 'image' => 'ghcr.io/pterodactyl/yolks:java_21',
+                'startup' => 'java -jar {{SERVER_JARFILE}}', 'image' => 'ghcr.io/aegisone/yolks:java_21',
                 'allocation_limit' => 1, 'database_limit' => 1, 'backup_limit' => 1, 'installed_at' => self::CREATED,
             ],
         ];

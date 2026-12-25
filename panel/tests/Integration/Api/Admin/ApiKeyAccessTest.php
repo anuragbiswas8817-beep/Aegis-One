@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\ApiKeyAccessTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\ApiKeyAccessTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Traits\Http\IntegrationJsonRequestAssertions;
+use AegisOne\Models\ApiKey;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Models\Tag;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Traits\Http\IntegrationJsonRequestAssertions;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class, IntegrationJsonRequestAssertions::class);
 test('an application key cannot use the admin API, whatever its permissions', function (array $permissions): void {
@@ -75,6 +75,6 @@ test('a root administrator session can still reach the extension install endpoin
  */
 function withKey(ApiKey $key): void
 {
-    pterodactylTestCase()->withHeader('Accept', 'application/vnd.pterodactyl.v1+json')
+    aegisoneTestCase()->withHeader('Accept', 'application/vnd.aegisone.v1+json')
         ->withHeader('Authorization', 'Bearer '.$key->identifier.decrypt($key->token));
 }

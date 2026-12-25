@@ -7,7 +7,7 @@ use Pest\Expectation;
 use Pest\Support\HigherOrderTapProxy;
 use PHPUnit\Framework\TestCase;
 
-function pterodactylTestCase(): TestCase
+function aegisoneTestCase(): TestCase
 {
     $test = test();
 

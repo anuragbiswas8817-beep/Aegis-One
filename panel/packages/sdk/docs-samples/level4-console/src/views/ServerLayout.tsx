@@ -1,4 +1,4 @@
-import { View, type ViewProps } from '@pterodactyl/sdk/theme';
+import { View, type ViewProps } from '@aegisone/sdk/theme';
 
 /** Classic's server layout, under a header with the server's name and its power controls. */
 export default function ServerLayout({ model, Default }: ViewProps<'layout.server'>) {

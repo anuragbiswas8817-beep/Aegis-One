@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Environment;
+namespace AegisOne\Console\Commands\Environment;
 
 use DateTimeZone;
 use Illuminate\Console\Attributes\Description;
@@ -10,8 +10,8 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Str;
-use Pterodactyl\Exceptions\PterodactylException;
-use Pterodactyl\Traits\Commands\EnvironmentWriterTrait;
+use AegisOne\Exceptions\AegisOneException;
+use AegisOne\Traits\Commands\EnvironmentWriterTrait;
 
 #[Description('Configure basic environment settings for the Panel.')]
 #[Signature('p:environment:setup
@@ -65,7 +65,7 @@ class AppSettingsCommand extends Command
     /**
      * Handle command execution.
      *
-     * @throws PterodactylException
+     * @throws AegisOneException
      */
     public function handle(): int
     {
@@ -76,7 +76,7 @@ class AppSettingsCommand extends Command
         $this->output->comment('Provide the email address that eggs exported by this Panel should be from. This should be a valid email address.');
         $this->variables['APP_SERVICE_AUTHOR'] = $this->answer(fn () => $this->option('author') ?? $this->ask(
             'Egg Author Email',
-            $this->configured('pterodactyl.service.author', 'unknown@unknown.com')
+            $this->configured('aegisone.service.author', 'unknown@unknown.com')
         ));
 
         if (! filter_var($this->variables['APP_SERVICE_AUTHOR'], FILTER_VALIDATE_EMAIL)) {
@@ -126,13 +126,13 @@ class AppSettingsCommand extends Command
             $this->variables['APP_ENVIRONMENT_ONLY'] = $this->confirm('Enable UI based settings editor?', true) ? 'false' : 'true';
         }
 
-        $this->output->comment('Please reference https://pterodactyl.io/docs/v2/panel/additional-configuration#telemetry for more detailed information regarding telemetry data and collection.');
+        $this->output->comment('Please reference https://aegisone.io/docs/v2/panel/additional-configuration#telemetry for more detailed information regarding telemetry data and collection.');
         if (($this->option('telemetry')) !== null) {
-            $this->variables['PTERODACTYL_TELEMETRY_ENABLED'] = $this->option('telemetry') === 'true' ? 'true' : 'false';
+            $this->variables['AEGISONE_TELEMETRY_ENABLED'] = $this->option('telemetry') === 'true' ? 'true' : 'false';
         } else {
-            $this->variables['PTERODACTYL_TELEMETRY_ENABLED'] = $this->confirm(
+            $this->variables['AEGISONE_TELEMETRY_ENABLED'] = $this->confirm(
                 'Enable sending anonymous telemetry data?',
-                config()->boolean('pterodactyl.telemetry.enabled', true)
+                config()->boolean('aegisone.telemetry.enabled', true)
             ) ? 'true' : 'false';
         }
 

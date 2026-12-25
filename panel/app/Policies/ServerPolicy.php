@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Policies;
+namespace AegisOne\Policies;
 
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
 
 class ServerPolicy
 {

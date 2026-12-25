@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/pterodactyl/wings/internal/progress"
+	"github.com/aegisone/wings/internal/progress"
 )
 
 const maxTransferResponseSize = 1 << 20

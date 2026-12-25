@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace AegisOne\Actions\Users;
 
 use Illuminate\Support\Facades\RateLimiter;
-use Pterodactyl\Contracts\Users\UpdatesUserEmails;
-use Pterodactyl\Contracts\Users\UpdatesUsers;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Users\UpdatesUserEmails;
+use AegisOne\Contracts\Users\UpdatesUsers;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\User;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
 final readonly class UpdateUserEmail implements UpdatesUserEmails

@@ -12,12 +12,12 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	ws "github.com/gorilla/websocket"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/router/tokens"
-	"github.com/pterodactyl/wings/router/websocket"
-	"github.com/pterodactyl/wings/server"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/environment"
+	"github.com/aegisone/wings/remote"
+	"github.com/aegisone/wings/router/tokens"
+	"github.com/aegisone/wings/router/websocket"
+	"github.com/aegisone/wings/server"
 )
 
 const websocketTestServerUuid = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Actions\Servers\ReadServerStateTest;
+namespace AegisOne\Tests\Pest\Unit\Actions\Servers\ReadServerStateTest;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Actions\Servers\ReadServerState;
-use Pterodactyl\Contracts\Servers\ReadsServerState;
-use Pterodactyl\Data\ServerState;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Actions\Servers\ReadServerState;
+use AegisOne\Contracts\Servers\ReadsServerState;
+use AegisOne\Data\ServerState;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Tests\Support\Fakes\FakeDaemonServer;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 

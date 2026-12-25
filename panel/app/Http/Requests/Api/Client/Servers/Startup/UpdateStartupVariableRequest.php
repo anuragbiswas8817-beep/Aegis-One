@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Startup;
+namespace AegisOne\Http\Requests\Api\Client\Servers\Startup;
 
 use Illuminate\Support\Str;
-use Pterodactyl\Contracts\Http\ClientPermissionsRequest;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Http\ClientPermissionsRequest;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Models\EggVariable;
+use AegisOne\Models\Server;
 
 class UpdateStartupVariableRequest extends ClientApiRequest implements ClientPermissionsRequest
 {

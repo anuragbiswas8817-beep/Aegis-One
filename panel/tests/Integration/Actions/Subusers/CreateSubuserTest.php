@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Subusers\CreateSubuserTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Subusers\CreateSubuserTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Subusers\CreatesSubusers;
-use Pterodactyl\Exceptions\Service\Subuser\ServerSubuserExistsException;
-use Pterodactyl\Exceptions\Service\Subuser\UserIsServerOwnerException;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Subusers\CreatesSubusers;
+use AegisOne\Exceptions\Service\Subuser\ServerSubuserExistsException;
+use AegisOne\Exceptions\Service\Subuser\UserIsServerOwnerException;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionPermissionRegistry;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

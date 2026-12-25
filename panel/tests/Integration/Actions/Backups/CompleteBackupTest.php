@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Backups\CompleteBackupTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Backups\CompleteBackupTest;
 
 use Aws\MockHandler;
 use Aws\Result;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Backups\CompletesBackups;
-use Pterodactyl\Extensions\Backups\BackupManager;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeBackupManager;
-use Pterodactyl\Tests\Support\Fakes\FakeS3Filesystem;
+use AegisOne\Contracts\Backups\CompletesBackups;
+use AegisOne\Extensions\Backups\BackupManager;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Server;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeBackupManager;
+use AegisOne\Tests\Support\Fakes\FakeS3Filesystem;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

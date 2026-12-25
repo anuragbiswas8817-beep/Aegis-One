@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Themes;
+namespace AegisOne\Services\Themes;
 
 /**
  * What one page renders with: the theme chain, its settings as tokens and `<html>`

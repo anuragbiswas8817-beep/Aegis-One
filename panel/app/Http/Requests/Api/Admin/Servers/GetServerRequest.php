@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Servers;
+namespace AegisOne\Http\Requests\Api\Admin\Servers;
 
-use Pterodactyl\Enum\Permissions;
+use AegisOne\Enum\Permissions;
 
 class GetServerRequest extends GetServersRequest
 {

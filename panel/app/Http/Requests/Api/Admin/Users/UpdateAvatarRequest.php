@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Users;
+namespace AegisOne\Http\Requests\Api\Admin\Users;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Actions\Users\ReplaceUserAvatar;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Actions\Users\ReplaceUserAvatar;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
 use UnexpectedValueException;
 
 class UpdateAvatarRequest extends AdminApiRequest

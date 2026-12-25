@@ -4,7 +4,7 @@ This file is a running track of new features and fixes to each version of the pa
 This project follows [Semantic Versioning](http://semver.org) guidelines.
 
 ## v2.0.0
-The first stable 2.0 release. To move a 1.x Panel to 2.0, follow [Upgrading From 1.x](https://docs.pterodactyl.io/v2/upgrading/upgrading-from-v1); `p:upgrade` does not upgrade a 1.x Panel to 2.0.
+The first stable 2.0 release. To move a 1.x Panel to 2.0, follow [Upgrading From 1.x](https://docs.aegisone.io/v2/upgrading/upgrading-from-v1); `p:upgrade` does not upgrade a 1.x Panel to 2.0.
 
 Extension SDK `2.0.0`, the first stable SDK. Within 2.x, additions to the extension contract are minor versions and removals major.
 
@@ -64,7 +64,7 @@ Extension SDK `2.0.0-beta.6`.
 * `ExtensionRepository::frontendPayload()` takes whether the viewer is authenticated; guests only receive settings marked `->public()`.
 * The client API server resource includes `egg_tags`.
 * Each extension builds Tailwind with its own prefix, declared as `ui.prefix` in the manifest (2-12 lowercase letters; `hw` gives `hw:flex`, `hw:lg:hidden` and theme variables under `--hw-*`). Tailwind variant names, theme namespaces and panel names are reserved, two enabled extensions cannot share a prefix, and `p:extension:doctor`, `p:extension:pack`, install and enable reject a build whose utilities or theme variables do not carry the declared prefix. `p:extension:make` derives a prefix from the id or takes `--prefix`.
-* `@pterodactyl/sdk/theme.css` points prefixed extension builds at the panel's live `--spacing` and font tokens; the panel imports the shared mapping from `packages/sdk/theme-tokens.css`.
+* `@aegisone/sdk/theme.css` points prefixed extension builds at the panel's live `--spacing` and font tokens; the panel imports the shared mapping from `packages/sdk/theme-tokens.css`.
 * Class names passed to core components resolve the prefixed utilities of every enabled extension against the panel utility they replace; `createExtensionTestHost` and `renderView` take the `prefix` to do the same.
 * The stock UI is the built-in `classic` theme, written on the public theme API. Every layout, page and block outside the admin area is a named view with an engine model, rendered through a chain of layers (classic, the active theme and its parents, then extension overrides) in which each layer can render the one below and a failing layer falls back to it.
 * Extensions override views with `views.override`, declaring each in the manifest's `ui.views`.
@@ -77,11 +77,11 @@ Extension SDK `2.0.0-beta.6`.
 * Adds `wrapAction`, `registerCommands`, `registerSchedule`, `registerHeadTags` and `registerRootRoutes` (with the manifest's `routes.root`) to extension providers.
 * `OperationCompleted` now also reports `delete`, `suspend`, `unsuspend` and `transfer`.
 * Adds public extension settings (`->frontend()->public()`) and the `color`, `textarea`, `multiselect`, `list` and `file` setting fields, with uploads served from `/extension-files/<id>/`.
-* Adds conditional extension screens (`ui.screens[].when` and a runtime `visible` predicate), live navigation badges, `NamedIcon` and `@pterodactyl/sdk/icons.json`.
+* Adds conditional extension screens (`ui.screens[].when` and a runtime `visible` predicate), live navigation badges, `NamedIcon` and `@aegisone/sdk/icons.json`.
 * Adds the `server.files.editor` and `server.files.manager` views, `useNavigationBlocker`, `serverResourcesQueryOptions`, `useServerResources`, `useSendServerPower` and `useSendServerCommand` to the SDK.
-* Adds themes: extensions with `"type": "theme"` that rebuild the panel stylesheet, skin the UI kit and override views through `defineTheme` (`@pterodactyl/sdk/theme`), with typed settings written as tokens and `<html>` attributes, dark and light schemes with a user switch, and child themes through `theme.extends`.
+* Adds themes: extensions with `"type": "theme"` that rebuild the panel stylesheet, skin the UI kit and override views through `defineTheme` (`@aegisone/sdk/theme`), with typed settings written as tokens and `<html>` attributes, dark and light schemes with a user switch, and child themes through `theme.extends`.
 * Adds the admin Themes page (activate, preview for me, settings), `p:theme:activate`, `p:theme:reset`, `p:theme:list`, safe mode (`?safe_mode=1`), and a fallback to classic when a theme fails to load.
-* Adds the theme toolchain: `p:extension:make --theme` (`--css-only` for a theme without JavaScript), `defineThemeConfig`, the `pterodactyl-theme` CLI (`list`, `eject`, `skins`), `renderView`, `renderWithTheme` and `preloadTheme` in `@pterodactyl/sdk/testing`, and the SDK's themes guide, `THEMES.md`.
+* Adds the theme toolchain: `p:extension:make --theme` (`--css-only` for a theme without JavaScript), `defineThemeConfig`, the `aegisone-theme` CLI (`list`, `eject`, `skins`), `renderView`, `renderWithTheme` and `preloadTheme` in `@aegisone/sdk/testing`, and the SDK's themes guide, `THEMES.md`.
 * `renderView` throws a `ViewLayerError` when a theme or extension layer fails or leaves out a slot classic renders for the same fixture, unless `strict` is false, and `renderView` mounts test components in slots with `slots`.
 * A theme or extension layer that leaves out a slot with components logs a browser console warning naming the layer, the slot and the extensions it hides.
 * `defineTheme` takes `setup`, run with an extension's context while the theme or a theme extending it is active, so a theme registers slots, screens, table columns and form fields as an extension does.
@@ -110,8 +110,8 @@ Extension SDK `2.0.0-beta.6`.
 
 ## v1.12.1
 ### Fixed
-* [CVE-2026-26016](https://github.com/pterodactyl/panel/security/advisories/GHSA-g7vw-f8p5-c728)
-* [GHSA-hr7j-63v7-vj7g](https://github.com/pterodactyl/panel/security/advisories/GHSA-hr7j-63v7-vj7g)
+* [CVE-2026-26016](https://github.com/aegisone/panel/security/advisories/GHSA-g7vw-f8p5-c728)
+* [GHSA-hr7j-63v7-vj7g](https://github.com/aegisone/panel/security/advisories/GHSA-hr7j-63v7-vj7g)
 * Fixes bug where presigned URLs would 
 * Fixes issue where certain input values would cause the activity log screen to stop rendering properly due to improper element encoding.
 * Fixes improper display of unicode characters in console output.
@@ -130,9 +130,9 @@ Extension SDK `2.0.0-beta.6`.
 ## v1.12.0
 ### Fixed
 
-* [CVE-2025-68954](https://github.com/pterodactyl/panel/security/advisories/GHSA-8c39-xppg-479c)
-* [CVE-2025-69197](https://github.com/pterodactyl/panel/security/advisories/GHSA-rgmp-4873-r683)
-* [CVE-2025-69198](https://github.com/pterodactyl/panel/security/advisories/GHSA-jw2v-cq5x-q68g)
+* [CVE-2025-68954](https://github.com/aegisone/panel/security/advisories/GHSA-8c39-xppg-479c)
+* [CVE-2025-69197](https://github.com/aegisone/panel/security/advisories/GHSA-rgmp-4873-r683)
+* [CVE-2025-69198](https://github.com/aegisone/panel/security/advisories/GHSA-jw2v-cq5x-q68g)
 * Fixes a self-XSS issue when entering random data into boxes while creating a new database host.
 * Fixes missing `HttpForbiddenException` import in the backup status controller.
 * Fixes issue where scheduled tasks would execute every minute regardless of their configured cron syntax.
@@ -141,7 +141,7 @@ Extension SDK `2.0.0-beta.6`.
 * Fixes node description not being settable via the API.
 * Fixes 0-bytes files returning an error when attempting to upload.
 * Fixes nodes displaying the first available location even when that field was not edited and the node has a different value set.
-* Fixes allocation notes not being reset when a server is deleted. ([#5157](https://github.com/pterodactyl/panel/pull/5157))
+* Fixes allocation notes not being reset when a server is deleted. ([#5157](https://github.com/aegisone/panel/pull/5157))
 
 ### Changed
 * Minimum NodeJS version updated to 22 for building.
@@ -185,7 +185,7 @@ Extension SDK `2.0.0-beta.6`.
 * Improved validation rules on `docker_image` fields to prevent invalid inputs
 
 ### Fixed
-* Multiple XSS vulnerabilities in the admin area ([GHSA-384w-wffr-x63q](https://github.com/pterodactyl/panel/security/advisories/GHSA-384w-wffr-x63q))
+* Multiple XSS vulnerabilities in the admin area ([GHSA-384w-wffr-x63q](https://github.com/aegisone/panel/security/advisories/GHSA-384w-wffr-x63q))
 
 ## v1.11.5
 ### Fixed
@@ -254,7 +254,7 @@ Extension SDK `2.0.0-beta.6`.
 ### Added (since 1.10.4)
 * Added the `server:settings.description` activity log event for when a server description is changed.
 * Added the ability to cancel file uploads in the file manager for a server.
-* Added a telemetry service to collect anonymous metrics from the panel, this feature is *enabled* by default and can be toggled using the `PTERODACTYL_TELEMETRY_ENABLED` environment variable.
+* Added a telemetry service to collect anonymous metrics from the panel, this feature is *enabled* by default and can be toggled using the `AEGISONE_TELEMETRY_ENABLED` environment variable.
 
 ## v1.11.0-rc.2
 ### Changed
@@ -268,7 +268,7 @@ Extension SDK `2.0.0-beta.6`.
 ### Added
 * Added the `server:settings.description` activity log event for when a server description is changed.
 * Added the ability to cancel file uploads in the file manager for a server.
-* Added a telemetry service to collect anonymous metrics from the panel, this feature is disabled by default and can be toggled using the `PTERODACTYL_TELEMETRY_ENABLED` environment variable.
+* Added a telemetry service to collect anonymous metrics from the panel, this feature is disabled by default and can be toggled using the `AEGISONE_TELEMETRY_ENABLED` environment variable.
 
 ## v1.11.0-rc.1
 ### Changed
@@ -443,7 +443,7 @@ be considered deprecated, but will continue to work. Application keys _will not_
 * development: removed Laravel Debugbar in favor of Clockwork for debugging.
 * The 2FA input field when logging in is now correctly identified as `one-time-password` to help browser autofill capabilities.
 * Changed API authentication mechanisms to make use of Laravel Sanctum to significantly clean up our internal handling of sessions.
-* API keys generated by the system now set a prefix to identify them as Pterodactyl API keys, and if they are client or application keys. This prefix looks like `ptlc_` for client keys, and `ptla_` for application keys. Existing API keys are unaffected by this change.
+* API keys generated by the system now set a prefix to identify them as AegisOne API keys, and if they are client or application keys. This prefix looks like `ptlc_` for client keys, and `ptla_` for application keys. Existing API keys are unaffected by this change.
 
 ### Added
 * Added support for PHP 8.1 in addition to PHP 8.0 and 7.4.
@@ -461,7 +461,7 @@ be considered deprecated, but will continue to work. Application keys _will not_
 ### Removed
 * Removes Google Analytics from the front end code.
 * Removes multiple middleware that were previously used for configuring API access and controlling model fetching. This has all been replaced with Laravel Sanctum and standard Laravel API tooling. This should make codebase discovery significantly more simple.
-* **DEPRECATED**: The use of `Pterodactyl\Models\AuditLog` is deprecated and all references to this model have been removed from the codebase. In the next major release this model and table will be fully dropped.
+* **DEPRECATED**: The use of `AegisOne\Models\AuditLog` is deprecated and all references to this model have been removed from the codebase. In the next major release this model and table will be fully dropped.
 
 ## v1.7.0
 ### Fixed
@@ -491,7 +491,7 @@ be considered deprecated, but will continue to work. Application keys _will not_
 
 ## v1.6.6
 ### Fixed
-* **[security]** Fixes a CSRF vulnerability for both the administrative test email endpoint and node auto-deployment token generation endpoint. [GHSA-wwgq-9jhf-qgw6](https://github.com/pterodactyl/panel/security/advisories/GHSA-wwgq-9jhf-qgw6)
+* **[security]** Fixes a CSRF vulnerability for both the administrative test email endpoint and node auto-deployment token generation endpoint. [GHSA-wwgq-9jhf-qgw6](https://github.com/aegisone/panel/security/advisories/GHSA-wwgq-9jhf-qgw6)
 
 ### Changed
 * Updates Minecraft eggs to include latest Java 17 yolk by default.
@@ -562,7 +562,7 @@ _This release should not be used, please use `1.6.5`. It has been pulled from ou
 
 ### Updated
 * Updates help text for CPU limiting when creating a new server to properly indicate virtual threads are included, rather than only physical threads.
-* Updates all of the default eggs shipped with the Panel to reference new [`ghcr.io` yolks repository](https://github.com/pterodactyl/yolks).
+* Updates all of the default eggs shipped with the Panel to reference new [`ghcr.io` yolks repository](https://github.com/aegisone/yolks).
 * When adding 2FA to an account the key used to generate the token is now displayed to the user allowing them to manually input into their app if necessary.
 
 ### Added
@@ -652,7 +652,7 @@ _This release should not be used, please use `1.6.5`. It has been pulled from ou
 ### Added
 * Adds support for automatically copying SFTP connection details when clicking into the text field.
 * Messaging about a node not having any allocations available for deployment has been adjusted to be more understandable by users.
-* Adds automated self-upgrade process for Pterodactyl Panel once this version is installed on servers. This allows users to update by using a single command.
+* Adds automated self-upgrade process for AegisOne Panel once this version is installed on servers. This allows users to update by using a single command.
 * Adds support for specifying a month when creating or modifying a server schedule.
 * Adds support for restoring backups (including those in S3 buckets) to a server and optionally deleting all existing files when doing so.
 * Adds underlying support for audit logging on servers. Currently this is only used by some internal functionality but will be slowly expanded as time permits to allow more robust logging.
@@ -815,7 +815,7 @@ This release **requires** `Wings@1.1.0` in order to work properly due to breakin
 migrations have not been run correctly for the instance.
 
 ## v1.0.0
-Pterodactyl 1.0 represents the culmination of over two years of work, almost 2,000 commits, endless bug and feature requests, and a dream that
+AegisOne 1.0 represents the culmination of over two years of work, almost 2,000 commits, endless bug and feature requests, and a dream that
 has been in the making since 2013. 🎉
 
 Due to the sheer size and timeline of this release I've massively truncated the listing below. There are numerous smaller
@@ -855,7 +855,7 @@ it easy to parse through the project and make contributions.
 ## v0.7.18 (Derelict Dermodactylus)
 ### Fixed
 * **[Security]** Re-addressed missed endpoint that would not properly limit a user account to 5 API keys.
-* **[Security]** Addresses a Client API vulnerability that would allow a user to list all servers on the system ([`GHSA-6888-7f3w-92jx`](https://github.com/pterodactyl/panel/security/advisories/GHSA-6888-7f3w-92jx))
+* **[Security]** Addresses a Client API vulnerability that would allow a user to list all servers on the system ([`GHSA-6888-7f3w-92jx`](https://github.com/aegisone/panel/security/advisories/GHSA-6888-7f3w-92jx))
 
 ## v0.7.17 (Derelict Dermodactylus)
 ### Fixed
@@ -1001,7 +1001,7 @@ the response from the server `GET` endpoint.
 * Hitting Ctrl+Z when editing a file on the web now works as expected.
 * Logo now links to the correct location on all pages.
 * Permissions checking to determine if a user can see the task management page now works correctly.
-* Fixed `pterodactyl.environment_variables` to be used correctly for global environment variables. The wrong config variable name was being using previously.
+* Fixed `aegisone.environment_variables` to be used correctly for global environment variables. The wrong config variable name was being using previously.
 * Fixes tokens being sent to users when their account is created to actually work. Implements Laravel's internal token creation mechanisms rather than trying to do it custom.
 * Updates some eggs to ensure they have the correct data and will continue working down the road. Fixes autoupdating on some source servers and MC related download links.
 * Emails should send properly now when a server is marked as installed to let the owner know it is ready for action.
@@ -1064,7 +1064,7 @@ the response from the server `GET` endpoint.
 * Databases are now properly paginated when viewing a database host.
 * No more loading daemon keys for every server model being loaded, some of us value our databases.
 * Changed behavior of the subuser middleware to add a daemon access key if one is missing from the database for some reason.
-* Server short-codes are now based on the UUID as they were in previous versions of Pterodactyl.
+* Server short-codes are now based on the UUID as they were in previous versions of AegisOne.
 
 ## v0.7.4-h1 (Derelict Dermodactylus)
 ### Fixed
@@ -1380,7 +1380,7 @@ spatie/laravel-fractal (4.0.0 => 4.0.1)
 * Fix unhandled exception due to missing `Log` class when using the API and causing an error.
 
 ### Changed
-* Renamed session cookies from `laravel_session` to `pterodactyl_session`.
+* Renamed session cookies from `laravel_session` to `aegisone_session`.
 * Sessions are now encrypted before being stored as an additional layer of security.
 * It is now possible to clear out a server description and have it be blank, rather than throwing an error about the field being required.
 
@@ -1389,7 +1389,7 @@ spatie/laravel-fractal (4.0.0 => 4.0.1)
 * Bug causing error logs to be spammed if someone timed out on an ajax based page.
 * Fixes edge case where specific server names could cause daemon errors due to an invalid SFTP username being created by the panel.
 * Fixes sessions being removed on browser close, and set sessions to idle for up to 3 hours before being marked as expired.
-* Emails sending with 'Pterodactyl Panel' as the from name. Now configurable by using `php artisan pterodactyl:mail` to update.
+* Emails sending with 'AegisOne Panel' as the from name. Now configurable by using `php artisan aegisone:mail` to update.
 * Fixes potential bug with invalid CIDR notation (ex: `192.168.1.1/z`) when adding allocations that could cause over 4 million records to be created at once.
 * Fixes bug where daemon was unable to register that certain games had fully booted and were ready to play on.
 * Fixes bug causing MySQL user accounts to be corrupted when resetting a password via the panel.
@@ -1411,11 +1411,11 @@ spatie/laravel-fractal (4.0.0 => 4.0.1)
 * Server and Node view pages wee modified to split tabs into individual pages to make re-themeing and modifications significantly easier, and reduce MySQL query loads on page.
 * Most of the backend `UnhandledException` display errors now include a clearer error that directs admins to the program's logs.
 * Table seeders for services now can be run during upgrades and will attempt to locate and update, or create new if not found in the database.
-* Many structural changes to the database and `Pterodactyl\Models` classes that would flood this changelog if they were all included. All required migrations included to handle database changes.
+* Many structural changes to the database and `AegisOne\Models` classes that would flood this changelog if they were all included. All required migrations included to handle database changes.
 * Clarified details for database hosts to prevent users entering invalid account details, as well as renamed tables and columns relating to it to keep things clearer.
 * Updated all code to be Laravel compliant when using `env()` and moved to using `config()` throughout non `config/*.php` files.
 * Subuser permissions are now stored in `Permission::listPermissions()` to make views way cleaner and make adding to views significantly cleaner.
-* Attempting to reset a password for an account that does not exist no longer returns an error, rather it displays a success message. Failed resets trigger a `Pterodactyl\Events\Auth\FailedPasswordReset` event that can be caught if needed to perform other actions.
+* Attempting to reset a password for an account that does not exist no longer returns an error, rather it displays a success message. Failed resets trigger a `AegisOne\Events\Auth\FailedPasswordReset` event that can be caught if needed to perform other actions.
 * Servers are no longer queued for deletion due to the general hassle and extra logic required.
 * Updated all panel components to run on Laravel v5.4 rather than 5.3 which is EOL.
 * Routes are now handled in the `routes/` folder, and use a significantly cleaner syntax. Controller names and methods have been updated as well to be clearer as well as avoid conflicts with PHP reserved keywords.
@@ -1435,7 +1435,7 @@ spatie/laravel-fractal (4.0.0 => 4.0.1)
 * Remote routes for daemon to contact in order to allow Daemon to retrieve updated service configuration files on boot. Centralizes services to the panel rather than to each daemon.
 * Basic service pack implementation to allow assignment of modpacks or software to a server to pre-install applications and allow users to update.
 * Users can now have a username as well as client name assigned to their account.
-* Ability to create a node through the CLI using `pterodactyl:node` as well as locations via `pterodactyl:location`.
+* Ability to create a node through the CLI using `aegisone:node` as well as locations via `aegisone:location`.
 * New theme (AdminLTE) for front-end with tweaks to backend files to work properly with it.
 * Add support for PhraseApp's in-context editor
 * Notifications when a user is added or removed as a subuser for a server.
@@ -1533,7 +1533,7 @@ spatie/laravel-fractal (4.0.0 => 4.0.1)
 ### Changed
 * Subuser permissions are now stored in `Permission::listPermissions()` to make views way cleaner and make adding to views significantly cleaner.
 * `[pre.7]` — Sidebar for file manager now is a single link rather than a dropdown.
-* Attempting to reset a password for an account that does not exist no longer returns an error, rather it displays a success message. Failed resets trigger a `Pterodactyl\Events\Auth\FailedPasswordReset` event that can be caught if needed to perform other actions.
+* Attempting to reset a password for an account that does not exist no longer returns an error, rather it displays a success message. Failed resets trigger a `AegisOne\Events\Auth\FailedPasswordReset` event that can be caught if needed to perform other actions.
 * Servers are no longer queued for deletion due to the general hassle and extra logic required.
 * Updated all panel components to run on Laravel v5.4 rather than 5.3 which is EOL.
 * Routes are now handled in the `routes/` folder, and use a significantly cleaner syntax. Controller names and methods have been updated as well to be clearer as well as avoid conflicts with PHP reserved keywords.
@@ -1567,7 +1567,7 @@ spatie/laravel-fractal (4.0.0 => 4.0.1)
 * `[pre.4]` — Service and Pack management overhauled to be faster, cleaner, and more extensible in the future.
 * Most of the backend `UnhandledException` display errors now include a clearer error that directs admins to the program's logs.
 * Table seeders for services now can be run during upgrades and will attempt to locate and update, or create new if not found in the database.
-* Many structural changes to the database and `Pterodactyl\Models` classes that would flood this changelog if they were all included. All required migrations included to handle database changes.
+* Many structural changes to the database and `AegisOne\Models` classes that would flood this changelog if they were all included. All required migrations included to handle database changes.
 * `[pre.4]` — Service pack files are now stored in the database rather than on the host system to make updates easier.
 * Clarified details for database hosts to prevent users entering invalid account details, as well as renamed tables and columns relating to it to keep things clearer.
 * Updated all code to be Laravel compliant when using `env()` and moved to using `config()` throughout non `config/*.php` files.
@@ -1606,7 +1606,7 @@ spatie/laravel-fractal (4.0.0 => 4.0.1)
 * `[pre.2]` — Fixes bug where servers could not be manually deployed to nodes due to a broken SQL call.
 * `[pre.2]` — Fixes inability to edit a server due to owner_id issues.
 * `[pre.2]` — Fixes bug when trying to add new subusers.
-* Emails sending with 'Pterodactyl Panel' as the from name. Now configurable by using `php artisan pterodactyl:mail` to update.
+* Emails sending with 'AegisOne Panel' as the from name. Now configurable by using `php artisan aegisone:mail` to update.
 * `[pre.2]` — Fixes inability to delete accounts due to SQL changes.
 * `[pre.2]` — Fixes bug with checking power-permissions that showed the wrong buttons. Also adds check back to sidebar to only show options a user can use.
 * `[pre.2]` — Fixes allocation listing on node allocations tab as well as bug preventing deletion of port.
@@ -1633,7 +1633,7 @@ spatie/laravel-fractal (4.0.0 => 4.0.1)
 * Remote routes for daemon to contact in order to allow Daemon to retrieve updated service configuration files on boot. Centralizes services to the panel rather than to each daemon.
 * Basic service pack implementation to allow assignment of modpacks or software to a server to pre-install applications and allow users to update.
 * Users can now have a username as well as client name assigned to their account.
-* Ability to create a node through the CLI using `pterodactyl:node` as well as locations via `pterodactyl:location`.
+* Ability to create a node through the CLI using `aegisone:node` as well as locations via `aegisone:location`.
 * New theme (AdminLTE) for front-end with tweaks to backend files to work properly with it.
 * Add support for PhraseApp's in-context editor
 
@@ -1674,7 +1674,7 @@ spatie/laravel-fractal (4.0.0 => 4.0.1)
 
 ## v0.5.5 (Bodacious Boreopterus)
 ### Added
-* New API route to return allocations given a server ID. This adds support for a community-driven WHMCS module :rocket: available [here](https://github.com/hammerdawn/Pterodactyl-WHMCS).
+* New API route to return allocations given a server ID. This adds support for a community-driven WHMCS module :rocket: available [here](https://github.com/hammerdawn/AegisOne-WHMCS).
 
 ### Fixed
 * Fixes subuser display when trying to edit an existing subuser.
@@ -1718,7 +1718,7 @@ spatie/laravel-fractal (4.0.0 => 4.0.1)
 * Using `node:<name>` when filtering servers now properly filters the servers by node name, rather than looking for the node ID.
 * Using `owner:<email>` when filtering servers now properly filters by the owner's email rather than ID.
 * Added some quick help buttons to the admin index page for getting support or checking the documentation.
-* Panel now displays `Pterodactyl Panel` as the company name if one is not set.
+* Panel now displays `AegisOne Panel` as the company name if one is not set.
 
 ### Added
 * Added basic information about the daemon when viewing a node, including the host OS and version, CPU count, and the daemon version.
@@ -1743,11 +1743,11 @@ After nearly a month in the works, version `v0.5.0` is finally here! 🎉
 * Scheduled command to clear out task log every month (configurable timespan).
 * Support for allocating a FQDN as an allocation (panel will convert to IP and assign the FQDN as the alias automatically).
 * Refresh files button in file manager to reload file listing without full page refresh.
-* Added support for file copying through the file manager. [#127](https://github.com/Pterodactyl/Panel/issues/127)
+* Added support for file copying through the file manager. [#127](https://github.com/AegisOne/Panel/issues/127)
 * Creating new files and folders directly from the right-click dropdown menu in the file manager.
 * Support for setting custom `user_id` when using the API to create users.
 * Support for creating a new server through the API by passing a user ID rather than an email.
-* Passing `?daemon=true` flag to [`/api/servers/:id`](https://pterodactyl.readme.io/v0.5.0/reference#single-server) will return the daemon stats as well as the `daemon_token` if using HTTPS.
+* Passing `?daemon=true` flag to [`/api/servers/:id`](https://aegisone.readme.io/v0.5.0/reference#single-server) will return the daemon stats as well as the `daemon_token` if using HTTPS.
 * Small check for current node status that shows up to the left of the name when viewing a listing of all nodes.
 * Support for creating server without having to assign a node and allocation manually. Simply select the checkbox or pass `auto_deploy=true` to the API to auto-select a node and allocation given a location.
 * Support for setting IP Aliases through the panel on the node overview page. Also cleaned up allocation removal.
@@ -1765,8 +1765,8 @@ After nearly a month in the works, version `v0.5.0` is finally here! 🎉
 * File upload method switched from BinaryJS to Socket.io implementation to fix bugs as well as be a little speedier and allow upload throttling.
 * `Server::getbyUUID()` now accepts either the `uuidShort` or full-length `uuid` for server identification.
 * API keys are tied to individual users and no longer created through the Admin CP.
-* **ALL** API routes previously returning paginated result sets, or result sets nested inside a descriptive block (e.g. `servers:`) have been changed to return a single array of all associated items. Please see the [updated documentation](https://pterodactyl.readme.io/v0.5.0/reference) for how this change might effect your API use.
-* API route for [`/api/users/:id`](https://pterodactyl.readme.io/v0.5.0/reference#single-user) now includes an array of all servers the user is set as the owner of.
+* **ALL** API routes previously returning paginated result sets, or result sets nested inside a descriptive block (e.g. `servers:`) have been changed to return a single array of all associated items. Please see the [updated documentation](https://aegisone.readme.io/v0.5.0/reference) for how this change might effect your API use.
+* API route for [`/api/users/:id`](https://aegisone.readme.io/v0.5.0/reference#single-user) now includes an array of all servers the user is set as the owner of.
 * Prevent clicking server start button until server is completely off, not just stopping.
 * Upon successful creation of a node it will redirect to the allocation tab and display a clearer message to add allocations.
 * Trying to add a new node if no location exists redirects user to location management page and alerts them to add a location first.
@@ -1786,10 +1786,10 @@ After nearly a month in the works, version `v0.5.0` is finally here! 🎉
 * Server task manager only sending commands every 5 minutes at the quickest.
 * Fixes additional port allocation from removing the wrong row when clicking 'x'.
 * Updated Socket.io client file to version `1.5.0` to match the latest release. Correlates with setting hard dependencies in the Daemon.
-* Team Fortress named 'Insurgency' in panel in database seeder. ([#96](https://github.com/Pterodactyl/Panel/issues/96), PR by [@MeltedLux](https://github.com/MeltedLux))
+* Team Fortress named 'Insurgency' in panel in database seeder. ([#96](https://github.com/AegisOne/Panel/issues/96), PR by [@MeltedLux](https://github.com/MeltedLux))
 * Server allocation listing display now showing the connection IP unless an alias was assigned.
 * Fixed bug where node allocation would appear to be successful but actual encounter an error. Made it cleared how to enter ports.
-* Fixes display where an extra space was added to the end of SFTP passwords when they were copied from the panel. [#116](https://github.com/Pterodactyl/Panel/issues/116), thanks [@OrangeJuiced](https://github.com/OrangeJuiced)
+* Fixes display where an extra space was added to the end of SFTP passwords when they were copied from the panel. [#116](https://github.com/AegisOne/Panel/issues/116), thanks [@OrangeJuiced](https://github.com/OrangeJuiced)
 * Fixes a bug that prevented viewing database servers if not assigned to a node.
 * Checkboxes previously not displayed checkmarks are now fixed.
 
@@ -1861,22 +1861,22 @@ After nearly a month in the works, version `v0.5.0` is finally here! 🎉
 ## v0.5.0-pre.2 (Bodacious Boreopterus)
 
 ### Added
-* Added support for file copying through the file manager. [#127](https://github.com/Pterodactyl/Panel/issues/127)
+* Added support for file copying through the file manager. [#127](https://github.com/AegisOne/Panel/issues/127)
 * Creating new files and folders directly from the right-click dropdown menu in the file manager.
 * Support for setting custom `user_id` when using the API to create users.
 * Support for creating a new server through the API by passing a user ID rather than an email.
-* Passing `?daemon=true` flag to [`/api/servers/:id`](https://pterodactyl.readme.io/v0.5.0/reference#single-server) will return the daemon stats as well as the `daemon_token` if using HTTPS.
+* Passing `?daemon=true` flag to [`/api/servers/:id`](https://aegisone.readme.io/v0.5.0/reference#single-server) will return the daemon stats as well as the `daemon_token` if using HTTPS.
 * Small check for current node status that shows up to the left of the name when viewing a listing of all nodes.
 
 ### Changed
 * Support for sub-folders within the `getJavascript()` route for servers.
-* **ALL** API routes previously returning paginated result sets, or result sets nested inside a descriptive block (e.g. `servers:`) have been changed to return a single array of all associated items. Please see the [updated documentation](https://pterodactyl.readme.io/v0.5.0/reference) for how this change might effect your API use.
-* API route for [`/api/users/:id`](https://pterodactyl.readme.io/v0.5.0/reference#single-user) now includes an array of all servers the user is set as the owner of.
+* **ALL** API routes previously returning paginated result sets, or result sets nested inside a descriptive block (e.g. `servers:`) have been changed to return a single array of all associated items. Please see the [updated documentation](https://aegisone.readme.io/v0.5.0/reference) for how this change might effect your API use.
+* API route for [`/api/users/:id`](https://aegisone.readme.io/v0.5.0/reference#single-user) now includes an array of all servers the user is set as the owner of.
 
 ### Fixed
-* File manager would do multiple up-down-up-down loading actions if you escaped renaming a file. Fixed the binding issue. [#122](https://github.com/Pterodactyl/Panel/issues/122)
+* File manager would do multiple up-down-up-down loading actions if you escaped renaming a file. Fixed the binding issue. [#122](https://github.com/AegisOne/Panel/issues/122)
 * File manager actions would not trigger properly if text in a row was used to right-click from.
-* File manager rename field would not disappear when pressing the escape key in chrome. [#121](https://github.com/Pterodactyl/Panel/issues/121)
+* File manager rename field would not disappear when pressing the escape key in chrome. [#121](https://github.com/AegisOne/Panel/issues/121)
 * Fixes bug where server image assigned was not being saved to the database.
 * Fixes instances where selecting auto-deploy would not hide the node selection dropdown.
 * Fixes bug in auto-deployment that would throw a `ModelNotFoundException` if the location passed was not valid. Not normally an issue in the panel, but caused display issues for the API.
@@ -1901,10 +1901,10 @@ After nearly a month in the works, version `v0.5.0` is finally here! 🎉
   * File actions that were previously icons to the right are now contained in a menu that appears when right-clicking a file or folder.
 
 ### Fixed
-* Team Fortress named 'Insurgency' in panel in database seeder. ([#96](https://github.com/Pterodactyl/Panel/issues/96), PR by [@MeltedLux](https://github.com/MeltedLux))
+* Team Fortress named 'Insurgency' in panel in database seeder. ([#96](https://github.com/AegisOne/Panel/issues/96), PR by [@MeltedLux](https://github.com/MeltedLux))
 * Server allocation listing display now showing the connection IP unless an alias was assigned.
 * Fixed bug where node allocation would appear to be successful but actual encounter an error. Made it cleared how to enter ports.
-* Fixes display where an extra space was added to the end of SFTP passwords when they were copied from the panel. [#116](https://github.com/Pterodactyl/Panel/issues/116), thanks [@OrangeJuiced](https://github.com/OrangeJuiced)
+* Fixes display where an extra space was added to the end of SFTP passwords when they were copied from the panel. [#116](https://github.com/AegisOne/Panel/issues/116), thanks [@OrangeJuiced](https://github.com/OrangeJuiced)
 
 ### Removed
 * Removed active session management table displaying the last location of a session.
@@ -1915,9 +1915,9 @@ After nearly a month in the works, version `v0.5.0` is finally here! 🎉
 * Overallocate fields are now auto-filled with a value of `0`
 
 ### Fixed
-* Wrong error highlighting of overallocate fields on Node creation ([#90](https://github.com/Pterodactyl/Panel/issues/90), thanks [@schrej](https://github.com/schrej))
+* Wrong error highlighting of overallocate fields on Node creation ([#90](https://github.com/AegisOne/Panel/issues/90), thanks [@schrej](https://github.com/schrej))
 * Server link in navbar directed to 404 link (PR by [@Randomfish132](https://github.com/Randomfish132))
-* Composer fails to finish ([#92](https://github.com/Pterodactyl/Panel/issues/92), PR by [@schrej](https://github.com/schrej), thanks [@parkervcp](https://github.com/parkervcp))
+* Composer fails to finish ([#92](https://github.com/AegisOne/Panel/issues/92), PR by [@schrej](https://github.com/schrej), thanks [@parkervcp](https://github.com/parkervcp))
 
 ## v0.4.0 (Arty Aerodactylus)
 
@@ -1927,27 +1927,27 @@ After nearly a month in the works, version `v0.5.0` is finally here! 🎉
 * Allows for use of IP rather than a FQDN if the node is not using SSL
 * Adds support for IP Aliases on display pages for users. This makes it possible to use GRE tunnels and still show the user what IP they should be connecting to.
 * Adds support for suspending servers
-* Adds support for viewing SFTP password within the panel ([#74](https://github.com/Pterodactyl/Panel/issues/74), thanks [@ET-Bent](https://github.com/ET-Bent))
+* Adds support for viewing SFTP password within the panel ([#74](https://github.com/AegisOne/Panel/issues/74), thanks [@ET-Bent](https://github.com/ET-Bent))
 * Improved API with support for server suspension and build modification.
 * Improved service management and setup on first install.
 * New terminal that supports ANSI color codes as well as cleaner output. You can also simply type `start` or `boot` to start your server rather than having to use the start button.
 
 ### Fixed
-* Fixes password auto-generation on 'Manage Server' page. ([#67](https://github.com/Pterodactyl/Panel/issues/67), thanks [@ET-Bent](https://github.com/ET-Bent))
+* Fixes password auto-generation on 'Manage Server' page. ([#67](https://github.com/AegisOne/Panel/issues/67), thanks [@ET-Bent](https://github.com/ET-Bent))
 * Fixes some overly verbose user output when an error occurs
 * Prevent calling daemon until database call has been confirmed when changing default connection.
 * Fixes a few display issues relating to subusers and database management.
-* Fixes the server name in the header not linking to the server correctly. ([#79](https://github.com/Pterodactyl/Panel/issues/79), thanks [@xX1bumblebee1Xx](https://github.com/xX1bumblebee1Xx))
-* Fixes bug where non-admins could not see command box on servers. ([#83](https://github.com/Pterodactyl/Panel/issues/83), thanks [@xX1bumblebee1Xx](https://github.com/xX1bumblebee1Xx))
-* Fixes bug where files could not be uploaded through the "click and select" system, only through "drag and drop." ([#82](https://github.com/Pterodactyl/Panel/issues/83), thanks [@xX1bumblebee1Xx](https://github.com/xX1bumblebee1Xx))
-* Fixes a bug where new files could not be created through the panel for a server. ([#85](https://github.com/Pterodactyl/Panel/issues/85), thanks [@xX1bumblebee1Xx](https://github.com/xX1bumblebee1Xx))
-* Fixes the exception handler to properly display and log exceptions that might occur rather than leaving a vague error. ([#81](https://github.com/Pterodactyl/Panel/issues/83))
+* Fixes the server name in the header not linking to the server correctly. ([#79](https://github.com/AegisOne/Panel/issues/79), thanks [@xX1bumblebee1Xx](https://github.com/xX1bumblebee1Xx))
+* Fixes bug where non-admins could not see command box on servers. ([#83](https://github.com/AegisOne/Panel/issues/83), thanks [@xX1bumblebee1Xx](https://github.com/xX1bumblebee1Xx))
+* Fixes bug where files could not be uploaded through the "click and select" system, only through "drag and drop." ([#82](https://github.com/AegisOne/Panel/issues/83), thanks [@xX1bumblebee1Xx](https://github.com/xX1bumblebee1Xx))
+* Fixes a bug where new files could not be created through the panel for a server. ([#85](https://github.com/AegisOne/Panel/issues/85), thanks [@xX1bumblebee1Xx](https://github.com/xX1bumblebee1Xx))
+* Fixes the exception handler to properly display and log exceptions that might occur rather than leaving a vague error. ([#81](https://github.com/AegisOne/Panel/issues/83))
 
 ### Changed
 * Update Laravel to version `5.3` and update dependencies.
 
 ### Deprecated
-* Requires Pterodactyl Daemon `v0.2.*`
+* Requires AegisOne Daemon `v0.2.*`
 
 ### Security
-* Fixes listing of server variables for server. Previously a bug made it possible to view settings for all servers, even if the user didn't own that server. ([#69](https://github.com/Pterodactyl/Panel/issues/69))
+* Fixes listing of server variables for server. Previously a bug made it possible to view settings for all servers, even if the user didn't own that server. ([#69](https://github.com/AegisOne/Panel/issues/69))

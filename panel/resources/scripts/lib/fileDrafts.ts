@@ -1,4 +1,4 @@
-const newFileDraftKey = (uuid: string, directory: string) => `pterodactyl:new-file:${uuid}:${directory}`;
+const newFileDraftKey = (uuid: string, directory: string) => `aegisone:new-file:${uuid}:${directory}`;
 
 export const readNewFileDraft = (uuid: string, directory: string): string => {
     try {

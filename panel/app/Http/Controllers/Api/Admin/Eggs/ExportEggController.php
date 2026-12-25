@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Eggs;
+namespace AegisOne\Http\Controllers\Api\Admin\Eggs;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
@@ -10,10 +10,10 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Eggs\ExportsEggs;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\GetEggRequest;
-use Pterodactyl\Models\Egg;
+use AegisOne\Contracts\Eggs\ExportsEggs;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Eggs\GetEggRequest;
+use AegisOne\Models\Egg;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Egg Sharing', 'Export, import, and update eggs from share files.')]
@@ -29,7 +29,7 @@ class ExportEggController extends AdminApiController
         'features' => ['eula'],
         'tags' => ['minecraft'],
         'docker_images' => [
-            'Java 21' => 'ghcr.io/pterodactyl/yolks:java_21',
+            'Java 21' => 'ghcr.io/aegisone/yolks:java_21',
         ],
         'startup' => 'java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}',
     ];

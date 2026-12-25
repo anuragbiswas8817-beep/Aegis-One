@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models\Filters;
+namespace AegisOne\Models\Filters;
 
 use BadMethodCallException;
 use Illuminate\Database\Eloquent\Builder;
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Server;
 use Spatie\QueryBuilder\Filters\Filter;
 
 /**

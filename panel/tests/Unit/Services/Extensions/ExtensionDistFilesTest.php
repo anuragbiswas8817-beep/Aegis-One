@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionDistFilesTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionDistFilesTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionDistFiles;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionStylesheetInspector;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Services\Extensions\ExtensionAssetPublisher;
+use AegisOne\Services\Extensions\ExtensionDistFiles;
+use AegisOne\Services\Extensions\ExtensionManifestValidator;
+use AegisOne\Services\Extensions\ExtensionStylesheetInspector;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 

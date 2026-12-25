@@ -1,5 +1,5 @@
-import { Badge, ProgressBar, Spinner, bytesToString } from '@pterodactyl/sdk';
-import { Slot, useThemeSettings, type ServerStatMetric, type ViewProps } from '@pterodactyl/sdk/theme';
+import { Badge, ProgressBar, Spinner, bytesToString } from '@aegisone/sdk';
+import { Slot, useThemeSettings, type ServerStatMetric, type ViewProps } from '@aegisone/sdk/theme';
 import type { ThemeSettings } from '../theme-types';
 
 /** A limit of 0 is unlimited, which has no percentage to show. */

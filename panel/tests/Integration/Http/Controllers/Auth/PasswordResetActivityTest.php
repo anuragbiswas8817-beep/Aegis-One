@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\Controllers\Auth\PasswordResetActivityTest;
+namespace AegisOne\Tests\Pest\Integration\Http\Controllers\Auth\PasswordResetActivityTest;
 
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Http\HttpTestCase;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\Http\HttpTestCase;
 
 uses(HttpTestCase::class);
 

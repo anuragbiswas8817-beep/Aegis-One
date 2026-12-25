@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Extensions;
+namespace AegisOne\Actions\Extensions;
 
-use Pterodactyl\Contracts\Extensions\UpdatesExtensionSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
+use AegisOne\Contracts\Extensions\UpdatesExtensionSettings;
+use AegisOne\Services\Extensions\ExtensionSettingsDefinition;
 
 final readonly class UpdateExtensionSettings implements UpdatesExtensionSettings
 {

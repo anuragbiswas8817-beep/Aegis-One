@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Admin;
+namespace AegisOne\Http\Resources\Api\Admin;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Models\Subuser;
+use AegisOne\Models\Subuser;
 
 /**
  * @extends AdminResource<Subuser>

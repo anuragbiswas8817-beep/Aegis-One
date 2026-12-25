@@ -130,6 +130,6 @@ jobs:
         env:
           APP_ENV: testing
           CACHE_STORE: array
-          PTERODACTYL_EXTENSIONS_ENABLED: 'false'
+          AEGISONE_EXTENSIONS_ENABLED: 'false'
           DB_PORT: ${{ job.services.database.ports[3306] }}
           DB_USERNAME: root

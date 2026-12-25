@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace AegisOne\Models;
 
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -17,13 +17,13 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\TransientToken;
-use Pterodactyl\Contracts\Models\Identifiable;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Traits\HasAccessTokens;
-use Pterodactyl\Models\Traits\HasRealtimeIdentifier;
-use Pterodactyl\Notifications\SendPasswordReset as ResetPasswordNotification;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
-use Pterodactyl\Traits\Helpers\AvailableLanguages;
+use AegisOne\Contracts\Models\Identifiable;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Traits\HasAccessTokens;
+use AegisOne\Models\Traits\HasRealtimeIdentifier;
+use AegisOne\Notifications\SendPasswordReset as ResetPasswordNotification;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Traits\Helpers\AvailableLanguages;
 
 /**
  * @property-read int|null $subuser_of_count

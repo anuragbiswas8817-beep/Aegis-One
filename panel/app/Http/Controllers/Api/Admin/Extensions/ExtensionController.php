@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Extensions;
+namespace AegisOne\Http\Controllers\Api\Admin\Extensions;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -11,29 +11,29 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Extensions\InstallsExtensions;
-use Pterodactyl\Contracts\Extensions\RemovesExtensions;
-use Pterodactyl\Contracts\Extensions\ReplacesExtensionSettingFiles;
-use Pterodactyl\Contracts\Extensions\SetsExtensionEnabled;
-use Pterodactyl\Contracts\Extensions\UpdatesExtensionSettings;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Extensions\DeleteExtensionRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Extensions\GetExtensionFormsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Extensions\GetExtensionsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Extensions\InstallExtensionRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Extensions\UpdateExtensionRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Extensions\UpdateExtensionSettingsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Extensions\UploadExtensionSettingFileRequest;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingsRegistry;
-use Pterodactyl\Support\JsonEmptyObject;
+use AegisOne\Contracts\Extensions\InstallsExtensions;
+use AegisOne\Contracts\Extensions\RemovesExtensions;
+use AegisOne\Contracts\Extensions\ReplacesExtensionSettingFiles;
+use AegisOne\Contracts\Extensions\SetsExtensionEnabled;
+use AegisOne\Contracts\Extensions\UpdatesExtensionSettings;
+use AegisOne\Extensions\Scribe\Attributes\ResponseField;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Extensions\DeleteExtensionRequest;
+use AegisOne\Http\Requests\Api\Admin\Extensions\GetExtensionFormsRequest;
+use AegisOne\Http\Requests\Api\Admin\Extensions\GetExtensionsRequest;
+use AegisOne\Http\Requests\Api\Admin\Extensions\InstallExtensionRequest;
+use AegisOne\Http\Requests\Api\Admin\Extensions\UpdateExtensionRequest;
+use AegisOne\Http\Requests\Api\Admin\Extensions\UpdateExtensionSettingsRequest;
+use AegisOne\Http\Requests\Api\Admin\Extensions\UploadExtensionSettingFileRequest;
+use AegisOne\Models\Extension;
+use AegisOne\Services\Extensions\ExtensionAssetPublisher;
+use AegisOne\Services\Extensions\ExtensionFields;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\ExtensionSettingDefinition;
+use AegisOne\Services\Extensions\ExtensionSettingsDefinition;
+use AegisOne\Services\Extensions\ExtensionSettingsRegistry;
+use AegisOne\Support\JsonEmptyObject;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Extensions', 'Install, inspect, enable, disable, and remove panel extensions.')]
@@ -53,7 +53,7 @@ class ExtensionController extends AdminApiController
         'name' => 'Example Extension',
         'version' => '1.0.0',
         'description' => 'Example extension',
-        'author' => 'Pterodactyl',
+        'author' => 'AegisOne',
         'provider' => 'ExampleExtension\\Provider',
         'icon' => 'puzzle',
         'icon_url' => null,
@@ -75,7 +75,7 @@ class ExtensionController extends AdminApiController
         ],
         'meta' => [
             'enabled' => true,
-            'directory' => '/var/www/pterodactyl/extensions',
+            'directory' => '/var/www/aegisone/extensions',
         ],
     ];
 

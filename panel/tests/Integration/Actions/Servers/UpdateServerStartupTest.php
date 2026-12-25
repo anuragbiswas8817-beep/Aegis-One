@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Servers\UpdateServerStartupTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Servers\UpdateServerStartupTest;
 
 use Exception;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Actions\Servers\UpdateServerDockerImage;
-use Pterodactyl\Actions\Servers\UpdateServerVariable;
-use Pterodactyl\Contracts\Servers\UpdatesServerDockerImage;
-use Pterodactyl\Contracts\Servers\UpdatesServerStartup;
-use Pterodactyl\Contracts\Servers\UpdatesServerVariable;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerVariable;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Actions\Servers\UpdateServerDockerImage;
+use AegisOne\Actions\Servers\UpdateServerVariable;
+use AegisOne\Contracts\Servers\UpdatesServerDockerImage;
+use AegisOne\Contracts\Servers\UpdatesServerStartup;
+use AegisOne\Contracts\Servers\UpdatesServerVariable;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Server;
+use AegisOne\Models\ServerVariable;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 use UnexpectedValueException;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 test('non admin can modify server variables', function (): void {
@@ -267,5 +267,5 @@ test('environment values must be scalars', function (array $environment): void {
 ]);
 function getService(): UpdatesServerStartup
 {
-    return (fn () => $this->app->make(UpdatesServerStartup::class))->call(pterodactylTestCase());
+    return (fn () => $this->app->make(UpdatesServerStartup::class))->call(aegisoneTestCase());
 }

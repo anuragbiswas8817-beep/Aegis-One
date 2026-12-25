@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Database\LegacyMigrationHistoryGuardTest;
+namespace AegisOne\Tests\Pest\Integration\Database\LegacyMigrationHistoryGuardTest;
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 use RuntimeException;
 
 uses(IntegrationTestCase::class);
@@ -27,6 +27,6 @@ test('refuses a database from an older 1.x release', function (): void {
 
     expect(fn () => historyGuard()->up())->toThrow(
         RuntimeException::class,
-        'missing 1 Pterodactyl Panel 1.x migration(s), starting with 2024_07_13_091852_clear_unused_allocation_notes'
+        'missing 1 AegisOne Panel 1.x migration(s), starting with 2024_07_13_091852_clear_unused_allocation_notes'
     );
 });

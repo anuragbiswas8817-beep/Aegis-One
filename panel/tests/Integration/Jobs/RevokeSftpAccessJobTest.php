@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Jobs\RevokeSftpAccessJobTest;
+namespace AegisOne\Tests\Pest\Integration\Jobs\RevokeSftpAccessJobTest;
 
 use Illuminate\Http\Client\ConnectionException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonRevocation;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Jobs\RevokeSftpAccessJob;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonRevocation;
 use Throwable;
 
 uses(IntegrationTestCase::class);

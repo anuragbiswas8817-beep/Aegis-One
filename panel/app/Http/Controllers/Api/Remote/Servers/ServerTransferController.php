@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Remote\Servers;
+namespace AegisOne\Http\Controllers\Api\Remote\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Pterodactyl\Contracts\Transfers\CompletesTransfers;
-use Pterodactyl\Contracts\Transfers\FailsTransfers;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Http\Requests\Api\Remote\RemoteRequestNode;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerTransfer;
+use AegisOne\Contracts\Transfers\CompletesTransfers;
+use AegisOne\Contracts\Transfers\FailsTransfers;
+use AegisOne\Exceptions\Http\HttpForbiddenException;
+use AegisOne\Http\Controllers\Controller;
+use AegisOne\Http\Requests\Api\Remote\RemoteRequestNode;
+use AegisOne\Models\Server;
+use AegisOne\Models\ServerTransfer;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Throwable;
 

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace AegisOne\Actions\Servers;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Contracts\Servers\SendsServerCommands;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Servers\SendsServerCommands;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Facades\Activity;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Server;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 final readonly class SendServerCommand implements SendsServerCommands

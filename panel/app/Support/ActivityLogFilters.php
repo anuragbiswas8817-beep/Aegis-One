@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Support;
+namespace AegisOne\Support;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\User;
+use AegisOne\Models\User;
 use Spatie\QueryBuilder\AllowedFilter;
 
 class ActivityLogFilters

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace AegisOne\Actions\Servers;
 
 use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Pterodactyl\Contracts\Servers\AttachesMountsToServers;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\MountServer;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Servers\AttachesMountsToServers;
+use AegisOne\Models\Mount;
+use AegisOne\Models\MountServer;
+use AegisOne\Models\Server;
 
 final class AttachMountToServer implements AttachesMountsToServers
 {

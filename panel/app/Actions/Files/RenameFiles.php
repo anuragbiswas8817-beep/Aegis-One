@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Files;
+namespace AegisOne\Actions\Files;
 
-use Pterodactyl\Contracts\Files\RenamesFiles;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Files\RenamesFiles;
+use AegisOne\Facades\Activity;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Server;
 
 final readonly class RenameFiles implements RenamesFiles
 {

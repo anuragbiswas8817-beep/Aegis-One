@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Subuser\ExtensionSubuserPermissionsTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\Subuser\ExtensionSubuserPermissionsTest;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionPermissionRegistry;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 beforeEach(function (): void {

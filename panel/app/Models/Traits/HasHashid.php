@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models\Traits;
+namespace AegisOne\Models\Traits;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Pterodactyl\Facades\Hashids;
+use AegisOne\Facades\Hashids;
 
 trait HasHashid
 {

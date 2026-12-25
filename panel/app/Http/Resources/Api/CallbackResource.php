@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api;
+namespace AegisOne\Http\Resources\Api;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Pagination\AbstractPaginator;
 use Illuminate\Support\Collection;
 use LogicException;
-use Pterodactyl\Data\ServerState;
+use AegisOne\Data\ServerState;
 
 /**
  * @template TResource of Model|ServerState|array<mixed>

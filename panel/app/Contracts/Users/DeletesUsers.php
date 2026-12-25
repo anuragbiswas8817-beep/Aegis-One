@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Users;
+namespace AegisOne\Contracts\Users;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\User;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Models\User;
 
 interface DeletesUsers
 {

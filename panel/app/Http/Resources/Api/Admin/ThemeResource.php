@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Admin;
+namespace AegisOne\Http\Resources\Api\Admin;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Themes\ThemeRepository;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Themes\ThemeRepository;
 
 /**
  * A theme as the admin Themes page lists it; a null manifest is the built-in classic theme.

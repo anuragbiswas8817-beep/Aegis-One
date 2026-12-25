@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Remote;
+namespace AegisOne\Http\Requests\Api\Remote;
 
-use Pterodactyl\Actions\Backups\CompleteBackup;
-use Pterodactyl\Http\Requests\Api\ApiRequest;
+use AegisOne\Actions\Backups\CompleteBackup;
+use AegisOne\Http\Requests\Api\ApiRequest;
 
 class ReportBackupCompleteRequest extends ApiRequest
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Nodes;
+namespace AegisOne\Services\Nodes;
 
 use Carbon\CarbonImmutable;
 use DateTimeImmutable;
@@ -12,10 +12,10 @@ use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Hmac\Sha256;
 use Lcobucci\JWT\Signer\Key\InMemory;
 use Lcobucci\JWT\UnencryptedToken;
-use Pterodactyl\Enum\JwtScope;
-use Pterodactyl\Extensions\Lcobucci\JWT\Encoding\TimestampDates;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\User;
+use AegisOne\Enum\JwtScope;
+use AegisOne\Extensions\Lcobucci\JWT\Encoding\TimestampDates;
+use AegisOne\Models\Node;
+use AegisOne\Models\User;
 
 final readonly class NodeJwt
 {

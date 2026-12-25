@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace AegisOne\Actions\Servers;
 
 use Exception;
 use Illuminate\Support\Facades\Event;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Servers\TogglesServerSuspension;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Servers\TogglesServerSuspension;
+use AegisOne\Events\Server\OperationCompleted;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Server;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 final readonly class ToggleServerSuspension implements TogglesServerSuspension

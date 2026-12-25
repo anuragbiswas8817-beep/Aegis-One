@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Activity;
+namespace AegisOne\Actions\Activity;
 
 use DateTimeInterface;
 use Exception;
@@ -12,12 +12,12 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Activity\IngestsActivityLogs;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\ActivityLogSubject;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Activity\IngestsActivityLogs;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Models\ActivityLogSubject;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
 
 /**
  * @phpstan-type ActivityEvent array{user: string|null, server: string, event: string, metadata: array<mixed>, ip: string|null, timestamp: string}

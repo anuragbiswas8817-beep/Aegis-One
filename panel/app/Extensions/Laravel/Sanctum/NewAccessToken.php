@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Laravel\Sanctum;
+namespace AegisOne\Extensions\Laravel\Sanctum;
 
-use Pterodactyl\Models\ApiKey;
+use AegisOne\Models\ApiKey;
 
 /**
  * Panel equivalent of Sanctum's NewAccessToken value object. It is intentionally

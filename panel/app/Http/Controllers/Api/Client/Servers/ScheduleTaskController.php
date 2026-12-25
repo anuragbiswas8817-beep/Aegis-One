@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client\Servers;
+namespace AegisOne\Http\Controllers\Api\Client\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -10,18 +10,18 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Schedules\CreatesScheduleTasks;
-use Pterodactyl\Contracts\Schedules\DeletesScheduleTasks;
-use Pterodactyl\Contracts\Schedules\UpdatesScheduleTasks;
-use Pterodactyl\Exceptions\Service\ServiceLimitExceededException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Client\ClientApiController;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Schedules\DeleteTaskRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Schedules\StoreTaskRequest;
-use Pterodactyl\Http\Resources\Api\Client\TaskResource;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Task;
+use AegisOne\Contracts\Schedules\CreatesScheduleTasks;
+use AegisOne\Contracts\Schedules\DeletesScheduleTasks;
+use AegisOne\Contracts\Schedules\UpdatesScheduleTasks;
+use AegisOne\Exceptions\Service\ServiceLimitExceededException;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Controllers\Api\Client\ClientApiController;
+use AegisOne\Http\Requests\Api\Client\Servers\Schedules\DeleteTaskRequest;
+use AegisOne\Http\Requests\Api\Client\Servers\Schedules\StoreTaskRequest;
+use AegisOne\Http\Resources\Api\Client\TaskResource;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Server;
+use AegisOne\Models\Task;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Server Schedules', 'Create, update, execute, delete, and manage scheduled server tasks.')]

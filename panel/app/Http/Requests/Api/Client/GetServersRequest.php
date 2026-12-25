@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client;
+namespace AegisOne\Http\Requests\Api\Client;
 
 use Illuminate\Validation\Rule;
 

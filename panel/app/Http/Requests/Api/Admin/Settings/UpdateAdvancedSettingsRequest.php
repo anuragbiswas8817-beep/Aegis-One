@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Settings;
+namespace AegisOne\Http\Requests\Api\Admin\Settings;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
 
 class UpdateAdvancedSettingsRequest extends AdminApiRequest
 {
@@ -25,21 +25,21 @@ class UpdateAdvancedSettingsRequest extends AdminApiRequest
             'recaptcha:enabled' => ['required', 'in:true,false'],
             'recaptcha:secret_key' => ['nullable', 'string', 'max:191'],
             'recaptcha:website_key' => ['required', 'string', 'max:191'],
-            'pterodactyl:guzzle:timeout' => ['required', 'integer', 'between:1,60'],
-            'pterodactyl:guzzle:connect_timeout' => ['required', 'integer', 'between:1,60'],
-            'pterodactyl:client_features:allocations:enabled' => ['required', 'in:true,false'],
-            'pterodactyl:client_features:allocations:range_start' => [
+            'aegisone:guzzle:timeout' => ['required', 'integer', 'between:1,60'],
+            'aegisone:guzzle:connect_timeout' => ['required', 'integer', 'between:1,60'],
+            'aegisone:client_features:allocations:enabled' => ['required', 'in:true,false'],
+            'aegisone:client_features:allocations:range_start' => [
                 'nullable',
-                'required_if:pterodactyl:client_features:allocations:enabled,true',
+                'required_if:aegisone:client_features:allocations:enabled,true',
                 'integer',
                 'between:1024,65535',
             ],
-            'pterodactyl:client_features:allocations:range_end' => [
+            'aegisone:client_features:allocations:range_end' => [
                 'nullable',
-                'required_if:pterodactyl:client_features:allocations:enabled,true',
+                'required_if:aegisone:client_features:allocations:enabled,true',
                 'integer',
                 'between:1024,65535',
-                'gt:pterodactyl:client_features:allocations:range_start',
+                'gt:aegisone:client_features:allocations:range_start',
             ],
         ];
     }
@@ -51,11 +51,11 @@ class UpdateAdvancedSettingsRequest extends AdminApiRequest
             'recaptcha:enabled' => 'reCAPTCHA Enabled',
             'recaptcha:secret_key' => 'reCAPTCHA Secret Key',
             'recaptcha:website_key' => 'reCAPTCHA Website Key',
-            'pterodactyl:guzzle:timeout' => 'HTTP Request Timeout',
-            'pterodactyl:guzzle:connect_timeout' => 'HTTP Connection Timeout',
-            'pterodactyl:client_features:allocations:enabled' => 'Auto Create Allocations Enabled',
-            'pterodactyl:client_features:allocations:range_start' => 'Starting Port',
-            'pterodactyl:client_features:allocations:range_end' => 'Ending Port',
+            'aegisone:guzzle:timeout' => 'HTTP Request Timeout',
+            'aegisone:guzzle:connect_timeout' => 'HTTP Connection Timeout',
+            'aegisone:client_features:allocations:enabled' => 'Auto Create Allocations Enabled',
+            'aegisone:client_features:allocations:range_start' => 'Starting Port',
+            'aegisone:client_features:allocations:range_end' => 'Ending Port',
         ];
     }
 
@@ -70,15 +70,15 @@ class UpdateAdvancedSettingsRequest extends AdminApiRequest
         $values = [
             'recaptcha:enabled' => $this->string('recaptcha:enabled')->toString(),
             'recaptcha:website_key' => $this->string('recaptcha:website_key')->toString(),
-            'pterodactyl:guzzle:timeout' => $this->integer('pterodactyl:guzzle:timeout'),
-            'pterodactyl:guzzle:connect_timeout' => $this->integer('pterodactyl:guzzle:connect_timeout'),
-            'pterodactyl:client_features:allocations:enabled' => $this->string('pterodactyl:client_features:allocations:enabled')->toString(),
-            'pterodactyl:client_features:allocations:range_start' => $this->input('pterodactyl:client_features:allocations:range_start') === null
+            'aegisone:guzzle:timeout' => $this->integer('aegisone:guzzle:timeout'),
+            'aegisone:guzzle:connect_timeout' => $this->integer('aegisone:guzzle:connect_timeout'),
+            'aegisone:client_features:allocations:enabled' => $this->string('aegisone:client_features:allocations:enabled')->toString(),
+            'aegisone:client_features:allocations:range_start' => $this->input('aegisone:client_features:allocations:range_start') === null
                 ? null
-                : $this->integer('pterodactyl:client_features:allocations:range_start'),
-            'pterodactyl:client_features:allocations:range_end' => $this->input('pterodactyl:client_features:allocations:range_end') === null
+                : $this->integer('aegisone:client_features:allocations:range_start'),
+            'aegisone:client_features:allocations:range_end' => $this->input('aegisone:client_features:allocations:range_end') === null
                 ? null
-                : $this->integer('pterodactyl:client_features:allocations:range_end'),
+                : $this->integer('aegisone:client_features:allocations:range_end'),
         ];
 
         if ($this->filled('recaptcha:secret_key')) {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { LogOut, Menu, Moon, Sun } from 'lucide-react';
-import { Avatar, NamedIcon, PanelLink, SpinnerOverlay, cn, usePanelLocation } from '@pterodactyl/sdk';
-import { Main, Slot, View, type ViewProps } from '@pterodactyl/sdk/theme';
+import { Avatar, NamedIcon, PanelLink, SpinnerOverlay, cn, usePanelLocation } from '@aegisone/sdk';
+import { Main, Slot, View, type ViewProps } from '@aegisone/sdk/theme';
 import AreaNav from './AreaNav';
 
 const item = [

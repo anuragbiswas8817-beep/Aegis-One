@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionJobProgressTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionJobProgressTest;
 
 use InvalidArgumentException;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionJobProgress;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionJobProgress;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 

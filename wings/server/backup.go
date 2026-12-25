@@ -13,10 +13,10 @@ import (
 	"errors"
 	cerrdefs "github.com/containerd/errdefs"
 
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/server/backup"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/aegisone/wings/environment"
+	"github.com/aegisone/wings/remote"
+	"github.com/aegisone/wings/server/backup"
+	"github.com/aegisone/wings/server/filesystem"
 )
 
 // Notifies the panel of a backup's state and returns an error if one is encountered

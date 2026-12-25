@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Maintenance;
+namespace AegisOne\Console\Commands\Maintenance;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use InvalidArgumentException;
-use Pterodactyl\Models\Backup;
+use AegisOne\Models\Backup;
 
 #[Description('Marks all backups older than "n" minutes that have not yet completed as being failed.')]
 #[Signature('p:maintenance:prune-backups {--prune-age=}')]

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Facades;
+namespace AegisOne\Facades;
 
 use Illuminate\Support\Facades\Facade;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Daemon\DaemonManager;
-use Pterodactyl\Services\Daemon\NodeClient;
-use Pterodactyl\Services\Daemon\ServerClient;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Services\Daemon\DaemonManager;
+use AegisOne\Services\Daemon\NodeClient;
+use AegisOne\Services\Daemon\ServerClient;
 
 /**
  * @method static ServerClient server(Server $server, Node|null $node = null)

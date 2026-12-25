@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Themes\ThemeLifecycleTest;
+namespace AegisOne\Tests\Pest\Integration\Services\Themes\ThemeLifecycleTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Contracts\Extensions\InstallsExtensions;
-use Pterodactyl\Contracts\Extensions\RemovesExtensions;
-use Pterodactyl\Contracts\Extensions\SetsExtensionEnabled;
-use Pterodactyl\Contracts\Themes\ActivatesThemes;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Themes\ThemeRepository;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Extensions\InstallsExtensions;
+use AegisOne\Contracts\Extensions\RemovesExtensions;
+use AegisOne\Contracts\Extensions\SetsExtensionEnabled;
+use AegisOne\Contracts\Themes\ActivatesThemes;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Services\Extensions\ExtensionAssetPublisher;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Themes\ThemeRepository;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 
@@ -59,7 +59,7 @@ function themePackage(string $id, array $theme = [], array $files = []): string
         }
 
         return $path;
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 test('a stylesheet-only theme publishes, activates, lists and resets from the console', function (): void {

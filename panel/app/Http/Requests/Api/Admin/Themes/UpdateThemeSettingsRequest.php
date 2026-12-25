@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Themes;
+namespace AegisOne\Http\Requests\Api\Admin\Themes;
 
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Rules\ValidExtensionSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingValueGuard;
+use AegisOne\Rules\ValidExtensionSettings;
+use AegisOne\Services\Extensions\ExtensionSettingsDefinition;
+use AegisOne\Services\Extensions\ExtensionSettingValueGuard;
 
 class UpdateThemeSettingsRequest extends UpdateThemeRequest
 {

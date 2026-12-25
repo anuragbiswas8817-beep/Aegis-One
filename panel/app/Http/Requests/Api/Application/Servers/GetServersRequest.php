@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Servers;
+namespace AegisOne\Http\Requests\Api\Application\Servers;
 
 class GetServersRequest extends GetServerRequest
 {

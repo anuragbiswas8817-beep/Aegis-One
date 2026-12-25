@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Console\Commands\UpgradeCommandTest;
+namespace AegisOne\Tests\Pest\Integration\Console\Commands\UpgradeCommandTest;
 
 use Closure;
 use Illuminate\Process\Exceptions\ProcessFailedException;
@@ -12,8 +12,8 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Process;
 use InvalidArgumentException;
-use Pterodactyl\Console\Commands\UpgradeCommand;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Console\Commands\UpgradeCommand;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 use RuntimeException;
 
 uses(IntegrationTestCase::class);
@@ -90,7 +90,7 @@ test('upgrade downloads the newest published 2.x release', function (): void {
     expect(Artisan::call('p:upgrade', OPTIONS))->toBe(0);
 
     Process::assertRan(fn (PendingProcess $process): bool => $process->command[0] === 'curl'
-        && end($process->command) === 'https://github.com/pterodactyl/panel/releases/download/v2.1.0/panel.tar.gz');
+        && end($process->command) === 'https://github.com/aegisone/panel/releases/download/v2.1.0/panel.tar.gz');
     Process::assertRan(fn (PendingProcess $process): bool => $process->command[0] === 'tar' && $process->command[1] === '-xzvf');
     Process::assertRan(artisan('up'));
     expect(Artisan::output())->toContain('Panel has been successfully upgraded.');
@@ -103,7 +103,7 @@ test('upgrade downloads the requested release', function (string $release): void
 
     Http::assertNothingSent();
     Process::assertRan(fn (PendingProcess $process): bool => $process->command[0] === 'curl'
-        && end($process->command) === 'https://github.com/pterodactyl/panel/releases/download/v2.0.10/panel.tar.gz');
+        && end($process->command) === 'https://github.com/aegisone/panel/releases/download/v2.0.10/panel.tar.gz');
 })->with(['2.0.10', 'v2.0.10']);
 
 test('upgrade refuses a release from another major version before changing anything', function (): void {
@@ -140,7 +140,7 @@ test('upgrade looks past the first page of releases', function (): void {
 
     Http::assertSentCount(2);
     Process::assertRan(fn (PendingProcess $process): bool => $process->command[0] === 'curl'
-        && end($process->command) === 'https://github.com/pterodactyl/panel/releases/download/v2.0.3/panel.tar.gz');
+        && end($process->command) === 'https://github.com/aegisone/panel/releases/download/v2.0.3/panel.tar.gz');
 });
 
 test('upgrade refuses a release that is not a full version number', function (): void {

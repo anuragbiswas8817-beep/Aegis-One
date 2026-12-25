@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Schedules;
+namespace AegisOne\Actions\Schedules;
 
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Schedules\DeletesScheduleTasks;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
+use AegisOne\Contracts\Schedules\DeletesScheduleTasks;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Task;
 
 final readonly class DeleteScheduleTask implements DeletesScheduleTasks
 {

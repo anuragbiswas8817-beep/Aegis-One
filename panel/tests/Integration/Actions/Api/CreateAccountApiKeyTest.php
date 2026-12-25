@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Api\CreateAccountApiKeyTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Api\CreateAccountApiKeyTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Api\CreatesAccountApiKeys;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Api\CreatesAccountApiKeys;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Models\ApiKey;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

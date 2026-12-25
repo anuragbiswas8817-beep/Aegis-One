@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Mounts;
+namespace AegisOne\Http\Controllers\Api\Admin\Mounts;
 
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Mounts\AttachesNodesToMounts;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Mounts\AttachNodesRequest;
-use Pterodactyl\Http\Resources\Api\Admin\MountResource;
-use Pterodactyl\Models\Mount;
+use AegisOne\Contracts\Mounts\AttachesNodesToMounts;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Mounts\AttachNodesRequest;
+use AegisOne\Http\Resources\Api\Admin\MountResource;
+use AegisOne\Models\Mount;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Mounts', 'Create and manage mount definitions and their egg or node attachments.')]

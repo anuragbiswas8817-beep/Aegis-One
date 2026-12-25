@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Remote\ServerTransferControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Remote\ServerTransferControllerTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\ServerTransfer;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Events\Server\OperationCompleted;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Models\ServerTransfer;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 beforeEach(function () {

@@ -28,7 +28,7 @@ const Search = () => null;
 const configure = (overrides: Partial<ThemeBootstrap>, rootAdmin = true) => {
     Object.assign(window, {
         SiteConfiguration: { theme: overrides },
-        PterodactylUser: { uuid: 'u', username: 'admin', email: 'a@example.test', root_admin: rootAdmin },
+        AegisOneUser: { uuid: 'u', username: 'admin', email: 'a@example.test', root_admin: rootAdmin },
     });
 };
 
@@ -54,7 +54,7 @@ afterEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
     toastError.mockClear();
-    Object.assign(window, { SiteConfiguration: undefined, PterodactylUser: undefined });
+    Object.assign(window, { SiteConfiguration: undefined, AegisOneUser: undefined });
 });
 
 const layerIds = (name: string) => views.getViewChain(name).map((layer) => layer.id);
@@ -168,6 +168,6 @@ describe('useTheme', () => {
         expect(result.current.scheme).toBe('light');
         expect(document.documentElement).toHaveClass('light');
         expect(document.documentElement).not.toHaveClass('dark');
-        expect(document.cookie).toContain('pterodactyl_scheme=light');
+        expect(document.cookie).toContain('aegisone_scheme=light');
     });
 });

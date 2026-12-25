@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\DatabaseHosts\DatabaseHostControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\DatabaseHosts\DatabaseHostControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Testing\Assert;
 use PDOException;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Extensions\DynamicDatabaseConnection;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Models\Database;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 when accessed by a non-root-administrator. */
@@ -188,5 +188,5 @@ function mockDynamicConnection(): FakeDynamicDatabaseConnection
         $this->app->instance(DynamicDatabaseConnection::class, $fake);
 
         return $fake;
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Settings\SettingsControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Settings\SettingsControllerTest;
 
 use Illuminate\Contracts\Encryption\Encrypter;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Notification;
-use Pterodactyl\Models\Setting;
-use Pterodactyl\Notifications\MailTested;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Models\Setting;
+use AegisOne\Notifications\MailTested;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 error when accessed by a non-root-administrator. */
@@ -19,7 +19,7 @@ dataset('settingsEndpointsDataProvider', function () {
 test('get settings', function () {
     $response = $this->getJson(route('api.admin.settings'));
     $response->assertStatus(Response::HTTP_OK);
-    $response->assertJsonStructure(['general' => ['app:name', 'pterodactyl:auth:2fa_required', 'pterodactyl:client_features:avatars:enabled', 'app:locale'], 'mail' => ['mail:mailers:smtp:host', 'mail:mailers:smtp:port', 'mail:mailers:smtp:encryption', 'mail:mailers:smtp:username', 'mail:from:address', 'mail:from:name'], 'advanced' => ['recaptcha:enabled', 'recaptcha:secret_key', 'recaptcha:website_key', 'pterodactyl:guzzle:timeout', 'pterodactyl:guzzle:connect_timeout', 'pterodactyl:client_features:allocations:enabled'], 'meta' => ['load_environment_only', 'show_recaptcha_warning']]);
+    $response->assertJsonStructure(['general' => ['app:name', 'aegisone:auth:2fa_required', 'aegisone:client_features:avatars:enabled', 'app:locale'], 'mail' => ['mail:mailers:smtp:host', 'mail:mailers:smtp:port', 'mail:mailers:smtp:encryption', 'mail:mailers:smtp:username', 'mail:from:address', 'mail:from:name'], 'advanced' => ['recaptcha:enabled', 'recaptcha:secret_key', 'recaptcha:website_key', 'aegisone:guzzle:timeout', 'aegisone:guzzle:connect_timeout', 'aegisone:client_features:allocations:enabled'], 'meta' => ['load_environment_only', 'show_recaptcha_warning']]);
     // The SMTP password must always be redacted to an empty string.
     $response->assertJsonPath('mail.mail:mailers:smtp:password', '');
 });
@@ -40,8 +40,8 @@ test('update general', function () {
     $response->assertStatus(Response::HTTP_NO_CONTENT);
     $this->assertDatabaseHas('settings', ['key' => 'settings::app:name', 'value' => 'Test Panel']);
     expect(Setting::fetch('settings::app:name'))->toBe('Test Panel');
-    expect((string) Setting::fetch('settings::pterodactyl:auth:2fa_required'))->toBe('1');
-    expect(Setting::fetch('settings::pterodactyl:client_features:avatars:enabled'))->toBe('true');
+    expect((string) Setting::fetch('settings::aegisone:auth:2fa_required'))->toBe('1');
+    expect(Setting::fetch('settings::aegisone:client_features:avatars:enabled'))->toBe('true');
     expect(Setting::fetch('settings::app:locale'))->toBe('en');
 });
 test('update mail', function () {
@@ -69,7 +69,7 @@ test('update advanced', function () {
     $response->assertStatus(Response::HTTP_NO_CONTENT);
     $this->assertDatabaseHas('settings', ['key' => 'settings::recaptcha:secret_key', 'value' => 'secret-key']);
     expect(Setting::fetch('settings::recaptcha:secret_key'))->toBe('secret-key');
-    expect((string) Setting::fetch('settings::pterodactyl:client_features:allocations:range_start'))->toBe('5000');
+    expect((string) Setting::fetch('settings::aegisone:client_features:allocations:range_start'))->toBe('5000');
 });
 test('update advanced keeps recaptcha secret key when blank', function () {
     Setting::put('settings::recaptcha:secret_key', 'existing-secret-key');
@@ -105,5 +105,5 @@ function validMailPayload(): array
 /** Return a valid payload for updating the advanced Panel settings. */
 function validAdvancedPayload(): array
 {
-    return ['recaptcha:enabled' => 'true', 'recaptcha:secret_key' => 'secret-key', 'recaptcha:website_key' => 'website-key', 'pterodactyl:guzzle:timeout' => 15, 'pterodactyl:guzzle:connect_timeout' => 5, 'pterodactyl:client_features:allocations:enabled' => 'true', 'pterodactyl:client_features:allocations:range_start' => 5000, 'pterodactyl:client_features:allocations:range_end' => 6000];
+    return ['recaptcha:enabled' => 'true', 'recaptcha:secret_key' => 'secret-key', 'recaptcha:website_key' => 'website-key', 'aegisone:guzzle:timeout' => 15, 'aegisone:guzzle:connect_timeout' => 5, 'aegisone:client_features:allocations:enabled' => 'true', 'aegisone:client_features:allocations:range_start' => 5000, 'aegisone:client_features:allocations:range_end' => 6000];
 }

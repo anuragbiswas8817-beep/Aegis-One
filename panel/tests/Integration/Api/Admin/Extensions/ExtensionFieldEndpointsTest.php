@@ -2,35 +2,35 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Extensions\ExtensionFieldEndpointsTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Extensions\ExtensionFieldEndpointsTest;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Extensions\Fields;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionFieldRegistry;
-use Pterodactyl\Services\Extensions\ExtensionRegistration;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonConfiguration;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
-use Pterodactyl\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
+use AegisOne\Extensions\DynamicDatabaseConnection;
+use AegisOne\Extensions\Fields;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Extension;
+use AegisOne\Models\Location;
+use AegisOne\Models\Mount;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionFieldRegistry;
+use AegisOne\Services\Extensions\ExtensionRegistration;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonConfiguration;
+use AegisOne\Tests\Support\Fakes\FakeDaemonServer;
+use AegisOne\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
 use RuntimeException;
 use stdClass;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 
@@ -213,7 +213,7 @@ function registerFields(string $model, string $fields): void
 {
     (function () use ($model, $fields): void {
         $this->app->make(ExtensionFieldRegistry::class)->register('fields', $model, $fields, $this->app->make(ExtensionRegistration::class));
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 /**
@@ -224,8 +224,8 @@ function formCase(string $endpoint): array
     return (function () use ($endpoint): array {
         $route = fn (string $name, array $parameters = []): string => route('api.admin.'.$name, $parameters);
         $userPayload = ['username' => 'ext-user', 'email' => 'ext-user@example.test', 'name_first' => 'Ext', 'name_last' => 'User'];
-        $nodePayload = fn (Location $location): array => ['name' => 'ExtNode', 'description' => 'Extension node.', 'location_id' => $location->id, 'public' => true, 'fqdn' => 'localhost', 'scheme' => 'https', 'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 2048, 'memory_overallocate' => 0, 'disk' => 20480, 'disk_overallocate' => 0, 'upload_size' => 100, 'daemon_listen' => 8080, 'daemon_sftp' => 2022, 'daemon_base' => '/var/lib/pterodactyl/volumes'];
-        $eggPayload = ['name' => 'Ext Egg', 'description' => 'Extension egg.', 'docker_images' => 'Java 17|ghcr.io/pterodactyl/yolks:java_17', 'startup' => 'java -jar server.jar', 'config_stop' => 'stop', 'config_startup' => '{"done": ["Done"]}', 'config_logs' => '{}', 'config_files' => '{}'];
+        $nodePayload = fn (Location $location): array => ['name' => 'ExtNode', 'description' => 'Extension node.', 'location_id' => $location->id, 'public' => true, 'fqdn' => 'localhost', 'scheme' => 'https', 'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 2048, 'memory_overallocate' => 0, 'disk' => 20480, 'disk_overallocate' => 0, 'upload_size' => 100, 'daemon_listen' => 8080, 'daemon_sftp' => 2022, 'daemon_base' => '/var/lib/aegisone/volumes'];
+        $eggPayload = ['name' => 'Ext Egg', 'description' => 'Extension egg.', 'docker_images' => 'Java 17|ghcr.io/aegisone/yolks:java_17', 'startup' => 'java -jar server.jar', 'config_stop' => 'stop', 'config_startup' => '{"done": ["Done"]}', 'config_logs' => '{}', 'config_files' => '{}'];
         $mountPayload = ['name' => 'Ext Mount', 'description' => 'Extension mount.', 'source' => '/mnt/ext-source', 'target' => '/mnt/ext-target', 'read_only' => false, 'user_mountable' => false];
         $hostPayload = ['name' => 'Ext Host', 'host' => '127.0.0.1', 'port' => 3306, 'username' => 'extuser', 'password' => 'extpassword'];
 
@@ -246,7 +246,7 @@ function formCase(string $endpoint): array
             'servers.store' => (function () use ($route): array {
                 $node = Node::factory()->for(Location::factory())->create();
                 $allocation = Allocation::factory()->create(['node_id' => $node->id]);
-                $egg = Egg::query()->where('author', 'support@pterodactyl.io')->where('name', 'Bungeecord')->firstOrFail();
+                $egg = Egg::query()->where('author', 'support@aegisone.io')->where('name', 'Bungeecord')->firstOrFail();
                 new FakeDaemonServer;
 
                 return ['POST', $route('servers.store'), ['name' => 'ExtServer', 'description' => 'Extension server.', 'owner_id' => User::factory()->create()->id, 'egg_id' => $egg->id, 'docker_image' => 'java:8', 'startup' => 'java -jar server.jar', 'environment' => ['BUNGEE_VERSION' => '123', 'SERVER_JARFILE' => 'server.jar'], 'memory' => 512, 'swap' => 0, 'disk' => 1024, 'io' => 500, 'cpu' => 0, 'threads' => null, 'database_limit' => 0, 'allocation_limit' => 0, 'backup_limit' => 0, 'primary_allocation_id' => $allocation->id], fn (): ?Model => Server::query()->where('name', 'ExtServer')->first(), null];
@@ -283,5 +283,5 @@ function formCase(string $endpoint): array
         };
 
         return ['method' => $case[0], 'url' => $case[1], 'payload' => $case[2], 'find' => $case[3], 'subject' => $case[4]];
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Auth;
+namespace AegisOne\Http\Controllers\Auth;
 
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Contracts\Auth\CanResetPassword;
@@ -14,11 +14,11 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Unauthenticated;
-use Pterodactyl\Contracts\Users\UpdatesUserPasswords;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Http\Requests\Auth\ResetPasswordRequest;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Users\UpdatesUserPasswords;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Http\Controllers\Controller;
+use AegisOne\Http\Requests\Auth\ResetPasswordRequest;
+use AegisOne\Models\User;
 
 #[Group('Authentication', 'Browser session authentication endpoints used by the panel frontend.', authenticated: false)]
 class ResetPasswordController extends Controller

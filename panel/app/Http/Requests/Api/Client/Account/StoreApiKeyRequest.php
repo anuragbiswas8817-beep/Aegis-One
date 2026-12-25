@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Account;
+namespace AegisOne\Http\Requests\Api\Client\Account;
 
 use Closure;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Actions\Api\CreateAccountApiKey;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Validation\Concerns\ValidatesAllowedIps;
+use AegisOne\Actions\Api\CreateAccountApiKey;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Validation\Concerns\ValidatesAllowedIps;
 
 class StoreApiKeyRequest extends ClientApiRequest
 {

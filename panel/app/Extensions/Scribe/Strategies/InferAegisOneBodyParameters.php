@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Scribe\Strategies;
+namespace AegisOne\Extensions\Scribe\Strategies;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Http\FormRequest;
@@ -12,13 +12,13 @@ use Illuminate\Support\Arr;
 use Illuminate\Validation\Rules\Password;
 use Knuckles\Scribe\Extracting\Strategies\BodyParameters\GetFromFormRequest;
 use Knuckles\Scribe\Tools\Globals;
-use Pterodactyl\Extensions\Scribe\Support\PterodactylDocumentation;
+use AegisOne\Extensions\Scribe\Support\AegisOneDocumentation;
 use ReflectionClass;
 use ReflectionFunctionAbstract;
 use ReflectionNamedType;
 use Throwable;
 
-class InferPterodactylBodyParameters extends GetFromFormRequest
+class InferAegisOneBodyParameters extends GetFromFormRequest
 {
     /**
      * @return array<string, array<mixed>>
@@ -92,7 +92,7 @@ class InferPterodactylBodyParameters extends GetFromFormRequest
         }
 
         foreach ($parameters as $name => $parameter) {
-            if ($type = PterodactylDocumentation::fieldType($name)) {
+            if ($type = AegisOneDocumentation::fieldType($name)) {
                 $parameters[$name]['type'] = $type;
             }
 
@@ -110,7 +110,7 @@ class InferPterodactylBodyParameters extends GetFromFormRequest
                 $parameters[$name]['type'] = $type;
             }
 
-            $parameters[$name]['example'] = PterodactylDocumentation::fieldExample($name, $type);
+            $parameters[$name]['example'] = AegisOneDocumentation::fieldExample($name, $type);
         }
 
         return $parameters;
@@ -141,7 +141,7 @@ class InferPterodactylBodyParameters extends GetFromFormRequest
                 continue;
             }
 
-            $description = PterodactylDocumentation::fieldDescription($name);
+            $description = AegisOneDocumentation::fieldDescription($name);
             foreach (is_array($rules[$name]) ? $rules[$name] : [] as $rule) {
                 // Laravel's Password rule has no docs() of its own, so its policy is described here.
                 if ($rule instanceof Password) {

@@ -1,5 +1,5 @@
 /* The panel stylesheet. The build brings in Aurora's after it, so this file only retunes Aurora. */
-@import '@pterodactyl/sdk/theme-entry.css';
+@import '@aegisone/sdk/theme-entry.css';
 
 /* Aurora's tokens, warmer. Its glass, sidebar and skins read them. */
 :root {

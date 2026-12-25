@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Extensions\ExtensionRouteAuthorizationTest;
+namespace AegisOne\Tests\Pest\Integration\Services\Extensions\ExtensionRouteAuthorizationTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Extensions\ExtensionProvider;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Services\Extensions\ExtensionProviderLoader;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Extensions\ExtensionProvider;
+use AegisOne\Models\ApiKey;
+use AegisOne\Models\Extension;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
+use AegisOne\Services\Acl\Api\AdminAcl;
+use AegisOne\Services\Extensions\ExtensionProviderLoader;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 
@@ -47,7 +47,7 @@ beforeEach(function (): void {
     <?php
 
     use Illuminate\Support\Facades\Route;
-    use Pterodactyl\Models\Server;
+    use AegisOne\Models\Server;
 
     Route::get('/status', fn (): string => 'ready');
     Route::get('/servers/{server}/status', fn (Server $server): string => $server->uuid);

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Transfers;
+namespace AegisOne\Actions\Transfers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Contracts\Transfers\FailsTransfers;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\ServerTransfer;
+use AegisOne\Contracts\Transfers\FailsTransfers;
+use AegisOne\Events\Server\OperationCompleted;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\ServerTransfer;
 
 final readonly class FailTransfer implements FailsTransfers
 {

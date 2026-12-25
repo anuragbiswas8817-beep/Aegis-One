@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Integration\Api\Admin;
+namespace AegisOne\Tests\Integration\Api\Admin;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Traits\Http\IntegrationJsonRequestAssertions;
-use Pterodactyl\Tests\Traits\Integration\CreatesTestModels;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Traits\Http\IntegrationJsonRequestAssertions;
+use AegisOne\Tests\Traits\Integration\CreatesTestModels;
 
 abstract class AdminApiIntegrationTestCase extends IntegrationTestCase
 {

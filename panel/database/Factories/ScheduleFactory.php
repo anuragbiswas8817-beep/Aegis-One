@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Server;
 
 /**
  * @extends Factory<Schedule>

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Mounts\UpdateMountTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Mounts\UpdateMountTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Mounts\UpdatesMounts;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Mounts\UpdatesMounts;
+use AegisOne\Models\Mount;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 
@@ -58,7 +58,7 @@ test('mounts updated without the http api meet the same rules', function (array 
     expect($mount->fresh()->getAttributes())->toBe($before);
 })->with([
     'a taken name' => [['name' => 'Taken'], 'name'],
-    'a source within the wings configuration' => [['source' => '/var/lib/pterodactyl/volumes/../../../../etc/pterodactyl'], 'source'],
+    'a source within the wings configuration' => [['source' => '/var/lib/aegisone/volumes/../../../../etc/aegisone'], 'source'],
     'a missing target' => [['target' => null], 'target'],
     'a user mountable flag that is not a boolean' => [['user_mountable' => 'on'], 'user_mountable'],
 ]);

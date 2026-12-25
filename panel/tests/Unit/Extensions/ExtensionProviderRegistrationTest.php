@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Extensions\ExtensionProviderRegistrationTest;
+namespace AegisOne\Tests\Pest\Unit\Extensions\ExtensionProviderRegistrationTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Extensions\ExtensionProvider;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Extensions\ExtensionProvider;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 beforeEach(function (): void {

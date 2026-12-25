@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Servers\ServerControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Servers\ServerControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Testing\Assert;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonServer;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 when accessed by a non-root administrator. */
@@ -103,7 +103,7 @@ test('create server', function (): void {
     /** @var Allocation $allocation */
     $allocation = Allocation::factory()->create(['node_id' => $node->id]);
     /** @var Egg $egg */
-    $egg = Egg::query()->where('author', 'support@pterodactyl.io')->where('name', 'Bungeecord')->firstOrFail();
+    $egg = Egg::query()->where('author', 'support@aegisone.io')->where('name', 'Bungeecord')->firstOrFail();
     $fake = new FakeDaemonServer;
     $response = $this->postJson(route('api.admin.servers.store'), ['name' => 'NewServer', 'description' => 'A brand new server.', 'owner_id' => $user->id, 'egg_id' => $egg->id, 'docker_image' => 'java:8', 'startup' => 'java -jar server.jar', 'environment' => ['BUNGEE_VERSION' => '123', 'SERVER_JARFILE' => 'server.jar'], 'memory' => 512, 'swap' => 0, 'disk' => 1024, 'io' => 500, 'cpu' => 0, 'threads' => null, 'database_limit' => 0, 'allocation_limit' => 0, 'backup_limit' => 0, 'primary_allocation_id' => $allocation->id]);
     $response->assertStatus(Response::HTTP_CREATED);
@@ -123,7 +123,7 @@ test('create server hands its admin fields to the server', function (): void {
 
     $server = Server::query()->findOrFail($response->json('attributes.id'));
     expect($server->external_id)->toBe('admin-ext-1')
-        ->and($server->image)->toBe('ghcr.io/pterodactyl/yolks:java_21')
+        ->and($server->image)->toBe('ghcr.io/aegisone/yolks:java_21')
         ->and($server->oom_disabled)->toBeFalse()
         ->and($server->skip_scripts)->toBeTrue()
         ->and($server->threads)->toBe('0')
@@ -163,8 +163,8 @@ function adminServerPayload(int $allocationId): array
     return [
         'name' => 'Admin Server',
         'owner_id' => User::factory()->create()->id,
-        'egg_id' => Egg::query()->where('author', 'support@pterodactyl.io')->where('name', 'Bungeecord')->firstOrFail()->id,
-        'docker_image' => 'ghcr.io/pterodactyl/yolks:java_21',
+        'egg_id' => Egg::query()->where('author', 'support@aegisone.io')->where('name', 'Bungeecord')->firstOrFail()->id,
+        'docker_image' => 'ghcr.io/aegisone/yolks:java_21',
         'startup' => 'java -jar server.jar',
         'environment' => ['BUNGEE_VERSION' => '123', 'SERVER_JARFILE' => 'server.jar'],
         'memory' => 512,

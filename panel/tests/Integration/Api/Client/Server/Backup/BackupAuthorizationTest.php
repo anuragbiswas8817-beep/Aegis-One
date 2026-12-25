@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Backup\BackupAuthorizationTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\Backup\BackupAuthorizationTest;
 
 use Carbon\CarbonImmutable;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonBackup;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Subuser;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonBackup;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('methodDataProvider', function () {

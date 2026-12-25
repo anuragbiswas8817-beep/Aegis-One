@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Enum;
+namespace AegisOne\Enum;
 
 /**
  * Fine-grained permission keys declared by admin API requests. Enforcement is currently

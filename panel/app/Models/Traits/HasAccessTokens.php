@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models\Traits;
+namespace AegisOne\Models\Traits;
 
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
@@ -10,8 +10,8 @@ use Laravel\Sanctum\Contracts\HasAbilities;
 use Laravel\Sanctum\HasApiTokens;
 use Laravel\Sanctum\PersonalAccessToken;
 use Laravel\Sanctum\Sanctum;
-use Pterodactyl\Extensions\Laravel\Sanctum\NewAccessToken;
-use Pterodactyl\Models\ApiKey;
+use AegisOne\Extensions\Laravel\Sanctum\NewAccessToken;
+use AegisOne\Models\ApiKey;
 
 /**
  * @template TToken of \Laravel\Sanctum\Contracts\HasAbilities

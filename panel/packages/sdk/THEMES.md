@@ -1,6 +1,6 @@
 # Themes
 
-A theme changes how the Pterodactyl panel looks. This guide goes from shallow to deep: read until you
+A theme changes how the AegisOne panel looks. This guide goes from shallow to deep: read until you
 have what you need, then stop. Most themes never get past level 2.
 
 1. [How themes work](#how-themes-work)
@@ -81,7 +81,7 @@ skip `p:theme:activate` and choose **Preview for me** on **Admin > Themes**.
 
 At this level you edit only `src/theme.css`. The panel links its own stylesheet, then the theme's, so your
 rules win. A stylesheet of plain CSS, such as tokens and `[data-ui]` selectors, needs nothing else. The
-scaffold's starts with `@import '@pterodactyl/sdk/theme-entry.css';`, which a theme that uses Tailwind
+scaffold's starts with `@import '@aegisone/sdk/theme-entry.css';`, which a theme that uses Tailwind
 classes or `@theme` keeps: it builds the panel's stylesheet with the theme's classes added, so its
 utilities are ordered with the panel's. Write plain Tailwind with no prefix.
 
@@ -135,7 +135,7 @@ hairlines instead.
 <!-- sample: level1-css/src/theme.css -->
 ```css
 /* The panel stylesheet with every class the panel uses. Everything after it is this theme's. */
-@import '@pterodactyl/sdk/theme-entry.css';
+@import '@aegisone/sdk/theme-entry.css';
 
 /* A font shipped with the theme: the build copies the file beside dist/theme.css. */
 @font-face {
@@ -193,7 +193,7 @@ hairlines instead.
 <!-- sample: level1-css/extension.json -->
 ```json
 {
-    "$schema": "./node_modules/@pterodactyl/sdk/manifest.schema.json",
+    "$schema": "./node_modules/@aegisone/sdk/manifest.schema.json",
     "id": "sunrise",
     "type": "theme",
     "name": "Sunrise",
@@ -240,7 +240,7 @@ export const skins = {
 ```
 <!-- /sample -->
 
-`npx pterodactyl-theme skins Button` copies classic's file that skins `Button`, `skins/buttons.ts`, into
+`npx aegisone-theme skins Button` copies classic's file that skins `Button`, `skins/buttons.ts`, into
 `src/skins` to start from.
 
 ### Recipes
@@ -339,7 +339,7 @@ const stat = skin('Stat', {
 ```
 <!-- /sample -->
 
-`cn` from `@pterodactyl/sdk/theme` merges classes the same way anywhere else. A `className` passed where a
+`cn` from `@aegisone/sdk/theme` merges classes the same way anywhere else. A `className` passed where a
 primitive is used is merged last, so it wins: `<Button className="mt-4">` replaces the recipe's own `mt-*`
 class.
 
@@ -427,7 +427,7 @@ types these props. Register views by name:
 <!-- sample: level3-sidebar/src/theme.tsx -->
 ```tsx
 import type { ReactNode } from 'react';
-import { Main, defineTheme, lazyView } from '@pterodactyl/sdk/theme';
+import { Main, defineTheme, lazyView } from '@aegisone/sdk/theme';
 
 /** The shell draws every area's navigation, so an area's layout only places its pages. */
 function AreaLayout({ children }: { children?: ReactNode }) {
@@ -469,13 +469,13 @@ is active. [`AreaNav`](#the-shell-knows-the-area) below uses both.
 
 `useNavigation('account' | 'server' | 'admin')` returns an area's items outside its layout. Classic's tab
 bar, which folds items that do not fit into a menu, is `SubNavigation` with `SubNavigationLayout` from
-`@pterodactyl/sdk`. In a menu of your own, `<DropdownMenu.Item destination={{ to: '/account' }}>` is a
+`@aegisone/sdk`. In a menu of your own, `<DropdownMenu.Item destination={{ to: '/account' }}>` is a
 link that navigates and closes the menu, and `<DropdownMenu.Item checked={…}>` a choice such as the
 scheme in use, announced as checked and skinned through the item's `checked` state.
 
 ### Keyboard shortcuts
 
-`useShortcut(keys, handler, { when })` from `@pterodactyl/sdk` calls `handler` when `keys` is pressed: a
+`useShortcut(keys, handler, { when })` from `@aegisone/sdk` calls `handler` when `keys` is pressed: a
 key as `KeyboardEvent.key` names it, such as `d` or `/`, after `mod+` for Cmd on Apple devices and Ctrl
 elsewhere. Keys typed in a field, a dialog or a menu are theirs, a key another handler took first is
 skipped, and `when: false` turns it off. It returns the shortcut's `aria` name for `aria-keyshortcuts`
@@ -515,7 +515,7 @@ renders them where it draws that navigation (`AreaSlot` below); the catalogue li
 
 <!-- sample: level3-sidebar/src/views/AreaNav.tsx -->
 ```tsx
-import { Badge, NamedIcon } from '@pterodactyl/sdk';
+import { Badge, NamedIcon } from '@aegisone/sdk';
 import {
     Navigation,
     NavigationLink,
@@ -524,7 +524,7 @@ import {
     type AdminArea,
     type AppArea,
     type ServerArea,
-} from '@pterodactyl/sdk/theme';
+} from '@aegisone/sdk/theme';
 
 type Area = AccountArea | ServerArea | AdminArea;
 
@@ -602,8 +602,8 @@ draw search in its own bar instead. `w-sidebar` reads `--layout-sidebar-width` a
 ```tsx
 import { useEffect, useState } from 'react';
 import { LogOut, Menu, Moon, Sun } from 'lucide-react';
-import { Avatar, NamedIcon, PanelLink, SpinnerOverlay, cn, usePanelLocation } from '@pterodactyl/sdk';
-import { Main, Slot, View, type ViewProps } from '@pterodactyl/sdk/theme';
+import { Avatar, NamedIcon, PanelLink, SpinnerOverlay, cn, usePanelLocation } from '@aegisone/sdk';
+import { Main, Slot, View, type ViewProps } from '@aegisone/sdk/theme';
 import AreaNav from './AreaNav';
 
 const item = [
@@ -788,12 +788,12 @@ loads, the view shows its placeholder. If it fails, the layer below renders.
 The panel loads the theme entry before its first render, so keep it small. Make every view lazy except
 `layout.auth`, which renders before anything else, and layers as small as a thin layout. The entry and
 the modules it imports eagerly, skins included, may import `react`, `lucide-react` and
-`@pterodactyl/sdk/theme` (which has `cn`); anything from `@pterodactyl/sdk`, such as `Button` or
+`@aegisone/sdk/theme` (which has `cn`); anything from `@aegisone/sdk`, such as `Button` or
 `AreaChart`, belongs in a module behind `lazyView`.
 
 ### Charts
 
-`AreaChart` from `@pterodactyl/sdk` draws what `server.graphs` samples: `data` is its points (`t`, a
+`AreaChart` from `@aegisone/sdk` draws what `server.graphs` samples: `data` is its points (`t`, a
 `performance.now()` time, and a value per series), `series` names each value's `dataKey` and `color`,
 and `live` and `windowMs` keep the plot sliding over the window the model gives. `suggestedMax` sets a
 y-axis maximum that grows with the data, `tickFormatter` formats the axis, and `height` defaults to
@@ -823,7 +823,7 @@ Wings reports it), kept live by the server's websocket, for a status badge.
 
 <!-- sample: level4-console/src/views/ServerLayout.tsx -->
 ```tsx
-import { View, type ViewProps } from '@pterodactyl/sdk/theme';
+import { View, type ViewProps } from '@aegisone/sdk/theme';
 
 /** Classic's server layout, under a header with the server's name and its power controls. */
 export default function ServerLayout({ model, Default }: ViewProps<'layout.server'>) {
@@ -849,8 +849,8 @@ both with `lazyView`, as in [level 3](#level-3-change-the-layout).
 
 <!-- sample: level4-console/src/views/ConsolePage.tsx -->
 ```tsx
-import { Alert, ServerContentBlock } from '@pterodactyl/sdk';
-import { Slot, View, type ServerConsoleModel, type ViewProps } from '@pterodactyl/sdk/theme';
+import { Alert, ServerContentBlock } from '@aegisone/sdk';
+import { Slot, View, type ServerConsoleModel, type ViewProps } from '@aegisone/sdk/theme';
 
 const notices: Record<NonNullable<ServerConsoleModel['notice']>, string> = {
     maintenance: 'This node is under maintenance, so the server cannot be controlled.',
@@ -919,7 +919,7 @@ it in a section of the settings dialog, picked from a list; settings without one
 <!-- sample: settings/extension.json -->
 ```json
 {
-    "$schema": "./node_modules/@pterodactyl/sdk/manifest.schema.json",
+    "$schema": "./node_modules/@aegisone/sdk/manifest.schema.json",
     "id": "sunrise",
     "type": "theme",
     "name": "Sunrise",
@@ -996,7 +996,7 @@ const { tagline } = useThemeSettings<ThemeSettings>();
 `useTheme()` returns `{ id, chain, scheme, preference, schemes, setScheme }`. `scheme` is the scheme in
 use and `preference` what the user chose, `system` included, for a switch or a `checked` menu item to
 show as selected.
-`setScheme('dark' | 'light' | 'system')` stores the choice in the `pterodactyl_scheme` cookie and swaps
+`setScheme('dark' | 'light' | 'system')` stores the choice in the `aegisone_scheme` cookie and swaps
 the class on `<html>` without a reload. `system` follows the device as it changes, and a choice the
 theme does not offer falls back to its first scheme. The `layout.app` model carries the same `scheme`,
 `preference`, `schemes` and `setScheme`, which is null unless the theme offers both; the
@@ -1032,7 +1032,7 @@ test of the chain.
 <!-- sample: child-theme/extension.json -->
 ```json
 {
-    "$schema": "./node_modules/@pterodactyl/sdk/manifest.schema.json",
+    "$schema": "./node_modules/@aegisone/sdk/manifest.schema.json",
     "id": "aurora-sunset",
     "type": "theme",
     "name": "Aurora Sunset",
@@ -1061,7 +1061,7 @@ utilities, variants and fonts:
 <!-- sample: child-theme/src/theme.css -->
 ```css
 /* The panel stylesheet. The build brings in Aurora's after it, so this file only retunes Aurora. */
-@import '@pterodactyl/sdk/theme-entry.css';
+@import '@aegisone/sdk/theme-entry.css';
 
 /* Aurora's tokens, warmer. Its glass, sidebar and skins read them. */
 :root {
@@ -1088,7 +1088,7 @@ enable refuse a child built without them. Rebuild the child when a parent change
 is loaded from the child's packages, so install the same plugins.
 
 The child's tests render the chain with `themes`, importing each parent's built entry, which
-`pterodactylTestAliases({ extensions })` finds where the build does and the SDK types:
+`aegisoneTestAliases({ extensions })` finds where the build does and the SDK types:
 
 <!-- sample: child-theme/src/theme.spec.tsx#tests -->
 ```tsx
@@ -1128,8 +1128,8 @@ repository extends the Aurora sample.
    are named after their area and what they draw, such as `server.power`, and the layouts after their
    area.
 2. **Look it up.** The [view catalogue](#view-catalogue) gives its model type, inputs, slots and
-   fixtures, and `npx pterodactyl-theme list` its kind, context and fixtures.
-3. **Read classic's source.** `npx pterodactyl-theme eject page.server.console` copies it into
+   fixtures, and `npx aegisone-theme list` its kind, context and fixtures.
+3. **Read classic's source.** `npx aegisone-theme eject page.server.console` copies it into
    `src/views`. A page's source shows the blocks it places with `<View name="…" />` and the slots it
    renders, which leads you to the block you are after.
 4. **Render it.** `renderView` draws the view from its fixtures in a test, with your layers over
@@ -1139,17 +1139,17 @@ A layer that fails names its view in the browser console ([Fallback](#fallback-a
 
 ### The theme CLI
 
-The SDK installs a `pterodactyl-theme` binary:
+The SDK installs a `aegisone-theme` binary:
 
 ```sh
-npx pterodactyl-theme list [--kind layout|page|block] [--json]
-npx pterodactyl-theme eject <view> [--out src/views] [--entry src] [--force]
-npx pterodactyl-theme skins [primitive] [--out src/skins] [--entry src] [--force]
+npx aegisone-theme list [--kind layout|page|block] [--json]
+npx aegisone-theme eject <view> [--out src/views] [--entry src] [--force]
+npx aegisone-theme skins [primitive] [--out src/skins] [--entry src] [--force]
 ```
 
 - `list` prints every view with its kind, context and fixtures, marking those classic has source for.
 - `eject` copies classic's source for a view, with the classic files it imports, into `src/views`,
-  rewrites its imports to `@pterodactyl/sdk`, and prints the import and `views` entry to add. The copy
+  rewrites its imports to `@aegisone/sdk`, and prints the import and `views` entry to add. The copy
   compiles as it is. It overwrites the view's file only with `--force`, and keeps shared files an
   earlier eject copied.
 - `skins` lists each primitive with classic's file that skins it. Given a primitive, it copies that file
@@ -1158,10 +1158,10 @@ npx pterodactyl-theme skins [primitive] [--out src/skins] [--entry src] [--force
 ### Testing
 
 Every view ships **fixtures**, named stand-in models listed in the catalogue, so a test can render it
-without a panel. The scaffold's `vitest.config.mjs` uses `@pterodactyl/sdk/vitest`, which points the SDK
+without a panel. The scaffold's `vitest.config.mjs` uses `@aegisone/sdk/vitest`, which points the SDK
 at its real runtime and adds what jsdom lacks: an inert `ResizeObserver` and `IntersectionObserver`, and
 a `matchMedia` that matches nothing. Tests need no stubs of their own; `vi.stubGlobal` still replaces
-one that a test drives. `@pterodactyl/sdk/testing` renders with your theme:
+one that a test drives. `@aegisone/sdk/testing` renders with your theme:
 
 - `renderView(name, { themes, fixture, model, input, className, slots, prefix })` renders a view
   synchronously with the layers of `themes` over classic, from the named fixture, the first fixture, or
@@ -1299,8 +1299,8 @@ versions and removals major.
 
 Every custom property of the panel stylesheet, with what classic uses it for. The utilities column names
 the Tailwind classes that read it, such as `bg-card` and `text-card` for `*-card`. The declarations, with
-classic's values for both schemes, are in `@pterodactyl/sdk/panel.css` and
-`@pterodactyl/sdk/theme-tokens.css`. The terminal and the editor re-read their tokens whenever a
+classic's values for both schemes, are in `@aegisone/sdk/panel.css` and
+`@aegisone/sdk/theme-tokens.css`. The terminal and the editor re-read their tokens whenever a
 stylesheet or an attribute of `<html>` changes. Any colour syntax works, `oklch()` and `color-mix()`
 included: the engine converts the terminal's colours to the hex and `rgba()` its canvas reads.
 
@@ -1461,7 +1461,7 @@ included: the engine converts the terminal's colours to the hex and `rgba()` its
 | Tooltip | `root`, `arrow` | `data-side`: top, right, bottom, left; `data-arrow` | no |  |
 <!-- /generated:primitives -->
 
-The components are exported from `@pterodactyl/sdk` with their props types: `Button` (with `Button.Text`
+The components are exported from `@aegisone/sdk` with their props types: `Button` (with `Button.Text`
 and `Button.Danger`), `LinkButton`, `RouterLinkButton`, `NewButton`, `NewLinkButton`, `Input`,
 `TextArea`, `NumberInput`, `FileInput`, `Select`, `Checkbox`, `Switch`, `Label`, `Card`, `ListRow`,
 `PageHeading`, `Badge`, `Alert`, `ProgressBar`, `Dialog` (with `Dialog.Footer`, `Dialog.Icon`,
@@ -1476,7 +1476,7 @@ Every view with its context, model type, inputs, slots and fixtures. **Slots** a
 the view's layers; a page's **engine slots** are rendered around it by the engine. A page whose model is
 `PageStatusModel` loads data its blocks need: it shows a placeholder while `loading`, and `error` with a
 `retry` in place of its blocks. A failed refresh keeps the loaded data on show, so `error` stays null.
-`npx pterodactyl-theme list` prints each view's kind, context and fixtures from `@pterodactyl/sdk/views.json`.
+`npx aegisone-theme list` prints each view's kind, context and fixtures from `@aegisone/sdk/views.json`.
 
 <!-- generated:views -->
 #### Layouts

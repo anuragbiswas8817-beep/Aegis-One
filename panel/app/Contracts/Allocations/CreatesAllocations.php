@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Allocations;
+namespace AegisOne\Contracts\Allocations;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Service\Allocation\CidrOutOfRangeException;
-use Pterodactyl\Exceptions\Service\Allocation\InvalidPortMappingException;
-use Pterodactyl\Exceptions\Service\Allocation\PortOutOfRangeException;
-use Pterodactyl\Exceptions\Service\Allocation\TooManyPortsInRangeException;
-use Pterodactyl\Models\Node;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Exceptions\Service\Allocation\CidrOutOfRangeException;
+use AegisOne\Exceptions\Service\Allocation\InvalidPortMappingException;
+use AegisOne\Exceptions\Service\Allocation\PortOutOfRangeException;
+use AegisOne\Exceptions\Service\Allocation\TooManyPortsInRangeException;
+use AegisOne\Models\Node;
 
 interface CreatesAllocations
 {

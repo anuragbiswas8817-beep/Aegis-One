@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs\Variables;
+namespace AegisOne\Actions\Eggs\Variables;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Eggs\UpdatesEggVariables;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
+use AegisOne\Contracts\Eggs\UpdatesEggVariables;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
 
 final class UpdateEggVariable implements UpdatesEggVariables
 {

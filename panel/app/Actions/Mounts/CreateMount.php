@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Mounts;
+namespace AegisOne\Actions\Mounts;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Mounts\CreatesMounts;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Rules\NotInPathHierarchy;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use AegisOne\Contracts\Mounts\CreatesMounts;
+use AegisOne\Models\Mount;
+use AegisOne\Rules\NotInPathHierarchy;
+use AegisOne\Services\Extensions\ExtensionFields;
+use AegisOne\Services\Extensions\ValidatedExtensionValues;
 use Ramsey\Uuid\Uuid;
 
 final readonly class CreateMount implements CreatesMounts

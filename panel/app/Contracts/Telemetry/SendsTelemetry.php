@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Telemetry;
+namespace AegisOne\Contracts\Telemetry;
 
 interface SendsTelemetry
 {

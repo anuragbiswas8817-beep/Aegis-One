@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Remote;
+namespace AegisOne\Http\Controllers\Api\Remote;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -12,17 +12,17 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use phpseclib3\Crypt\PublicKeyLoader;
 use phpseclib3\Exception\NoKeyLoadedException;
-use Pterodactyl\Actions\Users\CreateSshKey;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Http\Requests\Api\Remote\RemoteRequestNode;
-use Pterodactyl\Http\Requests\Api\Remote\SftpAuthenticationFormRequest;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Models\UserSSHKey;
-use Pterodactyl\Traits\Helpers\ThrottlesLogins;
+use AegisOne\Actions\Users\CreateSshKey;
+use AegisOne\Enum\Permissions;
+use AegisOne\Exceptions\Http\HttpForbiddenException;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Controller;
+use AegisOne\Http\Requests\Api\Remote\RemoteRequestNode;
+use AegisOne\Http\Requests\Api\Remote\SftpAuthenticationFormRequest;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
+use AegisOne\Models\UserSSHKey;
+use AegisOne\Traits\Helpers\ThrottlesLogins;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 

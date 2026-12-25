@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Remote\ActivityProcessingControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Remote\ActivityProcessingControllerTest;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class);
 uses(DatabaseTransactions::class);
@@ -78,5 +78,5 @@ function setAuthorization(Node $node): void
 {
     (function () use ($node) {
         $this->withHeader('Authorization', 'Bearer '.$node->daemon_token_id.'.'.decrypt($node->daemon_token));
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }

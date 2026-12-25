@@ -1,6 +1,6 @@
 import { useId, type FormEvent } from 'react';
-import { Button, Input, Label, PanelLink, type FieldModel } from '@pterodactyl/sdk';
-import { Slot, type ViewProps } from '@pterodactyl/sdk/theme';
+import { Button, Input, Label, PanelLink, type FieldModel } from '@aegisone/sdk';
+import { Slot, type ViewProps } from '@aegisone/sdk/theme';
 
 /**
  * Spreads the engine's `fieldProps` (name, type, autocomplete, value and handlers) onto each input,

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions\Scaffolding;
+namespace AegisOne\Services\Extensions\Scaffolding;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Themes\ThemeDefinition;
-use Pterodactyl\Services\Themes\ThemeRepository;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionManifestValidator;
+use AegisOne\Services\Themes\ThemeDefinition;
+use AegisOne\Services\Themes\ThemeRepository;
 
 /**
  * Scaffolds a new extension package the way `php artisan make:*` scaffolds core
@@ -136,7 +136,7 @@ class ExtensionScaffolder
     private function writeManifest(string $target, string $id, string $namespace, array $replacements, bool $ui): void
     {
         $manifest = array_filter([
-            '$schema' => $ui ? './node_modules/@pterodactyl/sdk/manifest.schema.json' : null,
+            '$schema' => $ui ? './node_modules/@aegisone/sdk/manifest.schema.json' : null,
             'id' => $id,
             'name' => $replacements['{{name}}'],
             'version' => '1.0.0',
@@ -164,7 +164,7 @@ class ExtensionScaffolder
     private function scaffoldTheme(string $target, string $id, array $replacements, bool $cssOnly): void
     {
         $manifest = array_filter([
-            '$schema' => './node_modules/@pterodactyl/sdk/manifest.schema.json',
+            '$schema' => './node_modules/@aegisone/sdk/manifest.schema.json',
             'id' => $id,
             'type' => 'theme',
             'name' => $replacements['{{name}}'],
@@ -229,7 +229,7 @@ class ExtensionScaffolder
         $installed = $this->themes->installed()->get($parent);
         $chain = $installed === null ? [$parent] : [...array_map(fn (ExtensionManifest $ancestor): string => $ancestor->id, $this->themes->ancestors($installed)), $parent];
         $manifest = array_filter([
-            '$schema' => './node_modules/@pterodactyl/sdk/manifest.schema.json',
+            '$schema' => './node_modules/@aegisone/sdk/manifest.schema.json',
             'id' => $id,
             'type' => 'theme',
             'name' => $replacements['{{name}}'],
@@ -328,7 +328,7 @@ class ExtensionScaffolder
     }
 
     /**
-     * The @pterodactyl/sdk devDependency for the generated package.json: a
+     * The @aegisone/sdk devDependency for the generated package.json: a
      * relative file: link to the panel's own SDK package when it is present
      * (npm publish is still pending), otherwise the SDK's version range.
      */

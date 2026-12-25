@@ -1,4 +1,4 @@
-# Pterodactyl Panel Docker image
+# AegisOne Panel Docker image
 
 The image includes PHP 8.4, Nginx, a queue worker, a supervised scheduler, and Composer with production dependencies. Node is used only to build frontend assets. Scribe and its required dependencies are included so API attributes and documentation commands work with `--no-dev`.
 
@@ -75,7 +75,7 @@ Supervisor and PHP worker output go to container logs. Application and scheduler
 Run generation against a disposable database with the panel schema, using the production image and its normal database/environment configuration:
 
 ```sh
-docker compose run --rm -e PTERODACTYL_EXTENSIONS_ENABLED=false panel composer docs:openapi:verify
+docker compose run --rm -e AEGISONE_EXTENSIONS_ENABLED=false panel composer docs:openapi:verify
 ```
 
 Scribe executes factories while generating response examples. Use an isolated documentation environment, not the live production database. The command generates the Blade documentation and OpenAPI/Postman files, then verifies route coverage and the client contract. Generated files live in the command's container unless you mount an output directory or copy them out before removing the container. The image does not embed documentation generated from a developer's database.
@@ -83,13 +83,13 @@ Scribe executes factories while generating response examples. Use an isolated do
 ## Build
 
 ```sh
-docker build -t pterodactyl-panel:local .
+docker build -t aegisone-panel:local .
 docker buildx build --platform linux/amd64,linux/arm64 -t REGISTRY/panel:VERSION --push .
 ```
 
 BuildKit caches npm and Composer downloads. `.dockerignore` excludes local secrets, installed dependencies, storage data, and generated bundles while preserving static assets. The repository lockfiles determine package versions.
 
-Run `bash .github/docker/smoke-test.sh pterodactyl-panel:local` to test the image with disposable MariaDB and Redis containers. The suite checks startup without migrations, Redis sessions/cache/queue processing, documentation generation, scheduler execution, graceful shutdown, restart, HTTPS, and disabled services. CI builds each platform on a native amd64 or arm64 runner, runs this suite against that image, pushes it by digest, and then joins both digests into one multi-platform tag.
+Run `bash .github/docker/smoke-test.sh aegisone-panel:local` to test the image with disposable MariaDB and Redis containers. The suite checks startup without migrations, Redis sessions/cache/queue processing, documentation generation, scheduler execution, graceful shutdown, restart, HTTPS, and disabled services. CI builds each platform on a native amd64 or arm64 runner, runs this suite against that image, pushes it by digest, and then joins both digests into one multi-platform tag.
 
 ## Laravel deployment caches and PHP sizing
 
@@ -97,7 +97,7 @@ Startup rebuilds Laravel caches as the application user after reading the deploy
 
 | Deployment | Caches prepared |
 | --- | --- |
-| `APP_ENVIRONMENT_ONLY=true`, `PTERODACTYL_EXTENSIONS_ENABLED=false` | Configuration, events, routes, and views |
+| `APP_ENVIRONMENT_ONLY=true`, `AEGISONE_EXTENSIONS_ENABLED=false` | Configuration, events, routes, and views |
 | Database-managed settings, extensions disabled | Events, routes, and views; settings continue loading dynamically |
 | Extension system enabled (the application default) | Views; provider configuration, events, and routes remain dynamic |
 

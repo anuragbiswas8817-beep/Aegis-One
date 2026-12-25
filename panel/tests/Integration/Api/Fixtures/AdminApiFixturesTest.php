@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Fixtures\AdminApiFixturesTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Fixtures\AdminApiFixturesTest;
 
 use Closure;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Contracts\Eggs\ExportsEggs;
-use Pterodactyl\Extensions\Fields;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionFieldRegistry;
-use Pterodactyl\Services\Extensions\ExtensionRegistration;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
-use Pterodactyl\Tests\Integration\Api\Fixtures\ApiFixtureWorld as World;
+use AegisOne\Contracts\Eggs\ExportsEggs;
+use AegisOne\Extensions\Fields;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Extension;
+use AegisOne\Models\Location;
+use AegisOne\Models\Mount;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionFieldRegistry;
+use AegisOne\Services\Extensions\ExtensionRegistration;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Tests\Integration\Api\Fixtures\ApiFixtureWorld as World;
 
 uses(AdminApiIntegrationTestCase::class);
 
@@ -180,16 +180,16 @@ function adminReads(): array
 function adminWrites(): array
 {
     // A node's fqdn has to resolve, and only localhost does without DNS.
-    $node = ['name' => 'node-gamma', 'description' => 'Created by an admin', 'location_id' => 1, 'public' => true, 'fqdn' => 'localhost', 'scheme' => 'https', 'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 2048, 'memory_overallocate' => 0, 'disk' => 20480, 'disk_overallocate' => 0, 'upload_size' => 100, 'daemon_listen' => 8080, 'daemon_sftp' => 2022, 'daemon_base' => '/var/lib/pterodactyl/volumes'];
-    $egg = ['name' => 'Created Egg', 'description' => 'A freshly created egg.', 'docker_images' => "Java 21|ghcr.io/pterodactyl/yolks:java_21\nJava 17|ghcr.io/pterodactyl/yolks:java_17", 'startup' => 'java -jar server.jar', 'config_stop' => 'stop', 'config_startup' => '{"done": ["Done"]}', 'config_logs' => '{}', 'config_files' => '{}', 'features' => ['eula', 'fastdl']];
+    $node = ['name' => 'node-gamma', 'description' => 'Created by an admin', 'location_id' => 1, 'public' => true, 'fqdn' => 'localhost', 'scheme' => 'https', 'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 2048, 'memory_overallocate' => 0, 'disk' => 20480, 'disk_overallocate' => 0, 'upload_size' => 100, 'daemon_listen' => 8080, 'daemon_sftp' => 2022, 'daemon_base' => '/var/lib/aegisone/volumes'];
+    $egg = ['name' => 'Created Egg', 'description' => 'A freshly created egg.', 'docker_images' => "Java 21|ghcr.io/aegisone/yolks:java_21\nJava 17|ghcr.io/aegisone/yolks:java_17", 'startup' => 'java -jar server.jar', 'config_stop' => 'stop', 'config_startup' => '{"done": ["Done"]}', 'config_logs' => '{}', 'config_files' => '{}', 'features' => ['eula', 'fastdl']];
     $environment = ['SERVER_JARFILE' => 'server.jar', 'BUILD_NUMBER' => '42', 'HIDDEN_TOKEN' => 'abc'];
     $server = [
         'name' => 'Admin Created', 'description' => 'Created by an admin.', 'external_id' => 'ext-admin-created', 'owner_id' => World::OWNER, 'egg_id' => 1,
-        'docker_image' => 'ghcr.io/pterodactyl/yolks:java_21', 'startup' => 'java -jar {{SERVER_JARFILE}}', 'environment' => $environment,
+        'docker_image' => 'ghcr.io/aegisone/yolks:java_21', 'startup' => 'java -jar {{SERVER_JARFILE}}', 'environment' => $environment,
         'memory' => 512, 'swap' => 0, 'disk' => 1024, 'io' => 500, 'cpu' => 0, 'threads' => null, 'database_limit' => 0, 'allocation_limit' => 0,
         'backup_limit' => 0, 'primary_allocation_id' => 4, 'start_on_completion' => false,
     ];
-    $startup = ['startup' => 'java -jar {{SERVER_JARFILE}}', 'egg_id' => 1, 'docker_image' => 'ghcr.io/pterodactyl/yolks:java_17', 'skip_scripts' => true, 'environment' => [...$environment, 'SERVER_JARFILE' => 'renamed.jar']];
+    $startup = ['startup' => 'java -jar {{SERVER_JARFILE}}', 'egg_id' => 1, 'docker_image' => 'ghcr.io/aegisone/yolks:java_17', 'skip_scripts' => true, 'environment' => [...$environment, 'SERVER_JARFILE' => 'renamed.jar']];
     $mount = ['name' => 'Created Mount', 'description' => 'Created by an admin.', 'source' => '/mnt/created', 'target' => '/mnt/created-target', 'read_only' => true, 'user_mountable' => false];
     $export = fn (int $id): Closure => fn (): UploadedFile => UploadedFile::fake()->createWithContent('egg.json', App::make(ExportsEggs::class)->export(Egg::query()->findOrFail($id)));
 
@@ -197,7 +197,7 @@ function adminWrites(): array
         'admin/api-keys.store' => ['requests' => [['POST', ADMIN.'/api-keys', ['memo' => 'Created key', 'r_servers' => 1, 'r_users' => 3]]]],
         'admin/api-keys.update' => ['requests' => [['PUT', ADMIN.'/api-keys/'.World::READ_ONLY_KEY, ['memo' => 'Updated memo', 'r_servers' => 3, 'r_users' => 1]]]],
         'admin/database-hosts.store' => ['requests' => [['POST', ADMIN.'/database-hosts', ['name' => 'Created Host', 'host' => '127.0.0.1', 'port' => 3306, 'username' => 'someuser', 'password' => 'somepassword', 'max_databases' => 5, 'node_id' => 1]]]],
-        'admin/database-hosts.update' => ['requests' => [['PUT', ADMIN.'/database-hosts/1', ['name' => 'primary-db-renamed', 'host' => '127.0.0.1', 'port' => 3306, 'username' => 'pterodactyl', 'password' => 'changed', 'max_databases' => 20, 'node_id' => 1]]]],
+        'admin/database-hosts.update' => ['requests' => [['PUT', ADMIN.'/database-hosts/1', ['name' => 'primary-db-renamed', 'host' => '127.0.0.1', 'port' => 3306, 'username' => 'aegisone', 'password' => 'changed', 'max_databases' => 20, 'node_id' => 1]]]],
         'admin/eggs.store' => ['requests' => [['POST', ADMIN.'/eggs', $egg]]],
         'admin/eggs.update' => ['requests' => [['PUT', ADMIN.'/eggs/1', [...$egg, 'name' => 'Paper Renamed', 'startup' => 'java -jar updated.jar']]]],
         'admin/eggs/catalog/import.store' => ['requests' => [['POST', ADMIN.'/eggs/catalog/import', ['catalog_id' => 'games-paper']]]],

@@ -18,7 +18,7 @@ import (
 	"github.com/pelletier/go-toml/v2"
 	"gopkg.in/ini.v1"
 
-	"github.com/pterodactyl/wings/config"
+	"github.com/aegisone/wings/config"
 )
 
 // ConfigFile is the file handle interface required by ConfigurationFile.Parse.

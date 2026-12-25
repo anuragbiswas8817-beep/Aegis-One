@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace AegisOne\Actions\Users;
 
-use Pterodactyl\Contracts\Users\DisablesTwoFactor;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Users\DisablesTwoFactor;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\User;
 
 final class DisableTwoFactor implements DisablesTwoFactor
 {

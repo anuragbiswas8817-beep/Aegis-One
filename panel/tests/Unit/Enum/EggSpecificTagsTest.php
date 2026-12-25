@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Enum\EggSpecificTagsTest;
+namespace AegisOne\Tests\Pest\Unit\Enum\EggSpecificTagsTest;
 
-use Pterodactyl\Enum\EggSpecificTags;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Enum\EggSpecificTags;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 test('is special', function () {

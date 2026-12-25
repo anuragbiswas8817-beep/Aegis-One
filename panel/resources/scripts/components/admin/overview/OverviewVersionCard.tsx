@@ -17,7 +17,7 @@ export default function OverviewVersionCard({ version }: { version: AdminVersion
                     You are running version <code className='font-mono'>{version.current}</code>; the latest available
                     is{' '}
                     <a
-                        href={`https://github.com/pterodactyl/panel/releases/v${version.latest}`}
+                        href={`https://github.com/aegisone/panel/releases/v${version.latest}`}
                         target='_blank'
                         rel='noreferrer'
                         className='font-mono underline transition-colors hover:text-accent'
@@ -26,7 +26,7 @@ export default function OverviewVersionCard({ version }: { version: AdminVersion
                     </a>
                     . Follow the{' '}
                     <a
-                        href='https://pterodactyl.io/docs/v2/panel/updating'
+                        href='https://aegisone.io/docs/v2/panel/updating'
                         target='_blank'
                         rel='noreferrer'
                         className='underline transition-colors hover:text-accent'

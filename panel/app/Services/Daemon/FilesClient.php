@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Daemon;
+namespace AegisOne\Services\Daemon;
 
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Str;
-use Pterodactyl\Exceptions\Http\Server\FileSizeTooLargeException;
+use AegisOne\Exceptions\Http\Server\FileSizeTooLargeException;
 
 final readonly class FilesClient
 {

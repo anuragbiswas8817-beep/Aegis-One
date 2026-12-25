@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Servers;
+namespace AegisOne\Http\Requests\Api\Application\Servers;
 
-use Pterodactyl\Actions\Servers\UpdateServerDetails;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Models\Server;
+use AegisOne\Actions\Servers\UpdateServerDetails;
+use AegisOne\Http\Requests\Concerns\ValidatesExtensionFields;
+use AegisOne\Models\Server;
 
 class UpdateServerDetailsRequest extends ServerWriteRequest
 {

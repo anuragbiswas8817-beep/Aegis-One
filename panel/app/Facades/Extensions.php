@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Facades;
+namespace AegisOne\Facades;
 
 use Illuminate\Support\Facades\Facade;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\ExtensionSettings;
 
 /**
  * The extension runtime for code outside a provider: an extension's typed settings, and

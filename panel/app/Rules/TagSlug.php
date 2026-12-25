@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Rules;
+namespace AegisOne\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Pterodactyl\Models\Tag;
+use AegisOne\Models\Tag;
 
 /**
  * A tag slug may not be purely numeric, because every Panel id is an integer:

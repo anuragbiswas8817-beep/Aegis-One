@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, expect, test } from 'vitest';
 import { screen } from '@testing-library/react';
-import { Button } from '@pterodactyl/sdk';
-import { preloadTheme, renderView, renderWithTheme, type RenderedView } from '@pterodactyl/sdk/testing';
+import { Button } from '@aegisone/sdk';
+import { preloadTheme, renderView, renderWithTheme, type RenderedView } from '@aegisone/sdk/testing';
 import theme from './theme';
 
 const themes = [theme];

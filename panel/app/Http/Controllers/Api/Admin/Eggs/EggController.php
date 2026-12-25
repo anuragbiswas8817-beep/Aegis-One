@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Eggs;
+namespace AegisOne\Http\Controllers\Api\Admin\Eggs;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -11,21 +11,21 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Eggs\CreatesEggs;
-use Pterodactyl\Contracts\Eggs\DeletesEggs;
-use Pterodactyl\Contracts\Eggs\UpdatesEggs;
-use Pterodactyl\Extensions\Scribe\Attributes\ExtensionFieldsParam;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\DeleteEggRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\GetEggRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\GetEggsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\StoreEggRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\UpdateEggRequest;
-use Pterodactyl\Http\Resources\Api\Admin\EggResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Egg;
+use AegisOne\Contracts\Eggs\CreatesEggs;
+use AegisOne\Contracts\Eggs\DeletesEggs;
+use AegisOne\Contracts\Eggs\UpdatesEggs;
+use AegisOne\Extensions\Scribe\Attributes\ExtensionFieldsParam;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Eggs\DeleteEggRequest;
+use AegisOne\Http\Requests\Api\Admin\Eggs\GetEggRequest;
+use AegisOne\Http\Requests\Api\Admin\Eggs\GetEggsRequest;
+use AegisOne\Http\Requests\Api\Admin\Eggs\StoreEggRequest;
+use AegisOne\Http\Requests\Api\Admin\Eggs\UpdateEggRequest;
+use AegisOne\Http\Resources\Api\Admin\EggResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Models\Egg;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 

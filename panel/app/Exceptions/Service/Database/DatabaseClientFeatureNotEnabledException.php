@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Service\Database;
+namespace AegisOne\Exceptions\Service\Database;
 
-use Pterodactyl\Exceptions\PterodactylException;
+use AegisOne\Exceptions\AegisOneException;
 
-class DatabaseClientFeatureNotEnabledException extends PterodactylException
+class DatabaseClientFeatureNotEnabledException extends AegisOneException
 {
     public function __construct()
     {

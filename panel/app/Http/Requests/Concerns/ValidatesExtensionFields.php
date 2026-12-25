@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Concerns;
+namespace AegisOne\Http\Requests\Concerns;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Database\Eloquent\Model;
-use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ExtensionSettingValueGuard;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use AegisOne\Http\Requests\Api\Application\ApplicationApiRequest;
+use AegisOne\Services\Extensions\ExtensionFields;
+use AegisOne\Services\Extensions\ExtensionSettingValueGuard;
+use AegisOne\Services\Extensions\ValidatedExtensionValues;
 use UnexpectedValueException;
 
 /**

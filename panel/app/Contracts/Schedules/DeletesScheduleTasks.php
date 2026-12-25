@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Schedules;
+namespace AegisOne\Contracts\Schedules;
 
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Task;
 use Throwable;
 
 interface DeletesScheduleTasks

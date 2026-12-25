@@ -1,4 +1,4 @@
-export const THEME_CHANGE_EVENT = 'pterodactyl:theme-change';
+export const THEME_CHANGE_EVENT = 'aegisone:theme-change';
 
 type ThemeChangeListener = () => void;
 

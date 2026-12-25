@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Backup\DeleteBackupTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\Backup\DeleteBackupTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Events\ActivityLogged;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonBackup;
+use AegisOne\Enum\Permissions;
+use AegisOne\Events\ActivityLogged;
+use AegisOne\Models\Backup;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonBackup;
 
 uses(ClientApiIntegrationTestCase::class);
 beforeEach(function () {

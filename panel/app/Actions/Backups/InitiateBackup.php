@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace AegisOne\Actions\Backups;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Backups\DeletesBackups;
-use Pterodactyl\Contracts\Backups\InitiatesBackups;
-use Pterodactyl\Exceptions\Service\Backup\TooManyBackupsException;
-use Pterodactyl\Extensions\Backups\BackupManager;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Backups\DeletesBackups;
+use AegisOne\Contracts\Backups\InitiatesBackups;
+use AegisOne\Exceptions\Service\Backup\TooManyBackupsException;
+use AegisOne\Extensions\Backups\BackupManager;
+use AegisOne\Facades\Activity;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Server;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Throwable;

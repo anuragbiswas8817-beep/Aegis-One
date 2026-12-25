@@ -22,9 +22,9 @@ jobs:
         env:
           CGO_ENABLED: 0
         run: |
-          GOARCH=amd64 go build -o dist/wings_linux_amd64 -v -trimpath -ldflags="-s -w -X github.com/pterodactyl/wings/system.Version=${{ github.ref_name }}" github.com/pterodactyl/wings
+          GOARCH=amd64 go build -o dist/wings_linux_amd64 -v -trimpath -ldflags="-s -w -X github.com/aegisone/wings/system.Version=${{ github.ref_name }}" github.com/aegisone/wings
           chmod 755 dist/wings_linux_amd64
-          GOARCH=arm64 go build -o dist/wings_linux_arm64 -v -trimpath -ldflags="-s -w -X github.com/pterodactyl/wings/system.Version=${{ github.ref_name }}" github.com/pterodactyl/wings
+          GOARCH=arm64 go build -o dist/wings_linux_arm64 -v -trimpath -ldflags="-s -w -X github.com/aegisone/wings/system.Version=${{ github.ref_name }}" github.com/aegisone/wings
           chmod 755 dist/wings_linux_arm64
 
       - name: Create release branch
@@ -32,8 +32,8 @@ jobs:
           VERSION: ${{ github.ref_name }}
         run: |
           BRANCH=release/${{ env.VERSION }}
-          git config --local user.email "ci@pterodactyl.io"
-          git config --local user.name "Pterodactyl CI"
+          git config --local user.email "ci@aegisone.io"
+          git config --local user.name "AegisOne CI"
           git checkout -b $BRANCH
           git push -u origin $BRANCH
           sed -i "s/var Version = \".*\"/var Version = \"${VERSION:1}\"/" system/const.go
@@ -55,8 +55,8 @@ jobs:
           files: |
             dist/*
 
-      # Hand the tagged version to pterodactyl/pterodactyl-cdn, which publishes
-      # https://cdn.pterodactyl.io/releases/latest.json. It can't read the
+      # Hand the tagged version to aegisone/aegisone-cdn, which publishes
+      # https://cdn.aegisone.io/releases/latest.json. It can't read the
       # version off the API itself, because the release above is still a draft.
       # GITHUB_TOKEN deliberately cannot be used here: it has no access to
       # another repository.
@@ -68,4 +68,4 @@ jobs:
         run: |
           jq -n --arg version "$VERSION" \
             '{event_type: "release-tagged", client_payload: {component: "wings", version: $version}}' \
-            | gh api repos/pterodactyl/pterodactyl-cdn/dispatches --input -
+            | gh api repos/aegisone/aegisone-cdn/dispatches --input -

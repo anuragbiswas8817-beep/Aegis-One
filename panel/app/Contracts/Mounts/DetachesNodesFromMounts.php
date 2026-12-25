@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Mounts;
+namespace AegisOne\Contracts\Mounts;
 
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
+use AegisOne\Models\Mount;
+use AegisOne\Models\Node;
 
 interface DetachesNodesFromMounts
 {

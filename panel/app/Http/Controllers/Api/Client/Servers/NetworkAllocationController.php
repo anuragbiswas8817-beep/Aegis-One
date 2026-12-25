@@ -2,29 +2,29 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client\Servers;
+namespace AegisOne\Http\Controllers\Api\Client\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Allocations\AssignsAllocations;
-use Pterodactyl\Contracts\Allocations\SetsPrimaryAllocations;
-use Pterodactyl\Contracts\Allocations\UnassignsAllocations;
-use Pterodactyl\Contracts\Allocations\UpdatesAllocationNotes;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Client\ClientApiController;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Network\DeleteAllocationRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Network\GetNetworkRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Network\NewAllocationRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Network\SetPrimaryAllocationRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Network\UpdateAllocationRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Client\AllocationResource;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Allocations\AssignsAllocations;
+use AegisOne\Contracts\Allocations\SetsPrimaryAllocations;
+use AegisOne\Contracts\Allocations\UnassignsAllocations;
+use AegisOne\Contracts\Allocations\UpdatesAllocationNotes;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Controllers\Api\Client\ClientApiController;
+use AegisOne\Http\Requests\Api\Client\Servers\Network\DeleteAllocationRequest;
+use AegisOne\Http\Requests\Api\Client\Servers\Network\GetNetworkRequest;
+use AegisOne\Http\Requests\Api\Client\Servers\Network\NewAllocationRequest;
+use AegisOne\Http\Requests\Api\Client\Servers\Network\SetPrimaryAllocationRequest;
+use AegisOne\Http\Requests\Api\Client\Servers\Network\UpdateAllocationRequest;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Client\AllocationResource;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Server;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Server Network', 'View and manage network allocations for an accessible server.')]

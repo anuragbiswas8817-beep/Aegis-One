@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Http\Server;
+namespace AegisOne\Exceptions\Http\Server;
 
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Server;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Throwable;
 

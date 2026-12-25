@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Actions\Files\ReadFilesTest;
+namespace AegisOne\Tests\Pest\Unit\Actions\Files\ReadFilesTest;
 
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Actions\Files\ListDirectory;
-use Pterodactyl\Actions\Files\ReadFileContents;
-use Pterodactyl\Contracts\Files\ListsDirectories;
-use Pterodactyl\Contracts\Files\ReadsFileContents;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Exceptions\Http\Server\FileSizeTooLargeException;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonFile;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Actions\Files\ListDirectory;
+use AegisOne\Actions\Files\ReadFileContents;
+use AegisOne\Contracts\Files\ListsDirectories;
+use AegisOne\Contracts\Files\ReadsFileContents;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Exceptions\Http\Server\FileSizeTooLargeException;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Tests\Support\Fakes\FakeDaemonFile;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 
@@ -40,7 +40,7 @@ test('file contents are read from Wings', function (): void {
 });
 
 test('reads are bounded by the configured edit size unless a limit is given', function (?int $limit, bool $rejected): void {
-    config()->set('pterodactyl.files.max_edit_size', 8);
+    config()->set('aegisone.files.max_edit_size', 8);
     Http::fake(['*/files/contents*' => Http::response('123456', 200, ['Content-Length' => '6'])]);
 
     $read = fn (): string => $this->app->make(ReadsFileContents::class)->read(server(), '/large.log', $limit);
@@ -55,18 +55,18 @@ test('reads are bounded by the configured edit size unless a limit is given', fu
 ]);
 
 test('the configured edit size rejects larger files by default', function (): void {
-    config()->set('pterodactyl.files.max_edit_size', 4);
+    config()->set('aegisone.files.max_edit_size', 4);
     Http::fake(['*/files/contents*' => Http::response('123456', 200, ['Content-Length' => '6'])]);
 
     $this->app->make(ReadsFileContents::class)->read(server(), '/large.log');
 })->throws(FileSizeTooLargeException::class);
 
 test('an edit size configured from the environment as a string is honoured', function (string $size, bool $rejected): void {
-    $_SERVER['PTERODACTYL_FILES_MAX_EDIT_SIZE'] = $size;
+    $_SERVER['AEGISONE_FILES_MAX_EDIT_SIZE'] = $size;
     try {
-        config()->set('pterodactyl.files', (require config_path('pterodactyl.php'))['files']);
+        config()->set('aegisone.files', (require config_path('aegisone.php'))['files']);
     } finally {
-        unset($_SERVER['PTERODACTYL_FILES_MAX_EDIT_SIZE']);
+        unset($_SERVER['AEGISONE_FILES_MAX_EDIT_SIZE']);
     }
 
     Http::fake(['*/files/contents*' => Http::response('123456', 200, ['Content-Length' => '6'])]);

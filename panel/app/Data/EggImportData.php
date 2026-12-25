@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Data;
+namespace AegisOne\Data;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
 use JsonException;
-use Pterodactyl\Actions\Eggs\CreateEgg;
-use Pterodactyl\Actions\Eggs\Variables\CreateEggVariable;
-use Pterodactyl\Actions\Tags\SyncTags;
-use Pterodactyl\Exceptions\Service\InvalidFileUploadException;
-use Pterodactyl\Models\Egg;
+use AegisOne\Actions\Eggs\CreateEgg;
+use AegisOne\Actions\Eggs\Variables\CreateEggVariable;
+use AegisOne\Actions\Tags\SyncTags;
+use AegisOne\Exceptions\Service\InvalidFileUploadException;
+use AegisOne\Models\Egg;
 
 final readonly class EggImportData
 {

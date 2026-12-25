@@ -13,7 +13,7 @@ const stub = stylesheet('hw');
 /** Compile the scaffolded extension stylesheet for the given class names with the real Tailwind. */
 const build = async (stylesheet: string, classes: string[]) => {
     const source = stylesheet
-        .replace("'@pterodactyl/sdk/theme.css'", "'./theme.css'")
+        .replace("'@aegisone/sdk/theme.css'", "'./theme.css'")
         .replace("@source './**/*.{ts,tsx}';", `@source inline('${classes.join(' ')}');`)
         .replaceAll('layer(utilities)', 'layer(utilities) source(none)');
 

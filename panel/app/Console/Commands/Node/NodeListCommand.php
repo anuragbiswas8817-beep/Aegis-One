@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Node;
+namespace AegisOne\Console\Commands\Node;
 
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Pterodactyl\Models\Node;
+use AegisOne\Models\Node;
 
 #[Signature('p:node:list {--format=text : The output format: "text" or "json". }')]
 class NodeListCommand extends Command

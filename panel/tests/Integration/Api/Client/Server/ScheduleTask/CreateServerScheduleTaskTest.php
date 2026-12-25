@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\ScheduleTask\CreateServerScheduleTaskTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\ScheduleTask\CreateServerScheduleTaskTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Task;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('permissionsDataProvider', fn (): array => [[[]], [[Permissions::ScheduleUpdate->value, Permissions::ControlConsole->value]]]);
@@ -103,7 +103,7 @@ test('a power task only accepts known signals', function (): void {
         ->assertJsonPath('errors.0.meta.source_field', 'payload');
 });
 test('error is returned if too many tasks exist for schedule', function (): void {
-    config()->set('pterodactyl.client_features.schedules.per_schedule_task_limit', 2);
+    config()->set('aegisone.client_features.schedules.per_schedule_task_limit', 2);
     [$user, $server] = $this->generateTestAccount();
     /** @var Schedule $schedule */
     $schedule = Schedule::factory()->create(['server_id' => $server->id]);

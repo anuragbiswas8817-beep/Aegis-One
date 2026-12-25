@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware\Api\Daemon;
+namespace AegisOne\Http\Middleware\Api\Daemon;
 
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
-use Pterodactyl\Http\Concerns\ResolvesRequestContext;
-use Pterodactyl\Models\Node;
+use AegisOne\Http\Concerns\ResolvesRequestContext;
+use AegisOne\Models\Node;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;

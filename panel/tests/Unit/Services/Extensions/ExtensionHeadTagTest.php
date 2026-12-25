@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionHeadTagTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionHeadTagTest;
 
 use InvalidArgumentException;
-use Pterodactyl\Services\Extensions\ExtensionHeadTag;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Services\Extensions\ExtensionHeadTag;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 

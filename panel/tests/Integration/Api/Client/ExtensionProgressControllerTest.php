@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\ExtensionProgressControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\ExtensionProgressControllerTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Contracts\Extensions\InstallsExtensions;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionJobProgress;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Contracts\Extensions\InstallsExtensions;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionJobProgress;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 beforeEach(function (): void {
@@ -22,7 +22,7 @@ beforeEach(function (): void {
     $this->progress = $this->app->make(ExtensionJobProgress::class);
 });
 afterEach(function (): void {
-    \Pterodactyl\Models\Extension::query()->where('identifier', 'probe')->delete();
+    \AegisOne\Models\Extension::query()->where('identifier', 'probe')->delete();
     File::deleteDirectory($this->directory);
 });
 

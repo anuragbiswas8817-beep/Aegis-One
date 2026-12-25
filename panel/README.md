@@ -1,34 +1,34 @@
 <p align="center">
-  <a href="https://pterodactyl.io">
+  <a href="https://aegisone.io">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
-      <img alt="Pterodactyl" src=".github/assets/logo-light.svg" height="72">
+      <img alt="AegisOne" src=".github/assets/logo-light.svg" height="72">
     </picture>
   </a>
 </p>
 
-![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/pterodactyl/panel/ci.yaml?label=Tests&style=for-the-badge&branch=2.0-develop)
+![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/aegisone/panel/ci.yaml?label=Tests&style=for-the-badge&branch=2.0-develop)
 ![Discord](https://img.shields.io/discord/122900397965705216?label=Discord&logo=Discord&logoColor=white&style=for-the-badge)
-![GitHub Releases](https://img.shields.io/github/downloads/pterodactyl/panel/latest/total?style=for-the-badge)
-![GitHub contributors](https://img.shields.io/github/contributors/pterodactyl/panel?style=for-the-badge)
+![GitHub Releases](https://img.shields.io/github/downloads/aegisone/panel/latest/total?style=for-the-badge)
+![GitHub contributors](https://img.shields.io/github/contributors/aegisone/panel?style=for-the-badge)
 
-# Pterodactyl Panel
+# AegisOne Panel
 
-Pterodactyl® is a free, open-source game server management panel built with PHP, React, and Go. Designed with security
-in mind, Pterodactyl runs all game servers in isolated Docker containers while exposing a beautiful and intuitive
+AegisOne® is a free, open-source game server management panel built with PHP, React, and Go. Designed with security
+in mind, AegisOne runs all game servers in isolated Docker containers while exposing a beautiful and intuitive
 UI to end users.
 
 Stop settling for less. Make game servers a first class citizen on your platform.
 
-[![Watch: Introducing Pterodactyl v2](.github/assets/v2-video.jpg)](https://www.youtube.com/watch?v=1ER4kv0jVEU)
+[![Watch: Introducing AegisOne v2](.github/assets/v2-video.jpg)](https://www.youtube.com/watch?v=1ER4kv0jVEU)
 
 ## What's new in v2
 
-This branch (`2.0-develop`) is where Pterodactyl v2 is being built. It is under active development; the current
-stable release line lives on [`1.0-develop`](https://github.com/pterodactyl/panel/tree/1.0-develop).
+This branch (`2.0-develop`) is where AegisOne v2 is being built. It is under active development; the current
+stable release line lives on [`1.0-develop`](https://github.com/aegisone/panel/tree/1.0-develop).
 
 * **Extension SDK** — extend the panel through a versioned API instead of editing core files, so your changes
-  survive updates. Example extensions live in [pterodactyl/extensions](https://github.com/pterodactyl/extensions).
+  survive updates. Example extensions live in [aegisone/extensions](https://github.com/aegisone/extensions).
 * **Fully modernized tech stack** — Vite, React 19, TanStack Router and Query, Tailwind 4 and Laravel 13.
 * **Brand new admin area** — the admin and client areas are now a single React application with one design.
 * **One-click egg importer** — browse the egg catalog and import directly from the panel.
@@ -37,14 +37,14 @@ stable release line lives on [`1.0-develop`](https://github.com/pterodactyl/pane
 
 ## Documentation
 
-* [Panel Documentation](https://docs.pterodactyl.io/v2/panel/getting-started)
-* [Wings Documentation](https://docs.pterodactyl.io/v2/wings/installing)
-* Or, get additional help [via Discord](https://discord.gg/pterodactyl)
+* [Panel Documentation](https://docs.aegisone.io/v2/panel/getting-started)
+* [Wings Documentation](https://docs.aegisone.io/v2/wings/installing)
+* Or, get additional help [via Discord](https://discord.gg/aegisone)
 
 ## Sponsors
 
-I would like to extend my sincere thanks to the following sponsors for helping fund Pterodactyl's development.
-[Interested in becoming a sponsor?](https://github.com/sponsors/pterodactyl)
+I would like to extend my sincere thanks to the following sponsors for helping fund AegisOne's development.
+[Interested in becoming a sponsor?](https://github.com/sponsors/aegisone)
 
 | Company                                                                           | About                                                                                                                                                                                                                                           |
 |-----------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -59,7 +59,7 @@ I would like to extend my sincere thanks to the following sponsors for helping f
 
 ### Supported Games
 
-Pterodactyl supports a wide variety of games by utilizing Docker containers to isolate each instance. This gives
+AegisOne supports a wide variety of games by utilizing Docker containers to isolate each instance. This gives
 you the power to run game servers without bloating machines with a host of additional dependencies.
 
 Some of our core supported games include:
@@ -84,10 +84,10 @@ and there are plenty more games available provided by the community. Some of the
 * Xonotic
 * Starmade
 * Discord ATLBot, and most other Node.js/Python discord bots
-* [and many more...](https://eggs.pterodactyl.io)
+* [and many more...](https://eggs.aegisone.io)
 
 ## License
 
-Pterodactyl® Copyright © 2015 - 2022 Dane Everitt and contributors.
+AegisOne® Copyright © 2015 - 2022 Dane Everitt and contributors.
 
 Code released under the [MIT License](./LICENSE.md).

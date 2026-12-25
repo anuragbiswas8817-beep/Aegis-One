@@ -42,11 +42,11 @@ it('publishes the same value exports as the runtime entry points', () => {
 }, 30_000);
 
 const consumer = `
-import { createExtensionTestHost, createTestServer } from '@pterodactyl/sdk/testing';
-import { renderView, renderWithTheme, createTestServerCard, createTestFileDetails } from '@pterodactyl/sdk/testing';
-import type { ViewProps } from '@pterodactyl/sdk';
-import { createTestFileEditor, createTestFileManager } from '@pterodactyl/sdk/testing';
-import { defineTheme, lazyView, Main, Slot, View, useTheme, useThemeSettings, type ThemeViews } from '@pterodactyl/sdk/theme';
+import { createExtensionTestHost, createTestServer } from '@aegisone/sdk/testing';
+import { renderView, renderWithTheme, createTestServerCard, createTestFileDetails } from '@aegisone/sdk/testing';
+import type { ViewProps } from '@aegisone/sdk';
+import { createTestFileEditor, createTestFileManager } from '@aegisone/sdk/testing';
+import { defineTheme, lazyView, Main, Slot, View, useTheme, useThemeSettings, type ThemeViews } from '@aegisone/sdk/theme';
 const editor: HTMLElement = renderView('server.files.editor', {model: createTestFileEditor({readOnly: true})}).container;
 renderView('server.files.manager', {model: createTestFileManager()});
 // @ts-expect-error An editor model is not a file browser model.
@@ -109,17 +109,17 @@ host.emitWebsocket('status', 'running');
 host.emitWebsocket('made-up', 'bad');
 import { createRef } from 'react';
 import { Activity, useEffectEvent } from 'react';
-import { Button, Form, useAppForm, useCurrentServer, definePterodactylExtension, type SdkServer } from '@pterodactyl/sdk';
-import { client, createClient, type Options } from '@pterodactyl/sdk/api';
-import { PanelLink, Table, serverFilesQueryOptions, queryClient, type PanelDestination } from '@pterodactyl/sdk';
+import { Button, Form, useAppForm, useCurrentServer, defineAegisOneExtension, type SdkServer } from '@aegisone/sdk';
+import { client, createClient, type Options } from '@aegisone/sdk/api';
+import { PanelLink, Table, serverFilesQueryOptions, queryClient, type PanelDestination } from '@aegisone/sdk';
 const serverLink = <PanelLink destination={{to: '/server/$id/files', params: {id: 'abc'}}}>Files</PanelLink>;
 // @ts-expect-error Core routes require their parameters.
 const invalidDestination: PanelDestination = {to: '/server/$id/files'};
 // @ts-expect-error Core navigation only accepts known routes.
 const invalidRoute: PanelDestination = {to: '/made-up'};
 import { useQuery } from '@tanstack/react-query';
-import { serverFileContentQueryOptions, serverResourcesQueryOptions, useNavigationBlocker } from '@pterodactyl/sdk';
-import { useSendServerPower, useSendServerCommand } from '@pterodactyl/sdk';
+import { serverFileContentQueryOptions, serverResourcesQueryOptions, useNavigationBlocker } from '@aegisone/sdk';
+import { useSendServerPower, useSendServerCommand } from '@aegisone/sdk';
 const fileContent: string | undefined = useQuery(serverFileContentQueryOptions('abc', '/server.properties')).data;
 // @ts-expect-error File content is text.
 const fileLength: number | undefined = useQuery(serverFileContentQueryOptions('abc', '/server.properties')).data;
@@ -139,7 +139,7 @@ const fileName: string | undefined = files?.data[0]?.attributes.name;
 // @ts-expect-error Host file names are strings.
 const fileSize: number | undefined = files?.data[0]?.attributes.name;
 const table = <Table rows={[{id: 'one'}]} columns={[{id: 'name', label: 'Name', cell: row => row.id}]} keyOf={row => row.id} emptyState="No rows" />;
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@pterodactyl/sdk';
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@aegisone/sdk';
 const empty = <Empty className="border"><EmptyHeader><EmptyMedia variant="icon" /><EmptyTitle>No rows</EmptyTitle><EmptyDescription>Add one.</EmptyDescription></EmptyHeader><EmptyContent /></Empty>;
 // @ts-expect-error Empty media variants are a closed set.
 const invalidEmptyMedia = <EmptyMedia variant="avatar" />;
@@ -158,7 +158,7 @@ form.setFieldValue('missing', 'value');
 const fields = <Form form={form}><form.AppField name="name">{field => <field.TextField label="Name" />}</form.AppField></Form>;
 // @ts-expect-error Form requires its form instance.
 const invalidForm = <Form />;
-definePterodactylExtension({ setup({ slots, screens, columns, views }) {
+defineAegisOneExtension({ setup({ slots, screens, columns, views }) {
   views.override('dashboard.serverCard', Card);
   views.override('dashboard.serverCard', {load: async () => ({default: Card})});
   views.override('server.files.editor', Editor);
@@ -192,7 +192,7 @@ const externalizedClientImports = [
     ...new Set(
         Array.from(
             readFileSync(resolve(root, 'packages/sdk/openapi.mjs'), 'utf8').matchAll(
-                /import [^;'"]+ from '@pterodactyl\/sdk\/api';/g
+                /import [^;'"]+ from '@aegisone\/sdk\/api';/g
             ),
             ([statement]) => statement
         )
@@ -202,7 +202,7 @@ if (!externalizedClientImports) throw new Error('No shared runtime imports found
 
 describe('packed SDK consumer', () => {
     it('resolves without panel aliases and rejects invalid props, fields, payloads and selectors', () => {
-        const directory = mkdtempSync(resolve(tmpdir(), 'pterodactyl-sdk-'));
+        const directory = mkdtempSync(resolve(tmpdir(), 'aegisone-sdk-'));
         try {
             const packed = spawnSync(
                 'npm',
@@ -224,11 +224,11 @@ describe('packed SDK consumer', () => {
             );
             expect(packed.status, packed.stderr).toBe(0);
             const filename = JSON.parse(packed.stdout)[0].filename;
-            const target = resolve(directory, 'node_modules/@pterodactyl/sdk');
+            const target = resolve(directory, 'node_modules/@aegisone/sdk');
             mkdirSync(target, { recursive: true });
             // Relative paths: GNU tar reads a drive letter as a remote host.
             expect(
-                spawnSync('tar', ['-xzf', filename, '-C', 'node_modules/@pterodactyl/sdk', '--strip-components=1'], {
+                spawnSync('tar', ['-xzf', filename, '-C', 'node_modules/@aegisone/sdk', '--strip-components=1'], {
                     cwd: directory,
                 }).status
             ).toBe(0);
@@ -243,7 +243,7 @@ describe('packed SDK consumer', () => {
                 [
                     '--input-type=module',
                     '--eval',
-                    "const sdk = await import('./node_modules/@pterodactyl/sdk/testing-runtime/sdk.js'); if (typeof sdk.useExtensionTranslation !== 'function') throw new Error('SDK runtime export missing');",
+                    "const sdk = await import('./node_modules/@aegisone/sdk/testing-runtime/sdk.js'); if (typeof sdk.useExtensionTranslation !== 'function') throw new Error('SDK runtime export missing');",
                 ],
                 { cwd: directory, encoding: 'utf8' }
             );
@@ -285,7 +285,7 @@ describe('packed SDK consumer', () => {
 describe('linked SDK consumer', () => {
     // A file: dependency is a link into the panel checkout, whose own node_modules hold other versions of the peers.
     it('resolves SDK peers from the scaffolded extension rather than from the panel checkout', () => {
-        const directory = mkdtempSync(resolve(tmpdir(), 'pterodactyl-sdk-link-'));
+        const directory = mkdtempSync(resolve(tmpdir(), 'aegisone-sdk-link-'));
         try {
             const link = (name: string) => {
                 const destination = resolve(directory, 'node_modules', name);
@@ -308,13 +308,13 @@ describe('linked SDK consumer', () => {
                 metadata.version += '-consumer';
                 writeFileSync(resolve(destination, 'package.json'), JSON.stringify(metadata));
             }
-            mkdirSync(resolve(directory, 'node_modules/@pterodactyl'), { recursive: true });
-            symlinkSync(__dirname, resolve(directory, 'node_modules/@pterodactyl/sdk'), 'junction');
+            mkdirSync(resolve(directory, 'node_modules/@aegisone'), { recursive: true });
+            symlinkSync(__dirname, resolve(directory, 'node_modules/@aegisone/sdk'), 'junction');
             mkdirSync(resolve(directory, 'src/client'), { recursive: true });
             writeFileSync(
                 resolve(directory, 'src/client/index.tsx'),
                 `import { useQuery } from '@tanstack/react-query';
-import { serverFileContentQueryOptions } from '@pterodactyl/sdk';
+import { serverFileContentQueryOptions } from '@aegisone/sdk';
 export const useContent = (uuid: string, file: string): string | undefined =>
     useQuery(serverFileContentQueryOptions(uuid, file)).data;
 `

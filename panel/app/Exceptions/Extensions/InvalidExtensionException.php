@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Extensions;
+namespace AegisOne\Exceptions\Extensions;
 
-use Pterodactyl\Exceptions\PterodactylException;
+use AegisOne\Exceptions\AegisOneException;
 
-class InvalidExtensionException extends PterodactylException {}
+class InvalidExtensionException extends AegisOneException {}

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Themes;
+namespace AegisOne\Services\Themes;
 
 use Illuminate\Support\Collection;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Models\Setting;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Models\Setting;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionManifestValidator;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\ExtensionSettingDefinition;
+use AegisOne\Services\Extensions\ExtensionSettingsDefinition;
 
 /**
  * Installed themes, the active one, and the chain of parents each is built on.
@@ -25,7 +25,7 @@ class ThemeRepository
     public const array CLASSIC_SCHEMES = ['dark'];
 
     /** The `settings` row naming the active theme; without it classic is active. */
-    public const string SETTING = 'pterodactyl:theme';
+    public const string SETTING = 'aegisone:theme';
 
     private ?string $active = null;
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Providers;
+namespace AegisOne\Providers;
 
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Application as Artisan;
@@ -12,21 +12,21 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionActionDecorators;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionConsoleRegistry;
-use Pterodactyl\Services\Extensions\ExtensionFailureAttributor;
-use Pterodactyl\Services\Extensions\ExtensionFieldRegistry;
-use Pterodactyl\Services\Extensions\ExtensionHeadTags;
-use Pterodactyl\Services\Extensions\ExtensionLock;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Services\Extensions\ExtensionProviderLoader;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettingsRegistry;
-use Pterodactyl\Services\Themes\ThemeRepository;
-use Pterodactyl\Services\Themes\ThemeResolver;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionActionDecorators;
+use AegisOne\Services\Extensions\ExtensionAssetPublisher;
+use AegisOne\Services\Extensions\ExtensionConsoleRegistry;
+use AegisOne\Services\Extensions\ExtensionFailureAttributor;
+use AegisOne\Services\Extensions\ExtensionFieldRegistry;
+use AegisOne\Services\Extensions\ExtensionHeadTags;
+use AegisOne\Services\Extensions\ExtensionLock;
+use AegisOne\Services\Extensions\ExtensionManifestValidator;
+use AegisOne\Services\Extensions\ExtensionPermissionRegistry;
+use AegisOne\Services\Extensions\ExtensionProviderLoader;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\ExtensionSettingsRegistry;
+use AegisOne\Services\Themes\ThemeRepository;
+use AegisOne\Services\Themes\ThemeResolver;
 use Throwable;
 
 class ExtensionServiceProvider extends ServiceProvider
@@ -77,7 +77,7 @@ class ExtensionServiceProvider extends ServiceProvider
 
         // The console application starts after every extension provider has been
         // committed, so the registry only ever hands over what booted successfully. Its
-        // commands are added by Pterodactyl\Console\Kernel once the panel's own exist; the
+        // commands are added by AegisOne\Console\Kernel once the panel's own exist; the
         // scheduler is wired the way core's own schedule is (bootstrap/app.php).
         Artisan::starting(static function (Artisan $artisan): void {
             $app = $artisan->getLaravel();

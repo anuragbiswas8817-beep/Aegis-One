@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Files;
+namespace AegisOne\Contracts\Files;
 
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Server;
 
 interface CompressesFiles
 {

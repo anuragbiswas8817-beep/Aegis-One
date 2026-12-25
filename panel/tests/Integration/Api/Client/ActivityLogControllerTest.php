@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\ActivityLogControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\ActivityLogControllerTest;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\User;
+use AegisOne\Enum\Permissions;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Models\User;
 
-uses(\Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase::class);
+uses(\AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase::class);
 test('account activity is returned', function () {
     /** @var User $user */
     $user = User::factory()->create();

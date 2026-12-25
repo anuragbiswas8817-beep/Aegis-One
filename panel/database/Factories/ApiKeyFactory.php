@@ -7,8 +7,8 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\User;
+use AegisOne\Models\ApiKey;
+use AegisOne\Models\User;
 
 /**
  * @extends Factory<ApiKey>

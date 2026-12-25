@@ -19,7 +19,7 @@ on:
       - published
 
 env:
-  IMAGE: ghcr.io/pterodactyl/panel
+  IMAGE: ghcr.io/aegisone/panel
   PUBLISH: ${{ github.event_name != 'pull_request' && github.ref != 'refs/heads/2.0-develop' && !contains(github.event.head_commit.message, 'skip docker') && !contains(github.event.head_commit.message, 'docker skip') }}
 
 jobs:

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Rules;
+namespace AegisOne\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Pterodactyl\Services\Extensions\ExtensionSettingValueGuard;
+use AegisOne\Services\Extensions\ExtensionSettingValueGuard;
 
 /** An extension field's value: a string, number, boolean or null, or a list of those. */
 final class ExtensionFieldValue implements ValidationRule

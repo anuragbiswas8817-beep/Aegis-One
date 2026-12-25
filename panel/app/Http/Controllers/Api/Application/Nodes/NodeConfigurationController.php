@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application\Nodes;
+namespace AegisOne\Http\Controllers\Api\Application\Nodes;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
-use Pterodactyl\Http\Requests\Api\Application\Nodes\GetNodeConfigurationRequest;
-use Pterodactyl\Models\Node;
+use AegisOne\Http\Controllers\Api\Application\ApplicationApiController;
+use AegisOne\Http\Requests\Api\Application\Nodes\GetNodeConfigurationRequest;
+use AegisOne\Models\Node;
 
 #[Group('Application API', 'Root administrator endpoints for managing panel resources using application API tokens.')]
 #[Subgroup('Nodes', 'Create, update, retrieve, and delete Wings nodes and their allocations.')]
@@ -33,7 +33,7 @@ class NodeConfigurationController extends ApplicationApiController
             'upload_limit' => 100,
         ],
         'system' => [
-            'data' => '/var/lib/pterodactyl/volumes',
+            'data' => '/var/lib/aegisone/volumes',
             'sftp' => [
                 'bind_port' => 2022,
             ],

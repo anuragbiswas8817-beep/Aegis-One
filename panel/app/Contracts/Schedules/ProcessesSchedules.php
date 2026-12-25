@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Schedules;
+namespace AegisOne\Contracts\Schedules;
 
-use Pterodactyl\Models\Schedule;
+use AegisOne\Models\Schedule;
 use Throwable;
 
 interface ProcessesSchedules

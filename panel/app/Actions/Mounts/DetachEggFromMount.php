@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Mounts;
+namespace AegisOne\Actions\Mounts;
 
-use Pterodactyl\Contracts\Mounts\DetachesEggsFromMounts;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Mount;
+use AegisOne\Contracts\Mounts\DetachesEggsFromMounts;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Mount;
 
 final readonly class DetachEggFromMount implements DetachesEggsFromMounts
 {

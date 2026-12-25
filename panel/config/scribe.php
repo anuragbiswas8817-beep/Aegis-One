@@ -11,11 +11,11 @@ use Knuckles\Scribe\Extracting\Strategies\QueryParameters\GetFromFormRequest;
 use Knuckles\Scribe\Extracting\Strategies\Responses\ResponseCalls;
 use Knuckles\Scribe\Extracting\Strategies\Responses\UseResponseAttributes;
 use Knuckles\Scribe\Extracting\Strategies\StaticData;
-use Pterodactyl\Extensions\Scribe\OpenApi\PterodactylOpenApiGenerator;
-use Pterodactyl\Extensions\Scribe\Strategies\InferPterodactylBodyParameters;
-use Pterodactyl\Extensions\Scribe\Strategies\InferPterodactylResponses;
-use Pterodactyl\Extensions\Scribe\Strategies\InferPterodactylUrlParameters;
-use Pterodactyl\Extensions\Scribe\Strategies\UsePterodactylResponseAttributes;
+use AegisOne\Extensions\Scribe\OpenApi\AegisOneOpenApiGenerator;
+use AegisOne\Extensions\Scribe\Strategies\InferAegisOneBodyParameters;
+use AegisOne\Extensions\Scribe\Strategies\InferAegisOneResponses;
+use AegisOne\Extensions\Scribe\Strategies\InferAegisOneUrlParameters;
+use AegisOne\Extensions\Scribe\Strategies\UseAegisOneResponseAttributes;
 
 use function Knuckles\Scribe\Config\removeStrategies;
 
@@ -190,7 +190,7 @@ return [
         // Additional generators to use when generating the OpenAPI spec.
         // Should extend `Knuckles\Scribe\Writing\OpenApiSpecGenerators\OpenApiGenerator`.
         'generators' => [
-            PterodactylOpenApiGenerator::class,
+            AegisOneOpenApiGenerator::class,
         ],
     ],
 
@@ -249,14 +249,14 @@ return [
         ],
         'urlParameters' => [
             ...Defaults::URL_PARAMETERS_STRATEGIES,
-            InferPterodactylUrlParameters::class,
+            InferAegisOneUrlParameters::class,
         ],
         'queryParameters' => removeStrategies(
             Defaults::QUERY_PARAMETERS_STRATEGIES,
             [GetFromFormRequest::class]
         ),
         'bodyParameters' => [
-            InferPterodactylBodyParameters::class,
+            InferAegisOneBodyParameters::class,
             ...removeStrategies(
                 Defaults::BODY_PARAMETERS_STRATEGIES,
                 [Strategies\BodyParameters\GetFromFormRequest::class]
@@ -270,8 +270,8 @@ return [
                     UseResponseAttributes::class,
                 ]
             ),
-            UsePterodactylResponseAttributes::class,
-            InferPterodactylResponses::class,
+            UseAegisOneResponseAttributes::class,
+            InferAegisOneResponses::class,
         ],
         'responseFields' => [
             ...Defaults::RESPONSE_FIELDS_STRATEGIES,

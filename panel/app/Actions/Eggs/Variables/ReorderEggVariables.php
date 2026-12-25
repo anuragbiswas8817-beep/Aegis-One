@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs\Variables;
+namespace AegisOne\Actions\Eggs\Variables;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Eggs\ReordersEggVariables;
-use Pterodactyl\Models\Egg;
+use AegisOne\Contracts\Eggs\ReordersEggVariables;
+use AegisOne\Models\Egg;
 
 final readonly class ReorderEggVariables implements ReordersEggVariables
 {

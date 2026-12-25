@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Settings;
+namespace AegisOne\Http\Requests\Api\Client\Servers\Settings;
 
 use Illuminate\Validation\Rule;
-use Pterodactyl\Actions\Eggs\CreateEgg;
-use Pterodactyl\Contracts\Http\ClientPermissionsRequest;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Models\Server;
+use AegisOne\Actions\Eggs\CreateEgg;
+use AegisOne\Contracts\Http\ClientPermissionsRequest;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Models\Server;
 use UnexpectedValueException;
 
 class SetDockerImageRequest extends ClientApiRequest implements ClientPermissionsRequest

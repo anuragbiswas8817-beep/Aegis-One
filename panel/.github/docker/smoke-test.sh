@@ -61,7 +61,7 @@ environment=(
   -e HASHIDS_SALT=smoke-test-only -e DB_HOST="$database" -e DB_DATABASE=panel
   -e DB_USERNAME=panel -e DB_PASSWORD=smoke-test-only -e CACHE_STORE=redis
   -e SESSION_DRIVER=redis -e SESSION_CONNECTION=sessions -e QUEUE_CONNECTION=redis -e REDIS_HOST="$redis"
-  -e PTERODACTYL_EXTENSIONS_ENABLED=false
+  -e AEGISONE_EXTENSIONS_ENABLED=false
   -e MAIL_MAILER=array
 )
 
@@ -155,7 +155,7 @@ test "$(docker exec "$redis" redis-cli get smoke-preserved)" = yes
 
 # Dynamic settings and extension state must remain live with optimization enabled.
 docker run -d --name "$dynamic" --network "$prefix" "${environment[@]}" \
-  -e APP_ENVIRONMENT_ONLY=false -e PTERODACTYL_EXTENSIONS_ENABLED=true \
+  -e APP_ENVIRONMENT_ONLY=false -e AEGISONE_EXTENSIONS_ENABLED=true \
   -e QUEUE_WORKER_ENABLED=false -e SCHEDULER_ENABLED=false \
   -e PHP_FPM_MAX_CHILDREN=3 -e PHP_OPCACHE_MEMORY_CONSUMPTION=192 -e PHP_OPCACHE_REVALIDATE_FREQ=5 \
   "$image" >/dev/null
@@ -176,7 +176,7 @@ for name in 'First live name' 'Second live name'; do
 require '/app/vendor/autoload.php';
 $app = require '/app/bootstrap/app.php';
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
-Pterodactyl\Models\Setting::put('settings::app:name', getenv('SMOKE_NAME'));
+AegisOne\Models\Setting::put('settings::app:name', getenv('SMOKE_NAME'));
 PHP
   docker exec "$dynamic" curl -fsS http://127.0.0.1/auth/login | grep -q "$name"
 done
@@ -188,7 +188,7 @@ JSON
 docker exec -i "$dynamic" /bin/ash -c 'cat > /app/extensions/cache-probe/src/Provider.php' <<'PHP'
 <?php
 namespace CacheProbe;
-class Provider extends \Pterodactyl\Extensions\ExtensionProvider
+class Provider extends \AegisOne\Extensions\ExtensionProvider
 {
     public function boot(): void
     {
@@ -203,7 +203,7 @@ for enabled in true false true; do
 require '/app/vendor/autoload.php';
 $app = require '/app/bootstrap/app.php';
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
-$app->make(Pterodactyl\Contracts\Extensions\SetsExtensionEnabled::class)
+$app->make(AegisOne\Contracts\Extensions\SetsExtensionEnabled::class)
     ->setEnabled('cache-probe', getenv('SMOKE_ENABLED') === 'true');
 PHP
   if [ "$enabled" = true ]; then

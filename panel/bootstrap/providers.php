@@ -3,15 +3,15 @@
 declare(strict_types=1);
 
 return [
-    Pterodactyl\Providers\ActivityLogServiceProvider::class,
-    Pterodactyl\Providers\ActionServiceProvider::class,
-    Pterodactyl\Providers\AppServiceProvider::class,
-    Pterodactyl\Providers\AuthServiceProvider::class,
-    Pterodactyl\Providers\BackupsServiceProvider::class,
-    Pterodactyl\Providers\BladeServiceProvider::class,
-    Pterodactyl\Providers\EventServiceProvider::class,
-    Pterodactyl\Providers\HashidsServiceProvider::class,
-    Pterodactyl\Providers\ViewComposerServiceProvider::class,
+    AegisOne\Providers\ActivityLogServiceProvider::class,
+    AegisOne\Providers\ActionServiceProvider::class,
+    AegisOne\Providers\AppServiceProvider::class,
+    AegisOne\Providers\AuthServiceProvider::class,
+    AegisOne\Providers\BackupsServiceProvider::class,
+    AegisOne\Providers\BladeServiceProvider::class,
+    AegisOne\Providers\EventServiceProvider::class,
+    AegisOne\Providers\HashidsServiceProvider::class,
+    AegisOne\Providers\ViewComposerServiceProvider::class,
     // Last so extensions register against a fully-bound core container.
-    Pterodactyl\Providers\ExtensionServiceProvider::class,
+    AegisOne\Providers\ExtensionServiceProvider::class,
 ];

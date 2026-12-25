@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Users\CreateUserTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Users\CreateUserTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Subusers\CreatesSubusers;
-use Pterodactyl\Contracts\Users\CreatesUsers;
-use Pterodactyl\Models\User;
-use Pterodactyl\Notifications\AccountCreated;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Subusers\CreatesSubusers;
+use AegisOne\Contracts\Users\CreatesUsers;
+use AegisOne\Models\User;
+use AegisOne\Notifications\AccountCreated;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace AegisOne\Models;
 
 use Database\Factories\SubuserFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\Notifiable;
-use Pterodactyl\Models\Traits\HasHashid;
+use AegisOne\Models\Traits\HasHashid;
 
 /**
  * @property list<string> $permissions

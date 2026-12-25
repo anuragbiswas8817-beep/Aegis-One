@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Nodes;
+namespace AegisOne\Http\Controllers\Api\Admin\Nodes;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -12,21 +12,21 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Nodes\CreatesNodes;
-use Pterodactyl\Contracts\Nodes\DeletesNodes;
-use Pterodactyl\Contracts\Nodes\UpdatesNodes;
-use Pterodactyl\Extensions\Scribe\Attributes\ExtensionFieldsParam;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\DeleteNodeRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\GetNodeRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\GetNodesRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\StoreNodeRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\UpdateNodeRequest;
-use Pterodactyl\Http\Resources\Api\Admin\NodeResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Node;
+use AegisOne\Contracts\Nodes\CreatesNodes;
+use AegisOne\Contracts\Nodes\DeletesNodes;
+use AegisOne\Contracts\Nodes\UpdatesNodes;
+use AegisOne\Extensions\Scribe\Attributes\ExtensionFieldsParam;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Nodes\DeleteNodeRequest;
+use AegisOne\Http\Requests\Api\Admin\Nodes\GetNodeRequest;
+use AegisOne\Http\Requests\Api\Admin\Nodes\GetNodesRequest;
+use AegisOne\Http\Requests\Api\Admin\Nodes\StoreNodeRequest;
+use AegisOne\Http\Requests\Api\Admin\Nodes\UpdateNodeRequest;
+use AegisOne\Http\Resources\Api\Admin\NodeResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Models\Node;
 use Spatie\QueryBuilder\QueryBuilder;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]

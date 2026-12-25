@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Eggs;
+namespace AegisOne\Contracts\Eggs;
 
-use Pterodactyl\Exceptions\Service\Egg\HasChildrenException;
-use Pterodactyl\Exceptions\Service\HasActiveServersException;
-use Pterodactyl\Models\Egg;
+use AegisOne\Exceptions\Service\Egg\HasChildrenException;
+use AegisOne\Exceptions\Service\HasActiveServersException;
+use AegisOne\Models\Egg;
 
 interface DeletesEggs
 {

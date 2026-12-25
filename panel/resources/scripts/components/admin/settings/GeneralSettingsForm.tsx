@@ -14,8 +14,8 @@ export default function GeneralSettingsForm({ settings }: { settings: AdminSetti
     const form = useAppForm({
         defaultValues: {
             name: settings.general['app:name'],
-            twoFactorRequired: settings.general['pterodactyl:auth:2fa_required'],
-            userAvatarsEnabled: settings.general['pterodactyl:client_features:avatars:enabled'],
+            twoFactorRequired: settings.general['aegisone:auth:2fa_required'],
+            userAvatarsEnabled: settings.general['aegisone:client_features:avatars:enabled'],
             locale: settings.general['app:locale'],
         },
         onSubmit: async ({ value }) => {
