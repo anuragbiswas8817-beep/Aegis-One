@@ -945,6 +945,21 @@ start_redis_with_service() {
   esac
 }
 
+start_redis_daemon() {
+  if ! command -v redis-server >/dev/null 2>&1; then
+    warn "The redis-server command is unavailable."
+    return 1
+  fi
+  if [[ "$EUID" -eq 0 ]]; then
+    redis-server --daemonize yes
+  elif command -v sudo >/dev/null 2>&1; then
+    sudo redis-server --daemonize yes
+  else
+    warn "Cannot run 'sudo redis-server --daemonize yes' because sudo is unavailable."
+    return 1
+  fi
+}
+
 redis_ping() {
   if [[ -n "$REDIS_PASSWORD" && "$REDIS_PASSWORD" != "null" ]]; then
     REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli -h "$REDIS_HOST" -p "$REDIS_PORT" ping >/dev/null 2>&1
@@ -998,6 +1013,12 @@ start_panel_data_services() {
     warn "Redis is not responding; trying the service startup fallback."
     if ! start_redis_with_service; then
       warn "The service fallback could not start Redis."
+    fi
+    if ! redis_ping; then
+      warn "Redis is still not responding; trying 'redis-server --daemonize yes'."
+      if ! start_redis_daemon; then
+        warn "The daemonized Redis fallback could not start Redis."
+      fi
     fi
   fi
   for attempt in {1..30}; do
