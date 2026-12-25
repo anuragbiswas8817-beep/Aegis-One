@@ -914,18 +914,42 @@ service_enable() {
   systemctl enable "$@"
 }
 
-start_mariadb_with_service() {
+start_with_service() {
   if ! command -v service >/dev/null 2>&1; then
-    warn "The service command is unavailable for MariaDB."
+    warn "The service command is unavailable."
     return 1
   fi
-  if [[ "$EUID" -eq 0 ]]; then
-    service mariadb start
-  elif command -v sudo >/dev/null 2>&1; then
-    sudo service mariadb start
+
+  local name=""
+  for name in "$@"; do
+    if [[ "$EUID" -eq 0 ]]; then
+      if service "$name" start; then return 0; fi
+    elif command -v sudo >/dev/null 2>&1; then
+      if sudo service "$name" start; then return 0; fi
+    else
+      warn "Cannot run 'sudo service $name start' because sudo is unavailable."
+      return 1
+    fi
+  done
+  return 1
+}
+
+start_mariadb_with_service() {
+  start_with_service mariadb
+}
+
+start_redis_with_service() {
+  case "$OS_ID" in
+    ubuntu|debian) start_with_service redis-server redis ;;
+    *) start_with_service redis valkey ;;
+  esac
+}
+
+redis_ping() {
+  if [[ -n "$REDIS_PASSWORD" && "$REDIS_PASSWORD" != "null" ]]; then
+    REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli -h "$REDIS_HOST" -p "$REDIS_PORT" ping >/dev/null 2>&1
   else
-    warn "Cannot run 'sudo service mariadb start' because sudo is unavailable."
-    return 1
+    redis-cli -h "$REDIS_HOST" -p "$REDIS_PORT" ping >/dev/null 2>&1
   fi
 }
 
@@ -970,13 +994,14 @@ start_panel_data_services() {
 
   require_command redis-cli
   local redis_ready=false
+  if is_true "$AEGISONE_MANAGE_REDIS" && ! redis_ping; then
+    warn "Redis is not responding; trying the service startup fallback."
+    if ! start_redis_with_service; then
+      warn "The service fallback could not start Redis."
+    fi
+  fi
   for attempt in {1..30}; do
-    if [[ -n "$REDIS_PASSWORD" && "$REDIS_PASSWORD" != "null" ]]; then
-      if REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli -h "$REDIS_HOST" -p "$REDIS_PORT" ping >/dev/null 2>&1; then
-        redis_ready=true
-        break
-      fi
-    elif redis-cli -h "$REDIS_HOST" -p "$REDIS_PORT" ping >/dev/null 2>&1; then
+    if redis_ping; then
       redis_ready=true
       break
     fi
