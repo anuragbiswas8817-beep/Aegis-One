@@ -10,8 +10,8 @@ import {
     PanelLink,
     Spinner,
     Switch,
-} from '@pterodactyl/sdk';
-import { Slot, View, type ServerListItem, type ServerListModel, type ViewProps } from '@pterodactyl/sdk/theme';
+} from '@aegisone/sdk';
+import { Slot, View, type ServerListItem, type ServerListModel, type ViewProps } from '@aegisone/sdk/theme';
 
 /**
  * The signals the user may send, through the client API, so they work without a console connection.

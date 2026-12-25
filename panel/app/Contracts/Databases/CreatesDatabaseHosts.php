@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Databases;
+namespace AegisOne\Contracts\Databases;
 
-use Pterodactyl\Models\DatabaseHost;
+use AegisOne\Models\DatabaseHost;
 use Throwable;
 
 interface CreatesDatabaseHosts

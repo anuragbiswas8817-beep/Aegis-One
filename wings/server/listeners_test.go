@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/remote"
+	"github.com/aegisone/wings/environment"
+	"github.com/aegisone/wings/remote"
 )
 
 // stateEnvironment is an environment that records the states it is set to.

@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Integration;
+namespace AegisOne\Tests\Integration;
 
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Filesystem\FilesystemManager;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Events\ActivityLogged;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Services\Helpers\AssetHashService;
-use Pterodactyl\Tests\Assertions\AssertsActivityLogged;
-use Pterodactyl\Tests\TestCase;
-use Pterodactyl\Tests\Traits\Integration\CreatesTestModels;
+use AegisOne\Events\ActivityLogged;
+use AegisOne\Http\Resources\Api\ApiResource;
+use AegisOne\Services\Helpers\AssetHashService;
+use AegisOne\Tests\Assertions\AssertsActivityLogged;
+use AegisOne\Tests\TestCase;
+use AegisOne\Tests\Traits\Integration\CreatesTestModels;
 
 abstract class IntegrationTestCase extends TestCase
 {

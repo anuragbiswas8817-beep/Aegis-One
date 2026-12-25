@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\TwoFactorControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\TwoFactorControllerTest;
 
 use Carbon\Carbon;
 use Illuminate\Http\Response;
 use PHPUnit\Framework\ExpectationFailedException;
 use PragmaRX\Google2FA\Google2FA;
-use Pterodactyl\Models\RecoveryToken;
-use Pterodactyl\Models\User;
+use AegisOne\Models\RecoveryToken;
+use AegisOne\Models\User;
 
-uses(\Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase::class);
+uses(\AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase::class);
 test('two factor image data is returned', function () {
     /** @var User $user */
     $user = User::factory()->create(['use_totp' => false]);
@@ -61,7 +61,7 @@ test('two factor can be enabled on account', function () {
     // Ensure the recovery tokens that were created include a "created_at" timestamp
     // value on them.
     //
-    // @see https://github.com/pterodactyl/panel/issues/3163
+    // @see https://github.com/aegisone/panel/issues/3163
     expect($tokens[0]->created_at)->not->toBeNull();
     $tokens = $tokens->pluck('token')->toArray();
     foreach ($response->json('attributes.tokens') as $raw) {

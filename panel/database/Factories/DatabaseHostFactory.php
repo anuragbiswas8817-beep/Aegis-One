@@ -6,8 +6,8 @@ namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Crypt;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Node;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Models\Node;
 
 /**
  * @extends Factory<DatabaseHost>

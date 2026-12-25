@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Users;
+namespace AegisOne\Http\Requests\Api\Application\Users;
 
 use Illuminate\Database\Eloquent\Model;
-use Pterodactyl\Actions\Users\CreateUser;
-use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use AegisOne\Actions\Users\CreateUser;
+use AegisOne\Http\Requests\Api\Application\ApplicationApiRequest;
+use AegisOne\Http\Requests\Concerns\ValidatesExtensionFields;
+use AegisOne\Models\User;
+use AegisOne\Services\Acl\Api\AdminAcl;
 
 class StoreUserRequest extends ApplicationApiRequest
 {

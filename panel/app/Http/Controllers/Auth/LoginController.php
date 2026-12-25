@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Auth;
+namespace AegisOne\Http\Controllers\Auth;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -16,10 +16,10 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Unauthenticated;
-use Pterodactyl\Contracts\Users\CompletesLogins;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Http\Requests\Auth\LoginRequest;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Users\CompletesLogins;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Http\Requests\Auth\LoginRequest;
+use AegisOne\Models\User;
 
 #[Group('Authentication', 'Browser session authentication endpoints used by the panel frontend.', authenticated: false)]
 class LoginController extends AbstractLoginController

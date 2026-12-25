@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Jobs\Schedule\RunTaskJobTest;
+namespace AegisOne\Tests\Pest\Integration\Jobs\Schedule\RunTaskJobTest;
 
 use Carbon\CarbonImmutable;
 use DateTimeInterface;
@@ -13,14 +13,14 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Http;
 use InvalidArgumentException;
 use LogicException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Jobs\Schedule\RunTaskJob;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonPower;
-use Pterodactyl\Tests\Support\Fakes\ThrowingDispatcher;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Jobs\Schedule\RunTaskJob;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Server;
+use AegisOne\Models\Task;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonPower;
+use AegisOne\Tests\Support\Fakes\ThrowingDispatcher;
 use TypeError;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);

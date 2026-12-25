@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\AccountControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\AccountControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
@@ -10,10 +10,10 @@ use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Jobs\RevokeSftpAccessJob;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 test('account details are returned', function (): void {
@@ -23,7 +23,7 @@ test('account details are returned', function (): void {
     $response->assertOk()->assertJson(['object' => 'user', 'attributes' => ['id' => $user->id, 'admin' => false, 'username' => $user->username, 'email' => $user->email, 'first_name' => $user->name_first, 'last_name' => $user->name_last, 'language' => $user->language]]);
 });
 test('avatars can only be uploaded while the panel allows them', function (bool $enabled): void {
-    config()->set('pterodactyl.client_features.avatars.enabled', $enabled);
+    config()->set('aegisone.client_features.avatars.enabled', $enabled);
     Storage::fake(config()->string('extensions.files_disk'));
     $user = User::factory()->create();
 
@@ -33,7 +33,7 @@ test('avatars can only be uploaded while the panel allows them', function (bool 
     expect($user->fresh()->avatar !== null)->toBe($enabled);
 })->with([true, false]);
 test('avatar changes are logged and the old file is removed', function (): void {
-    config()->set('pterodactyl.client_features.avatars.enabled', true);
+    config()->set('aegisone.client_features.avatars.enabled', true);
     $disk = Storage::fake(config()->string('extensions.files_disk'));
     $user = User::factory()->create();
 
@@ -47,10 +47,10 @@ test('avatar changes are logged and the old file is removed', function (): void 
 });
 test('avatars can be removed after the panel stops accepting them', function (): void {
     $disk = Storage::fake(config()->string('extensions.files_disk'));
-    config()->set('pterodactyl.client_features.avatars.enabled', true);
+    config()->set('aegisone.client_features.avatars.enabled', true);
     $user = User::factory()->create();
     $this->actingAs($user)->post('/api/client/account/avatar', ['avatar' => UploadedFile::fake()->image('avatar.png')], ['Accept' => 'application/json'])->assertOk();
-    config()->set('pterodactyl.client_features.avatars.enabled', false);
+    config()->set('aegisone.client_features.avatars.enabled', false);
 
     $this->actingAs($user)->deleteJson('/api/client/account/avatar')->assertNoContent();
 

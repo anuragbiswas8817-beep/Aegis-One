@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Extensions;
+namespace AegisOne\Http\Requests\Api\Admin\Extensions;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
 use UnexpectedValueException;
 
 class UploadExtensionSettingFileRequest extends UpdateExtensionRequest

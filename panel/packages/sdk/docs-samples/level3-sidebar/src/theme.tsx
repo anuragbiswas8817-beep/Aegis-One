@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Main, defineTheme, lazyView } from '@pterodactyl/sdk/theme';
+import { Main, defineTheme, lazyView } from '@aegisone/sdk/theme';
 
 /** The shell draws every area's navigation, so an area's layout only places its pages. */
 function AreaLayout({ children }: { children?: ReactNode }) {

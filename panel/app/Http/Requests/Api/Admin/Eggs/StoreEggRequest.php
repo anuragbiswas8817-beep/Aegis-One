@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Eggs;
+namespace AegisOne\Http\Requests\Api\Admin\Eggs;
 
 use Illuminate\Database\Eloquent\Model;
-use Pterodactyl\Actions\Eggs\CreateEgg;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Models\Egg;
+use AegisOne\Actions\Eggs\CreateEgg;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Http\Requests\Concerns\ValidatesExtensionFields;
+use AegisOne\Models\Egg;
 
 class StoreEggRequest extends AdminApiRequest
 {

@@ -1,4 +1,4 @@
-import type { ViewProps } from '@pterodactyl/sdk/theme';
+import type { ViewProps } from '@aegisone/sdk/theme';
 
 /**
  * A layer over classic's app layout: `Default` renders classic's navigation bar and the page. To

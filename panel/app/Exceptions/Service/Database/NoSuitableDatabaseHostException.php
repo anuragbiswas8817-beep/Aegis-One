@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Service\Database;
+namespace AegisOne\Exceptions\Service\Database;
 
-use Pterodactyl\Exceptions\DisplayException;
+use AegisOne\Exceptions\DisplayException;
 
 class NoSuitableDatabaseHostException extends DisplayException
 {

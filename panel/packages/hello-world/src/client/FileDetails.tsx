@@ -1,4 +1,4 @@
-import type { ViewProps } from '@pterodactyl/sdk';
+import type { ViewProps } from '@aegisone/sdk';
 
 // Keeps the native row and dims hidden files; the prefixed class merges with the row's own.
 export default function FileDetails({ Default, model }: ViewProps<'server.files.details'>) {

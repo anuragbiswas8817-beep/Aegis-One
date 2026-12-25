@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Extensions\ExtensionUrlDownloaderTest;
+namespace AegisOne\Tests\Pest\Integration\Services\Extensions\ExtensionUrlDownloaderTest;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -11,9 +11,9 @@ use Illuminate\Support\Facades\Http;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Eddsa;
 use Lcobucci\JWT\Signer\Key\InMemory;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionUrlDownloader;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Services\Extensions\ExtensionUrlDownloader;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class);
 uses(WithFaker::class);

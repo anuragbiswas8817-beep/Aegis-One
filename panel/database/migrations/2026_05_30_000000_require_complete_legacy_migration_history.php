@@ -24,7 +24,7 @@ return new class extends Migration
         $missing = $expected->diff($recorded)->sort()->values();
 
         throw_if($missing->isNotEmpty(), RuntimeException::class, sprintf(
-            'This database is missing %d Pterodactyl Panel 1.x migration(s), starting with %s. '
+            'This database is missing %d AegisOne Panel 1.x migration(s), starting with %s. '
             .'Update the Panel to the latest 1.x release and run "php artisan migrate --force" there before upgrading to 2.x. '
             .'No changes were made.',
             $missing->count(),

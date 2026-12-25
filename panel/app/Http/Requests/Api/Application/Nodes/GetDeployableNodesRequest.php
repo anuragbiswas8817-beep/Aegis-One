@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Nodes;
+namespace AegisOne\Http\Requests\Api\Application\Nodes;
 
 use Closure;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Http\Requests\Concerns\FiltersDeployTags;
+use AegisOne\Http\Requests\Concerns\FiltersDeployTags;
 
 class GetDeployableNodesRequest extends GetNodesRequest
 {

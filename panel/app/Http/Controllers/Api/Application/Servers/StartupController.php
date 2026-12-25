@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application\Servers;
+namespace AegisOne\Http\Controllers\Api\Application\Servers;
 
 use Illuminate\Validation\ValidationException;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Servers\UpdatesServerStartup;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
-use Pterodactyl\Http\Requests\Api\Application\Servers\UpdateServerStartupRequest;
-use Pterodactyl\Http\Resources\Api\Application\ServerResource;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Servers\UpdatesServerStartup;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Controllers\Api\Application\ApplicationApiController;
+use AegisOne\Http\Requests\Api\Application\Servers\UpdateServerStartupRequest;
+use AegisOne\Http\Resources\Api\Application\ServerResource;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
 
 #[Group('Application API', 'Root administrator endpoints for managing panel resources using application API tokens.')]
 #[Subgroup('Servers', 'Create, update, retrieve, manage, and delete servers.')]

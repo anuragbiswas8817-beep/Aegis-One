@@ -12,7 +12,7 @@ class MigrateToNewServiceSystem extends Migration
     public function up(): void
     {
         DB::transaction(function (): void {
-            $service = DB::table('services')->where('author', config('pterodactyl.service.core'))->where('folder', 'srcds')->first();
+            $service = DB::table('services')->where('author', config('aegisone.service.core'))->where('folder', 'srcds')->first();
             if (! $service) {
                 return;
             }

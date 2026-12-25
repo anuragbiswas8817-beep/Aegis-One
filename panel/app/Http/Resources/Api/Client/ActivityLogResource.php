@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Client;
+namespace AegisOne\Http\Resources\Api\Client;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Http\Resources\Api\Concerns\FormatsActivityLogs;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Http\Resources\Api\NullResource;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\ActivityLogSubject;
-use Pterodactyl\Models\User;
+use AegisOne\Extensions\Scribe\Attributes\ResponseField;
+use AegisOne\Http\Resources\Api\ApiResource;
+use AegisOne\Http\Resources\Api\Concerns\FormatsActivityLogs;
+use AegisOne\Http\Resources\Api\Includes\IncludedResource;
+use AegisOne\Http\Resources\Api\NullResource;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Models\ActivityLogSubject;
+use AegisOne\Models\User;
 
 /**
  * @extends ClientResource<ActivityLog>

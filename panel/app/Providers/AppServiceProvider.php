@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Providers;
+namespace AegisOne\Providers;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -23,27 +23,27 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Knuckles\Scribe\Scribe;
-use Pterodactyl\Enum\ResourceLimit;
-use Pterodactyl\Extensions\Illuminate\Auth\Passwords\PasswordBrokerManager;
-use Pterodactyl\Extensions\Scribe\Support\PathParameterNames;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Models\User;
-use Pterodactyl\Models\UserSSHKey;
-use Pterodactyl\Services\Daemon\DaemonManager;
-use Pterodactyl\Services\Servers\EnvironmentService;
+use AegisOne\Enum\ResourceLimit;
+use AegisOne\Extensions\Illuminate\Auth\Passwords\PasswordBrokerManager;
+use AegisOne\Extensions\Scribe\Support\PathParameterNames;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\ApiKey;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Database;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
+use AegisOne\Models\Location;
+use AegisOne\Models\Mount;
+use AegisOne\Models\Node;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Server;
+use AegisOne\Models\Tag;
+use AegisOne\Models\Task;
+use AegisOne\Models\User;
+use AegisOne\Models\UserSSHKey;
+use AegisOne\Services\Daemon\DaemonManager;
+use AegisOne\Services\Servers\EnvironmentService;
 use ReflectionFunctionAbstract;
 
 class AppServiceProvider extends ServiceProvider
@@ -82,7 +82,7 @@ class AppServiceProvider extends ServiceProvider
         // this should just work with the proxy logic, but there are a lot of cases where it
         // doesn't, and it triggers a lot of support requests, so lets just head it off here.
         //
-        // @see https://github.com/pterodactyl/panel/issues/3623
+        // @see https://github.com/aegisone/panel/issues/3623
         if (Str::startsWith(config('app.url'), 'https://')) {
             URL::forceScheme('https');
         }
@@ -129,7 +129,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Only load the settings service provider if the environment
         // is configured to allow it.
-        if (! config('pterodactyl.load_environment_only', false) && ! $this->app->environment('testing')) {
+        if (! config('aegisone.load_environment_only', false) && ! $this->app->environment('testing')) {
             $this->app->register(SettingsServiceProvider::class);
         }
     }

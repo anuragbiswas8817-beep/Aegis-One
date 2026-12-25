@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Servers;
+namespace AegisOne\Http\Controllers\Api\Admin\Servers;
 
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
@@ -12,18 +12,18 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Databases\CreatesDatabases;
-use Pterodactyl\Contracts\Databases\DeletesDatabases;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\Databases\GetDatabasesRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\Databases\ServerDatabaseWriteRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\Databases\StoreDatabaseRequest;
-use Pterodactyl\Http\Resources\Api\Admin\ServerDatabaseResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Databases\CreatesDatabases;
+use AegisOne\Contracts\Databases\DeletesDatabases;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Servers\Databases\GetDatabasesRequest;
+use AegisOne\Http\Requests\Api\Admin\Servers\Databases\ServerDatabaseWriteRequest;
+use AegisOne\Http\Requests\Api\Admin\Servers\Databases\StoreDatabaseRequest;
+use AegisOne\Http\Resources\Api\Admin\ServerDatabaseResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Models\Database;
+use AegisOne\Models\Server;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]

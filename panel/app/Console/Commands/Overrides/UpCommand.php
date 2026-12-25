@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Overrides;
+namespace AegisOne\Console\Commands\Overrides;
 
 use Illuminate\Foundation\Console\UpCommand as BaseUpCommand;
-use Pterodactyl\Console\RequiresDatabaseMigrations;
+use AegisOne\Console\RequiresDatabaseMigrations;
 
 class UpCommand extends BaseUpCommand
 {

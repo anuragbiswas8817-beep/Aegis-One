@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/pterodactyl/wings/parser"
+	"github.com/aegisone/wings/parser"
 )
 
 const (

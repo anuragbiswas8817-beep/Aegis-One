@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api;
+namespace AegisOne\Http\Resources\Api;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Http\Resources\Api\Includes\IncludeScope;
+use AegisOne\Http\Resources\Api\Includes\IncludedResource;
+use AegisOne\Http\Resources\Api\Includes\IncludeScope;
 
 final class NullResource implements IncludedResource
 {

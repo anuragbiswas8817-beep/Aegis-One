@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Backups;
+namespace AegisOne\Extensions\Backups;
 
 use Aws\S3\S3Client;
 use Closure;
@@ -12,7 +12,7 @@ use Illuminate\Support\Arr;
 use InvalidArgumentException;
 use League\Flysystem\FilesystemAdapter;
 use League\Flysystem\InMemory\InMemoryFilesystemAdapter;
-use Pterodactyl\Extensions\Filesystem\S3Filesystem;
+use AegisOne\Extensions\Filesystem\S3Filesystem;
 
 class BackupManager
 {

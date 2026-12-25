@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Lcobucci\JWT\Encoding;
+namespace AegisOne\Extensions\Lcobucci\JWT\Encoding;
 
 use DateTimeImmutable;
 use Lcobucci\JWT\ClaimsFormatter;

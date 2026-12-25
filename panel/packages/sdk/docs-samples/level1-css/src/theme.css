@@ -1,5 +1,5 @@
 /* The panel stylesheet with every class the panel uses. Everything after it is this theme's. */
-@import '@pterodactyl/sdk/theme-entry.css';
+@import '@aegisone/sdk/theme-entry.css';
 
 /* A font shipped with the theme: the build copies the file beside dist/theme.css. */
 @font-face {

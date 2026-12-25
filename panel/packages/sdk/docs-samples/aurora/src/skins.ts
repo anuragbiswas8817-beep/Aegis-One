@@ -1,4 +1,4 @@
-import { skin, type PrimitiveState, type ThemeSkins } from '@pterodactyl/sdk/theme';
+import { skin, type PrimitiveState, type ThemeSkins } from '@aegisone/sdk/theme';
 
 // #region button
 type ButtonState = PrimitiveState<'Button'>;

@@ -1,4 +1,4 @@
-import { Badge, NamedIcon } from '@pterodactyl/sdk';
+import { Badge, NamedIcon } from '@aegisone/sdk';
 import {
     Navigation,
     NavigationLink,
@@ -7,7 +7,7 @@ import {
     type AdminArea,
     type AppArea,
     type ServerArea,
-} from '@pterodactyl/sdk/theme';
+} from '@aegisone/sdk/theme';
 
 type Area = AccountArea | ServerArea | AdminArea;
 

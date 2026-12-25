@@ -77,7 +77,7 @@ export const adminInstallExtension = <ThrowOnError extends boolean = true>(optio
     responseType: 'json',
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/extensions',
@@ -121,7 +121,7 @@ export const adminUpdateExtensionSettings = <ThrowOnError extends boolean = true
     responseType: 'json',
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/extensions/{extension}/settings',
@@ -153,7 +153,7 @@ export const adminClearExtensionSettingFile = <ThrowOnError extends boolean = tr
     responseType: 'json',
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/extensions/{extension}/settings/{input}/file',
@@ -170,7 +170,7 @@ export const adminUploadExtensionSettingFile = <ThrowOnError extends boolean = t
     responseType: 'json',
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/extensions/{extension}/settings/{input}/file',
@@ -190,7 +190,7 @@ export const adminEnableExtension = <ThrowOnError extends boolean = true>(option
     responseType: 'json',
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/extensions/{extension}/enable',
@@ -206,7 +206,7 @@ export const adminDisableExtension = <ThrowOnError extends boolean = true>(optio
     responseType: 'json',
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/extensions/{extension}/disable',
@@ -221,7 +221,7 @@ export const adminDisableExtension = <ThrowOnError extends boolean = true>(optio
 export const adminRemoveExtension = <ThrowOnError extends boolean = true>(options: Options<AdminRemoveExtensionData, ThrowOnError>): RequestResult<AdminRemoveExtensionResponses, AdminRemoveExtensionErrors, ThrowOnError> => (options.client ?? client).delete<AdminRemoveExtensionResponses, AdminRemoveExtensionErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/extensions/{extension}',
@@ -261,7 +261,7 @@ export const adminUpdateThemeSettings = <ThrowOnError extends boolean = true>(op
     responseType: 'json',
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/themes/{theme}/settings',
@@ -280,7 +280,7 @@ export const adminUpdateThemeSettings = <ThrowOnError extends boolean = true>(op
 export const adminStopThemePreview = <ThrowOnError extends boolean = true>(options?: Options<AdminStopThemePreviewData, ThrowOnError>): RequestResult<AdminStopThemePreviewResponses, AdminStopThemePreviewErrors, ThrowOnError> => (options?.client ?? client).delete<AdminStopThemePreviewResponses, AdminStopThemePreviewErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/themes/preview',
@@ -296,7 +296,7 @@ export const adminActivateTheme = <ThrowOnError extends boolean = true>(options:
     responseType: 'json',
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/themes/{theme}/activate',
@@ -312,7 +312,7 @@ export const adminPreviewTheme = <ThrowOnError extends boolean = true>(options: 
     responseType: 'json',
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/themes/{theme}/preview',
@@ -328,7 +328,7 @@ export const adminClearThemeImage = <ThrowOnError extends boolean = true>(option
     responseType: 'json',
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/themes/{theme}/settings/{setting}/image',
@@ -345,7 +345,7 @@ export const adminUploadThemeImage = <ThrowOnError extends boolean = true>(optio
     responseType: 'json',
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/themes/{theme}/settings/{setting}/image',
@@ -495,7 +495,7 @@ export const adminCreateNodeDeployToken = <ThrowOnError extends boolean = true>(
     responseType: 'json',
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/nodes/{node_id}/deploy-token',
@@ -912,7 +912,7 @@ export const adminGetNodeConfiguration = <ThrowOnError extends boolean = true>(o
     responseType: 'json',
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/api/admin/nodes/{node_id}/configuration',
@@ -1262,7 +1262,7 @@ export const adminDetachNodeFromMount = <ThrowOnError extends boolean = true>(op
 /**
  * List egg catalog
  *
- * Returns the cached Pterodactyl egg catalog for searching and filtering. The index is cached for one hour.
+ * Returns the cached AegisOne egg catalog for searching and filtering. The index is cached for one hour.
  */
 export const adminListEggCatalog = <ThrowOnError extends boolean = true>(options?: Options<AdminListEggCatalogData, ThrowOnError>): RequestResult<AdminListEggCatalogResponses, AdminListEggCatalogErrors, ThrowOnError> => (options?.client ?? client).get<AdminListEggCatalogResponses, AdminListEggCatalogErrors, ThrowOnError>({
     responseType: 'json',
@@ -1274,7 +1274,7 @@ export const adminListEggCatalog = <ThrowOnError extends boolean = true>(options
 /**
  * Refresh egg catalog
  *
- * Clears the cached Pterodactyl catalog so the next listing downloads the current index.
+ * Clears the cached AegisOne catalog so the next listing downloads the current index.
  */
 export const adminRefreshEggCatalog = <ThrowOnError extends boolean = true>(options?: Options<AdminRefreshEggCatalogData, ThrowOnError>): RequestResult<AdminRefreshEggCatalogResponses, AdminRefreshEggCatalogErrors, ThrowOnError> => (options?.client ?? client).post<AdminRefreshEggCatalogResponses, AdminRefreshEggCatalogErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -1285,7 +1285,7 @@ export const adminRefreshEggCatalog = <ThrowOnError extends boolean = true>(opti
 /**
  * Import catalog egg
  *
- * Downloads the selected entry from the Pterodactyl catalog and imports its egg definition and variables.
+ * Downloads the selected entry from the AegisOne catalog and imports its egg definition and variables.
  */
 export const adminImportCatalogEgg = <ThrowOnError extends boolean = true>(options: Options<AdminImportCatalogEggData, ThrowOnError>): RequestResult<AdminImportCatalogEggResponses, AdminImportCatalogEggErrors, ThrowOnError> => (options.client ?? client).post<AdminImportCatalogEggResponses, AdminImportCatalogEggErrors, ThrowOnError>({
     responseType: 'json',
@@ -2455,7 +2455,7 @@ export const authResetPassword = <ThrowOnError extends boolean = true>(options: 
 export const authLogout = <ThrowOnError extends boolean = true>(options?: Options<AuthLogoutData, ThrowOnError>): RequestResult<AuthLogoutResponses, AuthLogoutErrors, ThrowOnError> => (options?.client ?? client).post<AuthLogoutResponses, AuthLogoutErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
-            name: 'pterodactyl_session',
+            name: 'aegisone_session',
             type: 'apiKey'
         }],
     url: '/auth/logout',

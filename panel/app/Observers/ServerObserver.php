@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Observers;
+namespace AegisOne\Observers;
 
 use Illuminate\Foundation\Bus\DispatchesJobs;
-use Pterodactyl\Events\Server\Created;
-use Pterodactyl\Events\Server\Creating;
-use Pterodactyl\Events\Server\Deleted;
-use Pterodactyl\Events\Server\Deleting;
-use Pterodactyl\Events\Server\Saved;
-use Pterodactyl\Events\Server\Saving;
-use Pterodactyl\Events\Server\Updated;
-use Pterodactyl\Events\Server\Updating;
-use Pterodactyl\Models\Server;
+use AegisOne\Events\Server\Created;
+use AegisOne\Events\Server\Creating;
+use AegisOne\Events\Server\Deleted;
+use AegisOne\Events\Server\Deleting;
+use AegisOne\Events\Server\Saved;
+use AegisOne\Events\Server\Saving;
+use AegisOne\Events\Server\Updated;
+use AegisOne\Events\Server\Updating;
+use AegisOne\Models\Server;
 
 class ServerObserver
 {

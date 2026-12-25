@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionFailureAttributorTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionFailureAttributorTest;
 
 use Illuminate\Support\Facades\File;
 use Mockery;
-use Pterodactyl\Services\Extensions\ExtensionFailureAttributor;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Services\Extensions\ExtensionFailureAttributor;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Tests\TestCase;
 use RuntimeException;
 use Throwable;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(TestCase::class);
 
@@ -85,7 +85,7 @@ function extensionCode(string $class, string $body): callable
         require $path;
 
         return new ($namespace.'\\'.$class);
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 function capture(callable $callback): Throwable

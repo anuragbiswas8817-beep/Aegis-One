@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Wings;
+namespace AegisOne\Http\Resources\Wings;
 
 use Illuminate\Http\Resources\Json\ResourceCollection;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Eggs\EggConfigurationService;
-use Pterodactyl\Services\Servers\ServerConfigurationStructureService;
+use AegisOne\Models\Server;
+use AegisOne\Services\Eggs\EggConfigurationService;
+use AegisOne\Services\Servers\ServerConfigurationStructureService;
 use UnexpectedValueException;
 
 class ServerConfigurationCollection extends ResourceCollection

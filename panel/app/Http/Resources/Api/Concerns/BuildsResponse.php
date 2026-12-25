@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Concerns;
+namespace AegisOne\Http\Resources\Api\Concerns;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Pterodactyl\Http\Resources\Api\Includes\IncludeSet;
+use AegisOne\Http\Resources\Api\Includes\IncludeSet;
 
 trait BuildsResponse
 {

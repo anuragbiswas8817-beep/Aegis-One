@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Files;
+namespace AegisOne\Actions\Files;
 
-use Pterodactyl\Contracts\Files\ListsDirectories;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Files\ListsDirectories;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Server;
 
 final readonly class ListDirectory implements ListsDirectories
 {

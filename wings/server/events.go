@@ -3,8 +3,8 @@ package server
 import (
 	"fmt"
 
-	"github.com/pterodactyl/wings/events"
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/events"
+	"github.com/aegisone/wings/system"
 )
 
 // Defines all the possible output events for a server.

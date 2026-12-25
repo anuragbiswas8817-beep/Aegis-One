@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use Pterodactyl\Services\Tags\TagBackfiller;
+use AegisOne\Services\Tags\TagBackfiller;
 
 return new class extends Migration
 {

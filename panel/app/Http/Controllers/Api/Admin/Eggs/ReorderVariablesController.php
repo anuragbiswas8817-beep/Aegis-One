@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Eggs;
+namespace AegisOne\Http\Controllers\Api\Admin\Eggs;
 
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Eggs\ReordersEggVariables;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\Variables\ReorderVariablesRequest;
-use Pterodactyl\Http\Resources\Api\Admin\EggVariableResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
+use AegisOne\Contracts\Eggs\ReordersEggVariables;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Eggs\Variables\ReorderVariablesRequest;
+use AegisOne\Http\Resources\Api\Admin\EggVariableResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Egg Variables', 'Create and manage startup variables for an egg.')]

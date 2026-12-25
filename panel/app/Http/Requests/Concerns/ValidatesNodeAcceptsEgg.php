@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Concerns;
+namespace AegisOne\Http\Requests\Concerns;
 
 use Illuminate\Validation\Validator;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Tag;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Node;
+use AegisOne\Models\Tag;
 
 /**
  * Lets an Admin API request that places a server on a node refuse a node that does not

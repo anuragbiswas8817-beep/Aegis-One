@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Servers\DeleteServerTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Servers\DeleteServerTest;
 
 use Exception;
 use Illuminate\Contracts\Debug\ExceptionHandler;
@@ -10,19 +10,19 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Contracts\Databases\DeletesDatabases;
-use Pterodactyl\Contracts\Servers\DeletesServers;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use AegisOne\Contracts\Databases\DeletesDatabases;
+use AegisOne\Contracts\Servers\DeletesServers;
+use AegisOne\Events\Server\OperationCompleted;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Models\Database;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Models\Server;
+use AegisOne\Services\Databases\DatabaseHostGateway;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonServer;
+use AegisOne\Tests\Support\Fakes\FakeDatabaseHostGateway;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 /**
@@ -169,7 +169,7 @@ test('databases on different hosts are each dropped on their own host', function
 });
 function getService(): DeletesServers
 {
-    return (fn () => $this->app->make(DeletesServers::class))->call(pterodactylTestCase());
+    return (fn () => $this->app->make(DeletesServers::class))->call(aegisoneTestCase());
 }
 
 test('deleting a server reads database hosts once for all databases', function (): void {

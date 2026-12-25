@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Client;
+namespace AegisOne\Http\Resources\Api\Client;
 
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
-use Pterodactyl\Data\ServerState;
-use Pterodactyl\Exceptions\Resource\InvalidResourceLevelException;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use AegisOne\Data\ServerState;
+use AegisOne\Exceptions\Resource\InvalidResourceLevelException;
+use AegisOne\Http\Resources\Api\ApiResource;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
 use UnexpectedValueException;
 
 /**

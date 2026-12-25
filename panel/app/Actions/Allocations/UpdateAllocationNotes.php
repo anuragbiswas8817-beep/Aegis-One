@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Allocations;
+namespace AegisOne\Actions\Allocations;
 
-use Pterodactyl\Contracts\Allocations\UpdatesAllocationNotes;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Allocation;
+use AegisOne\Contracts\Allocations\UpdatesAllocationNotes;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Allocation;
 
 final class UpdateAllocationNotes implements UpdatesAllocationNotes
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Servers;
+namespace AegisOne\Http\Controllers\Api\Admin\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -12,21 +12,21 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Servers\CreatesServers;
-use Pterodactyl\Contracts\Servers\DeletesServers;
-use Pterodactyl\Extensions\Scribe\Attributes\ExtensionFieldsParam;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Extensions\Scribe\Support\PterodactylDocumentation;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\DeleteServerRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\GetServerRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\GetServersRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\StoreServerRequest;
-use Pterodactyl\Http\Resources\Api\Admin\ServerResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Filters\AdminServerFilter;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Servers\CreatesServers;
+use AegisOne\Contracts\Servers\DeletesServers;
+use AegisOne\Extensions\Scribe\Attributes\ExtensionFieldsParam;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Extensions\Scribe\Support\AegisOneDocumentation;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Servers\DeleteServerRequest;
+use AegisOne\Http\Requests\Api\Admin\Servers\GetServerRequest;
+use AegisOne\Http\Requests\Api\Admin\Servers\GetServersRequest;
+use AegisOne\Http\Requests\Api\Admin\Servers\StoreServerRequest;
+use AegisOne\Http\Resources\Api\Admin\ServerResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Models\Filters\AdminServerFilter;
+use AegisOne\Models\Server;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 
@@ -43,7 +43,7 @@ class ServerController extends AdminApiController
     #[QueryParam('filter[uuidShort]', 'string', 'Filter servers by short UUID identifier.', required: false, example: '1b19cf3f')]
     #[QueryParam('filter[name]', 'string', 'Filter servers by name.', required: false, example: 'Survival')]
     #[QueryParam('filter[external_id]', 'string', 'Filter servers by external identifier.', required: false, example: 'remote-123')]
-    #[QueryParam('filter[image]', 'string', 'Filter servers by Docker image.', required: false, example: 'ghcr.io/pterodactyl/yolks:java_21')]
+    #[QueryParam('filter[image]', 'string', 'Filter servers by Docker image.', required: false, example: 'ghcr.io/aegisone/yolks:java_21')]
     #[QueryParam('filter[node_id]', 'integer', 'Filter servers by node ID.', required: false, example: 1)]
     #[QueryParam('filter[owner_id]', 'integer', 'Filter servers by owner user ID.', required: false, example: 1)]
     #[QueryParam('sort', 'string', 'Sort servers by id, uuid, name, or creation time. Prefix with a hyphen for descending order.', required: false, example: '-created_at')]
@@ -85,7 +85,7 @@ class ServerController extends AdminApiController
      * Create server.
      */
     #[Endpoint('Create server', 'Creates a server using explicit allocations or automatic deployment constraints.')]
-    #[BodyParam('deploy.tags', 'string[]', PterodactylDocumentation::DEPLOY_TAGS, required: false, example: ['premium'])]
+    #[BodyParam('deploy.tags', 'string[]', AegisOneDocumentation::DEPLOY_TAGS, required: false, example: ['premium'])]
     #[ResponseFromResource(ServerResource::class, Server::class, status: 201, description: 'Server created.', factoryStates: ['withRelationships'], resourceKey: 'server', meta: ['resource' => 'https://panel.example.com/api/admin/servers/1'])]
     #[ExtensionFieldsParam]
     public function store(StoreServerRequest $request, CreatesServers $creation): JsonResponse

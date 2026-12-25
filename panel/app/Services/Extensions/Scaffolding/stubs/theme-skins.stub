@@ -1,4 +1,4 @@
-import { skin, type PrimitiveState, type ThemeSkins } from '@pterodactyl/sdk/theme';
+import { skin, type PrimitiveState, type ThemeSkins } from '@aegisone/sdk/theme';
 
 type ButtonState = PrimitiveState<'Button'>;
 
@@ -11,7 +11,7 @@ const fills: Record<ButtonState['color'], string> = {
 };
 
 /**
- * Class recipes by primitive and part; a part left out keeps classic's recipe. `npx pterodactyl-theme
+ * Class recipes by primitive and part; a part left out keeps classic's recipe. `npx aegisone-theme
  * skins Button` copies classic's skins of a primitive into src/skins to start from.
  */
 export const skins: ThemeSkins = {

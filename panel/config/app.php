@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Facade;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\LogBatch;
-use Pterodactyl\Facades\LogTarget;
+use AegisOne\Facades\Activity;
+use AegisOne\Facades\LogBatch;
+use AegisOne\Facades\LogTarget;
 
 return [
     /*
     |--------------------------------------------------------------------------
     | Application Version
     |--------------------------------------------------------------------------
-    | This value is set when creating a Pterodactyl release. You should not
+    | This value is set when creating a AegisOne release. You should not
     | change this value if you are not maintaining your own internal versions.
     */
 
@@ -30,7 +30,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Pterodactyl'),
+    'name' => env('APP_NAME', 'AegisOne'),
 
     /*
     |--------------------------------------------------------------------------

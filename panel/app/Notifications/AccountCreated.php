@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Notifications;
+namespace AegisOne\Notifications;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Pterodactyl\Models\User;
+use AegisOne\Models\User;
 
 class AccountCreated extends Notification implements ShouldQueue
 {

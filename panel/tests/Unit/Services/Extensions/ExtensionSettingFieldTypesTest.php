@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionSettingFieldTypesTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionSettingFieldTypesTest;
 
 use Illuminate\Support\Facades\Validator;
 use InvalidArgumentException;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Services\Extensions\ExtensionSettingDefinition;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Services\Extensions\ExtensionSettings;
+use AegisOne\Services\Extensions\ExtensionSettingsDefinition;
+use AegisOne\Tests\TestCase;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(TestCase::class);
 
@@ -301,5 +301,5 @@ function settings(array $initial = []): ExtensionSettings
         {
             unset($this->values[$key]);
         }
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }

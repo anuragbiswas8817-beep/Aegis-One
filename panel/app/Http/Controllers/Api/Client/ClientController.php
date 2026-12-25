@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client;
+namespace AegisOne\Http\Controllers\Api\Client;
 
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Requests\Api\Client\GetServersRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Client\ServerResource;
-use Pterodactyl\Models\Filters\MultiFieldServerFilter;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Servers\SubuserPermissionCatalog;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Requests\Api\Client\GetServersRequest;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Client\ServerResource;
+use AegisOne\Models\Filters\MultiFieldServerFilter;
+use AegisOne\Models\Server;
+use AegisOne\Services\Servers\SubuserPermissionCatalog;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 

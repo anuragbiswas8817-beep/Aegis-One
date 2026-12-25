@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\Auth;
+namespace AegisOne\Events\Auth;
 
-use Pterodactyl\Events\Event;
-use Pterodactyl\Models\User;
+use AegisOne\Events\Event;
+use AegisOne\Models\User;
 
 class DirectLogin extends Event
 {

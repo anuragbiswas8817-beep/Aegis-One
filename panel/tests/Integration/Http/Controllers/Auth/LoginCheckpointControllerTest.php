@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\Controllers\Auth\LoginCheckpointControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Http\Controllers\Auth\LoginCheckpointControllerTest;
 
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Session;
 use PragmaRX\Google2FA\Google2FA;
-use Pterodactyl\Data\LoginCheckpoint;
-use Pterodactyl\Events\Auth\DirectLogin;
-use Pterodactyl\Events\Auth\ProvidedAuthenticationToken;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Http\HttpTestCase;
+use AegisOne\Data\LoginCheckpoint;
+use AegisOne\Events\Auth\DirectLogin;
+use AegisOne\Events\Auth\ProvidedAuthenticationToken;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\Http\HttpTestCase;
 
 uses(HttpTestCase::class);
 beforeEach(function () {

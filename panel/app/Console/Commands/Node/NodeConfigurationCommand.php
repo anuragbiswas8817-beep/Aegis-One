@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Node;
+namespace AegisOne\Console\Commands\Node;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Pterodactyl\Models\Node;
+use AegisOne\Models\Node;
 
 #[Description('Displays the configuration for the specified node.')]
 #[Signature('p:node:configuration

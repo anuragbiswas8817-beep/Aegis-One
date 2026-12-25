@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace AegisOne\Actions\Backups;
 
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Backups\GeneratesBackupDownloadLinks;
-use Pterodactyl\Contracts\Backups\RestoresBackups;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Backups\GeneratesBackupDownloadLinks;
+use AegisOne\Contracts\Backups\RestoresBackups;
+use AegisOne\Facades\Activity;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 final readonly class RestoreBackup implements RestoresBackups

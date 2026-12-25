@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Schedule\DeleteServerScheduleTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\Schedule\DeleteServerScheduleTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Task;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('permissionsDataProvider', function () {

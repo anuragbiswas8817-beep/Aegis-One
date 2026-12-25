@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace AegisOne\Actions\Users;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Password;
@@ -11,14 +11,14 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\In;
 use Illuminate\Validation\Rules\Password as PasswordRule;
-use Pterodactyl\Contracts\Users\CreatesUsers;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\User;
-use Pterodactyl\Notifications\AccountCreated;
-use Pterodactyl\Rules\UserEmail;
-use Pterodactyl\Rules\Username;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use AegisOne\Contracts\Users\CreatesUsers;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\User;
+use AegisOne\Notifications\AccountCreated;
+use AegisOne\Rules\UserEmail;
+use AegisOne\Rules\Username;
+use AegisOne\Services\Extensions\ExtensionFields;
+use AegisOne\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class CreateUser implements CreatesUsers
 {

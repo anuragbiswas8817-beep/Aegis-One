@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Enum;
+namespace AegisOne\Enum;
 
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\RateLimiter;
 use InvalidArgumentException;
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Server;
 
 /**
  * A basic resource throttler for individual servers. This is applied in addition

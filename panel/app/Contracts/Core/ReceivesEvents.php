@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Core;
+namespace AegisOne\Contracts\Core;
 
-use Pterodactyl\Events\Event;
+use AegisOne\Events\Event;
 
 interface ReceivesEvents
 {

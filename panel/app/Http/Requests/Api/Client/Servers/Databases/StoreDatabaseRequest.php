@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Databases;
+namespace AegisOne\Http\Requests\Api\Client\Servers\Databases;
 
 use Illuminate\Database\Query\Builder;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Actions\Databases\DeployServerDatabase;
-use Pterodactyl\Contracts\Http\ClientPermissionsRequest;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Support\DatabaseName;
+use AegisOne\Actions\Databases\DeployServerDatabase;
+use AegisOne\Contracts\Http\ClientPermissionsRequest;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Models\Server;
+use AegisOne\Support\DatabaseName;
 
 class StoreDatabaseRequest extends ClientApiRequest implements ClientPermissionsRequest
 {

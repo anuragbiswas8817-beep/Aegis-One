@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api;
+namespace AegisOne\Http\Resources\Api;
 
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection as ModelCollection;
@@ -11,11 +11,11 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Pagination\AbstractPaginator;
 use Illuminate\Support\Collection;
-use Pterodactyl\Http\Resources\Api\Concerns\BuildsResponse;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Http\Resources\Api\Includes\IncludeScope;
-use Pterodactyl\Http\Resources\Api\Includes\IncludeSet;
-use Pterodactyl\Support\JsonEmptyObject;
+use AegisOne\Http\Resources\Api\Concerns\BuildsResponse;
+use AegisOne\Http\Resources\Api\Includes\IncludedResource;
+use AegisOne\Http\Resources\Api\Includes\IncludeScope;
+use AegisOne\Http\Resources\Api\Includes\IncludeSet;
+use AegisOne\Support\JsonEmptyObject;
 
 /**
  * Keys are dropped. At the root of a response a length-aware paginator adds `pagination`

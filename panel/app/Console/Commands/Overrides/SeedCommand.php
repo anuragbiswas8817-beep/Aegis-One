@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Overrides;
+namespace AegisOne\Console\Commands\Overrides;
 
 use Illuminate\Database\Console\Seeds\SeedCommand as BaseSeedCommand;
-use Pterodactyl\Console\RequiresDatabaseMigrations;
+use AegisOne\Console\RequiresDatabaseMigrations;
 
 class SeedCommand extends BaseSeedCommand
 {

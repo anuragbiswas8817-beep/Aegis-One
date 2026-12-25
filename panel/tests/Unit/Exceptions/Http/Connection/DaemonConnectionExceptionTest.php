@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Exceptions\Http\Connection\DaemonConnectionExceptionTest;
+namespace AegisOne\Tests\Pest\Unit\Exceptions\Http\Connection\DaemonConnectionExceptionTest;
 
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Support\Facades\Http;
@@ -10,9 +10,9 @@ use Illuminate\Support\Facades\Log;
 use Monolog\Handler\TestHandler;
 use Monolog\Level;
 use Monolog\Logger;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 test('reports warning with request context for client errors', function () {

@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client;
+namespace AegisOne\Http\Controllers\Api\Client;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Api\CreatesAccountApiKeys;
-use Pterodactyl\Contracts\Api\DeletesApiKeys;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Requests\Api\Client\Account\StoreApiKeyRequest;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Client\ApiKeyResource;
-use Pterodactyl\Models\ApiKey;
+use AegisOne\Contracts\Api\CreatesAccountApiKeys;
+use AegisOne\Contracts\Api\DeletesApiKeys;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Requests\Api\Client\Account\StoreApiKeyRequest;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Client\ApiKeyResource;
+use AegisOne\Models\ApiKey;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Account API Keys', 'Manage client API keys for the authenticated user.')]

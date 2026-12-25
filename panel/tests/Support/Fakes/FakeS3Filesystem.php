@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Support\Fakes;
+namespace AegisOne\Tests\Support\Fakes;
 
 use PHPUnit\Framework\Assert;
-use Pterodactyl\Extensions\Filesystem\S3Filesystem;
+use AegisOne\Extensions\Filesystem\S3Filesystem;
 
 class FakeS3Filesystem extends S3Filesystem
 {

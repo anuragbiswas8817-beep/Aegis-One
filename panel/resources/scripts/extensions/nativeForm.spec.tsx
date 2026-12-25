@@ -6,7 +6,7 @@ import http from '@/api/http';
 import type * as BootstrapModule from '@/bootstrap';
 import UserDetailContainer from '@/components/admin/users/UserDetailContainer';
 import { createExtensionTestHost } from '@/sdk/testing';
-import { definePterodactylExtension, type AdminUserFormSlotData } from '@/sdk';
+import { defineAegisOneExtension, type AdminUserFormSlotData } from '@/sdk';
 import { loadExtensions } from './loader';
 import { prepareExtensions } from './registry';
 
@@ -65,7 +65,7 @@ it('extension controls participate in native validation, submission, and shared 
 
     prepareExtensions([{ id: 'probe', entry: '/probe.js' }]);
     await loadExtensions(async () => ({
-        default: definePterodactylExtension({
+        default: defineAegisOneExtension({
             setup({ slots }) {
                 slots.register('panel.users.detail.form', ({ data }) => (
                     <data.form.AppField

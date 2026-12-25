@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Server;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
 
 /**
  * @extends Factory<Subuser>

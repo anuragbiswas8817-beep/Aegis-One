@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\Middleware\Api\Daemon\DaemonAuthenticateTest;
+namespace AegisOne\Tests\Pest\Integration\Http\Middleware\Api\Daemon\DaemonAuthenticateTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Http\Middleware\Api\Daemon\DaemonAuthenticate;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Assertions\MiddlewareAttributeAssertionsTrait;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Traits\Http\MocksMiddlewareClosure;
-use Pterodactyl\Tests\Traits\Http\RequestMockHelpers;
+use AegisOne\Http\Middleware\Api\Daemon\DaemonAuthenticate;
+use AegisOne\Models\Node;
+use AegisOne\Tests\Assertions\MiddlewareAttributeAssertionsTrait;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Traits\Http\MocksMiddlewareClosure;
+use AegisOne\Tests\Traits\Http\RequestMockHelpers;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\HttpException;

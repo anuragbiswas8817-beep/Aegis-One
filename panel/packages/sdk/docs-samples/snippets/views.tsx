@@ -1,5 +1,5 @@
-import { PanelLink, usePanelNavigate, useShortcut } from '@pterodactyl/sdk';
-import { defineTheme, type AppLayoutLink, type ViewProps } from '@pterodactyl/sdk/theme';
+import { PanelLink, usePanelNavigate, useShortcut } from '@aegisone/sdk';
+import { defineTheme, type AppLayoutLink, type ViewProps } from '@aegisone/sdk/theme';
 
 // #region shortcut
 /** A link of `layout.app` that a key opens, such as D for the dashboard. */

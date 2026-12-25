@@ -27,7 +27,7 @@ mode=$(php -r '
   require "vendor/autoload.php";
   $app = require "bootstrap/app.php";
   $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
-  echo config("extensions.enabled") ? "dynamic" : (config("pterodactyl.load_environment_only") ? "full" : "database-settings");
+  echo config("extensions.enabled") ? "dynamic" : (config("aegisone.load_environment_only") ? "full" : "database-settings");
 ')
 
 # Extension providers and database settings mutate configuration during boot.

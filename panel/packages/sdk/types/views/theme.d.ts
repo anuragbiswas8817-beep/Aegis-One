@@ -35,7 +35,7 @@ export interface ThemeState {
     /** What the user chose, `system` included; a scheme switch shows this one as selected. */
     readonly preference: ThemeSchemePreference;
     readonly schemes: readonly ThemeScheme[];
-    /** Stores the preference in the `pterodactyl_scheme` cookie and swaps the `<html>` class. */
+    /** Stores the preference in the `aegisone_scheme` cookie and swaps the `<html>` class. */
     setScheme(preference: ThemeSchemePreference): void;
 }
 /** Adds a theme's icons; an entry that is not a component is skipped, as no view boundary would catch it. */

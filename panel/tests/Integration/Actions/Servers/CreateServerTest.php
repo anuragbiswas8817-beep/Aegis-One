@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Servers\CreateServerTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Servers\CreateServerTest;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -11,22 +11,22 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Servers\CreatesServers;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Objects\DeploymentObject;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Support\JsonEmptyObject;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
+use AegisOne\Contracts\Servers\CreatesServers;
+use AegisOne\Events\Server\OperationCompleted;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Models\Objects\DeploymentObject;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
+use AegisOne\Support\JsonEmptyObject;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonServer;
 use UnexpectedValueException;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 uses(WithFaker::class);
@@ -36,7 +36,7 @@ uses(WithFaker::class);
 beforeEach(function () {
     /* @noinspection PhpFieldAssignmentTypeMismatchInspection */
     Event::fake([OperationCompleted::class]);
-    $this->bungeecord = Egg::query()->where('author', 'support@pterodactyl.io')->where('name', 'Bungeecord')->firstOrFail();
+    $this->bungeecord = Egg::query()->where('author', 'support@aegisone.io')->where('name', 'Bungeecord')->firstOrFail();
     $this->daemonServerRepository = new FakeDaemonServer;
     $this->owner = User::factory()->create();
     $this->allocation = Allocation::factory()->for(Node::factory()->for(Location::factory()))->create();
@@ -278,7 +278,7 @@ function directInput(IntegrationTestCase $test, array $overrides = []): array
         'name' => 'Direct Server',
         'owner_id' => $test->owner->id,
         'egg_id' => $test->bungeecord->id,
-        'image' => 'ghcr.io/pterodactyl/yolks:java_21',
+        'image' => 'ghcr.io/aegisone/yolks:java_21',
         'startup' => 'java -jar server.jar',
         'environment' => ['BUNGEE_VERSION' => '123', 'SERVER_JARFILE' => 'server.jar'],
         'memory' => 256,
@@ -293,5 +293,5 @@ function getService(): CreatesServers
 {
     return (function () {
         return $this->app->make(CreatesServers::class);
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }

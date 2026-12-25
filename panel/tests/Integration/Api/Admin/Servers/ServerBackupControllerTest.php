@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Servers\ServerBackupControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Servers\ServerBackupControllerTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Models\Backup;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 when accessed by a non-root-administrator. */

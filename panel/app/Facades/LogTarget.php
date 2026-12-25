@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Facades;
+namespace AegisOne\Facades;
 
 use Illuminate\Support\Facades\Facade;
-use Pterodactyl\Services\Activity\ActivityLogTargetableService;
+use AegisOne\Services\Activity\ActivityLogTargetableService;
 
 /**
  * @mixin ActivityLogTargetableService

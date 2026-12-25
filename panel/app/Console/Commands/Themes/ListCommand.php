@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Themes;
+namespace AegisOne\Console\Commands\Themes;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Themes\ThemeRepository;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Themes\ThemeRepository;
 
 #[Description('List the built-in and installed themes: which one is active, and which are enabled.')]
 #[Signature('p:theme:list')]

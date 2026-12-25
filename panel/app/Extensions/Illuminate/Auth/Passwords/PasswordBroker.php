@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Illuminate\Auth\Passwords;
+namespace AegisOne\Extensions\Illuminate\Auth\Passwords;
 
 use Closure;
 use Illuminate\Auth\Events\PasswordResetLinkSent;
@@ -10,7 +10,7 @@ use Illuminate\Auth\Passwords\PasswordBroker as IlluminatePasswordBroker;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\User;
+use AegisOne\Models\User;
 use SensitiveParameter;
 use UnexpectedValueException;
 

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Databases;
+namespace AegisOne\Actions\Databases;
 
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Databases\CreatesDatabaseHosts;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use AegisOne\Contracts\Databases\CreatesDatabaseHosts;
+use AegisOne\Extensions\DynamicDatabaseConnection;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Services\Extensions\ExtensionFields;
+use AegisOne\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class CreateDatabaseHost implements CreatesDatabaseHosts
 {

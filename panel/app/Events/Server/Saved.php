@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\Server;
+namespace AegisOne\Events\Server;
 
 use Illuminate\Queue\SerializesModels;
-use Pterodactyl\Events\Event;
-use Pterodactyl\Models\Server;
+use AegisOne\Events\Event;
+use AegisOne\Models\Server;
 
 class Saved extends Event
 {

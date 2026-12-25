@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Locations;
+namespace AegisOne\Http\Controllers\Api\Admin\Locations;
 
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\JsonResponse;
@@ -12,21 +12,21 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Locations\CreatesLocations;
-use Pterodactyl\Contracts\Locations\DeletesLocations;
-use Pterodactyl\Contracts\Locations\UpdatesLocations;
-use Pterodactyl\Extensions\Scribe\Attributes\ExtensionFieldsParam;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Locations\DeleteLocationRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Locations\GetLocationRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Locations\GetLocationsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Locations\StoreLocationRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Locations\UpdateLocationRequest;
-use Pterodactyl\Http\Resources\Api\Admin\LocationResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Location;
+use AegisOne\Contracts\Locations\CreatesLocations;
+use AegisOne\Contracts\Locations\DeletesLocations;
+use AegisOne\Contracts\Locations\UpdatesLocations;
+use AegisOne\Extensions\Scribe\Attributes\ExtensionFieldsParam;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Locations\DeleteLocationRequest;
+use AegisOne\Http\Requests\Api\Admin\Locations\GetLocationRequest;
+use AegisOne\Http\Requests\Api\Admin\Locations\GetLocationsRequest;
+use AegisOne\Http\Requests\Api\Admin\Locations\StoreLocationRequest;
+use AegisOne\Http\Requests\Api\Admin\Locations\UpdateLocationRequest;
+use AegisOne\Http\Resources\Api\Admin\LocationResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Models\Location;
 use Spatie\QueryBuilder\QueryBuilder;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]

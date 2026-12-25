@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/pterodactyl/wings/internal/database"
-	"github.com/pterodactyl/wings/internal/models"
+	"github.com/aegisone/wings/internal/database"
+	"github.com/aegisone/wings/internal/models"
 )
 
 const ActivityPowerPrefix = "server:power."

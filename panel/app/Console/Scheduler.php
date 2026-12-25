@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console;
+namespace AegisOne\Console;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Database\Console\PruneCommand;
 use Illuminate\Database\QueryException;
-use Pterodactyl\Console\Commands\Maintenance\CleanServiceBackupFilesCommand;
-use Pterodactyl\Console\Commands\Maintenance\PruneOrphanedBackupsCommand;
-use Pterodactyl\Console\Commands\Schedule\ProcessRunnableCommand;
-use Pterodactyl\Contracts\Telemetry\SendsTelemetry;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\Setting;
+use AegisOne\Console\Commands\Maintenance\CleanServiceBackupFilesCommand;
+use AegisOne\Console\Commands\Maintenance\PruneOrphanedBackupsCommand;
+use AegisOne\Console\Commands\Schedule\ProcessRunnableCommand;
+use AegisOne\Contracts\Telemetry\SendsTelemetry;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Models\Setting;
 use Ramsey\Uuid\Uuid;
 
 final class Scheduler
@@ -35,7 +35,7 @@ final class Scheduler
             $schedule->command(PruneCommand::class, ['--model' => [ActivityLog::class]])->daily()->withoutOverlapping();
         }
 
-        if (config('pterodactyl.telemetry.enabled')) {
+        if (config('aegisone.telemetry.enabled')) {
             $this->scheduleTelemetry($schedule);
         }
     }

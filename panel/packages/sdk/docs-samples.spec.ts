@@ -50,7 +50,7 @@ it("builds the child theme sample over Aurora's stylesheet and classes", async (
         const parent = (file: string) => readFileSync(resolve(extensions, 'aurora/dist', file), 'utf8');
 
         expect(parent('theme-source.css')).toContain('@utility glass');
-        expect(parent('theme-source.css')).not.toContain('@pterodactyl/sdk');
+        expect(parent('theme-source.css')).not.toContain('@aegisone/sdk');
         expect(parent('classes.txt').split('\n')).toContain('glass');
 
         await build({

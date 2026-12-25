@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Schedules\CreateScheduleTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Schedules\CreateScheduleTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Schedules\CreatesSchedules;
-use Pterodactyl\Contracts\Schedules\CreatesScheduleTasks;
-use Pterodactyl\Contracts\Schedules\DeletesSchedules;
-use Pterodactyl\Contracts\Schedules\DeletesScheduleTasks;
-use Pterodactyl\Contracts\Schedules\UpdatesSchedules;
-use Pterodactyl\Contracts\Schedules\UpdatesScheduleTasks;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Schedules\CreatesSchedules;
+use AegisOne\Contracts\Schedules\CreatesScheduleTasks;
+use AegisOne\Contracts\Schedules\DeletesSchedules;
+use AegisOne\Contracts\Schedules\DeletesScheduleTasks;
+use AegisOne\Contracts\Schedules\UpdatesSchedules;
+use AegisOne\Contracts\Schedules\UpdatesScheduleTasks;
+use AegisOne\Exceptions\Http\HttpForbiddenException;
+use AegisOne\Models\Schedule;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

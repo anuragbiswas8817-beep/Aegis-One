@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Database\SubuserGrantUniquenessMigrationTest;
+namespace AegisOne\Tests\Pest\Integration\Database\SubuserGrantUniquenessMigrationTest;
 
 use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Database\QueryException;
@@ -10,7 +10,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class);
 

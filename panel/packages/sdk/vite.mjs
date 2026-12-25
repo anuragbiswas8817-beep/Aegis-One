@@ -1,17 +1,17 @@
 /**
- * Vite build presets for Pterodactyl extensions and themes.
+ * Vite build presets for AegisOne extensions and themes.
  *
  * Produces a single ESM file (dist/client.js) with every shared-runtime module left
  * as a bare import - the panel's import map resolves them at load time, so React,
  * TanStack Query, and the SDK are the panel's own instances and the extension bundle
  * stays tiny. Usage in an extension's vite.config.mjs:
  *
- *   import { defineExtensionConfig } from '@pterodactyl/sdk/vite';
+ *   import { defineExtensionConfig } from '@aegisone/sdk/vite';
  *   export default defineExtensionConfig({ entry: 'src/client/index.tsx' });
  *
  * and in a theme's:
  *
- *   import { defineThemeConfig } from '@pterodactyl/sdk/vite';
+ *   import { defineThemeConfig } from '@aegisone/sdk/vite';
  *   export default defineThemeConfig({ entry: 'src/theme.tsx', stylesheet: 'src/theme.css' });
  */
 import { createHash } from 'node:crypto';
@@ -28,14 +28,14 @@ export const SHARED_RUNTIME_MODULES = [
     'react-dom',
     'react-dom/client',
     '@tanstack/react-query',
-    '@pterodactyl/sdk',
-    '@pterodactyl/sdk/api',
-    '@pterodactyl/sdk/theme',
+    '@aegisone/sdk',
+    '@aegisone/sdk/api',
+    '@aegisone/sdk/theme',
 ];
 
 /** Entry CSS must load before setup; native ESM imports do not load Vite's extracted CSS. */
 const extensionStyles = () => ({
-    name: 'pterodactyl-extension-styles',
+    name: 'aegisone-extension-styles',
     enforce: 'post',
     generateBundle(_options, bundle) {
         for (const chunk of Object.values(bundle)) {
@@ -132,7 +132,7 @@ function ownStylesheet(file, { postcss, asset, sources }, seen = new Set()) {
                 ? (node.params.match(/^\s*(?:url\(\s*)?(['"]?)([^'")\s]+)\1\s*\)?\s*(.*)$/s) ?? [])
                 : [];
         if (!specifier || /^(?:[a-z]+:)?\/\//i.test(specifier)) return;
-        if (specifier.startsWith('@pterodactyl/sdk/')) return void node.remove();
+        if (specifier.startsWith('@aegisone/sdk/')) return void node.remove();
 
         let target;
         try {
@@ -176,7 +176,7 @@ function themeBuild({ entry, stylesheet, extensions }, inherited) {
 
     return [
         {
-            name: 'pterodactyl-theme-parents',
+            name: 'aegisone-theme-parents',
             enforce: 'pre',
             configResolved(resolved) {
                 config = resolved;
@@ -199,7 +199,7 @@ function themeBuild({ entry, stylesheet, extensions }, inherited) {
                 const postcss = dependency(root, 'postcss');
                 const css = postcss.parse(code, { from: sheet });
                 const sdk = css.nodes.find(
-                    (node) => node.type === 'atrule' && node.name === 'import' && /^\s*(?:url\(\s*)?['"]?@pterodactyl\/sdk\//.test(node.params)
+                    (node) => node.type === 'atrule' && node.name === 'import' && /^\s*(?:url\(\s*)?['"]?@aegisone\/sdk\//.test(node.params)
                 );
                 if (!sdk && !parents.length) return null;
 
@@ -227,7 +227,7 @@ function themeBuild({ entry, stylesheet, extensions }, inherited) {
             },
         },
         {
-            name: 'pterodactyl-theme-build-info',
+            name: 'aegisone-theme-build-info',
             enforce: 'post',
             generateBundle(_options, bundle) {
                 for (const chunk of Object.values(bundle)) {
@@ -289,7 +289,7 @@ function themeBuild({ entry, stylesheet, extensions }, inherited) {
 
         if (!existsSync(dist('theme-source.css')) || !existsSync(dist('classes.txt'))) {
             throw new Error(
-                `Theme "${parent.id}" in ${parent.directory} has no build to extend: build it with @pterodactyl/sdk, which writes dist/theme-source.css and dist/classes.txt.`
+                `Theme "${parent.id}" in ${parent.directory} has no build to extend: build it with @aegisone/sdk, which writes dist/theme-source.css and dist/classes.txt.`
             );
         }
 
@@ -298,7 +298,7 @@ function themeBuild({ entry, stylesheet, extensions }, inherited) {
         css.walkDecls((declaration) => {
             declaration.value = relativeUrls(declaration.value, (path, suffix) => dist(path).split(sep).join('/') + suffix);
         });
-        const copy = resolve(config.cacheDir, 'pterodactyl-theme', `${parent.id}.css`);
+        const copy = resolve(config.cacheDir, 'aegisone-theme', `${parent.id}.css`);
         const text = css.toString();
         if (!existsSync(copy) || readFileSync(copy, 'utf8') !== text) {
             mkdirSync(dirname(copy), { recursive: true });

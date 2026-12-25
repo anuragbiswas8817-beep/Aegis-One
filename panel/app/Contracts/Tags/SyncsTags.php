@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Tags;
+namespace AegisOne\Contracts\Tags;
 
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Node;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Node;
 
 /**
  * Replaces the full set of tags of one kind on an egg or a node. Each value is an existing

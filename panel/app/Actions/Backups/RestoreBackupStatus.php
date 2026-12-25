@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace AegisOne\Actions\Backups;
 
-use Pterodactyl\Contracts\Backups\RestoresBackupStatuses;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Node;
+use AegisOne\Contracts\Backups\RestoresBackupStatuses;
+use AegisOne\Exceptions\Http\HttpForbiddenException;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Node;
 
 final class RestoreBackupStatus implements RestoresBackupStatuses
 {

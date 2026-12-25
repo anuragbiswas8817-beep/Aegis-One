@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Themes;
+namespace AegisOne\Services\Themes;
 
 /**
  * The `theme` section of a theme package's extension.json.

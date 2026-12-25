@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Mounts;
+namespace AegisOne\Actions\Mounts;
 
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Mounts\AttachesNodesToMounts;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Validation\Concerns\ValidatesArrayExistence;
+use AegisOne\Contracts\Mounts\AttachesNodesToMounts;
+use AegisOne\Models\Mount;
+use AegisOne\Models\Node;
+use AegisOne\Validation\Concerns\ValidatesArrayExistence;
 
 final readonly class AttachNodesToMount implements AttachesNodesToMounts
 {

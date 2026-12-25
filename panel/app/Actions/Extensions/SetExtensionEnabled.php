@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Extensions;
+namespace AegisOne\Actions\Extensions;
 
 use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Contracts\Extensions\SetsExtensionEnabled;
-use Pterodactyl\Events\Extensions\ExtensionDisabled;
-use Pterodactyl\Events\Extensions\ExtensionDisabling;
-use Pterodactyl\Events\Extensions\ExtensionEnabled;
-use Pterodactyl\Events\Extensions\ExtensionEnabling;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionCompatibility;
-use Pterodactyl\Services\Extensions\ExtensionDirectories;
-use Pterodactyl\Services\Extensions\ExtensionLock;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionRuntimeRefresher;
-use Pterodactyl\Services\Themes\ThemeRepository;
+use AegisOne\Contracts\Extensions\SetsExtensionEnabled;
+use AegisOne\Events\Extensions\ExtensionDisabled;
+use AegisOne\Events\Extensions\ExtensionDisabling;
+use AegisOne\Events\Extensions\ExtensionEnabled;
+use AegisOne\Events\Extensions\ExtensionEnabling;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Models\Extension;
+use AegisOne\Services\Extensions\ExtensionAssetPublisher;
+use AegisOne\Services\Extensions\ExtensionCompatibility;
+use AegisOne\Services\Extensions\ExtensionDirectories;
+use AegisOne\Services\Extensions\ExtensionLock;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\ExtensionRuntimeRefresher;
+use AegisOne\Services\Themes\ThemeRepository;
 
 final readonly class SetExtensionEnabled implements SetsExtensionEnabled
 {

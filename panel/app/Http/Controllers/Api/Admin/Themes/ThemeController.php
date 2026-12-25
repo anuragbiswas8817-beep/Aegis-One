@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Themes;
+namespace AegisOne\Http\Controllers\Api\Admin\Themes;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -13,26 +13,26 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Extensions\ReplacesExtensionSettingFiles;
-use Pterodactyl\Contracts\Extensions\UpdatesExtensionSettings;
-use Pterodactyl\Contracts\Themes\ActivatesThemes;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Themes\GetThemesRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Themes\UpdateThemeRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Themes\UpdateThemeSettingsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Themes\UploadThemeImageRequest;
-use Pterodactyl\Http\Resources\Api\Admin\ThemeResource;
-use Pterodactyl\Http\Resources\Api\Admin\ThemeSettingResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Themes\ThemeRepository;
-use Pterodactyl\Services\Themes\ThemeResolver;
-use Pterodactyl\Services\Themes\ThemeSetting;
+use AegisOne\Contracts\Extensions\ReplacesExtensionSettingFiles;
+use AegisOne\Contracts\Extensions\UpdatesExtensionSettings;
+use AegisOne\Contracts\Themes\ActivatesThemes;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Extensions\Scribe\Attributes\ResponseField;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Themes\GetThemesRequest;
+use AegisOne\Http\Requests\Api\Admin\Themes\UpdateThemeRequest;
+use AegisOne\Http\Requests\Api\Admin\Themes\UpdateThemeSettingsRequest;
+use AegisOne\Http\Requests\Api\Admin\Themes\UploadThemeImageRequest;
+use AegisOne\Http\Resources\Api\Admin\ThemeResource;
+use AegisOne\Http\Resources\Api\Admin\ThemeSettingResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Services\Extensions\ExtensionAssetPublisher;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Themes\ThemeRepository;
+use AegisOne\Services\Themes\ThemeResolver;
+use AegisOne\Services\Themes\ThemeSetting;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Themes', 'Activate, preview and configure the theme the panel renders with.')]
@@ -53,7 +53,7 @@ class ThemeController extends AdminApiController
             'name' => 'Aurora',
             'version' => '1.0.0',
             'description' => 'A softer panel with a top navigation bar.',
-            'author' => 'Pterodactyl',
+            'author' => 'AegisOne',
             'icon' => 'palette',
             'icon_url' => null,
             'builtin' => false,

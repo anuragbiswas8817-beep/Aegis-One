@@ -134,7 +134,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -179,7 +179,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -224,7 +224,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -269,7 +269,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -314,7 +314,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -359,7 +359,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -434,7 +434,7 @@
                                     "egg": 1,
                                     "container": {
                                         "startup_command": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}",
-                                        "image": "ghcr.io/pterodactyl/yolks:java_21",
+                                        "image": "ghcr.io/aegisone/yolks:java_21",
                                         "skip_scripts": false,
                                         "installed": 1,
                                         "environment": {
@@ -498,7 +498,7 @@
                                     "egg": 1,
                                     "container": {
                                         "startup_command": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}",
-                                        "image": "ghcr.io/pterodactyl/yolks:java_21",
+                                        "image": "ghcr.io/aegisone/yolks:java_21",
                                         "skip_scripts": false,
                                         "installed": 1,
                                         "environment": {
@@ -562,7 +562,7 @@
                                     "egg": 2,
                                     "container": {
                                         "startup_command": "java -jar {{SERVER_JARFILE}}",
-                                        "image": "ghcr.io/pterodactyl/yolks:java_17",
+                                        "image": "ghcr.io/aegisone/yolks:java_17",
                                         "skip_scripts": true,
                                         "installed": 0,
                                         "environment": {
@@ -689,7 +689,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -730,7 +730,7 @@
                                     "egg": 1,
                                     "container": {
                                         "startup_command": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}",
-                                        "image": "ghcr.io/pterodactyl/yolks:java_21",
+                                        "image": "ghcr.io/aegisone/yolks:java_21",
                                         "skip_scripts": false,
                                         "installed": 1,
                                         "environment": {
@@ -783,7 +783,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -824,7 +824,7 @@
                                     "egg": 1,
                                     "container": {
                                         "startup_command": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}",
-                                        "image": "ghcr.io/pterodactyl/yolks:java_21",
+                                        "image": "ghcr.io/aegisone/yolks:java_21",
                                         "skip_scripts": false,
                                         "installed": 1,
                                         "environment": {
@@ -877,7 +877,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -918,7 +918,7 @@
                                     "egg": 2,
                                     "container": {
                                         "startup_command": "java -jar {{SERVER_JARFILE}}",
-                                        "image": "ghcr.io/pterodactyl/yolks:java_17",
+                                        "image": "ghcr.io/aegisone/yolks:java_17",
                                         "skip_scripts": true,
                                         "installed": 0,
                                         "environment": {
@@ -969,7 +969,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -1018,7 +1018,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -1067,7 +1067,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -1146,7 +1146,7 @@
                                     "egg": 1,
                                     "container": {
                                         "startup_command": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}",
-                                        "image": "ghcr.io/pterodactyl/yolks:java_21",
+                                        "image": "ghcr.io/aegisone/yolks:java_21",
                                         "skip_scripts": false,
                                         "installed": 1,
                                         "environment": {
@@ -1233,7 +1233,7 @@
                                     "egg": 1,
                                     "container": {
                                         "startup_command": "java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}",
-                                        "image": "ghcr.io/pterodactyl/yolks:java_21",
+                                        "image": "ghcr.io/aegisone/yolks:java_21",
                                         "skip_scripts": false,
                                         "installed": 1,
                                         "environment": {
@@ -1320,7 +1320,7 @@
                                     "egg": 2,
                                     "container": {
                                         "startup_command": "java -jar {{SERVER_JARFILE}}",
-                                        "image": "ghcr.io/pterodactyl/yolks:java_17",
+                                        "image": "ghcr.io/aegisone/yolks:java_17",
                                         "skip_scripts": true,
                                         "installed": 0,
                                         "environment": {

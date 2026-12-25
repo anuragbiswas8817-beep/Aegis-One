@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\ReferrerPolicyTest;
+namespace AegisOne\Tests\Pest\Integration\Http\ReferrerPolicyTest;
 
 use Illuminate\Support\Facades\Route;
-use Pterodactyl\Tests\Integration\Http\HttpTestCase;
+use AegisOne\Tests\Integration\Http\HttpTestCase;
 
 uses(HttpTestCase::class);
 

@@ -1,8 +1,8 @@
 # {{name}}
 
-A Pterodactyl panel theme that extends {{parentName}}, scaffolded by `p:extension:make --theme --extends={{parent}}`.
+A AegisOne panel theme that extends {{parentName}}, scaffolded by `p:extension:make --theme --extends={{parent}}`.
 Everything this theme leaves out is {{parentName}}'s: its views, skins, stylesheet and settings. The themes guide,
-`node_modules/@pterodactyl/sdk/THEMES.md`, covers each layer under "Building on another theme".
+`node_modules/@aegisone/sdk/THEMES.md`, covers each layer under "Building on another theme".
 
 | To | Edit |
 | --- | --- |

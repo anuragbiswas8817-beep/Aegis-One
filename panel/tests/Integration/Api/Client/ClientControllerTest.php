@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\ClientControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\ClientControllerTest;
 
 use Closure;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Permission;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerVariable;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Database;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Models\Permission;
+use AegisOne\Models\Server;
+use AegisOne\Models\ServerVariable;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
 use Ramsey\Uuid\Uuid;
 
-uses(\Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase::class);
+uses(\AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase::class);
 dataset('filterTypeDataProvider', function () {
     return [['admin'], ['admin-all']];
 });

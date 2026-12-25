@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Locations;
+namespace AegisOne\Contracts\Locations;
 
-use Pterodactyl\Models\Location;
+use AegisOne\Models\Location;
 
 interface UpdatesLocations
 {

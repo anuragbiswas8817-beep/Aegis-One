@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Nodes\UpdateNodeTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Nodes\UpdateNodeTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Nodes\UpdatesNodes;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonConfiguration;
+use AegisOne\Contracts\Nodes\UpdatesNodes;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonConfiguration;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 
@@ -36,7 +36,7 @@ test('an update keeps the optional fields it is not given', function (): void {
         ->and($node->maintenance_mode)->toBeTrue()
         ->and($node->upload_size)->toBe(512)
         // As over HTTP, a node given no daemon base goes back to the default one.
-        ->and($node->daemonBase)->toBe('/var/lib/pterodactyl/volumes');
+        ->and($node->daemonBase)->toBe('/var/lib/aegisone/volumes');
     $fake->assertUpdated();
 });
 

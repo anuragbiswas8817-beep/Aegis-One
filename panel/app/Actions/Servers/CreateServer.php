@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace AegisOne\Actions\Servers;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -11,26 +11,26 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ValidatedInput;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Actions\Allocations\CreateAllocations;
-use Pterodactyl\Contracts\Servers\CreatesServers;
-use Pterodactyl\Contracts\Servers\DeletesServers;
-use Pterodactyl\Data\ValidatedEggVariable;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Exceptions\Service\Deployment\NoViableAllocationException;
-use Pterodactyl\Exceptions\Service\Deployment\NoViableNodeException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Objects\DeploymentObject;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerVariable;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
-use Pterodactyl\Services\Servers\VariableValidatorService;
+use AegisOne\Actions\Allocations\CreateAllocations;
+use AegisOne\Contracts\Servers\CreatesServers;
+use AegisOne\Contracts\Servers\DeletesServers;
+use AegisOne\Data\ValidatedEggVariable;
+use AegisOne\Events\Server\OperationCompleted;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Exceptions\Service\Deployment\NoViableAllocationException;
+use AegisOne\Exceptions\Service\Deployment\NoViableNodeException;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Node;
+use AegisOne\Models\Objects\DeploymentObject;
+use AegisOne\Models\Server;
+use AegisOne\Models\ServerVariable;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionFields;
+use AegisOne\Services\Extensions\ValidatedExtensionValues;
+use AegisOne\Services\Servers\VariableValidatorService;
 use Ramsey\Uuid\Uuid;
 use UnexpectedValueException;
 

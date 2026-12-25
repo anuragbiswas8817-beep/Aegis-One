@@ -9,10 +9,10 @@ import (
 	"errors"
 	"github.com/mholt/archives"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/server/filesystem"
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/remote"
+	"github.com/aegisone/wings/server/filesystem"
+	"github.com/aegisone/wings/system"
 )
 
 type LocalBackup struct {

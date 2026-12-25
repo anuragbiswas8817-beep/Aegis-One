@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Acl\Api;
+namespace AegisOne\Services\Acl\Api;
 
-use Pterodactyl\Models\ApiKey;
+use AegisOne\Models\ApiKey;
 use ReflectionClass;
 use ReflectionException;
 

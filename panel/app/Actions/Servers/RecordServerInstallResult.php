@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace AegisOne\Actions\Servers;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Contracts\Servers\RecordsServerInstallResults;
-use Pterodactyl\Events\Server\Installed as ServerInstalled;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Servers\ServerInstallService;
+use AegisOne\Contracts\Servers\RecordsServerInstallResults;
+use AegisOne\Events\Server\Installed as ServerInstalled;
+use AegisOne\Events\Server\OperationCompleted;
+use AegisOne\Models\Server;
+use AegisOne\Services\Servers\ServerInstallService;
 
 final readonly class RecordServerInstallResult implements RecordsServerInstallResults
 {
@@ -44,9 +44,9 @@ final readonly class RecordServerInstallResult implements RecordsServerInstallRe
 
         $isInitialInstall = $server->installed_at === null;
         $server->forceFill(['status' => $status, 'installed_at' => CarbonImmutable::now()])->saveOrFail();
-        if ($isInitialInstall && config()->get('pterodactyl.email.send_install_notification', true)) {
+        if ($isInitialInstall && config()->get('aegisone.email.send_install_notification', true)) {
             Event::dispatch(new ServerInstalled($server));
-        } elseif (! $isInitialInstall && config()->get('pterodactyl.email.send_reinstall_notification', true)) {
+        } elseif (! $isInitialInstall && config()->get('aegisone.email.send_reinstall_notification', true)) {
             Event::dispatch(new ServerInstalled($server));
         }
 

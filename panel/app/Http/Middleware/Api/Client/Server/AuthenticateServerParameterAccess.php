@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware\Api\Client\Server;
+namespace AegisOne\Http\Middleware\Api\Client\Server;
 
 use Closure;
 use Illuminate\Http\Request;
-use Pterodactyl\Http\Concerns\ResolvesRequestContext;
+use AegisOne\Http\Concerns\ResolvesRequestContext;
 use Symfony\Component\HttpFoundation\Response;
 
 final readonly class AuthenticateServerParameterAccess

@@ -43,7 +43,7 @@ const variable = (value: string, rules = 'required|string'): ServerStartupVariab
     },
     meta: { startup_command: `start ${value}`, raw_startup_command: 'start {{PORT}}' },
 });
-const images = { 'Java 21': 'ghcr.io/pterodactyl/yolks:java_21', 'Java 17': 'ghcr.io/pterodactyl/yolks:java_17' };
+const images = { 'Java 21': 'ghcr.io/aegisone/yolks:java_21', 'Java 17': 'ghcr.io/aegisone/yolks:java_17' };
 const originalAdapter = http.defaults.adapter;
 const server = createTestServer();
 let host: ExtensionTestHost | undefined;

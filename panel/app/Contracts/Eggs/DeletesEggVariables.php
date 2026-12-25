@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Eggs;
+namespace AegisOne\Contracts\Eggs;
 
-use Pterodactyl\Models\EggVariable;
+use AegisOne\Models\EggVariable;
 
 interface DeletesEggVariables
 {

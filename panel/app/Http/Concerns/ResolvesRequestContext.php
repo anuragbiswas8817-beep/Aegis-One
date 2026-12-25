@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Concerns;
+namespace AegisOne\Http\Concerns;
 
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
 use LogicException;
-use Pterodactyl\Models\User;
+use AegisOne\Models\User;
 
 trait ResolvesRequestContext
 {

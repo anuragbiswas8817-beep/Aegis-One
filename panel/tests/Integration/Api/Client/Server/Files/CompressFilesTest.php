@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Files\CompressFilesTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\Files\CompressFilesTest;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Resources\Api\Client\ActivityLogResource;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonFile;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Resources\Api\Client\ActivityLogResource;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonFile;
 
 uses(ClientApiIntegrationTestCase::class);
 test('endpoint requires authorization', function () {

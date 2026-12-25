@@ -1,4 +1,4 @@
-@import '@pterodactyl/sdk/theme-entry.css';
+@import '@aegisone/sdk/theme-entry.css';
 
 /* #region hooks */
 /* Inside @layer components, a utility passed at the call site still wins. */

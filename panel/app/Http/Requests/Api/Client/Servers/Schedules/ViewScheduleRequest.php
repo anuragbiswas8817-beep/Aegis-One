@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Schedules;
+namespace AegisOne\Http\Requests\Api\Client\Servers\Schedules;
 
-use Pterodactyl\Contracts\Http\ClientPermissionsRequest;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Task;
+use AegisOne\Contracts\Http\ClientPermissionsRequest;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Server;
+use AegisOne\Models\Task;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use UnexpectedValueException;
 

@@ -10,7 +10,7 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/require"
 
-	"github.com/pterodactyl/wings/config"
+	"github.com/aegisone/wings/config"
 )
 
 // useConfigureArgs points the configure command at a fake Panel and the given

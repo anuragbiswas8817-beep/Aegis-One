@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Servers;
+namespace AegisOne\Http\Requests\Api\Admin\Servers;
 
 use Closure;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Actions\Transfers\InitiateTransfer;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Concerns\ValidatesNodeAcceptsEgg;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Validation\Concerns\ValidatesArrayExistence;
+use AegisOne\Actions\Transfers\InitiateTransfer;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Concerns\ValidatesNodeAcceptsEgg;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Validation\Concerns\ValidatesArrayExistence;
 
 class TransferServerRequest extends ServerWriteRequest
 {

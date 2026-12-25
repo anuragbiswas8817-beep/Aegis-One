@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Daemon;
+namespace AegisOne\Services\Daemon;
 
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
@@ -12,8 +12,8 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use JsonException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Models\Node;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Models\Node;
 use UnexpectedValueException;
 
 /** @phpstan-type RequestOptions array{json?: array<string, mixed>, query?: array<string, int|string>, body?: string, timeout?: int} */
@@ -33,8 +33,8 @@ final readonly class DaemonConnection
             ->withToken($this->token)
             ->acceptJson()
             ->asJson()
-            ->timeout(config('pterodactyl.guzzle.timeout'))
-            ->connectTimeout(config('pterodactyl.guzzle.connect_timeout'))
+            ->timeout(config('aegisone.guzzle.timeout'))
+            ->connectTimeout(config('aegisone.guzzle.connect_timeout'))
             ->withOptions(['verify' => App::isProduction()]);
 
         if (isset($options['body'])) {

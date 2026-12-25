@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\CommandControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\CommandControllerTest;
 
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonCommand;
+use AegisOne\Enum\Permissions;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonCommand;
 
 uses(ClientApiIntegrationTestCase::class);
 test('validation error is returned if no command is present', function () {

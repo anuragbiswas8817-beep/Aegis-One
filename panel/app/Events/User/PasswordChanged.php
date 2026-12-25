@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\User;
+namespace AegisOne\Events\User;
 
 use Illuminate\Foundation\Events\Dispatchable;
-use Pterodactyl\Models\User;
+use AegisOne\Models\User;
 
 final readonly class PasswordChanged
 {

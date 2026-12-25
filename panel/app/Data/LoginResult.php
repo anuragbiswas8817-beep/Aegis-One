@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Data;
+namespace AegisOne\Data;
 
-use Pterodactyl\Models\User;
+use AegisOne\Models\User;
 
 /**
  * The outcome of completing a login: either a session was established for the

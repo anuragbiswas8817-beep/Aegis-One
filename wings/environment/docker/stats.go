@@ -12,7 +12,7 @@ import (
 	"github.com/moby/moby/api/types/container"
 	"github.com/moby/moby/client"
 
-	"github.com/pterodactyl/wings/environment"
+	"github.com/aegisone/wings/environment"
 )
 
 // Uptime returns the current uptime of the container in milliseconds. If the

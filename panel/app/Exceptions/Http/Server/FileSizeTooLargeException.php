@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Http\Server;
+namespace AegisOne\Exceptions\Http\Server;
 
-use Pterodactyl\Exceptions\DisplayException;
+use AegisOne\Exceptions\DisplayException;
 
 class FileSizeTooLargeException extends DisplayException
 {

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\Middleware\LanguageMiddlewareTest;
+namespace AegisOne\Tests\Pest\Unit\Http\Middleware\LanguageMiddlewareTest;
 
-use Pterodactyl\Http\Middleware\LanguageMiddleware;
-use Pterodactyl\Models\User;
+use AegisOne\Http\Middleware\LanguageMiddleware;
+use AegisOne\Models\User;
 
-uses(\Pterodactyl\Tests\Unit\Http\Middleware\MiddlewareTestCase::class);
+uses(\AegisOne\Tests\Unit\Http\Middleware\MiddlewareTestCase::class);
 test('language is set for guest', function () {
     $this->setRequestUserModel(null);
     getMiddleware()->handle($this->request, $this->getClosureAssertions());

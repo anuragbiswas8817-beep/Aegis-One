@@ -28,7 +28,7 @@ interface ExtendedWindow extends Window {
         extensions?: SiteExtensionEntry[];
         theme?: Partial<ThemeBootstrap>;
     };
-    PterodactylUser?: {
+    AegisOneUser?: {
         uuid: string;
         username: string;
         email: string;
@@ -42,7 +42,7 @@ interface ExtendedWindow extends Window {
 }
 
 export const getBootstrapUser = (): UserData | undefined => {
-    const user = (window as ExtendedWindow).PterodactylUser;
+    const user = (window as ExtendedWindow).AegisOneUser;
 
     return user
         ? {

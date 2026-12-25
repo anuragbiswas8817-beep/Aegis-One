@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers;
+namespace AegisOne\Http\Requests\Api\Client\Servers;
 
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Http\ClientPermissionsRequest;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Models\Task;
+use AegisOne\Contracts\Http\ClientPermissionsRequest;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Models\Task;
 
 class SendPowerRequest extends ClientApiRequest implements ClientPermissionsRequest
 {

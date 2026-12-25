@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Nodes\NodeControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Nodes\NodeControllerTest;
 
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Testing\Assert;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonConfiguration;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonConfiguration;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 when accessed by a non-root-administrator. */
@@ -54,7 +54,7 @@ test('get node configuration', function (): void {
 });
 test('create node', function (): void {
     $location = Location::factory()->create();
-    $response = $this->postJson(route('api.admin.nodes.store'), ['name' => 'NewNode', 'description' => 'A brand new node.', 'location_id' => $location->id, 'public' => true, 'fqdn' => 'localhost', 'scheme' => 'https', 'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 2048, 'memory_overallocate' => 0, 'disk' => 20480, 'disk_overallocate' => 0, 'upload_size' => 100, 'daemon_listen' => 8080, 'daemon_sftp' => 2022, 'daemon_base' => '/var/lib/pterodactyl/volumes']);
+    $response = $this->postJson(route('api.admin.nodes.store'), ['name' => 'NewNode', 'description' => 'A brand new node.', 'location_id' => $location->id, 'public' => true, 'fqdn' => 'localhost', 'scheme' => 'https', 'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 2048, 'memory_overallocate' => 0, 'disk' => 20480, 'disk_overallocate' => 0, 'upload_size' => 100, 'daemon_listen' => 8080, 'daemon_sftp' => 2022, 'daemon_base' => '/var/lib/aegisone/volumes']);
     $response->assertStatus(Response::HTTP_CREATED);
     $response->assertJsonStructure(['object', 'attributes' => ['id', 'uuid', 'name', 'fqdn', 'created_at', 'updated_at'], 'meta' => ['resource']]);
     $this->assertDatabaseHas('nodes', ['name' => 'NewNode', 'fqdn' => 'localhost']);
@@ -70,7 +70,7 @@ test('create node accepts integer and string flags', function (): void {
 });
 test('create node rejects ip address when using https', function (): void {
     $location = Location::factory()->create();
-    $response = $this->postJson(route('api.admin.nodes.store'), ['name' => 'IpNode', 'description' => 'A node with an invalid HTTPS address.', 'location_id' => $location->id, 'public' => true, 'fqdn' => '127.0.0.1', 'scheme' => 'https', 'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 2048, 'memory_overallocate' => 0, 'disk' => 20480, 'disk_overallocate' => 0, 'upload_size' => 100, 'daemon_listen' => 8080, 'daemon_sftp' => 2022, 'daemon_base' => '/var/lib/pterodactyl/volumes']);
+    $response = $this->postJson(route('api.admin.nodes.store'), ['name' => 'IpNode', 'description' => 'A node with an invalid HTTPS address.', 'location_id' => $location->id, 'public' => true, 'fqdn' => '127.0.0.1', 'scheme' => 'https', 'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 2048, 'memory_overallocate' => 0, 'disk' => 20480, 'disk_overallocate' => 0, 'upload_size' => 100, 'daemon_listen' => 8080, 'daemon_sftp' => 2022, 'daemon_base' => '/var/lib/aegisone/volumes']);
     $response->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
     $response->assertJsonPath('errors.0.meta.source_field', 'fqdn');
 });
@@ -78,7 +78,7 @@ test('create node rejects http when panel request is secure', function (): void 
     $location = Location::factory()->create();
     // An explicitly https URL is required: the framework derives the HTTPS server
     // variable from the request URL, so withServerVariables() would be overridden.
-    $response = $this->postJson('https://localhost'.route('api.admin.nodes.store', absolute: false), ['name' => 'HttpNode', 'description' => 'A node that would break secure browser websocket connections.', 'location_id' => $location->id, 'public' => true, 'fqdn' => 'localhost', 'scheme' => 'http', 'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 2048, 'memory_overallocate' => 0, 'disk' => 20480, 'disk_overallocate' => 0, 'upload_size' => 100, 'daemon_listen' => 8080, 'daemon_sftp' => 2022, 'daemon_base' => '/var/lib/pterodactyl/volumes']);
+    $response = $this->postJson('https://localhost'.route('api.admin.nodes.store', absolute: false), ['name' => 'HttpNode', 'description' => 'A node that would break secure browser websocket connections.', 'location_id' => $location->id, 'public' => true, 'fqdn' => 'localhost', 'scheme' => 'http', 'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 2048, 'memory_overallocate' => 0, 'disk' => 20480, 'disk_overallocate' => 0, 'upload_size' => 100, 'daemon_listen' => 8080, 'daemon_sftp' => 2022, 'daemon_base' => '/var/lib/aegisone/volumes']);
     $response->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
     $response->assertJsonPath('errors.0.meta.source_field', 'scheme');
 });
@@ -86,7 +86,7 @@ test('update node', function (): void {
     $node = Node::factory()->for(Location::factory())->create();
     $location = Location::factory()->create();
     $fake = new FakeDaemonConfiguration;
-    $response = $this->putJson(route('api.admin.nodes.update', ['node' => $node->id]), ['name' => 'UpdatedNode', 'description' => 'An updated description.', 'location_id' => $location->id, 'public' => true, 'fqdn' => 'localhost', 'scheme' => 'https', 'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 4096, 'memory_overallocate' => 10, 'disk' => 40960, 'disk_overallocate' => 20, 'upload_size' => 256, 'daemon_listen' => 1102, 'daemon_sftp' => 1101, 'daemon_base' => '/var/lib/pterodactyl/volumes']);
+    $response = $this->putJson(route('api.admin.nodes.update', ['node' => $node->id]), ['name' => 'UpdatedNode', 'description' => 'An updated description.', 'location_id' => $location->id, 'public' => true, 'fqdn' => 'localhost', 'scheme' => 'https', 'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 4096, 'memory_overallocate' => 10, 'disk' => 40960, 'disk_overallocate' => 20, 'upload_size' => 256, 'daemon_listen' => 1102, 'daemon_sftp' => 1101, 'daemon_base' => '/var/lib/aegisone/volumes']);
     $response->assertStatus(Response::HTTP_OK);
     $response->assertJsonPath('object', 'node');
     $response->assertJsonPath('attributes.name', 'UpdatedNode');

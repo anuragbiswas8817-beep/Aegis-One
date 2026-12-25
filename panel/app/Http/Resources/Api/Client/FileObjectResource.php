@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Client;
+namespace AegisOne\Http\Resources\Api\Client;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;

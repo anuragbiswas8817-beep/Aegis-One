@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Database\EggSeederTest;
+namespace AegisOne\Tests\Pest\Integration\Database\EggSeederTest;
 
 use Database\Seeders\EggSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Eggs\UpdatesEggsFromImports;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Eggs\UpdatesEggsFromImports;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Tag;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

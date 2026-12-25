@@ -22,12 +22,12 @@ export async function externalizeExtensionApi(directory) {
     await rewriteFile('sdk.gen.ts', [
         [
             "import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';\nimport { client } from './client.gen';",
-            "import { client } from '@pterodactyl/sdk/api';\nimport type { Client, ClientMeta, Options as Options2, RequestResult, RequestData as TDataShape } from '@pterodactyl/sdk/api';",
+            "import { client } from '@aegisone/sdk/api';\nimport type { Client, ClientMeta, Options as Options2, RequestResult, RequestData as TDataShape } from '@aegisone/sdk/api';",
         ],
     ]);
     
     await rewriteFile('@tanstack/react-query.gen.ts', [
-        ["import { client } from '../client.gen';", "import { client } from '@pterodactyl/sdk/api';"],
+        ["import { client } from '../client.gen';", "import { client } from '@aegisone/sdk/api';"],
     ]);
     
     await Promise.all([

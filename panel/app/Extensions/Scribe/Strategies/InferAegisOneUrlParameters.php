@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Scribe\Strategies;
+namespace AegisOne\Extensions\Scribe\Strategies;
 
 use Knuckles\Camel\Extraction\ExtractedEndpointData;
 use Knuckles\Scribe\Extracting\Strategies\UrlParameters\GetFromLaravelAPI;
-use Pterodactyl\Extensions\Scribe\Support\PterodactylDocumentation;
+use AegisOne\Extensions\Scribe\Support\AegisOneDocumentation;
 
-class InferPterodactylUrlParameters extends GetFromLaravelAPI
+class InferAegisOneUrlParameters extends GetFromLaravelAPI
 {
     /**
      * @param  array<string, mixed>  $routeRules
@@ -27,7 +27,7 @@ class InferPterodactylUrlParameters extends GetFromLaravelAPI
         }
 
         foreach ($parameters as $name => $parameter) {
-            $known = PterodactylDocumentation::urlParameter($name);
+            $known = AegisOneDocumentation::urlParameter($name);
             if ($known === null) {
                 continue;
             }

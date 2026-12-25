@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/system"
 )
 
 // Event represents an Event sent over a Bus.

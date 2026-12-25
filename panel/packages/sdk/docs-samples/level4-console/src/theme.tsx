@@ -1,4 +1,4 @@
-import { defineTheme, lazyView } from '@pterodactyl/sdk/theme';
+import { defineTheme, lazyView } from '@aegisone/sdk/theme';
 
 export default defineTheme({
     views: {

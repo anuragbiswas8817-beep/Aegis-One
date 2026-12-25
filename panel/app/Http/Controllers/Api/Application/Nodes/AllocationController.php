@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application\Nodes;
+namespace AegisOne\Http\Controllers\Api\Application\Nodes;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -11,23 +11,23 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Allocations\CreatesAllocations;
-use Pterodactyl\Contracts\Allocations\DeletesAllocations;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Service\Allocation\CidrOutOfRangeException;
-use Pterodactyl\Exceptions\Service\Allocation\InvalidPortMappingException;
-use Pterodactyl\Exceptions\Service\Allocation\PortOutOfRangeException;
-use Pterodactyl\Exceptions\Service\Allocation\ServerUsingAllocationException;
-use Pterodactyl\Exceptions\Service\Allocation\TooManyPortsInRangeException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
-use Pterodactyl\Http\Requests\Api\Application\Allocations\DeleteAllocationRequest;
-use Pterodactyl\Http\Requests\Api\Application\Allocations\GetAllocationsRequest;
-use Pterodactyl\Http\Requests\Api\Application\Allocations\StoreAllocationRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Application\AllocationResource;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
+use AegisOne\Contracts\Allocations\CreatesAllocations;
+use AegisOne\Contracts\Allocations\DeletesAllocations;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Exceptions\Service\Allocation\CidrOutOfRangeException;
+use AegisOne\Exceptions\Service\Allocation\InvalidPortMappingException;
+use AegisOne\Exceptions\Service\Allocation\PortOutOfRangeException;
+use AegisOne\Exceptions\Service\Allocation\ServerUsingAllocationException;
+use AegisOne\Exceptions\Service\Allocation\TooManyPortsInRangeException;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Controllers\Api\Application\ApplicationApiController;
+use AegisOne\Http\Requests\Api\Application\Allocations\DeleteAllocationRequest;
+use AegisOne\Http\Requests\Api\Application\Allocations\GetAllocationsRequest;
+use AegisOne\Http\Requests\Api\Application\Allocations\StoreAllocationRequest;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Application\AllocationResource;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Node;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 

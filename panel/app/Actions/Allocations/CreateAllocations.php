@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Allocations;
+namespace AegisOne\Actions\Allocations;
 
 use Exception;
 use Illuminate\Database\Query\Builder;
@@ -11,14 +11,14 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Exists;
 use IPTools\Network;
-use Pterodactyl\Contracts\Allocations\CreatesAllocations;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Service\Allocation\CidrOutOfRangeException;
-use Pterodactyl\Exceptions\Service\Allocation\InvalidPortMappingException;
-use Pterodactyl\Exceptions\Service\Allocation\PortOutOfRangeException;
-use Pterodactyl\Exceptions\Service\Allocation\TooManyPortsInRangeException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
+use AegisOne\Contracts\Allocations\CreatesAllocations;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Exceptions\Service\Allocation\CidrOutOfRangeException;
+use AegisOne\Exceptions\Service\Allocation\InvalidPortMappingException;
+use AegisOne\Exceptions\Service\Allocation\PortOutOfRangeException;
+use AegisOne\Exceptions\Service\Allocation\TooManyPortsInRangeException;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Node;
 
 final readonly class CreateAllocations implements CreatesAllocations
 {

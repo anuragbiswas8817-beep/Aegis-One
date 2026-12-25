@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Helpers;
+namespace AegisOne\Helpers;
 
 use Exception;
 use Illuminate\Support\Facades\Log;

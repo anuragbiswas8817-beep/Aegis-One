@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Extensions\Backups\BackupManagerTest;
+namespace AegisOne\Tests\Pest\Unit\Extensions\Backups\BackupManagerTest;
 
 use InvalidArgumentException;
 use League\Flysystem\InMemory\InMemoryFilesystemAdapter;
-use Pterodactyl\Extensions\Backups\BackupManager;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Extensions\Backups\BackupManager;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 test('resolves custom creators by adapter name', function () {

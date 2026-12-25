@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions;
+namespace AegisOne\Extensions;
 
 use Closure;
 use Illuminate\Console\Scheduling\Schedule;
@@ -11,26 +11,26 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Http\Middleware\Activity\ServerSubject;
-use Pterodactyl\Http\Middleware\Api\Application\AuthorizeExtensionApplicationRequest;
-use Pterodactyl\Http\Middleware\Api\Client\Server\AuthenticateServerAccess;
-use Pterodactyl\Http\Middleware\Api\Client\Server\AuthenticateServerParameterAccess;
-use Pterodactyl\Http\Middleware\Api\Client\Server\ResourceBelongsToServer;
-use Pterodactyl\Http\Middleware\EnsureExtensionIsAvailable;
-use Pterodactyl\Http\Middleware\RequireTwoFactorAuthentication;
-use Pterodactyl\Services\Extensions\ExtensionActionDecorators;
-use Pterodactyl\Services\Extensions\ExtensionConsoleRegistry;
-use Pterodactyl\Services\Extensions\ExtensionFieldRegistry;
-use Pterodactyl\Services\Extensions\ExtensionHeadTags;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Services\Extensions\ExtensionRegistration;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingsRegistry;
+use AegisOne\Events\Server\OperationCompleted;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Http\Middleware\Activity\ServerSubject;
+use AegisOne\Http\Middleware\Api\Application\AuthorizeExtensionApplicationRequest;
+use AegisOne\Http\Middleware\Api\Client\Server\AuthenticateServerAccess;
+use AegisOne\Http\Middleware\Api\Client\Server\AuthenticateServerParameterAccess;
+use AegisOne\Http\Middleware\Api\Client\Server\ResourceBelongsToServer;
+use AegisOne\Http\Middleware\EnsureExtensionIsAvailable;
+use AegisOne\Http\Middleware\RequireTwoFactorAuthentication;
+use AegisOne\Services\Extensions\ExtensionActionDecorators;
+use AegisOne\Services\Extensions\ExtensionConsoleRegistry;
+use AegisOne\Services\Extensions\ExtensionFieldRegistry;
+use AegisOne\Services\Extensions\ExtensionHeadTags;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionPermissionRegistry;
+use AegisOne\Services\Extensions\ExtensionRegistration;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\ExtensionSettings;
+use AegisOne\Services\Extensions\ExtensionSettingsDefinition;
+use AegisOne\Services\Extensions\ExtensionSettingsRegistry;
 use Throwable;
 
 /**
@@ -133,7 +133,7 @@ abstract class ExtensionProvider extends ServiceProvider
      * full server-scoped client stack: the client API middleware plus the same
      * server subject/access/scoping middleware core server routes use. Routes in
      * the file receive the resolved server via route-model binding - type-hint
-     * Pterodactyl\Models\Server on controller actions.
+     * AegisOne\Models\Server on controller actions.
      *
      * The stack only checks that the user can see the server: the owner, root
      * admins and every subuser pass, whatever permissions the subuser holds. As on
@@ -273,7 +273,7 @@ abstract class ExtensionProvider extends ServiceProvider
 
     /**
      * Run code around a core action. `$contract` is an action contract under
-     * `Pterodactyl\Contracts\` that the panel binds; `$decorator` receives the
+     * `AegisOne\Contracts\` that the panel binds; `$decorator` receives the
      * implementation that would otherwise be used and returns an implementation of the
      * same contract, normally a small class of the extension that holds the inner action
      * and calls it. Every caller that resolves the contract afterwards gets the wrapper.
@@ -289,7 +289,7 @@ abstract class ExtensionProvider extends ServiceProvider
      * decorator that throws or returns anything else is recorded and skipped, so the core
      * action always stays resolvable. Extensions wrap in load order; the last is outermost.
      *
-     * The contracts under `Pterodactyl\Contracts\Extensions\` and `Pterodactyl\Contracts\Themes\`
+     * The contracts under `AegisOne\Contracts\Extensions\` and `AegisOne\Contracts\Themes\`
      * (installing, enabling, disabling, removing and configuring extensions, applying themes)
      * cannot be wrapped: asking for one fails the provider's boot like any other contract
      * that cannot be wrapped.

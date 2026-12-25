@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Pterodactyl\Models\User;
+use AegisOne\Models\User;
 
 return [
     /*
@@ -10,7 +10,7 @@ return [
     | Lockout Configuration
     |--------------------------------------------------------------------------
     |
-    | These options are Pterodactyl specific and allow you to configure how
+    | These options are AegisOne specific and allow you to configure how
     | long a user should be locked out for if they input a username or
     | password incorrectly.
     |

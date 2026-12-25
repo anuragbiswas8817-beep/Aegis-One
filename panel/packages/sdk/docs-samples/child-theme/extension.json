@@ -1,5 +1,5 @@
 {
-    "$schema": "./node_modules/@pterodactyl/sdk/manifest.schema.json",
+    "$schema": "./node_modules/@aegisone/sdk/manifest.schema.json",
     "id": "aurora-sunset",
     "type": "theme",
     "name": "Aurora Sunset",

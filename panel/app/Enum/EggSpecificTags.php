@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Enum;
+namespace AegisOne\Enum;
 
 /**
  * The "special" tags the Panel ships and decorates with a brand colour and a

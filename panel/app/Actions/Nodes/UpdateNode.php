@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Nodes;
+namespace AegisOne\Actions\Nodes;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Crypt;
@@ -10,13 +10,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Pterodactyl\Contracts\Nodes\UpdatesNodes;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Exceptions\Service\Node\ConfigurationNotPersistedException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use AegisOne\Contracts\Nodes\UpdatesNodes;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Exceptions\Service\Node\ConfigurationNotPersistedException;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Node;
+use AegisOne\Services\Extensions\ExtensionFields;
+use AegisOne\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class UpdateNode implements UpdatesNodes
 {
@@ -35,8 +35,8 @@ final readonly class UpdateNode implements UpdatesNodes
             ...Arr::except($validated, ['daemon_listen', 'daemon_sftp', 'daemon_base']),
             'daemonListen' => $validated['daemon_listen'],
             'daemonSFTP' => $validated['daemon_sftp'],
-            // A node given no daemon base keeps its files in /var/lib/pterodactyl/volumes.
-            'daemonBase' => $validated['daemon_base'] ?? '/var/lib/pterodactyl/volumes',
+            // A node given no daemon base keeps its files in /var/lib/aegisone/volumes.
+            'daemonBase' => $validated['daemon_base'] ?? '/var/lib/aegisone/volumes',
         ];
 
         if ($resetToken) {
@@ -50,7 +50,7 @@ final readonly class UpdateNode implements UpdatesNodes
             // Wings, the operator can still change it back. Only the Panel uses the FQDN for
             // connecting; the node itself does not care about it.
             //
-            // @see https://github.com/pterodactyl/panel/issues/1931
+            // @see https://github.com/aegisone/panel/issues/1931
             $daemon = clone $node;
 
             $node->forceFill($attributes)->save();
@@ -72,7 +72,7 @@ final readonly class UpdateNode implements UpdatesNodes
                 // This avoids issues with proxies such as Cloudflare which will see Wings as offline and then
                 // inject their own response pages, causing this logic to get fucked up.
                 //
-                // @see https://github.com/pterodactyl/panel/issues/2712
+                // @see https://github.com/aegisone/panel/issues/2712
                 return [$node, true];
             }
 

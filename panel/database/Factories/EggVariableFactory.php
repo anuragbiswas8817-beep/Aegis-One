@@ -6,8 +6,8 @@ namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
 
 /**
  * @extends Factory<EggVariable>

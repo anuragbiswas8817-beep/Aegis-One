@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Allocations;
+namespace AegisOne\Contracts\Allocations;
 
-use Pterodactyl\Exceptions\Service\Allocation\ServerUsingAllocationException;
-use Pterodactyl\Models\Allocation;
+use AegisOne\Exceptions\Service\Allocation\ServerUsingAllocationException;
+use AegisOne\Models\Allocation;
 
 interface DeletesAllocations
 {

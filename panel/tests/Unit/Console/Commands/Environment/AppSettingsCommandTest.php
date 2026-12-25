@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Console\Commands\Environment\AppSettingsCommandTest;
+namespace AegisOne\Tests\Pest\Unit\Console\Commands\Environment\AppSettingsCommandTest;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Tests\TestCase;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(TestCase::class);
 test('telemetry option is written as passed', function (string $option, string $expected): void {
     $environment = runSetup(['--telemetry' => $option]);
-    expect($environment)->toContain("PTERODACTYL_TELEMETRY_ENABLED={$expected}");
+    expect($environment)->toContain("AEGISONE_TELEMETRY_ENABLED={$expected}");
 })->with([['false', 'false'], ['true', 'true']]);
 test('settings ui option is written as passed', function (string $option, string $expected): void {
     $environment = runSetup(['--settings-ui' => $option]);
@@ -28,7 +28,7 @@ function runSetup(array $options): string
 {
     $directory = storage_path('framework/testing/'.Str::random(12));
     File::ensureDirectoryExists($directory);
-    File::put("{$directory}/.env", "APP_NAME=Pterodactyl\n");
+    File::put("{$directory}/.env", "APP_NAME=AegisOne\n");
     $basePath = base_path();
 
     try {
@@ -47,7 +47,7 @@ function runSetup(array $options): string
             ]);
             $this->app->setBasePath($directory);
             $command->assertSuccessful()->run();
-        })->call(pterodactylTestCase());
+        })->call(aegisoneTestCase());
 
         return File::get("{$directory}/.env");
     } finally {

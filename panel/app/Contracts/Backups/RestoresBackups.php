@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Backups;
+namespace AegisOne\Contracts\Backups;
 
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
 use Throwable;
 
 interface RestoresBackups

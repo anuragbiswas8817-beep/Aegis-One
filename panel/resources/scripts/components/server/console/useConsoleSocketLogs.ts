@@ -4,7 +4,7 @@ import { SocketEvent, SocketRequest } from '@/components/server/events';
 import { normalizeTransferStatus } from '@/components/server/transfer';
 import type { Websocket } from '@/plugins/Websocket';
 
-const TERMINAL_PRELUDE = '\u001b[1m\u001b[33mcontainer@pterodactyl~ \u001b[0m';
+const TERMINAL_PRELUDE = '\u001b[1m\u001b[33mcontainer@aegisone~ \u001b[0m';
 
 // Wings answers a throttled request with this event, naming the request it dropped.
 const THROTTLED_EVENT = 'throttled';

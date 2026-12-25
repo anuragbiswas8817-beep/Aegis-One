@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Client;
+namespace AegisOne\Http\Resources\Api\Client;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Http\Resources\Api\NullResource;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
+use AegisOne\Enum\Permissions;
+use AegisOne\Extensions\Scribe\Attributes\ResponseField;
+use AegisOne\Http\Resources\Api\ApiResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Includes\IncludedResource;
+use AegisOne\Http\Resources\Api\NullResource;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
+use AegisOne\Models\Server;
+use AegisOne\Models\Subuser;
 use UnexpectedValueException;
 
 /**
@@ -60,7 +60,7 @@ class ServerResource extends ClientResource
 
         return [
             'server_owner' => $user->id === $server->owner_id,
-            'identifier' => config('pterodactyl.features.new_server_identifiers')
+            'identifier' => config('aegisone.features.new_server_identifiers')
                 ? $server->identifier
                 : $server->uuidShort,
             '__deprecated_uuid_short' => $server->uuidShort,

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Eggs\EggScriptControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Eggs\EggScriptControllerTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Models\Egg;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 when accessed by a non-root-administrator. */

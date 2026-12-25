@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Illuminate\Auth\Passwords;
+namespace AegisOne\Extensions\Illuminate\Auth\Passwords;
 
 use Illuminate\Auth\AuthManager;
 use Illuminate\Auth\Passwords\PasswordBrokerManager as IlluminatePasswordBrokerManager;

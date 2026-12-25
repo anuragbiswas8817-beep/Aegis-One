@@ -1,12 +1,12 @@
 {
-    "name": "@pterodactyl/sdk",
+    "name": "@aegisone/sdk",
     "version": "2.0.0",
-    "description": "SDK for building Pterodactyl panel extensions: types for the runtime API and the Vite build preset.",
+    "description": "SDK for building AegisOne panel extensions: types for the runtime API and the Vite build preset.",
     "license": "MIT",
     "type": "module",
     "types": "./types/index.d.ts",
     "bin": {
-        "pterodactyl-theme": "./bin/pterodactyl-theme.mjs"
+        "aegisone-theme": "./bin/aegisone-theme.mjs"
     },
     "exports": {
         ".": {

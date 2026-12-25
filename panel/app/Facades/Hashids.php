@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Facades;
+namespace AegisOne\Facades;
 
 use Illuminate\Support\Facades\Facade;
-use Pterodactyl\Contracts\Extensions\HashidsInterface;
+use AegisOne\Contracts\Extensions\HashidsInterface;
 
 /**
  * @method static string encode(mixed ...$numbers)

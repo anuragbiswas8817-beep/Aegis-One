@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
-use Pterodactyl\Http\Controllers\Api\Remote\ActivityProcessingController;
-use Pterodactyl\Http\Controllers\Api\Remote\Backups\BackupRemoteUploadController;
-use Pterodactyl\Http\Controllers\Api\Remote\Backups\BackupStatusController;
-use Pterodactyl\Http\Controllers\Api\Remote\Servers\ServerDetailsController;
-use Pterodactyl\Http\Controllers\Api\Remote\Servers\ServerInstallController;
-use Pterodactyl\Http\Controllers\Api\Remote\Servers\ServerTransferController;
-use Pterodactyl\Http\Controllers\Api\Remote\SftpAuthenticationController;
+use AegisOne\Http\Controllers\Api\Remote\ActivityProcessingController;
+use AegisOne\Http\Controllers\Api\Remote\Backups\BackupRemoteUploadController;
+use AegisOne\Http\Controllers\Api\Remote\Backups\BackupStatusController;
+use AegisOne\Http\Controllers\Api\Remote\Servers\ServerDetailsController;
+use AegisOne\Http\Controllers\Api\Remote\Servers\ServerInstallController;
+use AegisOne\Http\Controllers\Api\Remote\Servers\ServerTransferController;
+use AegisOne\Http\Controllers\Api\Remote\SftpAuthenticationController;
 
 // Routes for the Wings daemon.
 Route::post('/sftp/auth', SftpAuthenticationController::class);

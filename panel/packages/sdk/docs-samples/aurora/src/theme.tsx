@@ -1,5 +1,5 @@
 import { Boxes } from 'lucide-react';
-import { defineTheme, lazyView } from '@pterodactyl/sdk/theme';
+import { defineTheme, lazyView } from '@aegisone/sdk/theme';
 import { auroraSkins } from './skins';
 import AuthLayout from './views/AuthLayout';
 

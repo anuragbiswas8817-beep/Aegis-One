@@ -756,7 +756,7 @@ export default function ExtensionsContainer() {
             {data?.meta?.enabled === false && (
                 <Alert type='warning' className='mb-4'>
                     Extensions are turned off on this panel, so installed extensions won&apos;t load. Set{' '}
-                    <code className='font-mono'>PTERODACTYL_EXTENSIONS_ENABLED=true</code> in your{' '}
+                    <code className='font-mono'>AEGISONE_EXTENSIONS_ENABLED=true</code> in your{' '}
                     <code className='font-mono'>.env</code> to turn them on.
                 </Alert>
             )}

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Themes;
+namespace AegisOne\Services\Themes;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Services\Extensions\ExtensionAssetPublisher;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\ExtensionSettings;
 use WeakMap;
 
 /**
@@ -27,7 +27,7 @@ class ThemeResolver
     public const string PREVIEW = 'theme.preview';
 
     /** `dark`, `light` or `system`, written by the SPA. */
-    public const string SCHEME_COOKIE = 'pterodactyl_scheme';
+    public const string SCHEME_COOKIE = 'aegisone_scheme';
 
     /** @var WeakMap<Request, ThemeDocument> every view of a request renders the same theme */
     private WeakMap $documents;

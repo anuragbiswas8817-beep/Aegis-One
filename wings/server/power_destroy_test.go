@@ -6,7 +6,7 @@ import (
 	"errors"
 	"github.com/stretchr/testify/require"
 
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/system"
 )
 
 // Power actions that arrive while a server is being deleted return an error.

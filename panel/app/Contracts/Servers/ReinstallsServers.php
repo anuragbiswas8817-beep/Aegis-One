@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Servers;
+namespace AegisOne\Contracts\Servers;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Server;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Models\Server;
 use Throwable;
 
 interface ReinstallsServers

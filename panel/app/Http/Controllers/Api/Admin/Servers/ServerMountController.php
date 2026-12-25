@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Servers;
+namespace AegisOne\Http\Controllers\Api\Admin\Servers;
 
 use Illuminate\Http\Response;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Servers\AttachesMountsToServers;
-use Pterodactyl\Contracts\Servers\DetachesMountsFromServers;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Controllers\Api\Admin\Mounts\MountController;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\DeleteServerMountRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\GetServerMountsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\StoreServerMountRequest;
-use Pterodactyl\Http\Resources\Api\Admin\MountResource;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Servers\AttachesMountsToServers;
+use AegisOne\Contracts\Servers\DetachesMountsFromServers;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Controllers\Api\Admin\Mounts\MountController;
+use AegisOne\Http\Requests\Api\Admin\Servers\DeleteServerMountRequest;
+use AegisOne\Http\Requests\Api\Admin\Servers\GetServerMountsRequest;
+use AegisOne\Http\Requests\Api\Admin\Servers\StoreServerMountRequest;
+use AegisOne\Http\Resources\Api\Admin\MountResource;
+use AegisOne\Models\Mount;
+use AegisOne\Models\Server;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]

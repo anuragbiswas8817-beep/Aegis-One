@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Client;
+namespace AegisOne\Http\Resources\Api\Client;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
+use AegisOne\Extensions\Scribe\Attributes\ResponseField;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Includes\IncludedResource;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Task;
 
 /**
  * @extends ClientResource<Schedule>

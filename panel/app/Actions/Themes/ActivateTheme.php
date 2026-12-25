@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Themes;
+namespace AegisOne\Actions\Themes;
 
-use Pterodactyl\Contracts\Themes\ActivatesThemes;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Themes\ThemeRepository;
+use AegisOne\Contracts\Themes\ActivatesThemes;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Services\Themes\ThemeRepository;
 
 final readonly class ActivateTheme implements ActivatesThemes
 {

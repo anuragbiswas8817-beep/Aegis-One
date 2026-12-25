@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Nodes;
+namespace AegisOne\Http\Controllers\Api\Admin\Nodes;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Response;
@@ -11,12 +11,12 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Allocations\DeletesAllocations;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\Allocations\BulkDeleteAllocationRequest;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
+use AegisOne\Contracts\Allocations\DeletesAllocations;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Nodes\Allocations\BulkDeleteAllocationRequest;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Node;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Node Allocations', 'Create, update, retrieve, and delete node allocations.')]

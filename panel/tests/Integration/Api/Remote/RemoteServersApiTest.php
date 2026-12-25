@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Remote\RemoteServersApiTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Remote\RemoteServersApiTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerVariable;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Models\ServerVariable;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class);
 uses(DatabaseTransactions::class);
@@ -137,7 +137,7 @@ function actingAsNode(Node $node): IntegrationTestCase
 {
     return (function () use ($node) {
         return $this->withHeader('Authorization', "Bearer {$node->daemon_token_id}.".$node->getDecryptedKey());
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 test('reporting a failed backup restore records a namespaced server event', function () {

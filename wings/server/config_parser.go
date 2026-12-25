@@ -7,7 +7,7 @@ import (
 	"errors"
 	"golang.org/x/sync/errgroup"
 
-	"github.com/pterodactyl/wings/parser"
+	"github.com/aegisone/wings/parser"
 )
 
 // UpdateConfigurationFiles updates all the defined configuration files for

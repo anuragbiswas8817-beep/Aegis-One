@@ -13,9 +13,9 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/server"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/remote"
+	"github.com/aegisone/wings/server"
 )
 
 func TestPushArchiveCleansUpGoroutinesOnError(t *testing.T) {

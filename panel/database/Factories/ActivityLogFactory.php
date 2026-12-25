@@ -6,8 +6,8 @@ namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\User;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Models\User;
 
 /**
  * @extends Factory<ActivityLog>

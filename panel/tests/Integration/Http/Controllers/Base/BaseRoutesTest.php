@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\Controllers\Base\BaseRoutesTest;
+namespace AegisOne\Tests\Pest\Integration\Http\Controllers\Base\BaseRoutesTest;
 
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Http\HttpTestCase;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\Http\HttpTestCase;
 
 uses(HttpTestCase::class);
 test('index renders the react shell for authenticated users', function () {

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace AegisOne\Services\Extensions;
 
 use InvalidArgumentException;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\Contracts\ManagesExtensionSettings;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\Contracts\ManagesExtensionSettings;
 
 class ExtensionSettingsDefinition implements ManagesExtensionSettings
 {

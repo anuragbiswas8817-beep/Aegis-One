@@ -1,4 +1,4 @@
-// "@pterodactyl/sdk/theme": what a theme needs on its critical path, without the full SDK closure.
+// "@aegisone/sdk/theme": what a theme needs on its critical path, without the full SDK closure.
 import { cn as mergeClasses } from '@/lib/cn';
 import * as tokens from '@/lib/theme';
 

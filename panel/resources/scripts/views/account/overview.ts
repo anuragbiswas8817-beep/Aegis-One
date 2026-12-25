@@ -311,7 +311,7 @@ function twoFactorFixture(overrides: Partial<AccountTwoFactorModel> = {}): Accou
             canSubmit: false,
             submitting: false,
             secret: SECRET,
-            qrCode: `otpauth://totp/Pterodactyl:alex%40example.test?secret=${SECRET}&issuer=Pterodactyl`,
+            qrCode: `otpauth://totp/AegisOne:alex%40example.test?secret=${SECRET}&issuer=AegisOne`,
             error: null,
             retry: noop,
         },

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Remote;
+namespace AegisOne\Http\Controllers\Api\Remote;
 
-use Pterodactyl\Contracts\Activity\IngestsActivityLogs;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Http\Requests\Api\Remote\ActivityEventRequest;
+use AegisOne\Contracts\Activity\IngestsActivityLogs;
+use AegisOne\Http\Controllers\Controller;
+use AegisOne\Http\Requests\Api\Remote\ActivityEventRequest;
 
 class ActivityProcessingController extends Controller
 {

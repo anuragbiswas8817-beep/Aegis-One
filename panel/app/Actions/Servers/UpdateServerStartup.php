@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace AegisOne\Actions\Servers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use LogicException;
-use Pterodactyl\Contracts\Servers\ChangesServerEgg;
-use Pterodactyl\Contracts\Servers\UpdatesServerDockerImage;
-use Pterodactyl\Contracts\Servers\UpdatesServerStartup;
-use Pterodactyl\Contracts\Servers\UpdatesServerVariable;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Servers\VariableValidatorService;
+use AegisOne\Contracts\Servers\ChangesServerEgg;
+use AegisOne\Contracts\Servers\UpdatesServerDockerImage;
+use AegisOne\Contracts\Servers\UpdatesServerStartup;
+use AegisOne\Contracts\Servers\UpdatesServerVariable;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
+use AegisOne\Services\Servers\VariableValidatorService;
 use UnexpectedValueException;
 
 final readonly class UpdateServerStartup implements UpdatesServerStartup

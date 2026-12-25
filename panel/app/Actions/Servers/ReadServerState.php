@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace AegisOne\Actions\Servers;
 
 use Illuminate\Support\Facades\Cache;
-use Pterodactyl\Contracts\Servers\ReadsServerState;
-use Pterodactyl\Data\ServerState;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Servers\ReadsServerState;
+use AegisOne\Data\ServerState;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Server;
 
 final readonly class ReadServerState implements ReadsServerState
 {

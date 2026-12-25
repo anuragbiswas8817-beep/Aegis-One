@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace AegisOne\Actions\Servers;
 
-use Pterodactyl\Contracts\Servers\RebuildsServers;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Servers\RebuildsServers;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Server;
 
 final readonly class RebuildServer implements RebuildsServers
 {

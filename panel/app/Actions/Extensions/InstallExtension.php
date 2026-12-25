@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Extensions;
+namespace AegisOne\Actions\Extensions;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Contracts\Extensions\InstallsExtensions;
-use Pterodactyl\Contracts\Extensions\SetsExtensionEnabled;
-use Pterodactyl\Events\Extensions\ExtensionInstalled;
-use Pterodactyl\Events\Extensions\ExtensionInstalling;
-use Pterodactyl\Exceptions\Extensions\ExtensionAlreadyInstalledException;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionCompatibility;
-use Pterodactyl\Services\Extensions\ExtensionDirectories;
-use Pterodactyl\Services\Extensions\ExtensionLock;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionPackageFiles;
-use Pterodactyl\Services\Extensions\ExtensionPackageLocator;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionRuntimeRefresher;
+use AegisOne\Contracts\Extensions\InstallsExtensions;
+use AegisOne\Contracts\Extensions\SetsExtensionEnabled;
+use AegisOne\Events\Extensions\ExtensionInstalled;
+use AegisOne\Events\Extensions\ExtensionInstalling;
+use AegisOne\Exceptions\Extensions\ExtensionAlreadyInstalledException;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Models\Extension;
+use AegisOne\Services\Extensions\ExtensionAssetPublisher;
+use AegisOne\Services\Extensions\ExtensionCompatibility;
+use AegisOne\Services\Extensions\ExtensionDirectories;
+use AegisOne\Services\Extensions\ExtensionLock;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionManifestValidator;
+use AegisOne\Services\Extensions\ExtensionPackageFiles;
+use AegisOne\Services\Extensions\ExtensionPackageLocator;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\ExtensionRuntimeRefresher;
 
 final readonly class InstallExtension implements InstallsExtensions
 {

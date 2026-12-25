@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Scribe\Attributes;
+namespace AegisOne\Extensions\Scribe\Attributes;
 
 use Attribute;
 use Knuckles\Scribe\Attributes\ResponseFromApiResource;

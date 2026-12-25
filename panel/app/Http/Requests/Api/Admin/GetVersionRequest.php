@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin;
+namespace AegisOne\Http\Requests\Api\Admin;
 
-use Pterodactyl\Enum\Permissions;
+use AegisOne\Enum\Permissions;
 
 class GetVersionRequest extends AdminApiRequest
 {

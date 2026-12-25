@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Tags;
+namespace AegisOne\Contracts\Tags;
 
-use Pterodactyl\Models\Tag;
+use AegisOne\Models\Tag;
 
 interface CreatesTags
 {

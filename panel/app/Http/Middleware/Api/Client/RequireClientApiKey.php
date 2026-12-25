@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware\Api\Client;
+namespace AegisOne\Http\Middleware\Api\Client;
 
 use Closure;
 use Illuminate\Http\Request;
 use Laravel\Sanctum\Contracts\HasAbilities;
 use Laravel\Sanctum\TransientToken;
-use Pterodactyl\Http\Concerns\ResolvesRequestContext;
-use Pterodactyl\Models\ApiKey;
+use AegisOne\Http\Concerns\ResolvesRequestContext;
+use AegisOne\Models\ApiKey;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 

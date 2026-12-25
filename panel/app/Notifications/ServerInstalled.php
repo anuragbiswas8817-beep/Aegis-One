@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Notifications;
+namespace AegisOne\Notifications;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Pterodactyl\Contracts\Core\ReceivesEvents;
-use Pterodactyl\Events\Event;
-use Pterodactyl\Events\Server\Installed;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Core\ReceivesEvents;
+use AegisOne\Events\Event;
+use AegisOne\Events\Server\Installed;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
 
 class ServerInstalled extends Notification implements ReceivesEvents, ShouldQueue
 {

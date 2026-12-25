@@ -113,7 +113,7 @@ const host = {
         name: 'Primary MySQL',
         host: 'mysql.internal',
         port: 3306,
-        username: 'pterodactyl',
+        username: 'aegisone',
         databases_count: 0,
         node_id: null,
         created_at: createdAt,

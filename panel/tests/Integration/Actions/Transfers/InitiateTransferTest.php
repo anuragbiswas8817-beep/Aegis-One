@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Transfers\InitiateTransferTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Transfers\InitiateTransferTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Transfers\InitiatesTransfers;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonTransfer;
+use AegisOne\Contracts\Transfers\InitiatesTransfers;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonTransfer;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

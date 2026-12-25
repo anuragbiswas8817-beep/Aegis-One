@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Settings;
+namespace AegisOne\Http\Requests\Api\Admin\Settings;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Actions\Settings\ReplaceBrandLogo;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Actions\Settings\ReplaceBrandLogo;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
 use UnexpectedValueException;
 
 class UploadLogoRequest extends AdminApiRequest

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Schedule\ScheduleAuthorizationTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\Schedule\ScheduleAuthorizationTest;
 
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Subuser;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('methodDataProvider', function () {

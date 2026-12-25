@@ -41,7 +41,7 @@ export interface ThemeState {
     /** What the user chose, `system` included; a scheme switch shows this one as selected. */
     readonly preference: ThemeSchemePreference;
     readonly schemes: readonly ThemeScheme[];
-    /** Stores the preference in the `pterodactyl_scheme` cookie and swaps the `<html>` class. */
+    /** Stores the preference in the `aegisone_scheme` cookie and swaps the `<html>` class. */
     setScheme(preference: ThemeSchemePreference): void;
 }
 
@@ -78,7 +78,7 @@ function currentScheme(): ThemeScheme {
 /** The stored preference; a scheme the theme does not offer was replaced by its default when the page loaded. */
 function currentPreference(): ThemeSchemePreference {
     if (preference === undefined) {
-        const stored = /(?:^|;\s*)pterodactyl_scheme=(\w+)/.exec(document.cookie)?.[1];
+        const stored = /(?:^|;\s*)aegisone_scheme=(\w+)/.exec(document.cookie)?.[1];
         const offered = getBootstrapTheme().schemes.find((candidate) => candidate === stored);
 
         preference = stored === 'system' ? 'system' : (offered ?? currentScheme());
@@ -105,7 +105,7 @@ function applyScheme(chosen: ThemeSchemePreference): void {
 }
 
 export function setThemeScheme(chosen: ThemeSchemePreference): void {
-    document.cookie = `pterodactyl_scheme=${chosen}; path=/; max-age=31536000; samesite=lax`;
+    document.cookie = `aegisone_scheme=${chosen}; path=/; max-age=31536000; samesite=lax`;
     preference = chosen;
     applyScheme(chosen);
 }

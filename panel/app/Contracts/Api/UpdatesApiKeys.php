@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Api;
+namespace AegisOne\Contracts\Api;
 
-use Pterodactyl\Models\ApiKey;
+use AegisOne\Models\ApiKey;
 
 interface UpdatesApiKeys
 {

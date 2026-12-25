@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace AegisOne\Actions\Users;
 
-use Pterodactyl\Contracts\Users\DeletesUsers;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Contracts\Users\DeletesUsers;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
 
 final readonly class DeleteUser implements DeletesUsers
 {

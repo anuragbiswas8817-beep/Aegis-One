@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware\Api;
+namespace AegisOne\Http\Middleware\Api;
 
 use Closure;
 use Illuminate\Http\Request;

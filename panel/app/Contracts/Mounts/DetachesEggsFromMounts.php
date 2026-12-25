@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Mounts;
+namespace AegisOne\Contracts\Mounts;
 
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Mount;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Mount;
 
 interface DetachesEggsFromMounts
 {

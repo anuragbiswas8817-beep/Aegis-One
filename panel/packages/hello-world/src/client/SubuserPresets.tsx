@@ -1,4 +1,4 @@
-import { Button, Switch, TitledGreyBox, type SubuserPermissionsSlotData } from '@pterodactyl/sdk';
+import { Button, Switch, TitledGreyBox, type SubuserPermissionsSlotData } from '@aegisone/sdk';
 
 const presets = [
     { name: 'Viewer', permissions: ['websocket.connect', 'file.read', 'backup.read', 'activity.read'] },

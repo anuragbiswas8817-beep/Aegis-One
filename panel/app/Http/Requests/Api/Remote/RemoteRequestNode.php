@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Remote;
+namespace AegisOne\Http\Requests\Api\Remote;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Models\Node;
+use AegisOne\Models\Node;
 use UnexpectedValueException;
 
 final class RemoteRequestNode

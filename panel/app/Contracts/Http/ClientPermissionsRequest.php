@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Http;
+namespace AegisOne\Contracts\Http;
 
 interface ClientPermissionsRequest
 {

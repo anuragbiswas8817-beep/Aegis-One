@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\EggConfigurationServiceTest;
+namespace AegisOne\Tests\Pest\Unit\EggConfigurationServiceTest;
 
 use Illuminate\Support\Facades\Exceptions;
 use JsonException;
 use PHPUnit\Framework\Assert;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Eggs\EggConfigurationService;
-use Pterodactyl\Services\Servers\ServerConfigurationStructureService;
-use Pterodactyl\Support\JsonEmptyObject;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Server;
+use AegisOne\Services\Eggs\EggConfigurationService;
+use AegisOne\Services\Servers\ServerConfigurationStructureService;
+use AegisOne\Support\JsonEmptyObject;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 test('maps legacy placeholders into the wings configuration', function () {

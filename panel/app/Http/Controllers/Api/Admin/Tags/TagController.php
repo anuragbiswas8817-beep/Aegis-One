@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Tags;
+namespace AegisOne\Http\Controllers\Api\Admin\Tags;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -11,25 +11,25 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Tags\CreatesTags;
-use Pterodactyl\Contracts\Tags\DeletesTags;
-use Pterodactyl\Contracts\Tags\SyncsTags;
-use Pterodactyl\Contracts\Tags\UpdatesTags;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Tags\DeleteTagRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Tags\GetTagRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Tags\GetTagsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Tags\StoreTagRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Tags\SyncTagsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Tags\UpdateTagRequest;
-use Pterodactyl\Http\Resources\Api\Admin\TagResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Tag;
+use AegisOne\Contracts\Tags\CreatesTags;
+use AegisOne\Contracts\Tags\DeletesTags;
+use AegisOne\Contracts\Tags\SyncsTags;
+use AegisOne\Contracts\Tags\UpdatesTags;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Tags\DeleteTagRequest;
+use AegisOne\Http\Requests\Api\Admin\Tags\GetTagRequest;
+use AegisOne\Http\Requests\Api\Admin\Tags\GetTagsRequest;
+use AegisOne\Http\Requests\Api\Admin\Tags\StoreTagRequest;
+use AegisOne\Http\Requests\Api\Admin\Tags\SyncTagsRequest;
+use AegisOne\Http\Requests\Api\Admin\Tags\UpdateTagRequest;
+use AegisOne\Http\Resources\Api\Admin\TagResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Node;
+use AegisOne\Models\Tag;
 use Spatie\QueryBuilder\QueryBuilder;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]

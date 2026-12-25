@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionStylesheetInspectorTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionStylesheetInspectorTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionStylesheetInspector;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Services\Extensions\ExtensionManifestValidator;
+use AegisOne\Services\Extensions\ExtensionStylesheetInspector;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 

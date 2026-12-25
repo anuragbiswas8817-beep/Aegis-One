@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client;
+namespace AegisOne\Http\Controllers\Api\Client;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Users\CreatesSshKeys;
-use Pterodactyl\Contracts\Users\DeletesSshKeys;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Requests\Api\Client\Account\DeleteSSHKeyRequest;
-use Pterodactyl\Http\Requests\Api\Client\Account\StoreSSHKeyRequest;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Client\UserSSHKeyResource;
-use Pterodactyl\Models\UserSSHKey;
+use AegisOne\Contracts\Users\CreatesSshKeys;
+use AegisOne\Contracts\Users\DeletesSshKeys;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Requests\Api\Client\Account\DeleteSSHKeyRequest;
+use AegisOne\Http\Requests\Api\Client\Account\StoreSSHKeyRequest;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Client\UserSSHKeyResource;
+use AegisOne\Models\UserSSHKey;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Account SSH Keys', 'Manage SSH public keys for the authenticated user.')]

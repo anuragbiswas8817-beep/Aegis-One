@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Extensions\ExtensionInstallerTest;
+namespace AegisOne\Tests\Pest\Integration\Services\Extensions\ExtensionInstallerTest;
 
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Support\Facades\Artisan;
@@ -12,31 +12,31 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\File;
 use Mockery;
-use Pterodactyl\Contracts\Extensions\InstallsExtensions;
-use Pterodactyl\Contracts\Extensions\RemovesExtensions;
-use Pterodactyl\Contracts\Extensions\SetsExtensionEnabled;
-use Pterodactyl\Events\Extensions\ExtensionDisabled;
-use Pterodactyl\Events\Extensions\ExtensionDisabling;
-use Pterodactyl\Events\Extensions\ExtensionEnabled;
-use Pterodactyl\Events\Extensions\ExtensionEnabling;
-use Pterodactyl\Events\Extensions\ExtensionInstalled;
-use Pterodactyl\Events\Extensions\ExtensionInstalling;
-use Pterodactyl\Events\Extensions\ExtensionRemoved;
-use Pterodactyl\Events\Extensions\ExtensionRemoving;
-use Pterodactyl\Exceptions\Extensions\ExtensionAlreadyInstalledException;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionPackageLocator;
-use Pterodactyl\Services\Extensions\ExtensionProviderLoader;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Extensions\InstallsExtensions;
+use AegisOne\Contracts\Extensions\RemovesExtensions;
+use AegisOne\Contracts\Extensions\SetsExtensionEnabled;
+use AegisOne\Events\Extensions\ExtensionDisabled;
+use AegisOne\Events\Extensions\ExtensionDisabling;
+use AegisOne\Events\Extensions\ExtensionEnabled;
+use AegisOne\Events\Extensions\ExtensionEnabling;
+use AegisOne\Events\Extensions\ExtensionInstalled;
+use AegisOne\Events\Extensions\ExtensionInstalling;
+use AegisOne\Events\Extensions\ExtensionRemoved;
+use AegisOne\Events\Extensions\ExtensionRemoving;
+use AegisOne\Exceptions\Extensions\ExtensionAlreadyInstalledException;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Models\Extension;
+use AegisOne\Services\Extensions\ExtensionAssetPublisher;
+use AegisOne\Services\Extensions\ExtensionManifestValidator;
+use AegisOne\Services\Extensions\ExtensionPackageLocator;
+use AegisOne\Services\Extensions\ExtensionProviderLoader;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\ExtensionSettings;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 use RuntimeException;
 use ZipArchive;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class);
 beforeEach(function (): void {
@@ -85,7 +85,7 @@ function writeExtension(string $identifier): string
         File::put($path.DIRECTORY_SEPARATOR.'extension.json', json_encode(['id' => $identifier, 'name' => 'Eventful', 'version' => '1.0.0'], JSON_THROW_ON_ERROR));
 
         return $path;
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 test('asset rollback failures preserve the previous package and the original error', function (): void {

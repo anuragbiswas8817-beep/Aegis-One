@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Schedules;
+namespace AegisOne\Http\Requests\Api\Client\Servers\Schedules;
 
-use Pterodactyl\Enum\Permissions;
+use AegisOne\Enum\Permissions;
 
 class DeleteTaskRequest extends ViewScheduleRequest
 {

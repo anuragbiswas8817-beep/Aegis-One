@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models\Attributes;
+namespace AegisOne\Models\Attributes;
 
 use Attribute;
 

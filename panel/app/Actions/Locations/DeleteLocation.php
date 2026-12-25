@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Locations;
+namespace AegisOne\Actions\Locations;
 
-use Pterodactyl\Contracts\Locations\DeletesLocations;
-use Pterodactyl\Exceptions\Service\Location\HasActiveNodesException;
-use Pterodactyl\Models\Location;
+use AegisOne\Contracts\Locations\DeletesLocations;
+use AegisOne\Exceptions\Service\Location\HasActiveNodesException;
+use AegisOne\Models\Location;
 
 final class DeleteLocation implements DeletesLocations
 {

@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace AegisOne\Actions\Backups;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Backups\CompletesBackups;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Backups\BackupManager;
-use Pterodactyl\Extensions\Filesystem\S3Filesystem;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Backup;
+use AegisOne\Contracts\Backups\CompletesBackups;
+use AegisOne\Events\Server\OperationCompleted;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Extensions\Backups\BackupManager;
+use AegisOne\Extensions\Filesystem\S3Filesystem;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Backup;
 
 final readonly class CompleteBackup implements CompletesBackups
 {

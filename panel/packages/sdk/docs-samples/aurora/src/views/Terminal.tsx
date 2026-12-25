@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react';
-import { Button, Spinner } from '@pterodactyl/sdk';
-import type { ServerConsoleCommand, ViewProps } from '@pterodactyl/sdk/theme';
+import { Button, Spinner } from '@aegisone/sdk';
+import type { ServerConsoleCommand, ViewProps } from '@aegisone/sdk/theme';
 
 function onKey(command: ServerConsoleCommand, event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === 'Enter') {

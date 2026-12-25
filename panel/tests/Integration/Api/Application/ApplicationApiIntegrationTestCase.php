@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Integration\Api\Application;
+namespace AegisOne\Tests\Integration\Api\Application;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Traits\Http\IntegrationJsonRequestAssertions;
-use Pterodactyl\Tests\Traits\Integration\CreatesTestModels;
+use AegisOne\Models\ApiKey;
+use AegisOne\Models\User;
+use AegisOne\Services\Acl\Api\AdminAcl;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Traits\Http\IntegrationJsonRequestAssertions;
+use AegisOne\Tests\Traits\Integration\CreatesTestModels;
 
 abstract class ApplicationApiIntegrationTestCase extends IntegrationTestCase
 {
@@ -34,7 +34,7 @@ abstract class ApplicationApiIntegrationTestCase extends IntegrationTestCase
         $this->key = $this->createApiKey($this->user);
 
         $this
-            ->withHeader('Accept', 'application/vnd.pterodactyl.v1+json')
+            ->withHeader('Accept', 'application/vnd.aegisone.v1+json')
             ->withHeader('Authorization', 'Bearer '.$this->key->identifier.decrypt($this->key->token));
     }
 

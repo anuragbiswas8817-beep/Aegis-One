@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Application;
+namespace AegisOne\Http\Resources\Api\Application;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
 
 /**
  * @extends ApplicationResource<EggVariable>

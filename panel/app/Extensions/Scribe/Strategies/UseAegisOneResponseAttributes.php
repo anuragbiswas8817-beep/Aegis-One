@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Scribe\Strategies;
+namespace AegisOne\Extensions\Scribe\Strategies;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
@@ -12,13 +12,13 @@ use InvalidArgumentException;
 use Knuckles\Scribe\Attributes\ResponseFromApiResource;
 use Knuckles\Scribe\Extracting\DatabaseTransactionHelpers;
 use Knuckles\Scribe\Extracting\Strategies\Responses\UseResponseAttributes;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Includes\IncludeSet;
-use Pterodactyl\Models\User;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Resources\Api\ApiResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Includes\IncludeSet;
+use AegisOne\Models\User;
 
-class UsePterodactylResponseAttributes extends UseResponseAttributes
+class UseAegisOneResponseAttributes extends UseResponseAttributes
 {
     use DatabaseTransactionHelpers;
 

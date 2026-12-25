@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Extensions\ExtensionProviderLoaderTest;
+namespace AegisOne\Tests\Pest\Integration\Services\Extensions\ExtensionProviderLoaderTest;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -13,29 +13,29 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
-use Pterodactyl\Actions\Servers\DeleteServer;
-use Pterodactyl\Contracts\Servers\DeletesServers;
-use Pterodactyl\Events\Extensions\ExtensionLoadFailed;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Extensions\ExtensionProvider;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionConsoleRegistry;
-use Pterodactyl\Services\Extensions\ExtensionHeadTags;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Services\Extensions\ExtensionProviderLoader;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingsRegistry;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Actions\Servers\DeleteServer;
+use AegisOne\Contracts\Servers\DeletesServers;
+use AegisOne\Events\Extensions\ExtensionLoadFailed;
+use AegisOne\Events\Server\OperationCompleted;
+use AegisOne\Extensions\ExtensionProvider;
+use AegisOne\Models\Extension;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionConsoleRegistry;
+use AegisOne\Services\Extensions\ExtensionHeadTags;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionManifestValidator;
+use AegisOne\Services\Extensions\ExtensionPermissionRegistry;
+use AegisOne\Services\Extensions\ExtensionProviderLoader;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\ExtensionSettingsDefinition;
+use AegisOne\Services\Extensions\ExtensionSettingsRegistry;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 
@@ -244,7 +244,7 @@ function writeExtension(string $identifier, array $dependencies = [], bool $rout
     <?php
 
     use Illuminate\Support\Facades\Route;
-    use Pterodactyl\Tests\Pest\Integration\Services\Extensions\ExtensionProviderLoaderTest\RegistrationProbeController;
+    use AegisOne\Tests\Pest\Integration\Services\Extensions\ExtensionProviderLoaderTest\RegistrationProbeController;
 
     Route::get('/status', RegistrationProbeController::class)->name('status');
     PHP;
@@ -262,7 +262,7 @@ function writeExtension(string $identifier, array $dependencies = [], bool $rout
         Extension::query()->create(['identifier' => $identifier, 'version' => '1.0.0', 'enabled' => true]);
 
         return $this->app->make(ExtensionManifestValidator::class)->fromDirectory($directory);
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 final class RegistrationProbeProvider extends ExtensionProvider

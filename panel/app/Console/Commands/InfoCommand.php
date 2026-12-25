@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands;
+namespace AegisOne\Console\Commands;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Pterodactyl\Services\Helpers\SoftwareVersionService;
+use AegisOne\Services\Helpers\SoftwareVersionService;
 
 #[Description('Displays the application, database, and email configurations along with the panel version.')]
 #[Signature('p:info')]
@@ -28,7 +28,7 @@ class InfoCommand extends Command
             ['Panel Version', config('app.version')],
             ['Latest Version', $this->versionService->getPanel()],
             ['Up-to-Date', $this->versionService->isLatestPanel() ? 'Yes' : $this->formatText('No', 'bg=red')],
-            ['Unique Identifier', config('pterodactyl.service.author')],
+            ['Unique Identifier', config('aegisone.service.author')],
         ], 'compact');
 
         $this->output->title('Application Configuration');

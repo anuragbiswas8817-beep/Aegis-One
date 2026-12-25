@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Service\Backup;
+namespace AegisOne\Exceptions\Service\Backup;
 
-use Pterodactyl\Exceptions\DisplayException;
+use AegisOne\Exceptions\DisplayException;
 
 class TooManyBackupsException extends DisplayException
 {

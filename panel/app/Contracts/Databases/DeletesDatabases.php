@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Databases;
+namespace AegisOne\Contracts\Databases;
 
 use Exception;
-use Pterodactyl\Models\Database;
+use AegisOne\Models\Database;
 
 interface DeletesDatabases
 {

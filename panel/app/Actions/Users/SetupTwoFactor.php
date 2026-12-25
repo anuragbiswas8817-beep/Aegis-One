@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace AegisOne\Actions\Users;
 
 use Exception;
 use Illuminate\Support\Facades\Crypt;
-use Pterodactyl\Contracts\Users\SetsUpTwoFactor;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Users\SetsUpTwoFactor;
+use AegisOne\Models\User;
 use RuntimeException;
 
 final readonly class SetupTwoFactor implements SetsUpTwoFactor
@@ -18,7 +18,7 @@ final readonly class SetupTwoFactor implements SetsUpTwoFactor
     {
         $secret = '';
         try {
-            for ($i = 0; $i < config()->integer('pterodactyl.auth.2fa.bytes', 16); $i++) {
+            for ($i = 0; $i < config()->integer('aegisone.auth.2fa.bytes', 16); $i++) {
                 $secret .= mb_substr(self::VALID_BASE32_CHARACTERS, random_int(0, 31), 1);
             }
         } catch (Exception $exception) {

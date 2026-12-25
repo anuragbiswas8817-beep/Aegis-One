@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace AegisOne\Actions\Users;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
-use Pterodactyl\Contracts\Users\UpdatesUserPasswords;
-use Pterodactyl\Contracts\Users\UpdatesUsers;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Users\UpdatesUserPasswords;
+use AegisOne\Contracts\Users\UpdatesUsers;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\User;
 
 final readonly class UpdateUserPassword implements UpdatesUserPasswords
 {

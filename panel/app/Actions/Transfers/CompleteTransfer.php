@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Transfers;
+namespace AegisOne\Actions\Transfers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;
-use Pterodactyl\Contracts\Transfers\CompletesTransfers;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerTransfer;
+use AegisOne\Contracts\Transfers\CompletesTransfers;
+use AegisOne\Events\Server\OperationCompleted;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Server;
+use AegisOne\Models\ServerTransfer;
 
 final readonly class CompleteTransfer implements CompletesTransfers
 {

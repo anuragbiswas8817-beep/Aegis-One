@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Extensions;
+namespace AegisOne\Http\Controllers\Api\Admin\Extensions;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Services\Extensions\Contracts\ManagesExtensionSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingValueGuard;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Services\Extensions\Contracts\ManagesExtensionSettings;
+use AegisOne\Services\Extensions\ExtensionSettingValueGuard;
 
 abstract class ExtensionAdminSettingsController extends AdminApiController
 {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Locations;
+namespace AegisOne\Http\Requests\Api\Admin\Locations;
 
-use Pterodactyl\Actions\Locations\CreateLocation;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Location;
+use AegisOne\Actions\Locations\CreateLocation;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Location;
 
 class UpdateLocationRequest extends StoreLocationRequest
 {

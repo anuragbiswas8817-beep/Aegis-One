@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\Resources\Api\Includes\IncludeSetTest;
+namespace AegisOne\Tests\Pest\Unit\Http\Resources\Api\Includes\IncludeSetTest;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Http\Resources\Api\Includes\IncludeSet;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Http\Resources\Api\Includes\IncludeSet;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 

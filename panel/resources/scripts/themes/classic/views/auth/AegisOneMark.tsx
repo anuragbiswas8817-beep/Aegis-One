@@ -1,10 +1,10 @@
-export default function PterodactylMark({ className }: { className?: string }) {
+export default function AegisOneMark({ className }: { className?: string }) {
     return (
         <svg
             xmlns='http://www.w3.org/2000/svg'
             viewBox='1115 4684.52 122.47 110.97'
             role='img'
-            aria-label='Pterodactyl'
+            aria-label='AegisOne'
             className={className}
         >
             <path

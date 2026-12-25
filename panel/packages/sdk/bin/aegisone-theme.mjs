@@ -11,7 +11,7 @@ const repositoryClassic = resolve(sdk, '../../resources/scripts/themes/classic')
 const classicRoot = existsSync(repositoryClassic) ? repositoryClassic : resolve(sdk, 'classic');
 const suffixes = ['', '.tsx', '.ts', '/index.tsx', '/index.ts'];
 
-const usage = `Usage: pterodactyl-theme <command>
+const usage = `Usage: aegisone-theme <command>
 
   list [--kind layout|page|block] [--json]
       Every view with its kind, context and fixtures; "eject" marks views classic has source for.
@@ -80,7 +80,7 @@ function list(flags, out) {
     const line = (row) => row.map((cell, column) => cell.padEnd(widths[column])).join('  ').trimEnd();
 
     out([line(header), ...rows.map(line)].join('\n'));
-    out(`\n${views.length} views. Eject one with: pterodactyl-theme eject <view>`);
+    out(`\n${views.length} views. Eject one with: aegisone-theme eject <view>`);
 }
 
 function resolveModule(from, specifier) {
@@ -98,7 +98,7 @@ function relativeImports(source) {
 
 /** `@/sdk` and `@/sdk/theme`, as classic imports them, to the published package names. */
 export function rewriteImports(source) {
-    return source.replaceAll(/(['"])@\/sdk(\/[\w-]+)?\1/g, '$1@pterodactyl/sdk$2$1');
+    return source.replaceAll(/(['"])@\/sdk(\/[\w-]+)?\1/g, '$1@aegisone/sdk$2$1');
 }
 
 function identifier(file, exportName) {
@@ -149,7 +149,7 @@ function copyClassic(main, { root, base, outDir, entryDir, force, binding }) {
         mkdirSync(dirname(destination), { recursive: true });
         writeFileSync(
             destination,
-            `// Ejected from the classic theme of @pterodactyl/sdk ${version} (${origin}).\n${rewriteImports(source)}`
+            `// Ejected from the classic theme of @aegisone/sdk ${version} (${origin}).\n${rewriteImports(source)}`
         );
         written.push(destination);
     }
@@ -171,7 +171,7 @@ export function ejectView(name, { views = catalog(), root = classicRoot, outDir,
 
         throw new CliError(
             `There is no view named "${name}".${close.length ? ` Did you mean ${close.join(', ')}?` : ''}\n` +
-                'Run pterodactyl-theme list to see every view.'
+                'Run aegisone-theme list to see every view.'
         );
     }
 
@@ -186,7 +186,7 @@ export function ejectView(name, { views = catalog(), root = classicRoot, outDir,
 function eject(positional, flags, out) {
     const [name] = positional;
 
-    if (!name) throw new CliError('Name the view to eject, e.g. pterodactyl-theme eject dashboard.serverCard.');
+    if (!name) throw new CliError('Name the view to eject, e.g. aegisone-theme eject dashboard.serverCard.');
 
     const { written, importLine, viewsLine } = ejectView(name, {
         outDir: resolve(String(flags.out ?? 'src/views')),

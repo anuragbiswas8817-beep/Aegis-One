@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionManifestTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionManifestTest;
 
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
 use Mockery;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
-use Pterodactyl\Services\Extensions\ExtensionSettingsRegistry;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Services\Extensions\ExtensionAssetPublisher;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionManifestValidator;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Services\Extensions\ExtensionSettingsRegistry;
+use AegisOne\Tests\TestCase;
 use RuntimeException;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(TestCase::class);
 beforeEach(function (): void {
@@ -28,9 +28,9 @@ beforeEach(function (): void {
 afterEach(function (): void {
     File::deleteDirectory($this->directory);
 });
-dataset('invalidManifestProvider', fn (): array => ['missing name' => [['name' => ''], 'field "name"'], 'uppercase id' => [['id' => 'BadId'], 'must match'], 'reserved id' => [['id' => 'pterodactyl'], 'reserved'], 'ui without entry' => [['ui' => ['mode' => 'native']], '"entry"'], 'absolute ui entry' => [['ui' => ['entry' => '/etc/passwd']], 'relative path'], 'traversal ui entry' => [['ui' => ['entry' => '../../owned.js']], 'relative path'], 'unsupported ui entry' => [['ui' => ['entry' => 'dist/main.js']], 'must be "dist/client.js"'], 'unknown ui mode' => [['ui' => ['entry' => 'dist/client.js', 'mode' => 'sandboxed']], 'Unsupported ui.mode'], 'autoload traversal' => [['autoload' => ['X\\' => '../src']], 'relative paths'], 'autoload bad prefix' => [['autoload' => ['NoTrailingSlash' => 'src']], 'autoload']]);
+dataset('invalidManifestProvider', fn (): array => ['missing name' => [['name' => ''], 'field "name"'], 'uppercase id' => [['id' => 'BadId'], 'must match'], 'reserved id' => [['id' => 'aegisone'], 'reserved'], 'ui without entry' => [['ui' => ['mode' => 'native']], '"entry"'], 'absolute ui entry' => [['ui' => ['entry' => '/etc/passwd']], 'relative path'], 'traversal ui entry' => [['ui' => ['entry' => '../../owned.js']], 'relative path'], 'unsupported ui entry' => [['ui' => ['entry' => 'dist/main.js']], 'must be "dist/client.js"'], 'unknown ui mode' => [['ui' => ['entry' => 'dist/client.js', 'mode' => 'sandboxed']], 'Unsupported ui.mode'], 'autoload traversal' => [['autoload' => ['X\\' => '../src']], 'relative paths'], 'autoload bad prefix' => [['autoload' => ['NoTrailingSlash' => 'src']], 'autoload']]);
 test('parses a complete manifest', function (): void {
-    writeManifest(['id' => 'example-extension', 'name' => 'Example Extension', 'version' => '1.2.3', 'description' => 'Example', 'author' => 'Pterodactyl', 'provider' => 'ExampleExtension\Provider', 'autoload' => ['ExampleExtension\\' => 'src'], 'ui' => ['entry' => 'dist/client.js', 'mode' => 'native']]);
+    writeManifest(['id' => 'example-extension', 'name' => 'Example Extension', 'version' => '1.2.3', 'description' => 'Example', 'author' => 'AegisOne', 'provider' => 'ExampleExtension\Provider', 'autoload' => ['ExampleExtension\\' => 'src'], 'ui' => ['entry' => 'dist/client.js', 'mode' => 'native']]);
     $manifest = (new ExtensionManifestValidator)->fromDirectory($this->directory);
     expect($manifest->id)->toBe('example-extension');
     expect($manifest->hasUi())->toBeTrue();
@@ -86,9 +86,9 @@ test('rejects autoload namespaces the panel or its Composer packages already loa
     expect(fn (): ExtensionManifest => (new ExtensionManifestValidator)->fromDirectory($this->directory))
         ->toThrow(InvalidExtensionException::class, "Manifest \"autoload\" namespace \"{$prefix}\" overlaps \"{$owner}");
 })->with([
-    'the panel namespace' => ['Pterodactyl\\', 'Pterodactyl\\", which'],
-    'inside the panel namespace' => ['Pterodactyl\\Extensions\\Billing\\', 'Pterodactyl\\", which'],
-    'the panel namespace in another case' => ['pterodactyl\\Models\\', 'Pterodactyl\\", which'],
+    'the panel namespace' => ['AegisOne\\', 'AegisOne\\", which'],
+    'inside the panel namespace' => ['AegisOne\\Extensions\\Billing\\', 'AegisOne\\", which'],
+    'the panel namespace in another case' => ['aegisone\\Models\\', 'AegisOne\\", which'],
     'inside the framework' => ['Illuminate\\Support\\', 'Illuminate\\", which'],
     'a framework vendor' => ['Laravel\\Billing\\', 'Laravel\\", which'],
     'symfony' => ['Symfony\\Component\\Console\\', 'Symfony\\", which'],
@@ -99,9 +99,9 @@ test('rejects autoload namespaces the panel or its Composer packages already loa
 ]);
 
 test('accepts autoload namespaces that only share a name start with the panel', function (): void {
-    writeManifest(['id' => 'valid-id', 'name' => 'Valid', 'version' => '1.0.0', 'autoload' => ['PterodactylBilling\\' => 'src', 'Acme\\Pterodactyl\\' => 'lib']]);
+    writeManifest(['id' => 'valid-id', 'name' => 'Valid', 'version' => '1.0.0', 'autoload' => ['AegisOneBilling\\' => 'src', 'Acme\\AegisOne\\' => 'lib']]);
 
-    expect((new ExtensionManifestValidator)->fromDirectory($this->directory)->autoload)->toBe(['PterodactylBilling\\' => 'src', 'Acme\\Pterodactyl\\' => 'lib']);
+    expect((new ExtensionManifestValidator)->fromDirectory($this->directory)->autoload)->toBe(['AegisOneBilling\\' => 'src', 'Acme\\AegisOne\\' => 'lib']);
 });
 
 test('reads the PSR-4 map from composer.json when the manifest declares no autoload', function (): void {
@@ -121,7 +121,7 @@ test('holds the composer.json PSR-4 map to the manifest rules', function (string
 
     expect(fn (): ExtensionManifest => (new ExtensionManifestValidator)->fromDirectory($this->directory))->toThrow(InvalidExtensionException::class, $message);
 })->with([
-    'the panel namespace' => ['{"autoload": {"psr-4": {"Pterodactyl\\\\Billing\\\\": "src/"}}}', 'composer.json "autoload.psr-4" namespace "Pterodactyl\\Billing\\" overlaps "Pterodactyl\\"'],
+    'the panel namespace' => ['{"autoload": {"psr-4": {"AegisOne\\\\Billing\\\\": "src/"}}}', 'composer.json "autoload.psr-4" namespace "AegisOne\\Billing\\" overlaps "AegisOne\\"'],
     'a fallback directory' => ['{"autoload": {"psr-4": {"": "src/"}}}', 'composer.json "autoload.psr-4" must map'],
     'several directories' => ['{"autoload": {"psr-4": {"Acme\\\\": ["src/", "lib/"]}}}', 'composer.json "autoload.psr-4" must map'],
     'a directory outside the package' => ['{"autoload": {"psr-4": {"Acme\\\\": "../src/"}}}', 'composer.json "autoload.psr-4" directories must be relative paths'],
@@ -147,7 +147,7 @@ function writeManifest(array $data): void
 {
     (function () use ($data): void {
         file_put_contents($this->directory.DIRECTORY_SEPARATOR.ExtensionManifest::FILENAME, json_encode($data, JSON_PRETTY_PRINT));
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 test('preserves typed screen metadata for bootstrap before loading javascript', function (): void {
@@ -237,7 +237,7 @@ test('serializes screen descriptors into bootstrap without evaluating an extensi
         resolve(ExtensionAssetPublisher::class),
         resolve(Dispatcher::class),
         resolve(ExtensionSettingsRegistry::class),
-        resolve(\Pterodactyl\Services\Extensions\ExtensionCompatibility::class),
+        resolve(\AegisOne\Services\Extensions\ExtensionCompatibility::class),
     ])->makePartial();
     $repository->shouldReceive('enabled')->once()->andReturn(collect(['example' => $manifest]));
     $repository->shouldReceive('settings')->with('example')->once()->andThrow(new RuntimeException('settings not ready'));
@@ -255,7 +255,7 @@ test('leaves settings out of the bootstrap payload when config is not included',
         resolve(ExtensionAssetPublisher::class),
         resolve(Dispatcher::class),
         resolve(ExtensionSettingsRegistry::class),
-        resolve(\Pterodactyl\Services\Extensions\ExtensionCompatibility::class),
+        resolve(\AegisOne\Services\Extensions\ExtensionCompatibility::class),
     ])->makePartial();
     $repository->shouldReceive('enabled')->once()->andReturn(collect(['example' => $manifest]));
     $repository->shouldNotReceive('settings');
@@ -274,7 +274,7 @@ test('describes extensions to guests only as far as the sign-in pages need', fun
         resolve(ExtensionAssetPublisher::class),
         resolve(Dispatcher::class),
         resolve(ExtensionSettingsRegistry::class),
-        resolve(\Pterodactyl\Services\Extensions\ExtensionCompatibility::class),
+        resolve(\AegisOne\Services\Extensions\ExtensionCompatibility::class),
     ])->makePartial();
     $repository->shouldReceive('enabled')->andReturn(collect(['example' => $manifest]));
     $repository->shouldReceive('settings')->andThrow(new RuntimeException('settings not ready'));
@@ -296,7 +296,7 @@ test('reports a translations revision that changes with the translation files', 
         resolve(ExtensionAssetPublisher::class),
         resolve(Dispatcher::class),
         resolve(ExtensionSettingsRegistry::class),
-        resolve(\Pterodactyl\Services\Extensions\ExtensionCompatibility::class),
+        resolve(\AegisOne\Services\Extensions\ExtensionCompatibility::class),
     ])->makePartial();
     $repository->shouldReceive('enabled')->andReturn(collect(['example' => $manifest]));
     $revision = fn (): ?string => $repository->frontendPayload(authenticated: false)[0]['translations'];

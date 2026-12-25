@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"gopkg.in/ini.v1"
 
-	"github.com/pterodactyl/wings/config"
+	"github.com/aegisone/wings/config"
 )
 
 func setParserTestConfig(t *testing.T, iface string) {
@@ -76,7 +76,7 @@ func TestParseAllFormats(t *testing.T) {
 				replacement(t, `{"match":"worlds.*.port","replace_with":30000}`),
 				replacement(t, `{"match":"servers[0].host","replace_with":"{{config.docker.network.interface}}"}`),
 				replacement(t, `{"match":"bind","if_value":"127.0.0.1","replace_with":"10.0.0.1"}`),
-				replacement(t, `{"match":"motd","if_value":"regex:world$","replace_with":"pterodactyl"}`),
+				replacement(t, `{"match":"motd","if_value":"regex:world$","replace_with":"aegisone"}`),
 			},
 		}
 		require.NoError(t, cf.Parse(f))
@@ -87,7 +87,7 @@ func TestParseAllFormats(t *testing.T) {
 		require.NoError(t, json.Unmarshal(raw, &out))
 
 		assert.Equal(t, "0.0.0.0", out["bind"], "non-matching if_value should leave key unchanged")
-		assert.Equal(t, "hello pterodactyl", out["motd"])
+		assert.Equal(t, "hello aegisone", out["motd"])
 		worlds := out["worlds"].(map[string]any)
 		assert.Equal(t, float64(30000), worlds["overworld"].(map[string]any)["port"])
 		assert.Equal(t, float64(30000), worlds["nether"].(map[string]any)["port"])

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Resource;
+namespace AegisOne\Exceptions\Resource;
 
-use Pterodactyl\Exceptions\PterodactylException;
+use AegisOne\Exceptions\AegisOneException;
 
-class InvalidResourceLevelException extends PterodactylException {}
+class InvalidResourceLevelException extends AegisOneException {}

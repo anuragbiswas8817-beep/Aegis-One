@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs\Sharing;
+namespace AegisOne\Actions\Eggs\Sharing;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Eggs\ImportsEggs;
-use Pterodactyl\Data\EggImportData;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Tag;
+use AegisOne\Contracts\Eggs\ImportsEggs;
+use AegisOne\Data\EggImportData;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
+use AegisOne\Models\Tag;
 use Ramsey\Uuid\Uuid;
 
 final readonly class ImportEgg implements ImportsEggs

@@ -1,4 +1,4 @@
-import { ServerContentBlock, TitledGreyBox } from '@pterodactyl/sdk';
+import { ServerContentBlock, TitledGreyBox } from '@aegisone/sdk';
 
 export default function ServerScreen() {
     return (

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Tags;
+namespace AegisOne\Contracts\Tags;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Tag;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Models\Tag;
 
 interface DeletesTags
 {

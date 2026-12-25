@@ -1,4 +1,4 @@
-@import '@pterodactyl/sdk/theme-entry.css';
+@import '@aegisone/sdk/theme-entry.css';
 
 /* #region settings */
 /* The "accent" setting writes --sunrise-accent; the colour roles derive from it. */

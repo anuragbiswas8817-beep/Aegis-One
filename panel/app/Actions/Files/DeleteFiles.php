@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Files;
+namespace AegisOne\Actions\Files;
 
-use Pterodactyl\Contracts\Files\DeletesFiles;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Files\DeletesFiles;
+use AegisOne\Facades\Activity;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Server;
 
 final readonly class DeleteFiles implements DeletesFiles
 {

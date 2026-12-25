@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Mounts;
+namespace AegisOne\Http\Controllers\Api\Admin\Mounts;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -11,21 +11,21 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Mounts\CreatesMounts;
-use Pterodactyl\Contracts\Mounts\DeletesMounts;
-use Pterodactyl\Contracts\Mounts\UpdatesMounts;
-use Pterodactyl\Extensions\Scribe\Attributes\ExtensionFieldsParam;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Mounts\DeleteMountRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Mounts\GetMountRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Mounts\GetMountsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Mounts\StoreMountRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Mounts\UpdateMountRequest;
-use Pterodactyl\Http\Resources\Api\Admin\MountResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Mount;
+use AegisOne\Contracts\Mounts\CreatesMounts;
+use AegisOne\Contracts\Mounts\DeletesMounts;
+use AegisOne\Contracts\Mounts\UpdatesMounts;
+use AegisOne\Extensions\Scribe\Attributes\ExtensionFieldsParam;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Mounts\DeleteMountRequest;
+use AegisOne\Http\Requests\Api\Admin\Mounts\GetMountRequest;
+use AegisOne\Http\Requests\Api\Admin\Mounts\GetMountsRequest;
+use AegisOne\Http\Requests\Api\Admin\Mounts\StoreMountRequest;
+use AegisOne\Http\Requests\Api\Admin\Mounts\UpdateMountRequest;
+use AegisOne\Http\Resources\Api\Admin\MountResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Models\Mount;
 use Spatie\QueryBuilder\QueryBuilder;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]

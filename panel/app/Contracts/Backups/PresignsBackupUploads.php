@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Backups;
+namespace AegisOne\Contracts\Backups;
 
-use Pterodactyl\Models\Backup;
+use AegisOne\Models\Backup;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 interface PresignsBackupUploads

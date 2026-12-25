@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Activity;
+namespace AegisOne\Contracts\Activity;
 
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Models\Node;
+use AegisOne\Models\Node;
 
 interface IngestsActivityLogs
 {

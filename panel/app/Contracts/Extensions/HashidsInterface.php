@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Extensions;
+namespace AegisOne\Contracts\Extensions;
 
 use Hashids\HashidsInterface as VendorHashidsInterface;
 use InvalidArgumentException;

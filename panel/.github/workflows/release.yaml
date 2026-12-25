@@ -47,8 +47,8 @@ jobs:
           VERSION: ${{ github.ref_name }}
         run: |
           BRANCH=release/${{ env.VERSION }}
-          git config --local user.email 'ci@pterodactyl.io'
-          git config --local user.name 'Pterodactyl CI'
+          git config --local user.email 'ci@aegisone.io'
+          git config --local user.name 'AegisOne CI'
           git checkout -b "$BRANCH"
           git push -u origin "$BRANCH"
           sed -i "s/'canary'/'${VERSION:1}'/" config/app.php
@@ -67,8 +67,8 @@ jobs:
           files: |
             panel.tar.gz
 
-      # Publishes the tagged version to https://cdn.pterodactyl.io/releases/latest.json
-      # through pterodactyl/pterodactyl-cdn, which every panel polls for updates.
+      # Publishes the tagged version to https://cdn.aegisone.io/releases/latest.json
+      # through aegisone/aegisone-cdn, which every panel polls for updates.
       - name: Update CDN release manifest
         if: ${{ !contains(github.ref_name, 'rc') && !contains(github.ref_name, 'beta') && !contains(github.ref_name, 'alpha') }}
         env:
@@ -77,4 +77,4 @@ jobs:
         run: |
           jq -n --arg version "$VERSION" \
             '{event_type: "release-tagged", client_payload: {component: "panel", version: $version}}' \
-            | gh api repos/pterodactyl/pterodactyl-cdn/dispatches --input -
+            | gh api repos/aegisone/aegisone-cdn/dispatches --input -

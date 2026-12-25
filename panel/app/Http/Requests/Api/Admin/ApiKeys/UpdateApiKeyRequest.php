@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\ApiKeys;
+namespace AegisOne\Http\Requests\Api\Admin\ApiKeys;
 
-use Pterodactyl\Enum\Permissions;
+use AegisOne\Enum\Permissions;
 
 class UpdateApiKeyRequest extends StoreApiKeyRequest
 {

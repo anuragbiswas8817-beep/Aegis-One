@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Http\Base;
+namespace AegisOne\Exceptions\Http\Base;
 
-use Pterodactyl\Exceptions\DisplayException;
+use AegisOne\Exceptions\DisplayException;
 
 class InvalidPasswordProvidedException extends DisplayException {}

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware;
+namespace AegisOne\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Pterodactyl\Exceptions\Http\TwoFactorAuthRequiredException;
-use Pterodactyl\Http\Concerns\ResolvesRequestContext;
+use AegisOne\Exceptions\Http\TwoFactorAuthRequiredException;
+use AegisOne\Http\Concerns\ResolvesRequestContext;
 use Symfony\Component\HttpFoundation\Response;
 
 class RequireTwoFactorAuthentication
@@ -48,7 +48,7 @@ class RequireTwoFactorAuthentication
             return $next($request);
         }
 
-        $level = config('pterodactyl.auth.2fa_required');
+        $level = config('aegisone.auth.2fa_required');
         // If this setting is not configured, or the user is already using 2FA then we can just
         // send them right through, nothing else needs to be checked.
         //

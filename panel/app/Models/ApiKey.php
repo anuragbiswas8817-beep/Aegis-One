@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace AegisOne\Models;
 
 use Database\Factories\ApiKeyFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Laravel\Sanctum\Contracts\HasAbilities;
 use Laravel\Sanctum\Guard;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use AegisOne\Services\Acl\Api\AdminAcl;
 
 /**
  * @property list<string>|null $allowed_ips

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\Servers\ServerControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Application\Servers\ServerControllerTest;
 
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\ServerTransfer;
-use Pterodactyl\Models\ServerVariable;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Models\ServerTransfer;
+use AegisOne\Models\ServerVariable;
+use AegisOne\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonServer;
 
 uses(ApplicationApiIntegrationTestCase::class);
 

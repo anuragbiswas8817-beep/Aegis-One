@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace AegisOne\Services\Extensions;
 
 use Carbon\CarbonImmutable;
 use GuzzleHttp\Exception\TransferException;
@@ -19,21 +19,21 @@ use Lcobucci\JWT\UnencryptedToken;
 use Lcobucci\JWT\Validation\Constraint\SignedWith;
 use Lcobucci\JWT\Validation\Validator;
 use Psr\Http\Message\ResponseInterface;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
 use Throwable;
 use UnexpectedValueException;
 
 /**
  * Downloads extension packages from signed install URLs.
  *
- * A URL ends in a JWT signed with Pterodactyl's Ed25519 key. Nothing is fetched until
+ * A URL ends in a JWT signed with AegisOne's Ed25519 key. Nothing is fetched until
  * that signature verifies against the public key shipped in config/extensions.php, and the
  * address fetched is the one inside the signed token rather than the one that was typed. A
  * pasted command therefore cannot make a panel install a package from anywhere else.
  */
 class ExtensionUrlDownloader
 {
-    public const string INSTALL_HEADER = 'X-Pterodactyl-Install';
+    public const string INSTALL_HEADER = 'X-AegisOne-Install';
 
     public const int MAX_PACKAGE_BYTES = 100 * 1024 * 1024;
 
@@ -109,7 +109,7 @@ class ExtensionUrlDownloader
         throw_unless(
             $signed && $token instanceof UnencryptedToken,
             InvalidExtensionException::class,
-            'This is not a signed install URL. Extensions can only be installed from a URL that Pterodactyl has signed.',
+            'This is not a signed install URL. Extensions can only be installed from a URL that AegisOne has signed.',
         );
 
         $claims = $token->claims();

@@ -161,7 +161,7 @@ export function classicSdkImports(scripts) {
     let sources;
 
     return {
-        name: 'pterodactyl-classic-sdk-imports',
+        name: 'aegisone-classic-sdk-imports',
         apply: 'build',
         enforce: 'pre',
         buildStart() {

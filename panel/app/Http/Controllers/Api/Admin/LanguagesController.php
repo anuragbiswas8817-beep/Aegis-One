@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin;
+namespace AegisOne\Http\Controllers\Api\Admin;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Http\Requests\Api\Admin\GetLanguagesRequest;
-use Pterodactyl\Traits\Helpers\AvailableLanguages;
+use AegisOne\Http\Requests\Api\Admin\GetLanguagesRequest;
+use AegisOne\Traits\Helpers\AvailableLanguages;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('System', 'Endpoints for system metadata and global admin utilities.')]

@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Scribe\Strategies;
+namespace AegisOne\Extensions\Scribe\Strategies;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Response;
 use Knuckles\Camel\Extraction\ExtractedEndpointData;
 use Knuckles\Camel\Extraction\Response as ExtractedResponse;
 use Knuckles\Scribe\Extracting\Strategies\Strategy;
-use Pterodactyl\Extensions\Scribe\Support\PterodactylDocumentation;
-use Pterodactyl\Http\Requests\Api\ApiRequest;
-use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
+use AegisOne\Extensions\Scribe\Support\AegisOneDocumentation;
+use AegisOne\Http\Requests\Api\ApiRequest;
+use AegisOne\Http\Requests\Api\Application\ApplicationApiRequest;
 use ReflectionFunctionAbstract;
 use ReflectionMethod;
 use ReflectionNamedType;
 
-class InferPterodactylResponses extends Strategy
+class InferAegisOneResponses extends Strategy
 {
     /**
      * @param  array<string, mixed>  $settings  settings to be applied to this strategy
@@ -50,7 +50,7 @@ class InferPterodactylResponses extends Strategy
         $responses = [
             [
                 'status' => Response::HTTP_UNAUTHORIZED,
-                'content' => PterodactylDocumentation::AUTHENTICATION_ERROR,
+                'content' => AegisOneDocumentation::AUTHENTICATION_ERROR,
                 'description' => 'Authentication credentials were missing or invalid.',
             ],
         ];
@@ -58,7 +58,7 @@ class InferPterodactylResponses extends Strategy
         if ($this->usesApiRequest($endpointData) || $this->canReturnForbidden($endpointData)) {
             $responses[] = [
                 'status' => Response::HTTP_FORBIDDEN,
-                'content' => PterodactylDocumentation::FORBIDDEN_ERROR,
+                'content' => AegisOneDocumentation::FORBIDDEN_ERROR,
                 'description' => 'The API key does not have permission to perform this action.',
             ];
         }
@@ -66,7 +66,7 @@ class InferPterodactylResponses extends Strategy
         if ($this->hasRouteModelBinding($endpointData) || $endpointData->urlParameters !== []) {
             $responses[] = [
                 'status' => Response::HTTP_NOT_FOUND,
-                'content' => PterodactylDocumentation::NOT_FOUND_ERROR,
+                'content' => AegisOneDocumentation::NOT_FOUND_ERROR,
                 'description' => 'The requested resource could not be found.',
             ];
         }
@@ -74,7 +74,7 @@ class InferPterodactylResponses extends Strategy
         if ($endpointData->bodyParameters !== []) {
             $responses[] = [
                 'status' => Response::HTTP_UNPROCESSABLE_ENTITY,
-                'content' => PterodactylDocumentation::VALIDATION_ERROR,
+                'content' => AegisOneDocumentation::VALIDATION_ERROR,
                 'description' => 'The submitted data is invalid.',
             ];
         }
@@ -88,7 +88,7 @@ class InferPterodactylResponses extends Strategy
             return false;
         }
 
-        $source = PterodactylDocumentation::methodSource($endpointData->method);
+        $source = AegisOneDocumentation::methodSource($endpointData->method);
 
         return str_contains($source, 'AuthorizationException')
             || str_contains($source, 'AccessDeniedHttpException')

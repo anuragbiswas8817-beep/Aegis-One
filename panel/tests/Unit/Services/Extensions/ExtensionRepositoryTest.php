@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionRepositoryTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionRepositoryTest;
 
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Events\Extensions\ExtensionLoadFailed;
-use Pterodactyl\Facades\Extensions;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionProviderLoader;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Events\Extensions\ExtensionLoadFailed;
+use AegisOne\Facades\Extensions;
+use AegisOne\Services\Extensions\ExtensionManifestValidator;
+use AegisOne\Services\Extensions\ExtensionProviderLoader;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Tests\TestCase;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(TestCase::class);
 beforeEach(function (): void {
@@ -53,7 +53,7 @@ test('provider boot failures are caught', function (): void {
 
     namespace BrokenExtension;
 
-    use Pterodactyl\Extensions\ExtensionProvider;
+    use AegisOne\Extensions\ExtensionProvider;
 
     class Provider extends ExtensionProvider
     {
@@ -65,7 +65,7 @@ test('provider boot failures are caught', function (): void {
     PHP);
     $manifest = (new ExtensionManifestValidator)->fromDirectory($this->directory.DIRECTORY_SEPARATOR.'broken');
     $repository = repository();
-    (new ExtensionProviderLoader(pterodactylTestCase()->app, $repository))->registerProviders(collect([$manifest->id => $manifest]));
+    (new ExtensionProviderLoader(aegisoneTestCase()->app, $repository))->registerProviders(collect([$manifest->id => $manifest]));
     Event::assertDispatched(ExtensionLoadFailed::class, fn (ExtensionLoadFailed $event): bool => $event->identifier === 'broken' && $event->phase === 'boot' && str_contains($event->reason, 'boot failed'));
 });
 test('the facade hands out the same settings as the repository', function (): void {
@@ -83,7 +83,7 @@ function repository(): ExtensionRepository
         $repository->flushDiscovery();
 
         return $repository;
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 function writeExtension(string $directory, array $manifest): void
@@ -92,5 +92,5 @@ function writeExtension(string $directory, array $manifest): void
         $path = $this->directory.DIRECTORY_SEPARATOR.$directory;
         File::ensureDirectoryExists($path);
         file_put_contents($path.DIRECTORY_SEPARATOR.'extension.json', json_encode($manifest));
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }

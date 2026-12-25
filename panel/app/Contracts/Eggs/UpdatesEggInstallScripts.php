@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Eggs;
+namespace AegisOne\Contracts\Eggs;
 
-use Pterodactyl\Exceptions\Service\Egg\InvalidCopyFromException;
-use Pterodactyl\Models\Egg;
+use AegisOne\Exceptions\Service\Egg\InvalidCopyFromException;
+use AegisOne\Models\Egg;
 
 interface UpdatesEggInstallScripts
 {

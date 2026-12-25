@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Schedules;
+namespace AegisOne\Actions\Schedules;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Schedules\CreatesScheduleTasks;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Exceptions\Service\ServiceLimitExceededException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
+use AegisOne\Contracts\Schedules\CreatesScheduleTasks;
+use AegisOne\Exceptions\Http\HttpForbiddenException;
+use AegisOne\Exceptions\Service\ServiceLimitExceededException;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Task;
 
 final readonly class CreateScheduleTask implements CreatesScheduleTasks
 {
@@ -53,7 +53,7 @@ final readonly class CreateScheduleTask implements CreatesScheduleTasks
 
         $task = DB::transaction(function () use ($schedule, $attributes, $requested): Task {
             $schedule = $schedule->newQuery()->whereKey($schedule->getKey())->lockForUpdate()->firstOrFail();
-            $limit = config('pterodactyl.client_features.schedules.per_schedule_task_limit');
+            $limit = config('aegisone.client_features.schedules.per_schedule_task_limit');
             throw_if($schedule->tasks()->count() >= $limit, ServiceLimitExceededException::class, "Schedules may not have more than $limit tasks associated with them. Creating this task would put this schedule over the limit.");
 
             $next = ($schedule->tasks()->orderByDesc('sequence_id')->first()->sequence_id ?? 0) + 1;

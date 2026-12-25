@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionToolingTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionToolingTest;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
 use Mockery;
-use Pterodactyl\Contracts\Extensions\InstallsExtensions;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Contracts\Extensions\InstallsExtensions;
+use AegisOne\Services\Extensions\ExtensionManifestValidator;
+use AegisOne\Tests\TestCase;
 use ZipArchive;
 
 uses(TestCase::class);
@@ -223,14 +223,14 @@ test('development publishes after a successful build', function (): void {
 });
 
 test('generates literal screen ids and only declared frontend configuration keys', function (): void {
-    $this->app->make(\Pterodactyl\Services\Extensions\ExtensionPermissionRegistry::class)->register('probe', 'Probe', ['view' => 'View progress']);
-    $definition = new \Pterodactyl\Services\Extensions\ExtensionSettingsDefinition(new \Pterodactyl\Services\Extensions\ExtensionSettings('probe'), [
-        \Pterodactyl\Services\Extensions\ExtensionSettingDefinition::make('flag', 'enabled', true)->frontend()->public()->frontendType('boolean'),
-        \Pterodactyl\Services\Extensions\ExtensionSettingDefinition::make('accent', 'accent', '#3b82f6')->color()->frontend(),
-        \Pterodactyl\Services\Extensions\ExtensionSettingDefinition::make('links', 'links', [])->list()->frontend(),
-        \Pterodactyl\Services\Extensions\ExtensionSettingDefinition::make('token', 'token', 'private')->secret(),
+    $this->app->make(\AegisOne\Services\Extensions\ExtensionPermissionRegistry::class)->register('probe', 'Probe', ['view' => 'View progress']);
+    $definition = new \AegisOne\Services\Extensions\ExtensionSettingsDefinition(new \AegisOne\Services\Extensions\ExtensionSettings('probe'), [
+        \AegisOne\Services\Extensions\ExtensionSettingDefinition::make('flag', 'enabled', true)->frontend()->public()->frontendType('boolean'),
+        \AegisOne\Services\Extensions\ExtensionSettingDefinition::make('accent', 'accent', '#3b82f6')->color()->frontend(),
+        \AegisOne\Services\Extensions\ExtensionSettingDefinition::make('links', 'links', [])->list()->frontend(),
+        \AegisOne\Services\Extensions\ExtensionSettingDefinition::make('token', 'token', 'private')->secret(),
     ]);
-    $this->app->make(\Pterodactyl\Services\Extensions\ExtensionSettingsRegistry::class)->register('probe', $definition);
+    $this->app->make(\AegisOne\Services\Extensions\ExtensionSettingsRegistry::class)->register('probe', $definition);
     $manifest = File::json($this->directory.'/extension.json');
     $manifest['ui']['screens'] = [['id' => 'main', 'area' => 'account', 'path' => 'probe']];
     File::put($this->directory.'/extension.json', json_encode($manifest, JSON_THROW_ON_ERROR));

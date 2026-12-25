@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands;
+namespace AegisOne\Console\Commands;
 
 use Closure;
 use Exception;
@@ -16,22 +16,22 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
-use Pterodactyl\Services\FilesystemChanges;
+use AegisOne\Services\FilesystemChanges;
 use RuntimeException;
 use Symfony\Component\Console\Helper\ProgressBar;
 
-#[Description('Downloads a new archive for Pterodactyl from GitHub and then executes the normal upgrade commands.')]
+#[Description('Downloads a new archive for AegisOne from GitHub and then executes the normal upgrade commands.')]
 #[Signature('p:upgrade
         {--user= : The user that PHP runs under. All files will be owned by this user.}
         {--group= : The group that PHP runs under. All files will be owned by this group.}
         {--url= : The specific archive to download.}
-        {--release= : A specific Pterodactyl version to download from GitHub. Leave blank to use the latest 2.x release.}
+        {--release= : A specific AegisOne version to download from GitHub. Leave blank to use the latest 2.x release.}
         {--skip-download : If set no archive will be downloaded.}')]
 class UpgradeCommand extends Command
 {
-    public const string RELEASES_URL = 'https://api.github.com/repos/pterodactyl/panel/releases';
+    public const string RELEASES_URL = 'https://api.github.com/repos/aegisone/panel/releases';
 
-    protected const string DEFAULT_URL = 'https://github.com/pterodactyl/panel/releases/download/v%s/panel.tar.gz';
+    protected const string DEFAULT_URL = 'https://github.com/aegisone/panel/releases/download/v%s/panel.tar.gz';
 
     /**
      * The only major version this command installs. Moving between major versions takes
@@ -39,11 +39,11 @@ class UpgradeCommand extends Command
      */
     private const int MAJOR_VERSION = 2;
 
-    private const string UPGRADE_GUIDE_URL = 'https://docs.pterodactyl.io/v2/upgrading/upgrading-from-v1';
+    private const string UPGRADE_GUIDE_URL = 'https://docs.aegisone.io/v2/upgrading/upgrading-from-v1';
 
     /**
      * Executes an upgrade command which will run through all of our standard
-     * commands for Pterodactyl and enable users to basically just download
+     * commands for AegisOne and enable users to basically just download
      * the archive and execute this and be done.
      *
      * This places the application in maintenance mode as well while the commands
@@ -161,7 +161,7 @@ class UpgradeCommand extends Command
         }
 
         $this->newLine(2);
-        $this->info('Panel has been successfully upgraded. Please ensure you also update any Wings instances: https://pterodactyl.io/docs/v2/wings/upgrading');
+        $this->info('Panel has been successfully upgraded. Please ensure you also update any Wings instances: https://aegisone.io/docs/v2/wings/upgrading');
 
         return self::SUCCESS;
     }

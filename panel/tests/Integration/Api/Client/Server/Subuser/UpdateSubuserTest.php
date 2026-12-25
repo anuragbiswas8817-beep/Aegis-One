@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Subuser\UpdateSubuserTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\Subuser\UpdateSubuserTest;
 
 use Illuminate\Support\Facades\Bus;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Enum\Permissions;
+use AegisOne\Jobs\RevokeSftpAccessJob;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 test('correct permissions are required for updating', function () {

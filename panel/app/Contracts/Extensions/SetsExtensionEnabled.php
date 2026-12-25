@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Extensions;
+namespace AegisOne\Contracts\Extensions;
 
-use Pterodactyl\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionManifest;
 
 interface SetsExtensionEnabled
 {

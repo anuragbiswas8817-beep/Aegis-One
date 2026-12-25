@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Servers;
+namespace AegisOne\Contracts\Servers;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Server;
 
 interface RecordsServerInstallResults
 {

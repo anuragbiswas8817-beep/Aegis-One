@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Schedules;
+namespace AegisOne\Actions\Schedules;
 
-use Pterodactyl\Contracts\Schedules\DeletesSchedules;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Schedule;
+use AegisOne\Contracts\Schedules\DeletesSchedules;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Schedule;
 
 final class DeleteSchedule implements DeletesSchedules
 {

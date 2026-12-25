@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace AegisOne\Actions\Servers;
 
-use Pterodactyl\Contracts\Servers\DetachesMountsFromServers;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\MountServer;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Servers\DetachesMountsFromServers;
+use AegisOne\Models\Mount;
+use AegisOne\Models\MountServer;
+use AegisOne\Models\Server;
 
 final readonly class DetachMountFromServer implements DetachesMountsFromServers
 {
