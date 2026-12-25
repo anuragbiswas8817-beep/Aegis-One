@@ -48,6 +48,9 @@ AEGISONE_SETTINGS_UI="${AEGISONE_SETTINGS_UI:-true}"
 AEGISONE_TELEMETRY="${AEGISONE_TELEMETRY:-false}"
 AEGISONE_CREATE_ADMIN="${AEGISONE_CREATE_ADMIN:-true}"
 AEGISONE_ALLOW_UNCONFIGURED_WINGS="${AEGISONE_ALLOW_UNCONFIGURED_WINGS:-0}"
+# Tracks whether the Wings phase was requested. A declined combined install
+# leaves this at 0 so the final summary does not claim Wings was installed.
+WINGS_INSTALL_CONFIRMED=0
 AEGISONE_REMOVE_WINGS_CONFIG="${AEGISONE_REMOVE_WINGS_CONFIG:-0}"
 
 PANEL_PATH="${AEGISONE_PANEL_PATH:-${PANEL_PATH:-/var/www/aegisone}}"
@@ -126,6 +129,7 @@ Usage:
 
 Actions may also be selected with --panel, --wings, --all, --clone-only,
 or --uninstall. With no action, an interactive menu is shown on a terminal.
+Combined interactive installs ask for confirmation after Panel and before Wings.
 
 Important environment variables:
   AEGISONE_REPOSITORY  Git repository URL (default: the Aegis-One repository)
@@ -217,7 +221,7 @@ parse_args() {
     if is_true "$AEGISONE_DRY_RUN"; then
       ACTION="all"
     elif [[ -t 0 && -t 1 ]]; then
-      printf 'Select an installation action:\n  1) Panel\n  2) Wings\n  3) Panel and Wings\n  4) Clone only\n  5) Uninstall\n'
+      printf 'Select an installation action:\n  1) Panel\n  2) Wings\n  3) Panel and Wings\n  4) Clone only\n  5) Uninstall Panel & Wings\n'
       read -r -p 'Action [1]: ' ACTION
       ACTION="${ACTION:-1}"
       case "$ACTION" in
@@ -317,7 +321,7 @@ wings_needs_configuration() {
   return 0
 }
 
-validate_settings() {
+validate_install_paths() {
   local path_name=""
   local path_value=""
   for path_name in PANEL_PATH WINGS_CONFIG_DIR WINGS_DATA_DIR WINGS_TMP_DIR WINGS_BIN SYSTEMD_DIR; do
@@ -328,7 +332,9 @@ validate_settings() {
     path_value="${!path_name}"
     if [[ -n "$path_value" ]]; then validate_install_path "$path_name" "$path_value"; fi
   done
+}
 
+validate_panel_settings() {
   FQDN="${FQDN%.}"
   [[ "$FQDN" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]] || die "FQDN must be a hostname or IPv4 address."
   [[ "$FQDN" != *..* ]] || die "FQDN contains an empty DNS label."
@@ -363,22 +369,6 @@ validate_settings() {
   [[ "$PANEL_URL" =~ ^https?://[^[:space:]]+$ ]] || die "PANEL_URL must be an HTTP or HTTPS URL."
   [[ "$PANEL_URL" != *\?* && "$PANEL_URL" != *\#* ]] || die "PANEL_URL must be a base URL without a query or fragment."
 
-  if [[ "$ACTION" == "wings" || "$ACTION" == "all" ]]; then
-    if [[ "$ACTION" == "all" && -z "$WINGS_PANEL_URL" ]]; then WINGS_PANEL_URL="$PANEL_URL"; fi
-    if [[ -n "$WINGS_PANEL_URL" ]]; then
-      [[ "$WINGS_PANEL_URL" =~ ^https?://[^[:space:]]+$ ]] || die "WINGS_PANEL_URL must be an HTTP or HTTPS URL."
-      [[ "$WINGS_PANEL_URL" != *\?* && "$WINGS_PANEL_URL" != *\#* ]] || die "WINGS_PANEL_URL must be a base URL without a query or fragment."
-    fi
-    [[ "$WINGS_API_TOKEN" != *$'\n'* && "$WINGS_API_TOKEN" != *$'\r'* ]] || die "WINGS_API_TOKEN contains a newline."
-    if [[ -n "$WINGS_NODE_ID" ]]; then
-      [[ "$WINGS_NODE_ID" =~ ^[1-9][0-9]*$ ]] || die "WINGS_NODE_ID must be a positive integer."
-    fi
-    if wings_needs_configuration && ! is_true "$AEGISONE_ALLOW_UNCONFIGURED_WINGS"; then
-      [[ -n "$WINGS_PANEL_URL" && -n "$WINGS_API_TOKEN" && -n "$WINGS_NODE_ID" ]] || \
-        die "A fresh Wings installation requires WINGS_PANEL_URL, WINGS_API_TOKEN, and WINGS_NODE_ID. Supply them, answer the interactive prompts, or explicitly set AEGISONE_ALLOW_UNCONFIGURED_WINGS=1."
-    fi
-  fi
-
   if is_true "$AEGISONE_SSL"; then
     [[ "$FQDN" != "localhost" && "$FQDN" =~ ^[A-Za-z] ]] || die "Let's Encrypt requires a public hostname, not localhost or an IP address."
     [[ "$PANEL_ADMIN_EMAIL" =~ ^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$ ]] || die "A valid email is required for Let's Encrypt."
@@ -389,6 +379,42 @@ validate_settings() {
       die "An existing Panel installation was found at $PANEL_PATH. Set AEGISONE_FORCE_INSTALL=1 only if you intend to overwrite it."
     fi
   fi
+}
+
+validate_wings_settings() {
+  [[ "$ACTION" == "wings" || "$ACTION" == "all" ]] || return 0
+
+  if [[ "$ACTION" == "all" && -z "$WINGS_PANEL_URL" ]]; then WINGS_PANEL_URL="$PANEL_URL"; fi
+  if [[ -n "$WINGS_PANEL_URL" ]]; then
+    [[ "$WINGS_PANEL_URL" =~ ^https?://[^[:space:]]+$ ]] || die "WINGS_PANEL_URL must be an HTTP or HTTPS URL."
+    [[ "$WINGS_PANEL_URL" != *\?* && "$WINGS_PANEL_URL" != *\#* ]] || die "WINGS_PANEL_URL must be a base URL without a query or fragment."
+  fi
+  [[ "$WINGS_API_TOKEN" != *$'\n'* && "$WINGS_API_TOKEN" != *$'\r'* ]] || die "WINGS_API_TOKEN contains a newline."
+  if [[ -n "$WINGS_NODE_ID" ]]; then
+    [[ "$WINGS_NODE_ID" =~ ^[1-9][0-9]*$ ]] || die "WINGS_NODE_ID must be a positive integer."
+  fi
+  if wings_needs_configuration && ! is_true "$AEGISONE_ALLOW_UNCONFIGURED_WINGS"; then
+    [[ -n "$WINGS_PANEL_URL" && -n "$WINGS_API_TOKEN" && -n "$WINGS_NODE_ID" ]] || \
+      die "A fresh Wings installation requires WINGS_PANEL_URL, WINGS_API_TOKEN, and WINGS_NODE_ID. Supply them, answer the interactive prompts, or explicitly set AEGISONE_ALLOW_UNCONFIGURED_WINGS=1."
+  fi
+}
+
+validate_settings() {
+  local phase="${1:-all}"
+  validate_install_paths
+  case "$phase" in
+    panel)
+      if [[ "$ACTION" == "panel" || "$ACTION" == "all" ]]; then validate_panel_settings; fi
+      ;;
+    wings)
+      if [[ "$ACTION" == "wings" || "$ACTION" == "all" ]]; then validate_wings_settings; fi
+      ;;
+    all)
+      if [[ "$ACTION" == "panel" || "$ACTION" == "all" ]]; then validate_panel_settings; fi
+      if [[ "$ACTION" == "wings" || "$ACTION" == "all" ]]; then validate_wings_settings; fi
+      ;;
+    *) die "Unknown validation phase: $phase" ;;
+  esac
 }
 
 generate_password() {
@@ -404,7 +430,7 @@ generate_password() {
 }
 
 prompt_for_settings() {
-  if is_true "$AEGISONE_NONINTERACTIVE" || is_true "$AEGISONE_ASSUME_YES" || [[ ! -t 0 ]]; then
+  if [[ "$ACTION" == "wings" ]] || is_true "$AEGISONE_NONINTERACTIVE" || is_true "$AEGISONE_ASSUME_YES" || [[ ! -t 0 ]]; then
     return 0
   fi
 
@@ -439,25 +465,44 @@ prompt_for_wings_settings() {
   if is_true "$AEGISONE_NONINTERACTIVE" || is_true "$AEGISONE_ASSUME_YES" || [[ ! -t 0 ]]; then
     return 0
   fi
-  if ! is_true "$AEGISONE_ALLOW_UNCONFIGURED_WINGS" && wings_needs_configuration && \
-    [[ "$ACTION" == "wings" || "$ACTION" == "all" ]]; then
-    local answer=""
-    if [[ "$ACTION" == "all" && -z "$WINGS_PANEL_URL" ]]; then WINGS_PANEL_URL="$PANEL_URL"; fi
-    if [[ -z "$WINGS_PANEL_URL" ]]; then
-      read -r -p "Wings Panel URL [$PANEL_URL]: " answer
-      [[ -z "$answer" ]] || WINGS_PANEL_URL="$answer"
-      [[ -n "$WINGS_PANEL_URL" ]] || WINGS_PANEL_URL="$PANEL_URL"
-    fi
-    if [[ -z "$WINGS_API_TOKEN" ]]; then
-      read -r -s -p "Wings node API token: " answer
-      printf '\n'
-      [[ -z "$answer" ]] || WINGS_API_TOKEN="$answer"
-    fi
-    if [[ -z "$WINGS_NODE_ID" ]]; then
-      read -r -p "Wings node ID: " answer
-      [[ -z "$answer" ]] || WINGS_NODE_ID="$answer"
-    fi
+  if is_true "$AEGISONE_ALLOW_UNCONFIGURED_WINGS" || ! wings_needs_configuration || \
+    [[ "$ACTION" != "wings" && "$ACTION" != "all" ]]; then
+    return 0
   fi
+
+  local answer=""
+  local default_url="$PANEL_URL"
+  if [[ -z "$default_url" ]]; then
+    if is_true "$AEGISONE_SSL"; then default_url="https://$FQDN"; else default_url="http://$FQDN"; fi
+  fi
+  if [[ -z "$WINGS_PANEL_URL" ]]; then
+    # Ask for every missing value explicitly. In particular, do not consume a
+    # user-supplied URL as the token when a combined installation has a default.
+    read -r -p "Wings Panel URL [$default_url]: " answer || answer=""
+    if [[ -z "$answer" ]]; then WINGS_PANEL_URL="$default_url"; else WINGS_PANEL_URL="$answer"; fi
+  fi
+  if [[ -z "$WINGS_API_TOKEN" ]]; then
+    read -r -s -p "Wings node API token: " answer || answer=""
+    printf '\n'
+    [[ -z "$answer" ]] || WINGS_API_TOKEN="$answer"
+  fi
+  if [[ -z "$WINGS_NODE_ID" ]]; then
+    read -r -p "Wings node ID: " answer || answer=""
+    [[ -z "$answer" ]] || WINGS_NODE_ID="$answer"
+  fi
+}
+
+confirm_wings_install() {
+  if is_true "$AEGISONE_NONINTERACTIVE" || is_true "$AEGISONE_ASSUME_YES" || [[ ! -t 0 ]]; then
+    return 0
+  fi
+
+  local answer=""
+  read -r -p "Panel installed. Install Wings now? (y/N): " answer || answer=""
+  case "$answer" in
+    y|Y|yes|Yes|YES) return 0 ;;
+    *) log "Wings installation skipped."; return 1 ;;
+  esac
 }
 
 validate_source() {
@@ -1538,6 +1583,7 @@ print_plan() {
 }
 
 main() {
+  local interactive_all=0
   parse_args "$@"
   if is_true "$AEGISONE_DRY_RUN"; then
     print_plan
@@ -1557,20 +1603,56 @@ main() {
     return 0
   fi
 
+  # A combined interactive installation must not require Wings credentials
+  # before the user has had a chance to decline the Wings phase.
+  if [[ "$ACTION" == "all" ]] && ! is_true "$AEGISONE_NONINTERACTIVE" && \
+    ! is_true "$AEGISONE_ASSUME_YES" && [[ -t 0 ]]; then
+    interactive_all=1
+  fi
+
   prompt_for_settings
-  prompt_for_wings_settings
-  validate_settings
+  if [[ "$interactive_all" == 1 ]]; then
+    validate_settings panel
+  else
+    prompt_for_wings_settings
+    validate_settings
+  fi
 
   make_work_dir
   prepare_source
+
+  if [[ "$ACTION" == "panel" || "$ACTION" == "all" ]]; then
+    install_panel
+  fi
+
   case "$ACTION" in
-    panel) install_panel ;;
-    wings) install_wings ;;
-    all) install_panel; install_wings ;;
+    panel)
+      ;;
+    wings)
+      WINGS_INSTALL_CONFIRMED=1
+      install_wings
+      ;;
+    all)
+      if [[ "$interactive_all" == 1 ]]; then
+        if confirm_wings_install; then
+          prompt_for_wings_settings
+          validate_settings wings
+          WINGS_INSTALL_CONFIRMED=1
+          install_wings
+        else
+          log "Panel installation is complete; Wings was not installed."
+        fi
+      else
+        WINGS_INSTALL_CONFIRMED=1
+        install_wings
+      fi
+      ;;
   esac
 
-  if [[ ( "$ACTION" == "wings" || "$ACTION" == "all" ) && ! -s "$WINGS_CONFIG_DIR/config.yml" ]]; then
+  if [[ "$WINGS_INSTALL_CONFIRMED" == 1 && ! -s "$WINGS_CONFIG_DIR/config.yml" ]]; then
     warn "Installation finished with Wings node configuration pending. Enable and start wings.service after running wings configure."
+  elif [[ "$ACTION" == "all" && "$WINGS_INSTALL_CONFIRMED" == 0 ]]; then
+    log "Panel installation completed successfully; Wings installation was skipped."
   else
     log "Installation completed successfully."
   fi
@@ -1581,7 +1663,7 @@ main() {
       if [[ -n "$PANEL_ADMIN_PASSWORD" ]]; then printf 'Initial administrator password: %s\n' "$PANEL_ADMIN_PASSWORD"; fi
     fi
   fi
-  if [[ "$ACTION" == "wings" || "$ACTION" == "all" ]]; then
+  if [[ "$WINGS_INSTALL_CONFIRMED" == 1 ]]; then
     printf 'Wings binary: %s\nWings configuration: %s/config.yml\n' "$WINGS_BIN" "$WINGS_CONFIG_DIR"
   fi
 }
