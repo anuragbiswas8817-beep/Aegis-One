@@ -3,6 +3,8 @@ import { cn, Form } from '@/sdk';
 import { AuthBrandContext } from './brand';
 import AegisOneMark from './AegisOneMark';
 
+const copyrightYear = new Date().getFullYear();
+
 interface Props {
     title: string;
     submit: () => void;
@@ -34,7 +36,7 @@ export default function AuthCard({ title, submit, className, children }: Props) 
                 </div>
             </Form>
             <p className='text-center text-muted-foreground text-xs mt-4'>
-                &copy; 2015 - <span suppressHydrationWarning>{new Date().getFullYear()}</span>
+                &copy; 2015 - <span suppressHydrationWarning>{copyrightYear}</span>
                 &nbsp;
                 <a
                     rel='noopener nofollow noreferrer'

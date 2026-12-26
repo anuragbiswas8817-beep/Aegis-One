@@ -34,6 +34,8 @@ export default function DialogTrigger({ children, trigger }: DialogTriggerProps)
 
     useLayoutEffect(() => {
         if (instance.generation > 0) {
+            // Open only after the fresh generation has committed its closed state.
+            // oxlint-disable-next-line react/set-state-in-effect
             setInstance((current) => (current.open ? current : { ...current, open: true }));
         }
     }, [instance.generation]);

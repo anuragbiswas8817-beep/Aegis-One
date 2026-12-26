@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
+import { useCallback, useMemo, type ComponentProps, type ReactElement, type ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
     getCoreRowModel,
@@ -84,12 +84,8 @@ function columnDefinition<TRow>(column: TableColumn<TRow>, renderers: ColumnRend
 }
 
 function useColumnRenderers<TRow>(columns: readonly TableColumn<TRow>[]): ColumnRenderers<TRow> {
-    const latest = useRef(columns);
-
-    latest.current = columns;
-
-    const [renderers] = useState<ColumnRenderers<TRow>>(() => {
-        const find = (id: string) => latest.current.find((column) => column.id === id);
+    return useMemo<ColumnRenderers<TRow>>(() => {
+        const find = (id: string) => columns.find((column) => column.id === id);
 
         return {
             cell: ({ row, column }) => find(column.id)?.cell(row.original),
@@ -98,9 +94,7 @@ function useColumnRenderers<TRow>(columns: readonly TableColumn<TRow>[]): Column
                 <DataTableColumnHeader column={column} title={String(find(column.id)?.label)} />
             ),
         };
-    });
-
-    return renderers;
+    }, [columns]);
 }
 
 export function Table<TRow>({ rows, columns, keyOf, pagination, ...props }: TableProps<TRow>): ReactElement {

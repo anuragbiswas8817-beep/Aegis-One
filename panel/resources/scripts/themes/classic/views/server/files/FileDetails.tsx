@@ -7,6 +7,8 @@ const icons = { file: FileText, directory: Folder, archive: FileArchive, symlink
 const HOUR = 60 * 60 * 1000;
 
 export default function FileDetails({ className, model }: ViewProps<'server.files.details'>) {
+    // Relative timestamps intentionally use the current clock whenever this view renders.
+    // oxlint-disable-next-line react/purity
     const hours = Math.trunc((Date.parse(model.modifiedAt) - Date.now()) / HOUR);
 
     return (

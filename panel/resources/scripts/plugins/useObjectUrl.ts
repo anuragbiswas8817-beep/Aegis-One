@@ -6,6 +6,8 @@ export function useObjectUrl(file: File | null): string | null {
 
     useEffect(() => {
         if (!file) {
+            // The effect owns the external object-URL lifecycle and clears stale state.
+            // oxlint-disable-next-line react/set-state-in-effect
             setUrl(null);
 
             return;

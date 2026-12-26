@@ -1314,7 +1314,9 @@ copy_panel_source() {
     fi
   fi
   if is_true "$AEGISONE_FORCE_INSTALL" && [[ -e "$destination" ]]; then
-    remove_tree "$destination"
+    # Delete the path the administrator supplied. The canonical destination is
+    # only for containment checks; resolving it here could delete a symlink target.
+    remove_tree "$PANEL_PATH"
   fi
 
   PANEL_PATH="$destination"
@@ -2030,16 +2032,64 @@ configure_wings_node() {
   fi
 }
 
+start_wings_direct() {
+  if [[ ! -x "$WINGS_BIN" ]]; then
+    warn "The Wings binary is unavailable at $WINGS_BIN."
+    return 1
+  fi
+  if [[ ! -s "$WINGS_CONFIG_DIR/config.yml" ]]; then
+    warn "Wings has no node configuration; cannot start it directly."
+    return 1
+  fi
+  if ! command -v nohup >/dev/null 2>&1; then
+    warn "The nohup command is unavailable for the direct Wings fallback."
+    return 1
+  fi
+  if ! mkdir -p -- "$WINGS_TMP_DIR"; then
+    warn "Could not create the Wings fallback log directory."
+    return 1
+  fi
+
+  local log_file="$WINGS_TMP_DIR/wings-direct.log"
+  local pid=""
+  if [[ "$EUID" -eq 0 ]]; then
+    nohup "$WINGS_BIN" --config "$WINGS_CONFIG_DIR/config.yml" >>"$log_file" 2>&1 &
+    pid=$!
+  elif command -v sudo >/dev/null 2>&1; then
+    nohup sudo "$WINGS_BIN" --config "$WINGS_CONFIG_DIR/config.yml" >>"$log_file" 2>&1 &
+    pid=$!
+  else
+    warn "Cannot run 'sudo wings' because sudo is unavailable."
+    return 1
+  fi
+
+  # Wings runs in the foreground, so keep it alive after the installer exits.
+  sleep 2
+  if kill -0 "$pid" 2>/dev/null; then
+    log "Wings started directly with PID $pid; logs: $log_file"
+    return 0
+  fi
+  warn "The direct Wings startup failed; see $log_file."
+  return 1
+}
+
 restart_wings_service() {
   if [[ ! -s "$WINGS_CONFIG_DIR/config.yml" ]]; then
     warn "Wings has no node configuration; skipping the service restart."
     return 0
   fi
-  if command -v systemctl >/dev/null 2>&1 && systemctl restart wings; then
-    return 0
+  if command -v systemctl >/dev/null 2>&1; then
+    if systemctl restart wings; then
+      return 0
+    fi
+    if systemctl start wings; then
+      return 0
+    fi
   fi
-  warn "systemctl could not restart wings; trying 'sudo service wings start'."
-  if start_with_service wings; then
+  # Launch the configured binary directly, equivalent to `sudo wings`;
+  # do not use the service wrapper as the Wings fallback.
+  warn "systemctl could not restart or start wings; trying 'sudo wings'."
+  if start_wings_direct; then
     return 0
   fi
   warn "Wings could not be started or restarted."
@@ -2070,10 +2120,10 @@ install_wings() {
     if ! is_true "$AEGISONE_SKIP_SERVICES"; then
       if command -v systemctl >/dev/null 2>&1; then
         if ! service_enable wings; then
-          die "Could not enable wings.service."
+          warn "Could not enable wings.service; trying the Wings startup fallback."
         fi
       else
-        warn "systemctl is unavailable; trying the Wings service fallback."
+        warn "systemctl is unavailable; trying the direct Wings fallback."
       fi
       if ! restart_wings_service; then
         die "Wings could not be started or restarted."
@@ -2621,18 +2671,25 @@ run_update() {
 
 remove_tree() {
   local path="$1"
-  local canonical=""
-  [[ -n "$path" && "$path" == /* ]] || die "Refusing to remove a non-absolute or empty path."
-  if command -v realpath >/dev/null 2>&1; then
-    canonical="$(realpath -m -- "$path")"
-  else
-    canonical="$path"
-  fi
-  [[ -n "$canonical" && "$canonical" != "/" && "$canonical" != "//" && "$canonical" != "." ]] || die "Refusing to remove an unsafe path."
-  case "$canonical" in
-    */../*|*/..|*/./*|*/.) die "Refusing to remove a path containing traversal components." ;;
-  esac
-  rm -rf -- "$canonical"
+  local remainder=""
+  local current=""
+  local component=""
+  local -a components=()
+  [[ -n "$path" && "$path" == /* && "$path" != "/" ]] || die "Refusing to remove a non-absolute or empty path."
+  [[ "$path" != *$'\n'* && "$path" != *$'\r'* ]] || die "Refusing to remove a path containing a newline."
+
+  # Check every component before removing anything. Canonicalizing a symlink and
+  # then deleting the result would erase the symlink's target instead of the link.
+  remainder="${path#/}"
+  IFS='/' read -r -a components <<< "$remainder"
+  for component in "${components[@]}"; do
+    [[ -n "$component" && "$component" != "." && "$component" != ".." ]] || \
+      die "Refusing to remove a path containing traversal or empty components."
+    current+="/$component"
+    [[ ! -L "$current" ]] || die "Refusing to remove a path containing a symbolic link: $current"
+  done
+
+  rm -rf -- "$path"
 }
 
 uninstall_aegisone() {

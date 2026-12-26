@@ -1,5 +1,7 @@
 import { replaceable, useSkin } from '@/themes/skins';
 
+const copyrightYear = new Date().getFullYear();
+
 export interface PageFooterProps {
     className?: string;
 }
@@ -14,7 +16,7 @@ function CorePageFooter({ className }: PageFooterProps) {
                 <a rel='noopener nofollow noreferrer' href='https://aegisone.io' target='_blank' {...ui('link')}>
                     AegisOne&reg;
                 </a>
-                &nbsp;&copy; 2015 - <span suppressHydrationWarning>{new Date().getFullYear()}</span>
+                &nbsp;&copy; 2015 - <span suppressHydrationWarning>{copyrightYear}</span>
             </p>
         </div>
     );
