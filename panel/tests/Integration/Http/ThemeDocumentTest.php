@@ -54,24 +54,24 @@ function installTheme(string $id, array $theme = []): void
     })->call(aegisoneTestCase());
 }
 
-function bundledArix(bool $published = true): void
+function bundledTheme(bool $published = true): void
 {
     (function () use ($published): void {
-        $directory = $this->baseDirectory.'/bundled/arix';
+        $directory = $this->baseDirectory.'/bundled/test-theme';
         File::ensureDirectoryExists($directory);
         File::put($directory.'/extension.json', json_encode([
-            'id' => 'arix', 'type' => 'theme', 'name' => 'Arix Theme', 'version' => '1.0.0',
+            'id' => 'test-theme', 'type' => 'theme', 'name' => 'Test Theme', 'version' => '1.0.0',
             'ui' => ['entry' => 'dist/client.js'],
             'theme' => ['stylesheet' => 'dist/theme.css', 'schemes' => ['dark', 'light']],
         ]));
         if ($published) {
-            File::ensureDirectoryExists($this->baseDirectory.'/assets/arix');
-            File::put($this->baseDirectory.'/assets/arix/client.js', 'export default {};');
-            File::put($this->baseDirectory.'/assets/arix/theme.css', ':root{}');
+            File::ensureDirectoryExists($this->baseDirectory.'/assets/test-theme');
+            File::put($this->baseDirectory.'/assets/test-theme/client.js', 'export default {};');
+            File::put($this->baseDirectory.'/assets/test-theme/theme.css', ':root{}');
         }
         config(['extensions.bundled' => [$directory]]);
         $this->app->make(ExtensionRepository::class)->flushDiscovery();
-        $this->app->make(ThemeRepository::class)->setActive('arix');
+        $this->app->make(ThemeRepository::class)->setActive('test-theme');
     })->call(aegisoneTestCase());
 }
 
@@ -143,19 +143,19 @@ test('the active theme renders its settings, stylesheet and entry before any scr
 });
 
 test('a bundled theme uses its published frontend files', function (): void {
-    bundledArix();
+    bundledTheme();
 
     $response = $this->get('/auth/login')->assertOk()
-        ->assertSee('data-theme="arix"', false)
-        ->assertSee('href="/assets/extensions/arix/theme.css?v=100"', false);
+        ->assertSee('data-theme="test-theme"', false)
+        ->assertSee('href="/assets/extensions/test-theme/theme.css?v=100"', false);
 
     expect(themePayload($response)['chain'])->toBe([[
-        'id' => 'arix', 'version' => '1.0.0', 'entry' => '/assets/extensions/arix/client.js?v=100', 'development' => null,
+        'id' => 'test-theme', 'version' => '1.0.0', 'entry' => '/assets/extensions/test-theme/client.js?v=100', 'development' => null,
     ]]);
 });
 
 test('a bundled theme without its frontend build safely renders classic', function (): void {
-    bundledArix(published: false);
+    bundledTheme(published: false);
 
     $this->get('/auth/login')->assertOk()
         ->assertSee('data-theme="classic"', false)
