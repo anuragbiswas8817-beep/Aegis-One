@@ -124,6 +124,12 @@ func TestOriginAllowed(t *testing.T) {
 			want:          false,
 		},
 		{
+			name:          "request origin cannot contain a fragment",
+			requestOrigin: "https://panel.example.com#",
+			panelLocation: "https://panel.example.com",
+			want:          false,
+		},
+		{
 			name:          "malformed configured port",
 			requestOrigin: "https://panel.example.com",
 			panelLocation: "https://panel.example.com:",

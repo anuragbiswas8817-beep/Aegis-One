@@ -26,7 +26,7 @@ func parseOrigin(value string, allowPath bool) (origin, bool) {
 	u, err := url.Parse(value)
 	if err != nil || u.Scheme == "" || u.Host == "" || u.Hostname() == "" ||
 		u.User != nil || u.Opaque != "" || u.RawQuery != "" || u.ForceQuery || u.Fragment != "" ||
-		strings.HasSuffix(u.Host, ":") {
+		strings.Contains(value, "#") || strings.HasSuffix(u.Host, ":") {
 		return origin{}, false
 	}
 	if !allowPath && u.Path != "" && u.Path != "/" {
