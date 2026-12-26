@@ -1457,12 +1457,18 @@ start_php_fpm() {
   case "$OS_ID" in
     ubuntu|debian)
       if ! service_start "php$version-fpm" php-fpm; then
-        die "PHP-FPM service could not be found or started."
+        warn "PHP-FPM service startup failed; trying 'sudo service php$version-fpm start'."
+        if ! start_with_service "php$version-fpm" php-fpm; then
+          die "PHP-FPM service could not be found or started."
+        fi
       fi
       ;;
     *)
       if ! service_start php-fpm; then
-        die "PHP-FPM service could not be found or started."
+        warn "PHP-FPM service startup failed; trying 'sudo service php-fpm start'."
+        if ! start_with_service php-fpm; then
+          die "PHP-FPM service could not be found or started."
+        fi
       fi
       ;;
   esac
