@@ -95,6 +95,37 @@ WINGS_PANEL_URL="${WINGS_PANEL_URL:-}"
 WINGS_API_TOKEN="${WINGS_API_TOKEN:-${WINGS_PANEL_TOKEN:-${WINGS_TOKEN:-}}}"
 WINGS_NODE_ID="${WINGS_NODE_ID:-}"
 WINGS_OVERRIDE_CONFIG="${WINGS_OVERRIDE_CONFIG:-false}"
+WINGS_CONFIG_PREPARED=0
+
+LOCAL_LOCATION_SHORT="${LOCAL_LOCATION_SHORT:-local}"
+LOCAL_LOCATION_LONG="${LOCAL_LOCATION_LONG:-Local}"
+LOCAL_LOCATION_ID="${LOCAL_LOCATION_ID:-}"
+LOCAL_NODE_NAME="${LOCAL_NODE_NAME:-local}"
+LOCAL_NODE_DESCRIPTION="${LOCAL_NODE_DESCRIPTION:-Local node}"
+LOCAL_NODE_FQDN="${LOCAL_NODE_FQDN:-127.0.0.1}"
+LOCAL_NODE_SCHEME="${LOCAL_NODE_SCHEME:-http}"
+LOCAL_NODE_MEMORY="${LOCAL_NODE_MEMORY:-1024}"
+LOCAL_NODE_DISK="${LOCAL_NODE_DISK:-10240}"
+LOCAL_NODE_UPLOAD_SIZE="${LOCAL_NODE_UPLOAD_SIZE:-100}"
+LOCAL_NODE_PORT="${LOCAL_NODE_PORT:-8080}"
+LOCAL_NODE_SFTP_PORT="${LOCAL_NODE_SFTP_PORT:-2022}"
+LOCAL_NODE_BASE="${LOCAL_NODE_BASE:-$WINGS_DATA_DIR/volumes}"
+LOCAL_NODE_HEALTH_HOST="${LOCAL_NODE_HEALTH_HOST:-127.0.0.1}"
+LOCAL_NODE_ALLOW_INSECURE="${LOCAL_NODE_ALLOW_INSECURE:-0}"
+LOCAL_NODE_ID=""
+LOCAL_NODE_TOKEN=""
+
+AEGISONE_UPDATE_PANEL="${AEGISONE_UPDATE_PANEL:-1}"
+AEGISONE_UPDATE_WINGS="${AEGISONE_UPDATE_WINGS:-1}"
+AEGISONE_UPDATE_PANEL_RELEASE="${AEGISONE_UPDATE_PANEL_RELEASE:-}"
+AEGISONE_UPDATE_WINGS_RELEASE="${AEGISONE_UPDATE_WINGS_RELEASE:-}"
+AEGISONE_UPDATE_ALLOW_DEV="${AEGISONE_UPDATE_ALLOW_DEV:-1}"
+AEGISONE_RELEASES_URL="${AEGISONE_RELEASES_URL:-https://cdn.aegisone.io/releases/latest.json}"
+AEGISONE_PANEL_RELEASE_BASE="${AEGISONE_PANEL_RELEASE_BASE:-https://github.com/aegisone/panel/releases/download}"
+AEGISONE_WINGS_RELEASE_BASE="${AEGISONE_WINGS_RELEASE_BASE:-https://github.com/aegisone/wings/releases/download}"
+RELEASE_PANEL_VERSION=""
+RELEASE_WINGS_VERSION=""
+UPDATE_WINGS_CANDIDATE=""
 
 log() {
   printf '[aegisone] %s\n' "$*"
@@ -124,12 +155,16 @@ Usage:
   sudo bash installer.sh panel
   sudo bash installer.sh wings
   sudo bash installer.sh all
+  sudo bash installer.sh local-node
+  sudo bash installer.sh update
   bash installer.sh clone-only [/path/to/checkout]
   sudo bash installer.sh uninstall --yes
 
-Actions may also be selected with --panel, --wings, --all, --clone-only,
-or --uninstall. With no action, an interactive menu is shown on a terminal.
-Combined interactive installs ask for confirmation after Panel and before Wings.
+Actions may also be selected with --panel, --wings, --all, --local-node,
+--update, --clone-only, or --uninstall. With no action, an interactive menu is
+shown on a terminal. Combined interactive installs ask for confirmation after
+Panel and before Wings. local-node requires an existing Panel; update checks
+official Panel and Wings releases.
 
 Important environment variables:
   AEGISONE_REPOSITORY  Git repository URL (default: the Aegis-One repository)
@@ -153,7 +188,29 @@ Panel settings:
 
 Wings settings (all three enable automatic node configuration):
   WINGS_PANEL_URL, WINGS_API_TOKEN, WINGS_NODE_ID
+  WINGS_OVERRIDE_CONFIG=1  Replace an existing config after verifying its node
   AEGISONE_ALLOW_UNCONFIGURED_WINGS=1  Install Wings without node credentials
+
+Local node settings (defaults: local location/node, 127.0.0.1, HTTP,
+1024 MB memory, 10240 MB disk, ports 8080/2022):
+  LOCAL_LOCATION_SHORT, LOCAL_LOCATION_LONG, LOCAL_LOCATION_ID
+  LOCAL_NODE_NAME, LOCAL_NODE_DESCRIPTION, LOCAL_NODE_FQDN, LOCAL_NODE_SCHEME
+  LOCAL_NODE_MEMORY, LOCAL_NODE_DISK, LOCAL_NODE_UPLOAD_SIZE, LOCAL_NODE_BASE
+  LOCAL_NODE_PORT, LOCAL_NODE_SFTP_PORT, LOCAL_NODE_HEALTH_HOST
+  LOCAL_NODE_ALLOW_INSECURE=1  Allow HTTPS health checks with a self-signed cert
+
+Updater settings:
+  AEGISONE_UPDATE_PANEL=1, AEGISONE_UPDATE_WINGS=1
+  AEGISONE_UPDATE_PANEL_RELEASE, AEGISONE_UPDATE_WINGS_RELEASE
+  AEGISONE_UPDATE_ALLOW_DEV=0  Skip automatic updates of canary/development builds
+  AEGISONE_UPDATE_PANEL_SHA256, AEGISONE_UPDATE_WINGS_SHA256
+                             Optional SHA-256 checks for release artifacts
+  AEGISONE_RELEASES_URL  Official release manifest (override for mirrors/tests)
+
+Updater flags:
+  --panel-only, --wings-only
+  --panel-release=VERSION, --wings-release=VERSION
+  --releases-url=URL
 
 Paths can be overridden with AEGISONE_PANEL_PATH, AEGISONE_WINGS_CONFIG_DIR,
 AEGISONE_WINGS_BIN, AEGISONE_SYSTEMD_DIR, AEGISONE_NGINX_CONFIG,
@@ -169,13 +226,41 @@ select_action() {
 parse_args() {
   while (($#)); do
     case "$1" in
-      panel|wings|all|uninstall|clone-only)
+      panel|wings|all|uninstall|clone-only|local-node|update)
         select_action "$1"
         shift
         ;;
       --panel) select_action panel; shift ;;
       --wings) select_action wings; shift ;;
       --all) select_action all; shift ;;
+      --local-node) select_action local-node; shift ;;
+      --update|--update-all) select_action update; shift ;;
+      --panel-only) AEGISONE_UPDATE_PANEL=1; AEGISONE_UPDATE_WINGS=0; shift ;;
+      --wings-only) AEGISONE_UPDATE_PANEL=0; AEGISONE_UPDATE_WINGS=1; shift ;;
+      --panel-release)
+        (($# >= 2)) || die "--panel-release requires a version."
+        [[ -n "$2" ]] || die "--panel-release requires a version."
+        AEGISONE_UPDATE_PANEL_RELEASE="$2"; shift 2 ;;
+      --panel-release=*)
+        AEGISONE_UPDATE_PANEL_RELEASE="${1#*=}"
+        [[ -n "$AEGISONE_UPDATE_PANEL_RELEASE" ]] || die "--panel-release requires a version."
+        shift ;;
+      --wings-release)
+        (($# >= 2)) || die "--wings-release requires a version."
+        [[ -n "$2" ]] || die "--wings-release requires a version."
+        AEGISONE_UPDATE_WINGS_RELEASE="$2"; shift 2 ;;
+      --wings-release=*)
+        AEGISONE_UPDATE_WINGS_RELEASE="${1#*=}"
+        [[ -n "$AEGISONE_UPDATE_WINGS_RELEASE" ]] || die "--wings-release requires a version."
+        shift ;;
+      --releases-url)
+        (($# >= 2)) || die "--releases-url requires a URL."
+        [[ -n "$2" ]] || die "--releases-url requires a URL."
+        AEGISONE_RELEASES_URL="$2"; shift 2 ;;
+      --releases-url=*)
+        AEGISONE_RELEASES_URL="${1#*=}"
+        [[ -n "$AEGISONE_RELEASES_URL" ]] || die "--releases-url requires a URL."
+        shift ;;
       --uninstall) select_action uninstall; shift ;;
       --clone-only) select_action clone-only; shift ;;
       --dry-run) AEGISONE_DRY_RUN=1; shift ;;
@@ -221,7 +306,7 @@ parse_args() {
     if is_true "$AEGISONE_DRY_RUN"; then
       ACTION="all"
     elif [[ -t 0 && -t 1 ]]; then
-      printf 'Select an installation action:\n  1) Panel\n  2) Wings\n  3) Panel and Wings\n  4) Clone only\n  5) Uninstall Panel & Wings\n'
+      printf 'Select an installation action:\n  1) Panel\n  2) Wings\n  3) Panel and Wings\n  4) Clone only\n  5) Uninstall Panel & Wings\n  6) Initialize local node\n  7) Panel and Wings Updater\n'
       read -r -p 'Action [1]: ' ACTION
       ACTION="${ACTION:-1}"
       case "$ACTION" in
@@ -230,6 +315,8 @@ parse_args() {
         3|all) ACTION="all" ;;
         4|clone-only) ACTION="clone-only" ;;
         5|uninstall) ACTION="uninstall" ;;
+        6|local-node) ACTION="local-node" ;;
+        7|update|update-all) ACTION="update" ;;
         *) die "Invalid menu selection: $ACTION" ;;
       esac
     else
@@ -239,7 +326,7 @@ parse_args() {
   fi
 
   case "$ACTION" in
-    panel|wings|all|uninstall|clone-only) ;;
+    panel|wings|all|uninstall|clone-only|local-node|update) ;;
     *) die "Unknown action: $ACTION" ;;
   esac
 }
@@ -888,7 +975,10 @@ prepare_wings_dependencies() {
 
 service_start() {
   is_true "$AEGISONE_SKIP_SERVICES" && return 0
-  require_command systemctl
+  if ! command -v systemctl >/dev/null 2>&1; then
+    warn "The systemctl command is unavailable."
+    return 1
+  fi
   local unit=""
   local candidate=""
   local units=""
@@ -932,6 +1022,31 @@ start_with_service() {
     fi
   done
   return 1
+}
+
+service_status() {
+  local name="$1"
+  if ! command -v service >/dev/null 2>&1; then
+    return 1
+  fi
+  if [[ "$EUID" -eq 0 ]]; then
+    service "$name" status
+  elif command -v sudo >/dev/null 2>&1; then
+    sudo service "$name" status
+  else
+    return 1
+  fi
+}
+
+restart_nginx() {
+  if command -v systemctl >/dev/null 2>&1 && systemctl restart nginx; then
+    return 0
+  fi
+  warn "systemctl could not restart nginx; trying 'sudo service nginx start'."
+  if ! start_with_service nginx; then
+    die "nginx could not be found or started."
+  fi
+  return 0
 }
 
 start_mariadb_with_service() {
@@ -1238,6 +1353,302 @@ panel_artisan() {
   )
 }
 
+require_existing_panel() {
+  [[ -f "$PANEL_PATH/artisan" && -f "$PANEL_PATH/vendor/autoload.php" && -f "$PANEL_PATH/config/app.php" ]] || \
+    die "An installed Panel is required at $PANEL_PATH for this action."
+  find_php || die "PHP CLI was not found while accessing the existing Panel."
+  php_usable || die "PHP 8.3 or newer with the Panel extensions is required by the existing Panel."
+
+  if [[ -z "$PANEL_URL" && -f "$PANEL_PATH/.env" ]]; then
+    PANEL_URL="$(sed -n 's/^APP_URL=//p' "$PANEL_PATH/.env" | tail -n 1)"
+    PANEL_URL="$(printf '%s' "$PANEL_URL" | tr -d "\"'")"
+  fi
+  if [[ "$ACTION" == "local-node" ]]; then
+    [[ "$PANEL_URL" =~ ^https?://[^[:space:]]+$ ]] || \
+      die "Set PANEL_URL or APP_URL in $PANEL_PATH/.env before initializing a local node."
+  fi
+  WINGS_PANEL_URL="${WINGS_PANEL_URL:-$PANEL_URL}"
+}
+
+validate_local_node_settings() {
+  [[ "$LOCAL_LOCATION_SHORT" =~ ^[A-Za-z0-9_-]{1,60}$ ]] || \
+    die "LOCAL_LOCATION_SHORT may contain only letters, numbers, underscores, and hyphens."
+  [[ -n "$LOCAL_NODE_NAME" && "$LOCAL_NODE_NAME" != *$'\n'* && "$LOCAL_NODE_NAME" != *$'\r'* ]] || \
+    die "LOCAL_NODE_NAME cannot be empty or contain newlines."
+  [[ -n "$LOCAL_NODE_FQDN" && "$LOCAL_NODE_FQDN" != *[[:space:]]* && "$LOCAL_NODE_FQDN" != */* ]] || \
+    die "LOCAL_NODE_FQDN must be a hostname or IP address without whitespace or slashes."
+  [[ "$LOCAL_NODE_SCHEME" == "http" || "$LOCAL_NODE_SCHEME" == "https" ]] || \
+    die "LOCAL_NODE_SCHEME must be http or https."
+  [[ "$LOCAL_LOCATION_ID" == "" || "$LOCAL_LOCATION_ID" =~ ^[1-9][0-9]*$ ]] || \
+    die "LOCAL_LOCATION_ID must be a positive integer when supplied."
+  [[ "$LOCAL_NODE_MEMORY" =~ ^[1-9][0-9]*$ ]] || die "LOCAL_NODE_MEMORY must be a positive integer."
+  [[ "$LOCAL_NODE_DISK" =~ ^[1-9][0-9]*$ ]] || die "LOCAL_NODE_DISK must be a positive integer."
+  [[ "$LOCAL_NODE_UPLOAD_SIZE" =~ ^[1-9][0-9]*$ ]] || die "LOCAL_NODE_UPLOAD_SIZE must be a positive integer."
+  [[ "$LOCAL_NODE_PORT" =~ ^[0-9]+$ ]] && ((10#$LOCAL_NODE_PORT >= 1 && 10#$LOCAL_NODE_PORT <= 65535)) || \
+    die "LOCAL_NODE_PORT must be between 1 and 65535."
+  [[ "$LOCAL_NODE_SFTP_PORT" =~ ^[0-9]+$ ]] && ((10#$LOCAL_NODE_SFTP_PORT >= 1 && 10#$LOCAL_NODE_SFTP_PORT <= 65535)) || \
+    die "LOCAL_NODE_SFTP_PORT must be between 1 and 65535."
+  [[ "$LOCAL_NODE_PORT" != "$LOCAL_NODE_SFTP_PORT" ]] || die "The Wings API and SFTP ports must be different."
+  validate_install_path LOCAL_NODE_BASE "$LOCAL_NODE_BASE"
+}
+
+panel_yaml_value() {
+  local file="$1"
+  local key="$2"
+  "$PHP_BIN" -r '
+    require $argv[1] . "/vendor/autoload.php";
+    $value = Symfony\Component\Yaml\Yaml::parseFile($argv[2]);
+    foreach (explode(".", $argv[3]) as $segment) {
+      if (! is_array($value) || ! array_key_exists($segment, $value)) {
+        exit(1);
+      }
+      $value = $value[$segment];
+    }
+    if (is_bool($value)) {
+      echo $value ? "1" : "0";
+    } elseif (is_scalar($value)) {
+      echo (string) $value;
+    } else {
+      exit(1);
+    }
+  ' "$PANEL_PATH" "$file" "$key"
+}
+
+find_local_location_id() {
+  local script="$WORK_DIR/find-local-location.php"
+  cat > "$script" <<'PHP'
+<?php
+require $argv[1] . '/vendor/autoload.php';
+$app = require $argv[1] . '/bootstrap/app.php';
+$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+$location = AegisOne\Models\Location::query()->where('short', $argv[2])->first();
+if ($location !== null) {
+    echo $location->getKey();
+}
+PHP
+  "$PHP_BIN" "$script" "$PANEL_PATH" "$LOCAL_LOCATION_SHORT"
+}
+
+find_local_node() {
+  local list="$WORK_DIR/local-nodes.json"
+  if ! panel_artisan p:node:list --format=json --no-ansi > "$list"; then
+    die "Could not list Panel nodes while initializing the local node."
+  fi
+  if ! LOCAL_NODE_ID="$("$PHP_BIN" -r '
+    $nodes = json_decode(file_get_contents($argv[1]), true);
+    if (! is_array($nodes)) {
+      exit(1);
+    }
+    foreach ($nodes as $node) {
+      if (! is_array($node) || ($node["name"] ?? null) !== $argv[2]) {
+        continue;
+      }
+      if (($node["location"] ?? null) !== $argv[3]) {
+        fwrite(STDERR, "A node with this name exists in another location.\n");
+        exit(2);
+      }
+      if (isset($node["id"]) && ctype_digit((string) $node["id"])) {
+        echo $node["id"];
+        exit(0);
+      }
+    }
+  ' "$list" "$LOCAL_NODE_NAME" "$LOCAL_LOCATION_SHORT")"; then
+    die "Could not read the Panel node list or the local node name is already in use elsewhere."
+  fi
+}
+
+create_local_node() {
+  find_local_node
+  [[ -n "$LOCAL_NODE_ID" ]] && return 0
+
+  if [[ -z "$LOCAL_LOCATION_ID" ]]; then
+    local location_output=""
+    if ! location_output="$(panel_artisan p:location:make --no-interaction --no-ansi \
+      --short="$LOCAL_LOCATION_SHORT" --long="$LOCAL_LOCATION_LONG" 2>&1)"; then
+      # A previous interrupted run may have created the location but not the
+      # node. Reuse that location instead of asking for a duplicate short code.
+      if ! LOCAL_LOCATION_ID="$(find_local_location_id 2>/dev/null)" || \
+        [[ ! "$LOCAL_LOCATION_ID" =~ ^[1-9][0-9]*$ ]]; then
+        printf '%s\n' "$location_output" >&2
+        die "Could not create or find location '$LOCAL_LOCATION_SHORT'; set LOCAL_LOCATION_ID to its numeric ID."
+      fi
+    else
+      LOCAL_LOCATION_ID="$(sed -n 's/.*with an ID of \([0-9][0-9]*\)\..*/\1/p' <<<"$location_output" | head -n 1)"
+      if [[ ! "$LOCAL_LOCATION_ID" =~ ^[1-9][0-9]*$ ]]; then
+        LOCAL_LOCATION_ID="$(find_local_location_id 2>/dev/null)" || LOCAL_LOCATION_ID=""
+      fi
+      [[ "$LOCAL_LOCATION_ID" =~ ^[1-9][0-9]*$ ]] || \
+        die "Could not determine the ID of location '$LOCAL_LOCATION_SHORT'; set LOCAL_LOCATION_ID explicitly."
+    fi
+  fi
+
+  local node_output=""
+  if ! node_output="$(panel_artisan p:node:make --no-interaction --no-ansi \
+    --name="$LOCAL_NODE_NAME" --description="$LOCAL_NODE_DESCRIPTION" \
+    --locationId="$LOCAL_LOCATION_ID" --fqdn="$LOCAL_NODE_FQDN" \
+    --public=1 --scheme="$LOCAL_NODE_SCHEME" --proxy=0 --maintenance=0 \
+    --maxMemory="$LOCAL_NODE_MEMORY" --overallocateMemory=0 \
+    --maxDisk="$LOCAL_NODE_DISK" --overallocateDisk=0 \
+    --uploadSize="$LOCAL_NODE_UPLOAD_SIZE" \
+    --daemonListeningPort="$LOCAL_NODE_PORT" --daemonSFTPPort="$LOCAL_NODE_SFTP_PORT" \
+    --daemonBase="$LOCAL_NODE_BASE" 2>&1)"; then
+    printf '%s\n' "$node_output" >&2
+    die "Could not create the local node in location '$LOCAL_LOCATION_SHORT'."
+  fi
+  LOCAL_NODE_ID="$(sed -n 's/.*has an id of \([0-9][0-9]*\)\..*/\1/p' <<<"$node_output" | head -n 1)"
+  if [[ -z "$LOCAL_NODE_ID" ]]; then
+    find_local_node
+  fi
+  [[ "$LOCAL_NODE_ID" =~ ^[1-9][0-9]*$ ]] || \
+    die "Could not determine the new local node ID; rerun local-node to reuse it."
+}
+
+configure_local_node() {
+  local json="$WORK_DIR/local-node.json"
+  local yaml="$WORK_DIR/local-node.yml"
+  local converter="$WORK_DIR/convert-local-node.php"
+  install -m 600 /dev/null "$json"
+  if ! panel_artisan p:node:configuration "$LOCAL_NODE_ID" --format=json --no-ansi > "$json"; then
+    die "Could not obtain the configuration for local node $LOCAL_NODE_ID."
+  fi
+
+  cat > "$converter" <<'PHP'
+<?php
+require $argv[1] . '/vendor/autoload.php';
+$data = json_decode(file_get_contents($argv[2]), true, flags: JSON_THROW_ON_ERROR);
+if (! is_array($data) || empty($data['uuid']) || empty($data['token']) || empty($data['remote']) ||
+    ! isset($data['api'], $data['system'])) {
+    fwrite(STDERR, "The Panel returned an incomplete node configuration.\n");
+    exit(1);
+}
+echo Symfony\Component\Yaml\Yaml::dump(
+    $data,
+    4,
+    2,
+    Symfony\Component\Yaml\Yaml::DUMP_EMPTY_ARRAY_AS_SEQUENCE
+);
+PHP
+  install -m 600 /dev/null "$yaml"
+  if ! "$PHP_BIN" "$converter" "$PANEL_PATH" "$json" > "$yaml"; then
+    die "Could not convert the local node configuration for Wings."
+  fi
+
+  local new_uuid=""
+  new_uuid="$(panel_yaml_value "$yaml" uuid)" || die "The generated Wings configuration has no node UUID."
+  local generated_token="" generated_remote="" generated_port="" generated_ssl="0"
+  generated_token="$(panel_yaml_value "$yaml" token)" || die "The generated Wings configuration has no token."
+  generated_remote="$(panel_yaml_value "$yaml" remote)" || die "The generated Wings configuration has no Panel remote URL."
+  generated_port="$(panel_yaml_value "$yaml" api.port)" || die "The generated Wings configuration has no API port."
+  generated_ssl="$(panel_yaml_value "$yaml" api.ssl.enabled 2>/dev/null)" || generated_ssl="0"
+  local config_file="$yaml"
+  if [[ -s "$WINGS_CONFIG_DIR/config.yml" ]] && ! is_true "$WINGS_OVERRIDE_CONFIG"; then
+    [[ ! -L "$WINGS_CONFIG_DIR/config.yml" ]] || \
+      die "Refusing to overwrite a symbolic-link Wings configuration: $WINGS_CONFIG_DIR/config.yml"
+    local existing_uuid="" existing_token="" existing_remote="" existing_port="" existing_ssl="0"
+    existing_uuid="$(panel_yaml_value "$WINGS_CONFIG_DIR/config.yml" uuid 2>/dev/null)" || existing_uuid=""
+    if [[ -z "$existing_uuid" || "$existing_uuid" != "$new_uuid" ]]; then
+      die "The existing Wings configuration belongs to a different node. Set WINGS_OVERRIDE_CONFIG=1 only after confirming the node."
+    fi
+    existing_token="$(panel_yaml_value "$WINGS_CONFIG_DIR/config.yml" token 2>/dev/null)" || existing_token=""
+    existing_remote="$(panel_yaml_value "$WINGS_CONFIG_DIR/config.yml" remote 2>/dev/null)" || existing_remote=""
+    existing_port="$(panel_yaml_value "$WINGS_CONFIG_DIR/config.yml" api.port 2>/dev/null)" || existing_port=""
+    existing_ssl="$(panel_yaml_value "$WINGS_CONFIG_DIR/config.yml" api.ssl.enabled 2>/dev/null)" || existing_ssl="0"
+    if [[ "$existing_token" != "$generated_token" || "${existing_remote%/}" != "${generated_remote%/}" || \
+      "$existing_port" != "$generated_port" || "$existing_ssl" != "$generated_ssl" ]]; then
+      die "The existing Wings configuration has stale credentials or connection settings. Set WINGS_OVERRIDE_CONFIG=1 only after confirming the node."
+    fi
+    # Preserve custom settings only when the Panel and Wings configuration
+    # critical values already match. Health-check credentials come from this file.
+    config_file="$WINGS_CONFIG_DIR/config.yml"
+    log "Keeping the existing configuration for local node $LOCAL_NODE_ID."
+  else
+    mkdir -p -- "$WINGS_CONFIG_DIR"
+    [[ ! -L "$WINGS_CONFIG_DIR/config.yml" ]] || \
+      die "Refusing to overwrite a symbolic-link Wings configuration: $WINGS_CONFIG_DIR/config.yml"
+    if [[ -s "$WINGS_CONFIG_DIR/config.yml" ]]; then
+      cp -p -- "$WINGS_CONFIG_DIR/config.yml" "$WORK_DIR/config.previous" || \
+        die "Could not back up the existing Wings configuration."
+    fi
+    local staged="$WINGS_CONFIG_DIR/.config.yml.$$"
+    [[ ! -L "$staged" ]] || die "Refusing to write through a symbolic link: $staged"
+    install -m 600 "$yaml" "$staged"
+    mv -f -- "$staged" "$WINGS_CONFIG_DIR/config.yml"
+  fi
+
+  local configured_remote=""
+  configured_remote="$(panel_yaml_value "$config_file" remote)" || \
+    die "The local node configuration has no Panel remote URL."
+  [[ "$configured_remote" =~ ^https?://[^[:space:]]+$ ]] || \
+    die "The local node configuration contains an invalid Panel remote URL."
+  PANEL_URL="${configured_remote%/}"
+
+  LOCAL_NODE_TOKEN="$(panel_yaml_value "$config_file" token)" || \
+    die "Could not read the local node authentication token from $config_file."
+  [[ -n "$LOCAL_NODE_TOKEN" ]] || die "The local node configuration did not contain an authentication token."
+
+  local configured_port="" ssl_enabled="0"
+  configured_port="$(panel_yaml_value "$config_file" api.port)" || \
+    die "The local node configuration has no API port."
+  ssl_enabled="$(panel_yaml_value "$config_file" api.ssl.enabled 2>/dev/null)" || ssl_enabled="0"
+  [[ "$configured_port" =~ ^[0-9]+$ ]] || die "The local node configuration has an invalid API port."
+  LOCAL_NODE_PORT="$configured_port"
+  if [[ "$ssl_enabled" == "1" ]]; then LOCAL_NODE_SCHEME="https"; else LOCAL_NODE_SCHEME="http"; fi
+
+  WINGS_NODE_ID="$LOCAL_NODE_ID"
+  WINGS_PANEL_URL="$PANEL_URL"
+  WINGS_CONFIG_PREPARED=1
+}
+
+check_local_node_online() {
+  if is_true "$AEGISONE_SKIP_SERVICES"; then
+    log "Skipping the local node online check because services were skipped."
+    return 0
+  fi
+  if is_true "$AEGISONE_SKIP_HEALTH_CHECK"; then
+    warn "Skipping the local node online check because AEGISONE_SKIP_HEALTH_CHECK=1."
+    return 0
+  fi
+  require_command curl
+  [[ -n "$LOCAL_NODE_TOKEN" && "$LOCAL_NODE_ID" =~ ^[1-9][0-9]*$ ]] || \
+    die "The local node configuration is incomplete."
+
+  local health_url="$LOCAL_NODE_SCHEME://$LOCAL_NODE_HEALTH_HOST:$LOCAL_NODE_PORT/api/system"
+  local curl_args=(-fsS --connect-timeout 2 --max-time 5 -o /dev/null -w '%{http_code}')
+  if is_true "$LOCAL_NODE_ALLOW_INSECURE"; then
+    curl_args+=(-k)
+  fi
+  local attempt="" response_code=""
+  for attempt in {1..30}; do
+    if response_code="$(curl "${curl_args[@]}" -H "Authorization: Bearer $LOCAL_NODE_TOKEN" "$health_url" 2>/dev/null)" && \
+      [[ "$response_code" == "200" ]]; then
+      log "Local node $LOCAL_NODE_ID is online at $health_url"
+      return 0
+    fi
+    sleep 1
+  done
+  die "Local node $LOCAL_NODE_ID did not become online at $health_url. Check wings.service, Docker, and the Wings logs."
+}
+
+run_local_node() {
+  validate_install_paths
+  require_existing_panel
+  validate_local_node_settings
+  make_work_dir
+  prepare_source
+  create_local_node
+  configure_local_node
+
+  WINGS_INSTALL_CONFIRMED=1
+  install_wings
+  check_local_node_online
+
+  printf 'Local location: %s\nLocal node ID: %s\nWings configuration: %s/config.yml\n' \
+    "$LOCAL_LOCATION_SHORT" "$LOCAL_NODE_ID" "$WINGS_CONFIG_DIR"
+  if is_true "$AEGISONE_SKIP_SERVICES"; then
+    log "Local node configuration is complete; start Wings after enabling services."
+  fi
+}
+
 configure_panel() {
   if is_true "$AEGISONE_SKIP_ARTISAN"; then
     warn "Artisan configuration and migrations were skipped; complete them manually before using the Panel."
@@ -1398,9 +1809,9 @@ NGINX
       require_command certbot
       certbot --nginx --non-interactive --agree-tos --redirect --no-eff-email \
         --email "$PANEL_ADMIN_EMAIL" -d "$FQDN"
-      systemctl restart nginx
+      restart_nginx
     else
-      systemctl restart nginx
+      restart_nginx
     fi
   fi
 }
@@ -1487,13 +1898,24 @@ health_check_panel() {
   require_command curl
   local health_url="${AEGISONE_HEALTH_URL:-${PANEL_URL%/}/auth/login}"
   log "Checking the Panel login endpoint at $health_url"
+
+  if ! service_status nginx >/dev/null 2>&1; then
+    warn "nginx is not running; trying 'sudo service nginx start'."
+    start_with_service nginx || true
+  fi
+
   local attempt=""
   for attempt in {1..30}; do
     if curl -fsSL --connect-timeout 5 --max-time 15 "$health_url" >/dev/null 2>&1; then
+      printf 'SUCCESS: Aegis-One login page is responding.\n'
       return 0
     fi
     sleep 1
   done
+
+  printf 'ERROR: Aegis-One login page is not responding.\n' >&2
+  nginx -t || true
+  service_status nginx || true
   die "The Panel did not answer on /auth/login at $health_url. Check nginx and PHP-FPM logs."
 }
 
@@ -1583,23 +2005,482 @@ configure_wings_node() {
   fi
 }
 
+restart_wings_service() {
+  if [[ ! -s "$WINGS_CONFIG_DIR/config.yml" ]]; then
+    warn "Wings has no node configuration; skipping the service restart."
+    return 0
+  fi
+  if command -v systemctl >/dev/null 2>&1 && systemctl restart wings; then
+    return 0
+  fi
+  warn "systemctl could not restart wings; trying 'sudo service wings start'."
+  if start_with_service wings; then
+    return 0
+  fi
+  warn "Wings could not be started or restarted."
+  return 1
+}
+
 install_wings() {
   prepare_wings_dependencies
   make_work_dir
   build_wings
   write_wings_service
-  configure_wings_node
+  if [[ "$WINGS_CONFIG_PREPARED" != 1 ]]; then
+    configure_wings_node
+  fi
   if [[ -s "$WINGS_CONFIG_DIR/config.yml" ]]; then chmod 600 "$WINGS_CONFIG_DIR/config.yml"; fi
   if ! service_start docker; then
     die "Docker service could not be found or started. Wings requires Docker."
   fi
   if [[ -s "$WINGS_CONFIG_DIR/config.yml" ]]; then
-    service_enable wings
-    if ! is_true "$AEGISONE_SKIP_SERVICES"; then systemctl restart wings; fi
+    if ! is_true "$AEGISONE_SKIP_SERVICES"; then
+      if command -v systemctl >/dev/null 2>&1; then
+        if ! service_enable wings; then
+          die "Could not enable wings.service."
+        fi
+      else
+        warn "systemctl is unavailable; trying the Wings service fallback."
+      fi
+      if ! restart_wings_service; then
+        die "Wings could not be started or restarted."
+      fi
+    fi
   else
-    if ! is_true "$AEGISONE_SKIP_SERVICES"; then systemctl disable wings 2>/dev/null || true; fi
+    if ! is_true "$AEGISONE_SKIP_SERVICES" && command -v systemctl >/dev/null 2>&1; then
+      systemctl disable wings 2>/dev/null || true
+    fi
     warn "The Wings unit is installed but not enabled or started until a node configuration exists. Run wings configure, then systemctl enable --now wings."
   fi
+}
+
+is_development_version() {
+  [[ "$1" == "canary" || "$1" == "develop" || "$1" == dev-* ]]
+}
+
+normalize_release_version() {
+  local value="${1#v}"
+  [[ "$value" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || return 1
+  printf '%s' "$value"
+}
+
+version_newer() {
+  local left="$1" right="$2"
+  [[ "$left" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$right" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || return 1
+  local IFS=.
+  local -a left_parts right_parts
+  read -r -a left_parts <<< "$left"
+  read -r -a right_parts <<< "$right"
+  local index=""
+  for index in 0 1 2; do
+    if ((10#${left_parts[index]} > 10#${right_parts[index]})); then return 0; fi
+    if ((10#${left_parts[index]} < 10#${right_parts[index]})); then return 1; fi
+  done
+  return 1
+}
+
+current_panel_version() {
+  [[ -f "$PANEL_PATH/config/app.php" ]] || return 0
+  sed -n "s/^[[:space:]]*'version'[[:space:]]*=>[[:space:]]*'\\([^']*\\)'.*/\\1/p" \
+    "$PANEL_PATH/config/app.php" | head -n 1
+}
+
+wings_version_from_output() {
+  printf '%s\n' "$1" | sed -n 's/^wings v//p' | head -n 1 | awk '{print $1}'
+}
+
+current_wings_version() {
+  [[ -x "$WINGS_BIN" ]] || return 0
+  local output=""
+  output="$("$WINGS_BIN" version 2>/dev/null)" || return 0
+  wings_version_from_output "$output"
+}
+
+release_manifest_value() {
+  local file="$1"
+  local key="$2"
+  "$PHP_BIN" -r '
+    $data = json_decode(file_get_contents($argv[1]), true);
+    if (! is_array($data)) {
+      exit(1);
+    }
+    echo isset($data[$argv[2]]) && is_string($data[$argv[2]]) ? $data[$argv[2]] : "";
+  ' "$file" "$key"
+}
+
+fetch_release_manifest() {
+  local manifest="$WORK_DIR/releases.json"
+  require_command curl
+  log "Checking the official Panel and Wings release manifest"
+  if ! curl -fsSL --connect-timeout 10 --max-time 30 "$AEGISONE_RELEASES_URL" -o "$manifest"; then
+    die "Could not download the official release manifest from $AEGISONE_RELEASES_URL."
+  fi
+  if ! RELEASE_PANEL_VERSION="$(release_manifest_value "$manifest" panel)"; then
+    die "The official release manifest is not valid JSON."
+  fi
+  if ! RELEASE_WINGS_VERSION="$(release_manifest_value "$manifest" wings)"; then
+    die "The official release manifest is not valid JSON."
+  fi
+  # Missing fields are handled by the component-specific validation below.
+  # This keeps a Wings-only update usable with a partial mirror manifest.
+}
+
+download_update_artifact() {
+  local url="$1"
+  local destination="$2"
+  curl -fsSL --connect-timeout 10 --max-time 180 "$url" -o "$destination"
+}
+
+verify_artifact_checksum() {
+  local file="$1"
+  local expected="${2:-}"
+  [[ -n "$expected" ]] || return 0
+  local actual=""
+  actual="$(checksum_file "$file")" || return 1
+  [[ "${actual,,}" == "${expected,,}" ]]
+}
+
+verify_panel_archive() {
+  local archive="$1"
+  local expected="$2"
+  local directory="$WORK_DIR/panel-archive-check"
+  rm -rf -- "$directory"
+  mkdir -p -- "$directory"
+  if ! tar -tzf "$archive" | awk '
+    BEGIN { bad=0 }
+    $0 ~ /^\// { bad=1 }
+    { count=split($0, parts, "/"); for (i=1; i<=count; i++) if (parts[i] == "..") bad=1 }
+    END { exit bad ? 1 : 0 }
+  '; then
+    warn "The Panel archive contains an unsafe path."
+    return 1
+  fi
+  if ! tar -xzf "$archive" -C "$directory" config/app.php; then
+    warn "The Panel archive does not contain config/app.php."
+    return 1
+  fi
+  local actual=""
+  actual="$(sed -n "s/^[[:space:]]*'version'[[:space:]]*=>[[:space:]]*'\\([^']*\\)'.*/\\1/p" \
+    "$directory/config/app.php" | head -n 1)"
+  [[ "$actual" == "$expected" ]] || {
+    warn "The Panel archive contains version '${actual:-unknown}', expected '$expected'."
+    return 1
+  }
+}
+
+update_panel_from_archive() {
+  local version="$1"
+  local archive="$2"
+  detect_web_user
+  if [[ -n "$COMPOSER_BIN" ]]; then
+    export PATH="$(dirname -- "$COMPOSER_BIN"):$PATH"
+  fi
+  if ! command -v composer >/dev/null 2>&1; then
+    warn "Composer is required for the Panel upgrade but was not found on PATH."
+    return 1
+  fi
+
+  log "Updating Panel to $version"
+  # p:upgrade owns maintenance, extraction, migrations, and restarts. Passing
+  # the preflighted local archive avoids a second, potentially different download.
+  if ! panel_artisan p:upgrade --no-interaction --url="file://$archive" \
+    --user="$WEB_USER" --group="$WEB_GROUP"; then
+    panel_artisan up --no-interaction || warn "Could not bring the Panel back online after the failed upgrade."
+    warn "Panel upgrade to $version failed."
+    return 1
+  fi
+  panel_artisan up --no-interaction || warn "The Panel upgrade finished but 'artisan up' could not be run."
+  set_panel_permissions || return 1
+}
+
+prepare_wings_candidate() {
+  local version="$1"
+  local url="$2"
+  local architecture="${GO_ARCH:-amd64}"
+  local candidate="$WORK_DIR/wings-$version"
+  UPDATE_WINGS_CANDIDATE="$candidate"
+  log "Downloading Wings $version for $architecture"
+  if ! download_update_artifact "$url" "$candidate"; then
+    warn "Could not download the Wings $version release artifact."
+    return 1
+  fi
+  chmod 0755 "$candidate"
+  if ! verify_artifact_checksum "$candidate" "${AEGISONE_UPDATE_WINGS_SHA256:-}"; then
+    warn "The Wings release checksum did not match AEGISONE_UPDATE_WINGS_SHA256."
+    return 1
+  fi
+
+  local reported=""
+  if ! reported="$("$candidate" version 2>/dev/null)"; then
+    warn "The downloaded Wings artifact is not an executable Wings binary."
+    return 1
+  fi
+  reported="$(wings_version_from_output "$reported")"
+  while [[ "$reported" == v* ]]; do reported="${reported#v}"; done
+  if [[ "$reported" != "$version" ]]; then
+    warn "The downloaded Wings binary reports version '$reported', expected '$version'."
+    return 1
+  fi
+}
+
+restore_wings_binary() {
+  local backup="$WORK_DIR/wings.previous"
+  local target_dir="$(dirname -- "$WINGS_BIN")"
+  if [[ -f "$backup" ]]; then
+    local restored="$target_dir/.wings.restored.$$"
+    install -m 0755 "$backup" "$restored" && mv -f -- "$restored" "$WINGS_BIN"
+  else
+    rm -f -- "$WINGS_BIN"
+  fi
+}
+
+install_wings_update() {
+  local candidate="$1"
+  local version="$2"
+  [[ -x "$candidate" ]] || { warn "The prepared Wings update candidate is missing."; return 1; }
+  [[ ! -L "$WINGS_BIN" ]] || { warn "Refusing to replace a symbolic-link Wings binary: $WINGS_BIN"; return 1; }
+  local target_dir="$(dirname -- "$WINGS_BIN")"
+  mkdir -p -- "$target_dir" || return 1
+  if [[ -e "$WINGS_BIN" ]]; then
+    cp -p -- "$WINGS_BIN" "$WORK_DIR/wings.previous" || {
+      warn "Could not back up the current Wings binary."
+      return 1
+    }
+  else
+    rm -f -- "$WORK_DIR/wings.previous"
+  fi
+
+  local staged="$target_dir/.wings.update.$$"
+  [[ ! -L "$staged" ]] || { warn "Refusing to write through a symbolic link: $staged"; return 1; }
+  if ! install -m 0755 "$candidate" "$staged" || ! mv -f -- "$staged" "$WINGS_BIN"; then
+    rm -f -- "$staged"
+    restore_wings_binary || warn "Could not restore the previous Wings binary."
+    warn "Could not install the updated Wings binary."
+    return 1
+  fi
+  local installed_report=""
+  if ! installed_report="$("$WINGS_BIN" version 2>/dev/null)"; then
+    restore_wings_binary || warn "Could not restore the previous Wings binary."
+    warn "The updated Wings binary failed its version check; the previous binary was restored."
+    return 1
+  fi
+  installed_report="$(wings_version_from_output "$installed_report")"
+  while [[ "$installed_report" == v* ]]; do installed_report="${installed_report#v}"; done
+  if [[ "$installed_report" != "$version" ]]; then
+    restore_wings_binary || warn "Could not restore the previous Wings binary."
+    warn "The installed Wings binary reports '$installed_report', expected '$version'; the previous binary was restored."
+    return 1
+  fi
+  log "Installed Wings $version."
+  if ! is_true "$AEGISONE_SKIP_SERVICES"; then
+    if ! restart_wings_service; then
+      restore_wings_binary || warn "Could not restore the previous Wings binary."
+      restart_wings_service || warn "The previous Wings binary could not be restarted either."
+      warn "Wings $version was installed, but its service could not be restarted; the previous binary was restored."
+      return 1
+    fi
+  fi
+}
+
+run_update() {
+  if ! is_true "$AEGISONE_UPDATE_PANEL" && ! is_true "$AEGISONE_UPDATE_WINGS"; then
+    die "Both AEGISONE_UPDATE_PANEL and AEGISONE_UPDATE_WINGS cannot be disabled."
+  fi
+  validate_install_paths
+  local panel_files=0
+  [[ -f "$PANEL_PATH/artisan" && -f "$PANEL_PATH/vendor/autoload.php" && -f "$PANEL_PATH/config/app.php" ]] && panel_files=1
+
+  make_work_dir
+  local need_manifest=0
+  if is_true "$AEGISONE_UPDATE_PANEL" && ((panel_files == 1)) && [[ -z "$AEGISONE_UPDATE_PANEL_RELEASE" ]]; then
+    need_manifest=1
+  fi
+  if is_true "$AEGISONE_UPDATE_WINGS" && [[ -z "$AEGISONE_UPDATE_WINGS_RELEASE" ]]; then
+    need_manifest=1
+  fi
+  # An explicit Wings-only release needs neither PHP nor a manifest request.
+  # Panel access and JSON manifest parsing still use the existing PHP runtime.
+  local php_available=0
+  if ((need_manifest)) || { is_true "$AEGISONE_UPDATE_PANEL" && ((panel_files == 1)); }; then
+    if find_php; then
+      php_available=1
+    elif ((need_manifest)); then
+      die "PHP CLI is required to read release metadata and upgrade the Panel."
+    fi
+  fi
+
+  local panel_ready=0 panel_missing=0
+  if ((panel_files == 1)) && is_true "$AEGISONE_UPDATE_PANEL"; then
+    if ((php_available == 1)) && php_usable; then
+      require_existing_panel
+      panel_ready=1
+    else
+      panel_missing=1
+      warn "The Panel PHP runtime is unavailable or incomplete; skipping the Panel update."
+    fi
+  elif is_true "$AEGISONE_UPDATE_PANEL"; then
+    panel_missing=1
+    warn "Panel was not found at $PANEL_PATH; skipping the Panel update. Use --wings-only for a Wings-only host."
+  fi
+
+  if ((need_manifest)); then
+    fetch_release_manifest
+  else
+    log "Using explicitly selected release versions; no manifest request is needed."
+  fi
+
+  local panel_current="" wings_current="" panel_latest="" wings_latest=""
+  local panel_explicit=0 wings_explicit=0
+  local update_panel=0 update_wings=0 panel_update_error=0
+
+  if is_true "$AEGISONE_UPDATE_PANEL" && ((panel_ready == 1)); then
+    panel_current="$(current_panel_version)"
+    if [[ -n "$AEGISONE_UPDATE_PANEL_RELEASE" ]]; then
+      panel_explicit=1
+      if ! panel_latest="$(normalize_release_version "$AEGISONE_UPDATE_PANEL_RELEASE")"; then
+        die "AEGISONE_UPDATE_PANEL_RELEASE must be a full version such as 2.1.0."
+      fi
+    elif ! panel_latest="$(normalize_release_version "$RELEASE_PANEL_VERSION")"; then
+      die "The official manifest did not provide a valid Panel release."
+    fi
+
+    if [[ "$panel_explicit" == 0 ]] && is_development_version "$panel_current" && \
+      ! is_true "$AEGISONE_UPDATE_ALLOW_DEV"; then
+      log "Panel is a canary/development build; skipping its automatic update. Set AEGISONE_UPDATE_ALLOW_DEV=1 to override."
+    elif [[ "$panel_explicit" == 0 ]] && is_development_version "$panel_current" && \
+      is_true "$AEGISONE_UPDATE_ALLOW_DEV"; then
+      update_panel=1
+    elif [[ -z "$panel_current" ]]; then
+      update_panel=1
+    elif [[ "$panel_current" == "$panel_latest" ]]; then
+      log "Panel $panel_current is up to date."
+    elif [[ "$panel_explicit" == 0 ]]; then
+      if [[ ! "$panel_current" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        warn "Panel version '$panel_current' is not a stable release; skipping its automatic update."
+      elif ! version_newer "$panel_latest" "$panel_current"; then
+        log "Panel $panel_current is newer than release $panel_latest; skipping."
+      else
+        update_panel=1
+      fi
+    else
+      update_panel=1
+    fi
+  fi
+
+  if ((update_panel)) && [[ "$panel_current" =~ ^([0-9]+)\. ]]; then
+    local panel_major="${BASH_REMATCH[1]}"
+    if [[ "$panel_major" != "2" || "$panel_latest" != 2.* ]]; then
+      warn "Panel $panel_current to $panel_latest crosses or leaves the supported 2.x upgrade path; skipping the Panel update. Follow the manual major-upgrade guide."
+      update_panel=0
+      panel_update_error=1
+    fi
+  fi
+
+  if is_true "$AEGISONE_UPDATE_WINGS"; then
+    wings_current="$(current_wings_version)"
+    if [[ -n "$AEGISONE_UPDATE_WINGS_RELEASE" ]]; then
+      wings_explicit=1
+      if ! wings_latest="$(normalize_release_version "$AEGISONE_UPDATE_WINGS_RELEASE")"; then
+        die "AEGISONE_UPDATE_WINGS_RELEASE must be a full version such as 1.12.0."
+      fi
+    elif ! wings_latest="$(normalize_release_version "$RELEASE_WINGS_VERSION")"; then
+      die "The official manifest did not provide a valid Wings release."
+    fi
+
+    if [[ "$wings_explicit" == 0 ]] && is_development_version "$wings_current" && \
+      ! is_true "$AEGISONE_UPDATE_ALLOW_DEV"; then
+      log "Wings is a development build; skipping its automatic update. Set AEGISONE_UPDATE_ALLOW_DEV=1 to override."
+    elif [[ "$wings_explicit" == 0 ]] && is_development_version "$wings_current" && \
+      is_true "$AEGISONE_UPDATE_ALLOW_DEV"; then
+      update_wings=1
+    elif [[ -z "$wings_current" ]]; then
+      update_wings=1
+    elif [[ "$wings_current" == "$wings_latest" ]]; then
+      log "Wings $wings_current is up to date."
+    elif [[ "$wings_explicit" == 0 ]]; then
+      if [[ ! "$wings_current" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        warn "Wings version '$wings_current' is not a stable release; skipping its automatic update."
+      elif ! version_newer "$wings_latest" "$wings_current"; then
+        log "Wings $wings_current is newer than release $wings_latest; skipping."
+      else
+        update_wings=1
+      fi
+    else
+      update_wings=1
+    fi
+  fi
+
+  if ((update_panel == 0 && update_wings == 0)); then
+    if ((panel_update_error)); then
+      die "The Panel release is outside the supported 2.x upgrade path."
+    fi
+    if ((panel_missing)); then
+      die "The Panel update could not run because no installed Panel was found or its PHP runtime is unusable."
+    fi
+    log "No automatic updates are required."
+    return 0
+  fi
+
+  # Download and validate every required artifact before changing either
+  # component. A bad release therefore leaves the running installation intact.
+  local panel_archive="" wings_url=""
+  if ((update_panel)); then
+    local panel_url="$AEGISONE_PANEL_RELEASE_BASE/v$panel_latest/panel.tar.gz"
+    panel_archive="$WORK_DIR/panel-$panel_latest.tar.gz"
+    log "Downloading the Panel $panel_latest release artifact"
+    if ! download_update_artifact "$panel_url" "$panel_archive"; then
+      die "Could not download the Panel $panel_latest release artifact."
+    fi
+    if ! verify_artifact_checksum "$panel_archive" "${AEGISONE_UPDATE_PANEL_SHA256:-}"; then
+      die "The Panel release checksum did not match AEGISONE_UPDATE_PANEL_SHA256."
+    fi
+    if ! verify_panel_archive "$panel_archive" "$panel_latest"; then
+      die "The Panel release artifact failed validation."
+    fi
+  fi
+  if ((update_wings)); then
+    wings_url="$AEGISONE_WINGS_RELEASE_BASE/v$wings_latest/wings_linux_${GO_ARCH:-amd64}"
+    if ! prepare_wings_candidate "$wings_latest" "$wings_url"; then
+      die "The Wings release artifact failed validation; no components were updated."
+    fi
+  fi
+
+  # Composer is needed only for a Panel deployment. Resolve it after artifact
+  # preflight and before entering the upgrade; a failure changes no component.
+  if ((update_panel)); then
+    detect_web_user
+    ensure_composer
+    if [[ -n "$COMPOSER_BIN" ]]; then
+      export PATH="$(dirname -- "$COMPOSER_BIN"):$PATH"
+    fi
+    command -v composer >/dev/null 2>&1 || die "Composer is required for the Panel upgrade but was not found on PATH."
+  fi
+
+  local failed=0 panel_updated=0
+  if ((panel_missing || panel_update_error)); then failed=1; fi
+  if ((update_panel)); then
+    if update_panel_from_archive "$panel_latest" "$panel_archive"; then
+      panel_updated=1
+    else
+      failed=1
+    fi
+  fi
+  if ((update_wings)); then
+    if ! install_wings_update "$UPDATE_WINGS_CANDIDATE" "$wings_latest"; then
+      failed=1
+    fi
+  fi
+  if ((panel_updated)) && ! is_true "$AEGISONE_SKIP_SERVICES" && ! is_true "$AEGISONE_SKIP_HEALTH_CHECK"; then
+    # Keep the existing health-check diagnostics, but do not prevent the
+    # independent Wings update from being attempted.
+    if ! (trap - EXIT; health_check_panel); then
+      failed=1
+    fi
+  fi
+  if ((failed)); then
+    die "One or more AegisOne updates failed; inspect the diagnostics above."
+  fi
+  log "AegisOne update completed successfully."
 }
 
 remove_tree() {
@@ -1656,7 +2537,7 @@ uninstall_aegisone() {
 
 print_plan() {
   log "Dry run: no clone, package, file, database, or service changes will be made."
-  if [[ "$ACTION" != "uninstall" ]]; then
+  if [[ "$ACTION" != "uninstall" && "$ACTION" != "update" ]]; then
     if [[ -n "$SOURCE_DIR" ]]; then
       printf '  use existing source checkout %s\n' "$SOURCE_DIR"
     else
@@ -1673,6 +2554,13 @@ print_plan() {
     wings|all)
       printf '  install Wings build dependencies; go build; install Docker and wings.service\n'
       printf '  configure the Wings node (credentials required unless explicitly unconfigured)\n'
+      ;;
+    local-node)
+      printf '  require an existing Panel; create or reuse the local location and node\n'
+      printf '  configure Wings from the Panel and start the local node\n'
+      ;;
+    update)
+      printf '  check official Panel and Wings releases and update both when newer\n'
       ;;
   esac
   if [[ "$ACTION" == "uninstall" ]]; then printf '  remove AegisOne application files after confirmation\n'; fi
@@ -1696,6 +2584,17 @@ main() {
 
   if [[ "$ACTION" == "uninstall" ]]; then
     uninstall_aegisone
+    return 0
+  fi
+
+  # These actions operate on an existing installation and must not trigger the
+  # Panel/Wings installation prompts or the combined-installation flow.
+  if [[ "$ACTION" == "local-node" ]]; then
+    run_local_node
+    return 0
+  fi
+  if [[ "$ACTION" == "update" ]]; then
+    run_update
     return 0
   fi
 

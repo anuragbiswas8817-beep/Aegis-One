@@ -21,7 +21,7 @@ export interface LayoutBrand {
     readonly name: string;
     /**
      * The logo: the image the active theme's setting mapped to `--brand-logo` holds, else the one uploaded in
-     * the admin settings, if either is set.
+     * the admin settings, else the Panel's default logo.
      */
     readonly logoUrl: string | null;
 }
@@ -130,9 +130,11 @@ declare module './registry' {
     }
 }
 
+const defaultLogo = '/favicons/aegisone-logo.png';
+
 function useBrand(): LayoutBrand {
     const { name, logo } = useSiteSettings();
-    const logoUrl = useBrandLogo() ?? logo;
+    const logoUrl = useBrandLogo() ?? logo ?? defaultLogo;
 
     return useMemo(() => ({ name, logoUrl }), [name, logoUrl]);
 }

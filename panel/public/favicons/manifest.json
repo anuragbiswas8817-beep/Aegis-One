@@ -12,6 +12,6 @@
         { "src": "/favicons/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
     ],
     "theme_color": "#3d7bfd",
-    "background_color": "#3d7bfd",
+    "background_color": "#ffffff",
     "display": "standalone"
 }
