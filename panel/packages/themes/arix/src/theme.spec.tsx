@@ -44,3 +44,36 @@ test('renders the Arix server card over the classic card fixtures', () => {
     expect(screen.getByRole('link', { name: /Manage server/ }).getAttribute('href')).toBe('/server/test-server');
     expect(rendered.container.querySelector('.arix-server-card')).not.toBeNull();
 });
+
+test('puts the server navigation and power controls in the Arix layout', () => {
+    rendered = renderView('layout.server', { themes, fixture: 'owner' });
+
+    const header = screen.getByRole('heading', { name: 'Survival' }).closest('header');
+
+    expect(header?.textContent).toContain('Restart');
+    expect(rendered.container.querySelector('[data-nav-item]')).not.toBeNull();
+    expect(rendered.container.querySelector('.arix-server-layout')).not.toBeNull();
+    expect(rendered.container.querySelector('.arix-classic-server-layout')).not.toBeNull();
+});
+
+test('leaves the shared power controls out of the console page', () => {
+    rendered = renderView('page.server.console', { themes, input: { active: true } });
+
+    expect(screen.queryByRole('button', { name: 'Restart' })).toBeNull();
+    expect(rendered.container.querySelector('.arix-console')).not.toBeNull();
+});
+
+test('lays out dashboard servers as Arix cards with their power actions', () => {
+    rendered = renderView('dashboard.serverList', { themes, fixture: 'servers' });
+
+    expect(rendered.container.querySelector('.arix-server-grid')).not.toBeNull();
+    expect(rendered.container.textContent).toContain('Restart');
+    expect(rendered.container.textContent).toContain('Start');
+});
+
+test('keeps Classic server page content under the Arix page layer', () => {
+    rendered = renderView('page.server.files', { themes, fixture: 'default' });
+
+    expect(rendered.container.querySelector('.arix-page')).not.toBeNull();
+    expect(rendered.container.querySelector('.arix-page')?.firstElementChild).not.toBeNull();
+});
