@@ -18,8 +18,8 @@ return new class extends Migration
         $migrator = new PterodactylImageMigrator;
 
         DB::transaction(function () use ($migrator): void {
-            DB::table('eggs')->select(['id', 'docker_images', 'script_container'])->orderBy('id')->cursor()->each(
-                function (object $egg) use ($migrator): void {
+            DB::table('eggs')->select(['id', 'docker_images', 'script_container'])->chunkById(100, function ($eggs) use ($migrator): void {
+                foreach ($eggs as $egg) {
                     $updates = [];
 
                     if ($egg->docker_images !== null) {
@@ -47,11 +47,11 @@ return new class extends Migration
                     if ($updates !== []) {
                         DB::table('eggs')->where('id', $egg->id)->update($updates);
                     }
-                },
-            );
+                }
+            });
 
-            DB::table('servers')->select(['id', 'image'])->orderBy('id')->cursor()->each(
-                function (object $server) use ($migrator): void {
+            DB::table('servers')->select(['id', 'image'])->chunkById(100, function ($servers) use ($migrator): void {
+                foreach ($servers as $server) {
                     if (! is_string($server->image)) {
                         throw new RuntimeException(sprintf('Server %s has a malformed image value.', $server->id));
                     }
@@ -60,8 +60,8 @@ return new class extends Migration
                     if ($image !== $server->image) {
                         DB::table('servers')->where('id', $server->id)->update(['image' => $image]);
                     }
-                },
-            );
+                }
+            });
         });
     }
 
