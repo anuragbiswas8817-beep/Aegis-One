@@ -35,7 +35,7 @@ return [
     // multiple package directories with commas when more than one is bundled.
     'bundled' => array_values(array_filter(array_map(
         'trim',
-        explode(',', (string) env('AEGISONE_BUNDLED_THEMES', base_path('packages/themes/arix'))),
+        explode(',', (string) env('AEGISONE_BUNDLED_THEMES', '')),
     ))),
 
     // Where enabled extensions' built frontend assets are published.

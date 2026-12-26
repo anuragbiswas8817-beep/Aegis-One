@@ -65,21 +65,21 @@ test('enable disable and remove extension', function (): void {
     $this->assertDatabaseMissing('extensions', ['identifier' => 'admin-fixture']);
 });
 test('bundled themes cannot be changed through the extension lifecycle', function (): void {
-    $directory = $this->baseDirectory.'/bundled/arix';
+    $directory = $this->baseDirectory.'/bundled/test-theme';
     File::ensureDirectoryExists($directory);
     File::put($directory.'/extension.json', json_encode([
-        'id' => 'arix', 'type' => 'theme', 'name' => 'Arix Theme', 'version' => '1.0.0',
+        'id' => 'test-theme', 'type' => 'theme', 'name' => 'Test Theme', 'version' => '1.0.0',
         'theme' => ['stylesheet' => 'dist/theme.css'],
     ]));
     config(['extensions.bundled' => [$directory]]);
     repository()->flushDiscovery();
 
-    $this->postJson(route('api.admin.extensions.enable', ['extension' => 'arix']))->assertUnprocessable();
-    $this->postJson(route('api.admin.extensions.disable', ['extension' => 'arix']))->assertUnprocessable();
-    $this->deleteJson(route('api.admin.extensions.delete', ['extension' => 'arix']))->assertUnprocessable();
+    $this->postJson(route('api.admin.extensions.enable', ['extension' => 'test-theme']))->assertUnprocessable();
+    $this->postJson(route('api.admin.extensions.disable', ['extension' => 'test-theme']))->assertUnprocessable();
+    $this->deleteJson(route('api.admin.extensions.delete', ['extension' => 'test-theme']))->assertUnprocessable();
 
     expect(File::exists($directory.'/extension.json'))->toBeTrue();
-    $this->assertDatabaseMissing('extensions', ['identifier' => 'arix']);
+    $this->assertDatabaseMissing('extensions', ['identifier' => 'test-theme']);
 });
 
 test('settings for extension without a definition', function (): void {

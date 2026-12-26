@@ -44,19 +44,19 @@ test('nothing is enabled without install records', function (): void {
     expect($repository->frontendPayload(authenticated: true))->toBe([]);
 });
 test('bundled themes are enabled without an install record', function (): void {
-    $directory = $this->directory.'/bundled/arix';
+    $directory = $this->directory.'/bundled/test-theme';
     File::ensureDirectoryExists($directory);
     File::put($directory.'/extension.json', json_encode([
-        'id' => 'arix', 'type' => 'theme', 'name' => 'Arix Theme', 'version' => '1.0.0',
+        'id' => 'test-theme', 'type' => 'theme', 'name' => 'Test Theme', 'version' => '1.0.0',
         'theme' => ['stylesheet' => 'dist/theme.css'],
     ]));
     config(['extensions.bundled' => [$directory]]);
 
     $repository = repository();
 
-    expect($repository->discovered()->get('arix')?->bundled)->toBeTrue()
-        ->and($repository->enabled()->has('arix'))->toBeTrue()
-        ->and($repository->records()->has('arix'))->toBeFalse();
+    expect($repository->discovered()->get('test-theme')?->bundled)->toBeTrue()
+        ->and($repository->enabled()->has('test-theme'))->toBeTrue()
+        ->and($repository->records()->has('test-theme'))->toBeFalse();
 });
 
 test('a bundled package cannot implicitly enable an extension', function (): void {
