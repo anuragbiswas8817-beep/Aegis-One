@@ -43,6 +43,37 @@ test('nothing is enabled without install records', function (): void {
     expect($repository->enabled()->isEmpty())->toBeTrue();
     expect($repository->frontendPayload(authenticated: true))->toBe([]);
 });
+test('bundled themes are enabled without an install record', function (): void {
+    $directory = $this->directory.'/bundled/arix';
+    File::ensureDirectoryExists($directory);
+    File::put($directory.'/extension.json', json_encode([
+        'id' => 'arix', 'type' => 'theme', 'name' => 'Arix Theme', 'version' => '1.0.0',
+        'theme' => ['stylesheet' => 'dist/theme.css'],
+    ]));
+    config(['extensions.bundled' => [$directory]]);
+
+    $repository = repository();
+
+    expect($repository->discovered()->get('arix')?->bundled)->toBeTrue()
+        ->and($repository->enabled()->has('arix'))->toBeTrue()
+        ->and($repository->records()->has('arix'))->toBeFalse();
+});
+
+test('a bundled package cannot implicitly enable an extension', function (): void {
+    $directory = $this->directory.'/bundled/probe';
+    File::ensureDirectoryExists($directory);
+    File::put($directory.'/extension.json', json_encode([
+        'id' => 'probe', 'type' => 'extension', 'name' => 'Probe', 'version' => '1.0.0',
+    ]));
+    config(['extensions.bundled' => [$directory]]);
+
+    $repository = repository();
+
+    expect($repository->discovered()->has('probe'))->toBeFalse()
+        ->and($repository->discoveryErrors())->toHaveKey('probe')
+        ->and($repository->enabled()->has('probe'))->toBeFalse();
+});
+
 test('provider boot failures are caught', function (): void {
     Event::fake([ExtensionLoadFailed::class]);
     writeExtension('broken', ['id' => 'broken', 'name' => 'Broken', 'version' => '1.0.0', 'provider' => 'BrokenExtension\Provider', 'autoload' => ['BrokenExtension\\' => 'src']]);

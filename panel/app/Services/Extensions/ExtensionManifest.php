@@ -109,6 +109,8 @@ class ExtensionManifest
         /** @var 'extension'|'theme' */
         public readonly string $type = 'extension',
         public readonly ?ThemeDefinition $theme = null,
+        /** Whether the panel ships this package; bundled themes do not need an install record. */
+        public readonly bool $bundled = false,
     ) {}
 
     /**
@@ -122,6 +124,7 @@ class ExtensionManifest
         ?string $uiEntry,
         string $uiMode,
         ?string $provider,
+        bool $bundled = false,
     ): self {
         return new self(
             directory: mb_rtrim($directory, '/\\'),
@@ -143,6 +146,7 @@ class ExtensionManifest
             icon: is_string($data['icon'] ?? null) ? $data['icon'] : null,
             type: $data['type'] ?? 'extension',
             theme: ($data['type'] ?? null) === 'theme' ? ThemeDefinition::fromValidatedData($data['theme'] ?? []) : null,
+            bundled: $bundled,
         );
     }
 

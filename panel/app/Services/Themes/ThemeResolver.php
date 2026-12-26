@@ -90,7 +90,7 @@ class ThemeResolver
     {
         foreach ($candidates as $id) {
             try {
-                return [$id, $this->themes->chain($id)];
+                return [$id, $this->themes->chainForUse($id)];
             } catch (InvalidExtensionException) {
                 continue;
             }

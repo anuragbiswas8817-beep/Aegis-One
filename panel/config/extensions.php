@@ -30,6 +30,14 @@ return [
     // Where extension packages are installed.
     'directory' => env('AEGISONE_EXTENSIONS_DIRECTORY', base_path('extensions')),
 
+    // First-party theme packages shipped with the panel. They are discovered alongside
+    // installed extensions and are enabled without a database install record. Separate
+    // multiple package directories with commas when more than one is bundled.
+    'bundled' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', (string) env('AEGISONE_BUNDLED_THEMES', base_path('packages/themes/arix'))),
+    ))),
+
     // Where enabled extensions' built frontend assets are published.
     'assets_directory' => public_path('assets/extensions'),
 

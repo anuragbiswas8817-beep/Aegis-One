@@ -56,6 +56,8 @@ final readonly class InstallExtension implements InstallsExtensions
     private function installPackage(ExtensionManifest $manifest, string $source, bool $enable, bool $replace): ExtensionManifest
     {
         $target = $this->extensions->directory().DIRECTORY_SEPARATOR.$manifest->id;
+        $bundled = $this->extensions->discovered()->get($manifest->id);
+        throw_if($bundled?->bundled, InvalidExtensionException::class, "Theme \"{$manifest->id}\" is bundled with the panel and cannot be replaced by an installed extension.");
         $previous = Extension::query()->where('identifier', $manifest->id)->first();
         $this->checkReplacement($manifest, $target, $previous, $replace);
         $activate = $enable || ($previous->enabled ?? false);

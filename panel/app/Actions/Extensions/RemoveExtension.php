@@ -50,6 +50,7 @@ final readonly class RemoveExtension implements RemovesExtensions
     {
         $manifest = $this->extensions->discovered()->get($identifier);
         throw_if($manifest === null, InvalidExtensionException::class, "Extension \"{$identifier}\" is not installed.");
+        throw_if($manifest->bundled, InvalidExtensionException::class, "Bundled theme \"{$identifier}\" ships with the panel and cannot be removed.");
         $this->themes->assertNotActive($identifier);
         $this->compatibility->assertCanDisable($identifier, $this->extensions->enabled());
         Event::dispatch(new ExtensionRemoving($manifest));

@@ -8,6 +8,7 @@ use Illuminate\Support\Collection;
 use AegisOne\Exceptions\Extensions\InvalidExtensionException;
 use AegisOne\Models\Setting;
 use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionAssetPublisher;
 use AegisOne\Services\Extensions\ExtensionManifestValidator;
 use AegisOne\Services\Extensions\ExtensionRepository;
 use AegisOne\Services\Extensions\ExtensionSettingDefinition;
@@ -32,6 +33,7 @@ class ThemeRepository
     public function __construct(
         private readonly ExtensionRepository $extensions,
         private readonly ExtensionManifestValidator $validator,
+        private readonly ExtensionAssetPublisher $assets,
     ) {}
 
     /** @return Collection<string, ExtensionManifest> */
@@ -84,6 +86,29 @@ class ThemeRepository
         }
 
         return array_reverse(array_values($chain));
+    }
+
+    /**
+     * A chain that is safe to render. Installed themes retain the existing lifecycle checks;
+     * bundled themes additionally need the files emitted by the panel's frontend build.
+     *
+     * @return list<ExtensionManifest>
+     *
+     * @throws InvalidExtensionException
+     */
+    public function chainForUse(string $id): array
+    {
+        $chain = $this->chain($id);
+        foreach ($chain as $manifest) {
+            if (! $manifest->bundled) {
+                continue;
+            }
+
+            $problem = $this->assets->unusableBuildReason($manifest) ?? $this->parentBuildProblem($manifest);
+            throw_if($problem !== null, InvalidExtensionException::class, $problem);
+        }
+
+        return $chain;
     }
 
     /**
@@ -150,7 +175,7 @@ class ThemeRepository
     public function activationProblem(string $id): ?string
     {
         try {
-            $this->chain($id);
+            $this->chainForUse($id);
         } catch (InvalidExtensionException $invalidExtensionException) {
             return $invalidExtensionException->getMessage();
         }

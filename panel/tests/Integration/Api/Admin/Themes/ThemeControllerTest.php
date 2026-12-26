@@ -89,6 +89,32 @@ test('lists the built-in theme and every installed theme', function (): void {
     expect($themes['nebula'])->toMatchArray(['enabled' => false, 'problem' => 'Theme "nebula" is not enabled or failed to load.']);
 });
 
+test('lists a bundled theme as built in and enabled without an extension record', function (): void {
+    $directory = $this->baseDirectory.'/bundled/arix';
+    File::ensureDirectoryExists($directory);
+    File::put($directory.'/extension.json', json_encode([
+        'id' => 'arix', 'type' => 'theme', 'name' => 'Arix Theme', 'version' => '1.0.0',
+        'ui' => ['entry' => 'dist/client.js'],
+        'theme' => [
+            'stylesheet' => 'dist/theme.css',
+            'settings' => ['accent' => ['type' => 'color', 'label' => 'Accent', 'default' => '#4a35cf', 'token' => '--primary']],
+        ],
+    ]));
+    File::ensureDirectoryExists($this->baseDirectory.'/assets/arix');
+    File::put($this->baseDirectory.'/assets/arix/client.js', 'export default {};');
+    File::put($this->baseDirectory.'/assets/arix/theme.css', ':root{}');
+    config(['extensions.bundled' => [$directory]]);
+    app(ExtensionRepository::class)->flushDiscovery();
+
+    $response = $this->getJson(route('api.admin.themes'))->assertOk();
+    $themes = array_column(array_column($response->json('data'), 'attributes'), null, 'id');
+
+    expect($themes['arix'])->toMatchArray([
+        'builtin' => true, 'enabled' => true, 'active' => false, 'problem' => null, 'settings_count' => 1,
+    ]);
+    $this->assertDatabaseMissing('extensions', ['identifier' => 'arix']);
+});
+
 test('activates a usable theme, and classic to reset', function (): void {
     $this->postJson(route('api.admin.themes.activate', ['theme' => 'aurora']))->assertOk()
         ->assertJsonPath('object', 'theme')

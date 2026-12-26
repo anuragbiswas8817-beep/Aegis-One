@@ -54,6 +54,27 @@ function installTheme(string $id, array $theme = []): void
     })->call(aegisoneTestCase());
 }
 
+function bundledArix(bool $published = true): void
+{
+    (function () use ($published): void {
+        $directory = $this->baseDirectory.'/bundled/arix';
+        File::ensureDirectoryExists($directory);
+        File::put($directory.'/extension.json', json_encode([
+            'id' => 'arix', 'type' => 'theme', 'name' => 'Arix Theme', 'version' => '1.0.0',
+            'ui' => ['entry' => 'dist/client.js'],
+            'theme' => ['stylesheet' => 'dist/theme.css', 'schemes' => ['dark', 'light']],
+        ]));
+        if ($published) {
+            File::ensureDirectoryExists($this->baseDirectory.'/assets/arix');
+            File::put($this->baseDirectory.'/assets/arix/client.js', 'export default {};');
+            File::put($this->baseDirectory.'/assets/arix/theme.css', ':root{}');
+        }
+        config(['extensions.bundled' => [$directory]]);
+        $this->app->make(ExtensionRepository::class)->flushDiscovery();
+        $this->app->make(ThemeRepository::class)->setActive('arix');
+    })->call(aegisoneTestCase());
+}
+
 function aurora(): void
 {
     installTheme('aurora', [
@@ -119,6 +140,26 @@ test('the active theme renders its settings, stylesheet and entry before any scr
         'chain' => [['id' => 'aurora', 'version' => '1.0.0', 'entry' => '/assets/extensions/aurora/client.js?v=100', 'development' => null]],
         'settings' => ['accent' => '#112233', 'radius' => 0.75, 'navigation' => 'top', 'compact' => true, 'tagline' => null],
     ]);
+});
+
+test('a bundled theme uses its published frontend files', function (): void {
+    bundledArix();
+
+    $response = $this->get('/auth/login')->assertOk()
+        ->assertSee('data-theme="arix"', false)
+        ->assertSee('href="/assets/extensions/arix/theme.css?v=100"', false);
+
+    expect(themePayload($response)['chain'])->toBe([[
+        'id' => 'arix', 'version' => '1.0.0', 'entry' => '/assets/extensions/arix/client.js?v=100', 'development' => null,
+    ]]);
+});
+
+test('a bundled theme without its frontend build safely renders classic', function (): void {
+    bundledArix(published: false);
+
+    $this->get('/auth/login')->assertOk()
+        ->assertSee('data-theme="classic"', false)
+        ->assertSee('stylesheet.test.css', false);
 });
 
 test('setting values cannot leave their declaration or the style element', function (string $hostile): void {

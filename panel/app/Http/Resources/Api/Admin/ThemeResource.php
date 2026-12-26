@@ -11,7 +11,7 @@ use AegisOne\Services\Themes\ThemeRepository;
 /**
  * A theme as the admin Themes page lists it; a null manifest is the built-in classic theme.
  *
- * @extends AdminResource<array{theme: ExtensionManifest|null, icon_url: string|null, enabled: bool, active: bool, previewing: bool, problem: string|null}>
+ * @extends AdminResource<array{theme: ExtensionManifest|null, icon_url: string|null, builtin: bool, enabled: bool, active: bool, previewing: bool, problem: string|null}>
  */
 class ThemeResource extends AdminResource
 {
@@ -32,7 +32,7 @@ class ThemeResource extends AdminResource
             'author' => $theme?->author,
             'icon' => $theme?->iconName(),
             'icon_url' => $this->resource['icon_url'],
-            'builtin' => $theme === null,
+            'builtin' => $this->resource['builtin'],
             'enabled' => $this->resource['enabled'],
             'active' => $this->resource['active'],
             'previewing' => $this->resource['previewing'],

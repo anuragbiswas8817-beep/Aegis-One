@@ -15,6 +15,7 @@ export default defineConfig({
         projects: [
             { extends: true, test: { name: 'panel' } },
             'packages/hello-world/vitest.config.ts',
+            'packages/themes/arix/vitest.config.ts',
             'packages/sdk/docs-samples/vitest.config.ts',
         ],
         environment: 'node',
