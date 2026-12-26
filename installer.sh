@@ -30,6 +30,9 @@ GO_ARCH=""
 NODE_ARCH=""
 
 AEGISONE_REPOSITORY="${AEGISONE_REPOSITORY:-$DEFAULT_REPOSITORY}"
+AEGISONE_GITHUB_REPOSITORY="${AEGISONE_GITHUB_REPOSITORY:-$AEGISONE_REPOSITORY}"
+AEGISONE_GITHUB_REPOSITORY="${AEGISONE_GITHUB_REPOSITORY%/}"
+AEGISONE_GITHUB_REPOSITORY="${AEGISONE_GITHUB_REPOSITORY%.git}"
 AEGISONE_REF="${AEGISONE_REF:-${GITHUB_SOURCE:-main}}"
 AEGISONE_DRY_RUN="${AEGISONE_DRY_RUN:-0}"
 AEGISONE_INSTALL_DEPS="${AEGISONE_INSTALL_DEPS:-1}"
@@ -120,11 +123,13 @@ AEGISONE_UPDATE_WINGS="${AEGISONE_UPDATE_WINGS:-1}"
 AEGISONE_UPDATE_PANEL_RELEASE="${AEGISONE_UPDATE_PANEL_RELEASE:-}"
 AEGISONE_UPDATE_WINGS_RELEASE="${AEGISONE_UPDATE_WINGS_RELEASE:-}"
 AEGISONE_UPDATE_ALLOW_DEV="${AEGISONE_UPDATE_ALLOW_DEV:-1}"
-AEGISONE_RELEASES_URL="${AEGISONE_RELEASES_URL:-https://cdn.aegisone.io/releases/latest.json}"
-AEGISONE_PANEL_RELEASE_BASE="${AEGISONE_PANEL_RELEASE_BASE:-https://github.com/aegisone/panel/releases/download}"
-AEGISONE_WINGS_RELEASE_BASE="${AEGISONE_WINGS_RELEASE_BASE:-https://github.com/aegisone/wings/releases/download}"
+AEGISONE_RELEASES_URL="${AEGISONE_RELEASES_URL:-}"
+AEGISONE_PANEL_RELEASE_BASE="${AEGISONE_PANEL_RELEASE_BASE:-$AEGISONE_GITHUB_REPOSITORY/releases/download}"
+AEGISONE_WINGS_RELEASE_BASE="${AEGISONE_WINGS_RELEASE_BASE:-$AEGISONE_GITHUB_REPOSITORY/releases/download}"
 RELEASE_PANEL_VERSION=""
 RELEASE_WINGS_VERSION=""
+RELEASE_PANEL_TAG=""
+RELEASE_WINGS_TAG=""
 UPDATE_WINGS_CANDIDATE=""
 
 log() {
@@ -164,10 +169,13 @@ Actions may also be selected with --panel, --wings, --all, --local-node,
 --update, --clone-only, or --uninstall. With no action, an interactive menu is
 shown on a terminal. Combined interactive installs ask for confirmation after
 Panel and before Wings. local-node requires an existing Panel; update checks
-official Panel and Wings releases.
+GitHub releases for Panel and Wings in the configured monorepo.
 
 Important environment variables:
   AEGISONE_REPOSITORY  Git repository URL (default: the Aegis-One repository)
+  AEGISONE_GITHUB_REPOSITORY
+                       GitHub repository for release metadata and artifacts
+                       (default: AEGISONE_REPOSITORY)
   AEGISONE_REF         Branch, tag, or commit to install (default: main)
   AEGISONE_SOURCE_DIR  Use an existing checkout instead of cloning
   AEGISONE_DRY_RUN=1   Print the installation plan without changing anything
@@ -205,7 +213,8 @@ Updater settings:
   AEGISONE_UPDATE_ALLOW_DEV=0  Skip automatic updates of canary/development builds
   AEGISONE_UPDATE_PANEL_SHA256, AEGISONE_UPDATE_WINGS_SHA256
                              Optional SHA-256 checks for release artifacts
-  AEGISONE_RELEASES_URL  Official release manifest (override for mirrors/tests)
+  AEGISONE_RELEASES_URL  Optional combined release-manifest override
+                         (default: GitHub Releases API for the monorepo)
 
 Updater flags:
   --panel-only, --wings-only
@@ -964,13 +973,29 @@ ensure_go() {
   go_version_supported || die "The installed Go toolchain is not usable."
 }
 
+docker_daemon_ready() {
+  command -v docker >/dev/null 2>&1 || return 1
+  docker info >/dev/null 2>&1
+}
+
 prepare_wings_dependencies() {
   install_base_packages
   ensure_go
-  if is_true "$AEGISONE_INSTALL_DEPS"; then
-    setup_docker_repository
-    package_install docker-ce docker-ce-cli containerd.io
+
+  if docker_daemon_ready; then
+    log "Existing Docker installation and daemon detected. Skipping Docker installation."
+    return 0
   fi
+
+  if ! is_true "$AEGISONE_INSTALL_DEPS"; then
+    die "Docker is unavailable. Install Docker and ensure its daemon is running."
+  fi
+
+  log "Docker daemon not detected. Installing Docker CE."
+  setup_docker_repository
+  package_install docker-ce docker-ce-cli containerd.io
+
+  docker_daemon_ready || warn "Docker was installed but its daemon is not running yet."
 }
 
 service_start() {
@@ -2030,8 +2055,16 @@ install_wings() {
     configure_wings_node
   fi
   if [[ -s "$WINGS_CONFIG_DIR/config.yml" ]]; then chmod 600 "$WINGS_CONFIG_DIR/config.yml"; fi
-  if ! service_start docker; then
-    die "Docker service could not be found or started. Wings requires Docker."
+  if ! docker_daemon_ready; then
+    if is_true "$AEGISONE_SKIP_SERVICES"; then
+      die "Docker daemon is not accessible. Start Docker before installing Wings."
+    fi
+
+    if ! service_start docker || ! docker_daemon_ready; then
+      die "Docker service could not be started. Wings requires a working Docker daemon."
+    fi
+  else
+    log "Docker daemon is already running."
   fi
   if [[ -s "$WINGS_CONFIG_DIR/config.yml" ]]; then
     if ! is_true "$AEGISONE_SKIP_SERVICES"; then
@@ -2108,18 +2141,107 @@ release_manifest_value() {
   ' "$file" "$key"
 }
 
+github_releases_api_url() {
+  local repository="$AEGISONE_GITHUB_REPOSITORY"
+  if [[ "$repository" =~ ^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)$ ]]; then
+    printf 'https://api.github.com/repos/%s/%s/releases?per_page=100\n' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
+    return 0
+  fi
+  return 1
+}
+
+github_release_manifest() {
+  local response="$1"
+  local destination="$2"
+  local architecture="$3"
+  "$PHP_BIN" -r '
+    $releases = json_decode(file_get_contents($argv[1]), true);
+    if (! is_array($releases) || ! array_is_list($releases)) {
+      exit(1);
+    }
+    $architecture = $argv[2];
+    $result = [
+        "panel" => "",
+        "wings" => "",
+        "panel_tag" => "",
+        "wings_tag" => "",
+    ];
+    foreach (["panel", "wings"] as $component) {
+        $pattern = $component === "panel"
+            ? "/^(?:panel-)?v?([0-9]+\\.[0-9]+\\.[0-9]+)$/"
+            : "/^(?:wings-)?v?([0-9]+\\.[0-9]+\\.[0-9]+)$/";
+        foreach ($releases as $release) {
+            if (! is_array($release) || ! empty($release["draft"]) || ! empty($release["prerelease"])) {
+                continue;
+            }
+            $tag = $release["tag_name"] ?? "";
+            if (! is_string($tag) || ! preg_match($pattern, $tag, $matches)) {
+                continue;
+            }
+            $assets = $release["assets"] ?? [];
+            if (! is_array($assets)) {
+                continue;
+            }
+            foreach ($assets as $asset) {
+                $name = is_array($asset) ? ($asset["name"] ?? "") : "";
+                if (! is_string($name)) {
+                    continue;
+                }
+                $matches_asset = $component === "panel"
+                    ? $name === "panel.tar.gz"
+                    : $name === "wings_linux_" . $architecture;
+                if ($matches_asset) {
+                    $result[$component] = $matches[1];
+                    $result[$component . "_tag"] = $tag;
+                    break 2;
+                }
+            }
+        }
+    }
+    echo json_encode($result, JSON_UNESCAPED_SLASHES);
+  ' "$response" "$architecture" > "$destination"
+}
+
 fetch_release_manifest() {
   local manifest="$WORK_DIR/releases.json"
+  local api_url=""
+  local github_metadata=0
   require_command curl
-  log "Checking the official Panel and Wings release manifest"
-  if ! curl -fsSL --connect-timeout 10 --max-time 30 "$AEGISONE_RELEASES_URL" -o "$manifest"; then
-    die "Could not download the official release manifest from $AEGISONE_RELEASES_URL."
+  if [[ -n "$AEGISONE_RELEASES_URL" ]]; then
+    log "Checking the official Panel and Wings release manifest"
+    if ! curl -fsSL --connect-timeout 10 --max-time 30 "$AEGISONE_RELEASES_URL" -o "$manifest"; then
+      die "Could not download the official release manifest from $AEGISONE_RELEASES_URL."
+    fi
+  else
+    if ! api_url="$(github_releases_api_url)"; then
+      die "AEGISONE_GITHUB_REPOSITORY must be an HTTPS GitHub repository URL for automatic updates."
+    fi
+    github_metadata=1
+    log "Checking GitHub releases for Panel and Wings in $AEGISONE_GITHUB_REPOSITORY"
+    if ! curl -fsSL --connect-timeout 10 --max-time 30 \
+      -H 'Accept: application/vnd.github+json' \
+      -H 'X-GitHub-Api-Version: 2022-11-28' \
+      "$api_url" -o "$WORK_DIR/github-releases.json"; then
+      die "Could not download GitHub release metadata from $api_url."
+    fi
+    if ! github_release_manifest "$WORK_DIR/github-releases.json" "$manifest" "${GO_ARCH:-amd64}"; then
+      die "The GitHub release metadata is not valid JSON."
+    fi
   fi
   if ! RELEASE_PANEL_VERSION="$(release_manifest_value "$manifest" panel)"; then
     die "The official release manifest is not valid JSON."
   fi
   if ! RELEASE_WINGS_VERSION="$(release_manifest_value "$manifest" wings)"; then
     die "The official release manifest is not valid JSON."
+  fi
+  if ! RELEASE_PANEL_TAG="$(release_manifest_value "$manifest" panel_tag)"; then
+    die "The official release manifest is not valid JSON."
+  fi
+  if ! RELEASE_WINGS_TAG="$(release_manifest_value "$manifest" wings_tag)"; then
+    die "The official release manifest is not valid JSON."
+  fi
+  if ((github_metadata)) && [[ -z "$RELEASE_PANEL_VERSION" && -z "$RELEASE_WINGS_VERSION" ]]; then
+    die "No GitHub releases with Panel or Wings artifacts were found in $AEGISONE_GITHUB_REPOSITORY."
   fi
   # Missing fields are handled by the component-specific validation below.
   # This keeps a Wings-only update usable with a partial mirror manifest.
@@ -2425,7 +2547,11 @@ run_update() {
   # component. A bad release therefore leaves the running installation intact.
   local panel_archive="" wings_url=""
   if ((update_panel)); then
-    local panel_url="$AEGISONE_PANEL_RELEASE_BASE/v$panel_latest/panel.tar.gz"
+    local panel_tag="v$panel_latest"
+    if ((panel_explicit == 0)) && [[ -n "$RELEASE_PANEL_TAG" ]]; then
+      panel_tag="$RELEASE_PANEL_TAG"
+    fi
+    local panel_url="$AEGISONE_PANEL_RELEASE_BASE/$panel_tag/panel.tar.gz"
     panel_archive="$WORK_DIR/panel-$panel_latest.tar.gz"
     log "Downloading the Panel $panel_latest release artifact"
     if ! download_update_artifact "$panel_url" "$panel_archive"; then
@@ -2439,7 +2565,11 @@ run_update() {
     fi
   fi
   if ((update_wings)); then
-    wings_url="$AEGISONE_WINGS_RELEASE_BASE/v$wings_latest/wings_linux_${GO_ARCH:-amd64}"
+    local wings_tag="v$wings_latest"
+    if ((wings_explicit == 0)) && [[ -n "$RELEASE_WINGS_TAG" ]]; then
+      wings_tag="$RELEASE_WINGS_TAG"
+    fi
+    wings_url="$AEGISONE_WINGS_RELEASE_BASE/$wings_tag/wings_linux_${GO_ARCH:-amd64}"
     if ! prepare_wings_candidate "$wings_latest" "$wings_url"; then
       die "The Wings release artifact failed validation; no components were updated."
     fi
