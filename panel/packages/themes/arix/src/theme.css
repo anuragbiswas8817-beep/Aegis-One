@@ -64,6 +64,27 @@
     --color-scheme: light;
 }
 
+/* Keep the console and editor in Arix's dark indigo palette in either scheme. */
+:root,
+.dark {
+    --sunken: var(--muted);
+    --terminal-background: #0b0d2a;
+    --terminal-foreground: #f4f4f4;
+    --terminal-cursor: var(--terminal-background);
+    --editor-background: #0b0d2a;
+    --editor-foreground: #f4f4f4;
+    --editor-caret: #8b7cff;
+    --editor-selection: #42425b;
+    --editor-border: #42425b;
+    --editor-muted: #b2b2c1;
+    --editor-active-line: #1d1d37;
+    --editor-search-match: #4a35cf;
+    --editor-search-match-selected: #8b7cff;
+    --editor-tooltip: #1d1d37;
+    --editor-tooltip-border: #42425b;
+    --editor-selected-foreground: #fff;
+}
+
 .arix-surface,
 .arix-sidebar,
 .arix-topbar,
@@ -386,5 +407,180 @@
 
     .arix-classic-auth main > div {
         margin-inline: 0;
+    }
+}
+
+/* Server area: the engine supplies the models and pages; these layers supply Arix's frame. */
+.arix-server-layout,
+.arix-page,
+.arix-console {
+    min-width: 0;
+}
+
+.arix-server-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-block: var(--layout-page-spacing) 1rem;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: calc(var(--radius) * 1.4);
+    background: linear-gradient(135deg, #17133d, var(--primary));
+    padding: 1.25rem;
+    color: #fff;
+    box-shadow: 0 12px 35px rgb(4 5 25 / 18%);
+}
+
+.arix-server-header-copy {
+    min-width: 0;
+    flex: 1 1 14rem;
+}
+
+.arix-server-header-copy h1 {
+    overflow: hidden;
+    margin: 0.25rem 0;
+    color: inherit;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.arix-server-header-copy p {
+    overflow: hidden;
+    margin: 0;
+    color: rgb(255 255 255 / 70%);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.arix-server-kicker {
+    color: rgb(255 255 255 / 65%);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.arix-server-header-actions {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.arix-server-header .arix-power button {
+    color: #fff;
+    white-space: nowrap;
+}
+
+/* Restyle Classic's measured navigation without replacing its overflow, menu or slot behavior. */
+.arix-classic-server-layout > div:first-child {
+    margin-block: 0 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: 0 8px 24px rgb(4 5 25 / 8%);
+}
+
+.arix-classic-server-layout > div:first-child > div {
+    gap: 0.25rem;
+    padding: 0.375rem;
+}
+
+.arix-classic-server-layout [data-nav-item] {
+    border-radius: var(--radius);
+    transition:
+        background-color 150ms,
+        color 150ms,
+        box-shadow 150ms;
+}
+
+.arix-classic-server-layout [data-nav-item]:hover {
+    background: var(--popover);
+    color: var(--foreground);
+}
+
+.arix-classic-server-layout [data-nav-item][data-status='active'] {
+    background: var(--accent);
+    color: var(--primary);
+    box-shadow: none;
+}
+
+.arix-classic-server-layout [data-nav-item] > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.arix-console-grid {
+    align-items: start;
+}
+
+.arix-console-terminal {
+    min-width: 0;
+}
+
+.arix-terminal {
+    min-height: 30rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: 0 12px 35px rgb(4 5 25 / 12%);
+}
+
+.arix-console-stats {
+    min-width: 0;
+}
+
+.arix-console-graphs {
+    min-width: 0;
+}
+
+.arix-server-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.arix-server-tile {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.arix-server-tile .arix-server-card {
+    height: 100%;
+}
+
+.arix-server-tile-power {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+@media (max-width: 39.99rem) {
+    .arix-server-header {
+        align-items: flex-start;
+        padding: 1rem;
+    }
+
+    .arix-server-header-actions {
+        justify-content: flex-start;
+    }
+
+    .arix-terminal {
+        min-height: 22rem;
     }
 }
