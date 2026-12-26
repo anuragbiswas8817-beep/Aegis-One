@@ -78,7 +78,7 @@ class SettingsController extends ClientApiController
      * @throws Throwable
      */
     #[Endpoint('Set server Docker image', 'Updates the server Docker image to one of the images allowed by the server egg.')]
-    #[BodyParam('docker_image', 'string', 'The Docker image to use.', required: true, example: 'ghcr.io/aegisone/yolks:java_21')]
+    #[BodyParam('docker_image', 'string', 'The Docker image to use.', required: true, example: 'ghcr.io/pterodactyl/yolks:java_21')]
     #[ScribeResponse(status: 204, description: 'Docker image updated.')]
     #[ScribeResponse(self::BAD_REQUEST_ERROR, status: 400, description: 'The server image was manually set by an administrator and cannot be changed through this endpoint.')]
     public function dockerImage(SetDockerImageRequest $request, UpdatesServerDockerImage $dockerImage, Server $server): JsonResponse

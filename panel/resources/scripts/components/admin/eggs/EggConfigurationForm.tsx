@@ -124,7 +124,7 @@ const EggConfigurationFields = ({
                                 id='dockerImages'
                                 label='Docker Images'
                                 rows={4}
-                                placeholder='ghcr.io/aegisone/yolks:debian'
+                                placeholder='ghcr.io/pterodactyl/yolks:debian'
                                 description={
                                     'The docker images available to servers using this egg. Enter one per line. ' +
                                     'Optionally provide a display name by prefixing the image with the name and a ' +

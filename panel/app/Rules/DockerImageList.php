@@ -30,7 +30,7 @@ class DockerImageList implements ValidationRule
      */
     public function docs(): array
     {
-        return ['description' => 'One image per line, optionally prefixed with a display name and a pipe (<code>Java 21|ghcr.io/aegisone/yolks:java_21</code>). Each must be at most 191 characters and match the regex /^[\w#\.\/\- ]*\|?~?[\w\.\/\-:@ ]*$/.'];
+        return ['description' => 'One image per line, optionally prefixed with a display name and a pipe (<code>Java 21|ghcr.io/pterodactyl/yolks:java_21</code>). Each must be at most 191 characters and match the regex /^[\w#\.\/\- ]*\|?~?[\w\.\/\-:@ ]*$/.'];
     }
 
     public function validate(string $attribute, mixed $value, Closure $fail): void

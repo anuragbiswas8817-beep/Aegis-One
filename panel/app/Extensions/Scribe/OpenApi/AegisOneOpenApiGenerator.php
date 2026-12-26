@@ -1999,7 +1999,7 @@ class AegisOneOpenApiGenerator extends OpenApiGenerator
             $properties['docker_images'] = [
                 'type' => 'object',
                 'additionalProperties' => ['type' => 'string'],
-                'example' => ['Java 23' => 'ghcr.io/aegisone/yolks:java_23'],
+                'example' => ['Java 23' => 'ghcr.io/pterodactyl/yolks:java_23'],
             ];
         }
 

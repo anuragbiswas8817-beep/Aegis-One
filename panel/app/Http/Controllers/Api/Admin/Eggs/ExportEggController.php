@@ -29,7 +29,7 @@ class ExportEggController extends AdminApiController
         'features' => ['eula'],
         'tags' => ['minecraft'],
         'docker_images' => [
-            'Java 21' => 'ghcr.io/aegisone/yolks:java_21',
+            'Java 21' => 'ghcr.io/pterodactyl/yolks:java_21',
         ],
         'startup' => 'java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}',
     ];

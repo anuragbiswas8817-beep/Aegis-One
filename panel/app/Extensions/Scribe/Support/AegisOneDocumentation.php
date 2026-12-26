@@ -256,7 +256,7 @@ class AegisOneDocumentation
             $name === 'default_value' => 'server.jar',
             $name === 'description' => 'A short description.',
             $name === 'directory' => '/config',
-            $name === 'docker_image' => 'ghcr.io/aegisone/yolks:java_21',
+            $name === 'docker_image' => 'ghcr.io/pterodactyl/yolks:java_21',
             $name === 'env_variable' => 'SERVER_JARFILE',
             $name === 'file' => '/server.properties',
             $name === 'filename' => 'server.properties',

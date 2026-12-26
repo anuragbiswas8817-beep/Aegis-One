@@ -43,7 +43,7 @@ class ServerController extends AdminApiController
     #[QueryParam('filter[uuidShort]', 'string', 'Filter servers by short UUID identifier.', required: false, example: '1b19cf3f')]
     #[QueryParam('filter[name]', 'string', 'Filter servers by name.', required: false, example: 'Survival')]
     #[QueryParam('filter[external_id]', 'string', 'Filter servers by external identifier.', required: false, example: 'remote-123')]
-    #[QueryParam('filter[image]', 'string', 'Filter servers by Docker image.', required: false, example: 'ghcr.io/aegisone/yolks:java_21')]
+    #[QueryParam('filter[image]', 'string', 'Filter servers by Docker image.', required: false, example: 'ghcr.io/pterodactyl/yolks:java_21')]
     #[QueryParam('filter[node_id]', 'integer', 'Filter servers by node ID.', required: false, example: 1)]
     #[QueryParam('filter[owner_id]', 'integer', 'Filter servers by owner user ID.', required: false, example: 1)]
     #[QueryParam('sort', 'string', 'Sort servers by id, uuid, name, or creation time. Prefix with a hyphen for descending order.', required: false, example: '-created_at')]
