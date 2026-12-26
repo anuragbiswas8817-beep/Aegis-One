@@ -47,6 +47,7 @@ final readonly class SetExtensionEnabled implements SetsExtensionEnabled
     {
         $manifest ??= $this->extensions->discovered()->get($identifier);
         throw_if($manifest === null, InvalidExtensionException::class, "Extension \"{$identifier}\" is not installed.");
+        throw_if($manifest->bundled, InvalidExtensionException::class, "Bundled theme \"{$identifier}\" ships with the panel and cannot be enabled or disabled here.");
         $this->checkStateChange($manifest, $enabled);
         Event::dispatch($enabled ? new ExtensionEnabling($manifest) : new ExtensionDisabling($manifest));
 

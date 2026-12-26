@@ -70,6 +70,12 @@ class ExtensionAssetPublisher
     /** The URL of a file of the published build, by its path inside dist. */
     public function assetUrl(ExtensionManifest $manifest, string $file): string
     {
+        // Bundled themes are published directly by the panel's frontend build. They do not
+        // have an install-time version directory or an `_current` pointer.
+        if ($manifest->bundled) {
+            return sprintf('/assets/extensions/%s/%s?v=%s', $manifest->id, $file, Str::slug($manifest->version));
+        }
+
         $version = $this->currentVersion($manifest->id);
         if ($version !== null) {
             return sprintf('/assets/extensions/%s/%s/%s', $manifest->id, $version, $file);
@@ -78,8 +84,24 @@ class ExtensionAssetPublisher
         return sprintf('/assets/extensions/%s/%s?v=%s', $manifest->id, $file, Str::slug($manifest->version));
     }
 
+    /** The source file for a declared dist path, or its published counterpart for a bundled theme. */
+    public function buildFile(ExtensionManifest $manifest, string $file): string
+    {
+        $relative = str_starts_with($file, 'dist/') ? Str::after($file, 'dist/') : $file;
+
+        return $manifest->bundled
+            ? $this->publishedPath($manifest->id).DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, $relative)
+            : $manifest->path(...explode('/', $file));
+    }
+
     public function publish(ExtensionManifest $manifest): void
     {
+        // The build script has already copied bundled assets into public/assets. Staging them
+        // again here would require a second, install-time source tree in production images.
+        if ($manifest->bundled) {
+            return;
+        }
+
         $version = $this->stage($manifest);
         if ($version !== null) {
             $this->activate($manifest->id, $version);
@@ -116,7 +138,7 @@ class ExtensionAssetPublisher
 
     public function stage(ExtensionManifest $manifest): ?string
     {
-        if (! $manifest->hasAssets()) {
+        if ($manifest->bundled || ! $manifest->hasAssets()) {
             return null;
         }
 
@@ -178,13 +200,17 @@ class ExtensionAssetPublisher
 
     public function missingBuildReason(ExtensionManifest $manifest): ?string
     {
-        if ($manifest->hasUi() && ! is_file($manifest->path($manifest->uiEntry ?? ExtensionManifest::UI_ENTRY))) {
-            return "Extension \"{$manifest->id}\" declares ui.entry \"{$manifest->uiEntry}\" but the built file is missing - build the extension before installing.";
+        if ($manifest->hasUi() && ! is_file($this->buildFile($manifest, $manifest->uiEntry ?? ExtensionManifest::UI_ENTRY))) {
+            return $manifest->bundled
+                ? "Bundled theme \"{$manifest->id}\" has no published client.js - run the panel's frontend build."
+                : "Extension \"{$manifest->id}\" declares ui.entry \"{$manifest->uiEntry}\" but the built file is missing - build the extension before installing.";
         }
 
         $stylesheet = $manifest->theme?->stylesheet;
-        if ($stylesheet !== null && ! is_file($manifest->path(...explode('/', $stylesheet)))) {
-            return "Theme \"{$manifest->id}\" declares theme.stylesheet \"{$stylesheet}\" but the built file is missing - build the theme before installing.";
+        if ($stylesheet !== null && ! is_file($this->buildFile($manifest, $stylesheet))) {
+            return $manifest->bundled
+                ? "Bundled theme \"{$manifest->id}\" has no published theme.css - run the panel's frontend build."
+                : "Theme \"{$manifest->id}\" declares theme.stylesheet \"{$stylesheet}\" but the built file is missing - build the theme before installing.";
         }
 
         return null;
@@ -200,7 +226,24 @@ class ExtensionAssetPublisher
             return null;
         }
 
-        return $this->missingBuildReason($manifest)
+        $missing = $this->missingBuildReason($manifest);
+        if ($manifest->bundled) {
+            if ($missing !== null) {
+                return $missing;
+            }
+
+            // Check the actual web-served directory, not a dist directory that a production
+            // image intentionally does not contain.
+            try {
+                ExtensionDistFiles::list($this->publishedPath($manifest->id), 'published assets');
+            } catch (InvalidExtensionException $exception) {
+                return "Bundled theme \"{$manifest->id}\" {$exception->getMessage()}";
+            }
+
+            return $missing;
+        }
+
+        return $missing
             ?? $this->distFilesReason($manifest)
             ?? ($manifest->isTheme() ? null : $this->stylesheets->conflictReason($manifest));
     }

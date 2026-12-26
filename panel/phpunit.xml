@@ -18,6 +18,8 @@
     <env name="RECAPTCHA_ENABLED" value="(false)"/>
     <env name="SESSION_DRIVER" value="array"/>
     <env name="AEGISONE_EXTENSIONS_DIRECTORY" value="tests/Fixtures/extensions"/>
+    <!-- Theme packages are opt-in in tests; individual tests enable a bundled fixture. -->
+    <env name="AEGISONE_BUNDLED_THEMES" value=""/>
   </php>
   <source>
     <include>

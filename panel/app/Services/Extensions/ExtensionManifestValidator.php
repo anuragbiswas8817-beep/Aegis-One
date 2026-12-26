@@ -24,7 +24,7 @@ class ExtensionManifestValidator
     /** @var list<string>|null */
     private ?array $panelNamespaces = null;
 
-    public function fromDirectory(string $directory): ExtensionManifest
+    public function fromDirectory(string $directory, bool $bundled = false): ExtensionManifest
     {
         $path = mb_rtrim($directory, '/\\').DIRECTORY_SEPARATOR.ExtensionManifest::FILENAME;
         throw_unless(is_file($path), InvalidExtensionException::class, 'No '.ExtensionManifest::FILENAME." found in {$directory}.");
@@ -97,6 +97,7 @@ class ExtensionManifestValidator
             uiEntry: $uiEntry,
             uiMode: $uiMode,
             provider: $provider,
+            bundled: $bundled,
         );
     }
 

@@ -112,6 +112,7 @@ class ExtensionServiceProvider extends ServiceProvider
         foreach ($extensions->discovered() as $manifest) {
             $record = $records->get($manifest->id);
             $state = match (true) {
+                $manifest->bundled => 'enabled (bundled)',
                 $record === null => 'not registered',
                 $record->error !== null => $record->enabled ? 'enabled, failing' : 'disabled, failing',
                 $record->enabled => 'enabled',

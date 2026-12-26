@@ -249,6 +249,7 @@ class ExtensionController extends AdminApiController
     {
         $records = $extensions->records();
         $extensionsList = $extensions->discovered()
+            ->reject(fn (ExtensionManifest $manifest): bool => $manifest->bundled)
             ->map(fn (ExtensionManifest $manifest): array => $this->serializeManifest($manifest, $records->get($manifest->id), $assets))
             ->values();
 

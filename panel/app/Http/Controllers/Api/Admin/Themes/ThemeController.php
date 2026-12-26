@@ -214,7 +214,7 @@ class ThemeController extends AdminApiController
     }
 
     /**
-     * @return array{theme: ExtensionManifest|null, icon_url: string|null, enabled: bool, active: bool, previewing: bool, problem: string|null}
+     * @return array{theme: ExtensionManifest|null, icon_url: string|null, builtin: bool, enabled: bool, active: bool, previewing: bool, problem: string|null}
      */
     private function item(Request $request, ThemeRepository $themes, ExtensionRepository $extensions, ExtensionAssetPublisher $assets, ?ExtensionManifest $theme): array
     {
@@ -223,7 +223,8 @@ class ThemeController extends AdminApiController
         return [
             'theme' => $theme,
             'icon_url' => $theme instanceof ExtensionManifest ? $assets->iconUrl($theme) : null,
-            'enabled' => ! $theme instanceof ExtensionManifest || once(fn (): Collection => $extensions->records())->get($id)?->enabled === true,
+            'builtin' => $theme === null || $theme->bundled,
+            'enabled' => $theme === null || ($theme->bundled ? config('extensions.enabled') && $extensions->enabled()->has($id) : once(fn (): Collection => $extensions->records())->get($id)?->enabled === true),
             'active' => $themes->active() === $id,
             'previewing' => $this->previewing($request) === $id,
             'problem' => $themes->activationProblem($id),
