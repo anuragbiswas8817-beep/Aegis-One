@@ -61,7 +61,7 @@ services:
       timeout: 5s
       retries: 5
   panel:
-    image: ghcr.io/aegisone/panel:latest
+    image: ghcr.io/pterodactyl/panel:latest
     restart: unless-stopped
     # Longer than the worker timeout; lets running jobs finish before shutdown.
     stop_grace_period: 90s

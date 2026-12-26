@@ -96,7 +96,7 @@ func newInstallerTestProcess(t *testing.T, fake *fakeInstallerDocker) *Installat
 	return &InstallationProcess{
 		Server: s,
 		Script: &remote.InstallationScript{
-			ContainerImage: "ghcr.io/aegisone/installers:debian",
+			ContainerImage: "ghcr.io/pterodactyl/installers:debian",
 			Entrypoint:     "bash",
 			Script:         "echo installing",
 		},

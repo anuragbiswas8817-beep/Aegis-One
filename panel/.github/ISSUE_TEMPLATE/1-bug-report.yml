@@ -57,7 +57,7 @@ body:
     attributes:
       label: Docker Image
       description: The specific Docker image you are using for the game(s) above.
-      placeholder: ghcr.io/aegisone/yolks:java_17
+      placeholder: ghcr.io/pterodactyl/yolks:java_17
 
   - type: textarea
     id: panel-logs

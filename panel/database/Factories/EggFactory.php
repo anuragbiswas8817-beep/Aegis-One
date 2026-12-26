@@ -30,7 +30,7 @@ class EggFactory extends Factory
             'author' => 'support@aegisone.io',
             'name' => fake()->name(),
             'description' => implode(' ', fake()->sentences()),
-            'docker_images' => ['Java' => 'ghcr.io/aegisone/yolks:java_23'],
+            'docker_images' => ['Java' => 'ghcr.io/pterodactyl/yolks:java_23'],
             'features' => ['eula'],
             'file_denylist' => ['secret.txt'],
             'startup' => 'java -jar test.jar',

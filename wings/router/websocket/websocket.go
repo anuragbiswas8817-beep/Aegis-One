@@ -94,18 +94,11 @@ func GetHandler(s *server.Server, w http.ResponseWriter, r *http.Request, c *gin
 	upgrader := websocket.Upgrader{
 		EnableCompression: true,
 		// Ensure that the websocket request is originating from the Panel itself,
-		// and not some other location.
+		// and not some other location. Compare URL origins rather than raw strings
+		// so a trailing slash or subpath in PanelLocation does not cause a 403.
 		CheckOrigin: func(r *http.Request) bool {
-			o := r.Header.Get("Origin")
-			if o == config.Get().PanelLocation {
-				return true
-			}
-			for _, origin := range config.Get().AllowedOrigins {
-				if origin == "*" || origin == o {
-					return true
-				}
-			}
-			return false
+			cfg := config.Get()
+			return originAllowed(r.Header.Get("Origin"), cfg.PanelLocation, cfg.AllowedOrigins)
 		},
 	}
 

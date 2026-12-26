@@ -190,8 +190,8 @@ function useStartupVariablesModel(): StartupVariablesModel {
 const resolved = async () => {};
 
 const images = [
-    { label: 'Java 21', value: 'ghcr.io/aegisone/yolks:java_21' },
-    { label: 'Java 17', value: 'ghcr.io/aegisone/yolks:java_17' },
+    { label: 'Java 21', value: 'ghcr.io/pterodactyl/yolks:java_21' },
+    { label: 'Java 17', value: 'ghcr.io/pterodactyl/yolks:java_17' },
 ];
 const image = (options: Partial<StartupImageModel> = {}): StartupImageModel => ({
     image: images[0].value,
