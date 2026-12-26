@@ -29,9 +29,9 @@ use Symfony\Component\Console\Helper\ProgressBar;
         {--skip-download : If set no archive will be downloaded.}')]
 class UpgradeCommand extends Command
 {
-    public const string RELEASES_URL = 'https://api.github.com/repos/aegisone/panel/releases';
+    public const string RELEASES_URL = 'https://api.github.com/repos/anuragbiswas8817-beep/Aegis-One/releases';
 
-    protected const string DEFAULT_URL = 'https://github.com/aegisone/panel/releases/download/v%s/panel.tar.gz';
+    protected const string DEFAULT_URL = 'https://github.com/anuragbiswas8817-beep/Aegis-One/releases/download/panel-v%s/panel.tar.gz';
 
     /**
      * The only major version this command installs. Moving between major versions takes
@@ -233,7 +233,15 @@ class UpgradeCommand extends Command
                 }
 
                 $tag = $release['tag_name'] ?? null;
-                if (! is_string($tag) || preg_match('/^v(\d+\.\d+\.\d+)$/', $tag, $matches) !== 1) {
+                if (! is_string($tag) || preg_match('/^(?:panel-)?v?(\d+\.\d+\.\d+)$/', $tag, $matches) !== 1) {
+                    continue;
+                }
+
+                $assets = $release['assets'] ?? [];
+                $hasArchive = is_array($assets) && collect($assets)->contains(
+                    fn (mixed $asset): bool => is_array($asset) && ($asset['name'] ?? null) === 'panel.tar.gz'
+                );
+                if (! $hasArchive) {
                     continue;
                 }
 

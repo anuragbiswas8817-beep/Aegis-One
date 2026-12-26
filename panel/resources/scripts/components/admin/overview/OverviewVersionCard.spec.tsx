@@ -30,7 +30,7 @@ describe('OverviewVersionCard', () => {
         expect(screen.getByRole('alert')).toHaveTextContent('A panel update is available.');
         expect(screen.getByRole('link', { name: '1.12.0' })).toHaveAttribute(
             'href',
-            'https://github.com/aegisone/panel/releases/v1.12.0'
+            'https://github.com/anuragbiswas8817-beep/Aegis-One/releases/tag/panel-v1.12.0'
         );
         expect(screen.getByRole('link', { name: 'update guide' })).toHaveAttribute(
             'href',

@@ -14,6 +14,8 @@ class SoftwareVersionService
 {
     public const string VERSION_CACHE_KEY = 'aegisone:versioning_data';
 
+    public const string RELEASES_URL = 'https://api.github.com/repos/anuragbiswas8817-beep/Aegis-One/releases?per_page=100';
+
     /** @var SoftwareVersionData|null */
     private ?array $result = null;
 
@@ -26,7 +28,7 @@ class SoftwareVersionService
     ) {}
 
     /**
-     * Get the latest version of the panel from the CDN servers.
+     * Get the latest stable Panel version from GitHub Releases.
      */
     public function getPanel(): string
     {
@@ -34,7 +36,7 @@ class SoftwareVersionService
     }
 
     /**
-     * Get the latest version of the daemon from the CDN servers.
+     * Get the latest stable Wings version from GitHub Releases.
      */
     public function getDaemon(): string
     {
@@ -71,7 +73,7 @@ class SoftwareVersionService
     }
 
     /**
-     * Keeps the versioning cache up-to-date with the latest results from the CDN.
+     * Keeps the versioning cache up-to-date with the monorepo's GitHub releases.
      *
      * @return SoftwareVersionData
      */
@@ -87,9 +89,21 @@ class SoftwareVersionService
      */
     protected function cacheVersionData(): array
     {
-        $cached = $this->cache->remember(self::VERSION_CACHE_KEY, CarbonImmutable::now()->addMinutes(config()->integer('aegisone.cdn.cache_time', 60)), function (): array {
+        $url = config()->string('aegisone.releases.url', self::RELEASES_URL);
+        if ($url === '') {
+            $url = self::RELEASES_URL;
+        }
+        $cacheTime = config()->integer('aegisone.releases.cache_time', 60);
+        $cached = $this->cache->remember(self::VERSION_CACHE_KEY, CarbonImmutable::now()->addMinutes($cacheTime), function () use ($url): array {
             try {
-                $response = $this->client->request('GET', config()->string('aegisone.cdn.url'), ['timeout' => 5, 'connect_timeout' => 2]);
+                $response = $this->client->request('GET', $url, [
+                    'timeout' => 5,
+                    'connect_timeout' => 2,
+                    'headers' => [
+                        'Accept' => 'application/vnd.github+json',
+                        'X-GitHub-Api-Version' => '2022-11-28',
+                    ],
+                ]);
 
                 if ($response->getStatusCode() === 200) {
                     $data = json_decode($response->getBody()->__toString(), true, flags: JSON_THROW_ON_ERROR);
@@ -115,11 +129,70 @@ class SoftwareVersionService
             return [];
         }
 
+        // GitHub returns a list of releases; older mirrors may still return the
+        // flat panel/wings/discord/donations object used by the original API.
+        if (array_is_list($value)) {
+            return $this->normalizeReleases($value);
+        }
+
         $normalized = [];
         foreach (['panel', 'wings', 'discord', 'donations'] as $key) {
             $item = $value[$key] ?? null;
             if (is_string($item)) {
                 $normalized[$key] = $item;
+            }
+        }
+
+        return $normalized;
+    }
+
+    /**
+     * Select the newest stable release containing an artifact for each component.
+     *
+     * @param  list<mixed>  $releases
+     * @return array{panel?: string, wings?: string}
+     */
+    private function normalizeReleases(array $releases): array
+    {
+        $normalized = [];
+        foreach (['panel', 'wings'] as $component) {
+            $pattern = $component === 'panel'
+                ? '/^(?:panel-)?v?([0-9]+\\.[0-9]+\\.[0-9]+)$/'
+                : '/^(?:wings-)?v?([0-9]+\\.[0-9]+\\.[0-9]+)$/';
+            $latest = null;
+
+            foreach ($releases as $release) {
+                if (! is_array($release) || ! empty($release['draft']) || ! empty($release['prerelease'])) {
+                    continue;
+                }
+
+                $tag = $release['tag_name'] ?? null;
+                if (! is_string($tag) || preg_match($pattern, $tag, $matches) !== 1) {
+                    continue;
+                }
+
+                $assets = $release['assets'] ?? [];
+                if (! is_array($assets)) {
+                    continue;
+                }
+                $names = [];
+                foreach ($assets as $asset) {
+                    $name = is_array($asset) ? ($asset['name'] ?? null) : null;
+                    if (is_string($name)) {
+                        $names[] = $name;
+                    }
+                }
+                $hasArtifact = $component === 'panel'
+                    ? in_array('panel.tar.gz', $names, true)
+                    : in_array('wings_linux_amd64', $names, true) || in_array('wings_linux_arm64', $names, true);
+
+                if ($hasArtifact && ($latest === null || version_compare($matches[1], $latest, '>'))) {
+                    $latest = $matches[1];
+                }
+            }
+
+            if ($latest !== null) {
+                $normalized[$component] = $latest;
             }
         }
 

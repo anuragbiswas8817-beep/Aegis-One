@@ -85,16 +85,16 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | CDN
+    | GitHub releases
     |--------------------------------------------------------------------------
     |
-    | Information for the panel to use when contacting the CDN to confirm
-    | if panel is up to date.
+    | Panel and Wings versions are read from the monorepo's GitHub Releases API.
+    | The response contains release tags and their downloadable artifacts.
     */
 
-    'cdn' => [
+    'releases' => [
         'cache_time' => 60,
-        'url' => 'https://cdn.aegisone.io/releases/latest.json',
+        'url' => env('AEGISONE_RELEASES_URL') ?: 'https://api.github.com/repos/anuragbiswas8817-beep/Aegis-One/releases?per_page=100',
     ],
 
     /*

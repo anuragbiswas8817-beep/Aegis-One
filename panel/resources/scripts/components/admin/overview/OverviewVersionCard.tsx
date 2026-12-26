@@ -17,7 +17,7 @@ export default function OverviewVersionCard({ version }: { version: AdminVersion
                     You are running version <code className='font-mono'>{version.current}</code>; the latest available
                     is{' '}
                     <a
-                        href={`https://github.com/aegisone/panel/releases/v${version.latest}`}
+                        href={`https://github.com/anuragbiswas8817-beep/Aegis-One/releases/tag/panel-v${version.latest}`}
                         target='_blank'
                         rel='noreferrer'
                         className='font-mono underline transition-colors hover:text-accent'
