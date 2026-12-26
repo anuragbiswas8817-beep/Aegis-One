@@ -3,6 +3,10 @@ This file is a running track of new features and fixes to each version of the pa
 
 This project follows [Semantic Versioning](http://semver.org) guidelines.
 
+## v2.0.1
+### Fixed
+* Panel version checks and `p:upgrade` now use the Aegis-One monorepo GitHub Releases API and artifacts instead of the CDN and separate Panel repository.
+
 ## v2.0.0
 The first stable 2.0 release. To move a 1.x Panel to 2.0, follow [Upgrading From 1.x](https://docs.aegisone.io/v2/upgrading/upgrading-from-v1); `p:upgrade` does not upgrade a 1.x Panel to 2.0.
 

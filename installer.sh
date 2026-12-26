@@ -2170,6 +2170,8 @@ github_release_manifest() {
         $pattern = $component === "panel"
             ? "/^(?:panel-)?v?([0-9]+\\.[0-9]+\\.[0-9]+)$/"
             : "/^(?:wings-)?v?([0-9]+\\.[0-9]+\\.[0-9]+)$/";
+        $latest = null;
+        $latest_tag = "";
         foreach ($releases as $release) {
             if (! is_array($release) || ! empty($release["draft"]) || ! empty($release["prerelease"])) {
                 continue;
@@ -2190,12 +2192,16 @@ github_release_manifest() {
                 $matches_asset = $component === "panel"
                     ? $name === "panel.tar.gz"
                     : $name === "wings_linux_" . $architecture;
-                if ($matches_asset) {
-                    $result[$component] = $matches[1];
-                    $result[$component . "_tag"] = $tag;
-                    break 2;
+                if ($matches_asset && ($latest === null || version_compare($matches[1], $latest, ">"))) {
+                    $latest = $matches[1];
+                    $latest_tag = $tag;
+                    break;
                 }
             }
+        }
+        if ($latest !== null) {
+            $result[$component] = $latest;
+            $result[$component . "_tag"] = $latest_tag;
         }
     }
     echo json_encode($result, JSON_UNESCAPED_SLASHES);
@@ -2547,7 +2553,7 @@ run_update() {
   # component. A bad release therefore leaves the running installation intact.
   local panel_archive="" wings_url=""
   if ((update_panel)); then
-    local panel_tag="v$panel_latest"
+    local panel_tag="panel-v$panel_latest"
     if ((panel_explicit == 0)) && [[ -n "$RELEASE_PANEL_TAG" ]]; then
       panel_tag="$RELEASE_PANEL_TAG"
     fi
@@ -2565,7 +2571,7 @@ run_update() {
     fi
   fi
   if ((update_wings)); then
-    local wings_tag="v$wings_latest"
+    local wings_tag="wings-v$wings_latest"
     if ((wings_explicit == 0)) && [[ -n "$RELEASE_WINGS_TAG" ]]; then
       wings_tag="$RELEASE_WINGS_TAG"
     fi

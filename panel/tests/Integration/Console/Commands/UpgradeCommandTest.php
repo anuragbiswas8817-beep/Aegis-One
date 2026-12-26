@@ -23,7 +23,15 @@ const OPTIONS = ['--user' => 'tester', '--group' => 'tester', '--no-interaction'
 /** @param array<string, mixed> $overrides */
 function release(string $tag, array $overrides = []): array
 {
-    return ['tag_name' => $tag, 'draft' => false, 'prerelease' => false, ...$overrides];
+    $isPanelRelease = str_starts_with($tag, 'panel-') || preg_match('/^v?2\./', $tag) === 1;
+
+    return [
+        'tag_name' => $tag,
+        'draft' => false,
+        'prerelease' => false,
+        'assets' => $isPanelRelease ? [['name' => 'panel.tar.gz']] : [],
+        ...$overrides,
+    ];
 }
 
 /**
@@ -90,10 +98,25 @@ test('upgrade downloads the newest published 2.x release', function (): void {
     expect(Artisan::call('p:upgrade', OPTIONS))->toBe(0);
 
     Process::assertRan(fn (PendingProcess $process): bool => $process->command[0] === 'curl'
-        && end($process->command) === 'https://github.com/aegisone/panel/releases/download/v2.1.0/panel.tar.gz');
+        && end($process->command) === 'https://github.com/anuragbiswas8817-beep/Aegis-One/releases/download/panel-v2.1.0/panel.tar.gz');
     Process::assertRan(fn (PendingProcess $process): bool => $process->command[0] === 'tar' && $process->command[1] === '-xzvf');
     Process::assertRan(artisan('up'));
     expect(Artisan::output())->toContain('Panel has been successfully upgraded.');
+});
+
+test('upgrade uses prefixed monorepo tags and skips releases without the Panel archive', function (): void {
+    fakeReleases([
+        release('wings-v9.0.0', ['assets' => [['name' => 'wings_linux_amd64']]]),
+        release('panel-v2.0.9'),
+        release('panel-v2.1.0', ['assets' => []]),
+        release('panel-v2.0.10'),
+    ]);
+    fakeProcesses('2.0.10');
+
+    expect(Artisan::call('p:upgrade', OPTIONS))->toBe(0);
+
+    Process::assertRan(fn (PendingProcess $process): bool => $process->command[0] === 'curl'
+        && end($process->command) === 'https://github.com/anuragbiswas8817-beep/Aegis-One/releases/download/panel-v2.0.10/panel.tar.gz');
 });
 
 test('upgrade downloads the requested release', function (string $release): void {
@@ -103,7 +126,7 @@ test('upgrade downloads the requested release', function (string $release): void
 
     Http::assertNothingSent();
     Process::assertRan(fn (PendingProcess $process): bool => $process->command[0] === 'curl'
-        && end($process->command) === 'https://github.com/aegisone/panel/releases/download/v2.0.10/panel.tar.gz');
+        && end($process->command) === 'https://github.com/anuragbiswas8817-beep/Aegis-One/releases/download/panel-v2.0.10/panel.tar.gz');
 })->with(['2.0.10', 'v2.0.10']);
 
 test('upgrade refuses a release from another major version before changing anything', function (): void {
@@ -140,7 +163,7 @@ test('upgrade looks past the first page of releases', function (): void {
 
     Http::assertSentCount(2);
     Process::assertRan(fn (PendingProcess $process): bool => $process->command[0] === 'curl'
-        && end($process->command) === 'https://github.com/aegisone/panel/releases/download/v2.0.3/panel.tar.gz');
+        && end($process->command) === 'https://github.com/anuragbiswas8817-beep/Aegis-One/releases/download/panel-v2.0.3/panel.tar.gz');
 });
 
 test('upgrade refuses a release that is not a full version number', function (): void {
