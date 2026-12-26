@@ -160,6 +160,36 @@
             }
         },
         {
+            // TanStack Table intentionally mutates its table instance in useReactTable.
+            // Keep the React Compiler library warning scoped to the table integrations.
+            "files": [
+                "resources/scripts/components/admin/AdminResourceTables.spec.tsx",
+                "resources/scripts/components/admin/api/ApiKeysContainer.tsx",
+                "resources/scripts/components/admin/databases/DatabaseHostDetailContainer.tsx",
+                "resources/scripts/components/admin/databases/DatabaseHostsContainer.tsx",
+                "resources/scripts/components/admin/eggs/EggsContainer.tsx",
+                "resources/scripts/components/admin/locations/LocationDetailContainer.tsx",
+                "resources/scripts/components/admin/locations/LocationsContainer.tsx",
+                "resources/scripts/components/admin/mounts/MountDetailContainer.tsx",
+                "resources/scripts/components/admin/mounts/MountsContainer.tsx",
+                "resources/scripts/components/admin/nodes/NodeAllocationTab.tsx",
+                "resources/scripts/components/admin/nodes/NodeServersTab.tsx",
+                "resources/scripts/components/admin/nodes/NodeTable.spec.tsx",
+                "resources/scripts/components/admin/nodes/NodesContainer.tsx",
+                "resources/scripts/components/admin/servers/ServerDatabaseTab.tsx",
+                "resources/scripts/components/admin/servers/ServerMountsTab.tsx",
+                "resources/scripts/components/admin/servers/ServersContainer.tsx",
+                "resources/scripts/components/admin/tags/TagsContainer.tsx",
+                "resources/scripts/components/admin/users/UserDetailContainer.tsx",
+                "resources/scripts/components/admin/users/UsersContainer.tsx",
+                "resources/scripts/components/elements/table/DataTable.spec.tsx",
+                "resources/scripts/sdk/table.tsx"
+            ],
+            "rules": {
+                "react/incompatible-library": "off"
+            }
+        },
+        {
             // describe → it → act → callback nesting is normal in tests.
             "files": ["**/*.spec.{ts,tsx}"],
             "rules": {

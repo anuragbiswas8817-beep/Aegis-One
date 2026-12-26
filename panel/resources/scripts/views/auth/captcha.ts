@@ -19,6 +19,8 @@ interface AuthCaptcha {
 export function useCaptcha(): AuthCaptcha {
     const ref = useRef<InvisibleRecaptchaHandle>(null);
     const { enabled, siteKey } = useSiteSettings().recaptcha;
+    // The stable component closes over a ref and is only rendered after this hook returns.
+    // oxlint-disable-next-line react/refs
     const Captcha = useMemo(() => (enabled ? captchaLeaf(ref, siteKey || '') : null), [enabled, siteKey]);
     const token = useCallback(async () => {
         if (!enabled) {

@@ -146,14 +146,16 @@ func postServerRestoreBackup(c *gin.Context) {
 			return
 		}
 		go func(s *server.Server, b backup.BackupInterface, logger *slog.Logger) {
+			defer s.SetRestoring(false)
 			logger.Info("starting restoration process for server backup using local driver")
 			if err := s.RestoreBackup(b, nil, data.TruncateDirectory); err != nil {
 				logger.Error("failed to restore local backup to server", "error", err)
+				s.Events().Publish(server.DaemonMessageEvent, "Failed to restore server backup from a local backup.")
+			} else {
+				s.Events().Publish(server.DaemonMessageEvent, "Completed server restoration from local backup.")
+				logger.Info("completed server restoration from local backup")
 			}
-			s.Events().Publish(server.DaemonMessageEvent, "Completed server restoration from local backup.")
 			s.Events().Publish(server.BackupRestoreCompletedEvent, "")
-			logger.Info("completed server restoration from local backup")
-			s.SetRestoring(false)
 		}(s, b, logger)
 		hasError = false
 		c.Status(http.StatusAccepted)
@@ -164,12 +166,8 @@ func postServerRestoreBackup(c *gin.Context) {
 	// parse over the contents as we go in order to restore it to the server.
 	httpClient := backupRestoreHttpClient()
 	logger.Info("downloading backup from remote location...")
-	// TODO: this will hang if there is an issue. We can't use c.Request.Context() (or really any)
-	//  since it will be canceled when the request is closed which happens quickly since we push
-	//  this into the background.
-	//
-	// For now I'm just using the server context so at least the request is canceled if
-	// the server gets deleted.
+	// The request outlives the HTTP handler, so use the server context rather than
+	// c.Request.Context(). The client timeout also covers stalled response bodies.
 	req, err := http.NewRequestWithContext(s.Context(), http.MethodGet, data.DownloadUrl, nil)
 	if err != nil {
 		middleware.CaptureAndAbort(c, err)
@@ -200,14 +198,16 @@ func postServerRestoreBackup(c *gin.Context) {
 	}
 
 	go func(s *server.Server, uuid string, logger *slog.Logger) {
+		defer s.SetRestoring(false)
 		logger.Info("starting restoration process for server backup using S3 driver")
 		if err := s.RestoreBackup(backup.NewS3(client, uuid, ""), res.Body, data.TruncateDirectory); err != nil {
 			logger.Error("failed to restore remote S3 backup to server", "error", err)
+			s.Events().Publish(server.DaemonMessageEvent, "Failed to restore server backup from an S3 backup.")
+		} else {
+			s.Events().Publish(server.DaemonMessageEvent, "Completed server restoration from S3 backup.")
+			logger.Info("completed server restoration from S3 backup")
 		}
-		s.Events().Publish(server.DaemonMessageEvent, "Completed server restoration from S3 backup.")
 		s.Events().Publish(server.BackupRestoreCompletedEvent, "")
-		logger.Info("completed server restoration from S3 backup")
-		s.SetRestoring(false)
 	}(s, backupUuid, logger)
 
 	hasError = false
@@ -306,9 +306,19 @@ var sharedBackupRestoreTransport = sync.OnceValue(func() *http.Transport {
 	return transport
 })
 
+const backupRestoreDownloadTimeout = 2 * time.Hour
+
 func backupRestoreHttpClient() http.Client {
+	return backupRestoreHttpClientWithTimeout(backupRestoreDownloadTimeout)
+}
+
+func backupRestoreHttpClientWithTimeout(timeout time.Duration) http.Client {
 	return http.Client{
 		Transport: sharedBackupRestoreTransport(),
+		// The server context only stops the download when the server is deleted.
+		// Bound the entire request, including a stalled response body, so a failed
+		// restore cannot leave the server permanently marked as restoring.
+		Timeout: timeout,
 		CheckRedirect: func(req *http.Request, via []*http.Request) error {
 			if len(via) >= 10 {
 				return backupDownloadError("The provided backup link redirects too many times.")
