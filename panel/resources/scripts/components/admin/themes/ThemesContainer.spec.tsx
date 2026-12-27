@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -228,5 +228,60 @@ describe('themes page', () => {
 
         expect(await within(dialog).findByText('Section')).toBeInTheDocument();
         expect(within(dialog).getByText('Compact spacing')).toBeInTheDocument();
+    });
+
+    it('installs a dropped theme package and refreshes the theme list', async () => {
+        http.defaults.adapter = async (config) => {
+            requests(config);
+
+            if (config.method === 'post' && config.url === '/api/admin/extensions') {
+                return {
+                    data: { data: { id: 'aurora', name: 'Aurora', enabled: true } },
+                    status: 201,
+                    statusText: 'Created',
+                    headers: {},
+                    config,
+                };
+            }
+
+            if (config.url?.endsWith('/settings')) {
+                return respond(config, settings);
+            }
+
+            return respond(config, themes);
+        };
+
+        const user = setup();
+
+        await user.click(await screen.findByRole('button', { name: 'Install' }));
+        const dialog = await screen.findByRole('dialog', { name: 'Install theme' });
+        const dropZone = within(dialog).getByText('Drop a .pteroext or .zip file here, or choose one.').parentElement!;
+        const file = new File(['theme'], 'aurora.pteroext', { type: 'application/zip' });
+
+        fireEvent.drop(dropZone, { dataTransfer: { files: [file] } });
+        expect(await within(dialog).findByText('aurora.pteroext')).toBeInTheDocument();
+        await user.click(within(dialog).getByRole('button', { name: 'Install' }));
+
+        await waitFor(() =>
+            expect(requests).toHaveBeenCalledWith(
+                expect.objectContaining({ method: 'post', url: '/api/admin/extensions' })
+            )
+        );
+        const installRequest = requests.mock.calls.find(
+            ([config]) => config.method === 'post' && config.url === '/api/admin/extensions'
+        )![0];
+        const body = installRequest.data as FormData;
+
+        expect(body.get('package')).toBe(file);
+        expect(body.get('enable')).toBe('true');
+        expect(body.get('replace')).toBe('false');
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+        await waitFor(() =>
+            expect(
+                requests.mock.calls.filter(([config]) => config.method === 'get' && config.url === '/api/admin/themes')
+                    .length
+            ).toBeGreaterThanOrEqual(2)
+        );
+        expect(mocks.toastSuccess).toHaveBeenCalledWith('Theme installed', expect.anything());
     });
 });
