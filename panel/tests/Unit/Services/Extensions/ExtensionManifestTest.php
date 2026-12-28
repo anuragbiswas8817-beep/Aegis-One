@@ -89,6 +89,8 @@ test('rejects autoload namespaces the panel or its Composer packages already loa
     'the panel namespace' => ['AegisOne\\', 'AegisOne\\", which'],
     'inside the panel namespace' => ['AegisOne\\Extensions\\Billing\\', 'AegisOne\\", which'],
     'the panel namespace in another case' => ['aegisone\\Models\\', 'AegisOne\\", which'],
+    'the Pterodactyl compatibility namespace' => ['Pterodactyl\\Extensions\\', 'Pterodactyl\\", which'],
+    'inside the Pterodactyl compatibility namespace' => ['pterodactyl\\Models\\', 'Pterodactyl\\", which'],
     'inside the framework' => ['Illuminate\\Support\\', 'Illuminate\\", which'],
     'a framework vendor' => ['Laravel\\Billing\\', 'Laravel\\", which'],
     'symfony' => ['Symfony\\Component\\Console\\', 'Symfony\\", which'],

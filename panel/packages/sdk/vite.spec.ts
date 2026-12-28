@@ -48,8 +48,78 @@ it('builds a theme entry without a style loader, its stylesheet and its build in
     }
 });
 
+it('keeps Pterodactyl SDK imports external and resolves their theme stylesheets', async () => {
+    const directory = mkdtempSync(resolve(tmpdir(), 'pterodactyl-theme-'));
+    try {
+        const theme = themePackage(directory);
+        theme.write('extension.json', JSON.stringify({ id: 'pterodactyl-theme', type: 'theme' }));
+        theme.write(
+            'src/theme.jsx',
+            "import { defineTheme } from '@pterodactyl/sdk/theme'; export default defineTheme({});"
+        );
+        theme.write('src/theme.css', "@import '@pterodactyl/sdk/theme-entry.css';\n.ptero-rule { color: red; }");
+        await theme.build({ entry: resolve(directory, 'src/theme.jsx'), stylesheet: resolve(directory, 'src/theme.css') });
+
+        expect(theme.dist('client.js')).toContain('from"@pterodactyl/sdk/theme"');
+        expect(theme.dist('theme-source.css')).not.toContain('@pterodactyl/sdk');
+        expect(theme.dist('theme-source.css')).not.toContain('@aegisone/sdk');
+        expect(theme.dist('theme.css')).toContain('.ptero-rule');
+    } finally {
+        rmSync(directory, { recursive: true, force: true });
+    }
+}, 60_000);
+
+it('keeps old-only Pterodactyl theme stylesheets resolvable', async () => {
+    const directory = mkdtempSync(resolve(tmpdir(), 'pterodactyl-old-only-theme-'));
+    try {
+        const theme = themePackage(directory, '@pterodactyl/sdk');
+        theme.write('extension.json', JSON.stringify({ id: 'pterodactyl-old-only-theme', type: 'theme' }));
+        theme.write(
+            'src/theme.jsx',
+            "import { defineTheme } from '@pterodactyl/sdk/theme'; export default defineTheme({});"
+        );
+        theme.write('src/theme.css', "@import '@pterodactyl/sdk/theme-entry.css';\n.old-only-rule { color: red; }");
+        await theme.build({ entry: resolve(directory, 'src/theme.jsx'), stylesheet: resolve(directory, 'src/theme.css') });
+
+        expect(theme.dist('client.js')).toContain('from"@pterodactyl/sdk/theme"');
+        expect(theme.dist('theme.css')).toContain('.old-only-rule');
+        expect(theme.dist('theme-source.css')).not.toContain('@pterodactyl/sdk');
+    } finally {
+        rmSync(directory, { recursive: true, force: true });
+    }
+}, 60_000);
+
+it('externalizes every runtime SDK namespace in extension bundles', async () => {
+    const directory = mkdtempSync(resolve(tmpdir(), 'pterodactyl-extension-'));
+    try {
+        const entry = resolve(directory, 'entry.js');
+        writeFileSync(
+            entry,
+            [
+                "import { definePterodactylExtension } from '@pterodactyl/sdk';",
+                "import { client } from '@pterodactyl/sdk/api';",
+                "import { defineTheme } from '@pterodactyl/sdk/theme';",
+                'export default definePterodactylExtension({ setup() { return [client, defineTheme]; } });',
+            ].join('\n')
+        );
+        await build({
+            ...defineExtensionConfig({ entry, outDir: resolve(directory, 'dist') }),
+            configFile: false,
+            logLevel: 'silent',
+        });
+        const client = readFileSync(resolve(directory, 'dist/client.js'), 'utf8');
+
+        expect(client).toContain('from"@pterodactyl/sdk"');
+        expect(client).toContain('from"@pterodactyl/sdk/api"');
+        expect(client).toContain('from"@pterodactyl/sdk/theme"');
+        expect(client).not.toContain('runtime-stub');
+    } finally {
+        rmSync(directory, { recursive: true, force: true });
+    }
+});
+
 /** A theme package in `directory`, with the SDK linked as a theme installs it, built with Tailwind. */
-const themePackage = (directory: string) => {
+const themePackage = (directory: string, sdkNamespace = '@aegisone/sdk') => {
     const write = (path: string, contents: string | Buffer) => {
         mkdirSync(dirname(resolve(directory, path)), { recursive: true });
         writeFileSync(resolve(directory, path), contents);
@@ -63,7 +133,7 @@ const themePackage = (directory: string) => {
             logLevel: 'silent',
         });
     for (const [name, target] of [
-        ['@aegisone/sdk', '.'],
+        [sdkNamespace, '.'],
         ['@tailwindcss/forms', '../../node_modules/@tailwindcss/forms'],
     ]) {
         mkdirSync(dirname(resolve(directory, 'node_modules', name)), { recursive: true });

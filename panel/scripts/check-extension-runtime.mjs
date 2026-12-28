@@ -67,6 +67,11 @@ try {
     const theme = await load('resources/scripts/sdk/theme.ts');
     assert.equal(sdk.queryClient, api.queryClient, 'SDK entries must share the panel QueryClient');
     assert.equal(sdk.onThemeChange, theme.onThemeChange, 'SDK entries must share the theme runtime');
+    assert.equal(
+        sdk.definePterodactylExtension,
+        sdk.defineAegisOneExtension,
+        'Pterodactyl and AegisOne extension helpers must share the same runtime binding'
+    );
     for (const name of ['defineTheme', 'View', 'Slot', 'Main', 'useTheme', 'useThemeSettings', 'lazyView']) {
         assert.ok(name in theme, `@aegisone/sdk/theme missing export ${name}`);
     }
