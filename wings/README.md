@@ -1,35 +1,35 @@
 <p align="center">
-  <a href="https://pterodactyl.io">
+  <a href="https://aegisone.io">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
-      <img alt="Pterodactyl" src=".github/assets/logo-light.svg" height="72">
+      <img alt="AegisOne" src=".github/assets/logo-light.svg" height="72">
     </picture>
   </a>
 </p>
 
 ![Discord](https://img.shields.io/discord/122900397965705216?label=Discord&logo=Discord&logoColor=white)
-![GitHub Releases](https://img.shields.io/github/downloads/pterodactyl/wings/latest/total)
-[![Go Report Card](https://goreportcard.com/badge/github.com/pterodactyl/wings)](https://goreportcard.com/report/github.com/pterodactyl/wings)
+![GitHub Releases](https://img.shields.io/github/downloads/aegisone/wings/latest/total)
+[![Go Report Card](https://goreportcard.com/badge/github.com/aegisone/wings)](https://goreportcard.com/report/github.com/aegisone/wings)
 
-# Pterodactyl Wings
+# AegisOne Wings
 
-Wings is Pterodactyl's server control plane, built for the rapidly changing gaming industry and designed to be
+Wings is AegisOne's server control plane, built for the rapidly changing gaming industry and designed to be
 highly performant and secure. Wings provides an HTTP API allowing you to interface directly with running server
 instances, fetch server logs, generate backups, and control all aspects of the server lifecycle.
 
-In addition, Wings ships with a built-in SFTP server allowing your system to remain free of Pterodactyl specific
+In addition, Wings ships with a built-in SFTP server allowing your system to remain free of AegisOne specific
 dependencies, and allowing users to authenticate with the same credentials they would normally use to access the Panel.
 
-## Pterodactyl v2 is coming soon
+## AegisOne v2 is coming soon
 
-Wings is stable and remains the daemon for Pterodactyl: the same Wings is used with the upcoming Panel v2.
+Wings is stable and remains the daemon for AegisOne: the same Wings is used with the upcoming Panel v2.
 
-[![Watch: Introducing Pterodactyl v2](.github/assets/v2-video.jpg)](https://www.youtube.com/watch?v=1ER4kv0jVEU)
+[![Watch: Introducing AegisOne v2](.github/assets/v2-video.jpg)](https://www.youtube.com/watch?v=1ER4kv0jVEU)
 
 ## Sponsors
 
-I would like to extend my sincere thanks to the following sponsors for helping fund Pterodactyl's development.
-[Interested in becoming a sponsor?](https://github.com/sponsors/pterodactyl)
+I would like to extend my sincere thanks to the following sponsors for helping fund AegisOne's development.
+[Interested in becoming a sponsor?](https://github.com/sponsors/aegisone)
 
 | Company                                                                           | About                                                                                                                                                                                                                                           |
 |-----------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -43,13 +43,13 @@ I would like to extend my sincere thanks to the following sponsors for helping f
 
 ## Documentation
 
-* [Panel Documentation](https://docs.pterodactyl.io/v1/panel/getting-started)
-* [Wings Documentation](https://docs.pterodactyl.io/v1/wings/)
-* [Community Guides](https://docs.pterodactyl.io/v1/guides/panel-installation/debian)
-* Or, get additional help [via Discord](https://discord.gg/pterodactyl)
+* [Panel Documentation](https://docs.aegisone.io/v1/panel/getting-started)
+* [Wings Documentation](https://docs.aegisone.io/v1/wings/)
+* [Community Guides](https://docs.aegisone.io/v1/guides/panel-installation/debian)
+* Or, get additional help [via Discord](https://discord.gg/aegisone)
 
 ## Reporting Issues
 
-Please use the [pterodactyl/panel](https://github.com/pterodactyl/panel) repository to report any issues or make
-feature requests for Wings. In addition, the [security policy](https://github.com/pterodactyl/panel/security/policy) listed
+Please use the [aegisone/panel](https://github.com/aegisone/panel) repository to report any issues or make
+feature requests for Wings. In addition, the [security policy](https://github.com/aegisone/panel/security/policy) listed
 within that repository also applies to Wings.

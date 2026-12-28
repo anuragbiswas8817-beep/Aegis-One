@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Tags;
+namespace AegisOne\Actions\Tags;
 
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Tags\UpdatesTags;
-use Pterodactyl\Enum\EggSpecificTags;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Tag;
+use AegisOne\Contracts\Tags\UpdatesTags;
+use AegisOne\Enum\EggSpecificTags;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Models\Tag;
 
 final readonly class UpdateTag implements UpdatesTags
 {

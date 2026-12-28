@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\Servers\ServerManagementTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Application\Servers\ServerManagementTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonRevocation;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Database;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
+use AegisOne\Services\Databases\DatabaseHostGateway;
+use AegisOne\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonRevocation;
+use AegisOne\Tests\Support\Fakes\FakeDaemonServer;
+use AegisOne\Tests\Support\Fakes\FakeDatabaseHostGateway;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('server can be fetched by external id', function (): void {
@@ -341,7 +341,7 @@ function applicationServerPayload(int $allocationId): array
     return [
         'name' => 'Application Server',
         'user' => User::factory()->create()->id,
-        'egg' => Egg::query()->where('author', 'support@pterodactyl.io')->where('name', 'Bungeecord')->firstOrFail()->id,
+        'egg' => Egg::query()->where('author', 'support@aegisone.io')->where('name', 'Bungeecord')->firstOrFail()->id,
         'docker_image' => 'ghcr.io/pterodactyl/yolks:java_17',
         'startup' => 'java -jar server.jar',
         'environment' => ['BUNGEE_VERSION' => '123', 'SERVER_JARFILE' => 'server.jar'],

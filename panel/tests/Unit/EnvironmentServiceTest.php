@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\EnvironmentServiceTest;
+namespace AegisOne\Tests\Pest\Unit\EnvironmentServiceTest;
 
 use Illuminate\Database\Eloquent\Collection;
 use InvalidArgumentException;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerVariable;
-use Pterodactyl\Services\Servers\EnvironmentService;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
+use AegisOne\Models\Location;
+use AegisOne\Models\Server;
+use AegisOne\Models\ServerVariable;
+use AegisOne\Services\Servers\EnvironmentService;
+use AegisOne\Tests\TestCase;
 use stdClass;
 
 uses(TestCase::class);
 test('builds scalar environment values from every supported source', function () {
-    config()->set('pterodactyl.environment_variables', ['P_SERVER_ALLOCATION_LIMIT' => 'allocation_limit', 'CONFIGURED_CALLBACK' => static fn (Server $server): string => $server->uuid]);
+    config()->set('aegisone.environment_variables', ['P_SERVER_ALLOCATION_LIMIT' => 'allocation_limit', 'CONFIGURED_CALLBACK' => static fn (Server $server): string => $server->uuid]);
     $variable = new EggVariable();
     $variable->forceFill(['id' => 1, 'env_variable' => 'GAME_MODE', 'default_value' => 'survival']);
     $override = new ServerVariable();
@@ -27,14 +27,14 @@ test('builds scalar environment values from every supported source', function ()
     expect($service->forServer(server([$variable], [$override])))->toBe(['GAME_MODE' => 'creative', 'STARTUP' => 'java -jar server.jar', 'P_SERVER_LOCATION' => 'nyc', 'P_SERVER_UUID' => 'server-uuid', 'P_SERVER_ALLOCATION_LIMIT' => 4, 'CONFIGURED_CALLBACK' => 'server-uuid', 'CUSTOM_FLAG' => true]);
 });
 test('rejects non scalar environment values', function () {
-    config()->set('pterodactyl.environment_variables', []);
+    config()->set('aegisone.environment_variables', []);
     $service = new EnvironmentService();
     $service->setEnvironmentKey('INVALID', static fn (Server $server): stdClass => new stdClass());
     $this->expectException(InvalidArgumentException::class);
     $service->forServer(server());
 });
 test('rejects invalid configured environment mappings', function (array $configured) {
-    config()->set('pterodactyl.environment_variables', $configured);
+    config()->set('aegisone.environment_variables', $configured);
     $this->expectException(InvalidArgumentException::class);
     $this->expectExceptionMessage('Each configured server environment variable must map a string key to an attribute path or callable.');
 

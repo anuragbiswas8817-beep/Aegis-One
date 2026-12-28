@@ -9,9 +9,9 @@ import (
 
 	"errors"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/server"
+	"github.com/aegisone/wings/system"
 )
 
 var ErrCronRunning = errors.New("cron: job already running")

@@ -13,9 +13,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/remote"
-	wserver "github.com/pterodactyl/wings/server"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/remote"
+	wserver "github.com/aegisone/wings/server"
 )
 
 // A restore of a backup that cannot be found does not delete the server's

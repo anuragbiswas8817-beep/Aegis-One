@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Data;
+namespace AegisOne\Data;
 
 use InvalidArgumentException;
 

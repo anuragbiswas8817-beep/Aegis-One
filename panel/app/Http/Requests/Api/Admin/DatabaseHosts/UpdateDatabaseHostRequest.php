@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\DatabaseHosts;
+namespace AegisOne\Http\Requests\Api\Admin\DatabaseHosts;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\DatabaseHost;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\DatabaseHost;
 
 class UpdateDatabaseHostRequest extends StoreDatabaseHostRequest
 {

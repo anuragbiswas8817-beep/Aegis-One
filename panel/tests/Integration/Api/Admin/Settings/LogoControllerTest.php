@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Settings\LogoControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Settings\LogoControllerTest;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Pterodactyl\Models\Setting;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Models\Setting;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 

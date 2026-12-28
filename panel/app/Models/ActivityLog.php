@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace AegisOne\Models;
 
 use Database\Factories\ActivityLogFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
@@ -18,10 +18,10 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Event;
 use LogicException;
-use Pterodactyl\Contracts\Models\Identifiable;
-use Pterodactyl\Events\ActivityLogged;
-use Pterodactyl\Models\Builders\ActivityLogBuilder;
-use Pterodactyl\Models\Traits\HasRealtimeIdentifier;
+use AegisOne\Contracts\Models\Identifiable;
+use AegisOne\Events\ActivityLogged;
+use AegisOne\Models\Builders\ActivityLogBuilder;
+use AegisOne\Models\Traits\HasRealtimeIdentifier;
 
 /**
  * @property Collection<string, mixed> $properties

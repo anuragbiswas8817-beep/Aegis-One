@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace AegisOne\Models;
 
 use Database\Factories\NodeFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -17,9 +17,9 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
-use Pterodactyl\Contracts\Models\Identifiable;
-use Pterodactyl\Models\Builders\NodeBuilder;
-use Pterodactyl\Models\Traits\HasRealtimeIdentifier;
+use AegisOne\Contracts\Models\Identifiable;
+use AegisOne\Models\Builders\NodeBuilder;
+use AegisOne\Models\Traits\HasRealtimeIdentifier;
 use Symfony\Component\Yaml\Yaml;
 use UnexpectedValueException;
 
@@ -63,7 +63,7 @@ class Node extends Model implements Identifiable
         'behind_proxy' => false,
         'memory_overallocate' => 0,
         'disk_overallocate' => 0,
-        'daemonBase' => '/var/lib/pterodactyl/volumes',
+        'daemonBase' => '/var/lib/aegisone/volumes',
         'daemonSFTP' => 2022,
         'daemonListen' => 8080,
         'maintenance_mode' => false,

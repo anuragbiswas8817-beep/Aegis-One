@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionSettingFilesTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionSettingFilesTest;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Actions\Extensions\ReplaceExtensionSettingFile;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingValueGuard;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Actions\Extensions\ReplaceExtensionSettingFile;
+use AegisOne\Services\Extensions\ExtensionSettingDefinition;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Services\Extensions\ExtensionSettings;
+use AegisOne\Services\Extensions\ExtensionSettingsDefinition;
+use AegisOne\Services\Extensions\ExtensionSettingValueGuard;
+use AegisOne\Tests\TestCase;
 use UnexpectedValueException;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(TestCase::class);
 
@@ -199,5 +199,5 @@ function settings(): ExtensionSettings
         {
             unset($this->values[$key]);
         }
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }

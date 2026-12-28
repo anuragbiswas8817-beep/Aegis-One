@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models\Builders;
+namespace AegisOne\Models\Builders;
 
 use Illuminate\Database\Eloquent\Builder;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\User;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Models\User;
 
 /**
  * @template TModel of ActivityLog

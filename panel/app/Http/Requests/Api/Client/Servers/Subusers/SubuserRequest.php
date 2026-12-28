@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Subusers;
+namespace AegisOne\Http\Requests\Api\Client\Servers\Subusers;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Contracts\Http\ClientPermissionsRequest;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Servers\SubuserPermissionCatalog;
+use AegisOne\Contracts\Http\ClientPermissionsRequest;
+use AegisOne\Enum\Permissions;
+use AegisOne\Exceptions\Http\HttpForbiddenException;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Models\Server;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
+use AegisOne\Services\Servers\SubuserPermissionCatalog;
 use UnexpectedValueException;
 
 abstract class SubuserRequest extends ClientApiRequest implements ClientPermissionsRequest

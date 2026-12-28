@@ -19,11 +19,11 @@ import (
 	"github.com/moby/moby/api/types/mount"
 	"github.com/moby/moby/client"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/environment/docker"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/environment"
+	"github.com/aegisone/wings/environment/docker"
+	"github.com/aegisone/wings/remote"
+	"github.com/aegisone/wings/system"
 )
 
 // Install executes the installation stack for a server process. Bubbles any
@@ -439,7 +439,7 @@ func (ip *InstallationProcess) AfterExecute(containerId string) error {
 	// variables passed into the container to make debugging things a little easier.
 	ip.Server.Log().Debug("writing most recent installation logs to disk", "path", ip.GetLogPath())
 
-	tmpl, err := template.New("header").Parse(`Pterodactyl Server Installation Log
+	tmpl, err := template.New("header").Parse(`AegisOne Server Installation Log
 
 |
 | Details
@@ -496,7 +496,7 @@ func (ip *InstallationProcess) Execute() (string, error) {
 		Image:        ip.Script.ContainerImage,
 		Env:          ip.Server.GetEnvironmentVariables(),
 		Labels: map[string]string{
-			"Service":       "Pterodactyl",
+			"Service":       "AegisOne",
 			"ContainerType": "server_installer",
 		},
 	}

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace AegisOne\Actions\Users;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Session;
-use Pterodactyl\Contracts\Users\CompletesLogins;
-use Pterodactyl\Data\LoginCheckpoint;
-use Pterodactyl\Data\LoginResult;
-use Pterodactyl\Events\Auth\DirectLogin;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Users\CompletesLogins;
+use AegisOne\Data\LoginCheckpoint;
+use AegisOne\Data\LoginResult;
+use AegisOne\Events\Auth\DirectLogin;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\User;
 
 final readonly class CompleteLogin implements CompletesLogins
 {

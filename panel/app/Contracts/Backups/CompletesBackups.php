@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Backups;
+namespace AegisOne\Contracts\Backups;
 
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Backup;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Models\Backup;
 use Throwable;
 
 interface CompletesBackups

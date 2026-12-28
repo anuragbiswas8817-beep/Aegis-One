@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\Nodes\NodeDeploymentControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Application\Nodes\NodeDeploymentControllerTest;
 
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Models\Tag;
+use AegisOne\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('deployable nodes are transformed successfully', function () {

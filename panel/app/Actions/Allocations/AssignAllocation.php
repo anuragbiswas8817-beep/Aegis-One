@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Allocations;
+namespace AegisOne\Actions\Allocations;
 
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Allocations\AssignsAllocations;
-use Pterodactyl\Contracts\Allocations\AssignsAvailableAllocations;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Allocations\AssignsAllocations;
+use AegisOne\Contracts\Allocations\AssignsAvailableAllocations;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Server;
 
 final readonly class AssignAllocation implements AssignsAllocations
 {

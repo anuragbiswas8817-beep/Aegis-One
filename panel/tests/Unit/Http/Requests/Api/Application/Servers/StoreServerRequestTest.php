@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\Requests\Api\Application\Servers\StoreServerRequestTest;
+namespace AegisOne\Tests\Pest\Unit\Http\Requests\Api\Application\Servers\StoreServerRequestTest;
 
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Http\Requests\Api\Application\Servers\StoreServerRequest;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Http\Requests\Api\Application\Servers\StoreServerRequest;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 test('deployment dedicated ip must be boolean', function () {

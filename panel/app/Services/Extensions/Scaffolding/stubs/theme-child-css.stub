@@ -3,4 +3,4 @@
  * brings in after this import, then this theme's own rules. Retune their tokens here: an override of
  * --primary or --radius restyles everything that reads it.
  */
-@import '@pterodactyl/sdk/theme-entry.css';
+@import '@aegisone/sdk/theme-entry.css';

@@ -9,7 +9,7 @@ export interface LayoutBrand {
     readonly name: string;
     /**
      * The logo: the image the active theme's setting mapped to `--brand-logo` holds, else the one uploaded in
-     * the admin settings, if either is set.
+     * the admin settings, else the Panel's default logo.
      */
     readonly logoUrl: string | null;
 }

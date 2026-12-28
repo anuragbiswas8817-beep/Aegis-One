@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Api;
+namespace AegisOne\Contracts\Api;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Laravel\Sanctum\NewAccessToken;
-use Pterodactyl\Models\User;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Extensions\Laravel\Sanctum\NewAccessToken;
+use AegisOne\Models\User;
 
 interface CreatesAccountApiKeys
 {

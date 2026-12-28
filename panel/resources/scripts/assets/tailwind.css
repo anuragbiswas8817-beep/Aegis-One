@@ -1,2 +1,4 @@
 @import '../../../packages/sdk/panel.css';
 @source '../**/*.{ts,tsx}';
+/* First-party themes are part of the panel build, so their view and skin utilities are included here. */
+@source '../../../packages/themes/*/src/**/*.{ts,tsx}';

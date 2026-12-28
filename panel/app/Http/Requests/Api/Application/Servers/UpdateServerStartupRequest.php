@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Servers;
+namespace AegisOne\Http\Requests\Api\Application\Servers;
 
-use Pterodactyl\Actions\Servers\UpdateServerStartup;
-use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use AegisOne\Actions\Servers\UpdateServerStartup;
+use AegisOne\Http\Requests\Api\Application\ApplicationApiRequest;
+use AegisOne\Models\User;
+use AegisOne\Services\Acl\Api\AdminAcl;
 
 class UpdateServerStartupRequest extends ApplicationApiRequest
 {

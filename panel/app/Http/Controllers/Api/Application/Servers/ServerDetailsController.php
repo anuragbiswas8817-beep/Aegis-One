@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application\Servers;
+namespace AegisOne\Http\Controllers\Api\Application\Servers;
 
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Servers\UpdatesServerBuild;
-use Pterodactyl\Contracts\Servers\UpdatesServerDetails;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Scribe\Attributes\ExtensionFieldsParam;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
-use Pterodactyl\Http\Requests\Api\Application\Servers\UpdateServerBuildConfigurationRequest;
-use Pterodactyl\Http\Requests\Api\Application\Servers\UpdateServerDetailsRequest;
-use Pterodactyl\Http\Resources\Api\Application\ServerResource;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Servers\UpdatesServerBuild;
+use AegisOne\Contracts\Servers\UpdatesServerDetails;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Extensions\Scribe\Attributes\ExtensionFieldsParam;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Controllers\Api\Application\ApplicationApiController;
+use AegisOne\Http\Requests\Api\Application\Servers\UpdateServerBuildConfigurationRequest;
+use AegisOne\Http\Requests\Api\Application\Servers\UpdateServerDetailsRequest;
+use AegisOne\Http\Resources\Api\Application\ServerResource;
+use AegisOne\Models\Server;
 
 #[Group('Application API', 'Root administrator endpoints for managing panel resources using application API tokens.')]
 #[Subgroup('Servers', 'Create, update, retrieve, manage, and delete servers.')]

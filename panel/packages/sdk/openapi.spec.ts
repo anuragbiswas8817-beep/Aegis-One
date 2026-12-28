@@ -125,7 +125,7 @@ it('generates a standalone extension client against the shared host transport', 
         const result = spawnSync(resolve('node_modules/.bin/openapi-ts'), ['-f', config], { encoding: 'utf8' });
         expect(result.status, result.stderr).toBe(0);
         await externalizeExtensionApi(output);
-        expect(readFileSync(resolve(output, 'sdk.gen.ts'), 'utf8')).toContain("from '@pterodactyl/sdk/api'");
+        expect(readFileSync(resolve(output, 'sdk.gen.ts'), 'utf8')).toContain("from '@aegisone/sdk/api'");
         expect(readFileSync(resolve(output, '@tanstack/react-query.gen.ts'), 'utf8')).toContain('getProbeStatus');
         expect(existsSync(resolve(output, 'client'))).toBe(false);
         expect(existsSync(resolve(output, 'client.gen.ts'))).toBe(false);

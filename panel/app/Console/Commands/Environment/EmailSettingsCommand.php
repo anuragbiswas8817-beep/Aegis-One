@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Environment;
+namespace AegisOne\Console\Commands\Environment;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Pterodactyl\Exceptions\PterodactylException;
-use Pterodactyl\Traits\Commands\EnvironmentWriterTrait;
+use AegisOne\Exceptions\AegisOneException;
+use AegisOne\Traits\Commands\EnvironmentWriterTrait;
 
 #[Description('Set or update the email sending configuration for the Panel.')]
 #[Signature('p:environment:mail
@@ -31,7 +31,7 @@ class EmailSettingsCommand extends Command
     /**
      * Handle command execution.
      *
-     * @throws PterodactylException
+     * @throws AegisOneException
      */
     public function handle(): void
     {
@@ -47,7 +47,7 @@ class EmailSettingsCommand extends Command
             $this->configured('mail.default', 'smtp')
         );
 
-        throw_unless(is_string($driver), PterodactylException::class, 'The mail driver selection must resolve to a single value.');
+        throw_unless(is_string($driver), AegisOneException::class, 'The mail driver selection must resolve to a single value.');
 
         $this->variables['MAIL_DRIVER'] = $driver;
 
@@ -112,7 +112,7 @@ class EmailSettingsCommand extends Command
             $this->configured('mail.mailers.smtp.encryption', 'tls')
         );
 
-        throw_unless(is_string($encryption), PterodactylException::class, 'The mail encryption selection must resolve to a single value.');
+        throw_unless(is_string($encryption), AegisOneException::class, 'The mail encryption selection must resolve to a single value.');
 
         $this->variables['MAIL_ENCRYPTION'] = $encryption;
     }

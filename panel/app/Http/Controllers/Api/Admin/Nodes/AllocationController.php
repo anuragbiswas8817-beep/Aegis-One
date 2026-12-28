@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Nodes;
+namespace AegisOne\Http\Controllers\Api\Admin\Nodes;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -12,20 +12,20 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Allocations\CreatesAllocations;
-use Pterodactyl\Contracts\Allocations\DeletesAllocations;
-use Pterodactyl\Contracts\Allocations\UpdatesAllocations;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\Allocations\DeleteAllocationRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\Allocations\GetAllocationsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\Allocations\StoreAllocationRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\Allocations\UpdateAllocationRequest;
-use Pterodactyl\Http\Resources\Api\Admin\AllocationResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
+use AegisOne\Contracts\Allocations\CreatesAllocations;
+use AegisOne\Contracts\Allocations\DeletesAllocations;
+use AegisOne\Contracts\Allocations\UpdatesAllocations;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Nodes\Allocations\DeleteAllocationRequest;
+use AegisOne\Http\Requests\Api\Admin\Nodes\Allocations\GetAllocationsRequest;
+use AegisOne\Http\Requests\Api\Admin\Nodes\Allocations\StoreAllocationRequest;
+use AegisOne\Http\Requests\Api\Admin\Nodes\Allocations\UpdateAllocationRequest;
+use AegisOne\Http\Resources\Api\Admin\AllocationResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Node;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 

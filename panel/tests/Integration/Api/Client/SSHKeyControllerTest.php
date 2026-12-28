@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\SSHKeyControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\SSHKeyControllerTest;
 
 use ArrayObject;
 use phpseclib3\Crypt\EC;
-use Pterodactyl\Contracts\Api\DeletesApiKeys;
-use Pterodactyl\Contracts\Users\CreatesSshKeys;
-use Pterodactyl\Contracts\Users\DeletesSshKeys;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\User;
-use Pterodactyl\Models\UserSSHKey;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Contracts\Api\DeletesApiKeys;
+use AegisOne\Contracts\Users\CreatesSshKeys;
+use AegisOne\Contracts\Users\DeletesSshKeys;
+use AegisOne\Models\ApiKey;
+use AegisOne\Models\User;
+use AegisOne\Models\UserSSHKey;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 test('ssh keys are returned', function (): void {

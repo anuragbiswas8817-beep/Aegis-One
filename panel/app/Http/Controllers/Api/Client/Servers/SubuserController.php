@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client\Servers;
+namespace AegisOne\Http\Controllers\Api\Client\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Subusers\CreatesSubusers;
-use Pterodactyl\Contracts\Subusers\DeletesSubusers;
-use Pterodactyl\Contracts\Subusers\UpdatesSubusers;
-use Pterodactyl\Exceptions\Service\Subuser\ServerSubuserExistsException;
-use Pterodactyl\Exceptions\Service\Subuser\UserIsServerOwnerException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Client\ClientApiController;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Subusers\DeleteSubuserRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Subusers\GetSubuserRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Subusers\StoreSubuserRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Subusers\UpdateSubuserRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Client\SubuserResource;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
+use AegisOne\Contracts\Subusers\CreatesSubusers;
+use AegisOne\Contracts\Subusers\DeletesSubusers;
+use AegisOne\Contracts\Subusers\UpdatesSubusers;
+use AegisOne\Exceptions\Service\Subuser\ServerSubuserExistsException;
+use AegisOne\Exceptions\Service\Subuser\UserIsServerOwnerException;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Controllers\Api\Client\ClientApiController;
+use AegisOne\Http\Requests\Api\Client\Servers\Subusers\DeleteSubuserRequest;
+use AegisOne\Http\Requests\Api\Client\Servers\Subusers\GetSubuserRequest;
+use AegisOne\Http\Requests\Api\Client\Servers\Subusers\StoreSubuserRequest;
+use AegisOne\Http\Requests\Api\Client\Servers\Subusers\UpdateSubuserRequest;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Client\SubuserResource;
+use AegisOne\Models\Server;
+use AegisOne\Models\Subuser;
 use Throwable;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]

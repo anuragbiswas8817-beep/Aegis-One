@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace AegisOne\Actions\Backups;
 
-use Pterodactyl\Contracts\Backups\TogglesBackupLocks;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Backup;
+use AegisOne\Contracts\Backups\TogglesBackupLocks;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Backup;
 
 final class ToggleBackupLock implements TogglesBackupLocks
 {

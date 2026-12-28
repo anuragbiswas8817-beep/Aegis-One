@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Extensions;
+namespace AegisOne\Actions\Extensions;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Contracts\Extensions\RemovesExtensions;
-use Pterodactyl\Events\Extensions\ExtensionRemoved;
-use Pterodactyl\Events\Extensions\ExtensionRemoving;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\ExtensionSetting;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionCompatibility;
-use Pterodactyl\Services\Extensions\ExtensionDirectories;
-use Pterodactyl\Services\Extensions\ExtensionLock;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionRuntimeRefresher;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
-use Pterodactyl\Services\FilesystemChanges;
-use Pterodactyl\Services\Themes\ThemeRepository;
+use AegisOne\Contracts\Extensions\RemovesExtensions;
+use AegisOne\Events\Extensions\ExtensionRemoved;
+use AegisOne\Events\Extensions\ExtensionRemoving;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Models\Extension;
+use AegisOne\Models\ExtensionSetting;
+use AegisOne\Models\Subuser;
+use AegisOne\Services\Extensions\ExtensionAssetPublisher;
+use AegisOne\Services\Extensions\ExtensionCompatibility;
+use AegisOne\Services\Extensions\ExtensionDirectories;
+use AegisOne\Services\Extensions\ExtensionLock;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionPermissionRegistry;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\ExtensionRuntimeRefresher;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Services\FilesystemChanges;
+use AegisOne\Services\Themes\ThemeRepository;
 
 final readonly class RemoveExtension implements RemovesExtensions
 {
@@ -50,6 +50,7 @@ final readonly class RemoveExtension implements RemovesExtensions
     {
         $manifest = $this->extensions->discovered()->get($identifier);
         throw_if($manifest === null, InvalidExtensionException::class, "Extension \"{$identifier}\" is not installed.");
+        throw_if($manifest->bundled, InvalidExtensionException::class, "Bundled theme \"{$identifier}\" ships with the panel and cannot be removed.");
         $this->themes->assertNotActive($identifier);
         $this->compatibility->assertCanDisable($identifier, $this->extensions->enabled());
         Event::dispatch(new ExtensionRemoving($manifest));

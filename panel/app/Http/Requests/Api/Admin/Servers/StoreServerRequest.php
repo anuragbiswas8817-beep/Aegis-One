@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Servers;
+namespace AegisOne\Http\Requests\Api\Admin\Servers;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Actions\Servers\CreateServer;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
-use Pterodactyl\Http\Requests\Concerns\FiltersDeployTags;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Http\Requests\Concerns\ValidatesNodeAcceptsEgg;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Objects\DeploymentObject;
-use Pterodactyl\Models\Server;
+use AegisOne\Actions\Servers\CreateServer;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Http\Requests\Concerns\FiltersDeployTags;
+use AegisOne\Http\Requests\Concerns\ValidatesExtensionFields;
+use AegisOne\Http\Requests\Concerns\ValidatesNodeAcceptsEgg;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Objects\DeploymentObject;
+use AegisOne\Models\Server;
 
 class StoreServerRequest extends AdminApiRequest
 {

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs;
+namespace AegisOne\Actions\Eggs;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Eggs\UpdatesEggs;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use AegisOne\Contracts\Eggs\UpdatesEggs;
+use AegisOne\Models\Egg;
+use AegisOne\Services\Extensions\ExtensionFields;
+use AegisOne\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class UpdateEgg implements UpdatesEggs
 {

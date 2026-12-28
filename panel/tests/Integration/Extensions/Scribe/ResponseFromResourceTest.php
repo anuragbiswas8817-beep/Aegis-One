@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Extensions\Scribe\ResponseFromResourceTest;
+namespace AegisOne\Tests\Pest\Integration\Extensions\Scribe\ResponseFromResourceTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Knuckles\Scribe\Tools\DocumentationConfig;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Extensions\Scribe\Strategies\UsePterodactylResponseAttributes;
-use Pterodactyl\Http\Resources\Api\Application\ServerVariableResource;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Extensions\Scribe\Strategies\UseAegisOneResponseAttributes;
+use AegisOne\Http\Resources\Api\Application\ServerVariableResource;
+use AegisOne\Models\EggVariable;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 /*
  * #[ResponseFromResource] documents a resource from the first model in the database, with
@@ -25,7 +25,7 @@ beforeEach(function (): void {
     $config = config('scribe');
     $config['examples']['models_source'] = ['databaseFirst'];
 
-    $this->strategy = new class(new DocumentationConfig($config)) extends UsePterodactylResponseAttributes
+    $this->strategy = new class(new DocumentationConfig($config)) extends UseAegisOneResponseAttributes
     {
         /** @return array{status: int, description: string|null, content: string|false} */
         public function render(ResponseFromResource $attribute): array

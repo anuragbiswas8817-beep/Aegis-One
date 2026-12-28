@@ -1,5 +1,5 @@
 import { Monitor, Moon, Sun } from 'lucide-react';
-import { useTheme, type ThemeSchemePreference } from '@pterodactyl/sdk/theme';
+import { useTheme, type ThemeSchemePreference } from '@aegisone/sdk/theme';
 
 const options = [
     { value: 'light', label: 'Light', icon: Sun },

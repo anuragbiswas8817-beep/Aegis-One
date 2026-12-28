@@ -15,15 +15,15 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
 	"github.com/gorilla/websocket"
-	"github.com/pterodactyl/wings/internal/models"
+	"github.com/aegisone/wings/internal/models"
 
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/system"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/environment/docker"
-	"github.com/pterodactyl/wings/router/tokens"
-	"github.com/pterodactyl/wings/server"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/environment"
+	"github.com/aegisone/wings/environment/docker"
+	"github.com/aegisone/wings/router/tokens"
+	"github.com/aegisone/wings/server"
 )
 
 const (
@@ -94,18 +94,11 @@ func GetHandler(s *server.Server, w http.ResponseWriter, r *http.Request, c *gin
 	upgrader := websocket.Upgrader{
 		EnableCompression: true,
 		// Ensure that the websocket request is originating from the Panel itself,
-		// and not some other location.
+		// and not some other location. Compare URL origins rather than raw strings
+		// so a trailing slash or subpath in PanelLocation does not cause a 403.
 		CheckOrigin: func(r *http.Request) bool {
-			o := r.Header.Get("Origin")
-			if o == config.Get().PanelLocation {
-				return true
-			}
-			for _, origin := range config.Get().AllowedOrigins {
-				if origin == "*" || origin == o {
-					return true
-				}
-			}
-			return false
+			cfg := config.Get()
+			return originAllowed(r.Header.Get("Origin"), cfg.PanelLocation, cfg.AllowedOrigins)
 		},
 	}
 
@@ -405,7 +398,7 @@ func (h *Handler) HandleInbound(ctx context.Context, m Message) error {
 			// instead of authenticating for the first time.
 			if !newConnection {
 				// This prevents duplicate status messages as outlined in
-				// https://github.com/pterodactyl/panel/issues/2077
+				// https://github.com/aegisone/panel/issues/2077
 				return nil
 			}
 

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Traits\Http;
+namespace AegisOne\Tests\Traits\Http;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
 use InvalidArgumentException;
-use Pterodactyl\Models\User;
+use AegisOne\Models\User;
 
 trait RequestMockHelpers
 {

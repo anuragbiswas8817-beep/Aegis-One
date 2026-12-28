@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Extensions;
+namespace AegisOne\Actions\Extensions;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Extensions\ReplacesExtensionSettingFiles;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
+use AegisOne\Contracts\Extensions\ReplacesExtensionSettingFiles;
+use AegisOne\Services\Extensions\ExtensionSettingDefinition;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Services\Extensions\ExtensionSettingsDefinition;
 use Throwable;
 
 final readonly class ReplaceExtensionSettingFile implements ReplacesExtensionSettingFiles

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Service\Allocation;
+namespace AegisOne\Exceptions\Service\Allocation;
 
-use Pterodactyl\Exceptions\DisplayException;
+use AegisOne\Exceptions\DisplayException;
 
 class ServerUsingAllocationException extends DisplayException {}

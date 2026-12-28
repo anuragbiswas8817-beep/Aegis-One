@@ -12,7 +12,7 @@
         "api:generate": "openapi-ts && node scripts/externalize-api.mjs"
     },
     "devDependencies": {
-        "@pterodactyl/sdk": "{{sdkDependency}}",
+        "@aegisone/sdk": "{{sdkDependency}}",
         "@tanstack/react-query": "^5",
         "@base-ui/react": "^1.6.0",
         "@tanstack/form-core": "^1.33.0",

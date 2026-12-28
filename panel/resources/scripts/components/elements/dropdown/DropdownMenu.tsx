@@ -1,3 +1,4 @@
+/* oxlint-disable react/static-components -- MenuItemContext supplies the item variant. */
 import React, { use } from 'react';
 import { Menu } from '@base-ui/react/menu';
 import { ContextMenu } from '@base-ui/react/context-menu';

@@ -9,8 +9,8 @@ import (
 
 	"github.com/moby/moby/client"
 
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/environment"
+	"github.com/aegisone/wings/system"
 )
 
 // attachedEnvironment returns an environment attached to one end of a pipe,

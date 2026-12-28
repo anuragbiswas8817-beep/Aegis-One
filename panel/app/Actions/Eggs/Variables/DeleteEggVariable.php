@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs\Variables;
+namespace AegisOne\Actions\Eggs\Variables;
 
-use Pterodactyl\Contracts\Eggs\DeletesEggVariables;
-use Pterodactyl\Models\EggVariable;
+use AegisOne\Contracts\Eggs\DeletesEggVariables;
+use AegisOne\Models\EggVariable;
 
 final readonly class DeleteEggVariable implements DeletesEggVariables
 {

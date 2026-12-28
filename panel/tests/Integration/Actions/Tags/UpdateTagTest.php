@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Tags\UpdateTagTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Tags\UpdateTagTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Tags\UpdatesTags;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Tags\UpdatesTags;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Models\Tag;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

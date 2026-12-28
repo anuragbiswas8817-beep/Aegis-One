@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Mounts;
+namespace AegisOne\Actions\Mounts;
 
-use Pterodactyl\Contracts\Mounts\DetachesNodesFromMounts;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
+use AegisOne\Contracts\Mounts\DetachesNodesFromMounts;
+use AegisOne\Models\Mount;
+use AegisOne\Models\Node;
 
 final readonly class DetachNodeFromMount implements DetachesNodesFromMounts
 {

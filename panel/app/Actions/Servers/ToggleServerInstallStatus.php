@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace AegisOne\Actions\Servers;
 
-use Pterodactyl\Contracts\Servers\TogglesServerInstallStatus;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Servers\TogglesServerInstallStatus;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Models\Server;
 
 final readonly class ToggleServerInstallStatus implements TogglesServerInstallStatus
 {

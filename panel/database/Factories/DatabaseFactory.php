@@ -7,9 +7,9 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Database;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Models\Server;
 
 /**
  * @extends Factory<Database>

@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Allocations\AssignAvailableAllocationTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Allocations\AssignAvailableAllocationTest;
 
 use Exception;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use InvalidArgumentException;
-use Pterodactyl\Actions\Allocations\AssignAvailableAllocation;
-use Pterodactyl\Exceptions\Service\Allocation\AutoAllocationNotEnabledException;
-use Pterodactyl\Exceptions\Service\Allocation\NoAutoAllocationSpaceAvailableException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Actions\Allocations\AssignAvailableAllocation;
+use AegisOne\Exceptions\Service\Allocation\AutoAllocationNotEnabledException;
+use AegisOne\Exceptions\Service\Allocation\NoAutoAllocationSpaceAvailableException;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Server;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 /**
  * Setup tests.
  */
 beforeEach(function () {
-    config()->set('pterodactyl.client_features.allocations.enabled', true);
-    config()->set('pterodactyl.client_features.allocations.range_start', 0);
-    config()->set('pterodactyl.client_features.allocations.range_end', 0);
+    config()->set('aegisone.client_features.allocations.enabled', true);
+    config()->set('aegisone.client_features.allocations.range_start', 0);
+    config()->set('aegisone.client_features.allocations.range_end', 0);
 });
 test('existing allocation is preferred', function () {
     $server = $this->createServerModel();
@@ -38,8 +38,8 @@ test('existing allocation is preferred', function () {
 });
 test('new allocation is created if one is not found', function () {
     $server = $this->createServerModel();
-    config()->set('pterodactyl.client_features.allocations.range_start', 5000);
-    config()->set('pterodactyl.client_features.allocations.range_end', 5005);
+    config()->set('aegisone.client_features.allocations.range_start', 5000);
+    config()->set('aegisone.client_features.allocations.range_end', 5005);
     $response = getAction()->assignAvailable($server);
     expect($response->server_id)->toBe($server->id);
     expect($response->ip)->toBe($server->allocation->ip);
@@ -49,8 +49,8 @@ test('new allocation is created if one is not found', function () {
 });
 test('numeric string ranges are normalized', function () {
     $server = $this->createServerModel();
-    config()->set('pterodactyl.client_features.allocations.range_start', '5000');
-    config()->set('pterodactyl.client_features.allocations.range_end', '5001');
+    config()->set('aegisone.client_features.allocations.range_start', '5000');
+    config()->set('aegisone.client_features.allocations.range_end', '5001');
     $response = getAction()->assignAvailable($server);
     expect([5000, 5001])->toContain($response->port);
 });
@@ -58,8 +58,8 @@ test('only port not in use is created', function () {
     $server = $this->createServerModel();
     $server2 = $this->createServerModel(['node_id' => $server->node_id]);
     keepPrimaryPortsOutOfRange($server, $server2);
-    config()->set('pterodactyl.client_features.allocations.range_start', 5000);
-    config()->set('pterodactyl.client_features.allocations.range_end', 5001);
+    config()->set('aegisone.client_features.allocations.range_start', 5000);
+    config()->set('aegisone.client_features.allocations.range_end', 5001);
     Allocation::factory()->create(['server_id' => $server2->id, 'node_id' => $server->node_id, 'ip' => $server->allocation->ip, 'port' => 5000]);
     $response = getAction()->assignAvailable($server);
     expect($response->port)->toBe(5001);
@@ -68,8 +68,8 @@ test('exception is thrown if no more allocations can be created in range', funct
     $server = $this->createServerModel();
     $server2 = $this->createServerModel(['node_id' => $server->node_id]);
     keepPrimaryPortsOutOfRange($server, $server2);
-    config()->set('pterodactyl.client_features.allocations.range_start', 5000);
-    config()->set('pterodactyl.client_features.allocations.range_end', 5005);
+    config()->set('aegisone.client_features.allocations.range_start', 5000);
+    config()->set('aegisone.client_features.allocations.range_end', 5005);
     for ($i = 5000; $i <= 5005; $i++) {
         Allocation::factory()->create(['ip' => $server->allocation->ip, 'port' => $i, 'node_id' => $server->node_id, 'server_id' => $server2->id]);
     }
@@ -92,8 +92,8 @@ test('exception is thrown if start or end range is not defined', function () {
 });
 test('exception is thrown if start or end range is not numeric', function () {
     $server = $this->createServerModel();
-    config()->set('pterodactyl.client_features.allocations.range_start', 'hodor');
-    config()->set('pterodactyl.client_features.allocations.range_end', 10);
+    config()->set('aegisone.client_features.allocations.range_start', 'hodor');
+    config()->set('aegisone.client_features.allocations.range_end', 10);
     try {
         getAction()->assignAvailable($server);
         $this->fail('This assertion should not be reached.');
@@ -101,8 +101,8 @@ test('exception is thrown if start or end range is not numeric', function () {
         expect($exception)->toBeInstanceOf(InvalidArgumentException::class);
         expect($exception->getMessage())->toBe('Expected allocation range start to be an integer-like value.');
     }
-    config()->set('pterodactyl.client_features.allocations.range_start', 10);
-    config()->set('pterodactyl.client_features.allocations.range_end', 'hodor');
+    config()->set('aegisone.client_features.allocations.range_start', 10);
+    config()->set('aegisone.client_features.allocations.range_end', 'hodor');
     try {
         getAction()->assignAvailable($server);
         $this->fail('This assertion should not be reached.');
@@ -112,7 +112,7 @@ test('exception is thrown if start or end range is not numeric', function () {
     }
 });
 test('exception is thrown if feature is not enabled', function () {
-    config()->set('pterodactyl.client_features.allocations.enabled', false);
+    config()->set('aegisone.client_features.allocations.enabled', false);
     $server = $this->createServerModel();
     $this->expectException(AutoAllocationNotEnabledException::class);
     getAction()->assignAvailable($server);
@@ -121,7 +121,7 @@ function getAction(): AssignAvailableAllocation
 {
     return (function () {
         return $this->app->make(AssignAvailableAllocation::class);
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 /** The factory picks primary ports at random, which could otherwise land in the 5000 range under test. */

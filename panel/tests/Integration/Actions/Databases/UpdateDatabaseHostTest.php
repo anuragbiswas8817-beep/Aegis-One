@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Databases\UpdateDatabaseHostTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Databases\UpdateDatabaseHostTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Validation\ValidationException;
 use PDOException;
-use Pterodactyl\Contracts\Databases\UpdatesDatabaseHosts;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
+use AegisOne\Contracts\Databases\UpdatesDatabaseHosts;
+use AegisOne\Extensions\DynamicDatabaseConnection;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

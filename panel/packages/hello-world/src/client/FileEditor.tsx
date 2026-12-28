@@ -1,4 +1,4 @@
-import type { ViewProps } from '@pterodactyl/sdk';
+import type { ViewProps } from '@aegisone/sdk';
 
 // The panel owns the buffer, the save and the unsaved-changes guard; this adds a status line and keeps every native part.
 export default function FileEditor({ Default, model }: ViewProps<'server.files.editor'>) {

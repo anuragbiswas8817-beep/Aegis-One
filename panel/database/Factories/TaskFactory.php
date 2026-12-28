@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Pterodactyl\Models\Schedule;
+use AegisOne\Models\Schedule;
 
 class TaskFactory extends Factory
 {

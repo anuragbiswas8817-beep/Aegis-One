@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Application;
+namespace AegisOne\Http\Resources\Api\Application;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Http\Resources\Api\NullResource;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use AegisOne\Extensions\Scribe\Attributes\ResponseField;
+use AegisOne\Http\Resources\Api\ApiResource;
+use AegisOne\Http\Resources\Api\Includes\IncludedResource;
+use AegisOne\Http\Resources\Api\NullResource;
+use AegisOne\Models\Database;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Services\Acl\Api\AdminAcl;
 
 /**
  * @extends ApplicationResource<Database>

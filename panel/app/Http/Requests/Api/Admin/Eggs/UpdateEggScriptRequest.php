@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Eggs;
+namespace AegisOne\Http\Requests\Api\Admin\Eggs;
 
-use Pterodactyl\Actions\Eggs\Scripts\UpdateInstallScript;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Actions\Eggs\Scripts\UpdateInstallScript;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
 
 class UpdateEggScriptRequest extends AdminApiRequest
 {

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Extensions;
+namespace AegisOne\Console\Commands\Extensions;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Pterodactyl\Contracts\Extensions\SetsExtensionEnabled;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Contracts\Extensions\SetsExtensionEnabled;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
 
 #[Description('Disable an extension without removing its files or data.')]
 #[Signature('p:extension:disable {id : The extension identifier.}')]

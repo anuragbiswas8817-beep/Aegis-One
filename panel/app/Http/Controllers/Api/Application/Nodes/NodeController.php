@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application\Nodes;
+namespace AegisOne\Http\Controllers\Api\Application\Nodes;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
@@ -10,21 +10,21 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Nodes\CreatesNodes;
-use Pterodactyl\Contracts\Nodes\DeletesNodes;
-use Pterodactyl\Contracts\Nodes\UpdatesNodes;
-use Pterodactyl\Exceptions\Service\HasActiveServersException;
-use Pterodactyl\Extensions\Scribe\Attributes\ExtensionFieldsParam;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
-use Pterodactyl\Http\Requests\Api\Application\Nodes\DeleteNodeRequest;
-use Pterodactyl\Http\Requests\Api\Application\Nodes\GetNodeRequest;
-use Pterodactyl\Http\Requests\Api\Application\Nodes\GetNodesRequest;
-use Pterodactyl\Http\Requests\Api\Application\Nodes\StoreNodeRequest;
-use Pterodactyl\Http\Requests\Api\Application\Nodes\UpdateNodeRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Application\NodeResource;
-use Pterodactyl\Models\Node;
+use AegisOne\Contracts\Nodes\CreatesNodes;
+use AegisOne\Contracts\Nodes\DeletesNodes;
+use AegisOne\Contracts\Nodes\UpdatesNodes;
+use AegisOne\Exceptions\Service\HasActiveServersException;
+use AegisOne\Extensions\Scribe\Attributes\ExtensionFieldsParam;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Controllers\Api\Application\ApplicationApiController;
+use AegisOne\Http\Requests\Api\Application\Nodes\DeleteNodeRequest;
+use AegisOne\Http\Requests\Api\Application\Nodes\GetNodeRequest;
+use AegisOne\Http\Requests\Api\Application\Nodes\GetNodesRequest;
+use AegisOne\Http\Requests\Api\Application\Nodes\StoreNodeRequest;
+use AegisOne\Http\Requests\Api\Application\Nodes\UpdateNodeRequest;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Application\NodeResource;
+use AegisOne\Models\Node;
 use Spatie\QueryBuilder\QueryBuilder;
 use Throwable;
 

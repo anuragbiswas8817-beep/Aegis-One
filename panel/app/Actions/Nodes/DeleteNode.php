@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Nodes;
+namespace AegisOne\Actions\Nodes;
 
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Nodes\DeletesNodes;
-use Pterodactyl\Exceptions\Service\HasActiveServersException;
-use Pterodactyl\Models\Node;
+use AegisOne\Contracts\Nodes\DeletesNodes;
+use AegisOne\Exceptions\Service\HasActiveServersException;
+use AegisOne\Models\Node;
 
 final class DeleteNode implements DeletesNodes
 {

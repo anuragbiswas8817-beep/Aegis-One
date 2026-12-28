@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Service\User;
+namespace AegisOne\Exceptions\Service\User;
 
-use Pterodactyl\Exceptions\DisplayException;
+use AegisOne\Exceptions\DisplayException;
 
 class TwoFactorAuthenticationTokenInvalid extends DisplayException
 {

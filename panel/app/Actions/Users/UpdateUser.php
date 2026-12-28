@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace AegisOne\Actions\Users;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Users\UpdatesUsers;
-use Pterodactyl\Events\User\PasswordChanged;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use AegisOne\Contracts\Users\UpdatesUsers;
+use AegisOne\Events\User\PasswordChanged;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionFields;
+use AegisOne\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class UpdateUser implements UpdatesUsers
 {

@@ -1,0 +1,197 @@
+.minecraft-tools {
+    display: grid;
+    gap: 1rem;
+    color: var(--neutral-200, #e5e7eb);
+}
+.minecraft-tools__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.75rem;
+}
+.minecraft-tools__card {
+    border: 1px solid var(--neutral-700, #374151);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    background: var(--neutral-800, #1f2937);
+}
+.minecraft-tools__card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    color: var(--neutral-100, #f3f4f6);
+}
+.minecraft-tools__card p {
+    margin: 0.25rem 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+.minecraft-tools__muted {
+    color: var(--neutral-400, #9ca3af);
+}
+.minecraft-tools__badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--neutral-700, #374151);
+    color: var(--neutral-100, #f3f4f6);
+}
+.minecraft-tools__badge--success {
+    background: #065f46;
+    color: #d1fae5;
+}
+.minecraft-tools__badge--danger {
+    background: #7f1d1d;
+    color: #fee2e2;
+}
+.minecraft-tools__badge--warning {
+    background: #78350f;
+    color: #fef3c7;
+}
+.minecraft-tools__operations {
+    display: grid;
+    gap: 0.75rem;
+}
+.minecraft-tools__operation {
+    display: grid;
+    gap: 0.5rem;
+}
+.minecraft-tools__operation-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+.minecraft-tools__progress {
+    height: 0.45rem;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--neutral-700, #374151);
+}
+.minecraft-tools__progress > span {
+    display: block;
+    height: 100%;
+    background: #10b981;
+    transition: width 200ms ease;
+}
+.minecraft-tools__error {
+    color: #fca5a5;
+    font-size: 0.875rem;
+}
+.minecraft-tools__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.minecraft-tools__button {
+    border: 1px solid var(--neutral-600, #4b5563);
+    border-radius: 0.35rem;
+    padding: 0.4rem 0.7rem;
+    background: var(--neutral-700, #374151);
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.825rem;
+}
+.minecraft-tools__button:hover:not(:disabled) {
+    background: var(--neutral-600, #4b5563);
+}
+.minecraft-tools__button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+.minecraft-tools__path {
+    overflow-wrap: anywhere;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+}
+.minecraft-tools__empty {
+    padding: 1rem;
+    text-align: center;
+    color: var(--neutral-400, #9ca3af);
+}
+.minecraft-tools__browser,
+.minecraft-tools__results,
+.minecraft-tools__versions,
+.minecraft-tools__download {
+    display: grid;
+    gap: 0.75rem;
+}
+.minecraft-tools__form {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) minmax(12rem, 2fr) auto;
+    align-items: end;
+    gap: 0.75rem;
+}
+.minecraft-tools__form label,
+.minecraft-tools__download label {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.825rem;
+}
+.minecraft-tools__form input,
+.minecraft-tools__form select,
+.minecraft-tools__download select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--neutral-600, #4b5563);
+    border-radius: 0.35rem;
+    padding: 0.45rem 0.55rem;
+    background: var(--neutral-900, #111827);
+    color: inherit;
+    font: inherit;
+}
+.minecraft-tools__management-form {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+.minecraft-tools__management-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.65rem;
+}
+.minecraft-tools__management-fields label {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.825rem;
+}
+.minecraft-tools__management-fields input,
+.minecraft-tools__management-fields select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--neutral-600, #4b5563);
+    border-radius: 0.35rem;
+    padding: 0.45rem 0.55rem;
+    background: var(--neutral-900, #111827);
+    color: inherit;
+    font: inherit;
+}
+.minecraft-tools__output {
+    max-height: 24rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 0.75rem;
+}
+.minecraft-tools__warning {
+    color: #fcd34d;
+    font-size: 0.875rem;
+}
+.minecraft-tools__notice {
+    color: #6ee7b7;
+    font-size: 0.875rem;
+}
+.minecraft-tools__versions h4,
+.minecraft-tools__download h4,
+.minecraft-tools__card h4 {
+    margin: 0;
+    color: var(--neutral-100, #f3f4f6);
+}
+@media (max-width: 700px) {
+    .minecraft-tools__form {
+        grid-template-columns: 1fr;
+    }
+}

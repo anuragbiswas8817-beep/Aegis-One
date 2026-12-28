@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Data\EggImportDataTest;
+namespace AegisOne\Tests\Pest\Unit\Data\EggImportDataTest;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Data\EggImportData;
-use Pterodactyl\Exceptions\Service\InvalidFileUploadException;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Data\EggImportData;
+use AegisOne\Exceptions\Service\InvalidFileUploadException;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 test('parses a v2 egg into typed import data', function () {

@@ -9,7 +9,7 @@
                 "name": "primary-db-renamed",
                 "host": "127.0.0.1",
                 "port": 3306,
-                "username": "pterodactyl",
+                "username": "aegisone",
                 "max_databases": 10,
                 "databases_count": 3,
                 "node_id": 1,

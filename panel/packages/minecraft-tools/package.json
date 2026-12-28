@@ -1,0 +1,25 @@
+{
+    "name": "@aegisone/minecraft-tools",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run --config vitest.config.ts"
+    },
+    "devDependencies": {
+        "@aegisone/sdk": "file:../sdk",
+        "@tanstack/react-query": "^5",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "@vitejs/plugin-react": "^5",
+        "jsdom": "^26.1.0",
+        "lucide-react": "^1.17.0",
+        "react": "^19.3.0",
+        "react-dom": "^19.3.0",
+        "typescript": "^6",
+        "vite": "^8",
+        "vitest": "^4.1.9"
+    }
+}

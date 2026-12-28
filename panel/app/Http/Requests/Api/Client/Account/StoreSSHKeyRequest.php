@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Account;
+namespace AegisOne\Http\Requests\Api\Client\Account;
 
 use Closure;
 use Illuminate\Validation\Validator;
@@ -11,8 +11,8 @@ use phpseclib3\Crypt\DSA;
 use phpseclib3\Crypt\PublicKeyLoader;
 use phpseclib3\Crypt\RSA;
 use phpseclib3\Exception\NoKeyLoadedException;
-use Pterodactyl\Actions\Users\CreateSshKey;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Actions\Users\CreateSshKey;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
 use UnexpectedValueException;
 
 class StoreSSHKeyRequest extends ClientApiRequest

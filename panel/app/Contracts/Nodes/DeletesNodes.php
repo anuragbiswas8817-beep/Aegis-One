@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Nodes;
+namespace AegisOne\Contracts\Nodes;
 
-use Pterodactyl\Exceptions\Service\HasActiveServersException;
-use Pterodactyl\Models\Node;
+use AegisOne\Exceptions\Service\HasActiveServersException;
+use AegisOne\Models\Node;
 
 interface DeletesNodes
 {

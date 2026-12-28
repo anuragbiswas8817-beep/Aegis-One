@@ -22,11 +22,11 @@ vi.mock('@/components/elements/ScreenBlock', async (original) => ({
     ),
 }));
 
-type BootstrapWindow = Window & { PterodactylUser?: unknown };
+type BootstrapWindow = Window & { AegisOneUser?: unknown };
 
 afterEach(() => {
     cleanup();
-    delete (window as BootstrapWindow).PterodactylUser;
+    delete (window as BootstrapWindow).AegisOneUser;
 });
 
 const httpError = (status: number) =>
@@ -56,7 +56,7 @@ function mount(loader: () => unknown) {
 }
 
 it('continues at sign in and ends the session when a loader is unauthenticated', async () => {
-    (window as BootstrapWindow).PterodactylUser = { uuid: 'user', created_at: '', updated_at: '' };
+    (window as BootstrapWindow).AegisOneUser = { uuid: 'user', created_at: '', updated_at: '' };
     expect(hasBootstrapSession()).toBe(true);
     const router = mount(() => {
         throw httpError(401);

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application\Servers;
+namespace AegisOne\Http\Controllers\Api\Application\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -11,19 +11,19 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Databases\CreatesDatabases;
-use Pterodactyl\Contracts\Databases\DeletesDatabases;
-use Pterodactyl\Contracts\Databases\RotatesDatabasePasswords;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
-use Pterodactyl\Http\Requests\Api\Application\Servers\Databases\GetServerDatabaseRequest;
-use Pterodactyl\Http\Requests\Api\Application\Servers\Databases\GetServerDatabasesRequest;
-use Pterodactyl\Http\Requests\Api\Application\Servers\Databases\ServerDatabaseWriteRequest;
-use Pterodactyl\Http\Requests\Api\Application\Servers\Databases\StoreServerDatabaseRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Application\ServerDatabaseResource;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Databases\CreatesDatabases;
+use AegisOne\Contracts\Databases\DeletesDatabases;
+use AegisOne\Contracts\Databases\RotatesDatabasePasswords;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Controllers\Api\Application\ApplicationApiController;
+use AegisOne\Http\Requests\Api\Application\Servers\Databases\GetServerDatabaseRequest;
+use AegisOne\Http\Requests\Api\Application\Servers\Databases\GetServerDatabasesRequest;
+use AegisOne\Http\Requests\Api\Application\Servers\Databases\ServerDatabaseWriteRequest;
+use AegisOne\Http\Requests\Api\Application\Servers\Databases\StoreServerDatabaseRequest;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Application\ServerDatabaseResource;
+use AegisOne\Models\Database;
+use AegisOne\Models\Server;
 use Throwable;
 
 #[Group('Application API', 'Root administrator endpoints for managing panel resources using application API tokens.')]

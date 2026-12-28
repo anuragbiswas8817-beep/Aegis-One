@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services;
+namespace AegisOne\Services;
 
 use Closure;
 use Illuminate\Support\Facades\File;

@@ -105,7 +105,7 @@ export default function EggCatalogContainer() {
                         </EmptyMedia>
                         <EmptyTitle>The catalog is empty</EmptyTitle>
                         <EmptyDescription>
-                            Refresh the catalog to download the latest eggs from eggs.pterodactyl.io.
+                            Refresh the catalog to download the latest eggs from eggs.aegisone.io.
                         </EmptyDescription>
                     </EmptyHeader>
                     <EmptyContent>
@@ -178,7 +178,7 @@ export default function EggCatalogContainer() {
         <AdminContentBlock
             title='Admin · Egg Catalog'
             heading='Egg Catalog'
-            description='Find and import server templates from eggs.pterodactyl.io.'
+            description='Find and import server templates from eggs.aegisone.io.'
         >
             <div className='mb-6 flex flex-wrap items-center justify-between gap-3'>
                 <Link

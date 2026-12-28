@@ -9,7 +9,7 @@ import (
 
 	"golang.org/x/sync/errgroup"
 
-	"github.com/pterodactyl/wings/internal/models"
+	"github.com/aegisone/wings/internal/models"
 )
 
 const (

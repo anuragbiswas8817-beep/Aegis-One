@@ -10,10 +10,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 
-	"github.com/pterodactyl/wings/router/middleware"
-	"github.com/pterodactyl/wings/router/tokens"
-	"github.com/pterodactyl/wings/server/backup"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/aegisone/wings/router/middleware"
+	"github.com/aegisone/wings/router/tokens"
+	"github.com/aegisone/wings/server/backup"
+	"github.com/aegisone/wings/server/filesystem"
 )
 
 // Handle a download request for a server backup.

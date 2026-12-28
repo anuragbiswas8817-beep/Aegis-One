@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Enum;
+namespace AegisOne\Enum;
 
 enum JwtScope: string
 {

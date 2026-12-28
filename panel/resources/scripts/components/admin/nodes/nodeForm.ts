@@ -31,7 +31,7 @@ export const newNodeFormValues = (): NodeFormValues => ({
     uploadSize: 100,
     daemonListen: 8080,
     daemonSftp: 2022,
-    daemonBase: '/var/lib/pterodactyl/volumes',
+    daemonBase: '/var/lib/aegisone/volumes',
     extensions: initialExtensionValues(),
 });
 

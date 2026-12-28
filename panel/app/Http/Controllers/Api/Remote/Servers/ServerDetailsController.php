@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Remote\Servers;
+namespace AegisOne\Http\Controllers\Api\Remote\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Pterodactyl\Contracts\Nodes\ResetsServerStates;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Http\Requests\Api\Remote\RemoteRequestNode;
-use Pterodactyl\Http\Resources\Wings\ServerConfigurationCollection;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Eggs\EggConfigurationService;
-use Pterodactyl\Services\Servers\ServerConfigurationStructureService;
+use AegisOne\Contracts\Nodes\ResetsServerStates;
+use AegisOne\Exceptions\Http\HttpForbiddenException;
+use AegisOne\Http\Controllers\Controller;
+use AegisOne\Http\Requests\Api\Remote\RemoteRequestNode;
+use AegisOne\Http\Resources\Wings\ServerConfigurationCollection;
+use AegisOne\Models\Server;
+use AegisOne\Services\Eggs\EggConfigurationService;
+use AegisOne\Services\Servers\ServerConfigurationStructureService;
 use Throwable;
 
 class ServerDetailsController extends Controller

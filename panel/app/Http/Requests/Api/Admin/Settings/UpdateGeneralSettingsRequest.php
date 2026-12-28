@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Settings;
+namespace AegisOne\Http\Requests\Api\Admin\Settings;
 
 use Illuminate\Validation\Rule;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
-use Pterodactyl\Traits\Helpers\AvailableLanguages;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Traits\Helpers\AvailableLanguages;
 
 class UpdateGeneralSettingsRequest extends AdminApiRequest
 {
@@ -54,8 +54,8 @@ class UpdateGeneralSettingsRequest extends AdminApiRequest
     {
         return [
             'app:name' => $this->string('branding.name')->toString(),
-            'pterodactyl:auth:2fa_required' => $this->integer('misc.required_2fa'),
-            'pterodactyl:client_features:avatars:enabled' => $this->string('misc.user_avatars_enabled')->toString(),
+            'aegisone:auth:2fa_required' => $this->integer('misc.required_2fa'),
+            'aegisone:client_features:avatars:enabled' => $this->string('misc.user_avatars_enabled')->toString(),
             'app:locale' => $this->string('default_locale')->toString(),
         ];
     }

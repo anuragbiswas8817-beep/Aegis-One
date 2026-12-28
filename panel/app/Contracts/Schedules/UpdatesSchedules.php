@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Schedules;
+namespace AegisOne\Contracts\Schedules;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Schedule;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Models\Schedule;
 
 interface UpdatesSchedules
 {

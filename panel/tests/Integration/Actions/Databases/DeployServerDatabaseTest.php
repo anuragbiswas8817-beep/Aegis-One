@@ -2,34 +2,34 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Databases\DeployServerDatabaseTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Databases\DeployServerDatabaseTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Databases\DeploysServerDatabases;
-use Pterodactyl\Exceptions\Service\Database\NoSuitableDatabaseHostException;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use AegisOne\Contracts\Databases\DeploysServerDatabases;
+use AegisOne\Exceptions\Service\Database\NoSuitableDatabaseHostException;
+use AegisOne\Models\Database;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Models\Node;
+use AegisOne\Services\Databases\DatabaseHostGateway;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDatabaseHostGateway;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 /**
  * Setup tests.
  */
 beforeEach(function () {
-    config()->set('pterodactyl.client_features.databases.enabled', true);
+    config()->set('aegisone.client_features.databases.enabled', true);
     $this->app->instance(DatabaseHostGateway::class, $this->gateway = new FakeDatabaseHostGateway());
 });
 /**
  * Ensure we reset the config to the expected value.
  */
 afterEach(function () {
-    config()->set('pterodactyl.client_features.databases.allow_random', true);
+    config()->set('aegisone.client_features.databases.allow_random', true);
     Database::query()->delete();
     DatabaseHost::query()->delete();
 });
@@ -92,7 +92,7 @@ test('error is thrown if no database hosts exist on node', function () {
     $server = $this->createServerModel(['database_limit' => 5]);
     $node = Node::factory()->create(['location_id' => $server->location->id]);
     DatabaseHost::factory()->create(['node_id' => $node->id]);
-    config()->set('pterodactyl.client_features.databases.allow_random', false);
+    config()->set('aegisone.client_features.databases.allow_random', false);
     $this->expectException(NoSuitableDatabaseHostException::class);
     getService()->deploy($server, ['database' => 'something', 'remote' => '%']);
 });
@@ -134,5 +134,5 @@ function getService(): DeploysServerDatabases
 {
     return (function () {
         return $this->app->make(DeploysServerDatabases::class);
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }

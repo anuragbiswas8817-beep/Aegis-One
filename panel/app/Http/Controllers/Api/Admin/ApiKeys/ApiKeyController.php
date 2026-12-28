@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\ApiKeys;
+namespace AegisOne\Http\Controllers\Api\Admin\ApiKeys;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -12,19 +12,19 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Api\CreatesApiKeys;
-use Pterodactyl\Contracts\Api\DeletesApiKeys;
-use Pterodactyl\Contracts\Api\UpdatesApiKeys;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\ApiKeys\DeleteApiKeyRequest;
-use Pterodactyl\Http\Requests\Api\Admin\ApiKeys\GetApiKeysRequest;
-use Pterodactyl\Http\Requests\Api\Admin\ApiKeys\StoreApiKeyRequest;
-use Pterodactyl\Http\Requests\Api\Admin\ApiKeys\UpdateApiKeyRequest;
-use Pterodactyl\Http\Resources\Api\Admin\ApiKeyResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\ApiKey;
+use AegisOne\Contracts\Api\CreatesApiKeys;
+use AegisOne\Contracts\Api\DeletesApiKeys;
+use AegisOne\Contracts\Api\UpdatesApiKeys;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\ApiKeys\DeleteApiKeyRequest;
+use AegisOne\Http\Requests\Api\Admin\ApiKeys\GetApiKeysRequest;
+use AegisOne\Http\Requests\Api\Admin\ApiKeys\StoreApiKeyRequest;
+use AegisOne\Http\Requests\Api\Admin\ApiKeys\UpdateApiKeyRequest;
+use AegisOne\Http\Resources\Api\Admin\ApiKeyResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Models\ApiKey;
 use Spatie\QueryBuilder\QueryBuilder;
 use UnexpectedValueException;
 

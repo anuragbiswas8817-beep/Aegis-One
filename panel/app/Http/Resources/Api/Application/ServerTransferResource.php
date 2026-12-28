@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Application;
+namespace AegisOne\Http\Resources\Api\Application;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Models\ServerTransfer;
+use AegisOne\Models\ServerTransfer;
 
 /**
  * @extends ApplicationResource<ServerTransfer>

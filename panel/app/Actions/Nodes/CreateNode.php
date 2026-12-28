@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Nodes;
+namespace AegisOne\Actions\Nodes;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Pterodactyl\Contracts\Nodes\CreatesNodes;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use AegisOne\Contracts\Nodes\CreatesNodes;
+use AegisOne\Models\Node;
+use AegisOne\Services\Extensions\ExtensionFields;
+use AegisOne\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class CreateNode implements CreatesNodes
 {
@@ -59,8 +59,8 @@ final readonly class CreateNode implements CreatesNodes
                 ...Arr::except($validated, ['daemon_listen', 'daemon_sftp', 'daemon_base']),
                 'daemonListen' => $validated['daemon_listen'],
                 'daemonSFTP' => $validated['daemon_sftp'],
-                // A node given no daemon base keeps its files in /var/lib/pterodactyl/volumes.
-                'daemonBase' => $validated['daemon_base'] ?? '/var/lib/pterodactyl/volumes',
+                // A node given no daemon base keeps its files in /var/lib/aegisone/volumes.
+                'daemonBase' => $validated['daemon_base'] ?? '/var/lib/aegisone/volumes',
                 'daemon_token' => Crypt::encrypt(Str::random(Node::DAEMON_TOKEN_LENGTH)),
                 'daemon_token_id' => Str::random(Node::DAEMON_TOKEN_ID_LENGTH),
             ]);

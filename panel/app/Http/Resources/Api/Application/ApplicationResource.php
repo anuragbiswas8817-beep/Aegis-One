@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Application;
+namespace AegisOne\Http\Resources\Api\Application;
 
 use Illuminate\Database\Eloquent\Model;
-use Pterodactyl\Data\ServerState;
-use Pterodactyl\Exceptions\Resource\InvalidResourceLevelException;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use AegisOne\Data\ServerState;
+use AegisOne\Exceptions\Resource\InvalidResourceLevelException;
+use AegisOne\Http\Resources\Api\ApiResource;
+use AegisOne\Models\ApiKey;
+use AegisOne\Services\Acl\Api\AdminAcl;
 
 /**
  * @template TResource of Model|ServerState|array<mixed>

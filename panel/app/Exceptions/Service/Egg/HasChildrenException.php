@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Service\Egg;
+namespace AegisOne\Exceptions\Service\Egg;
 
-use Pterodactyl\Exceptions\DisplayException;
+use AegisOne\Exceptions\DisplayException;
 
 class HasChildrenException extends DisplayException {}

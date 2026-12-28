@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application;
+namespace AegisOne\Http\Requests\Api\Application;
 
 use Laravel\Sanctum\TransientToken;
-use Pterodactyl\Exceptions\PterodactylException;
-use Pterodactyl\Http\Requests\Api\ApiRequest;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use AegisOne\Exceptions\AegisOneException;
+use AegisOne\Http\Requests\Api\ApiRequest;
+use AegisOne\Models\ApiKey;
+use AegisOne\Services\Acl\Api\AdminAcl;
 
 abstract class ApplicationApiRequest extends ApiRequest
 {
@@ -28,14 +28,14 @@ abstract class ApplicationApiRequest extends ApiRequest
      * Determine if the current user is authorized to perform
      * the requested action against the API.
      *
-     * @throws PterodactylException
+     * @throws AegisOneException
      */
     public function authorize(): bool
     {
-        throw_if(($this->resource) === null, PterodactylException::class, 'An ACL resource must be defined on API requests.');
+        throw_if(($this->resource) === null, AegisOneException::class, 'An ACL resource must be defined on API requests.');
 
         $user = $this->user();
-        throw_if($user === null, PterodactylException::class, 'Application API requests require an authenticated user.');
+        throw_if($user === null, AegisOneException::class, 'Application API requests require an authenticated user.');
 
         $token = $user->currentAccessToken();
         if ($token === null || $token instanceof TransientToken) {

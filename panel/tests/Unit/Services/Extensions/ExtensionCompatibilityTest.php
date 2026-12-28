@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionCompatibilityTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionCompatibilityTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionCompatibility;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Services\Extensions\ExtensionCompatibility;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 

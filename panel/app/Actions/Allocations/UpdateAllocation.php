@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Allocations;
+namespace AegisOne\Actions\Allocations;
 
-use Pterodactyl\Contracts\Allocations\UpdatesAllocations;
-use Pterodactyl\Models\Allocation;
+use AegisOne\Contracts\Allocations\UpdatesAllocations;
+use AegisOne\Models\Allocation;
 
 final class UpdateAllocation implements UpdatesAllocations
 {

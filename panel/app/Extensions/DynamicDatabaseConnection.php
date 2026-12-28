@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions;
+namespace AegisOne\Extensions;
 
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Models\DatabaseHost;
+use AegisOne\Models\DatabaseHost;
 
 class DynamicDatabaseConnection
 {

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\Eggs\EggControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Application\Eggs\EggControllerTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
+use AegisOne\Models\Tag;
+use AegisOne\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('list all eggs', function (): void {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Acl\Api\AdminAclTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Acl\Api\AdminAclTest;
 
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Models\ApiKey;
+use AegisOne\Services\Acl\Api\AdminAcl;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 /**

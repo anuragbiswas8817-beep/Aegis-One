@@ -8,7 +8,7 @@ vi.mock('i18next-multiload-backend-adapter', () => ({
     default: { type: 'backend', init() {}, read: (_language: string, _namespace: string, done: () => void) => done() },
 }));
 
-type BootstrapWindow = Window & { PterodactylUser?: unknown; SiteConfiguration?: unknown };
+type BootstrapWindow = Window & { AegisOneUser?: unknown; SiteConfiguration?: unknown };
 
 const user = (language: string) => ({
     uuid: 'user',
@@ -25,7 +25,7 @@ beforeEach(() => {
     vi.resetModules();
 });
 afterEach(() => {
-    delete (window as BootstrapWindow).PterodactylUser;
+    delete (window as BootstrapWindow).AegisOneUser;
     delete (window as BootstrapWindow).SiteConfiguration;
 });
 
@@ -37,12 +37,12 @@ it('starts in the signed-in user language, then the site locale, then English', 
     (window as BootstrapWindow).SiteConfiguration = { locale: 'fr' };
     expect(initialLanguage()).toBe('fr');
 
-    (window as BootstrapWindow).PterodactylUser = user('de');
+    (window as BootstrapWindow).AegisOneUser = user('de');
     expect(initialLanguage()).toBe('de');
 });
 
 it('follows language changes of the cached current user', async () => {
-    (window as BootstrapWindow).PterodactylUser = user('en');
+    (window as BootstrapWindow).AegisOneUser = user('en');
     const { followCurrentUserLanguage } = await import('@/i18n');
     const { currentUserQueryKey, currentUserQueryOptions, setCurrentUserQueryData } =
         await import('@/api/account/queries');

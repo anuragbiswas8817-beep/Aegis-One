@@ -7,12 +7,12 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
 use Ramsey\Uuid\Uuid;
 
 /**

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Eggs\Scripts\UpdateInstallScriptTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Eggs\Scripts\UpdateInstallScriptTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Eggs\UpdatesEggInstallScripts;
-use Pterodactyl\Exceptions\Service\Egg\InvalidCopyFromException;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Eggs\UpdatesEggInstallScripts;
+use AegisOne\Exceptions\Service\Egg\InvalidCopyFromException;
+use AegisOne\Models\Egg;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

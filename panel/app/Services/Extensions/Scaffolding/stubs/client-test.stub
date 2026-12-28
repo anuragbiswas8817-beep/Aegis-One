@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import { createExtensionTestHost, createTestServer } from '@pterodactyl/sdk/testing';
+import { createExtensionTestHost, createTestServer } from '@aegisone/sdk/testing';
 import ServerScreen from './ServerScreen';
 
 const host = createExtensionTestHost({ extensionId: '{{id}}', server: createTestServer() });

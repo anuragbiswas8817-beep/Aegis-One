@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin;
+namespace AegisOne\Http\Controllers\Api\Admin;
 
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Requests\Api\Admin\Activity\GetActivityLogsRequest;
-use Pterodactyl\Http\Resources\Api\Admin\ActivityLogResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Support\ActivityLogFilters;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Requests\Api\Admin\Activity\GetActivityLogsRequest;
+use AegisOne\Http\Resources\Api\Admin\ActivityLogResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Support\ActivityLogFilters;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 

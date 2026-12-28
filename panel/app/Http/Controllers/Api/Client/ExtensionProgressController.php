@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client;
+namespace AegisOne\Http\Controllers\Api\Client;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
@@ -10,10 +10,10 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\ResponseField;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Http\Requests\Api\Client\GetExtensionProgressRequest;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Extensions\ExtensionJobProgress;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
+use AegisOne\Http\Requests\Api\Client\GetExtensionProgressRequest;
+use AegisOne\Models\Server;
+use AegisOne\Services\Extensions\ExtensionJobProgress;
+use AegisOne\Services\Extensions\ExtensionRepository;
 
 #[Group('Client API')]
 #[Subgroup('Extension progress')]

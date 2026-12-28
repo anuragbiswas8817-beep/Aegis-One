@@ -20,11 +20,11 @@ const advancedSettingsFormValues = (settings: AdminSettings): AdvancedSettingsFo
     recaptchaEnabled: settings.advanced['recaptcha:enabled'],
     recaptchaSecretKey: '',
     recaptchaWebsiteKey: settings.advanced['recaptcha:website_key'],
-    guzzleTimeout: settings.advanced['pterodactyl:guzzle:timeout'],
-    guzzleConnectTimeout: settings.advanced['pterodactyl:guzzle:connect_timeout'],
-    allocationsEnabled: settings.advanced['pterodactyl:client_features:allocations:enabled'],
-    allocationsRangeStart: String(settings.advanced['pterodactyl:client_features:allocations:range_start'] ?? ''),
-    allocationsRangeEnd: String(settings.advanced['pterodactyl:client_features:allocations:range_end'] ?? ''),
+    guzzleTimeout: settings.advanced['aegisone:guzzle:timeout'],
+    guzzleConnectTimeout: settings.advanced['aegisone:guzzle:connect_timeout'],
+    allocationsEnabled: settings.advanced['aegisone:client_features:allocations:enabled'],
+    allocationsRangeStart: String(settings.advanced['aegisone:client_features:allocations:range_start'] ?? ''),
+    allocationsRangeEnd: String(settings.advanced['aegisone:client_features:allocations:range_end'] ?? ''),
 });
 
 export default function AdvancedSettingsForm({ settings }: { settings: AdminSettings }) {

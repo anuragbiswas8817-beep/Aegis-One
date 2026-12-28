@@ -70,7 +70,7 @@ export default function NodeConfigurationTab() {
 
     const insecureFlag = token?.allow_insecure ? ' --allow-insecure' : '';
     const command = token
-        ? `cd /etc/pterodactyl && sudo wings configure --panel-url ${token.panel_url} --token ${token.token} --node ${token.node}${insecureFlag}`
+        ? `cd /etc/aegisone && sudo wings configure --panel-url ${token.panel_url} --token ${token.token} --node ${token.node}${insecureFlag}`
         : '';
 
     return (
@@ -100,8 +100,8 @@ export default function NodeConfigurationTab() {
                 <TitledGreyBox title='Configuration File'>
                     <ConfigurationFile query={query} />
                     <p className='text-xs text-muted-foreground mt-3'>
-                        Place this file in your daemon&apos;s root directory (usually <code>/etc/pterodactyl</code>) in
-                        a file called <code>config.yml</code>.
+                        Place this file in your daemon&apos;s root directory (usually <code>/etc/aegisone</code>) in a
+                        file called <code>config.yml</code>.
                     </p>
                 </TitledGreyBox>
             </div>

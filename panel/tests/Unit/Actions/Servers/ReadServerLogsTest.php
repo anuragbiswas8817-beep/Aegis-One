@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Actions\Servers\ReadServerLogsTest;
+namespace AegisOne\Tests\Pest\Unit\Actions\Servers\ReadServerLogsTest;
 
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Actions\Servers\ReadServerLogs;
-use Pterodactyl\Contracts\Servers\ReadsServerLogs;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Actions\Servers\ReadServerLogs;
+use AegisOne\Contracts\Servers\ReadsServerLogs;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Tests\Support\Fakes\FakeDaemonServer;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 

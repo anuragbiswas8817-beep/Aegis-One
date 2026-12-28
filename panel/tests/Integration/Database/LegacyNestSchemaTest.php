@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Database\LegacyNestSchemaTest;
+namespace AegisOne\Tests\Pest\Integration\Database\LegacyNestSchemaTest;
 
 use Illuminate\Support\Facades\Schema;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class);
 /**

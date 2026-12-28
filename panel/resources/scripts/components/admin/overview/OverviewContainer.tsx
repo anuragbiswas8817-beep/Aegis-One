@@ -26,8 +26,8 @@ const sections: { to: LinkProps['to']; label: string; description: string }[] = 
 
 const externalLinks = (version: AdminVersion) => [
     { href: version.discord, label: 'Get Help', icon: LifeBuoy },
-    { href: 'https://pterodactyl.io', label: 'Documentation', icon: BookOpen },
-    { href: 'https://github.com/pterodactyl/panel', label: 'GitHub', icon: Code2 },
+    { href: 'https://aegisone.io', label: 'Documentation', icon: BookOpen },
+    { href: 'https://github.com/aegisone/panel', label: 'GitHub', icon: Code2 },
     { href: version.donations, label: 'Support Project', icon: HeartHandshake },
 ];
 

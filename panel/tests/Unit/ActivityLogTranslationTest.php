@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\ActivityLogTranslationTest;
+namespace AegisOne\Tests\Pest\Unit\ActivityLogTranslationTest;
 
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Tests\TestCase;
 use Symfony\Component\Finder\Finder;
 
 uses(TestCase::class);

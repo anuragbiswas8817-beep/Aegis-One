@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Settings;
+namespace AegisOne\Http\Requests\Api\Admin\Settings;
 
 use Illuminate\Validation\Rule;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
 
 class UpdateMailSettingsRequest extends AdminApiRequest
 {

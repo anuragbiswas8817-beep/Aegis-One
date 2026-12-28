@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Admin;
+namespace AegisOne\Http\Resources\Api\Admin;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Facades\Hashids;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Models\Database;
+use AegisOne\Extensions\Scribe\Attributes\ResponseField;
+use AegisOne\Facades\Hashids;
+use AegisOne\Http\Resources\Api\ApiResource;
+use AegisOne\Http\Resources\Api\Includes\IncludedResource;
+use AegisOne\Models\Database;
 
 /**
  * @extends AdminResource<Database>

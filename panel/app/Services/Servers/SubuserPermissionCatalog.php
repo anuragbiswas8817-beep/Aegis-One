@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Servers;
+namespace AegisOne\Services\Servers;
 
 use Illuminate\Support\Collection;
-use Pterodactyl\Models\Permission;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
+use AegisOne\Models\Permission;
+use AegisOne\Services\Extensions\ExtensionPermissionRegistry;
 
 final readonly class SubuserPermissionCatalog
 {

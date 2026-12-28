@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Allocations;
+namespace AegisOne\Contracts\Allocations;
 
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Server;
 
 interface SetsPrimaryAllocations
 {

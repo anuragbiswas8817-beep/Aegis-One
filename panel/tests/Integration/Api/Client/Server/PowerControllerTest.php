@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\PowerControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\PowerControllerTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Permission;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonPower;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Permission;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonPower;
 
 uses(ClientApiIntegrationTestCase::class);
 /**

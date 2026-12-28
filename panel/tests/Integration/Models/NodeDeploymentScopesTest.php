@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Models\NodeDeploymentScopesTest;
+namespace AegisOne\Tests\Pest\Integration\Models\NodeDeploymentScopesTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Collection;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Models\Database;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Models\Tag;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 beforeEach(function () {

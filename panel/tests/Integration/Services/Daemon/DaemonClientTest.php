@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Daemon\DaemonClientTest;
+namespace AegisOne\Tests\Pest\Integration\Services\Daemon\DaemonClientTest;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Client\ConnectionException;
@@ -10,13 +10,13 @@ use Illuminate\Http\Client\Request;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Exceptions\Http\Server\FileSizeTooLargeException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Exceptions\Http\Server\FileSizeTooLargeException;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 
@@ -102,7 +102,7 @@ test('node configuration updates use selected credentials and the new configurat
 
 test('transport applies configured timeouts and the existing TLS policy', function (string $environment, bool $verify): void {
     $this->app->detectEnvironment(fn (): string => $environment);
-    config()->set(['pterodactyl.guzzle.timeout' => 17, 'pterodactyl.guzzle.connect_timeout' => 4]);
+    config()->set(['aegisone.guzzle.timeout' => 17, 'aegisone.guzzle.connect_timeout' => 4]);
     $options = [];
     Http::fake(['https://wings.example.test:8080/api/servers/server-one/sync' => function (Request $request, array $requestOptions) use (&$options) {
         $options = $requestOptions;

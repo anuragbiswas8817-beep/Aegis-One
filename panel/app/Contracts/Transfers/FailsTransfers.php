@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Transfers;
+namespace AegisOne\Contracts\Transfers;
 
-use Pterodactyl\Models\ServerTransfer;
+use AegisOne\Models\ServerTransfer;
 use Throwable;
 
 interface FailsTransfers

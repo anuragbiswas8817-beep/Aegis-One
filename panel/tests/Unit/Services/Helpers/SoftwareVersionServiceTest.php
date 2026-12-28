@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Helpers\SoftwareVersionServiceTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Helpers\SoftwareVersionServiceTest;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
@@ -10,8 +10,8 @@ use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Cache\ArrayStore;
 use Illuminate\Cache\Repository;
-use Pterodactyl\Services\Helpers\SoftwareVersionService;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Services\Helpers\SoftwareVersionService;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 test('normalizes version service response fields', function () {
@@ -26,7 +26,44 @@ test('ignores version fields with invalid types', function () {
     expect($service->getPanel())->toBe('error');
     expect($service->getDaemon())->toBe('1.12.0');
 });
-/** @param array<string, mixed> $payload */
+test('reads the newest stable artifacts from monorepo GitHub releases', function () {
+    $service = service([
+        [
+            'tag_name' => 'panel-v2.0.0',
+            'draft' => false,
+            'prerelease' => false,
+            'assets' => [['name' => 'panel.tar.gz']],
+        ],
+        [
+            'tag_name' => 'wings-v1.12.3',
+            'draft' => false,
+            'prerelease' => false,
+            'assets' => [['name' => 'wings_linux_amd64'], ['name' => 'wings_linux_arm64']],
+        ],
+        [
+            'tag_name' => 'panel-v2.0.10',
+            'draft' => false,
+            'prerelease' => false,
+            'assets' => [['name' => 'panel.tar.gz']],
+        ],
+        [
+            'tag_name' => 'panel-v2.1.0',
+            'draft' => true,
+            'prerelease' => false,
+            'assets' => [['name' => 'panel.tar.gz']],
+        ],
+        [
+            'tag_name' => 'panel-v2.2.0',
+            'draft' => false,
+            'prerelease' => false,
+            'assets' => [],
+        ],
+    ]);
+
+    expect($service->getPanel())->toBe('2.0.10');
+    expect($service->getDaemon())->toBe('1.12.3');
+});
+/** @param array<array-key, mixed> $payload */
 function service(array $payload): SoftwareVersionService
 {
     $cache = new Repository(new ArrayStore);

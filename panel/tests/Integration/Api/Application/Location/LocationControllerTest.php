@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\Location\LocationControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Application\Location\LocationControllerTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('get locations', function (): void {

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client;
+namespace AegisOne\Http\Controllers\Api\Client;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Http\Controllers\Api\Admin\ActivityFilterController;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Http\Controllers\Api\Admin\ActivityFilterController;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Account', 'Manage the authenticated user account.')]

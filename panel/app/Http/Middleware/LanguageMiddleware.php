@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware;
+namespace AegisOne\Http\Middleware;
 
 use Closure;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
-use Pterodactyl\Models\User;
+use AegisOne\Models\User;
 use Symfony\Component\HttpFoundation\Response;
 
 class LanguageMiddleware

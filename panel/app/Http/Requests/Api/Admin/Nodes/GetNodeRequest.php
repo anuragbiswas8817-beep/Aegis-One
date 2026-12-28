@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Nodes;
+namespace AegisOne\Http\Requests\Api\Admin\Nodes;
 
-use Pterodactyl\Enum\Permissions;
+use AegisOne\Enum\Permissions;
 
 class GetNodeRequest extends GetNodesRequest
 {

@@ -33,13 +33,13 @@ it('builds a theme entry without a style loader, its stylesheet and its build in
         const dist = await buildTheme(directory, {
             'theme.css': '.aurora-frame { display: grid; }',
             'theme.jsx': [
-                "import { defineTheme, skin } from '@pterodactyl/sdk/theme';",
+                "import { defineTheme, skin } from '@aegisone/sdk/theme';",
                 'const Shell = ({ Default }) => <main><Default /></main>;',
                 "export default defineTheme({ ui: { Button: skin('Button', {}) }, views: { 'layout.app': Shell, page: Shell, 'server.power': () => null } });",
             ].join('\n'),
         });
 
-        expect(dist('client.js')).toContain('from"@pterodactyl/sdk/theme"');
+        expect(dist('client.js')).toContain('from"@aegisone/sdk/theme"');
         expect(dist('client.js')).not.toContain('document.head.append');
         expect(dist('theme.css')).toContain('.aurora-frame');
         expect(JSON.parse(dist('theme.json'))).toEqual({ parents: [] });
@@ -63,7 +63,7 @@ const themePackage = (directory: string) => {
             logLevel: 'silent',
         });
     for (const [name, target] of [
-        ['@pterodactyl/sdk', '.'],
+        ['@aegisone/sdk', '.'],
         ['@tailwindcss/forms', '../../node_modules/@tailwindcss/forms'],
     ]) {
         mkdirSync(dirname(resolve(directory, 'node_modules', name)), { recursive: true });
@@ -85,12 +85,12 @@ it('ships its own stylesheet and class candidates for the themes that extend it'
         theme.write('src/Card.jsx', 'export const Card = () => <div className="glow sm:rounded-3xl" />;');
         theme.write(
             'src/theme.jsx',
-            "import { defineTheme } from '@pterodactyl/sdk/theme'; import { Card } from './Card.jsx'; export default defineTheme({ views: { 'dashboard.serverCard': Card } });"
+            "import { defineTheme } from '@aegisone/sdk/theme'; import { Card } from './Card.jsx'; export default defineTheme({ views: { 'dashboard.serverCard': Card } });"
         );
         theme.write(
             'src/theme.css',
             [
-                "@import '@pterodactyl/sdk/theme-entry.css';",
+                "@import '@aegisone/sdk/theme-entry.css';",
                 "@import './glow.css';",
                 "@import './frame.css' layer(components);",
                 "@source inline('underline');",
@@ -100,7 +100,7 @@ it('ships its own stylesheet and class candidates for the themes that extend it'
         await theme.build({ entry: resolve(directory, 'src/theme.jsx'), stylesheet: resolve(directory, 'src/theme.css') });
         const source = theme.dist('theme-source.css');
 
-        expect(source).not.toContain('@pterodactyl/sdk');
+        expect(source).not.toContain('@aegisone/sdk');
         expect(source).toContain('@utility glow');
         expect(source).toMatch(/@layer components\s*\{\s*\.frame/);
         expect(source).toContain("@source inline('underline')");
@@ -126,7 +126,7 @@ it("leaves the package's dependencies out of its classes inside a directory the 
         theme.write('extension.json', JSON.stringify({ id: 'sunrise', type: 'theme' }));
         theme.write('.gitignore', '/node_modules/\n/dist/\n');
         theme.write('node_modules/some-dependency/index.js', 'export const docs = "mt-[13.37px]";');
-        theme.write('src/theme.css', "@import '@pterodactyl/sdk/theme-entry.css';");
+        theme.write('src/theme.css', "@import '@aegisone/sdk/theme-entry.css';");
         await theme.build({ stylesheet: resolve(directory, 'src/theme.css') });
 
         expect(theme.dist('theme.css')).not.toContain('13.37px');
@@ -149,7 +149,7 @@ it("builds a child theme over its parent's stylesheet and classes, which it reco
             "@font-face { font-family: 'Brand'; src: url('./Brand.AbCd1234.woff2'); }\n@utility glow { color: red; }\n.parent-rule { color: blue; }"
         );
         child.write('extension.json', JSON.stringify({ id: 'child', type: 'theme', theme: { extends: 'parent' } }));
-        child.write('src/theme.css', "@import '@pterodactyl/sdk/theme-entry.css';\n.child-rule { color: green; }");
+        child.write('src/theme.css', "@import '@aegisone/sdk/theme-entry.css';\n.child-rule { color: green; }");
         const options = { stylesheet: resolve(directory, 'child/src/theme.css'), extensions: '../extensions' };
         await child.build(options);
         const css = child.dist('theme.css');
@@ -174,7 +174,7 @@ it('ships no source map, which would embed the theme sources, unless asked to', 
     const directory = mkdtempSync(resolve(tmpdir(), 'theme-build-'));
     const files = {
         'theme.css': '.a { color: red; }',
-        'theme.jsx': "import { defineTheme } from '@pterodactyl/sdk/theme'; export default defineTheme({});",
+        'theme.jsx': "import { defineTheme } from '@aegisone/sdk/theme'; export default defineTheme({});",
     };
     try {
         const plain = await buildTheme(directory, files);
@@ -253,7 +253,7 @@ it('refuses theme JavaScript that imports styles the panel would never load', as
                 'theme.css': '.a { color: red; }',
                 'extra.css': '.b { color: blue; }',
                 'theme.jsx':
-                    "import './extra.css'; import { defineTheme } from '@pterodactyl/sdk/theme'; export default defineTheme({});",
+                    "import './extra.css'; import { defineTheme } from '@aegisone/sdk/theme'; export default defineTheme({});",
             })
         ).rejects.toThrow('Theme styles belong in the theme stylesheet');
     } finally {

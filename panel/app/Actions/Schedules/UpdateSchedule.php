@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Schedules;
+namespace AegisOne\Actions\Schedules;
 
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Schedules\UpdatesSchedules;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Schedule;
+use AegisOne\Contracts\Schedules\UpdatesSchedules;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Schedule;
 use Throwable;
 
 final class UpdateSchedule implements UpdatesSchedules

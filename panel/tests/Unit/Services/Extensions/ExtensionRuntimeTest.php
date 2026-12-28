@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionRuntimeTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionRuntimeTest;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionLock;
-use Pterodactyl\Services\Extensions\ExtensionRuntimeRefresher;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Services\Extensions\ExtensionLock;
+use AegisOne\Services\Extensions\ExtensionRuntimeRefresher;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 
@@ -52,7 +52,7 @@ test('activation invalidates cached routes and signals existing workers to resta
 test('development reload follows asset activation and rollback, tells stylesheet-only builds apart and stays absent outside debug mode', function (): void {
     $directory = sys_get_temp_dir().'/ptero-development-'.uniqid();
     config(['extensions.assets_directory' => $directory, 'app.debug' => true]);
-    $assets = resolve(\Pterodactyl\Services\Extensions\ExtensionAssetPublisher::class);
+    $assets = resolve(\AegisOne\Services\Extensions\ExtensionAssetPublisher::class);
     [$first, $second, $restyled] = [str_repeat('a', 64), str_repeat('b', 64), str_repeat('c', 64)];
     foreach ([$first => ['one', 'a{}'], $second => ['two', 'a{}'], $restyled => ['one', 'b{}']] as $version => [$script, $style]) {
         File::ensureDirectoryExists("{$directory}/probe/{$version}");

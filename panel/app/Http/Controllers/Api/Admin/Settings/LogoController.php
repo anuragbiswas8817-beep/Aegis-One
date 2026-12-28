@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Settings;
+namespace AegisOne\Http\Controllers\Api\Admin\Settings;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -11,10 +11,10 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Settings\ReplacesBrandLogo;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Settings\DeleteLogoRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Settings\UploadLogoRequest;
+use AegisOne\Contracts\Settings\ReplacesBrandLogo;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Settings\DeleteLogoRequest;
+use AegisOne\Http\Requests\Api\Admin\Settings\UploadLogoRequest;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Settings', 'View and update global panel settings.')]

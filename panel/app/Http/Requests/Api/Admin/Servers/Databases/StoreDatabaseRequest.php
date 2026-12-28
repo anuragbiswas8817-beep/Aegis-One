@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Servers\Databases;
+namespace AegisOne\Http\Requests\Api\Admin\Servers\Databases;
 
 use Illuminate\Database\Query\Builder;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Actions\Databases\CreateDatabase;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Support\DatabaseName;
+use AegisOne\Actions\Databases\CreateDatabase;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Models\Server;
+use AegisOne\Support\DatabaseName;
 
 class StoreDatabaseRequest extends AdminApiRequest
 {

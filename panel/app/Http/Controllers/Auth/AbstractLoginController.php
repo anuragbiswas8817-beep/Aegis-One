@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Auth;
+namespace AegisOne\Http\Controllers\Auth;
 
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Data\LoginResult;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Traits\Helpers\ThrottlesLogins;
+use AegisOne\Data\LoginResult;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Http\Controllers\Controller;
+use AegisOne\Traits\Helpers\ThrottlesLogins;
 
 abstract class AbstractLoginController extends Controller
 {

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Servers;
+namespace AegisOne\Http\Requests\Api\Admin\Servers;
 
 use Closure;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Actions\Servers\UpdateServerStartup;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Concerns\ValidatesNodeAcceptsEgg;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use AegisOne\Actions\Servers\UpdateServerStartup;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Concerns\ValidatesNodeAcceptsEgg;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
 
 class UpdateServerStartupRequest extends ServerWriteRequest
 {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Api;
+namespace AegisOne\Actions\Api;
 
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Api\UpdatesApiKeys;
-use Pterodactyl\Models\ApiKey;
+use AegisOne\Contracts\Api\UpdatesApiKeys;
+use AegisOne\Models\ApiKey;
 
 final readonly class UpdateApiKey implements UpdatesApiKeys
 {

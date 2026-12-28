@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\ScheduleTask\DeleteScheduleTaskTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\ScheduleTask\DeleteScheduleTaskTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Task;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 test('schedule not belonging to server returns error', function () {

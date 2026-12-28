@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Support\Fakes;
+namespace AegisOne\Tests\Support\Fakes;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use Illuminate\Cache\ArrayStore;
 use Illuminate\Cache\Repository;
-use Pterodactyl\Services\Helpers\SoftwareVersionService;
+use AegisOne\Services\Helpers\SoftwareVersionService;
 
 class FakeSoftwareVersionService extends SoftwareVersionService
 {
     public function __construct(
         private string $panel = '1.0.0',
         private string $daemon = '1.0.0',
-        private string $discord = 'https://pterodactyl.io/discord',
+        private string $discord = 'https://aegisone.io/discord',
         private string $donations = 'https://github.com/sponsors/matthewpi',
         private bool $isLatestPanel = true,
     ) {

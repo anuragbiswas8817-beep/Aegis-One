@@ -8,7 +8,7 @@ import type * as BootstrapModule from '@/bootstrap';
 import CreateUserForm from '@/components/admin/users/CreateUserForm';
 import UserDetailContainer from '@/components/admin/users/UserDetailContainer';
 import { createExtensionTestHost } from '@/sdk/testing';
-import { definePterodactylExtension, type AdminUserFormSlotData, type FormExtensionProps } from '@/sdk';
+import { defineAegisOneExtension, type AdminUserFormSlotData, type FormExtensionProps } from '@/sdk';
 import { loadExtensions } from './loader';
 import { createExtensionRegistryBatch, prepareExtensions, registerFormExtension } from './registry';
 
@@ -104,7 +104,7 @@ async function boot() {
         { id: 'other', entry: '/other.js' },
     ]);
     await loadExtensions(async (url) => ({
-        default: definePterodactylExtension({
+        default: defineAegisOneExtension({
             setup({ forms }) {
                 if (url === '/probe.js') {
                     forms.extend('admin.user', ProbeFields);

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware\Activity;
+namespace AegisOne\Http\Middleware\Activity;
 
 use Closure;
 use Illuminate\Http\Request;
-use Pterodactyl\Facades\LogTarget;
-use Pterodactyl\Models\ApiKey;
+use AegisOne\Facades\LogTarget;
+use AegisOne\Models\ApiKey;
 use Symfony\Component\HttpFoundation\Response;
 
 class TrackAPIKey

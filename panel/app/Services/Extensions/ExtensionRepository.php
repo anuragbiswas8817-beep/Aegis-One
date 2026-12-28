@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace AegisOne\Services\Extensions;
 
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Database\Eloquent\Builder;
@@ -10,9 +10,9 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
-use Pterodactyl\Events\Extensions\ExtensionLoadFailed;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Models\Extension;
+use AegisOne\Events\Extensions\ExtensionLoadFailed;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Models\Extension;
 use Symfony\Component\Finder\SplFileInfo;
 use Throwable;
 
@@ -46,6 +46,12 @@ class ExtensionRepository
         return mb_rtrim(config()->string('extensions.directory'), '/\\');
     }
 
+    /** @return list<string> first-party package directories, never the installed extension directory */
+    public function bundledDirectories(): array
+    {
+        return array_values(array_filter(config()->array('extensions.bundled', []), 'is_string'));
+    }
+
     /**
      * @return Collection<string, ExtensionManifest>
      */
@@ -69,6 +75,25 @@ class ExtensionRepository
             } catch (InvalidExtensionException $exception) {
                 $this->discoveryErrors[basename($directory)] = $exception->getMessage();
                 Log::warning('[extensions] Skipping extension', ['directory' => $directory, 'exception' => $exception]);
+            }
+        }
+
+        // Bundled packages are part of the panel, not administrator-installable extensions.
+        // Load them last so a package with the same id cannot replace the shipped theme.
+        foreach ($this->bundledDirectories() as $directory) {
+            $directory = mb_rtrim($directory, '/\\');
+
+            try {
+                $manifest = $this->validator->fromDirectory($directory, bundled: true);
+                if ($manifest->id !== basename($directory)) {
+                    throw new InvalidExtensionException(sprintf('Bundled theme directory "%s" must match its manifest id "%s".', basename($directory), $manifest->id));
+                }
+                throw_unless($manifest->isTheme(), InvalidExtensionException::class, sprintf('Bundled package "%s" must be a theme; extensions cannot be enabled implicitly.', $manifest->id));
+
+                $manifests[$manifest->id] = $manifest;
+            } catch (InvalidExtensionException $exception) {
+                $this->discoveryErrors[basename($directory)] = $exception->getMessage();
+                Log::warning('[extensions] Skipping bundled theme', ['directory' => $directory, 'exception' => $exception]);
             }
         }
 
@@ -144,6 +169,10 @@ class ExtensionRepository
         $records = $this->records();
 
         return $discovered->filter(function (ExtensionManifest $manifest) use ($records): bool {
+            if ($manifest->bundled) {
+                return true;
+            }
+
             $record = $records->get($manifest->id);
 
             return $record !== null && $record->enabled;

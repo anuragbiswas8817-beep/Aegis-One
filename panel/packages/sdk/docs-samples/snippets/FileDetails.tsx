@@ -1,4 +1,4 @@
-import type { ViewProps } from '@pterodactyl/sdk';
+import type { ViewProps } from '@aegisone/sdk';
 
 /** Loaded with the file browser, which shows the view's placeholder until the chunk has loaded. */
 export default function FileDetails({ model, Default }: ViewProps<'server.files.details'>) {

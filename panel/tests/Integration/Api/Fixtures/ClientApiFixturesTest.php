@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Fixtures\ClientApiFixturesTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Fixtures\ClientApiFixturesTest;
 
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Integration\Api\Fixtures\ApiFixtureWorld as World;
+use AegisOne\Models\Node;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Tests\Integration\Api\Fixtures\ApiFixtureWorld as World;
 
 uses(ClientApiIntegrationTestCase::class);
 

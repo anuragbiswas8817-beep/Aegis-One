@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Telemetry;
+namespace AegisOne\Services\Telemetry;
 
 use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use PDO;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Setting;
-use Pterodactyl\Models\User;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Location;
+use AegisOne\Models\Mount;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Models\Setting;
+use AegisOne\Models\User;
 use Ramsey\Uuid\Uuid;
 
 class TelemetryCollectionService

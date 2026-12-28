@@ -17,9 +17,9 @@ import (
 	"errors"
 	"github.com/klauspost/pgzip"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/internal/progress"
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/internal/progress"
+	"github.com/aegisone/wings/system"
 )
 
 const memory = 4 * 1024

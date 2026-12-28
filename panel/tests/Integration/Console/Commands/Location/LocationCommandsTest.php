@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Console\Commands\Location\LocationCommandsTest;
+namespace AegisOne\Tests\Pest\Integration\Console\Commands\Location\LocationCommandsTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 test('make creates a location', function () {
@@ -28,6 +28,6 @@ test('delete refuses a location with nodes', function () {
     $location = Location::factory()->create(['short' => 'cli-busy']);
     Node::factory()->create(['location_id' => $location->id]);
     expect(fn () => $this->artisan('p:location:delete', ['--short' => 'cli-busy']))
-        ->toThrow(\Pterodactyl\Exceptions\Service\Location\HasActiveNodesException::class);
+        ->toThrow(\AegisOne\Exceptions\Service\Location\HasActiveNodesException::class);
     $this->assertDatabaseHas('locations', ['id' => $location->id]);
 });

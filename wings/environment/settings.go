@@ -9,7 +9,7 @@ import (
 
 	"github.com/moby/moby/api/types/container"
 
-	"github.com/pterodactyl/wings/config"
+	"github.com/aegisone/wings/config"
 )
 
 type Mount struct {
@@ -120,7 +120,7 @@ func (l Limits) AsContainerResources() container.Resources {
 	// If the CPU Limit is not set, don't send any of these fields through. Providing
 	// them seems to break some Java services that try to read the available processors.
 	//
-	// @see https://github.com/pterodactyl/panel/issues/3988
+	// @see https://github.com/aegisone/panel/issues/3988
 	if l.CpuLimit > 0 {
 		cfg := config.Get().Docker
 		period := cfg.CpuPeriodMicroseconds()

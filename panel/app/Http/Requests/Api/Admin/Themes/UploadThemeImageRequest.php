@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Themes;
+namespace AegisOne\Http\Requests\Api\Admin\Themes;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
 use UnexpectedValueException;
 
 class UploadThemeImageRequest extends UpdateThemeRequest

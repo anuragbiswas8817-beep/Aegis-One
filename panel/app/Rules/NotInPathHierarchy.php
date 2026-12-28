@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Rules;
+namespace AegisOne\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Pterodactyl\Models\Mount;
+use AegisOne\Models\Mount;
 
 class NotInPathHierarchy implements ValidationRule
 {

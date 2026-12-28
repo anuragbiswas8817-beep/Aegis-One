@@ -1,7 +1,7 @@
 # {{name}}
 
-A Pterodactyl panel theme, scaffolded by `p:extension:make --theme`. The themes guide,
-`node_modules/@pterodactyl/sdk/THEMES.md`, goes one level at a time; stop at the level you need. To start
+A AegisOne panel theme, scaffolded by `p:extension:make --theme`. The themes guide,
+`node_modules/@aegisone/sdk/THEMES.md`, goes one level at a time; stop at the level you need. To start
 from another theme instead, scaffold with `--extends=<theme>`.
 
 | To | Edit | Guide |
@@ -21,7 +21,7 @@ from another theme instead, scaffold with `--extends=<theme>`.
 | `src/theme.tsx` | `defineTheme`: skins for the UI kit and views by name. |
 | `src/skins.ts` | Class recipes for UI primitives such as `Button` and `Card`. |
 | `src/views/AppLayout.tsx` | A layer over classic's app layout. |
-| `src/theme.spec.tsx` | Renders views and primitives with the theme through `@pterodactyl/sdk/testing`. |
+| `src/theme.spec.tsx` | Renders views and primitives with the theme through `@aegisone/sdk/testing`. |
 
 ## Scripts
 
@@ -46,5 +46,5 @@ php {{artisan}} p:extension:dev . --watch
 
 The first command builds, installs and enables the theme. While the last one runs on a panel with
 `APP_DEBUG=true`, a change to `src/theme.css` swaps into open pages without a reload, and any other
-change reloads them. `npx pterodactyl-theme list` lists every view, and `npx pterodactyl-theme eject <view>`
+change reloads them. `npx aegisone-theme list` lists every view, and `npx aegisone-theme eject <view>`
 copies classic's source for one into `src/views`.

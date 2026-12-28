@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace AegisOne\Services\Extensions;
 
 use Closure;
 use Composer\Autoload\ClassLoader;
@@ -13,10 +13,10 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use InvalidArgumentException;
 use JsonException;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Themes\ThemeDefinition;
-use Pterodactyl\Services\Themes\ThemeRepository;
-use Pterodactyl\Services\Themes\ThemeSetting;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Services\Themes\ThemeDefinition;
+use AegisOne\Services\Themes\ThemeRepository;
+use AegisOne\Services\Themes\ThemeSetting;
 use UnexpectedValueException;
 
 class ExtensionManifestValidator
@@ -24,7 +24,7 @@ class ExtensionManifestValidator
     /** @var list<string>|null */
     private ?array $panelNamespaces = null;
 
-    public function fromDirectory(string $directory): ExtensionManifest
+    public function fromDirectory(string $directory, bool $bundled = false): ExtensionManifest
     {
         $path = mb_rtrim($directory, '/\\').DIRECTORY_SEPARATOR.ExtensionManifest::FILENAME;
         throw_unless(is_file($path), InvalidExtensionException::class, 'No '.ExtensionManifest::FILENAME." found in {$directory}.");
@@ -97,6 +97,7 @@ class ExtensionManifestValidator
             uiEntry: $uiEntry,
             uiMode: $uiMode,
             provider: $provider,
+            bundled: $bundled,
         );
     }
 
@@ -398,7 +399,7 @@ class ExtensionManifestValidator
 
         // Extensions and tools such as Herd's dump helper register Composer loaders of their
         // own; the panel's is the one that loads the panel namespace, which no extension may claim.
-        $loader = array_find(ClassLoader::getRegisteredLoaders(), fn (ClassLoader $loader): bool => isset($loader->getPrefixesPsr4()['Pterodactyl\\']));
+        $loader = array_find(ClassLoader::getRegisteredLoaders(), fn (ClassLoader $loader): bool => isset($loader->getPrefixesPsr4()['AegisOne\\']));
 
         return $this->panelNamespaces = array_values(array_unique([
             ...ExtensionManifest::RESERVED_NAMESPACES,

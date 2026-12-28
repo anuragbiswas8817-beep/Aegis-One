@@ -40,7 +40,7 @@ RUN composer dump-autoload --no-dev --optimize --no-interaction --no-scripts --n
     && APP_KEY="$(php -r 'echo "base64:".base64_encode(random_bytes(32));')" \
         APP_ENV=production APP_DEBUG=false APP_ENVIRONMENT_ONLY=true \
         CACHE_DRIVER=array SESSION_DRIVER=array QUEUE_DRIVER=sync \
-        PTERODACTYL_EXTENSIONS_ENABLED=false php artisan package:discover --ansi \
+        AEGISONE_EXTENSIONS_ENABLED=false php artisan package:discover --ansi \
     && rm -f bootstrap/cache/*.php
 
 FROM php-base AS runtime

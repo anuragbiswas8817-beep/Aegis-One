@@ -2,31 +2,31 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\BackendWriteConsistencyTest;
+namespace AegisOne\Tests\Pest\Integration\Services\BackendWriteConsistencyTest;
 
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Schema;
-use Pterodactyl\Contracts\Schedules\DeletesScheduleTasks;
-use Pterodactyl\Contracts\Schedules\UpdatesScheduleTasks;
-use Pterodactyl\Contracts\Subusers\CreatesSubusers;
-use Pterodactyl\Contracts\Subusers\DeletesSubusers;
-use Pterodactyl\Contracts\Subusers\UpdatesSubusers;
-use Pterodactyl\Contracts\Transfers\InitiatesTransfers;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Http\Server\ServerStateConflictException;
-use Pterodactyl\Exceptions\Service\Subuser\ServerSubuserExistsException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\ServerTransfer;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonTransfer;
+use AegisOne\Contracts\Schedules\DeletesScheduleTasks;
+use AegisOne\Contracts\Schedules\UpdatesScheduleTasks;
+use AegisOne\Contracts\Subusers\CreatesSubusers;
+use AegisOne\Contracts\Subusers\DeletesSubusers;
+use AegisOne\Contracts\Subusers\UpdatesSubusers;
+use AegisOne\Contracts\Transfers\InitiatesTransfers;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Exceptions\Http\Server\ServerStateConflictException;
+use AegisOne\Exceptions\Service\Subuser\ServerSubuserExistsException;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Node;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\ServerTransfer;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\Task;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonTransfer;
 use RuntimeException;
 
 uses(ClientApiIntegrationTestCase::class);

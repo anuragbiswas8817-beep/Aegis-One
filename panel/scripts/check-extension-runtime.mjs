@@ -68,7 +68,7 @@ try {
     assert.equal(sdk.queryClient, api.queryClient, 'SDK entries must share the panel QueryClient');
     assert.equal(sdk.onThemeChange, theme.onThemeChange, 'SDK entries must share the theme runtime');
     for (const name of ['defineTheme', 'View', 'Slot', 'Main', 'useTheme', 'useThemeSettings', 'lazyView']) {
-        assert.ok(name in theme, `@pterodactyl/sdk/theme missing export ${name}`);
+        assert.ok(name in theme, `@aegisone/sdk/theme missing export ${name}`);
     }
     assert.ok(sdk.queryClient instanceof query.QueryClient, 'SDK and shared Query runtime differ');
     function Consumer() {

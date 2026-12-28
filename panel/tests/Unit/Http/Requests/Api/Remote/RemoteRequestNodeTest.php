@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\Requests\Api\Remote\RemoteRequestNodeTest;
+namespace AegisOne\Tests\Pest\Unit\Http\Requests\Api\Remote\RemoteRequestNodeTest;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Http\Requests\Api\Remote\RemoteRequestNode;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Http\Requests\Api\Remote\RemoteRequestNode;
+use AegisOne\Models\Node;
+use AegisOne\Tests\TestCase;
 use UnexpectedValueException;
 
 uses(TestCase::class);

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionSettingsRegistryTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionSettingsRegistryTest;
 
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingsRegistry;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Services\Extensions\ExtensionSettingDefinition;
+use AegisOne\Services\Extensions\ExtensionSettings;
+use AegisOne\Services\Extensions\ExtensionSettingsDefinition;
+use AegisOne\Services\Extensions\ExtensionSettingsRegistry;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 test('registry stores and returns definitions by identifier', function () {

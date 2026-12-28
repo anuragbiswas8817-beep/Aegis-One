@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Nodes;
+namespace AegisOne\Http\Requests\Api\Application\Nodes;
 
-use Pterodactyl\Models\Node;
+use AegisOne\Models\Node;
 
 class UpdateNodeRequest extends StoreNodeRequest
 {

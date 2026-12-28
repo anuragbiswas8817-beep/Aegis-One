@@ -1,3 +1,4 @@
+/* oxlint-disable react/static-components -- The icon catalog supplies components after mount. */
 import { useSyncExternalStore } from 'react';
 import {
     ChartNoAxesCombined,

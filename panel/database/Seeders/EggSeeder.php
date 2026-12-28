@@ -8,11 +8,11 @@ use DirectoryIterator;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Eggs\ImportsEggs;
-use Pterodactyl\Contracts\Eggs\UpdatesEggsFromImports;
-use Pterodactyl\Enum\EggSpecificTags;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Tag;
+use AegisOne\Contracts\Eggs\ImportsEggs;
+use AegisOne\Contracts\Eggs\UpdatesEggsFromImports;
+use AegisOne\Enum\EggSpecificTags;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Tag;
 
 class EggSeeder extends Seeder
 {

@@ -112,10 +112,10 @@ it('builds the tree from the extensions it is given', async () => {
     expect(getAreaNav('account').map((entry) => entry.segment)).toEqual(['', 'api', 'ssh', 'activity', 'given']);
 });
 
-type BootstrapWindow = Window & { PterodactylUser?: unknown; SiteConfiguration?: unknown };
+type BootstrapWindow = Window & { AegisOneUser?: unknown; SiteConfiguration?: unknown };
 
 async function loadRoute(path: string, options: { rootAdmin?: boolean; seed?: (client: QueryClient) => void } = {}) {
-    (window as BootstrapWindow).PterodactylUser = {
+    (window as BootstrapWindow).AegisOneUser = {
         uuid: 'user',
         username: 'alex',
         email: 'alex@example.test',
@@ -145,7 +145,7 @@ async function loadRoute(path: string, options: { rootAdmin?: boolean; seed?: (c
     });
 
     await router.load();
-    delete (window as BootstrapWindow).PterodactylUser;
+    delete (window as BootstrapWindow).AegisOneUser;
 
     return { router, requests, leaf: router.state.matches.at(-1)! };
 }

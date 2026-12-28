@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console;
+namespace AegisOne\Console;
 
 use Illuminate\Console\Application;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-use Pterodactyl\Services\Extensions\ExtensionConsoleRegistry;
+use AegisOne\Services\Extensions\ExtensionConsoleRegistry;
 
 /**
  * Laravel's console kernel, except that extension commands reach the console application

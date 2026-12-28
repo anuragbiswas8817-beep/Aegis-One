@@ -6,8 +6,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/server"
+	"github.com/aegisone/wings/remote"
+	"github.com/aegisone/wings/server"
 )
 
 type Installer struct {

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Database\DatabaseControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\Database\DatabaseControllerTest;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Database;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Models\User;
+use AegisOne\Services\Databases\DatabaseHostGateway;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDatabaseHostGateway;
 
 uses(ClientApiIntegrationTestCase::class);
 test('databases can be listed', function () {

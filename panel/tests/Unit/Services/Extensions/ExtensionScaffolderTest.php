@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionScaffolderTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionScaffolderTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\Scaffolding\ExtensionScaffolder;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionManifestValidator;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\Scaffolding\ExtensionScaffolder;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 beforeEach(function (): void {
@@ -35,15 +35,15 @@ test('scaffolds a theme with a stylesheet, a layout override, a skin, settings a
         ->and($manifest->theme->settings['accent']->token)->toBe('--aurora-accent');
     expect($this->scaffolder->files())->toBe(['extension.json', 'package.json', 'vite.config.mjs', 'postcss.config.mjs', 'tsconfig.json', 'vitest.config.mjs', 'src/theme.css', 'src/theme.tsx', 'src/skins.ts', 'src/views/AppLayout.tsx', 'src/theme.spec.tsx', '.gitignore', 'README.md']);
     expect(File::get($target.'/vite.config.mjs'))->toContain("defineThemeConfig({ entry: 'src/theme.tsx', stylesheet: 'src/theme.css' })");
-    expect(File::get($target.'/src/theme.css'))->toStartWith('/*')->toContain("@import '@pterodactyl/sdk/theme-entry.css';", 'var(--aurora-accent', '.light {', "[data-aurora-compact='true']");
+    expect(File::get($target.'/src/theme.css'))->toStartWith('/*')->toContain("@import '@aegisone/sdk/theme-entry.css';", 'var(--aurora-accent', '.light {', "[data-aurora-compact='true']");
     expect(File::get($target.'/src/theme.tsx'))->toContain("'layout.app': AppLayout", 'ui: skins');
     expect(File::get($target.'/src/skins.ts'))->toContain("skin('Button'", "root: (state, below) => below('ring-1");
     expect(File::get($target.'/src/views/AppLayout.tsx'))->toContain("data-aurora-layout=''", '<Default />');
     expect(File::get($target.'/src/theme.spec.tsx'))->toContain('preloadTheme(themes)', "renderView('layout.app', { themes, fixture: 'admin' })", '[data-aurora-layout] main');
-    expect(File::get($target.'/README.md'))->toContain('@pterodactyl/sdk/THEMES.md', 'Level 1', 'p:extension:dev . --watch')->not->toContain('{{');
+    expect(File::get($target.'/README.md'))->toContain('@aegisone/sdk/THEMES.md', 'Level 1', 'p:extension:dev . --watch')->not->toContain('{{');
 
     $package = File::json($target.'/package.json');
-    expect($package['devDependencies'])->toHaveKeys(['@pterodactyl/sdk', 'tailwindcss', '@tailwindcss/forms'])
+    expect($package['devDependencies'])->toHaveKeys(['@aegisone/sdk', 'tailwindcss', '@tailwindcss/forms'])
         ->and($package['scripts'])->toHaveKeys(['build', 'dev', 'typecheck', 'test', 'doctor', 'types', 'pack'])
         ->and($package['scripts']['doctor'])->toMatch('~^php \S+/artisan p:extension:doctor \.$~')
         // A re-pack after a fix replaces the archive, which git ignores.
@@ -66,12 +66,12 @@ test('scaffolds a theme of css alone, with no javascript entry', function (): vo
         ->and(array_keys($manifest->theme->settings))->toBe(['accent', 'radius', 'compact', 'logo']);
     expect($this->scaffolder->files())->toBe(['extension.json', 'package.json', 'vite.config.mjs', 'postcss.config.mjs', 'src/theme.css', '.gitignore', 'README.md']);
     expect(File::get($target.'/vite.config.mjs'))->toContain("defineThemeConfig({ stylesheet: 'src/theme.css' })")->not->toContain('entry:');
-    expect(File::get($target.'/src/theme.css'))->toContain("@import '@pterodactyl/sdk/theme-entry.css';", 'var(--sunrise-accent');
+    expect(File::get($target.'/src/theme.css'))->toContain("@import '@aegisone/sdk/theme-entry.css';", 'var(--sunrise-accent');
     expect(File::get($target.'/README.md'))->toContain('--css-only', 'Level 1', 'p:extension:dev . --watch')->not->toContain('{{', 'src/theme.tsx');
 
     $package = File::json($target.'/package.json');
     expect(array_keys($package['scripts']))->toBe(['build', 'dev', 'doctor', 'pack'])
-        ->and($package['devDependencies'])->toHaveKeys(['@pterodactyl/sdk', 'vite', 'tailwindcss', '@tailwindcss/forms', '@tailwindcss/postcss'])
+        ->and($package['devDependencies'])->toHaveKeys(['@aegisone/sdk', 'vite', 'tailwindcss', '@tailwindcss/forms', '@tailwindcss/postcss'])
         ->and($package['devDependencies'])->not->toHaveKey('react');
 });
 
@@ -95,12 +95,12 @@ test('scaffolds a child theme that starts as the theme it extends', function ():
     expect(File::allFiles($target, hidden: true))->toHaveCount(11)
         ->and($target.'/src/skins.ts')->not->toBeFile()
         ->and($target.'/src/views')->not->toBeDirectory();
-    expect(File::get($target.'/src/theme.css'))->toContain("@import '@pterodactyl/sdk/theme-entry.css';")->not->toContain('{');
+    expect(File::get($target.'/src/theme.css'))->toContain("@import '@aegisone/sdk/theme-entry.css';")->not->toContain('{');
     expect(File::get($target.'/src/theme.tsx'))->toContain('export default defineTheme({});');
     // Its tests stack the whole chain, which the test aliases find where the build does.
     expect(File::get($target.'/src/theme.spec.tsx'))->toContain("import nebula from 'nebula/dist/client.js';\nimport aurora from 'aurora/dist/client.js';", 'const themes = [nebula, aurora, theme];', "renderView('dashboard.serverCard', { themes");
     expect(File::get($target.'/vite.config.mjs'))->toContain("defineThemeConfig({ entry: 'src/theme.tsx', stylesheet: 'src/theme.css', extensions: '..' })");
-    expect(File::get($target.'/vitest.config.mjs'))->toContain("pterodactylTestAliases({ extensions: '..' })");
+    expect(File::get($target.'/vitest.config.mjs'))->toContain("aegisoneTestAliases({ extensions: '..' })");
     expect(File::get($target.'/README.md'))->toContain('extends Aurora', '--extends=aurora', 'themes: [nebula, aurora, theme]')->not->toContain('{{');
 
     $this->artisan('p:extension:make', ['id' => 'pale', '--theme' => true, '--css-only' => true, '--extends' => 'aurora', '--out' => $this->directory])->assertSuccessful();
@@ -161,14 +161,14 @@ test('scaffolds an installable package', function (): void {
     expect(File::get($target.'/src/client/styles.css'))->toContain(
         "@import 'tailwindcss/theme.css' layer(theme) prefix(mw);",
         "@import 'tailwindcss/utilities.css' layer(utilities) prefix(mw);",
-        "@import '@pterodactyl/sdk/theme.css';",
+        "@import '@aegisone/sdk/theme.css';",
     );
     expect(File::get($target.'/src/client/screens/ServerScreen.tsx'))->toContain("className={'mw:text-sm mw:text-muted-foreground'}");
     expect(File::get($target.'/README.md'))->toContain('`mw:flex`', "prefix: 'mw'")->not->toContain('{{prefix}}', 'ext:');
     expect($target.'/database/migrations')->toBeDirectory();
     $package = File::json($target.'/package.json');
     expect($package['name'])->toBe('my-widget');
-    expect($package['devDependencies'])->toHaveKey('@pterodactyl/sdk');
+    expect($package['devDependencies'])->toHaveKey('@aegisone/sdk');
     // The SDK is a file: link here, so its peer types must resolve from this package.
     expect(File::json($target.'/tsconfig.json')['compilerOptions']['preserveSymlinks'])->toBeTrue();
 });

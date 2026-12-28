@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Servers;
+namespace AegisOne\Http\Controllers\Api\Admin\Servers;
 
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Backups\TogglesBackupLocks;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\Backups\ToggleBackupRequest;
-use Pterodactyl\Http\Resources\Api\Admin\BackupResource;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Backups\TogglesBackupLocks;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Servers\Backups\ToggleBackupRequest;
+use AegisOne\Http\Resources\Api\Admin\BackupResource;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Server;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Server Backups', 'Inspect and lock backups assigned to a server.')]

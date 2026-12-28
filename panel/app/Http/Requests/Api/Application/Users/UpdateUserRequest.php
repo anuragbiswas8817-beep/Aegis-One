@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Users;
+namespace AegisOne\Http\Requests\Api\Application\Users;
 
-use Pterodactyl\Actions\Users\CreateUser;
-use Pterodactyl\Models\User;
+use AegisOne\Actions\Users\CreateUser;
+use AegisOne\Models\User;
 
 class UpdateUserRequest extends StoreUserRequest
 {

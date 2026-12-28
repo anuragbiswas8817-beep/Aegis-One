@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api;
+namespace AegisOne\Http\Resources\Api;
 
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
@@ -14,13 +14,13 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use LogicException;
-use Pterodactyl\Data\ServerState;
-use Pterodactyl\Http\Resources\Api\Concerns\BuildsResponse;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Http\Resources\Api\Includes\IncludeScope;
-use Pterodactyl\Http\Resources\Api\Includes\IncludeSet;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Support\JsonEmptyObject;
+use AegisOne\Data\ServerState;
+use AegisOne\Http\Resources\Api\Concerns\BuildsResponse;
+use AegisOne\Http\Resources\Api\Includes\IncludedResource;
+use AegisOne\Http\Resources\Api\Includes\IncludeScope;
+use AegisOne\Http\Resources\Api\Includes\IncludeSet;
+use AegisOne\Services\Extensions\ExtensionFields;
+use AegisOne\Support\JsonEmptyObject;
 use UnexpectedValueException;
 
 /**

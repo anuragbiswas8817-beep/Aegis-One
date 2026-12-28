@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client\Servers;
+namespace AegisOne\Http\Controllers\Api\Client\Servers;
 
 use Illuminate\Http\Response;
 use Knuckles\Scribe\Attributes\Endpoint;
@@ -10,21 +10,21 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Databases\DeletesDatabases;
-use Pterodactyl\Contracts\Databases\DeploysServerDatabases;
-use Pterodactyl\Contracts\Databases\RotatesDatabasePasswords;
-use Pterodactyl\Exceptions\Service\Database\DatabaseClientFeatureNotEnabledException;
-use Pterodactyl\Exceptions\Service\Database\TooManyDatabasesException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Client\ClientApiController;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Databases\DeleteDatabaseRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Databases\GetDatabasesRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Databases\RotatePasswordRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Databases\StoreDatabaseRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Client\DatabaseResource;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Databases\DeletesDatabases;
+use AegisOne\Contracts\Databases\DeploysServerDatabases;
+use AegisOne\Contracts\Databases\RotatesDatabasePasswords;
+use AegisOne\Exceptions\Service\Database\DatabaseClientFeatureNotEnabledException;
+use AegisOne\Exceptions\Service\Database\TooManyDatabasesException;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Http\Controllers\Api\Client\ClientApiController;
+use AegisOne\Http\Requests\Api\Client\Servers\Databases\DeleteDatabaseRequest;
+use AegisOne\Http\Requests\Api\Client\Servers\Databases\GetDatabasesRequest;
+use AegisOne\Http\Requests\Api\Client\Servers\Databases\RotatePasswordRequest;
+use AegisOne\Http\Requests\Api\Client\Servers\Databases\StoreDatabaseRequest;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Client\DatabaseResource;
+use AegisOne\Models\Database;
+use AegisOne\Models\Server;
 use Throwable;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]

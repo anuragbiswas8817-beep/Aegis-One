@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Schedules;
+namespace AegisOne\Actions\Schedules;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Schedules\UpdatesScheduleTasks;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
+use AegisOne\Contracts\Schedules\UpdatesScheduleTasks;
+use AegisOne\Exceptions\Http\HttpForbiddenException;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Task;
 
 final readonly class UpdateScheduleTask implements UpdatesScheduleTasks
 {

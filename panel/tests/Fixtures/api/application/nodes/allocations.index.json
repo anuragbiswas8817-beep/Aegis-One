@@ -120,7 +120,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -163,7 +163,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -206,7 +206,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -249,7 +249,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -292,7 +292,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -335,7 +335,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -651,7 +651,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -743,7 +743,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -835,7 +835,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -925,7 +925,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -972,7 +972,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {
@@ -1019,7 +1019,7 @@
                                     "upload_size": 100,
                                     "daemon_listen": 8080,
                                     "daemon_sftp": 2022,
-                                    "daemon_base": "/var/lib/pterodactyl/volumes",
+                                    "daemon_base": "/var/lib/aegisone/volumes",
                                     "created_at": "2026-01-02T03:04:05+00:00",
                                     "updated_at": "2026-02-03T04:05:06+00:00",
                                     "allocated_resources": {

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\Middleware\RedirectIfAuthenticatedTest;
+namespace AegisOne\Tests\Pest\Unit\Http\Middleware\RedirectIfAuthenticatedTest;
 
 use Illuminate\Http\RedirectResponse;
-use Pterodactyl\Http\Middleware\RedirectIfAuthenticated;
-use Pterodactyl\Models\User;
+use AegisOne\Http\Middleware\RedirectIfAuthenticated;
+use AegisOne\Models\User;
 
-uses(\Pterodactyl\Tests\Unit\Http\Middleware\MiddlewareTestCase::class);
+uses(\AegisOne\Tests\Unit\Http\Middleware\MiddlewareTestCase::class);
 test('authenticated user is redirected', function () {
     $this->be(User::factory()->make());
     $response = getMiddleware()->handle($this->request, $this->getClosureAssertions());

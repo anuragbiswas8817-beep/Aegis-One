@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Servers;
+namespace AegisOne\Services\Servers;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Http\Requests\Api\Remote\RemoteRequestNode;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
+use AegisOne\Exceptions\Http\HttpForbiddenException;
+use AegisOne\Http\Requests\Api\Remote\RemoteRequestNode;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Server;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class ServerInstallService

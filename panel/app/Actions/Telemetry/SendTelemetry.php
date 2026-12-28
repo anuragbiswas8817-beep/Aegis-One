@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Telemetry;
+namespace AegisOne\Actions\Telemetry;
 
 use Exception;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Contracts\Telemetry\SendsTelemetry;
-use Pterodactyl\Services\Telemetry\TelemetryCollectionService;
+use AegisOne\Contracts\Telemetry\SendsTelemetry;
+use AegisOne\Services\Telemetry\TelemetryCollectionService;
 
 final readonly class SendTelemetry implements SendsTelemetry
 {
@@ -22,7 +22,7 @@ final readonly class SendTelemetry implements SendsTelemetry
         }
 
         try {
-            Http::timeout(5)->post('https://telemetry.pterodactyl.io', $data);
+            Http::timeout(5)->post('https://telemetry.aegisone.io', $data);
         } catch (Exception) {
             return;
         }

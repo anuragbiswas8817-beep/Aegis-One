@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware;
+namespace AegisOne\Http\Middleware;
 
 use Closure;
 use GuzzleHttp\Client;
@@ -10,7 +10,7 @@ use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
-use Pterodactyl\Events\Auth\FailedCaptcha;
+use AegisOne\Events\Auth\FailedCaptcha;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class VerifyReCaptcha

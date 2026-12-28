@@ -5,8 +5,8 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Pterodactyl\Models\Permission;
-use Pterodactyl\Models\Subuser;
+use AegisOne\Models\Permission;
+use AegisOne\Models\Subuser;
 
 class SetupPermissionsPivotTable extends Migration
 {

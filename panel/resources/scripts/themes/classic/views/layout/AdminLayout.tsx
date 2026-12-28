@@ -80,6 +80,8 @@ function AdminSidebar({ nav }: { nav: NavigationModel }) {
     const { pathname } = usePanelLocation();
     const current = useActiveNavItem(nav.items);
 
+    // Navigation is an external store change; close the mobile menu after it commits.
+    // oxlint-disable-next-line react/set-state-in-effect
     useEffect(() => setOpen(false), [pathname]);
 
     return (

@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, expect, test } from 'vitest';
-import { preloadTheme, renderView, type RenderedView } from '@pterodactyl/sdk/testing';
+import { preloadTheme, renderView, type RenderedView } from '@aegisone/sdk/testing';
 {{parentImports}}
 import theme from './theme';
 

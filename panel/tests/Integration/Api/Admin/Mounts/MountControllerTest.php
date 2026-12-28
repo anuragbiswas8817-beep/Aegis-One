@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Mounts\MountControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Mounts\MountControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Testing\Assert;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Models\Mount;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 when accessed by a non-root-administrator. */
@@ -77,8 +77,8 @@ test('mount paths within server volumes and the container directory are allowed'
     $response->assertStatus(Response::HTTP_CREATED);
     $this->assertDatabaseHas('mounts', ['name' => 'Volume Mount', 'source' => $source, 'target' => $target]);
 })->with([
-    ['/var/lib/pterodactyl/volumes/34eddb08-887e-4a6e-b0f1-e4e249b3181c', '/mnt/shared'],
-    ['/var/lib/pterodactyl/volumes/34eddb08-887e-4a6e-b0f1-e4e249b3181c/plugins', '/home/container/plugins'],
+    ['/var/lib/aegisone/volumes/34eddb08-887e-4a6e-b0f1-e4e249b3181c', '/mnt/shared'],
+    ['/var/lib/aegisone/volumes/34eddb08-887e-4a6e-b0f1-e4e249b3181c/plugins', '/home/container/plugins'],
     ['/srv/daemon-data/34eddb08-887e-4a6e-b0f1-e4e249b3181c', '/home/container/shared'],
 ]);
 test('protected mount paths are rejected', function (string $field, string $path): void {
@@ -88,13 +88,13 @@ test('protected mount paths are rejected', function (string $field, string $path
     $response->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
     expect(collect($response->json('errors'))->firstWhere('meta.source_field', $field))->not->toBeNull();
 })->with([
-    ['source', '/var/lib/pterodactyl/volumes'],
-    ['source', '/var/lib/pterodactyl/volumes/'],
-    ['source', '/var/lib/pterodactyl/volumes/abc/..'],
+    ['source', '/var/lib/aegisone/volumes'],
+    ['source', '/var/lib/aegisone/volumes/'],
+    ['source', '/var/lib/aegisone/volumes/abc/..'],
     ['source', '/srv/daemon-data'],
-    ['source', '/etc/pterodactyl'],
-    ['source', '/etc/pterodactyl/config.yml'],
-    ['source', '/var/lib/pterodactyl/volumes/../../../../etc/pterodactyl'],
+    ['source', '/etc/aegisone'],
+    ['source', '/etc/aegisone/config.yml'],
+    ['source', '/var/lib/aegisone/volumes/../../../../etc/aegisone'],
     ['target', '/home/container'],
     ['target', '/home/container/'],
     ['target', '/home/container/plugins/..'],

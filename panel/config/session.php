@@ -130,7 +130,7 @@ return [
 
     'cookie' => env(
         'SESSION_COOKIE',
-        Str::slug(env('APP_NAME', 'pterodactyl'), '_').'_session'
+        Str::slug(env('APP_NAME', 'aegisone'), '_').'_session'
     ),
 
     /*

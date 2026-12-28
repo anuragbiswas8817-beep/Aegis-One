@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Application;
+namespace AegisOne\Http\Resources\Api\Application;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Http\Resources\Api\NullResource;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Support\JsonEmptyObject;
+use AegisOne\Extensions\Scribe\Attributes\ResponseField;
+use AegisOne\Http\Resources\Api\ApiResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Http\Resources\Api\Includes\IncludedResource;
+use AegisOne\Http\Resources\Api\NullResource;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
+use AegisOne\Models\Server;
+use AegisOne\Models\Tag;
+use AegisOne\Services\Acl\Api\AdminAcl;
+use AegisOne\Support\JsonEmptyObject;
 
 /**
  * @extends ApplicationResource<Egg>

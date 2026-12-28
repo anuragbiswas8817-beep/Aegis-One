@@ -1,4 +1,4 @@
-import { skin, type PrimitiveProps, type PrimitiveState, type ThemeSkins } from '@pterodactyl/sdk/theme';
+import { skin, type PrimitiveProps, type PrimitiveState, type ThemeSkins } from '@aegisone/sdk/theme';
 
 // #region string
 /** A string: the same classes in every state. It replaces classic's whole recipe, so it keeps z-9999. */

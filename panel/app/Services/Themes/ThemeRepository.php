@@ -2,16 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Themes;
+namespace AegisOne\Services\Themes;
 
 use Illuminate\Support\Collection;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Models\Setting;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Models\Setting;
+use AegisOne\Services\Extensions\ExtensionManifest;
+use AegisOne\Services\Extensions\ExtensionAssetPublisher;
+use AegisOne\Services\Extensions\ExtensionManifestValidator;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\ExtensionSettingDefinition;
+use AegisOne\Services\Extensions\ExtensionSettingsDefinition;
 
 /**
  * Installed themes, the active one, and the chain of parents each is built on.
@@ -25,13 +26,14 @@ class ThemeRepository
     public const array CLASSIC_SCHEMES = ['dark'];
 
     /** The `settings` row naming the active theme; without it classic is active. */
-    public const string SETTING = 'pterodactyl:theme';
+    public const string SETTING = 'aegisone:theme';
 
     private ?string $active = null;
 
     public function __construct(
         private readonly ExtensionRepository $extensions,
         private readonly ExtensionManifestValidator $validator,
+        private readonly ExtensionAssetPublisher $assets,
     ) {}
 
     /** @return Collection<string, ExtensionManifest> */
@@ -84,6 +86,29 @@ class ThemeRepository
         }
 
         return array_reverse(array_values($chain));
+    }
+
+    /**
+     * A chain that is safe to render. Installed themes retain the existing lifecycle checks;
+     * bundled themes additionally need the files emitted by the panel's frontend build.
+     *
+     * @return list<ExtensionManifest>
+     *
+     * @throws InvalidExtensionException
+     */
+    public function chainForUse(string $id): array
+    {
+        $chain = $this->chain($id);
+        foreach ($chain as $manifest) {
+            if (! $manifest->bundled) {
+                continue;
+            }
+
+            $problem = $this->assets->unusableBuildReason($manifest) ?? $this->parentBuildProblem($manifest);
+            throw_if($problem !== null, InvalidExtensionException::class, $problem);
+        }
+
+        return $chain;
     }
 
     /**
@@ -150,7 +175,7 @@ class ThemeRepository
     public function activationProblem(string $id): ?string
     {
         try {
-            $this->chain($id);
+            $this->chainForUse($id);
         } catch (InvalidExtensionException $invalidExtensionException) {
             return $invalidExtensionException->getMessage();
         }

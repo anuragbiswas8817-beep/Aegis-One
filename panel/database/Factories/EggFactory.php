@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Pterodactyl\Models\Egg;
+use AegisOne\Models\Egg;
 use Ramsey\Uuid\Uuid;
 
 /**
@@ -27,7 +27,7 @@ class EggFactory extends Factory
     {
         return [
             'uuid' => Uuid::uuid4()->toString(),
-            'author' => 'support@pterodactyl.io',
+            'author' => 'support@aegisone.io',
             'name' => fake()->name(),
             'description' => implode(' ', fake()->sentences()),
             'docker_images' => ['Java' => 'ghcr.io/pterodactyl/yolks:java_23'],

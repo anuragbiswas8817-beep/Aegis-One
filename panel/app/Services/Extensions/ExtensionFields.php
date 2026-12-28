@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace AegisOne\Services\Extensions;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\Factory as ValidationFactory;
-use Pterodactyl\Extensions\Fields;
-use Pterodactyl\Rules\ExtensionFieldValue;
+use AegisOne\Extensions\Fields;
+use AegisOne\Rules\ExtensionFieldValue;
 use Throwable;
 use UnexpectedValueException;
 

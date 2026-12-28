@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Traits\Helpers;
+namespace AegisOne\Traits\Helpers;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;

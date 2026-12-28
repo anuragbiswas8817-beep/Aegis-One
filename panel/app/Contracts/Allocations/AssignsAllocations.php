@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Allocations;
+namespace AegisOne\Contracts\Allocations;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Server;
 use Throwable;
 
 interface AssignsAllocations

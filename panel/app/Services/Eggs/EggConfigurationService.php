@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Eggs;
+namespace AegisOne\Services\Eggs;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use JsonException;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Servers\ServerConfigurationStructureService;
-use Pterodactyl\Support\JsonEmptyObject;
+use AegisOne\Models\Server;
+use AegisOne\Services\Servers\ServerConfigurationStructureService;
+use AegisOne\Support\JsonEmptyObject;
 use Stringable;
 use UnexpectedValueException;
 

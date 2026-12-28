@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerTransfer;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Models\ServerTransfer;
 
 /**
  * @extends Factory<ServerTransfer>

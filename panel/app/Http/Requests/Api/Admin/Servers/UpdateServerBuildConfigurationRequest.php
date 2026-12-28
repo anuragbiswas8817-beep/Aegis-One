@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Servers;
+namespace AegisOne\Http\Requests\Api\Admin\Servers;
 
-use Pterodactyl\Actions\Servers\UpdateServerBuild;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Server;
+use AegisOne\Actions\Servers\UpdateServerBuild;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Server;
 
 class UpdateServerBuildConfigurationRequest extends ServerWriteRequest
 {

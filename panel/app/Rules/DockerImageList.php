@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Rules;
+namespace AegisOne\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Pterodactyl\Actions\Eggs\CreateEgg;
+use AegisOne\Actions\Eggs\CreateEgg;
 
 /**
  * A newline-separated list of Docker images, as the admin egg form submits them. Each

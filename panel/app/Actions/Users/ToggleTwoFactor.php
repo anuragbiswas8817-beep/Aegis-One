@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace AegisOne\Actions\Users;
 
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use PragmaRX\Google2FA\Google2FA;
-use Pterodactyl\Contracts\Users\TogglesTwoFactor;
-use Pterodactyl\Exceptions\Service\User\TwoFactorAuthenticationTokenInvalid;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\RecoveryToken;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Users\TogglesTwoFactor;
+use AegisOne\Exceptions\Service\User\TwoFactorAuthenticationTokenInvalid;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\RecoveryToken;
+use AegisOne\Models\User;
 use UnexpectedValueException;
 
 final readonly class ToggleTwoFactor implements TogglesTwoFactor
@@ -28,7 +28,7 @@ final readonly class ToggleTwoFactor implements TogglesTwoFactor
         $secret = Crypt::decrypt($encryptedSecret);
         throw_unless(is_string($secret), UnexpectedValueException::class, 'The decrypted two-factor secret must be a string.');
 
-        $isValidToken = $this->google2FA->verifyKey($secret, $token, config('pterodactyl.auth.2fa.window'));
+        $isValidToken = $this->google2FA->verifyKey($secret, $token, config('aegisone.auth.2fa.window'));
 
         throw_unless($isValidToken, TwoFactorAuthenticationTokenInvalid::class);
 

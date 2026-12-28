@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Themes;
+namespace AegisOne\Console\Commands\Themes;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Pterodactyl\Contracts\Themes\ActivatesThemes;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Contracts\Themes\ActivatesThemes;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
 
 #[Description('Make an installed, enabled theme the active theme.')]
 #[Signature('p:theme:activate {id : The theme identifier, or "classic".}')]

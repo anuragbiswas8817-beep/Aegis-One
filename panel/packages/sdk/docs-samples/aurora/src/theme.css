@@ -1,5 +1,5 @@
 /* The panel stylesheet, every class the panel uses, then Aurora's own. Plain Tailwind: no prefix. */
-@import '@pterodactyl/sdk/theme-entry.css';
+@import '@aegisone/sdk/theme-entry.css';
 
 /* #region font */
 /* Bundled with the theme: the build copies the file beside dist/theme.css. */

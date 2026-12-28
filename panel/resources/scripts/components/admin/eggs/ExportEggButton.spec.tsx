@@ -19,7 +19,7 @@ vi.mock('@/api/admin/eggs/queries', () => ({
 // raw egg file exactly as the panel wrote it.
 const exported = JSON.stringify(
     {
-        _comment: 'DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO',
+        _comment: 'DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY AEGISONE PANEL - AEGISONE.IO',
         meta: { version: 'PTDL_v2', update_url: null },
         name: 'Paper',
         config: { files: '{}', startup: '{}', logs: '{}', stop: 'stop' },

@@ -1,5 +1,5 @@
-import { Alert, ServerContentBlock } from '@pterodactyl/sdk';
-import { Slot, View, type ServerConsoleModel, type ViewProps } from '@pterodactyl/sdk/theme';
+import { Alert, ServerContentBlock } from '@aegisone/sdk';
+import { Slot, View, type ServerConsoleModel, type ViewProps } from '@aegisone/sdk/theme';
 
 const notices: Record<NonNullable<ServerConsoleModel['notice']>, string> = {
     maintenance: 'This node is under maintenance, so the server cannot be controlled.',

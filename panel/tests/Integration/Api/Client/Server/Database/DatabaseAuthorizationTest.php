@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Database\DatabaseAuthorizationTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\Database\DatabaseAuthorizationTest;
 
-use Pterodactyl\Contracts\Extensions\HashidsInterface;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use AegisOne\Contracts\Extensions\HashidsInterface;
+use AegisOne\Models\Database;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Models\Subuser;
+use AegisOne\Services\Databases\DatabaseHostGateway;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDatabaseHostGateway;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('methodDataProvider', function () {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Backups;
+namespace AegisOne\Contracts\Backups;
 
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Node;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Node;
 
 interface RestoresBackupStatuses
 {

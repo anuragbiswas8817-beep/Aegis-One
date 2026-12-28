@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\Extensions;
+namespace AegisOne\Events\Extensions;
 
-use Pterodactyl\Events\Event;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
+use AegisOne\Events\Event;
+use AegisOne\Services\Extensions\ExtensionManifest;
 
 class ExtensionInstalled extends Event
 {

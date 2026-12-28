@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Console\Commands\Environment\Addons\RunHooksCommandTest;
+namespace AegisOne\Tests\Pest\Unit\Console\Commands\Environment\Addons\RunHooksCommandTest;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Testing\PendingCommand;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Tests\TestCase;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(TestCase::class);
 afterEach(function () {
@@ -67,7 +67,7 @@ function runHooks(string $event = 'post-install'): PendingCommand
 {
     return (function () use ($event) {
         return $this->artisan('p:environment:addons:run-hooks', ['event' => $event, '--no-interaction' => true]);
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 function makeHook(string $addon, string $event = 'post-install', bool $executable = true): string
 {

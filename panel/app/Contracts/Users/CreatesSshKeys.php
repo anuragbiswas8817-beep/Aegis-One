@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Users;
+namespace AegisOne\Contracts\Users;
 
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Models\User;
-use Pterodactyl\Models\UserSSHKey;
+use AegisOne\Models\User;
+use AegisOne\Models\UserSSHKey;
 
 interface CreatesSshKeys
 {

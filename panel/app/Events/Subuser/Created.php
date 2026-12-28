@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\Subuser;
+namespace AegisOne\Events\Subuser;
 
 use Illuminate\Queue\SerializesModels;
-use Pterodactyl\Events\Event;
-use Pterodactyl\Models\Subuser;
+use AegisOne\Events\Event;
+use AegisOne\Models\Subuser;
 
 class Created extends Event
 {

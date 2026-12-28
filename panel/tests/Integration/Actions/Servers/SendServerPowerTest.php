@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Servers\SendServerPowerTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Servers\SendServerPowerTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Contracts\Servers\SendsServerCommands;
-use Pterodactyl\Contracts\Servers\SendsServerPower;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonCommand;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonPower;
+use AegisOne\Contracts\Servers\SendsServerCommands;
+use AegisOne\Contracts\Servers\SendsServerPower;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonCommand;
+use AegisOne\Tests\Support\Fakes\FakeDaemonPower;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

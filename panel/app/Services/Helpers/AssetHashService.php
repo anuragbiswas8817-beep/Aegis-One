@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Helpers;
+namespace AegisOne\Services\Helpers;
 
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Filesystem\FilesystemManager;
-use Pterodactyl\Exceptions\ManifestDoesNotExistException;
+use AegisOne\Exceptions\ManifestDoesNotExistException;
 use UnexpectedValueException;
 
 class AssetHashService
@@ -30,9 +30,9 @@ class AssetHashService
         'react-dom' => 'resources/scripts/ext-runtime/react-dom.ts',
         'react-dom/client' => 'resources/scripts/ext-runtime/react-dom-client.ts',
         '@tanstack/react-query' => 'resources/scripts/ext-runtime/tanstack-react-query.ts',
-        '@pterodactyl/sdk' => 'resources/scripts/sdk/index.ts',
-        '@pterodactyl/sdk/api' => 'resources/scripts/sdk/api.ts',
-        '@pterodactyl/sdk/theme' => 'resources/scripts/sdk/theme.ts',
+        '@aegisone/sdk' => 'resources/scripts/sdk/index.ts',
+        '@aegisone/sdk/api' => 'resources/scripts/sdk/api.ts',
+        '@aegisone/sdk/theme' => 'resources/scripts/sdk/theme.ts',
     ];
 
     /** @var ViteManifest|null */
@@ -116,7 +116,7 @@ class AssetHashService
             'type' => 'module',
         ];
 
-        if (config('pterodactyl.assets.use_hash')) {
+        if (config('aegisone.assets.use_hash')) {
             $attributes['integrity'] = $this->integrity($resource);
         }
 
@@ -156,7 +156,7 @@ class AssetHashService
         }
 
         $map = ['imports' => $imports];
-        if (config('pterodactyl.assets.use_hash') && $integrity !== []) {
+        if (config('aegisone.assets.use_hash') && $integrity !== []) {
             $map['integrity'] = $integrity;
         }
 
@@ -192,7 +192,7 @@ class AssetHashService
             'referrerpolicy' => 'no-referrer',
         ];
 
-        if (config('pterodactyl.assets.use_hash') && $integrity !== '') {
+        if (config('aegisone.assets.use_hash') && $integrity !== '') {
             $attributes['integrity'] = $integrity;
         }
 

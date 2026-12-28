@@ -2,7 +2,7 @@
 
 namespace {{namespace}};
 
-use Pterodactyl\Extensions\ExtensionProvider;
+use AegisOne\Extensions\ExtensionProvider;
 
 class {{provider}} extends ExtensionProvider
 {

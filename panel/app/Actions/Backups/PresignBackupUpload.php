@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace AegisOne\Actions\Backups;
 
 use Carbon\CarbonImmutable;
-use Pterodactyl\Contracts\Backups\PresignsBackupUploads;
-use Pterodactyl\Extensions\Backups\BackupManager;
-use Pterodactyl\Extensions\Filesystem\S3Filesystem;
-use Pterodactyl\Models\Backup;
+use AegisOne\Contracts\Backups\PresignsBackupUploads;
+use AegisOne\Extensions\Backups\BackupManager;
+use AegisOne\Extensions\Filesystem\S3Filesystem;
+use AegisOne\Models\Backup;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 final readonly class PresignBackupUpload implements PresignsBackupUploads

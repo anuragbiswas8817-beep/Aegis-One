@@ -20,7 +20,7 @@ import (
 	"github.com/gabriel-vasile/mimetype"
 	ignore "github.com/sabhiram/go-gitignore"
 
-	"github.com/pterodactyl/wings/config"
+	"github.com/aegisone/wings/config"
 )
 
 // rootCheckInterval is how often openRoot verifies that the open root directory

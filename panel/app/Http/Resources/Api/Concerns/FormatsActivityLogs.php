@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Concerns;
+namespace AegisOne\Http\Resources\Api\Concerns;
 
 use Illuminate\Support\Str;
-use Pterodactyl\Models\ActivityLog;
+use AegisOne\Models\ActivityLog;
 use stdClass;
 
 trait FormatsActivityLogs

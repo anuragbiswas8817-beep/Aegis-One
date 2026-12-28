@@ -1,6 +1,6 @@
 # Contributing
 
-Pterodactyl is a community project. All contributions to both Panel and Wings are welcome, whether it's new features or bug fixes.
+AegisOne is a community project. All contributions to both Panel and Wings are welcome, whether it's new features or bug fixes.
 
 ## Responsible Disclosure
 This is an in-depth project making use of many moving pieces. While we strive to keep everything as secure as possible
@@ -11,10 +11,10 @@ for information on how to report security issues to the team.
 ## Contact Us
 You can find us in a couple places online. First and foremost, we're active right here on GitHub. If you encounter a
 bug or other problems, open an issue on here for us to take a look at it. Please make use of
-our [GitHub Discussions](https://github.com/orgs/pterodactyl/discussions/categories/feature-requests)
+our [GitHub Discussions](https://github.com/orgs/aegisone/discussions/categories/feature-requests)
 for any feature requests, general questions, or help with the software.
 
-You can also find us on [Discord](https://discord.gg/pterodactyl).
+You can also find us on [Discord](https://discord.gg/aegisone).
 
 ## AI-assisted contributions
 AI and LLMs are awesome, they can truly 10x your productivity, help explore a large codebase, help with large changes, and write lots of test coverage. That said, they do not replace your responsibility for the result and output of an LLM tool.

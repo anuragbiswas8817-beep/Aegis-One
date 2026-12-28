@@ -1,11 +1,11 @@
 {
-    "name": "pterodactyl/panel",
+    "name": "aegisone/panel",
     "description": "The free, open-source game management panel. Supporting Minecraft, Spigot, BungeeCord, and SRCDS servers.",
     "license": "MIT",
     "authors": [
         {
             "name": "Matthew Penner",
-            "email": "matthew@pterodactyl.io",
+            "email": "matthew@aegisone.io",
             "homepage": "https://github.com/matthewpi",
             "role": "Lead Developer"
         },
@@ -63,14 +63,14 @@
     },
     "autoload": {
         "psr-4": {
-            "Pterodactyl\\": "app/",
+            "AegisOne\\": "app/",
             "Database\\Factories\\": "database/Factories/",
             "Database\\Seeders\\": "database/Seeders/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Pterodactyl\\Tests\\": "tests/"
+            "AegisOne\\Tests\\": "tests/"
         }
     },
     "scripts": {

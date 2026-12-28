@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Listeners;
+namespace AegisOne\Listeners;
 
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Contracts\Events\Dispatcher;
-use Pterodactyl\Events\Auth\DirectLogin;
-use Pterodactyl\Extensions\Illuminate\Events\Contracts\SubscribesToEvents;
-use Pterodactyl\Facades\Activity;
+use AegisOne\Events\Auth\DirectLogin;
+use AegisOne\Extensions\Illuminate\Events\Contracts\SubscribesToEvents;
+use AegisOne\Facades\Activity;
 
 class AuthenticationListener implements SubscribesToEvents
 {

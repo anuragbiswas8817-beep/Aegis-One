@@ -6,7 +6,7 @@ namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\Mount;
+use AegisOne\Models\Mount;
 use Ramsey\Uuid\Uuid;
 
 /**

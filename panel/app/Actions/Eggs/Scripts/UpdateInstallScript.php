@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs\Scripts;
+namespace AegisOne\Actions\Eggs\Scripts;
 
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Eggs\UpdatesEggInstallScripts;
-use Pterodactyl\Exceptions\Service\Egg\InvalidCopyFromException;
-use Pterodactyl\Models\Egg;
+use AegisOne\Contracts\Eggs\UpdatesEggInstallScripts;
+use AegisOne\Exceptions\Service\Egg\InvalidCopyFromException;
+use AegisOne\Models\Egg;
 
 final class UpdateInstallScript implements UpdatesEggInstallScripts
 {

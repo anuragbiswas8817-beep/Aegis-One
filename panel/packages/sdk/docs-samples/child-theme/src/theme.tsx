@@ -1,4 +1,4 @@
-import { defineTheme, skin, type ViewProps } from '@pterodactyl/sdk/theme';
+import { defineTheme, skin, type ViewProps } from '@aegisone/sdk/theme';
 
 /** Aurora's server card is the layer below, so `Default` renders it. */
 function SunsetCard({ Default }: ViewProps<'dashboard.serverCard'>) {

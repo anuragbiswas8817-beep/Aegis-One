@@ -6,8 +6,8 @@ namespace Database\Factories;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Server;
 use Ramsey\Uuid\Uuid;
 
 /**

@@ -12,7 +12,7 @@ import (
 	"errors"
 	"github.com/moby/moby/client"
 
-	"github.com/pterodactyl/wings/config"
+	"github.com/aegisone/wings/config"
 )
 
 // cgroupV2 reports whether the host uses the unified cgroup v2 hierarchy.

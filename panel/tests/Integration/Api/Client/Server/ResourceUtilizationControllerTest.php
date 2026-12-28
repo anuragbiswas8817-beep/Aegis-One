@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\ResourceUtilizationControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\ResourceUtilizationControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
+use AegisOne\Enum\Permissions;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonServer;
 
 uses(ClientApiIntegrationTestCase::class);
 test('server resource utilization is returned', function () {

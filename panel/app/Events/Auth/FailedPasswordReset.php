@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\Auth;
+namespace AegisOne\Events\Auth;
 
 use Illuminate\Queue\SerializesModels;
-use Pterodactyl\Events\Event;
+use AegisOne\Events\Event;
 
 class FailedPasswordReset extends Event
 {

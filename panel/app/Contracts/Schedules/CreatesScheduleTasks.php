@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Schedules;
+namespace AegisOne\Contracts\Schedules;
 
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Exceptions\Service\ServiceLimitExceededException;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
+use AegisOne\Exceptions\Http\HttpForbiddenException;
+use AegisOne\Exceptions\Service\ServiceLimitExceededException;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Task;
 use Throwable;
 
 interface CreatesScheduleTasks

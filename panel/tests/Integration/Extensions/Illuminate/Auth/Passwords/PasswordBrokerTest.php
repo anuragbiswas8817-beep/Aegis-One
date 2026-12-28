@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Extensions\Illuminate\Auth\Passwords\PasswordBrokerTest;
+namespace AegisOne\Tests\Pest\Integration\Extensions\Illuminate\Auth\Passwords\PasswordBrokerTest;
 
 use Illuminate\Contracts\Hashing\Hasher;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -10,10 +10,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
-use Pterodactyl\Extensions\Illuminate\Auth\Passwords\DatabaseTokenRepository;
-use Pterodactyl\Extensions\Illuminate\Auth\Passwords\PasswordBroker;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Extensions\Illuminate\Auth\Passwords\DatabaseTokenRepository;
+use AegisOne\Extensions\Illuminate\Auth\Passwords\PasswordBroker;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 use RuntimeException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);

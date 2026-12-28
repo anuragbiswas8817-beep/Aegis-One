@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\Users\UserControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Application\Users\UserControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use AegisOne\Models\User;
+use AegisOne\Services\Acl\Api\AdminAcl;
+use AegisOne\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
 
 uses(ApplicationApiIntegrationTestCase::class);
 /**

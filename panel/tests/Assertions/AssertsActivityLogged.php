@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Assertions;
+namespace AegisOne\Tests\Assertions;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Event;
 use PHPUnit\Framework\Assert;
-use Pterodactyl\Events\ActivityLogged;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\ActivityLogSubject;
+use AegisOne\Events\ActivityLogged;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Models\ActivityLogSubject;
 
 trait AssertsActivityLogged
 {

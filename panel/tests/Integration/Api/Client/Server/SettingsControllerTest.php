@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\SettingsControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\SettingsControllerTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Actions\Servers\UpdateServerDockerImage;
-use Pterodactyl\Contracts\Servers\UpdatesServerDockerImage;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
+use AegisOne\Actions\Servers\UpdateServerDockerImage;
+use AegisOne\Contracts\Servers\UpdatesServerDockerImage;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Server;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonServer;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('renamePermissionsDataProvider', fn (): array => [[[]], [[Permissions::SettingsRename->value]]]);

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace AegisOne\Models;
 
 use Database\Factories\ServerTransferFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;

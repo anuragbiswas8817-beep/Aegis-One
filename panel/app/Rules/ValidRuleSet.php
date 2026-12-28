@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Rules;
+namespace AegisOne\Rules;
 
 use BadMethodCallException;
 use Closure;

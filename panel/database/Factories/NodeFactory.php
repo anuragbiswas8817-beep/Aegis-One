@@ -7,8 +7,8 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
 use Ramsey\Uuid\Uuid;
 
 /**
@@ -44,7 +44,7 @@ class NodeFactory extends Factory
             'daemon_token' => Crypt::encrypt(Str::random(Node::DAEMON_TOKEN_LENGTH)),
             'daemonListen' => 8080,
             'daemonSFTP' => 2022,
-            'daemonBase' => '/var/lib/pterodactyl/volumes',
+            'daemonBase' => '/var/lib/aegisone/volumes',
         ];
     }
 

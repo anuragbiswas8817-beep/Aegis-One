@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Observers;
+namespace AegisOne\Observers;
 
-use Pterodactyl\Events\User\Created;
-use Pterodactyl\Events\User\Creating;
-use Pterodactyl\Events\User\Deleted;
-use Pterodactyl\Events\User\Deleting;
-use Pterodactyl\Models\User;
+use AegisOne\Events\User\Created;
+use AegisOne\Events\User\Creating;
+use AegisOne\Events\User\Deleted;
+use AegisOne\Events\User\Deleting;
+use AegisOne\Models\User;
 
 class UserObserver
 {

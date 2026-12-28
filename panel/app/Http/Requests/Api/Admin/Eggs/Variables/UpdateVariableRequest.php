@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Eggs\Variables;
+namespace AegisOne\Http\Requests\Api\Admin\Eggs\Variables;
 
-use Pterodactyl\Actions\Eggs\Variables\CreateEggVariable;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
+use AegisOne\Actions\Eggs\Variables\CreateEggVariable;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
 
 class UpdateVariableRequest extends StoreVariableRequest
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Servers;
+namespace AegisOne\Contracts\Servers;
 
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Mount;
+use AegisOne\Models\Server;
 
 interface AttachesMountsToServers
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Actions\Users\CompleteLoginTest;
+namespace AegisOne\Tests\Pest\Unit\Actions\Users\CompleteLoginTest;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Auth\StatefulGuard;
@@ -10,13 +10,13 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Session;
 use Mockery;
-use Pterodactyl\Actions\Users\CompleteLogin;
-use Pterodactyl\Contracts\Users\CompletesLogins;
-use Pterodactyl\Data\LoginCheckpoint;
-use Pterodactyl\Data\LoginResult;
-use Pterodactyl\Events\Auth\DirectLogin;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Actions\Users\CompleteLogin;
+use AegisOne\Contracts\Users\CompletesLogins;
+use AegisOne\Data\LoginCheckpoint;
+use AegisOne\Data\LoginResult;
+use AegisOne\Events\Auth\DirectLogin;
+use AegisOne\Models\User;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 

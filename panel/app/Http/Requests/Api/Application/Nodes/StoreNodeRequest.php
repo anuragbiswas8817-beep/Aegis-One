@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Nodes;
+namespace AegisOne\Http\Requests\Api\Application\Nodes;
 
 use Illuminate\Database\Eloquent\Model;
-use Pterodactyl\Actions\Nodes\CreateNode;
-use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use AegisOne\Actions\Nodes\CreateNode;
+use AegisOne\Http\Requests\Api\Application\ApplicationApiRequest;
+use AegisOne\Http\Requests\Concerns\ValidatesExtensionFields;
+use AegisOne\Models\Node;
+use AegisOne\Services\Acl\Api\AdminAcl;
 
 class StoreNodeRequest extends ApplicationApiRequest
 {

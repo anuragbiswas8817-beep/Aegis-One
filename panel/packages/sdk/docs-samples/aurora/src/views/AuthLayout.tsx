@@ -1,12 +1,12 @@
 // #region settings
-import { Main, useThemeSettings, type ViewProps } from '@pterodactyl/sdk/theme';
+import { Main, useThemeSettings, type ViewProps } from '@aegisone/sdk/theme';
 import type { ThemeSettings } from '../theme-types';
 // #endregion settings
 import SchemeSwitch from '../SchemeSwitch';
 
 /**
  * A split screen: the brand on one side, the sign-in pages on the other. It imports nothing from
- * `@pterodactyl/sdk`, so the sign-in screen renders without loading the full SDK first.
+ * `@aegisone/sdk`, so the sign-in screen renders without loading the full SDK first.
  */
 export default function AuthLayout({ model, children }: ViewProps<'layout.auth'>) {
     // #region settings

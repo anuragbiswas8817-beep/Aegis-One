@@ -2242,7 +2242,7 @@ export const adminListEggCatalogQueryKey = (options?: Options<AdminListEggCatalo
 /**
  * List egg catalog
  *
- * Returns the cached Pterodactyl egg catalog for searching and filtering. The index is cached for one hour.
+ * Returns the cached AegisOne egg catalog for searching and filtering. The index is cached for one hour.
  */
 export const adminListEggCatalogOptions = (options?: Options<AdminListEggCatalogData>) => queryOptions<AdminListEggCatalogResponse, AxiosError<AdminListEggCatalogError>, AdminListEggCatalogResponse, ReturnType<typeof adminListEggCatalogQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
@@ -2262,7 +2262,7 @@ export const adminRefreshEggCatalogMutationKey = (options?: Partial<Options<Admi
 /**
  * Refresh egg catalog
  *
- * Clears the cached Pterodactyl catalog so the next listing downloads the current index.
+ * Clears the cached AegisOne catalog so the next listing downloads the current index.
  */
 export const adminRefreshEggCatalogMutation = (options?: Partial<Options<AdminRefreshEggCatalogData>>): UseMutationOptions<AdminRefreshEggCatalogResponse, AxiosError<AdminRefreshEggCatalogError>, Options<AdminRefreshEggCatalogData>> => {
     const mutationOptions: UseMutationOptions<AdminRefreshEggCatalogResponse, AxiosError<AdminRefreshEggCatalogError>, Options<AdminRefreshEggCatalogData>> = {
@@ -2284,7 +2284,7 @@ export const adminImportCatalogEggMutationKey = (options?: Partial<Options<Admin
 /**
  * Import catalog egg
  *
- * Downloads the selected entry from the Pterodactyl catalog and imports its egg definition and variables.
+ * Downloads the selected entry from the AegisOne catalog and imports its egg definition and variables.
  */
 export const adminImportCatalogEggMutation = (options?: Partial<Options<AdminImportCatalogEggData>>): UseMutationOptions<AdminImportCatalogEggResponse, AxiosError<AdminImportCatalogEggError>, Options<AdminImportCatalogEggData>> => {
     const mutationOptions: UseMutationOptions<AdminImportCatalogEggResponse, AxiosError<AdminImportCatalogEggError>, Options<AdminImportCatalogEggData>> = {

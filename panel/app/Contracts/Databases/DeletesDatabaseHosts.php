@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Databases;
+namespace AegisOne\Contracts\Databases;
 
-use Pterodactyl\Exceptions\Service\HasActiveServersException;
-use Pterodactyl\Models\DatabaseHost;
+use AegisOne\Exceptions\Service\HasActiveServersException;
+use AegisOne\Models\DatabaseHost;
 
 interface DeletesDatabaseHosts
 {

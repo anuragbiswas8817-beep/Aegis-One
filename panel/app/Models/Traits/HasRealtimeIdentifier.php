@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models\Traits;
+namespace AegisOne\Models\Traits;
 
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -12,7 +12,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use ParagonIE\ConstantTime\Base32;
-use Pterodactyl\Models\Attributes\Identifiable;
+use AegisOne\Models\Attributes\Identifiable;
 use Ramsey\Uuid\Uuid;
 use ReflectionClass;
 
@@ -29,7 +29,7 @@ trait HasRealtimeIdentifier
     private static string $identifierDataColumn;
 
     /**
-     * @param  Builder<Model>  $builder  matches the Pterodactyl\Contracts\Models\Identifiable
+     * @param  Builder<Model>  $builder  matches the AegisOne\Contracts\Models\Identifiable
      *                                   contract; Eloquent always hands the scope a builder for
      *                                   the model the trait is used on
      */

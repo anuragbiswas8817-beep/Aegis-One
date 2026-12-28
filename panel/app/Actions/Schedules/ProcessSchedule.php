@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Schedules;
+namespace AegisOne\Actions\Schedules;
 
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Schedules\ProcessesSchedules;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Jobs\Schedule\RunTaskJob;
-use Pterodactyl\Models\Schedule;
+use AegisOne\Contracts\Schedules\ProcessesSchedules;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Facades\Activity;
+use AegisOne\Facades\Daemon;
+use AegisOne\Jobs\Schedule\RunTaskJob;
+use AegisOne\Models\Schedule;
 use Throwable;
 
 final readonly class ProcessSchedule implements ProcessesSchedules

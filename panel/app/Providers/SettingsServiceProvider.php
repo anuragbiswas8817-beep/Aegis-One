@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Providers;
+namespace AegisOne\Providers;
 
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
 use Illuminate\Contracts\Encryption\DecryptException;
@@ -11,7 +11,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\ServiceProvider;
 use Psr\Log\LoggerInterface as Log;
-use Pterodactyl\Models\Setting;
+use AegisOne\Models\Setting;
 
 class SettingsServiceProvider extends ServiceProvider
 {
@@ -28,15 +28,15 @@ class SettingsServiceProvider extends ServiceProvider
         'recaptcha:enabled',
         'recaptcha:secret_key',
         'recaptcha:website_key',
-        'pterodactyl:guzzle:timeout',
-        'pterodactyl:guzzle:connect_timeout',
-        'pterodactyl:console:count',
-        'pterodactyl:console:frequency',
-        'pterodactyl:auth:2fa_required',
-        'pterodactyl:client_features:allocations:enabled',
-        'pterodactyl:client_features:allocations:range_start',
-        'pterodactyl:client_features:allocations:range_end',
-        'pterodactyl:client_features:avatars:enabled',
+        'aegisone:guzzle:timeout',
+        'aegisone:guzzle:connect_timeout',
+        'aegisone:console:count',
+        'aegisone:console:frequency',
+        'aegisone:auth:2fa_required',
+        'aegisone:client_features:allocations:enabled',
+        'aegisone:client_features:allocations:range_start',
+        'aegisone:client_features:allocations:range_end',
+        'aegisone:client_features:avatars:enabled',
     ];
 
     /**

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Files\FileActivityTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Files\FileActivityTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Contracts\Files\DeletesFiles;
-use Pterodactyl\Contracts\Files\WritesFileContents;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonFile;
+use AegisOne\Contracts\Files\DeletesFiles;
+use AegisOne\Contracts\Files\WritesFileContents;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonFile;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

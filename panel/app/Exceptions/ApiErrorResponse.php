@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions;
+namespace AegisOne\Exceptions;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 use UnexpectedValueException;
@@ -28,7 +28,7 @@ final class ApiErrorResponse
      * resulting in some weird rule names. This string will be parsed out and
      * replaced with 'p_' in the response code.
      */
-    private const string PTERODACTYL_RULE_STRING = 'pterodactyl\_rules\_';
+    private const string AEGISONE_RULE_STRING = 'aegisone\_rules\_';
 
     /**
      * Render any exception as the error envelope with the status it implies.
@@ -61,7 +61,7 @@ final class ApiErrorResponse
                 $normalizedField = str_replace('.', '_', $field);
                 $meta = [
                     'source_field' => $field,
-                    'rule' => str_replace(self::PTERODACTYL_RULE_STRING, 'p_', $codes[$normalizedField][$key] ?? ''),
+                    'rule' => str_replace(self::AEGISONE_RULE_STRING, 'p_', $codes[$normalizedField][$key] ?? ''),
                 ];
 
                 $converted = self::toArray($exception)['errors'][0];

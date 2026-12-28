@@ -5,8 +5,8 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/server"
+	"github.com/aegisone/wings/system"
 )
 
 // Status represents the current status of a transfer.

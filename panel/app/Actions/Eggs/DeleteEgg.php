@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs;
+namespace AegisOne\Actions\Eggs;
 
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Eggs\DeletesEggs;
-use Pterodactyl\Exceptions\Service\Egg\HasChildrenException;
-use Pterodactyl\Exceptions\Service\HasActiveServersException;
-use Pterodactyl\Models\Egg;
+use AegisOne\Contracts\Eggs\DeletesEggs;
+use AegisOne\Exceptions\Service\Egg\HasChildrenException;
+use AegisOne\Exceptions\Service\HasActiveServersException;
+use AegisOne\Models\Egg;
 
 final class DeleteEgg implements DeletesEggs
 {

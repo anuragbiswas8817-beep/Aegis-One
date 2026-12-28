@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Allocations;
+namespace AegisOne\Actions\Allocations;
 
-use Pterodactyl\Contracts\Allocations\UnassignsAllocations;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Allocations\UnassignsAllocations;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Server;
 
 final class UnassignAllocation implements UnassignsAllocations
 {

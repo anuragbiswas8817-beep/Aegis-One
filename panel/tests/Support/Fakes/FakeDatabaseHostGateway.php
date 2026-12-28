@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Support\Fakes;
+namespace AegisOne\Tests\Support\Fakes;
 
 use PHPUnit\Framework\Assert;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
+use AegisOne\Services\Databases\DatabaseHostGateway;
 use Throwable;
 
 /**

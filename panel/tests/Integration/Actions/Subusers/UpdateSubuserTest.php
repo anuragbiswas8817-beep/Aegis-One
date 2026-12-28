@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Subusers\UpdateSubuserTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Subusers\UpdateSubuserTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Subusers\UpdatesSubusers;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Subusers\UpdatesSubusers;
+use AegisOne\Jobs\RevokeSftpAccessJob;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionPermissionRegistry;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

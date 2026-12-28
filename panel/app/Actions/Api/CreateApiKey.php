@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Api;
+namespace AegisOne\Actions\Api;
 
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Pterodactyl\Contracts\Api\CreatesApiKeys;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Validation\Concerns\ValidatesAllowedIps;
+use AegisOne\Contracts\Api\CreatesApiKeys;
+use AegisOne\Models\ApiKey;
+use AegisOne\Services\Acl\Api\AdminAcl;
+use AegisOne\Validation\Concerns\ValidatesAllowedIps;
 
 final readonly class CreateApiKey implements CreatesApiKeys
 {

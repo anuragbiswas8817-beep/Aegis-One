@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/events"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/events"
 )
 
 // setupMountTest creates a directory to hold mount sources and points the

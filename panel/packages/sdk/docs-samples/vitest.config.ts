@@ -1,13 +1,13 @@
 import { defineConfig } from 'vitest/config';
 import { fileURLToPath } from 'node:url';
-import { pterodactylTestAliases, pterodactylTestSetup } from '../vitest.mjs';
+import { aegisoneTestAliases, aegisoneTestSetup } from '../vitest.mjs';
 
 // Runs the docs' sample theme tests against the SDK test runtime, as a theme's own vitest.config does.
 export default defineConfig({
     root: fileURLToPath(new URL('.', import.meta.url)),
     resolve: {
         alias: [
-            ...pterodactylTestAliases(),
+            ...aegisoneTestAliases(),
             // The child theme sample imports Aurora's built entry; the Aurora sample's source stands in for it.
             {
                 find: /^aurora\/dist\/client\.js$/,
@@ -18,7 +18,7 @@ export default defineConfig({
     test: {
         name: 'docs-samples',
         environment: 'jsdom',
-        setupFiles: [pterodactylTestSetup],
+        setupFiles: [aegisoneTestSetup],
         include: ['**/*.spec.{ts,tsx}'],
     },
 });

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Account;
+namespace AegisOne\Http\Requests\Api\Client\Account;
 
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
 
 class DisableTwoFactorRequest extends ClientApiRequest
 {

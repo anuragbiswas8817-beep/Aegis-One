@@ -1,9 +1,9 @@
 import './styles.css';
-import { definePterodactylExtension } from '@pterodactyl/sdk';
+import { defineAegisOneExtension } from '@aegisone/sdk';
 import ConsoleGreeting from './ConsoleGreeting';
 import SubuserPresets from './SubuserPresets';
 
-export default definePterodactylExtension({
+export default defineAegisOneExtension({
     setup({ slots, screens, views }) {
         slots.register('server.console.before', ConsoleGreeting);
         slots.register('server.users.permissions.before', SubuserPresets);

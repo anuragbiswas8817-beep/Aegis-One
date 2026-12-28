@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Settings;
+namespace AegisOne\Http\Controllers\Api\Admin\Settings;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Notification;
@@ -10,9 +10,9 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Settings\SendTestMailRequest;
-use Pterodactyl\Notifications\MailTested;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Settings\SendTestMailRequest;
+use AegisOne\Notifications\MailTested;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Throwable;
 

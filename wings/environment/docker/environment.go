@@ -10,10 +10,10 @@ import (
 	cerrdefs "github.com/containerd/errdefs"
 	"github.com/moby/moby/client"
 
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/events"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/environment"
+	"github.com/aegisone/wings/events"
+	"github.com/aegisone/wings/remote"
+	"github.com/aegisone/wings/system"
 )
 
 type Metadata struct {
@@ -186,7 +186,7 @@ func (e *Environment) ExitState() (uint32, bool, error) {
 		// so I guess this should prevent it? They didn't tell me how they caused it though
 		// so that's a mystery that will have to go unsolved.
 		//
-		// @see https://github.com/pterodactyl/panel/issues/2003
+		// @see https://github.com/aegisone/panel/issues/2003
 		if cerrdefs.IsNotFound(err) {
 			return 1, false, nil
 		}

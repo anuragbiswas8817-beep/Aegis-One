@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Users;
+namespace AegisOne\Http\Requests\Api\Admin\Users;
 
-use Pterodactyl\Actions\Users\CreateUser;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\User;
+use AegisOne\Actions\Users\CreateUser;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\User;
 
 class UpdateUserRequest extends StoreUserRequest
 {

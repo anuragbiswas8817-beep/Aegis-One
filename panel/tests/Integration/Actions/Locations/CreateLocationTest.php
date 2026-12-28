@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Locations\CreateLocationTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Locations\CreateLocationTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Locations\CreatesLocations;
-use Pterodactyl\Contracts\Locations\UpdatesLocations;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Locations\CreatesLocations;
+use AegisOne\Contracts\Locations\UpdatesLocations;
+use AegisOne\Models\Location;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

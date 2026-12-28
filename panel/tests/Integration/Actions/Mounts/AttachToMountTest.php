@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Mounts\AttachToMountTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Mounts\AttachToMountTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Mounts\AttachesEggsToMounts;
-use Pterodactyl\Contracts\Mounts\AttachesNodesToMounts;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Mounts\AttachesEggsToMounts;
+use AegisOne\Contracts\Mounts\AttachesNodesToMounts;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Mount;
+use AegisOne\Models\Node;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

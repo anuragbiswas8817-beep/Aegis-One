@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace AegisOne\Actions\Users;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Contracts\Users\ReplacesUserAvatars;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Contracts\Users\ReplacesUserAvatars;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
 use Throwable;
 
 final readonly class ReplaceUserAvatar implements ReplacesUserAvatars

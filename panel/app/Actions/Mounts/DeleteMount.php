@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Mounts;
+namespace AegisOne\Actions\Mounts;
 
-use Pterodactyl\Contracts\Mounts\DeletesMounts;
-use Pterodactyl\Models\Mount;
+use AegisOne\Contracts\Mounts\DeletesMounts;
+use AegisOne\Models\Mount;
 
 final readonly class DeleteMount implements DeletesMounts
 {

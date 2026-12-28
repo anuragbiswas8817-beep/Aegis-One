@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Subusers;
+namespace AegisOne\Actions\Subusers;
 
 use Illuminate\Foundation\Bus\PendingDispatch;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Subusers\UpdatesSubusers;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Services\Servers\SubuserPermissionCatalog;
+use AegisOne\Contracts\Subusers\UpdatesSubusers;
+use AegisOne\Facades\Activity;
+use AegisOne\Jobs\RevokeSftpAccessJob;
+use AegisOne\Models\Server;
+use AegisOne\Models\Subuser;
+use AegisOne\Services\Servers\SubuserPermissionCatalog;
 
 final readonly class UpdateSubuser implements UpdatesSubusers
 {

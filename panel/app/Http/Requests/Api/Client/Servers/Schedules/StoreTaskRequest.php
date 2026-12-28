@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Schedules;
+namespace AegisOne\Http\Requests\Api\Client\Servers\Schedules;
 
-use Pterodactyl\Actions\Schedules\CreateScheduleTask;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Task;
+use AegisOne\Actions\Schedules\CreateScheduleTask;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Server;
+use AegisOne\Models\Task;
 
 class StoreTaskRequest extends ViewScheduleRequest
 {

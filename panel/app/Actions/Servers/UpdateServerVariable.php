@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace AegisOne\Actions\Servers;
 
-use Pterodactyl\Contracts\Servers\UpdatesServerVariable;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerVariable;
+use AegisOne\Contracts\Servers\UpdatesServerVariable;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\EggVariable;
+use AegisOne\Models\Server;
+use AegisOne\Models\ServerVariable;
 
 final readonly class UpdateServerVariable implements UpdatesServerVariable
 {

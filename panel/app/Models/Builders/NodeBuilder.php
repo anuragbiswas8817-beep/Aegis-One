@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models\Builders;
+namespace AegisOne\Models\Builders;
 
 use Illuminate\Database\Eloquent\Builder;
-use Pterodactyl\Models\Node;
+use AegisOne\Models\Node;
 
 /**
  * @template TModel of Node

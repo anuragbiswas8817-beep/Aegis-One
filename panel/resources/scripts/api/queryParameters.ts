@@ -6,7 +6,7 @@ export type QuerySortValue = -1 | 0 | 1 | 'asc' | 'desc' | null | undefined;
 export interface QueryBuilderParams<FilterKeys extends string = string, SortKeys extends string = string> {
     page?: number;
     filters?: {
-        [K in FilterKeys]?: QueryFilterPrimitive | Readonly<QueryFilterPrimitive[]>;
+        [K in FilterKeys]?: QueryFilterPrimitive | readonly QueryFilterPrimitive[];
     };
     sorts?: {
         [K in SortKeys]?: Exclude<QuerySortValue, undefined>;

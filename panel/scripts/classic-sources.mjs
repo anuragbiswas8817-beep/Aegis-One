@@ -3,7 +3,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
 
 // Maps each view classic implements to the file and export of its renderer, read from the
-// classic theme's `views` map, so `pterodactyl-theme eject` copies the right file.
+// classic theme's `views` map, so `aegisone-theme eject` copies the right file.
 const suffixes = ['', '.tsx', '.ts', '/index.tsx', '/index.ts'];
 
 function resolveModule(from, specifier) {

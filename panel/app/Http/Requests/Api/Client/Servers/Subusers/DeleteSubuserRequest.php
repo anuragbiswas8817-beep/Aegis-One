@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Subusers;
+namespace AegisOne\Http\Requests\Api\Client\Servers\Subusers;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
+use AegisOne\Enum\Permissions;
+use AegisOne\Exceptions\Http\HttpForbiddenException;
 
 class DeleteSubuserRequest extends SubuserRequest
 {

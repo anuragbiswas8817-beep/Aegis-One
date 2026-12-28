@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Servers\UpdateServerBuildTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Servers\UpdateServerBuildTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Servers\UpdatesServerBuild;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
+use AegisOne\Contracts\Servers\UpdatesServerBuild;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Server;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonServer;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 /**
@@ -243,5 +243,5 @@ function getService(): UpdatesServerBuild
 {
     return (function () {
         return $this->app->make(UpdatesServerBuild::class);
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }

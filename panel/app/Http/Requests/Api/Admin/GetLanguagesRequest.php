@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin;
+namespace AegisOne\Http\Requests\Api\Admin;
 
 class GetLanguagesRequest extends AdminApiRequest
 {

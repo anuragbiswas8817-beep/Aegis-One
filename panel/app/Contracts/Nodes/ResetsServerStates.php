@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Nodes;
+namespace AegisOne\Contracts\Nodes;
 
-use Pterodactyl\Models\Node;
+use AegisOne\Models\Node;
 use Throwable;
 
 interface ResetsServerStates

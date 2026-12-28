@@ -1,5 +1,5 @@
 {
-    "name": "pterodactyl-panel",
+    "name": "aegisone-panel",
     "engines": {
         "node": ">=22.12"
     },
@@ -62,7 +62,7 @@
     },
     "devDependencies": {
         "@hey-api/openapi-ts": "0.99.0",
-        "@oxlint/plugins": "^1.77.0",
+        "@oxlint/plugins": "^1.98.0",
         "@stylistic/eslint-plugin": "^5.10.0",
         "@tailwindcss/postcss": "^4",
         "@testing-library/dom": "^10",
@@ -76,8 +76,8 @@
         "concurrently": "^10.0.5",
         "jsdom": "^26.1.0",
         "oxfmt": "^0.72.0",
-        "oxlint": "^1.77.0",
-        "oxlint-tsgolint": "^7.0.2003",
+        "oxlint": "^1.98.0",
+        "oxlint-tsgolint": "^7.0.2008",
         "postcss": "^8.5.6",
         "typescript": "^6",
         "vite": "^8",
@@ -96,12 +96,13 @@
         "lint": "oxfmt --check resources/scripts packages/hello-world packages/sdk/docs-samples tools/oxlint && oxlint --type-aware resources/scripts packages/hello-world/src/client tools/oxlint",
         "api:generate": "openapi-ts",
         "extension:api:generate": "node scripts/generate-extension-api.mjs",
-        "api:refresh": "APP_URL=http://localhost PTERODACTYL_EXTENSIONS_ENABLED=false composer docs:openapi:verify && npm run api:generate",
+        "api:refresh": "APP_URL=http://localhost AEGISONE_EXTENSIONS_ENABLED=false composer docs:openapi:verify && npm run api:generate",
         "api:check": "npm run sdk:check && npm run tsc && npm run lint",
-        "dev": "vite",
+        "dev": "npm run build:themes && vite",
         "watch": "vite build --watch",
+        "build:themes": "node scripts/build-bundled-themes.mjs",
         "prebuild": "npm run sdk:generate",
-        "build": "vite build",
+        "build": "vite build && npm run build:themes",
         "postbuild": "node scripts/check-extension-runtime.mjs",
         "build:force": "npm run build --",
         "build:production": "npm run build --",

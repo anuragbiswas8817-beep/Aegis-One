@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Servers;
+namespace AegisOne\Contracts\Servers;
 
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Server;
 use Throwable;
 
 interface ChangesServerEgg

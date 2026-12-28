@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\ExtensionFileRouteTest;
+namespace AegisOne\Tests\Pest\Unit\Http\ExtensionFileRouteTest;
 
 use Illuminate\Routing\Router;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
-use Pterodactyl\Http\Controllers\Base\ExtensionFileController;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Http\Controllers\Base\ExtensionFileController;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 

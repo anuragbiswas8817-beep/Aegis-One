@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Eggs\EggControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Eggs\EggControllerTest;
 
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Tag;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 test('nest endpoints do not exist', function () {

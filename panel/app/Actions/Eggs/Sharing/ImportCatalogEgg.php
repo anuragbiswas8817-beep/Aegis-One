@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs\Sharing;
+namespace AegisOne\Actions\Eggs\Sharing;
 
 use JsonException;
-use Pterodactyl\Contracts\Eggs\ImportsCatalogEggs;
-use Pterodactyl\Contracts\Eggs\ImportsEggs;
-use Pterodactyl\Data\EggImportData;
-use Pterodactyl\Exceptions\Service\InvalidFileUploadException;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Services\Eggs\EggCatalogService;
+use AegisOne\Contracts\Eggs\ImportsCatalogEggs;
+use AegisOne\Contracts\Eggs\ImportsEggs;
+use AegisOne\Data\EggImportData;
+use AegisOne\Exceptions\Service\InvalidFileUploadException;
+use AegisOne\Models\Egg;
+use AegisOne\Services\Eggs\EggCatalogService;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use UnexpectedValueException;
@@ -36,6 +36,6 @@ final readonly class ImportCatalogEgg implements ImportsCatalogEggs
             return $this->importer->importParsed($parsed);
         }
 
-        throw new NotFoundHttpException('The selected egg is no longer in the Pterodactyl catalog. Refresh the catalog and try again.');
+        throw new NotFoundHttpException('The selected egg is no longer in the AegisOne catalog. Refresh the catalog and try again.');
     }
 }

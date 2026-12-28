@@ -10,8 +10,8 @@ import (
 	"errors"
 	"github.com/gin-gonic/gin"
 
-	"github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/aegisone/wings/server"
+	"github.com/aegisone/wings/server/filesystem"
 )
 
 // RequestError is a custom error type returned when something goes wrong with

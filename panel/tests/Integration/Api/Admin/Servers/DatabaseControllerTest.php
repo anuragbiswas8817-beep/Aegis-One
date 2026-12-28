@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Servers\DatabaseControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Servers\DatabaseControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Testing\Assert;
-use Pterodactyl\Contracts\Extensions\HashidsInterface;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use AegisOne\Contracts\Extensions\HashidsInterface;
+use AegisOne\Models\Database;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Services\Databases\DatabaseHostGateway;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDatabaseHostGateway;
 use RuntimeException;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 when accessed by a user that is not a root administrator. */
@@ -174,5 +174,5 @@ test('non admin forbidden', function (string $method, string $routeName): void {
 /** Return the HashID encoded identifier for a database, as the route binding resolves it. */
 function hashid(int $id): string
 {
-    return (fn () => $this->app->make(HashidsInterface::class)->encode($id))->call(pterodactylTestCase());
+    return (fn () => $this->app->make(HashidsInterface::class)->encode($id))->call(aegisoneTestCase());
 }

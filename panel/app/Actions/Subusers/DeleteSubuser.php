@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Subusers;
+namespace AegisOne\Actions\Subusers;
 
 use Illuminate\Foundation\Bus\PendingDispatch;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Subusers\DeletesSubusers;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
+use AegisOne\Contracts\Subusers\DeletesSubusers;
+use AegisOne\Facades\Activity;
+use AegisOne\Jobs\RevokeSftpAccessJob;
+use AegisOne\Models\Server;
+use AegisOne\Models\Subuser;
 
 final readonly class DeleteSubuser implements DeletesSubusers
 {

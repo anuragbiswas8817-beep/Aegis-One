@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Eggs;
+namespace AegisOne\Http\Controllers\Api\Admin\Eggs;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -11,13 +11,13 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\ResponseField;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Data\EggCatalogEntry;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\GetEggsRequest;
-use Pterodactyl\Services\Eggs\EggCatalogService;
+use AegisOne\Data\EggCatalogEntry;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Eggs\GetEggsRequest;
+use AegisOne\Services\Eggs\EggCatalogService;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
-#[Subgroup('Egg Catalog', 'Browse and import eggs from eggs.pterodactyl.io.')]
+#[Subgroup('Egg Catalog', 'Browse and import eggs from eggs.aegisone.io.')]
 class EggCatalogController extends AdminApiController
 {
     private const array CATALOG_EXAMPLE = [
@@ -26,11 +26,11 @@ class EggCatalogController extends AdminApiController
             'name' => 'Paper',
             'description' => 'High performance Minecraft server.',
             'category' => 'games',
-            'source_url' => 'https://eggs.pterodactyl.io/egg/games-minecraft-paper',
+            'source_url' => 'https://eggs.aegisone.io/egg/games-minecraft-paper',
         ]],
     ];
 
-    #[Endpoint('List egg catalog', 'Returns the cached Pterodactyl egg catalog for searching and filtering. The index is cached for one hour.')]
+    #[Endpoint('List egg catalog', 'Returns the cached AegisOne egg catalog for searching and filtering. The index is cached for one hour.')]
     #[ScribeResponse(self::CATALOG_EXAMPLE, description: 'Catalog entries returned.')]
     #[ScribeResponse(status: 502, description: 'The upstream catalog is unavailable or invalid.')]
     #[ResponseField('data', 'object[]', 'The available catalog entries.', required: true)]
@@ -38,7 +38,7 @@ class EggCatalogController extends AdminApiController
     #[ResponseField('data.name', 'string', 'The egg name.', required: true)]
     #[ResponseField('data.description', 'string', 'The egg description, or an empty string.', required: true)]
     #[ResponseField('data.category', 'string', 'The catalog category, or an empty string.', required: true)]
-    #[ResponseField('data.source_url', 'string', 'The egg page on eggs.pterodactyl.io.', required: true)]
+    #[ResponseField('data.source_url', 'string', 'The egg page on eggs.aegisone.io.', required: true)]
     public function index(GetEggsRequest $request, EggCatalogService $catalog): JsonResponse
     {
         return new JsonResponse([
@@ -46,7 +46,7 @@ class EggCatalogController extends AdminApiController
         ]);
     }
 
-    #[Endpoint('Refresh egg catalog', 'Clears the cached Pterodactyl catalog so the next listing downloads the current index.')]
+    #[Endpoint('Refresh egg catalog', 'Clears the cached AegisOne catalog so the next listing downloads the current index.')]
     #[ScribeResponse(status: 204, description: 'Catalog cache cleared.')]
     public function refresh(GetEggsRequest $request, EggCatalogService $catalog): Response
     {

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\Nodes\NodeController\UpdateNodeTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Application\Nodes\NodeController\UpdateNodeTest;
 
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonConfiguration;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDaemonConfiguration;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('can update node properties', function () {

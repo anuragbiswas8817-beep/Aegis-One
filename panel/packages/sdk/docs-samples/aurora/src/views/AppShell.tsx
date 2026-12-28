@@ -1,6 +1,6 @@
 import { LayoutGrid, LogOut, Shield, UserRound, type LucideIcon } from 'lucide-react';
-import { Avatar, PanelLink, SpinnerOverlay, Tooltip, cn } from '@pterodactyl/sdk';
-import { Main, Slot, View, type AppLayoutLink, type AppLayoutModel, type ViewProps } from '@pterodactyl/sdk/theme';
+import { Avatar, PanelLink, SpinnerOverlay, Tooltip, cn } from '@aegisone/sdk';
+import { Main, Slot, View, type AppLayoutLink, type AppLayoutModel, type ViewProps } from '@aegisone/sdk/theme';
 import SchemeSwitch from '../SchemeSwitch';
 
 const icons: Record<AppLayoutLink['id'], LucideIcon> = { dashboard: LayoutGrid, admin: Shield, account: UserRound };

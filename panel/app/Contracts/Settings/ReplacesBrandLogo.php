@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Settings;
+namespace AegisOne\Contracts\Settings;
 
 use Illuminate\Http\UploadedFile;
 

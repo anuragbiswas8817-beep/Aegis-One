@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Support\Fakes;
+namespace AegisOne\Tests\Support\Fakes;
 
 use League\Flysystem\FilesystemAdapter;
-use Pterodactyl\Extensions\Backups\BackupManager;
+use AegisOne\Extensions\Backups\BackupManager;
 
 class FakeBackupManager extends BackupManager
 {

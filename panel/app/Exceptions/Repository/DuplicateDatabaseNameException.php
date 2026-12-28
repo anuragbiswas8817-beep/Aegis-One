@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Repository;
+namespace AegisOne\Exceptions\Repository;
 
-use Pterodactyl\Exceptions\DisplayException;
+use AegisOne\Exceptions\DisplayException;
 
 class DuplicateDatabaseNameException extends DisplayException {}

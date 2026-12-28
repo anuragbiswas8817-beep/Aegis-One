@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Traits\Http;
+namespace AegisOne\Tests\Traits\Http;
 
 use BadFunctionCallException;
 use Closure;

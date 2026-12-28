@@ -7,7 +7,7 @@ const egg = (config: Pick<AdminEgg['attributes']['config'], 'files' | 'startup' 
     attributes: {
         id: 2,
         uuid: '00000000-0000-0000-0000-000000000002',
-        author: 'support@pterodactyl.io',
+        author: 'support@aegisone.io',
         name: 'Child',
         description: null,
         features: null,

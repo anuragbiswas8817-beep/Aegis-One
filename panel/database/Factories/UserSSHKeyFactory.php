@@ -6,7 +6,7 @@ namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use phpseclib3\Crypt\PublicKeyLoader;
-use Pterodactyl\Models\User;
+use AegisOne\Models\User;
 
 class UserSSHKeyFactory extends Factory
 {

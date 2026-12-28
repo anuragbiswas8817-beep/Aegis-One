@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Extensions\ExtensionScopedSettingsTest;
+namespace AegisOne\Tests\Pest\Integration\Services\Extensions\ExtensionScopedSettingsTest;
 
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use InvalidArgumentException;
-use Pterodactyl\Models\ExtensionSetting;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Models\ExtensionSetting;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionSettingDefinition;
+use AegisOne\Services\Extensions\ExtensionSettings;
+use AegisOne\Services\Extensions\ExtensionSettingsDefinition;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class);
 uses(DatabaseTransactions::class);

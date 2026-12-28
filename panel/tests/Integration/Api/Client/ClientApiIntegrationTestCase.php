@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Integration\Api\Client;
+namespace AegisOne\Tests\Integration\Api\Client;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use InvalidArgumentException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Integration\TestResponse;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Server;
+use AegisOne\Models\Task;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Integration\TestResponse;
 
 abstract class ClientApiIntegrationTestCase extends IntegrationTestCase
 {

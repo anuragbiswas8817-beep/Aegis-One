@@ -1,6 +1,6 @@
 ## Frontend
 
-The UI entry (`src/client/index.tsx`) is compiled against `@pterodactyl/sdk` to a
+The UI entry (`src/client/index.tsx`) is compiled against `@aegisone/sdk` to a
 single prebuilt ESM file — the panel dynamic-imports it at boot and resolves
 React, TanStack Query, and the SDK through its import map, so the bundle stays
 tiny and shares the panel's runtime.
@@ -33,7 +33,7 @@ php /path/to/panel/scripts/generate-extension-openapi.php {{id}} /path/to/panel/
 npm run api:generate
 ```
 
-The generated client uses `@pterodactyl/sdk/api` and the panel's shared authentication
+The generated client uses `@aegisone/sdk/api` and the panel's shared authentication
 and transport. Commit generated sources and the OpenAPI input with your extension.
 Use `p:extension:doctor`, `p:extension:dev --watch`, and `p:extension:pack` from the panel
 for validation, successful-build publishing, and runtime-only packaging.

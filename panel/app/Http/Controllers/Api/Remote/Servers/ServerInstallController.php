@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Remote\Servers;
+namespace AegisOne\Http\Controllers\Api\Remote\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Pterodactyl\Contracts\Servers\RecordsServerInstallResults;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Http\Requests\Api\Remote\InstallationDataRequest;
-use Pterodactyl\Services\Servers\ServerInstallService;
+use AegisOne\Contracts\Servers\RecordsServerInstallResults;
+use AegisOne\Http\Controllers\Controller;
+use AegisOne\Http\Requests\Api\Remote\InstallationDataRequest;
+use AegisOne\Services\Servers\ServerInstallService;
 
 class ServerInstallController extends Controller
 {

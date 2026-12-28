@@ -14,9 +14,9 @@ import (
 	"github.com/pkg/sftp"
 	"golang.org/x/crypto/ssh"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/server"
+	"github.com/aegisone/wings/server/filesystem"
 )
 
 const (

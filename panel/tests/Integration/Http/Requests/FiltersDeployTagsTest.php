@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\Requests\FiltersDeployTagsTest;
+namespace AegisOne\Tests\Pest\Integration\Http\Requests\FiltersDeployTagsTest;
 
 use Illuminate\Contracts\Validation\Validator as ValidatorContract;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Http\Requests\Concerns\FiltersDeployTags;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Http\Requests\Concerns\FiltersDeployTags;
+use AegisOne\Models\Tag;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class);
 uses(DatabaseTransactions::class);

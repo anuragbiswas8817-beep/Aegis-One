@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\Controllers\Base\LocaleControllerTest;
+namespace AegisOne\Tests\Pest\Unit\Http\Controllers\Base\LocaleControllerTest;
 
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Tests\TestCase;
 
 uses(TestCase::class);
 test('returns nested translations with frontend placeholders', function () {
@@ -26,7 +26,7 @@ test('serves namespaced extension translations and rejects path traversal', func
 });
 
 test('locale rules reject values with a trailing newline', function (array $query): void {
-    $rules = (new \Pterodactyl\Http\Requests\Base\LocaleRequest)->rules();
+    $rules = (new \AegisOne\Http\Requests\Base\LocaleRequest)->rules();
 
     expect(\Illuminate\Support\Facades\Validator::make(['locale' => 'en', 'namespace' => 'ext-probe::messages', 'revision' => str_repeat('a', 32)], $rules)->passes())->toBeTrue();
     expect(\Illuminate\Support\Facades\Validator::make(['locale' => 'en', 'namespace' => 'auth', ...$query], $rules)->passes())->toBeFalse();

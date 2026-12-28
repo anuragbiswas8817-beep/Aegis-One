@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Databases;
+namespace AegisOne\Actions\Databases;
 
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Databases\RotatesDatabasePasswords;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Helpers\Utilities;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
+use AegisOne\Contracts\Databases\RotatesDatabasePasswords;
+use AegisOne\Extensions\DynamicDatabaseConnection;
+use AegisOne\Facades\Activity;
+use AegisOne\Helpers\Utilities;
+use AegisOne\Models\Database;
+use AegisOne\Services\Databases\DatabaseHostGateway;
 
 final readonly class RotateDatabasePassword implements RotatesDatabasePasswords
 {

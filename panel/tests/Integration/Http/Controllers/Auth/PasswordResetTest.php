@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\Controllers\Auth\PasswordResetTest;
+namespace AegisOne\Tests\Pest\Integration\Http\Controllers\Auth\PasswordResetTest;
 
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
-use Pterodactyl\Contracts\Users\UpdatesUserPasswords;
-use Pterodactyl\Events\Auth\FailedPasswordReset;
-use Pterodactyl\Events\User\PasswordChanged;
-use Pterodactyl\Models\User;
-use Pterodactyl\Notifications\SendPasswordReset;
-use Pterodactyl\Tests\Integration\Http\HttpTestCase;
+use AegisOne\Contracts\Users\UpdatesUserPasswords;
+use AegisOne\Events\Auth\FailedPasswordReset;
+use AegisOne\Events\User\PasswordChanged;
+use AegisOne\Models\User;
+use AegisOne\Notifications\SendPasswordReset;
+use AegisOne\Tests\Integration\Http\HttpTestCase;
 
 uses(HttpTestCase::class);
 beforeEach(function () {

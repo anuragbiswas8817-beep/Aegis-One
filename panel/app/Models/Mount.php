@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace AegisOne\Models;
 
 use Database\Factories\MountFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
@@ -12,8 +12,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Str;
-use Pterodactyl\Contracts\Models\Identifiable;
-use Pterodactyl\Models\Traits\HasRealtimeIdentifier;
+use AegisOne\Contracts\Models\Identifiable;
+use AegisOne\Models\Traits\HasRealtimeIdentifier;
 
 #[Attributes\Identifiable('moun')]
 #[Guarded(['id', 'uuid'])]
@@ -31,8 +31,8 @@ class Mount extends Model implements Identifiable
      * @var list<string>
      */
     public static array $invalidSourcePaths = [
-        '/etc/pterodactyl',
-        '/var/lib/pterodactyl/volumes',
+        '/etc/aegisone',
+        '/var/lib/aegisone/volumes',
         '/srv/daemon-data',
     ];
 
@@ -42,7 +42,7 @@ class Mount extends Model implements Identifiable
      * @var list<string>
      */
     public static array $protectedSourcePaths = [
-        '/etc/pterodactyl',
+        '/etc/aegisone',
     ];
 
     /**

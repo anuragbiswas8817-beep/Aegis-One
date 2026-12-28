@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events;
+namespace AegisOne\Events;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\ActivityLog;
+use AegisOne\Models\ActivityLog;
 
 class ActivityLogged extends Event
 {

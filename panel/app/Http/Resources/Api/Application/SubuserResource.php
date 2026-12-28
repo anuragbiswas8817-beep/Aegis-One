@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Application;
+namespace AegisOne\Http\Resources\Api\Application;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Http\Resources\Api\NullResource;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use AegisOne\Http\Resources\Api\ApiResource;
+use AegisOne\Http\Resources\Api\Includes\IncludedResource;
+use AegisOne\Http\Resources\Api\NullResource;
+use AegisOne\Models\Server;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
+use AegisOne\Services\Acl\Api\AdminAcl;
 
 /**
  * @extends ApplicationResource<Subuser>

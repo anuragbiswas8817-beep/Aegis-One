@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Backups\DeleteBackupTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Backups\DeleteBackupTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Contracts\Backups\DeletesBackups;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Exceptions\Service\Backup\BackupLockedException;
-use Pterodactyl\Extensions\Backups\BackupManager;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeBackupManager;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonBackup;
-use Pterodactyl\Tests\Support\Fakes\FakeS3Filesystem;
+use AegisOne\Contracts\Backups\DeletesBackups;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Exceptions\Service\Backup\BackupLockedException;
+use AegisOne\Extensions\Backups\BackupManager;
+use AegisOne\Models\Backup;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeBackupManager;
+use AegisOne\Tests\Support\Fakes\FakeDaemonBackup;
+use AegisOne\Tests\Support\Fakes\FakeS3Filesystem;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 test('locked backup cannot be deleted', function () {

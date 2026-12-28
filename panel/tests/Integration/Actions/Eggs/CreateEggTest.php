@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Eggs\CreateEggTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Eggs\CreateEggTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Eggs\CreatesEggs;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Eggs\CreatesEggs;
+use AegisOne\Models\Egg;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 
@@ -56,7 +56,7 @@ test('eggs created without the http api meet the same rules', function (array $i
 ]);
 
 test('an egg is created with its images keyed by name and the service author', function (): void {
-    config()->set('pterodactyl.service.author', 'eggs@example.com');
+    config()->set('aegisone.service.author', 'eggs@example.com');
 
     $egg = $this->app->make(CreatesEggs::class)->create(egg([
         'description' => '',

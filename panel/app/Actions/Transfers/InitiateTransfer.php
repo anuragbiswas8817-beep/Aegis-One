@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Transfers;
+namespace AegisOne\Actions\Transfers;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
@@ -10,17 +10,17 @@ use Illuminate\Support\Facades\Validator as ValidatorFactory;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Contracts\Transfers\FailsTransfers;
-use Pterodactyl\Contracts\Transfers\InitiatesTransfers;
-use Pterodactyl\Enum\JwtScope;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerTransfer;
-use Pterodactyl\Services\Nodes\NodeJwt;
-use Pterodactyl\Validation\Concerns\ValidatesArrayExistence;
+use AegisOne\Contracts\Transfers\FailsTransfers;
+use AegisOne\Contracts\Transfers\InitiatesTransfers;
+use AegisOne\Enum\JwtScope;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Models\ServerTransfer;
+use AegisOne\Services\Nodes\NodeJwt;
+use AegisOne\Validation\Concerns\ValidatesArrayExistence;
 use Throwable;
 
 final readonly class InitiateTransfer implements InitiatesTransfers

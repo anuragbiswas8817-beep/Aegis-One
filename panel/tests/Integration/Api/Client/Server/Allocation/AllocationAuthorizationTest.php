@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Allocation\AllocationAuthorizationTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\Allocation\AllocationAuthorizationTest;
 
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Subuser;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('methodDataProvider', function () {

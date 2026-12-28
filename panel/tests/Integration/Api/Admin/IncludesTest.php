@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\IncludesTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\IncludesTest;
 
 use Closure;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
+use AegisOne\Models\Database;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Models\Server;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
-uses(\Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase::class);
+uses(\AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase::class);
 test('server includes', function () {
     $server = createServerWithRelations();
     $includes = 'allocation,allocations,user,subusers,egg,variables,location,node,databases';
@@ -100,7 +100,7 @@ function createServerWithRelations(): Server
         Database::factory()->create(['server_id' => $server->id, 'database_host_id' => $host->id]);
 
         return $server->refresh();
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 function measuredReads(Closure $request): int
@@ -118,11 +118,11 @@ function measuredReads(Closure $request): int
 
 test('admin collections batch nested relationships and aggregates', function (string $resource, string $includes) {
     for ($i = 0; $i < 10; $i++) {
-        $server = $this->createServerModel(['name' => 'nplusone-'.$i, 'egg_id' => \Pterodactyl\Models\Egg::factory()->create(['name' => 'nplusone-'.$i])->id]);
+        $server = $this->createServerModel(['name' => 'nplusone-'.$i, 'egg_id' => \AegisOne\Models\Egg::factory()->create(['name' => 'nplusone-'.$i])->id]);
         $server->user->update(['username' => 'nplusone-'.$i]);
         $server->node->update(['name' => 'nplusone-'.$i]);
         $server->location->update(['short' => 'nplusone-'.$i]);
-        \Pterodactyl\Models\EggVariable::factory()->create(['egg_id' => $server->egg_id]);
+        \AegisOne\Models\EggVariable::factory()->create(['egg_id' => $server->egg_id]);
         Subuser::factory()->create(['server_id' => $server->id]);
         Database::factory()->create(['server_id' => $server->id, 'database_host_id' => DatabaseHost::factory()->create(['node_id' => $server->node_id, 'name' => 'nplusone-'.$i])->id]);
     }

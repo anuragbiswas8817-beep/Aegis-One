@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client\Servers;
+namespace AegisOne\Http\Controllers\Api\Client\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -11,14 +11,14 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Servers\ReinstallsServers;
-use Pterodactyl\Contracts\Servers\UpdatesServerDetails;
-use Pterodactyl\Contracts\Servers\UpdatesServerDockerImage;
-use Pterodactyl\Http\Controllers\Api\Client\ClientApiController;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Settings\ReinstallServerRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Settings\RenameServerRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Settings\SetDockerImageRequest;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Servers\ReinstallsServers;
+use AegisOne\Contracts\Servers\UpdatesServerDetails;
+use AegisOne\Contracts\Servers\UpdatesServerDockerImage;
+use AegisOne\Http\Controllers\Api\Client\ClientApiController;
+use AegisOne\Http\Requests\Api\Client\Servers\Settings\ReinstallServerRequest;
+use AegisOne\Http\Requests\Api\Client\Servers\Settings\RenameServerRequest;
+use AegisOne\Http\Requests\Api\Client\Servers\Settings\SetDockerImageRequest;
+use AegisOne\Models\Server;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Throwable;
 use UnexpectedValueException;

@@ -70,7 +70,7 @@ export function usePersistedState<S = undefined>(
         [key]
     );
 
-    const value = persisted.key === key ? persisted.value : readPersistedValue(key, defaultValueRef.current);
+    const value = persisted.key === key ? persisted.value : readPersistedValue(key, defaultValue);
 
     return [value, setState];
 }

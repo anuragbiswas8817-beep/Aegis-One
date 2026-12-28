@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace AegisOne\Services\Extensions;
 
 use Closure;
 use Illuminate\Console\Application as Artisan;
@@ -54,7 +54,7 @@ final class ExtensionConsoleRegistry
 
     /**
      * Hand the commands of every available extension to the console application, once the
-     * panel's own are registered (Pterodactyl\Console\Kernel). A command whose name or an
+     * panel's own are registered (AegisOne\Console\Kernel). A command whose name or an
      * alias does not start with `<id>:`, or that would replace a command that already
      * exists, is refused and recorded against its extension; its other commands still load.
      * As Laravel does for its own, a command that names itself with #[AsCommand] is only

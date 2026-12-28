@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionSettingValueGuardTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionSettingValueGuardTest;
 
-use Pterodactyl\Services\Extensions\ExtensionSettingValueGuard;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Services\Extensions\ExtensionSettingValueGuard;
+use AegisOne\Tests\TestCase;
 use stdClass;
 use UnexpectedValueException;
 

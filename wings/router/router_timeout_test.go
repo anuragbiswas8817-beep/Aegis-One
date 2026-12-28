@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/server"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/server"
 )
 
 func startTimeoutTestServer(t *testing.T) string {

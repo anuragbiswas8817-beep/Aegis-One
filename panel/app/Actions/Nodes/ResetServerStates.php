@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Nodes;
+namespace AegisOne\Actions\Nodes;
 
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Nodes\ResetsServerStates;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Nodes\ResetsServerStates;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
 
 final readonly class ResetServerStates implements ResetsServerStates
 {

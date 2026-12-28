@@ -197,7 +197,9 @@ function useOverflowNavigation(
     const policyRef = useRef(policy);
     const updateRef = useRef<() => void>(undefined);
 
-    policyRef.current = policy;
+    useLayoutEffect(() => {
+        policyRef.current = policy;
+    }, [policy]);
 
     useLayoutEffect(() => {
         const root = rootRef.current;

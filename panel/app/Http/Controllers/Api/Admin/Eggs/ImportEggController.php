@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Eggs;
+namespace AegisOne\Http\Controllers\Api\Admin\Eggs;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Eggs\ImportsEggs;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\ImportEggRequest;
-use Pterodactyl\Http\Resources\Api\Admin\EggResource;
-use Pterodactyl\Models\Egg;
+use AegisOne\Contracts\Eggs\ImportsEggs;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Eggs\ImportEggRequest;
+use AegisOne\Http\Resources\Api\Admin\EggResource;
+use AegisOne\Models\Egg;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Egg Sharing', 'Export, import, and update eggs from share files.')]

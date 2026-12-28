@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace AegisOne\Actions\Users;
 
-use Pterodactyl\Contracts\Users\DeletesSshKeys;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\UserSSHKey;
+use AegisOne\Contracts\Users\DeletesSshKeys;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\UserSSHKey;
 
 final readonly class DeleteSshKey implements DeletesSshKeys
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Support\Fakes;
+namespace AegisOne\Tests\Support\Fakes;
 
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Models\DatabaseHost;
+use AegisOne\Extensions\DynamicDatabaseConnection;
+use AegisOne\Models\DatabaseHost;
 use Throwable;
 
 class FakeDynamicDatabaseConnection extends DynamicDatabaseConnection

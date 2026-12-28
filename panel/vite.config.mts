@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { classicSdkImports } from './scripts/classic-sdk-imports.mjs';
 
 // A single build hash exposed to the app the same way the old webpack EnvironmentPlugin did.
-const buildHash = process.env.PTERODACTYL_BUILD_HASH ?? Date.now().toString(16);
+const buildHash = process.env.AEGISONE_BUILD_HASH ?? Date.now().toString(16);
 
 type ViteManifestEntry = {
     file: string;
@@ -25,7 +25,7 @@ function integrityFor(outDir: string, fileName: string) {
 /** Add SRI data to Vite's native manifest without changing its shape or keys. */
 function manifestIntegrity() {
     return {
-        name: 'pterodactyl-manifest-integrity',
+        name: 'aegisone-manifest-integrity',
         apply: 'build' as const,
         enforce: 'post' as const,
         writeBundle(options: { dir?: string }) {
@@ -54,7 +54,7 @@ function manifestIntegrity() {
 function mainEntryChunks(entry: string) {
     const chunks = new Set<string>();
     const plugin: Plugin = {
-        name: 'pterodactyl-main-entry-chunks',
+        name: 'aegisone-main-entry-chunks',
         apply: 'build',
         generateBundle(_options, bundle) {
             const visit = (fileName: string) => {

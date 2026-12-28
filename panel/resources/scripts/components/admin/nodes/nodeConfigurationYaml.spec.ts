@@ -20,7 +20,7 @@ const configuration: NodeConfiguration = {
         upload_limit: 100,
     },
     system: {
-        data: '/var/lib/pterodactyl/volumes',
+        data: '/var/lib/aegisone/volumes',
         sftp: {
             bind_port: 2022,
         },
@@ -46,7 +46,7 @@ describe('toYaml', () => {
                 '    key: "/etc/letsencrypt/live/node.example.com/privkey.pem"',
                 '  upload_limit: 100',
                 'system:',
-                '  data: "/var/lib/pterodactyl/volumes"',
+                '  data: "/var/lib/aegisone/volumes"',
                 '  sftp:',
                 '    bind_port: 2022',
                 'allowed_mounts:',

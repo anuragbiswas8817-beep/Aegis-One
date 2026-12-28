@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Mounts;
+namespace AegisOne\Http\Requests\Api\Admin\Mounts;
 
 use Illuminate\Database\Eloquent\Model;
-use Pterodactyl\Actions\Mounts\CreateMount;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Models\Mount;
+use AegisOne\Actions\Mounts\CreateMount;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Http\Requests\Concerns\ValidatesExtensionFields;
+use AegisOne\Models\Mount;
 
 class StoreMountRequest extends AdminApiRequest
 {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Client;
+namespace AegisOne\Http\Resources\Api\Client;
 
 use BadMethodCallException;
 use Illuminate\Http\Request;
-use Pterodactyl\Models\EggVariable;
+use AegisOne\Models\EggVariable;
 
 /**
  * @extends ClientResource<EggVariable>

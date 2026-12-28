@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace AegisOne\Actions\Backups;
 
 use Illuminate\Http\Response;
 use LogicException;
-use Pterodactyl\Contracts\Backups\DeletesBackups;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Exceptions\Service\Backup\BackupLockedException;
-use Pterodactyl\Extensions\Backups\BackupManager;
-use Pterodactyl\Extensions\Filesystem\S3Filesystem;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Backup;
+use AegisOne\Contracts\Backups\DeletesBackups;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Exceptions\Service\Backup\BackupLockedException;
+use AegisOne\Extensions\Backups\BackupManager;
+use AegisOne\Extensions\Filesystem\S3Filesystem;
+use AegisOne\Facades\Activity;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Backup;
 use Throwable;
 
 final readonly class DeleteBackup implements DeletesBackups

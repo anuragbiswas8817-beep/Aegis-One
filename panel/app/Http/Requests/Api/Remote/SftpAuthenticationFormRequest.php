@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Remote;
+namespace AegisOne\Http\Requests\Api\Remote;
 
 use Illuminate\Foundation\Http\FormRequest;
 

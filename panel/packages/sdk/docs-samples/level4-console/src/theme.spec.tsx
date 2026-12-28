@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, expect, test } from 'vitest';
 import { screen } from '@testing-library/react';
-import { preloadTheme, renderView, type RenderedView } from '@pterodactyl/sdk/testing';
+import { preloadTheme, renderView, type RenderedView } from '@aegisone/sdk/testing';
 import theme from './theme';
 
 // #region tests

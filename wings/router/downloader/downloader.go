@@ -20,9 +20,9 @@ import (
 	"errors"
 	"github.com/google/uuid"
 
-	"github.com/pterodactyl/wings/config"
-	wnet "github.com/pterodactyl/wings/internal/network"
-	"github.com/pterodactyl/wings/server"
+	"github.com/aegisone/wings/config"
+	wnet "github.com/aegisone/wings/internal/network"
+	"github.com/aegisone/wings/server"
 )
 
 var client *http.Client
@@ -217,7 +217,7 @@ func (dl *Download) Execute() error {
 		return fmt.Errorf("downloader: failed to create request: %w", err)
 	}
 
-	req.Header.Set("User-Agent", "Pterodactyl Panel (https://pterodactyl.io)")
+	req.Header.Set("User-Agent", "AegisOne Panel (https://aegisone.io)")
 	res, err := client.Do(req)
 	if err != nil {
 		if IsDownloadError(err) {

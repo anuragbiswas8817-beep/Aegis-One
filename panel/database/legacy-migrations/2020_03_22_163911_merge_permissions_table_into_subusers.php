@@ -7,7 +7,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use Pterodactyl\Models\Permission as P;
+use AegisOne\Models\Permission as P;
 
 class MergePermissionsTableIntoSubusers extends Migration
 {

@@ -15,11 +15,11 @@ import (
 
 	pkgsftp "github.com/pkg/sftp"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/internal/database"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/internal/database"
+	"github.com/aegisone/wings/remote"
+	"github.com/aegisone/wings/server"
+	"github.com/aegisone/wings/server/filesystem"
 )
 
 var sftpDBOnce sync.Once

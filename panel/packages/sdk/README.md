@@ -1,16 +1,16 @@
-# @pterodactyl/sdk
+# @aegisone/sdk
 
-Build extensions and themes for the Pterodactyl panel (v2+). This package provides:
+Build extensions and themes for the AegisOne panel (v2+). This package provides:
 
 - **Types** for the runtime API. The implementation is provided *by the panel*
   through its import map, so your built extension never bundles the SDK, React, or
   TanStack Query: it shares the panel's own instances.
-- **The Vite build presets** (`@pterodactyl/sdk/vite`): `defineExtensionConfig` keeps those
+- **The Vite build presets** (`@aegisone/sdk/vite`): `defineExtensionConfig` keeps those
   modules external and emits `dist/client.js` plus lazy screen chunks; `defineThemeConfig`
   also builds a theme's stylesheet.
-- **Test helpers** (`@pterodactyl/sdk/testing`, `@pterodactyl/sdk/vitest`) that render views,
+- **Test helpers** (`@aegisone/sdk/testing`, `@aegisone/sdk/vitest`) that render views,
   UI primitives and screens with the real runtime and no backend.
-- **The `pterodactyl-theme` CLI**, which lists the panel's views, ejects the stock theme's source
+- **The `aegisone-theme` CLI**, which lists the panel's views, ejects the stock theme's source
   for one, and copies its skins.
 
 Extensions start at [Quick start](#quick-start). Themes start at [THEMES.md](THEMES.md).
@@ -20,9 +20,9 @@ Extensions start at [Quick start](#quick-start). Themes start at [THEMES.md](THE
 ```tsx
 // src/client/index.tsx
 import { useState } from 'react';
-import { Button, definePterodactylExtension, toast } from '@pterodactyl/sdk';
+import { Button, defineAegisOneExtension, toast } from '@aegisone/sdk';
 
-export default definePterodactylExtension({
+export default defineAegisOneExtension({
     setup({ slots, screens }) {
         slots.register('server.console.before', () => {
             const [count, setCount] = useState(0);
@@ -36,7 +36,7 @@ export default definePterodactylExtension({
 
 ```js
 // vite.config.mjs
-import { defineExtensionConfig } from '@pterodactyl/sdk/vite';
+import { defineExtensionConfig } from '@aegisone/sdk/vite';
 
 export default defineExtensionConfig({ entry: 'src/client/index.tsx' });
 ```
@@ -71,7 +71,7 @@ $this->registerPermissions('Manage server votes.', ['view' => 'View the votes pa
 
 Each key becomes `ext.<id>.<key>`. Check it on the backend with `$user->can('ext.myext.view', $server)`.
 
-Everything exported from `@pterodactyl/sdk` (and the shared `react` / `react-dom` /
+Everything exported from `@aegisone/sdk` (and the shared `react` / `react-dom` /
 `@tanstack/react-query` import-map entries) is semver-governed ABI: additions are
 minor versions, removals are majors.
 
@@ -221,7 +221,7 @@ most), `null` or `''` for no badge, and `undefined` to keep `nav.badge`, which a
 while the bundle loads or the badge suspends.
 
 `nav.icon` accepts any [lucide](https://lucide.dev/icons) icon name in kebab-case, such
-as `life-buoy`. The names this panel ships are listed in `@pterodactyl/sdk/icons.json`;
+as `life-buoy`. The names this panel ships are listed in `@aegisone/sdk/icons.json`;
 a name outside that list renders the default icon and is reported by
 `p:extension:doctor`. `<NamedIcon name="life-buoy" />` renders the same icons from the
 panel's copy of lucide, so an icon chosen as data (a setting, an API field) does not
@@ -249,8 +249,8 @@ shows while the extension is disabled, and `p:extension:pack` adds it to the arc
 `p:extension:pack <path>` for preflight checks, successful-build publishing with browser reload in debug mode, and
 runtime-only archives; pack leaves `*.map` files out unless given `--sourcemaps`, since a map can embed
 your sources. Scaffolds include tests, CI, OpenAPI generation, and styling.
-`@pterodactyl/sdk/testing` supplies `createExtensionTestHost` and `createTestServer`;
-`@pterodactyl/sdk/vitest` supplies aliases and setup for the real runtime, including the
+`@aegisone/sdk/testing` supplies `createExtensionTestHost` and `createTestServer`;
+`@aegisone/sdk/vitest` supplies aliases and setup for the real runtime, including the
 `ResizeObserver`, `IntersectionObserver` and `matchMedia` jsdom lacks. Unmount the
 wrapper and dispose the host after each test. The test host shares the real cache;
 create one host at a time within a test environment.
@@ -271,7 +271,7 @@ refuses an extension with a migration named like one of the panel's or another i
 extension's, and `p:extension:doctor` reports it.
 
 A provider reads its settings with `$this->settings()`. Code outside the provider, such as
-a controller or a job, uses the `Pterodactyl\Facades\Extensions` facade:
+a controller or a job, uses the `AegisOne\Facades\Extensions` facade:
 `Extensions::settings('billing')` returns the same settings, and
 `Extensions::isAvailable('billing')` tells whether an extension is enabled and running.
 Both return an `ExtensionSettings`: `get($key, $default)`, `set($key, $value)`, and
@@ -356,8 +356,8 @@ class per model:
 
 ```php
 use Illuminate\Validation\Rule;
-use Pterodactyl\Extensions\Fields;
-use Pterodactyl\Models\User;
+use AegisOne\Extensions\Fields;
+use AegisOne\Models\User;
 
 $this->registerFields(User::class, UserRole::class);
 
@@ -427,7 +427,7 @@ run its `save()`, values sent for an extension that is disabled are ignored, and
 whose `values()` throws is recorded as failing and left out of the response. One whose
 methods throw while a save validates its values is recorded as failing too, and the request
 gets a 422 under `extensions.<id>`. Mark the class
-`#[ApplicationApi]` (`Pterodactyl\Extensions\Attributes\ApplicationApi`) to accept and return
+`#[ApplicationApi]` (`AegisOne\Extensions\Attributes\ApplicationApi`) to accept and return
 its values on the Application API's user, node, location and server endpoints as well, so a
 billing system that provisions through it can set them.
 
@@ -439,7 +439,7 @@ and `resource` is the saved resource when editing.
 
 ```tsx
 import { useQuery } from '@tanstack/react-query';
-import { definePterodactylExtension, http, Label, Select, type FormExtension } from '@pterodactyl/sdk';
+import { defineAegisOneExtension, http, Label, Select, type FormExtension } from '@aegisone/sdk';
 
 const RoleSelect: FormExtension<{ role: number | null }, 'admin.user'> = ({ field }) => {
     const role = field('role');
@@ -459,7 +459,7 @@ const RoleSelect: FormExtension<{ role: number | null }, 'admin.user'> = ({ fiel
     );
 };
 
-export default definePterodactylExtension({
+export default defineAegisOneExtension({
     setup({ forms }) {
         forms.extend('admin.user', RoleSelect);
     },
@@ -479,7 +479,7 @@ The manifest's `provider` class is loaded through a map of PSR-4 prefixes to pac
 directories, such as `{ "Acme\\Billing\\": "src" }`. Scaffolds keep it in `composer.json`
 under `autoload.psr-4`, where Composer, editors and static analysis read it too; an
 `autoload` map in `extension.json` takes its place when present. A prefix cannot equal, contain
-or sit inside `Pterodactyl\`, `Illuminate\`, `Laravel\`, `Symfony\` or a namespace of the
+or sit inside `AegisOne\`, `Illuminate\`, `Laravel\`, `Symfony\` or a namespace of the
 panel's Composer packages, and enabling fails while another enabled extension autoloads an
 overlapping prefix. Extension class loaders are registered behind the panel's, so once an
 extension's `vendor/autoload.php` has returned, a class the panel or its packages provide
@@ -514,7 +514,7 @@ failed provisioning is cleaned up, suspension fires only for a change Wings acce
 ### Wrapping core actions
 
 `wrapAction($contract, $decorator)` runs extension code around any action contract under
-`Pterodactyl\Contracts\` that the panel binds per caller (not as a shared singleton). The
+`AegisOne\Contracts\` that the panel binds per caller (not as a shared singleton). The
 wrapper runs around every call to that contract, including the calls core makes internally,
 such as `DeleteServer` dropping databases through `DeletesDatabases`. The decorator receives
 the implementation that would otherwise be used and returns an implementation of the same
@@ -702,7 +702,7 @@ them all. Two enabled extensions cannot share a prefix: install, enable and upgr
 ```css
 @import 'tailwindcss/theme.css' layer(theme) prefix(hw);
 @import 'tailwindcss/utilities.css' layer(utilities) prefix(hw);
-@import '@pterodactyl/sdk/theme.css';
+@import '@aegisone/sdk/theme.css';
 @source './**/*.{ts,tsx}';
 ```
 
@@ -748,7 +748,7 @@ Each layer receives `{ model, Default, ...inputs, children }`, and `Default` ren
 below. Themes and extensions write layers the same way: [Level 4](THEMES.md#level-4-rebuild-pages)
 of the themes guide covers models, `Default` and placing views, and the
 [view catalogue](THEMES.md#view-catalogue) lists every view with its model, inputs, slots and
-fixtures. Its names, contexts, slots and fixtures also ship as `@pterodactyl/sdk/views.json`.
+fixtures. Its names, contexts, slots and fixtures also ship as `@aegisone/sdk/views.json`.
 
 ### Overriding a view
 
@@ -838,7 +838,7 @@ components, the browser console names it:
 The view places its pieces as views of their own, each given the editor's model: `server.files.editor.notice`, `server.files.editor.canvas` (the code editor), `server.files.editor.language` and `server.files.editor.actions` (the Save button). Override one to replace that piece; declare it in `ui.views` like any view.
 
 ```tsx
-import { useExtensionAction, type ViewProps } from '@pterodactyl/sdk';
+import { useExtensionAction, type ViewProps } from '@aegisone/sdk';
 
 export default function Buffer({ model }: ViewProps<'server.files.editor.canvas'>) {
     const save = useExtensionAction('save', async () => void (await model.save()));

@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Allocation\CreateNewAllocationTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Client\Server\Allocation\CreateNewAllocationTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Server;
+use AegisOne\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 /**
  * Setup tests.
  */
 beforeEach(function (): void {
-    config()->set('pterodactyl.client_features.allocations.enabled', true);
-    config()->set('pterodactyl.client_features.allocations.range_start', 5000);
-    config()->set('pterodactyl.client_features.allocations.range_end', 5050);
+    config()->set('aegisone.client_features.allocations.enabled', true);
+    config()->set('aegisone.client_features.allocations.range_start', 5000);
+    config()->set('aegisone.client_features.allocations.range_end', 5050);
 });
 dataset('permissionDataProvider', fn (): array => [[[Permissions::AllocationCreate->value]], [[]]]);
 test('new allocation can be assigned to server', function (array $permission): void {
@@ -46,7 +46,7 @@ test('allocation cannot be created if user does not have permission', function (
     $this->actingAs($user)->postJson($this->link($server, '/network/allocations'))->assertForbidden();
 });
 test('allocation cannot be created if not enabled', function (): void {
-    config()->set('pterodactyl.client_features.allocations.enabled', false);
+    config()->set('aegisone.client_features.allocations.enabled', false);
     /** @var Server $server */
     [$user, $server] = $this->generateTestAccount();
     $server->update(['allocation_limit' => 2]);

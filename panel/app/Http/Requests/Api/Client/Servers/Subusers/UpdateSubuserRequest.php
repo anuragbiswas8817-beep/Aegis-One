@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Subusers;
+namespace AegisOne\Http\Requests\Api\Client\Servers\Subusers;
 
 use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Support\Arr;
-use Pterodactyl\Actions\Subusers\CreateSubuser;
-use Pterodactyl\Enum\Permissions;
+use AegisOne\Actions\Subusers\CreateSubuser;
+use AegisOne\Enum\Permissions;
 
 class UpdateSubuserRequest extends SubuserRequest
 {

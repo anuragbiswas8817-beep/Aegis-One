@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Schedules;
+namespace AegisOne\Actions\Schedules;
 
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Schedules\CreatesSchedules;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Schedules\CreatesSchedules;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Schedule;
+use AegisOne\Models\Server;
 use Throwable;
 
 final class CreateSchedule implements CreatesSchedules

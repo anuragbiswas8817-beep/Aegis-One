@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Base;
+namespace AegisOne\Http\Controllers\Base;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Http\Controllers\Controller;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
 
 class ExtensionFileController extends Controller
 {

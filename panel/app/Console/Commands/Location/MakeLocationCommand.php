@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Location;
+namespace AegisOne\Console\Commands\Location;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Locations\CreatesLocations;
+use AegisOne\Contracts\Locations\CreatesLocations;
 
 #[Description('Creates a new location on the system via the CLI.')]
 #[Signature('p:location:make

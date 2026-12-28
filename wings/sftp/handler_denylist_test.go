@@ -9,9 +9,9 @@ import (
 
 	pkgsftp "github.com/pkg/sftp"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/server"
+	"github.com/aegisone/wings/server/filesystem"
 )
 
 func newDenylistHandler(t *testing.T) (*Handler, string) {

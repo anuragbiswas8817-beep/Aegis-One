@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\User;
+namespace AegisOne\Console\Commands\User;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Pterodactyl\Models\User;
+use AegisOne\Models\User;
 
 #[Description('Disable two-factor authentication for a specific user in the Panel.')]
 #[Signature('p:user:disable2fa {--email= : The email of the user to disable 2-Factor for.}')]

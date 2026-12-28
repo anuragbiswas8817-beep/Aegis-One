@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace AegisOne\Actions\Servers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Servers\UpdatesServerBuild;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
+use AegisOne\Contracts\Servers\UpdatesServerBuild;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Server;
 
 final readonly class UpdateServerBuild implements UpdatesServerBuild
 {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Mounts;
+namespace AegisOne\Http\Requests\Api\Admin\Mounts;
 
-use Pterodactyl\Actions\Mounts\CreateMount;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Mount;
+use AegisOne\Actions\Mounts\CreateMount;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Mount;
 
 class UpdateMountRequest extends StoreMountRequest
 {

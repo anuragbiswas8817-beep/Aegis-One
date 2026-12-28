@@ -2,34 +2,34 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Databases\CreateDatabaseTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Databases\CreateDatabaseTest;
 
 use BadMethodCallException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Databases\CreatesDatabases;
-use Pterodactyl\Exceptions\Repository\DuplicateDatabaseNameException;
-use Pterodactyl\Exceptions\Service\Database\DatabaseClientFeatureNotEnabledException;
-use Pterodactyl\Exceptions\Service\Database\TooManyDatabasesException;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Support\DatabaseName;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
-use Pterodactyl\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
+use AegisOne\Contracts\Databases\CreatesDatabases;
+use AegisOne\Exceptions\Repository\DuplicateDatabaseNameException;
+use AegisOne\Exceptions\Service\Database\DatabaseClientFeatureNotEnabledException;
+use AegisOne\Exceptions\Service\Database\TooManyDatabasesException;
+use AegisOne\Extensions\DynamicDatabaseConnection;
+use AegisOne\Models\Database;
+use AegisOne\Models\DatabaseHost;
+use AegisOne\Services\Databases\DatabaseHostGateway;
+use AegisOne\Support\DatabaseName;
+use AegisOne\Tests\Integration\IntegrationTestCase;
+use AegisOne\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use AegisOne\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 /**
  * Setup tests.
  */
 beforeEach(function (): void {
-    config()->set('pterodactyl.client_features.databases.enabled', true);
+    config()->set('aegisone.client_features.databases.enabled', true);
     $this->app->instance(DatabaseHostGateway::class, $this->fake = new FakeDatabaseHostGateway());
 });
 dataset('invalidDataDataProvider', fn (): array => [[[]], [['database' => '']], [['database' => 'something']], [['database' => 's_something']], [['database' => 's12s_something']], [['database' => 's12something']]]);
@@ -39,7 +39,7 @@ test('unique database name is generated correctly', function (): void {
     expect(DatabaseName::generateUnique(str_repeat('a', 100), 123))->toBe('s123_'.str_repeat('a', 43));
 });
 test('exception is thrown if client databases are not enabled', function (): void {
-    config()->set('pterodactyl.client_features.databases.enabled', false);
+    config()->set('aegisone.client_features.databases.enabled', false);
     $this->expectException(DatabaseClientFeatureNotEnabledException::class);
     $server = $this->createServerModel();
     getService()->create($server, []);
@@ -203,5 +203,5 @@ test('a database given no connection limit takes the column default, and one giv
 });
 function getService(): CreatesDatabases
 {
-    return (fn () => $this->app->make(CreatesDatabases::class))->call(pterodactylTestCase());
+    return (fn () => $this->app->make(CreatesDatabases::class))->call(aegisoneTestCase());
 }

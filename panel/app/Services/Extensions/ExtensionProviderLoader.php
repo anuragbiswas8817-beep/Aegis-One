@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace AegisOne\Services\Extensions;
 
 use Composer\Autoload\ClassLoader;
 use Illuminate\Contracts\Foundation\Application;
@@ -10,8 +10,8 @@ use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Routing\RouteCollection;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Collection;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Extensions\ExtensionProvider;
+use AegisOne\Exceptions\Extensions\InvalidExtensionException;
+use AegisOne\Extensions\ExtensionProvider;
 use Throwable;
 
 class ExtensionProviderLoader

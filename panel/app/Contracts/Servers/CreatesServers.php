@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Servers;
+namespace AegisOne\Contracts\Servers;
 
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Service\Deployment\NoViableAllocationException;
-use Pterodactyl\Exceptions\Service\Deployment\NoViableNodeException;
-use Pterodactyl\Models\Objects\DeploymentObject;
-use Pterodactyl\Models\Server;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Exceptions\Service\Deployment\NoViableAllocationException;
+use AegisOne\Exceptions\Service\Deployment\NoViableNodeException;
+use AegisOne\Models\Objects\DeploymentObject;
+use AegisOne\Models\Server;
 use Throwable;
 
 interface CreatesServers

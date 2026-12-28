@@ -25,7 +25,7 @@ func createTestClient(t *testing.T, h http.HandlerFunc) *client {
 
 func TestRequest(t *testing.T) {
 	c := createTestClient(t, func(rw http.ResponseWriter, r *http.Request) {
-		assert.Equal(t, "application/vnd.pterodactyl.v1+json", r.Header.Get("Accept"))
+		assert.Equal(t, "application/vnd.aegisone.v1+json", r.Header.Get("Accept"))
 		assert.Equal(t, "application/json", r.Header.Get("Content-Type"))
 		assert.Equal(t, "Bearer testid.testtoken", r.Header.Get("Authorization"))
 		assert.Equal(t, "/test", r.URL.Path)

@@ -10,7 +10,7 @@ vi.mock('@/router/router', () => ({
     router: { navigate: vi.fn(() => Promise.resolve()), latestLocation: { href: '/server/abc' } },
 }));
 
-type BootstrapWindow = Window & { PterodactylUser?: unknown };
+type BootstrapWindow = Window & { AegisOneUser?: unknown };
 
 /**
  * @param {number} status
@@ -36,12 +36,12 @@ beforeAll(() => {
 });
 
 beforeEach(() => {
-    (window as BootstrapWindow).PterodactylUser = { uuid: 'user', created_at: '', updated_at: '' };
+    (window as BootstrapWindow).AegisOneUser = { uuid: 'user', created_at: '', updated_at: '' };
 });
 
 afterEach(() => {
     vi.mocked(router.navigate).mockClear();
-    delete (window as BootstrapWindow).PterodactylUser;
+    delete (window as BootstrapWindow).AegisOneUser;
 });
 
 it('leaves other failures alone', async () => {

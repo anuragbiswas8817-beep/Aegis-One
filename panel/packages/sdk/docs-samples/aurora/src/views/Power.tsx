@@ -1,6 +1,6 @@
 import { Play, RotateCcw, Square, Zap } from 'lucide-react';
-import { Button, Dialog } from '@pterodactyl/sdk';
-import { Slot, type ViewProps } from '@pterodactyl/sdk/theme';
+import { Button, Dialog } from '@aegisone/sdk';
+import { Slot, type ViewProps } from '@aegisone/sdk/theme';
 
 /**
  * Compact power controls. The model says what the user may do and what the server allows right now;

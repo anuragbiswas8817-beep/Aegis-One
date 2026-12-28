@@ -5,17 +5,17 @@ import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 // @ts-expect-error The bin is plain JavaScript without declarations.
-import { classicSkins, ejectView, run } from './bin/pterodactyl-theme.mjs';
+import { classicSkins, ejectView, run } from './bin/aegisone-theme.mjs';
 
 const root = resolve(__dirname, '../..');
-const bin = resolve(__dirname, 'bin/pterodactyl-theme.mjs');
+const bin = resolve(__dirname, 'bin/aegisone-theme.mjs');
 const views = JSON.parse(readFileSync(resolve(__dirname, 'views.json'), 'utf8'));
 const { version } = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf8'));
 
 let directory = '';
 
 beforeEach(() => {
-    directory = mkdtempSync(resolve(tmpdir(), 'pterodactyl-theme-'));
+    directory = mkdtempSync(resolve(tmpdir(), 'aegisone-theme-'));
 });
 
 afterEach(() => {
@@ -57,10 +57,10 @@ describe('eject', () => {
 
         expect(result.status, result.stderr).toBe(0);
         expect(ejected.split('\n')[0]).toBe(
-            `// Ejected from the classic theme of @pterodactyl/sdk ${version} (views/dashboard/ServerCard.tsx).`
+            `// Ejected from the classic theme of @aegisone/sdk ${version} (views/dashboard/ServerCard.tsx).`
         );
-        expect(ejected).toContain("from '@pterodactyl/sdk';");
-        expect(ejected).toContain("from '@pterodactyl/sdk/theme';");
+        expect(ejected).toContain("from '@aegisone/sdk';");
+        expect(ejected).toContain("from '@aegisone/sdk/theme';");
         expect(ejected).not.toContain("'@/");
         expect(result.stdout).toContain("import ServerCard from './views/dashboard/ServerCard';");
         expect(result.stdout).toContain("views: { 'dashboard.serverCard': ServerCard },");
@@ -105,7 +105,7 @@ describe('eject', () => {
             resolve(directory, 'out/views/server/parts/Pill.tsx'),
         ]);
         expect(readFileSync(resolve(directory, 'out/views/server/parts/Pill.tsx'), 'utf8')).toContain(
-            "import { cn } from '@pterodactyl/sdk';"
+            "import { cn } from '@aegisone/sdk';"
         );
         expect(readFileSync(resolve(directory, 'out/shared/tone.ts'), 'utf8')).toBe('kept');
         expect(result.importLine).toBe("import Power from './views/server/Power';");
@@ -119,7 +119,7 @@ describe('eject', () => {
         symlinkSync(resolve(root, 'node_modules'), resolve(directory, 'node_modules'), 'junction');
         write(
             'src/theme.tsx',
-            `import { defineTheme } from '@pterodactyl/sdk/theme';
+            `import { defineTheme } from '@aegisone/sdk/theme';
 import AppLayout from './views/layout/AppLayout';
 import Dashboard from './views/dashboard/Dashboard';
 import ServerList from './views/dashboard/ServerList';
@@ -141,8 +141,8 @@ export default defineTheme({
             jsx: ts.JsxEmit.ReactJSX,
             types: [],
             paths: {
-                '@pterodactyl/sdk': [resolve(__dirname, 'types/index.d.ts')],
-                '@pterodactyl/sdk/theme': [resolve(__dirname, 'types/theme.d.ts')],
+                '@aegisone/sdk': [resolve(__dirname, 'types/index.d.ts')],
+                '@aegisone/sdk/theme': [resolve(__dirname, 'types/theme.d.ts')],
             },
         });
 
@@ -188,7 +188,7 @@ describe('skins', () => {
         expect(button.stdout).toContain("import { button } from './skins/buttons';");
         expect(button.stdout).toContain('ui: { Button: button },');
         expect(readFileSync(resolve(directory, 'src/skins/buttons.ts'), 'utf8')).toContain(
-            "from '@pterodactyl/sdk/theme';"
+            "from '@aegisone/sdk/theme';"
         );
         expect(cli('skins', 'NewButton').stderr).toContain('buttons.ts already exists. Pass --force to replace it.');
         expect(cli('skins', 'Buton').stderr).toContain('Classic has no skin for "Buton". It skins Alert, Avatar');
@@ -197,7 +197,7 @@ describe('skins', () => {
         for (const primitive of files) expect(cli('skins', primitive, '--force').status).toBe(0);
         write(
             'src/theme.ts',
-            "import { defineTheme } from '@pterodactyl/sdk/theme';\nimport { button } from './skins/buttons';\nimport { input } from './skins/forms';\n\nexport default defineTheme({ ui: { Button: button, Input: input } });\n"
+            "import { defineTheme } from '@aegisone/sdk/theme';\nimport { button } from './skins/buttons';\nimport { input } from './skins/forms';\n\nexport default defineTheme({ ui: { Button: button, Input: input } });\n"
         );
 
         const program = ts.createProgram(
@@ -211,7 +211,7 @@ describe('skins', () => {
                 moduleResolution: ts.ModuleResolutionKind.Bundler,
                 types: [],
                 typeRoots: [resolve(root, 'node_modules/@types')],
-                paths: { '@pterodactyl/sdk/theme': [resolve(__dirname, 'types/theme.d.ts')] },
+                paths: { '@aegisone/sdk/theme': [resolve(__dirname, 'types/theme.d.ts')] },
             }
         );
 
@@ -229,7 +229,7 @@ it('ships the bin and classic sources in the package', () => {
     const metadata = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf8'));
     const prepack = readFileSync(resolve(__dirname, 'prepack.mjs'), 'utf8');
 
-    expect(metadata.bin).toEqual({ 'pterodactyl-theme': './bin/pterodactyl-theme.mjs' });
+    expect(metadata.bin).toEqual({ 'aegisone-theme': './bin/aegisone-theme.mjs' });
     expect(metadata.files).toEqual(expect.arrayContaining(['bin', 'classic']));
     expect(prepack).toContain('resources/scripts/themes/classic');
     expect(existsSync(bin)).toBe(true);

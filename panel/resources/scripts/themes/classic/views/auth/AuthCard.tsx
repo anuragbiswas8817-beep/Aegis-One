@@ -1,7 +1,9 @@
 import { use, type ReactNode } from 'react';
 import { cn, Form } from '@/sdk';
 import { AuthBrandContext } from './brand';
-import PterodactylMark from './PterodactylMark';
+import AegisOneMark from './AegisOneMark';
+
+const copyrightYear = new Date().getFullYear();
 
 interface Props {
     title: string;
@@ -27,22 +29,22 @@ export default function AuthCard({ title, submit, className, children }: Props) 
                                 className='block w-32 md:w-56 max-h-56 object-contain mx-auto md:px-12'
                             />
                         ) : (
-                            <PterodactylMark className='block w-32 md:w-56 h-auto mx-auto md:px-12' />
+                            <AegisOneMark className='block w-32 md:w-56 h-auto mx-auto md:px-12' />
                         )}
                     </div>
                     <div className='flex-1'>{children}</div>
                 </div>
             </Form>
             <p className='text-center text-muted-foreground text-xs mt-4'>
-                &copy; 2015 - <span suppressHydrationWarning>{new Date().getFullYear()}</span>
+                &copy; 2015 - <span suppressHydrationWarning>{copyrightYear}</span>
                 &nbsp;
                 <a
                     rel='noopener nofollow noreferrer'
-                    href='https://pterodactyl.io'
+                    href='https://aegisone.io'
                     target='_blank'
                     className='no-underline text-muted-foreground hover:text-muted-foreground'
                 >
-                    Pterodactyl Software
+                    AegisOne Software
                 </a>
             </p>
         </div>

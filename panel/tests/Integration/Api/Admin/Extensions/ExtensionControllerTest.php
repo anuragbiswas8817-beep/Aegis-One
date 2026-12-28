@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Extensions\ExtensionControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Extensions\ExtensionControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\ExtensionSetting;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingsRegistry;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Models\Extension;
+use AegisOne\Models\ExtensionSetting;
+use AegisOne\Models\Subuser;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Extensions\ExtensionSettingDefinition;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Services\Extensions\ExtensionSettingsDefinition;
+use AegisOne\Services\Extensions\ExtensionSettingsRegistry;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 use ZipArchive;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 beforeEach(function (): void {
@@ -64,6 +64,24 @@ test('enable disable and remove extension', function (): void {
     $this->assertDirectoryDoesNotExist($this->extensionsDirectory.DIRECTORY_SEPARATOR.'admin-fixture');
     $this->assertDatabaseMissing('extensions', ['identifier' => 'admin-fixture']);
 });
+test('bundled themes cannot be changed through the extension lifecycle', function (): void {
+    $directory = $this->baseDirectory.'/bundled/test-theme';
+    File::ensureDirectoryExists($directory);
+    File::put($directory.'/extension.json', json_encode([
+        'id' => 'test-theme', 'type' => 'theme', 'name' => 'Test Theme', 'version' => '1.0.0',
+        'theme' => ['stylesheet' => 'dist/theme.css'],
+    ]));
+    config(['extensions.bundled' => [$directory]]);
+    repository()->flushDiscovery();
+
+    $this->postJson(route('api.admin.extensions.enable', ['extension' => 'test-theme']))->assertUnprocessable();
+    $this->postJson(route('api.admin.extensions.disable', ['extension' => 'test-theme']))->assertUnprocessable();
+    $this->deleteJson(route('api.admin.extensions.delete', ['extension' => 'test-theme']))->assertUnprocessable();
+
+    expect(File::exists($directory.'/extension.json'))->toBeTrue();
+    $this->assertDatabaseMissing('extensions', ['identifier' => 'test-theme']);
+});
+
 test('settings for extension without a definition', function (): void {
     writeExtension('admin-fixture');
     $response = $this->getJson(route('api.admin.extensions.settings', ['extension' => 'admin-fixture']));
@@ -252,7 +270,7 @@ test('non admin forbidden', function (string $method, string $routeName, array $
 })->with('extensionEndpointsDataProvider');
 function repository(): ExtensionRepository
 {
-    return (fn () => $this->app->make(ExtensionRepository::class))->call(pterodactylTestCase());
+    return (fn () => $this->app->make(ExtensionRepository::class))->call(aegisoneTestCase());
 }
 
 function registerSettings(): ExtensionSettingsDefinition
@@ -272,7 +290,7 @@ function registerSettings(): ExtensionSettingsDefinition
         $this->app->make(ExtensionSettingsRegistry::class)->register('admin-fixture', $definition);
 
         return $definition;
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 /**
@@ -301,7 +319,7 @@ function writeExtension(string $identifier, array $manifest = []): string
         repository()->flushDiscovery();
 
         return $path;
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 test('lists and serves an image icon from the package of a disabled extension', function (): void {

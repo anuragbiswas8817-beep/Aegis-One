@@ -10,11 +10,11 @@ import (
 	"errors"
 	"github.com/gin-gonic/gin"
 
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/router/middleware"
-	"github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/server/installer"
-	"github.com/pterodactyl/wings/server/transfer"
+	"github.com/aegisone/wings/environment"
+	"github.com/aegisone/wings/router/middleware"
+	"github.com/aegisone/wings/server"
+	"github.com/aegisone/wings/server/installer"
+	"github.com/aegisone/wings/server/transfer"
 )
 
 // Data passed over to initiate a server transfer.

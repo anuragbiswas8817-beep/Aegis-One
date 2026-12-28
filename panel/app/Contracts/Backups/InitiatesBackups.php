@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Backups;
+namespace AegisOne\Contracts\Backups;
 
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Exceptions\Service\Backup\TooManyBackupsException;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Server;
+use AegisOne\Exceptions\Service\Backup\TooManyBackupsException;
+use AegisOne\Models\Backup;
+use AegisOne\Models\Server;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Throwable;
 

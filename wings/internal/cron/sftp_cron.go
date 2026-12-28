@@ -7,10 +7,10 @@ import (
 	"net"
 	"reflect"
 
-	"github.com/pterodactyl/wings/internal/database"
-	"github.com/pterodactyl/wings/internal/models"
-	"github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/internal/database"
+	"github.com/aegisone/wings/internal/models"
+	"github.com/aegisone/wings/server"
+	"github.com/aegisone/wings/system"
 )
 
 const (

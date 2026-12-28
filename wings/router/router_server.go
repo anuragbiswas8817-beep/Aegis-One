@@ -10,11 +10,11 @@ import (
 	"errors"
 	"github.com/gin-gonic/gin"
 
-	"github.com/pterodactyl/wings/router/downloader"
-	"github.com/pterodactyl/wings/router/middleware"
-	"github.com/pterodactyl/wings/router/tokens"
-	"github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/server/transfer"
+	"github.com/aegisone/wings/router/downloader"
+	"github.com/aegisone/wings/router/middleware"
+	"github.com/aegisone/wings/router/tokens"
+	"github.com/aegisone/wings/server"
+	"github.com/aegisone/wings/server/transfer"
 )
 
 // Returns a single server from the collection of servers.

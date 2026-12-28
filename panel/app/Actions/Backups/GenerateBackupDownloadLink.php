@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace AegisOne\Actions\Backups;
 
 use Carbon\CarbonImmutable;
 use LogicException;
-use Pterodactyl\Contracts\Backups\GeneratesBackupDownloadLinks;
-use Pterodactyl\Enum\JwtScope;
-use Pterodactyl\Extensions\Backups\BackupManager;
-use Pterodactyl\Extensions\Filesystem\S3Filesystem;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Nodes\NodeJwt;
+use AegisOne\Contracts\Backups\GeneratesBackupDownloadLinks;
+use AegisOne\Enum\JwtScope;
+use AegisOne\Extensions\Backups\BackupManager;
+use AegisOne\Extensions\Filesystem\S3Filesystem;
+use AegisOne\Models\Backup;
+use AegisOne\Models\User;
+use AegisOne\Services\Nodes\NodeJwt;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 final readonly class GenerateBackupDownloadLink implements GeneratesBackupDownloadLinks

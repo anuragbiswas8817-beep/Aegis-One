@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Api;
+namespace AegisOne\Actions\Api;
 
-use Pterodactyl\Contracts\Api\DeletesApiKeys;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\ApiKey;
+use AegisOne\Contracts\Api\DeletesApiKeys;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\ApiKey;
 
 final readonly class DeleteApiKey implements DeletesApiKeys
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Scribe\Support;
+namespace AegisOne\Extensions\Scribe\Support;
 
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Route as Router;

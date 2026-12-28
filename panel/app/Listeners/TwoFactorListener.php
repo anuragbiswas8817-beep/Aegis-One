@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Listeners;
+namespace AegisOne\Listeners;
 
 use Illuminate\Contracts\Events\Dispatcher;
-use Pterodactyl\Events\Auth\ProvidedAuthenticationToken;
-use Pterodactyl\Extensions\Illuminate\Events\Contracts\SubscribesToEvents;
-use Pterodactyl\Facades\Activity;
+use AegisOne\Events\Auth\ProvidedAuthenticationToken;
+use AegisOne\Extensions\Illuminate\Events\Contracts\SubscribesToEvents;
+use AegisOne\Facades\Activity;
 
 class TwoFactorListener implements SubscribesToEvents
 {

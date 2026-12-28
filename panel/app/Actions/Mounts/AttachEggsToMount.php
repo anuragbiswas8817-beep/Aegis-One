@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Mounts;
+namespace AegisOne\Actions\Mounts;
 
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Mounts\AttachesEggsToMounts;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Validation\Concerns\ValidatesArrayExistence;
+use AegisOne\Contracts\Mounts\AttachesEggsToMounts;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Mount;
+use AegisOne\Validation\Concerns\ValidatesArrayExistence;
 
 final readonly class AttachEggsToMount implements AttachesEggsToMounts
 {

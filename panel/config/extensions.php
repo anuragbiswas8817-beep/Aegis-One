@@ -15,7 +15,7 @@ return [
     | down.
     |
     */
-    'enabled' => (bool) env('PTERODACTYL_EXTENSIONS_ENABLED', true),
+    'enabled' => (bool) env('AEGISONE_EXTENSIONS_ENABLED', true),
 
     'panel_version' => config('app.version') === 'canary' ? '2.0.0-dev' : config('app.version'),
     'sdk_version' => '2.0.0',
@@ -28,20 +28,28 @@ return [
     'root_routes_per_minute' => 120,
 
     // Where extension packages are installed.
-    'directory' => env('PTERODACTYL_EXTENSIONS_DIRECTORY', base_path('extensions')),
+    'directory' => env('AEGISONE_EXTENSIONS_DIRECTORY', base_path('extensions')),
+
+    // First-party theme packages shipped with the panel. They are discovered alongside
+    // installed extensions and are enabled without a database install record. Separate
+    // multiple package directories with commas when more than one is bundled.
+    'bundled' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', (string) env('AEGISONE_BUNDLED_THEMES', '')),
+    ))),
 
     // Where enabled extensions' built frontend assets are published.
     'assets_directory' => public_path('assets/extensions'),
 
     'signed_urls' => [
-        'enabled' => (bool) env('PTERODACTYL_EXTENSIONS_URL_INSTALLS_ENABLED', true),
+        'enabled' => (bool) env('AEGISONE_EXTENSIONS_URL_INSTALLS_ENABLED', true),
         'public_key' => 'eMHrvRiVVicU1SwUF8yeV3KXkQq6qAOZpmpilO0dg/o=',
         'issuer' => 'Infraly, LLC',
-        'audience' => 'pterodactyl-panel',
+        'audience' => 'aegisone-panel',
     ],
 
     // The filesystem disk that holds files uploaded through `file` settings. They are
     // served by the panel from /extension-files with sandboxing headers, so the disk must
     // be private: a public disk (such as `public`) is refused.
-    'files_disk' => env('PTERODACTYL_EXTENSIONS_FILES_DISK', 'local'),
+    'files_disk' => env('AEGISONE_EXTENSIONS_FILES_DISK', 'local'),
 ];

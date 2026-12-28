@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Tags;
+namespace AegisOne\Http\Requests\Api\Admin\Tags;
 
-use Pterodactyl\Actions\Tags\CreateTag;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Tag;
+use AegisOne\Actions\Tags\CreateTag;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Tag;
 
 class UpdateTagRequest extends StoreTagRequest
 {

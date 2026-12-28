@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Traits\Commands;
+namespace AegisOne\Traits\Commands;
 
 use Closure;
-use Pterodactyl\Exceptions\PterodactylException;
+use AegisOne\Exceptions\AegisOneException;
 
 trait EnvironmentWriterTrait
 {
@@ -32,15 +32,15 @@ trait EnvironmentWriterTrait
      *
      * @param  array<string, EnvironmentValue>  $values  keyed by environment variable name
      *
-     * @throws PterodactylException
+     * @throws AegisOneException
      */
     public function writeToEnvironment(array $values = []): void
     {
         $path = base_path('.env');
-        throw_unless(file_exists($path), PterodactylException::class, 'Cannot locate .env file, was this software installed correctly?');
+        throw_unless(file_exists($path), AegisOneException::class, 'Cannot locate .env file, was this software installed correctly?');
 
         $saveContents = file_get_contents($path);
-        throw_if($saveContents === false, PterodactylException::class, 'Unable to read the contents of the .env file.');
+        throw_if($saveContents === false, AegisOneException::class, 'Unable to read the contents of the .env file.');
 
         collect($values)->each(function ($value, $key) use (&$saveContents): void {
             $key = mb_strtoupper($key);

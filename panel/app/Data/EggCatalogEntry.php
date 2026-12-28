@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Data;
+namespace AegisOne\Data;
 
 use GuzzleHttp\Psr7\Uri;
 use InvalidArgumentException;
@@ -25,10 +25,10 @@ final readonly class EggCatalogEntry
         try {
             $data = json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
         } catch (JsonException $jsonException) {
-            throw new HttpException(502, 'Pterodactyl returned an invalid egg catalog. Please try again later.', $jsonException);
+            throw new HttpException(502, 'AegisOne returned an invalid egg catalog. Please try again later.', $jsonException);
         }
 
-        throw_unless(is_array($data) && array_is_list($data), HttpException::class, 502, 'Pterodactyl returned an invalid egg catalog. Please try again later.');
+        throw_unless(is_array($data) && array_is_list($data), HttpException::class, 502, 'AegisOne returned an invalid egg catalog. Please try again later.');
 
         $entries = [];
         foreach ($data as $value) {
@@ -38,7 +38,7 @@ final readonly class EggCatalogEntry
             }
         }
 
-        throw_if($data !== [] && $entries === [], HttpException::class, 502, 'Pterodactyl returned an invalid egg catalog. Please try again later.');
+        throw_if($data !== [] && $entries === [], HttpException::class, 502, 'AegisOne returned an invalid egg catalog. Please try again later.');
 
         return $entries;
     }
@@ -68,8 +68,8 @@ final readonly class EggCatalogEntry
         }
 
         throw_if($uri->getScheme() !== 'https' || $uri->getHost() !== 'raw.githubusercontent.com'
-            || ! str_starts_with($uri->getPath(), '/pterodactyl/') || $uri->getUserInfo() !== ''
-            || $uri->getPort() !== null || $uri->getQuery() !== '' || $uri->getFragment() !== '', HttpException::class, 502, 'The catalog egg does not have an official Pterodactyl download URL.');
+            || ! str_starts_with($uri->getPath(), '/aegisone/') || $uri->getUserInfo() !== ''
+            || $uri->getPort() !== null || $uri->getQuery() !== '' || $uri->getFragment() !== '', HttpException::class, 502, 'The catalog egg does not have an official AegisOne download URL.');
 
         return $uri->__toString();
     }
@@ -82,7 +82,7 @@ final readonly class EggCatalogEntry
             'name' => $this->name,
             'description' => $this->description,
             'category' => $this->category,
-            'source_url' => 'https://eggs.pterodactyl.io/egg/'.rawurlencode($this->id),
+            'source_url' => 'https://eggs.aegisone.io/egg/'.rawurlencode($this->id),
         ];
     }
 }

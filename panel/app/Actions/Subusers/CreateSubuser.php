@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Subusers;
+namespace AegisOne\Actions\Subusers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Subusers\CreatesSubusers;
-use Pterodactyl\Contracts\Users\CreatesUsers;
-use Pterodactyl\Exceptions\Service\Subuser\ServerSubuserExistsException;
-use Pterodactyl\Exceptions\Service\Subuser\UserIsServerOwnerException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Rules\UserEmail;
-use Pterodactyl\Services\Servers\SubuserPermissionCatalog;
+use AegisOne\Contracts\Subusers\CreatesSubusers;
+use AegisOne\Contracts\Users\CreatesUsers;
+use AegisOne\Exceptions\Service\Subuser\ServerSubuserExistsException;
+use AegisOne\Exceptions\Service\Subuser\UserIsServerOwnerException;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Server;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
+use AegisOne\Rules\UserEmail;
+use AegisOne\Services\Servers\SubuserPermissionCatalog;
 
 final readonly class CreateSubuser implements CreatesSubusers
 {

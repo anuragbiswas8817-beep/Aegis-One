@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Databases;
+namespace AegisOne\Actions\Databases;
 
-use Pterodactyl\Contracts\Databases\DeletesDatabases;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
+use AegisOne\Contracts\Databases\DeletesDatabases;
+use AegisOne\Extensions\DynamicDatabaseConnection;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\Database;
+use AegisOne\Services\Databases\DatabaseHostGateway;
 
 final readonly class DeleteDatabase implements DeletesDatabases
 {

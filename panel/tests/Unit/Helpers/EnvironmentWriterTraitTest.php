@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Helpers\EnvironmentWriterTraitTest;
+namespace AegisOne\Tests\Pest\Unit\Helpers\EnvironmentWriterTraitTest;
 
-use Pterodactyl\Tests\TestCase;
-use Pterodactyl\Traits\Commands\EnvironmentWriterTrait;
+use AegisOne\Tests\TestCase;
+use AegisOne\Traits\Commands\EnvironmentWriterTrait;
 
 uses(TestCase::class);
 dataset('variableDataProvider', function () {

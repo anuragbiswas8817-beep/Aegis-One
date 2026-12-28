@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Remote\SftpAuthenticationControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Remote\SftpAuthenticationControllerTest;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use phpseclib3\Crypt\EC;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Models\UserSSHKey;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\ActivityLog;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
+use AegisOne\Models\UserSSHKey;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 /**
@@ -207,7 +207,7 @@ function getUsername(bool $long = false): string
 {
     return (function () use ($long) {
         return $this->user->username.'.'.($long ? $this->server->uuid : $this->server->uuidShort);
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 /**
  * Sets the authorization header for the rest of the test.
@@ -217,7 +217,7 @@ function setAuthorization(?Node $node = null): void
     (function () use ($node) {
         $node = $node ?? $this->server->node;
         $this->withHeader('Authorization', 'Bearer '.$node->daemon_token_id.'.'.decrypt($node->daemon_token));
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 /**
  * Failed SFTP password login activity logged against a user.

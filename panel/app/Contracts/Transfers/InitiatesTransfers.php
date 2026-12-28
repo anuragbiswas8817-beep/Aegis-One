@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Transfers;
+namespace AegisOne\Contracts\Transfers;
 
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerTransfer;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Models\ServerTransfer;
 use Throwable;
 
 interface InitiatesTransfers

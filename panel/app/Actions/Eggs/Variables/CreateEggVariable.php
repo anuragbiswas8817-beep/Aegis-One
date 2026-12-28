@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs\Variables;
+namespace AegisOne\Actions\Eggs\Variables;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Eggs\CreatesEggVariables;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Rules\UnreservedEnvironmentVariable;
-use Pterodactyl\Rules\ValidRuleSet;
+use AegisOne\Contracts\Eggs\CreatesEggVariables;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
+use AegisOne\Rules\UnreservedEnvironmentVariable;
+use AegisOne\Rules\ValidRuleSet;
 
 final class CreateEggVariable implements CreatesEggVariables
 {

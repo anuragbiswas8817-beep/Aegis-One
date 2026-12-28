@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionSettingsDefinitionTest;
+namespace AegisOne\Tests\Pest\Unit\Services\Extensions\ExtensionSettingsDefinitionTest;
 
 use InvalidArgumentException;
-use Pterodactyl\Rules\ValidExtensionSettingType;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Rules\ValidExtensionSettingType;
+use AegisOne\Services\Extensions\ExtensionSettingDefinition;
+use AegisOne\Services\Extensions\ExtensionSettings;
+use AegisOne\Services\Extensions\ExtensionSettingsDefinition;
+use AegisOne\Tests\TestCase;
 use UnexpectedValueException;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(TestCase::class);
 test('schema describes fields with current public values', function (): void {
@@ -91,7 +91,7 @@ function settings(array $initial = []): ExtensionSettings
         {
             $this->values = array_replace($this->values, $values);
         }
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 function definition(array $initial = []): ExtensionSettingsDefinition

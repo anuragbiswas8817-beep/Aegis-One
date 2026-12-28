@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Eggs;
+namespace AegisOne\Http\Requests\Api\Admin\Eggs;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Egg;
+use AegisOne\Enum\Permissions;
+use AegisOne\Models\Egg;
 
 class UpdateEggRequest extends StoreEggRequest
 {

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Users\CompleteLoginTest;
+namespace AegisOne\Tests\Pest\Integration\Services\Users\CompleteLoginTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
-use Pterodactyl\Contracts\Users\CompletesLogins;
-use Pterodactyl\Data\LoginCheckpoint;
-use Pterodactyl\Events\ActivityLogged;
-use Pterodactyl\Events\Auth\DirectLogin;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Users\CompletesLogins;
+use AegisOne\Data\LoginCheckpoint;
+use AegisOne\Events\ActivityLogged;
+use AegisOne\Events\Auth\DirectLogin;
+use AegisOne\Models\User;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 beforeEach(function () {

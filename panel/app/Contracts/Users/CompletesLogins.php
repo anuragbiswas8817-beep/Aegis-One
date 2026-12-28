@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Users;
+namespace AegisOne\Contracts\Users;
 
-use Pterodactyl\Data\LoginCheckpoint;
-use Pterodactyl\Data\LoginResult;
-use Pterodactyl\Models\User;
+use AegisOne\Data\LoginCheckpoint;
+use AegisOne\Data\LoginResult;
+use AegisOne\Models\User;
 
 /**
  * The single place that turns "this user has been authenticated" into a panel

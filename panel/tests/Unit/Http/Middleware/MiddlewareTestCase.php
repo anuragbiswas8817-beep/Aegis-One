@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Unit\Http\Middleware;
+namespace AegisOne\Tests\Unit\Http\Middleware;
 
-use Pterodactyl\Tests\Assertions\MiddlewareAttributeAssertionsTrait;
-use Pterodactyl\Tests\TestCase;
-use Pterodactyl\Tests\Traits\Http\MocksMiddlewareClosure;
-use Pterodactyl\Tests\Traits\Http\RequestMockHelpers;
+use AegisOne\Tests\Assertions\MiddlewareAttributeAssertionsTrait;
+use AegisOne\Tests\TestCase;
+use AegisOne\Tests\Traits\Http\MocksMiddlewareClosure;
+use AegisOne\Tests\Traits\Http\RequestMockHelpers;
 
 abstract class MiddlewareTestCase extends TestCase
 {

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Mounts;
+namespace AegisOne\Http\Requests\Api\Admin\Mounts;
 
 use Closure;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Actions\Mounts\AttachNodesToMount;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Validation\Concerns\ValidatesArrayExistence;
+use AegisOne\Actions\Mounts\AttachNodesToMount;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\Admin\AdminApiRequest;
+use AegisOne\Models\Node;
+use AegisOne\Validation\Concerns\ValidatesArrayExistence;
 
 class AttachNodesRequest extends AdminApiRequest
 {

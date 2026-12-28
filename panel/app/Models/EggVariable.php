@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace AegisOne\Models;
 
 use Database\Factories\EggVariableFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;

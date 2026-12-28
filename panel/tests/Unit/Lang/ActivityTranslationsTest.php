@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Lang\ActivityTranslationsTest;
+namespace AegisOne\Tests\Pest\Unit\Lang\ActivityTranslationsTest;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Lang;
 use PhpToken;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Tests\TestCase;
 use Symfony\Component\Finder\SplFileInfo;
 
 uses(TestCase::class);

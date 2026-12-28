@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Servers;
+namespace AegisOne\Http\Requests\Api\Application\Servers;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Actions\Servers\CreateServer;
-use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
-use Pterodactyl\Http\Requests\Concerns\FiltersDeployTags;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Models\Objects\DeploymentObject;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use AegisOne\Actions\Servers\CreateServer;
+use AegisOne\Http\Requests\Api\Application\ApplicationApiRequest;
+use AegisOne\Http\Requests\Concerns\FiltersDeployTags;
+use AegisOne\Http\Requests\Concerns\ValidatesExtensionFields;
+use AegisOne\Models\Objects\DeploymentObject;
+use AegisOne\Models\Server;
+use AegisOne\Services\Acl\Api\AdminAcl;
 
 class StoreServerRequest extends ApplicationApiRequest
 {

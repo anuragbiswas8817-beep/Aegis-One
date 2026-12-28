@@ -1,4 +1,4 @@
-import { ServerContentBlock, useCurrentServerRequired } from '@pterodactyl/sdk';
+import { ServerContentBlock, useCurrentServerRequired } from '@aegisone/sdk';
 import HelloWorldCard from './HelloWorldCard';
 
 export default function HelloWorldScreen() {

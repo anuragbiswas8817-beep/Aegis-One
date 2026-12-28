@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Daemon;
+namespace AegisOne\Services\Daemon;
 
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
 
 final class DaemonManager
 {

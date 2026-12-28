@@ -7,10 +7,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/pterodactyl/wings/events"
-	"github.com/pterodactyl/wings/system"
+	"github.com/aegisone/wings/events"
+	"github.com/aegisone/wings/system"
 
-	"github.com/pterodactyl/wings/environment"
+	"github.com/aegisone/wings/environment"
 )
 
 type diskSpaceLimiter struct {

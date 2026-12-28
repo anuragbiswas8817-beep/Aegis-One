@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace AegisOne\Actions\Servers;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use LogicException;
-use Pterodactyl\Contracts\Servers\ChangesServerEgg;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerVariable;
+use AegisOne\Contracts\Servers\ChangesServerEgg;
+use AegisOne\Models\Egg;
+use AegisOne\Models\Server;
+use AegisOne\Models\ServerVariable;
 
 final readonly class ChangeServerEgg implements ChangesServerEgg
 {

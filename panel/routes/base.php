@@ -3,11 +3,11 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
-use Pterodactyl\Http\Controllers\Base\ExtensionFileController;
-use Pterodactyl\Http\Controllers\Base\IndexController;
-use Pterodactyl\Http\Controllers\Base\LocaleController;
-use Pterodactyl\Http\Middleware\RequireTwoFactorAuthentication;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
+use AegisOne\Http\Controllers\Base\ExtensionFileController;
+use AegisOne\Http\Controllers\Base\IndexController;
+use AegisOne\Http\Controllers\Base\LocaleController;
+use AegisOne\Http\Middleware\RequireTwoFactorAuthentication;
+use AegisOne\Services\Extensions\ExtensionSettingFiles;
 
 Route::get('/', [IndexController::class, 'index'])->name('index')->fallback();
 Route::get('/account', [IndexController::class, 'index'])

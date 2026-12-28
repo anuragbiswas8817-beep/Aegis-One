@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client;
+namespace AegisOne\Http\Controllers\Api\Client;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -12,17 +12,17 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Users\ReplacesUserAvatars;
-use Pterodactyl\Contracts\Users\UpdatesUserEmails;
-use Pterodactyl\Contracts\Users\UpdatesUserPasswords;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Requests\Api\Client\Account\DeleteAvatarRequest;
-use Pterodactyl\Http\Requests\Api\Client\Account\UpdateAvatarRequest;
-use Pterodactyl\Http\Requests\Api\Client\Account\UpdateEmailRequest;
-use Pterodactyl\Http\Requests\Api\Client\Account\UpdatePasswordRequest;
-use Pterodactyl\Http\Resources\Api\Client\AccountResource;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Users\ReplacesUserAvatars;
+use AegisOne\Contracts\Users\UpdatesUserEmails;
+use AegisOne\Contracts\Users\UpdatesUserPasswords;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Requests\Api\Client\Account\DeleteAvatarRequest;
+use AegisOne\Http\Requests\Api\Client\Account\UpdateAvatarRequest;
+use AegisOne\Http\Requests\Api\Client\Account\UpdateEmailRequest;
+use AegisOne\Http\Requests\Api\Client\Account\UpdatePasswordRequest;
+use AegisOne\Http\Resources\Api\Client\AccountResource;
+use AegisOne\Models\User;
 use Throwable;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]

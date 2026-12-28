@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Account;
+namespace AegisOne\Http\Requests\Api\Client\Account;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Actions\Users\ReplaceUserAvatar;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
+use AegisOne\Actions\Users\ReplaceUserAvatar;
+use AegisOne\Http\Requests\Api\Client\ClientApiRequest;
 use UnexpectedValueException;
 
 class UpdateAvatarRequest extends ClientApiRequest
@@ -16,7 +16,7 @@ class UpdateAvatarRequest extends ClientApiRequest
      */
     public function authorize(): bool
     {
-        return config()->boolean('pterodactyl.client_features.avatars.enabled') && parent::authorize();
+        return config()->boolean('aegisone.client_features.avatars.enabled') && parent::authorize();
     }
 
     /**

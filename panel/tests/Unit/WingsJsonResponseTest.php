@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\WingsJsonResponseTest;
+namespace AegisOne\Tests\Pest\Unit\WingsJsonResponseTest;
 
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\TestCase;
+use AegisOne\Exceptions\Http\Connection\DaemonConnectionException;
+use AegisOne\Facades\Daemon;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Tests\TestCase;
 use Throwable;
 
 uses(TestCase::class);

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Extensions\ServerOperationEventTest;
+namespace AegisOne\Tests\Pest\Integration\Services\Extensions\ServerOperationEventTest;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Events\Server\OperationCompleted;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class);
 

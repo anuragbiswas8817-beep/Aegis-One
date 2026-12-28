@@ -2,6 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events;
+namespace AegisOne\Events;
 
 abstract class Event {}

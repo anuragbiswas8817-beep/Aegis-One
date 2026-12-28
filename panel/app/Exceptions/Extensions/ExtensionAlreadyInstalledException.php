@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Extensions;
+namespace AegisOne\Exceptions\Extensions;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Pterodactyl\Exceptions\ApiErrorResponse;
+use AegisOne\Exceptions\ApiErrorResponse;
 
 /**
  * A package would replace an installed extension with the same id, and the caller did not

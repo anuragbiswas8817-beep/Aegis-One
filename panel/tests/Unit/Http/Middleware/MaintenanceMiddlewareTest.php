@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\Middleware\MaintenanceMiddlewareTest;
+namespace AegisOne\Tests\Pest\Unit\Http\Middleware\MaintenanceMiddlewareTest;
 
 use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Http\Response;
 use InvalidArgumentException;
-use Pterodactyl\Http\Middleware\MaintenanceMiddleware;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Support\Fakes\FakeResponseFactory;
+use AegisOne\Http\Middleware\MaintenanceMiddleware;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
+use AegisOne\Tests\Support\Fakes\FakeResponseFactory;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
-uses(\Pterodactyl\Tests\Unit\Http\Middleware\MiddlewareTestCase::class);
+uses(\AegisOne\Tests\Unit\Http\Middleware\MiddlewareTestCase::class);
 beforeEach(function () {
     $this->factory = new FakeResponseFactory();
     $this->app->instance(ResponseFactory::class, $this->factory);
@@ -57,5 +57,5 @@ function getMiddleware(): MaintenanceMiddleware
 {
     return (function () {
         return new MaintenanceMiddleware();
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }

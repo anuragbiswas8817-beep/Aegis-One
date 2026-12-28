@@ -110,7 +110,7 @@ describe('layout.app', () => {
     it('shows the theme logo in place of the panel name', async () => {
         await renderLayout('layout.app', { fixtures: { 'layout.app': 'logo' } });
 
-        expect(await screen.findByRole('img', { name: 'Pterodactyl' })).toHaveAttribute(
+        expect(await screen.findByRole('img', { name: 'AegisOne' })).toHaveAttribute(
             'src',
             '/favicons/android-chrome-192x192.png'
         );
@@ -145,7 +145,7 @@ describe('layout.app', () => {
 
         expect(document.documentElement).toHaveClass('light');
         expect(document.documentElement).not.toHaveClass('dark');
-        expect(document.cookie).toContain('pterodactyl_scheme=light');
+        expect(document.cookie).toContain('aegisone_scheme=light');
     });
 });
 

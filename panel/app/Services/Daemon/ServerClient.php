@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Daemon;
+namespace AegisOne\Services\Daemon;
 
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Arr;
 use Lcobucci\JWT\UnencryptedToken;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Node;
+use AegisOne\Models\Server;
 
 final readonly class ServerClient
 {

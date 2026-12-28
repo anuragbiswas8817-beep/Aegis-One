@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Eggs\EggCatalogControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Eggs\EggCatalogControllerTest;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Contracts\Eggs\ExportsEggs;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Services\Eggs\EggCatalogService;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Contracts\Eggs\ExportsEggs;
+use AegisOne\Models\Egg;
+use AegisOne\Services\Eggs\EggCatalogService;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 
@@ -19,7 +19,7 @@ beforeEach(function (): void {
 });
 
 /** @return array{id: string, name: string, description: string, category: string, downloadUrl: string} */
-function catalogEntry(string $url = 'https://raw.githubusercontent.com/pterodactyl/game-eggs/main/paper.json'): array
+function catalogEntry(string $url = 'https://raw.githubusercontent.com/aegisone/game-eggs/main/paper.json'): array
 {
     return [
         'id' => 'games-paper',
@@ -41,7 +41,7 @@ test('lists the official catalog and caches it until refreshed', function (): vo
             'name' => 'Paper',
             'description' => 'A Minecraft server',
             'category' => 'games',
-            'source_url' => 'https://eggs.pterodactyl.io/egg/games-paper',
+            'source_url' => 'https://eggs.aegisone.io/egg/games-paper',
         ]],
     ]);
     $this->getJson(route('api.admin.eggs.catalog'))->assertOk()->assertJsonCount(1, 'data');
@@ -90,21 +90,21 @@ test('rejects non official catalog downloads with 502', function (string $url): 
 
     $this->postJson(route('api.admin.eggs.catalog.import'), ['catalog_id' => 'games-paper'])
         ->assertStatus(502)
-        ->assertJsonPath('errors.0.detail', 'The catalog egg does not have an official Pterodactyl download URL.');
+        ->assertJsonPath('errors.0.detail', 'The catalog egg does not have an official AegisOne download URL.');
 
     Http::assertSentCount(1);
 })->with([
     'private host' => 'http://127.0.0.1/egg.json',
     'another catalog' => 'https://example.com/egg.json',
     'another GitHub owner' => 'https://raw.githubusercontent.com/other/eggs/main/egg.json',
-    'credentials' => 'https://user:password@raw.githubusercontent.com/pterodactyl/game-eggs/main/egg.json',
+    'credentials' => 'https://user:password@raw.githubusercontent.com/aegisone/game-eggs/main/egg.json',
 ]);
 
 test('encodes spaces in official download paths', function (): void {
     $source = Egg::query()->where('name', 'Bungeecord')->firstOrFail();
     Http::fake([
-        EggCatalogService::INDEX_URL => Http::response([catalogEntry('https://raw.githubusercontent.com/pterodactyl/game-eggs/main/My Game/egg.json')]),
-        'https://raw.githubusercontent.com/pterodactyl/game-eggs/main/My%20Game/egg.json' => Http::response(app(ExportsEggs::class)->export($source)),
+        EggCatalogService::INDEX_URL => Http::response([catalogEntry('https://raw.githubusercontent.com/aegisone/game-eggs/main/My Game/egg.json')]),
+        'https://raw.githubusercontent.com/aegisone/game-eggs/main/My%20Game/egg.json' => Http::response(app(ExportsEggs::class)->export($source)),
     ]);
 
     $this->postJson(route('api.admin.eggs.catalog.import'), ['catalog_id' => 'games-paper'])->assertCreated();
@@ -116,7 +116,7 @@ test('reports a catalog connection failure with 502 and permits retry', function
     Http::fake([EggCatalogService::INDEX_URL => Http::sequence()->pushFailedConnection()->push([catalogEntry()])]);
 
     $this->getJson(route('api.admin.eggs.catalog'))->assertStatus(502)
-        ->assertJsonPath('errors.0.detail', 'Could not reach the Pterodactyl egg catalog. Please try again.');
+        ->assertJsonPath('errors.0.detail', 'Could not reach the AegisOne egg catalog. Please try again.');
 
     $this->getJson(route('api.admin.eggs.catalog'))->assertOk()->assertJsonCount(1, 'data');
     Http::assertSentCount(2);

@@ -3,6 +3,7 @@ package router
 import (
 	"context"
 	"fmt"
+	"io"
 	"log/slog"
 	"net"
 	"net/http"
@@ -12,14 +13,15 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/stretchr/testify/require"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/events"
-	"github.com/pterodactyl/wings/internal/models"
-	"github.com/pterodactyl/wings/remote"
-	wserver "github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/environment"
+	"github.com/aegisone/wings/events"
+	"github.com/aegisone/wings/internal/models"
+	"github.com/aegisone/wings/remote"
+	wserver "github.com/aegisone/wings/server"
+	"github.com/aegisone/wings/server/filesystem"
 )
 
 func init() {
@@ -352,4 +354,28 @@ func setBackupRestoreAllowlist(t *testing.T, entries []string) {
 	next := *previous
 	next.System.Backups.RestoreHostAllowlist = entries
 	config.Set(&next)
+}
+
+func TestBackupRestoreHTTPClientTimesOutStalledBody(t *testing.T) {
+	setBackupRestoreAllowlist(t, []string{"127.0.0.1"})
+
+	release := make(chan struct{})
+	remote := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/x-gzip")
+		w.WriteHeader(http.StatusOK)
+		w.(http.Flusher).Flush()
+		<-release
+	}))
+	defer remote.Close()
+	defer close(release)
+
+	client := backupRestoreHttpClientWithTimeout(100 * time.Millisecond)
+	req, err := http.NewRequest(http.MethodGet, remote.URL, nil)
+	require.NoError(t, err)
+	res, err := client.Do(req)
+	require.NoError(t, err)
+	defer res.Body.Close()
+
+	_, err = io.Copy(io.Discard, res.Body)
+	require.Error(t, err, "a stalled response body must be bounded by the client timeout")
 }

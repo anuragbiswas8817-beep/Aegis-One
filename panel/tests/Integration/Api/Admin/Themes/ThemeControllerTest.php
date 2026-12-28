@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Themes\ThemeControllerTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Admin\Themes\ThemeControllerTest;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\ExtensionSetting;
-use Pterodactyl\Models\Setting;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Themes\ThemeRepository;
-use Pterodactyl\Services\Themes\ThemeResolver;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use AegisOne\Models\Extension;
+use AegisOne\Models\ExtensionSetting;
+use AegisOne\Models\Setting;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Themes\ThemeRepository;
+use AegisOne\Services\Themes\ThemeResolver;
+use AegisOne\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 
@@ -57,7 +57,7 @@ function writeTheme(string $id, array $settings = [], bool $enabled = true): voi
         ]), JSON_THROW_ON_ERROR));
         Extension::query()->create(['identifier' => $id, 'version' => '1.0.0', 'enabled' => $enabled]);
         $this->app->make(ExtensionRepository::class)->flushDiscovery();
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
 }
 
 /** @return array<string, array<string, mixed>> setting attributes keyed by setting name */
@@ -87,6 +87,32 @@ test('lists the built-in theme and every installed theme', function (): void {
     expect($themes['classic'])->toMatchArray(['builtin' => true, 'active' => true, 'enabled' => true, 'extends' => null, 'problem' => null, 'settings_count' => 0]);
     expect($themes['aurora'])->toMatchArray(['builtin' => false, 'active' => false, 'extends' => 'classic', 'settings_count' => 6, 'problem' => null]);
     expect($themes['nebula'])->toMatchArray(['enabled' => false, 'problem' => 'Theme "nebula" is not enabled or failed to load.']);
+});
+
+test('lists a bundled theme as built in and enabled without an extension record', function (): void {
+    $directory = $this->baseDirectory.'/bundled/test-theme';
+    File::ensureDirectoryExists($directory);
+    File::put($directory.'/extension.json', json_encode([
+        'id' => 'test-theme', 'type' => 'theme', 'name' => 'Test Theme', 'version' => '1.0.0',
+        'ui' => ['entry' => 'dist/client.js'],
+        'theme' => [
+            'stylesheet' => 'dist/theme.css',
+            'settings' => ['accent' => ['type' => 'color', 'label' => 'Accent', 'default' => '#4a35cf', 'token' => '--primary']],
+        ],
+    ]));
+    File::ensureDirectoryExists($this->baseDirectory.'/assets/test-theme');
+    File::put($this->baseDirectory.'/assets/test-theme/client.js', 'export default {};');
+    File::put($this->baseDirectory.'/assets/test-theme/theme.css', ':root{}');
+    config(['extensions.bundled' => [$directory]]);
+    app(ExtensionRepository::class)->flushDiscovery();
+
+    $response = $this->getJson(route('api.admin.themes'))->assertOk();
+    $themes = array_column(array_column($response->json('data'), 'attributes'), null, 'id');
+
+    expect($themes['test-theme'])->toMatchArray([
+        'builtin' => true, 'enabled' => true, 'active' => false, 'problem' => null, 'settings_count' => 1,
+    ]);
+    $this->assertDatabaseMissing('extensions', ['identifier' => 'test-theme']);
 });
 
 test('activates a usable theme, and classic to reset', function (): void {

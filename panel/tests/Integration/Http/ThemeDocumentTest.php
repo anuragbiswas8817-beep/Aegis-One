@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\ThemeDocumentTest;
+namespace AegisOne\Tests\Pest\Integration\Http\ThemeDocumentTest;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Testing\TestResponse;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Themes\ThemeRepository;
-use Pterodactyl\Services\Themes\ThemeResolver;
-use Pterodactyl\Tests\Integration\Http\HttpTestCase;
+use AegisOne\Models\Extension;
+use AegisOne\Models\User;
+use AegisOne\Services\Extensions\ExtensionRepository;
+use AegisOne\Services\Themes\ThemeRepository;
+use AegisOne\Services\Themes\ThemeResolver;
+use AegisOne\Tests\Integration\Http\HttpTestCase;
 
-use function pterodactylTestCase;
+use function aegisoneTestCase;
 
 uses(HttpTestCase::class);
 
@@ -51,7 +51,28 @@ function installTheme(string $id, array $theme = []): void
         File::put($directory.'/dist/theme.css', ':root{}');
         Extension::query()->create(['identifier' => $id, 'version' => '1.0.0', 'enabled' => true]);
         $this->app->make(ExtensionRepository::class)->flushDiscovery();
-    })->call(pterodactylTestCase());
+    })->call(aegisoneTestCase());
+}
+
+function bundledTheme(bool $published = true): void
+{
+    (function () use ($published): void {
+        $directory = $this->baseDirectory.'/bundled/test-theme';
+        File::ensureDirectoryExists($directory);
+        File::put($directory.'/extension.json', json_encode([
+            'id' => 'test-theme', 'type' => 'theme', 'name' => 'Test Theme', 'version' => '1.0.0',
+            'ui' => ['entry' => 'dist/client.js'],
+            'theme' => ['stylesheet' => 'dist/theme.css', 'schemes' => ['dark', 'light']],
+        ]));
+        if ($published) {
+            File::ensureDirectoryExists($this->baseDirectory.'/assets/test-theme');
+            File::put($this->baseDirectory.'/assets/test-theme/client.js', 'export default {};');
+            File::put($this->baseDirectory.'/assets/test-theme/theme.css', ':root{}');
+        }
+        config(['extensions.bundled' => [$directory]]);
+        $this->app->make(ExtensionRepository::class)->flushDiscovery();
+        $this->app->make(ThemeRepository::class)->setActive('test-theme');
+    })->call(aegisoneTestCase());
 }
 
 function aurora(): void
@@ -119,6 +140,26 @@ test('the active theme renders its settings, stylesheet and entry before any scr
         'chain' => [['id' => 'aurora', 'version' => '1.0.0', 'entry' => '/assets/extensions/aurora/client.js?v=100', 'development' => null]],
         'settings' => ['accent' => '#112233', 'radius' => 0.75, 'navigation' => 'top', 'compact' => true, 'tagline' => null],
     ]);
+});
+
+test('a bundled theme uses its published frontend files', function (): void {
+    bundledTheme();
+
+    $response = $this->get('/auth/login')->assertOk()
+        ->assertSee('data-theme="test-theme"', false)
+        ->assertSee('href="/assets/extensions/test-theme/theme.css?v=100"', false);
+
+    expect(themePayload($response)['chain'])->toBe([[
+        'id' => 'test-theme', 'version' => '1.0.0', 'entry' => '/assets/extensions/test-theme/client.js?v=100', 'development' => null,
+    ]]);
+});
+
+test('a bundled theme without its frontend build safely renders classic', function (): void {
+    bundledTheme(published: false);
+
+    $this->get('/auth/login')->assertOk()
+        ->assertSee('data-theme="classic"', false)
+        ->assertSee('stylesheet.test.css', false);
 });
 
 test('setting values cannot leave their declaration or the style element', function (string $hostile): void {

@@ -23,6 +23,7 @@ import { Dialog } from '@/components/elements/dialog';
 import { ServerError } from '@/components/elements/ScreenBlock';
 import { cn } from '@/lib/cn';
 import ThemeSettingsDialog from './ThemeSettingsDialog';
+import { InstallExtensionButton } from '@/components/admin/extensions/InstallExtensionDialog';
 
 const actionClass = 'h-8 px-2.5 text-sm';
 
@@ -149,6 +150,7 @@ function ThemeToolbar({ meta }: { meta?: AdminThemesMeta }) {
     return (
         <ListToolbar>
             <div className='flex flex-wrap items-center gap-2'>
+                <InstallExtensionButton kind='theme' />
                 {meta?.preview && (
                     <NewButton
                         icon={EyeOff}

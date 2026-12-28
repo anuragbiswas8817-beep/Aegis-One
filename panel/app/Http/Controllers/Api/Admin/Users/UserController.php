@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Users;
+namespace AegisOne\Http\Controllers\Api\Admin\Users;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -13,26 +13,26 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Users\CreatesUsers;
-use Pterodactyl\Contracts\Users\DeletesUsers;
-use Pterodactyl\Contracts\Users\ReplacesUserAvatars;
-use Pterodactyl\Contracts\Users\UpdatesUsers;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Scribe\Attributes\ExtensionFieldsParam;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Users\DeleteAvatarRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Users\DeleteUserRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Users\GetUserRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Users\GetUsersRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Users\StoreUserRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Users\UpdateAvatarRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Users\UpdateUserRequest;
-use Pterodactyl\Http\Resources\Api\Admin\UserResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
+use AegisOne\Contracts\Users\CreatesUsers;
+use AegisOne\Contracts\Users\DeletesUsers;
+use AegisOne\Contracts\Users\ReplacesUserAvatars;
+use AegisOne\Contracts\Users\UpdatesUsers;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Extensions\Scribe\Attributes\ExtensionFieldsParam;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Users\DeleteAvatarRequest;
+use AegisOne\Http\Requests\Api\Admin\Users\DeleteUserRequest;
+use AegisOne\Http\Requests\Api\Admin\Users\GetUserRequest;
+use AegisOne\Http\Requests\Api\Admin\Users\GetUsersRequest;
+use AegisOne\Http\Requests\Api\Admin\Users\StoreUserRequest;
+use AegisOne\Http\Requests\Api\Admin\Users\UpdateAvatarRequest;
+use AegisOne\Http\Requests\Api\Admin\Users\UpdateUserRequest;
+use AegisOne\Http\Resources\Api\Admin\UserResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Models\Subuser;
+use AegisOne\Models\User;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 

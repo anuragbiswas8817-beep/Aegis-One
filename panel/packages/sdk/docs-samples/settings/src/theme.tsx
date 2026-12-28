@@ -1,4 +1,4 @@
-import { defineTheme } from '@pterodactyl/sdk/theme';
+import { defineTheme } from '@aegisone/sdk/theme';
 import AuthLayout from './AuthLayout';
 
 // The sign-in layout renders before anything else, so it is not lazy.

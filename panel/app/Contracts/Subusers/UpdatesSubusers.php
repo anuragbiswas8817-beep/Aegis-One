@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Subusers;
+namespace AegisOne\Contracts\Subusers;
 
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
+use AegisOne\Models\Server;
+use AegisOne\Models\Subuser;
 use Throwable;
 
 interface UpdatesSubusers

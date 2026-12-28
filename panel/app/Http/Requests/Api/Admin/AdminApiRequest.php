@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin;
+namespace AegisOne\Http\Requests\Api\Admin;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\ApiRequest;
-use Pterodactyl\Models\User;
+use AegisOne\Enum\Permissions;
+use AegisOne\Http\Requests\Api\ApiRequest;
+use AegisOne\Models\User;
 
 /**
  * @method User user($guard = null)

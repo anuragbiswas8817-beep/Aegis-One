@@ -15,11 +15,11 @@ import (
 	"errors"
 	"golang.org/x/sync/errgroup"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/environment/docker"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/aegisone/wings/config"
+	"github.com/aegisone/wings/environment"
+	"github.com/aegisone/wings/environment/docker"
+	"github.com/aegisone/wings/remote"
+	"github.com/aegisone/wings/server/filesystem"
 )
 
 type Manager struct {

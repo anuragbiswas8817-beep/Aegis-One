@@ -56,11 +56,9 @@ export interface AdvancedSettingsValues {
     guzzleConnectTimeout: number;
     allocationsEnabled: boolean;
     allocationsRangeStart:
-        | NonNullable<AdminAdvancedSettingsBody['pterodactyl:client_features:allocations:range_start']>
+        | NonNullable<AdminAdvancedSettingsBody['aegisone:client_features:allocations:range_start']>
         | '';
-    allocationsRangeEnd:
-        | NonNullable<AdminAdvancedSettingsBody['pterodactyl:client_features:allocations:range_end']>
-        | '';
+    allocationsRangeEnd: NonNullable<AdminAdvancedSettingsBody['aegisone:client_features:allocations:range_end']> | '';
 }
 
 const adminMailSettingsBody = (values: MailSettingsValues): AdminMailSettingsBody => ({
@@ -99,12 +97,12 @@ export const updateAdminAdvancedSettingsInput = (
         'recaptcha:enabled': values.recaptchaEnabled ? 'true' : 'false',
         'recaptcha:secret_key': values.recaptchaSecretKey === '' ? null : values.recaptchaSecretKey,
         'recaptcha:website_key': values.recaptchaWebsiteKey,
-        'pterodactyl:guzzle:timeout': values.guzzleTimeout,
-        'pterodactyl:guzzle:connect_timeout': values.guzzleConnectTimeout,
-        'pterodactyl:client_features:allocations:enabled': values.allocationsEnabled ? 'true' : 'false',
-        'pterodactyl:client_features:allocations:range_start':
+        'aegisone:guzzle:timeout': values.guzzleTimeout,
+        'aegisone:guzzle:connect_timeout': values.guzzleConnectTimeout,
+        'aegisone:client_features:allocations:enabled': values.allocationsEnabled ? 'true' : 'false',
+        'aegisone:client_features:allocations:range_start':
             values.allocationsRangeStart === '' ? null : values.allocationsRangeStart,
-        'pterodactyl:client_features:allocations:range_end':
+        'aegisone:client_features:allocations:range_end':
             values.allocationsRangeEnd === '' ? null : values.allocationsRangeEnd,
     },
 });

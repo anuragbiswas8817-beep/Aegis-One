@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Eggs;
+namespace AegisOne\Contracts\Eggs;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Exceptions\Service\InvalidFileUploadException;
-use Pterodactyl\Models\Egg;
+use AegisOne\Exceptions\Service\InvalidFileUploadException;
+use AegisOne\Models\Egg;
 use Throwable;
 
 interface UpdatesEggsFromImports

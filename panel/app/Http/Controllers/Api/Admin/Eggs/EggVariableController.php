@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Eggs;
+namespace AegisOne\Http\Controllers\Api\Admin\Eggs;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
@@ -12,20 +12,20 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Eggs\CreatesEggVariables;
-use Pterodactyl\Contracts\Eggs\DeletesEggVariables;
-use Pterodactyl\Contracts\Eggs\UpdatesEggVariables;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\Variables\DeleteVariableRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\Variables\GetVariablesRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\Variables\StoreVariableRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\Variables\UpdateVariableRequest;
-use Pterodactyl\Http\Resources\Api\Admin\EggVariableResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
+use AegisOne\Contracts\Eggs\CreatesEggVariables;
+use AegisOne\Contracts\Eggs\DeletesEggVariables;
+use AegisOne\Contracts\Eggs\UpdatesEggVariables;
+use AegisOne\Extensions\Scribe\Attributes\ResponseFromResource;
+use AegisOne\Facades\Activity;
+use AegisOne\Http\Controllers\Api\Admin\AdminApiController;
+use AegisOne\Http\Requests\Api\Admin\Eggs\Variables\DeleteVariableRequest;
+use AegisOne\Http\Requests\Api\Admin\Eggs\Variables\GetVariablesRequest;
+use AegisOne\Http\Requests\Api\Admin\Eggs\Variables\StoreVariableRequest;
+use AegisOne\Http\Requests\Api\Admin\Eggs\Variables\UpdateVariableRequest;
+use AegisOne\Http\Resources\Api\Admin\EggVariableResource;
+use AegisOne\Http\Resources\Api\ApiResourceCollection;
+use AegisOne\Models\Egg;
+use AegisOne\Models\EggVariable;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Egg Variables', 'Create and manage startup variables for an egg.')]

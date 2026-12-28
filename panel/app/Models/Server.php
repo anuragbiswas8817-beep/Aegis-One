@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace AegisOne\Models;
 
 use Database\Factories\ServerFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
@@ -19,9 +19,9 @@ use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Notifications\Notifiable;
-use Pterodactyl\Contracts\Models\Identifiable;
-use Pterodactyl\Exceptions\Http\Server\ServerStateConflictException;
-use Pterodactyl\Models\Traits\HasRealtimeIdentifier;
+use AegisOne\Contracts\Models\Identifiable;
+use AegisOne\Exceptions\Http\Server\ServerStateConflictException;
+use AegisOne\Models\Traits\HasRealtimeIdentifier;
 use UnexpectedValueException;
 
 /**
@@ -226,7 +226,7 @@ class Server extends Model implements Identifiable
                 // would actually return all the variables and their values for _all_ servers using that egg,
                 // rather than only the server for this model.
                 //
-                // @see https://github.com/pterodactyl/panel/issues/2250
+                // @see https://github.com/aegisone/panel/issues/2250
                 $join->on('server_variables.variable_id', 'egg_variables.id')
                     ->where('server_variables.server_id', $this->id);
             });

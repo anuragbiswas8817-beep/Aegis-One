@@ -1,4 +1,4 @@
-import type { SdkServer, SlotComponentProps } from '@pterodactyl/sdk';
+import type { SdkServer, SlotComponentProps } from '@aegisone/sdk';
 import HelloWorldCard from './HelloWorldCard';
 
 /** Where a theme places the slot somewhere narrow, it passes `compact` and the greeting shrinks to a line. */

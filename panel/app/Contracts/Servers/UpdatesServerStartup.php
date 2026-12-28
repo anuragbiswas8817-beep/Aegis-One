@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Servers;
+namespace AegisOne\Contracts\Servers;
 
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
 use Throwable;
 
 interface UpdatesServerStartup

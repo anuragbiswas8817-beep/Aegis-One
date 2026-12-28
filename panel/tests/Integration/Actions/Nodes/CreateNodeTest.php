@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Nodes\CreateNodeTest;
+namespace AegisOne\Tests\Pest\Integration\Actions\Nodes\CreateNodeTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Nodes\CreatesNodes;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Contracts\Nodes\CreatesNodes;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 
@@ -73,7 +73,7 @@ test('values are coerced the way laravel validates them', function (int|string $
 test('a node given only the required fields takes the defaults', function (): void {
     $node = $this->app->make(CreatesNodes::class)->create(node(Location::factory()->create(), ['description' => '']));
 
-    expect($node->daemonBase)->toBe('/var/lib/pterodactyl/volumes')
+    expect($node->daemonBase)->toBe('/var/lib/aegisone/volumes')
         ->and($node->upload_size)->toBe(100)
         ->and($node->description)->toBeNull()
         ->and($node->public)->toBeTrue()

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 
 export type DebouncedCallback<TArgs extends unknown[]> = ((...args: TArgs) => void) & {
     cancel: () => void;
@@ -18,33 +18,36 @@ export const useDebouncedCallback = <TArgs extends unknown[]>(
         callbackRef.current = callback;
     }, [callback]);
 
-    const debounced = useMemo(() => {
-        const cancel = () => {
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current);
-                timeoutRef.current = null;
-            }
+    const cancel = useCallback(() => {
+        if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current);
+            timeoutRef.current = null;
+        }
 
-            pendingRef.current = null;
-        };
+        pendingRef.current = null;
+    }, []);
 
-        const flush = () => {
-            const args = pendingRef.current;
+    const flush = useCallback(() => {
+        const args = pendingRef.current;
 
-            cancel();
-            if (args) {
-                callbackRef.current(...args);
-            }
-        };
+        cancel();
+        if (args) {
+            callbackRef.current(...args);
+        }
+    }, [cancel]);
 
-        const call = (...args: TArgs) => {
+    const call = useCallback(
+        (...args: TArgs) => {
             cancel();
             pendingRef.current = args;
             timeoutRef.current = setTimeout(flush, delay);
-        };
+        },
+        [cancel, delay, flush]
+    );
 
-        return Object.assign(call, { cancel, flush });
-    }, [delay]);
+    // These functions only read refs when invoked as event/timer callbacks, never during render.
+    // oxlint-disable-next-line react/refs
+    const debounced = useMemo(() => Object.assign(call, { cancel, flush }), [call, cancel, flush]);
 
     useEffect(() => debounced.flush, [debounced]);
 

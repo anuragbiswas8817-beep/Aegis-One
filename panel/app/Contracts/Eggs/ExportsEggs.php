@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Eggs;
+namespace AegisOne\Contracts\Eggs;
 
 use JsonException;
-use Pterodactyl\Models\Egg;
+use AegisOne\Models\Egg;
 
 interface ExportsEggs
 {

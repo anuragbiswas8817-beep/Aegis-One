@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Databases\DatabaseHostGatewayTest;
+namespace AegisOne\Tests\Pest\Integration\Services\Databases\DatabaseHostGatewayTest;
 
 use Illuminate\Database\Connection;
 use Illuminate\Database\MySqlConnection;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use AegisOne\Services\Databases\DatabaseHostGateway;
+use AegisOne\Tests\Integration\IntegrationTestCase;
 
 // Runs the gateway against the real test database server, the same way it runs against a
 // database host, so that the statements are checked by MariaDB or MySQL.

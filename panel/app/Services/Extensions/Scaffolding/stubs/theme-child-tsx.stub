@@ -1,4 +1,4 @@
-import { defineTheme } from '@pterodactyl/sdk/theme';
+import { defineTheme } from '@aegisone/sdk/theme';
 
 /**
  * {{name}} extends {{parentName}} ("theme.extends" in extension.json): every view and skin it leaves out is

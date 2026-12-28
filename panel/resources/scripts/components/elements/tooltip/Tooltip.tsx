@@ -90,6 +90,8 @@ export default function Tooltip({ children, ...props }: TooltipProps) {
             offset(props.arrow ? 10 : 6),
             flip(),
             shift({ padding: 6 }),
+            // Floating UI reads the arrow element after the reference and floating elements mount.
+            // oxlint-disable-next-line react/refs
             arrow({ element: arrowEl, padding: 6 }),
         ],
         onOpenChange: setOpen,

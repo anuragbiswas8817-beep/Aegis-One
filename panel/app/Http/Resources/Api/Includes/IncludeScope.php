@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Includes;
+namespace AegisOne\Http\Resources\Api\Includes;
 
 /**
  * An include counts as requested only when its full dotted path from the root was requested.

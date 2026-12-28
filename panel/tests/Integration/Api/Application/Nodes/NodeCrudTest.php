@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\Nodes\NodeCrudTest;
+namespace AegisOne\Tests\Pest\Integration\Api\Application\Nodes\NodeCrudTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use AegisOne\Models\Allocation;
+use AegisOne\Models\Location;
+use AegisOne\Models\Node;
+use AegisOne\Services\Acl\Api\AdminAcl;
+use AegisOne\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('node configuration points wings at the configured panel url', function () {
@@ -23,7 +23,7 @@ test('node configuration points wings at the configured panel url', function () 
 });
 test('node can be created', function () {
     $location = Location::factory()->create();
-    $response = $this->postJson('/api/application/nodes', ['name' => 'ApplicationNode', 'description' => 'Created through the application API.', 'location_id' => $location->id, 'public' => true, 'fqdn' => 'localhost', 'scheme' => 'https', 'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 2048, 'memory_overallocate' => 0, 'disk' => 20480, 'disk_overallocate' => 0, 'upload_size' => 100, 'daemon_listen' => 8080, 'daemon_sftp' => 2022, 'daemon_base' => '/var/lib/pterodactyl/volumes']);
+    $response = $this->postJson('/api/application/nodes', ['name' => 'ApplicationNode', 'description' => 'Created through the application API.', 'location_id' => $location->id, 'public' => true, 'fqdn' => 'localhost', 'scheme' => 'https', 'behind_proxy' => false, 'maintenance_mode' => false, 'memory' => 2048, 'memory_overallocate' => 0, 'disk' => 20480, 'disk_overallocate' => 0, 'upload_size' => 100, 'daemon_listen' => 8080, 'daemon_sftp' => 2022, 'daemon_base' => '/var/lib/aegisone/volumes']);
     $response->assertStatus(Response::HTTP_CREATED);
     $response->assertJsonPath('object', 'node');
     $response->assertJsonPath('attributes.name', 'ApplicationNode');

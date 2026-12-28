@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware\Api\Client;
+namespace AegisOne\Http\Middleware\Api\Client;
 
 use Closure;
 use Illuminate\Database\Eloquent\Builder;
@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Routing\Route;
-use Pterodactyl\Models\Server;
+use AegisOne\Models\Server;
 use Symfony\Component\HttpFoundation\Response;
 use UnexpectedValueException;
 

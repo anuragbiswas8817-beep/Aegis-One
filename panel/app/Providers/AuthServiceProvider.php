@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Providers;
+namespace AegisOne\Providers;
 
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Sanctum\Sanctum;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Policies\ServerPolicy;
+use AegisOne\Models\ApiKey;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
+use AegisOne\Policies\ServerPolicy;
 
 class AuthServiceProvider extends ServiceProvider
 {

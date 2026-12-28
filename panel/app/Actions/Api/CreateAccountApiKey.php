@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Api;
+namespace AegisOne\Actions\Api;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Api\CreatesAccountApiKeys;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Laravel\Sanctum\NewAccessToken;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\User;
-use Pterodactyl\Validation\Concerns\ValidatesAllowedIps;
+use AegisOne\Contracts\Api\CreatesAccountApiKeys;
+use AegisOne\Exceptions\DisplayException;
+use AegisOne\Extensions\Laravel\Sanctum\NewAccessToken;
+use AegisOne\Facades\Activity;
+use AegisOne\Models\User;
+use AegisOne\Validation\Concerns\ValidatesAllowedIps;
 
 final readonly class CreateAccountApiKey implements CreatesAccountApiKeys
 {
