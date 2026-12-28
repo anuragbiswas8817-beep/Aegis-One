@@ -12,7 +12,8 @@ return new class extends Migration
     {
         Schema::table('minecraft_tools_operations', function (Blueprint $table): void {
             if (! Schema::hasColumn('minecraft_tools_operations', 'requested_by')) {
-                $table->foreignId('requested_by')->nullable()->constrained('users')->nullOnDelete();
+                $table->unsignedInteger('requested_by')->nullable();
+                $table->foreign('requested_by')->references('id')->on('users')->nullOnDelete();
             }
             if (! Schema::hasColumn('minecraft_tools_operations', 'queue_token')) {
                 $table->string('queue_token', 36)->nullable();
