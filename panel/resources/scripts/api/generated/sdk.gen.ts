@@ -1262,7 +1262,7 @@ export const adminDetachNodeFromMount = <ThrowOnError extends boolean = true>(op
 /**
  * List egg catalog
  *
- * Returns the cached AegisOne egg catalog for searching and filtering. The index is cached for one hour.
+ * Returns the cached Pterodactyl egg catalog for searching and filtering. The index is cached for one hour.
  */
 export const adminListEggCatalog = <ThrowOnError extends boolean = true>(options?: Options<AdminListEggCatalogData, ThrowOnError>): RequestResult<AdminListEggCatalogResponses, AdminListEggCatalogErrors, ThrowOnError> => (options?.client ?? client).get<AdminListEggCatalogResponses, AdminListEggCatalogErrors, ThrowOnError>({
     responseType: 'json',
@@ -1274,7 +1274,7 @@ export const adminListEggCatalog = <ThrowOnError extends boolean = true>(options
 /**
  * Refresh egg catalog
  *
- * Clears the cached AegisOne catalog so the next listing downloads the current index.
+ * Clears the cached Pterodactyl catalog so the next listing downloads the current index.
  */
 export const adminRefreshEggCatalog = <ThrowOnError extends boolean = true>(options?: Options<AdminRefreshEggCatalogData, ThrowOnError>): RequestResult<AdminRefreshEggCatalogResponses, AdminRefreshEggCatalogErrors, ThrowOnError> => (options?.client ?? client).post<AdminRefreshEggCatalogResponses, AdminRefreshEggCatalogErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -1285,7 +1285,7 @@ export const adminRefreshEggCatalog = <ThrowOnError extends boolean = true>(opti
 /**
  * Import catalog egg
  *
- * Downloads the selected entry from the AegisOne catalog and imports its egg definition and variables.
+ * Downloads the selected entry from the Pterodactyl catalog and imports its egg definition and variables.
  */
 export const adminImportCatalogEgg = <ThrowOnError extends boolean = true>(options: Options<AdminImportCatalogEggData, ThrowOnError>): RequestResult<AdminImportCatalogEggResponses, AdminImportCatalogEggErrors, ThrowOnError> => (options.client ?? client).post<AdminImportCatalogEggResponses, AdminImportCatalogEggErrors, ThrowOnError>({
     responseType: 'json',

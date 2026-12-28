@@ -62,14 +62,43 @@ export default function EggCatalogContainer() {
 
     const renderResults = () => {
         if (isPending) {
-            return <Spinner size='large' centered />;
+            return (
+                <div role='status' aria-live='polite'>
+                    <Spinner size='large' centered />
+                    <span className='sr-only'>Loading egg catalog…</span>
+                </div>
+            );
+        }
+
+        if (error && entries.length === 0) {
+            return (
+                <Empty className='border'>
+                    <EmptyHeader>
+                        <EmptyMedia variant='icon'>
+                            <SearchX />
+                        </EmptyMedia>
+                        <EmptyTitle>Catalog unavailable</EmptyTitle>
+                        <EmptyDescription>
+                            The Pterodactyl egg catalog could not be loaded. Try again, or use Refresh Catalog to
+                            request a fresh copy.
+                        </EmptyDescription>
+                    </EmptyHeader>
+                    <EmptyContent>
+                        <NewButton
+                            isSecondary
+                            icon={RefreshCw}
+                            disabled={isFetching}
+                            isLoading={isFetching}
+                            onClick={() => void refetch()}
+                        >
+                            Try again
+                        </NewButton>
+                    </EmptyContent>
+                </Empty>
+            );
         }
 
         if (matches.length === 0) {
-            if (error) {
-                return null;
-            }
-
             if (search || category) {
                 return (
                     <Empty className='border'>
@@ -105,7 +134,7 @@ export default function EggCatalogContainer() {
                         </EmptyMedia>
                         <EmptyTitle>The catalog is empty</EmptyTitle>
                         <EmptyDescription>
-                            Refresh the catalog to download the latest eggs from eggs.aegisone.io.
+                            Refresh the catalog to download the latest eggs from eggs.pterodactyl.io.
                         </EmptyDescription>
                     </EmptyHeader>
                     <EmptyContent>
@@ -178,7 +207,7 @@ export default function EggCatalogContainer() {
         <AdminContentBlock
             title='Admin · Egg Catalog'
             heading='Egg Catalog'
-            description='Find and import server templates from eggs.aegisone.io.'
+            description='Find and import server templates from eggs.pterodactyl.io.'
         >
             <div className='mb-6 flex flex-wrap items-center justify-between gap-3'>
                 <Link
@@ -202,7 +231,10 @@ export default function EggCatalogContainer() {
             {error && (
                 <Alert type='danger' className='mb-6'>
                     <div className='flex flex-wrap items-center justify-between gap-3'>
-                        <span>{httpErrorToHuman(error)}</span>
+                        <span>
+                            {httpErrorToHuman(error)}
+                            {entries.length > 0 ? ' Showing the last loaded catalog.' : ''}
+                        </span>
                         <Button isSecondary size='xsmall' disabled={isFetching} onClick={() => void refetch()}>
                             Retry
                         </Button>
