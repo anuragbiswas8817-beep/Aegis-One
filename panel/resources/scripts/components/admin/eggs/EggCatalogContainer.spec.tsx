@@ -25,7 +25,7 @@ const paper: EggCatalogEntry = {
     name: 'Paper',
     description: 'A Minecraft server',
     category: 'games',
-    source_url: 'https://eggs.aegisone.io/egg/games-paper',
+    source_url: 'https://eggs.pterodactyl.io/egg/games-paper',
 };
 const originalAdapter = http.defaults.adapter;
 const request = vi.fn<(config: InternalAxiosRequestConfig) => Promise<AxiosResponse<unknown>>>();
@@ -145,6 +145,7 @@ describe('egg catalog', () => {
         const { user } = setup();
 
         expect(await screen.findByRole('alert')).toHaveTextContent('Catalog unavailable');
+        expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
         await user.click(screen.getByRole('button', { name: 'Retry' }));
         await screen.findByRole('heading', { name: 'Paper' });
         await user.click(screen.getByRole('button', { name: 'Refresh Catalog' }));

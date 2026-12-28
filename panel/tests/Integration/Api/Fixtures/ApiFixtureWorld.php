@@ -378,7 +378,7 @@ final class ApiFixtureWorld
                 'name' => 'Paper',
                 'description' => 'A Minecraft server',
                 'category' => 'games',
-                'downloadUrl' => 'https://raw.githubusercontent.com/aegisone/game-eggs/main/paper.json',
+                'downloadUrl' => 'https://raw.githubusercontent.com/pterodactyl/game-eggs/main/paper.json',
             ]]);
         }
 
