@@ -1,24 +1,20 @@
 import React, { useState } from 'react';
-import { AlertCircle, FileArchive, RefreshCw, Settings2, Trash2, UploadCloud } from 'lucide-react';
+import { AlertCircle, FileArchive, RefreshCw, Settings2, Trash2 } from 'lucide-react';
 import { getExtensionStates, useExtensionRegistry } from '@/extensions/registry';
 import { cn } from '@/lib/cn';
 import { httpErrorToHuman } from '@/api/http';
 import {
     disableAdminExtensionInput,
     enableAdminExtensionInput,
-    extensionReplacement,
-    installAdminExtensionInput,
     removeAdminExtensionInput,
     updateAdminExtensionSettingsInput,
     type AdminExtension,
-    type AdminExtensionReplacement,
     type AdminExtensionSettingField,
     type AdminExtensionSettingValue,
     useAdminExtensions,
     useAdminExtensionSettings,
     useDisableAdminExtension,
     useEnableAdminExtension,
-    useInstallAdminExtension,
     useRemoveAdminExtension,
     uploadAdminExtensionSettingFileInput,
     clearAdminExtensionSettingFileInput,
@@ -28,10 +24,10 @@ import {
 } from '@/api/admin/extensions/queries';
 import SettingField, { submittedItems, type SettingFileActions } from './SettingField';
 import SettingsSections, { settingsBodyClass } from './SettingsSections';
+import { InstallExtensionButton } from './InstallExtensionDialog';
 import AdminContentBlock from '@/components/admin/AdminContentBlock';
 import Button from '@/components/elements/Button';
 import Icon from '@/components/elements/Icon';
-import Label from '@/components/elements/Label';
 import NamedIcon from '@/components/elements/NamedIcon';
 import ListToolbar from '@/components/elements/ListToolbar';
 import { NewButton } from '@/components/elements/NewButton';
@@ -41,9 +37,7 @@ import { Alert } from '@/components/elements/alert';
 import { Dialog } from '@/components/elements/dialog';
 import { ServerError } from '@/components/elements/ScreenBlock';
 import Tooltip from '@/components/elements/tooltip/Tooltip';
-import Checkbox from '@/components/ui/Checkbox';
 import Switch from '@/components/ui/Switch';
-import { FileInput } from '@/components/form/controls';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 
 type ExtensionState = NonNullable<AdminExtension['state']>;
@@ -143,113 +137,6 @@ function ActionButton({ label, icon, disabled, color = 'grey', isLoading, onClic
         >
             {label}
         </NewButton>
-    );
-}
-
-function ReplacementNotice({ replacement }: { replacement: AdminExtensionReplacement }) {
-    const installed = replacement.installedVersion ? `v${replacement.installedVersion}` : 'a copy';
-
-    return (
-        <Alert type='warning' title='Replace an installed extension?'>
-            This package is <code className='font-mono'>{replacement.id}</code> v{replacement.version}, and {installed}{' '}
-            of <code className='font-mono'>{replacement.id}</code> is already installed. Installing it replaces the
-            installed files.
-            {replacement.enabled &&
-                ' The extension is enabled and stays enabled, so the new version runs its migrations and code right away.'}
-        </Alert>
-    );
-}
-
-function InstallExtensionDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
-    const [file, setFile] = useState<File | null>(null);
-    const [enable, setEnable] = useState(false);
-    const [replacement, setReplacement] = useState<AdminExtensionReplacement | null>(null);
-    const installExtension = useInstallAdminExtension();
-    const submitting = installExtension.isPending;
-
-    const submit = async () => {
-        if (!file) {
-            return;
-        }
-
-        try {
-            await installExtension.mutateAsync(installAdminExtensionInput(file, enable, replacement !== null));
-            onClose();
-        } catch (error) {
-            // A package with an installed id waits for the admin to confirm; other errors are toasted by the mutation.
-            const conflict = extensionReplacement(error);
-
-            if (conflict) {
-                setReplacement(conflict);
-            }
-        }
-    };
-
-    return (
-        <Dialog
-            open={open}
-            title='Install extension'
-            preventExternalClose={submitting}
-            hideCloseIcon={submitting}
-            onClose={onClose}
-        >
-            <SpinnerOverlay visible={submitting} />
-            <div className='space-y-5'>
-                <div>
-                    <Label htmlFor='extension_package'>Package</Label>
-                    <FileInput
-                        id='extension_package'
-                        accept='.pteroext,.zip,application/zip'
-                        aria-label='Extension package'
-                        disabled={submitting}
-                        onChange={(event) => {
-                            setFile(event.currentTarget.files?.[0] ?? null);
-                            setReplacement(null);
-                        }}
-                    />
-                </div>
-                <label className='flex items-center gap-3 text-sm text-foreground'>
-                    <Checkbox checked={enable} onChange={setEnable} disabled={submitting} />
-                    Enable after install
-                </label>
-                {replacement && <ReplacementNotice replacement={replacement} />}
-            </div>
-            <div className='flex flex-wrap justify-end mt-6'>
-                <Button
-                    type='button'
-                    isSecondary
-                    className='w-full sm:w-auto sm:mr-2'
-                    disabled={submitting}
-                    onClick={onClose}
-                >
-                    Cancel
-                </Button>
-                <Button
-                    type='button'
-                    color={replacement ? 'red' : 'primary'}
-                    className='w-full mt-4 sm:w-auto sm:mt-0'
-                    disabled={!file || submitting}
-                    isLoading={submitting}
-                    onClick={() => void submit()}
-                >
-                    {replacement ? `Replace ${replacement.id}` : 'Install'}
-                </Button>
-            </div>
-        </Dialog>
-    );
-}
-
-function InstallExtensionButton() {
-    return (
-        <Dialog.Trigger
-            trigger={({ onClick }) => (
-                <NewButton icon={UploadCloud} onClick={onClick}>
-                    Install
-                </NewButton>
-            )}
-        >
-            {({ open, onClose }) => <InstallExtensionDialog open={open} onClose={onClose} />}
-        </Dialog.Trigger>
     );
 }
 

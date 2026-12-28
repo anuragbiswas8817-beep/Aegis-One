@@ -13,6 +13,7 @@ import {
     adminListExtensionFormsOptions,
     adminListExtensionsOptions,
     adminListExtensionsQueryKey,
+    adminListThemesQueryKey,
     adminRemoveExtensionMutation,
     adminUpdateExtensionSettingsMutation,
     adminUploadExtensionSettingFileMutation,
@@ -35,6 +36,7 @@ import { notifyHttpError } from '@/plugins/notifications';
 
 export type AdminExtensionsResponse = AdminListExtensionsResponse;
 export type AdminExtension = NonNullable<AdminExtensionsResponse['data']>[number];
+export type InstallExtensionKind = 'extension' | 'theme';
 
 type AdminExtensionsQueryOptions = { enabled?: boolean };
 
@@ -208,25 +210,29 @@ const notifyReloadToApply = (title: string, description: string) =>
         action: { label: 'Reload', onClick: () => window.location.reload() },
     });
 
-export const useInstallAdminExtension = () => {
+export const useInstallAdminExtension = (kind: InstallExtensionKind = 'extension') => {
     const queryClient = useQueryClient();
 
     return useMutation({
         ...adminInstallExtensionMutation(),
         onSuccess: async (data) => {
-            await queryClient.invalidateQueries({ queryKey: adminListExtensionsQueryKey() });
-            const description = `${data.data?.name ?? 'The extension'} has been installed.`;
+            await Promise.all([
+                queryClient.invalidateQueries({ queryKey: adminListExtensionsQueryKey() }),
+                queryClient.invalidateQueries({ queryKey: adminListThemesQueryKey() }),
+            ]);
+            const label = kind === 'theme' ? 'Theme' : 'Extension';
+            const description = `${data.data?.name ?? `The ${kind}`} has been installed.`;
 
             if (data.data?.enabled) {
-                notifyReloadToApply('Extension installed', description);
+                notifyReloadToApply(`${label} installed`, description);
             } else {
-                toast.success('Extension installed', { description });
+                toast.success(`${label} installed`, { description });
             }
         },
         onError: (error) => {
             // The install dialog asks the admin to confirm a replacement instead.
             if (!extensionReplacement(error)) {
-                notifyHttpError(error, 'Unable to install extension');
+                notifyHttpError(error, `Unable to install ${kind}`);
             }
         },
     });
