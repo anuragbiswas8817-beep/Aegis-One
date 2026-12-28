@@ -16,8 +16,10 @@ return new class extends Migration
         Schema::create('minecraft_tools_tasks', function (Blueprint $table): void {
             $table->id();
             $table->uuid('uuid')->unique();
-            $table->foreignId('server_id')->constrained('servers')->cascadeOnDelete();
-            $table->foreignId('requested_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->unsignedInteger('server_id');
+            $table->foreign('server_id')->references('id')->on('servers')->cascadeOnDelete();
+            $table->unsignedInteger('requested_by')->nullable();
+            $table->foreign('requested_by')->references('id')->on('users')->nullOnDelete();
             $table->string('type', 64);
             $table->string('idempotency_key', 128)->nullable();
             $table->string('status', 24)->default('queued');

@@ -1,0 +1,41 @@
+{
+    "id": "reseller-billing",
+    "name": "Reseller & Billing",
+    "version": "0.1.0",
+    "description": "Reseller pools, lifecycle safeguards, and root-admin management screens.",
+    "provider": "AegisOneExtensions\\ResellerBilling\\ResellerBillingProvider",
+    "autoload": {
+        "AegisOneExtensions\\ResellerBilling\\": "src"
+    },
+    "requires": {
+        "php": ">=8.3",
+        "sdk": ">=2.0.0 <3.0"
+    },
+    "ui": {
+        "entry": "dist/client.js",
+        "mode": "native",
+        "prefix": "rb",
+        "screens": [
+            {
+                "id": "resellers",
+                "area": "admin",
+                "path": "resellers",
+                "nav": {
+                    "label": "Resellers",
+                    "icon": "users-round",
+                    "order": 20
+                }
+            },
+            {
+                "id": "resellers-create",
+                "area": "admin",
+                "path": "resellers/create"
+            },
+            {
+                "id": "resellers-edit",
+                "area": "admin",
+                "path": "resellers/$resellerId/edit"
+            }
+        ]
+    }
+}

@@ -10,10 +10,15 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasTable('minecraft_tools_operations')) {
+            return;
+        }
+
         Schema::create('minecraft_tools_operations', function (Blueprint $table): void {
             $table->id();
             $table->uuid('uuid')->unique();
-            $table->foreignId('server_id')->constrained('servers')->cascadeOnDelete();
+            $table->unsignedInteger('server_id');
+            $table->foreign('server_id')->references('id')->on('servers')->cascadeOnDelete();
             $table->string('kind', 32)->default('artifact_download');
             $table->string('provider', 32);
             $table->string('project_id', 255);

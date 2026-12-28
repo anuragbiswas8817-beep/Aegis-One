@@ -94,11 +94,11 @@ final class MinecraftToolsProvider extends ExtensionProvider
             ExtensionSettingDefinition::make('hide_experimental', 'hide_experimental', true, ['nullable', 'boolean'])
                 ->label('Hide experimental versions by default')
                 ->help('Snapshots require an explicit snapshot channel or include_snapshots confirmation.')
-                ->toggle(),
+                ->field('toggle'),
             ExtensionSettingDefinition::make('mcjars_api_key', 'mcjars_api_key', '', ['nullable', 'string', 'max:255'])
                 ->label('Optional MCJars API key')
                 ->help('The documented public catalog does not require a key; this secret is reserved for an authenticated deployment.')
-                ->password(),
+                ->field('password'),
             ExtensionSettingDefinition::make('drive_client_id', 'drive_client_id', '', ['nullable', 'string', 'max:255'])
                 ->label('Google Drive OAuth client ID')
                 ->help('Required for Drive Backups; create credentials in Google Cloud Console.')

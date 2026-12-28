@@ -11,9 +11,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('minecraft_tools_operations', function (Blueprint $table): void {
-            $table->foreignId('requested_by')->nullable()->constrained('users')->nullOnDelete();
-            $table->string('queue_token', 36)->nullable();
-            $table->text('download_url')->nullable();
+            if (! Schema::hasColumn('minecraft_tools_operations', 'requested_by')) {
+                $table->unsignedInteger('requested_by')->nullable();
+                $table->foreign('requested_by')->references('id')->on('users')->nullOnDelete();
+            }
+            if (! Schema::hasColumn('minecraft_tools_operations', 'queue_token')) {
+                $table->string('queue_token', 36)->nullable();
+            }
+            if (! Schema::hasColumn('minecraft_tools_operations', 'download_url')) {
+                $table->text('download_url')->nullable();
+            }
         });
     }
 
