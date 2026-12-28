@@ -1,0 +1,83 @@
+deployment:
+  mode: 'auto' # If running on a proxy, insert "proxy", if on wings, insert "wings" or leave on "auto"
+
+pterodactyl:
+  url: 'https://panel.example.com' # The url of your pterodactyl panel.
+  apiKey: 'ptla_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' # The pterodactyl application api key (Starts with PTLA_).
+  clientApiKey: 'ptlc_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' # The pterodactyl client api key (Starts with PTLC_).
+  serverStatusEndpoint: '/api/application/servers' # usually not needed to change this.
+  clientEndpoint: '/api/client/servers/%s/resources' # usually not needed to change this.
+
+portRange:
+  start: 25500 # The start of the port range you want to scan.
+  end: 25600 # The end of the port range you want to scan.
+
+excludeEggs: [] # List of egg IDs to exclude from monitoring. Example: [5, 12, 15] to exclude FiveM, Rust, etc.
+
+motd:
+  port: 4001 # Default port is 4001, and it uses 4 ports, so for example 4001, 4002, 4003, 4004, for the states offline, suspended, installing and starting.
+  server-icon: './server-icon.png' # This is the server icon displayed in the minecraft server list. Use a 64x64 PNG (max 10KB).
+
+  states:
+    offline: # The MOTD of the server when it is offline.
+      version: "Offline"
+      protocol: 762
+      onlinePlayers: 0
+      maxPlayers: 100
+      description: |
+        §c§lServer Offline §7| §fYourHost.com
+        §7This server is currently offline. Come back later!
+      kickMessage: |
+        §c§lServer Offline
+        §7This server is currently offline.
+        §7Please come back later!
+
+    suspended: # The MOTD of the server when it is suspended.
+      version: "Suspended"
+      protocol: 762
+      onlinePlayers: 0
+      maxPlayers: 100
+      description: |
+        §e§lServer Suspended §7| §fYourHost.com
+        §7Contact support for assistance
+      kickMessage: |
+        §e§lServer Suspended
+        §7This server has been suspended.
+        §7Please contact support for assistance.
+
+    installing: # The MOTD of the server when it is installing.
+      version: "Installing"
+      protocol: 762
+      onlinePlayers: 0
+      maxPlayers: 100
+      description: |
+        §b§lServer Installing §7| §fYourHost.com
+        §7Please wait while we set up your server
+      kickMessage: |
+        §b§lServer Installing
+        §7This server is currently being installed.
+        §7Please wait and try again in a few minutes.
+
+    starting: # The MOTD of the server when it is starting.
+      version: "Starting"
+      protocol: 762
+      onlinePlayers: 0
+      maxPlayers: 100
+      description: |
+        §a§lServer Starting §7| §fYourHost.com
+        §7Your server is almost ready!
+      kickMessage: |
+        §a§lServer Starting
+        §7This server is currently starting up.
+        §7Please wait a moment and try again.
+
+pterodactylApi:
+  cacheTimeout: 30000 # How long to cache the server list from Pterodactyl (in milliseconds). Default: 30 seconds.
+  requestTimeout: 5000 # How long to wait for a Pterodactyl API response before timing out (in milliseconds). Default: 5 seconds.
+  maxConcurrentRequests: 10 # Maximum number of simultaneous API requests to Pterodactyl. Default: 10.
+
+monitoring:
+  checkInterval: 10000 # How often to check the server status (in milliseconds). Default: 10 seconds.
+
+logging:
+  level: 'info' # The level of logging to use. Options: error, warn, info, debug. Default: info.
