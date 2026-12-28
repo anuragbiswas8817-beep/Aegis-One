@@ -66,6 +66,8 @@ NGINX_AVAILABLE_DIR="${AEGISONE_NGINX_AVAILABLE_DIR:-}"
 NGINX_ENABLED_DIR="${AEGISONE_NGINX_ENABLED_DIR:-}"
 NGINX_CONFIG="${AEGISONE_NGINX_CONFIG:-}"
 
+FQDN_EXPLICIT=0
+if [[ -n "${FQDN:-}${AEGISONE_FQDN:-}" ]]; then FQDN_EXPLICIT=1; fi
 FQDN="${FQDN:-${AEGISONE_FQDN:-localhost}}"
 PANEL_URL="${PANEL_URL:-${AEGISONE_PANEL_URL:-}}"
 PANEL_TIMEZONE="${PANEL_TIMEZONE:-UTC}"
@@ -105,12 +107,20 @@ LOCAL_LOCATION_LONG="${LOCAL_LOCATION_LONG:-Local}"
 LOCAL_LOCATION_ID="${LOCAL_LOCATION_ID:-}"
 LOCAL_NODE_NAME="${LOCAL_NODE_NAME:-local}"
 LOCAL_NODE_DESCRIPTION="${LOCAL_NODE_DESCRIPTION:-Local node}"
-LOCAL_NODE_FQDN="${LOCAL_NODE_FQDN:-127.0.0.1}"
+LOCAL_NODE_FQDN_EXPLICIT=0
+if [[ -n "${LOCAL_NODE_FQDN:-}" ]]; then LOCAL_NODE_FQDN_EXPLICIT=1; fi
+LOCAL_NODE_FQDN="${LOCAL_NODE_FQDN:-$FQDN}"
+LOCAL_NODE_SCHEME_EXPLICIT=0
+if [[ -n "${LOCAL_NODE_SCHEME:-}" ]]; then LOCAL_NODE_SCHEME_EXPLICIT=1; fi
 LOCAL_NODE_SCHEME="${LOCAL_NODE_SCHEME:-http}"
 LOCAL_NODE_MEMORY="${LOCAL_NODE_MEMORY:-1024}"
 LOCAL_NODE_DISK="${LOCAL_NODE_DISK:-10240}"
 LOCAL_NODE_UPLOAD_SIZE="${LOCAL_NODE_UPLOAD_SIZE:-100}"
+LOCAL_NODE_PORT_EXPLICIT=0
+if [[ -n "${LOCAL_NODE_PORT:-}" ]]; then LOCAL_NODE_PORT_EXPLICIT=1; fi
 LOCAL_NODE_PORT="${LOCAL_NODE_PORT:-8080}"
+LOCAL_NODE_SFTP_PORT_EXPLICIT=0
+if [[ -n "${LOCAL_NODE_SFTP_PORT:-}" ]]; then LOCAL_NODE_SFTP_PORT_EXPLICIT=1; fi
 LOCAL_NODE_SFTP_PORT="${LOCAL_NODE_SFTP_PORT:-2022}"
 LOCAL_NODE_BASE="${LOCAL_NODE_BASE:-$WINGS_DATA_DIR/volumes}"
 LOCAL_NODE_HEALTH_HOST="${LOCAL_NODE_HEALTH_HOST:-127.0.0.1}"
@@ -199,13 +209,16 @@ Wings settings (all three enable automatic node configuration):
   WINGS_OVERRIDE_CONFIG=1  Replace an existing config after verifying its node
   AEGISONE_ALLOW_UNCONFIGURED_WINGS=1  Install Wings without node credentials
 
-Local node settings (defaults: local location/node, 127.0.0.1, HTTP,
-1024 MB memory, 10240 MB disk, ports 8080/2022):
+Local node settings (defaults: local location/node, the public Panel hostname
+or loopback for a local Panel, HTTP, 1024 MB memory, 10240 MB disk, ports
+8080/2022):
   LOCAL_LOCATION_SHORT, LOCAL_LOCATION_LONG, LOCAL_LOCATION_ID
   LOCAL_NODE_NAME, LOCAL_NODE_DESCRIPTION, LOCAL_NODE_FQDN, LOCAL_NODE_SCHEME
   LOCAL_NODE_MEMORY, LOCAL_NODE_DISK, LOCAL_NODE_UPLOAD_SIZE, LOCAL_NODE_BASE
   LOCAL_NODE_PORT, LOCAL_NODE_SFTP_PORT, LOCAL_NODE_HEALTH_HOST
   LOCAL_NODE_ALLOW_INSECURE=1  Allow HTTPS health checks with a self-signed cert
+  Existing nodes are reused and their browser address is repaired without
+  rotating credentials or changing unspecified connection settings.
 
 Updater settings:
   AEGISONE_UPDATE_PANEL=1, AEGISONE_UPDATE_WINGS=1
@@ -1397,6 +1410,22 @@ require_existing_panel() {
   WINGS_PANEL_URL="${WINGS_PANEL_URL:-$PANEL_URL}"
 }
 
+set_local_node_defaults() {
+  # A loopback node is only reachable by a browser running on the same host.
+  # For a public Panel URL, default to that public hostname instead of silently
+  # giving remote browsers a ws(s)://127.0.0.1 URL. Explicit settings win.
+  # Keep the existing HTTP default unless the operator explicitly selects a
+  # scheme; an HTTPS Panel behind a proxy must not silently enable Wings TLS.
+  if [[ "$LOCAL_NODE_FQDN_EXPLICIT" == 0 && "$FQDN_EXPLICIT" == 0 ]]; then
+    local panel_host=""
+    if [[ "$PANEL_URL" =~ ^https?://([^/:]+) ]]; then panel_host="${BASH_REMATCH[1]}"; fi
+    case "$panel_host" in
+      ""|localhost|127.0.0.1|::1) LOCAL_NODE_FQDN=127.0.0.1 ;;
+      *) LOCAL_NODE_FQDN="$panel_host" ;;
+    esac
+  fi
+}
+
 validate_local_node_settings() {
   [[ "$LOCAL_LOCATION_SHORT" =~ ^[A-Za-z0-9_-]{1,60}$ ]] || \
     die "LOCAL_LOCATION_SHORT may contain only letters, numbers, underscores, and hyphens."
@@ -1484,9 +1513,86 @@ find_local_node() {
   fi
 }
 
+local_node_host() {
+  "$PHP_BIN" -r '
+    $nodes = json_decode(file_get_contents($argv[1]), true);
+    if (! is_array($nodes)) {
+        exit(1);
+    }
+    foreach ($nodes as $node) {
+        if (is_array($node) && (string) ($node["id"] ?? "") === $argv[2]) {
+            echo $node["host"] ?? "";
+            exit(0);
+        }
+    }
+    exit(1);
+  ' "$WORK_DIR/local-nodes.json" "$LOCAL_NODE_ID"
+}
+
+update_local_node() {
+  local script="$WORK_DIR/update-local-node.php"
+  cat > "$script" <<'PHP'
+<?php
+require $argv[1] . '/vendor/autoload.php';
+$app = require $argv[1] . '/bootstrap/app.php';
+$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+
+$node = AegisOne\Models\Node::query()->findOrFail((int) $argv[2]);
+$input = [
+    'name' => $node->name,
+    'location_id' => $node->location_id,
+    'fqdn' => $argv[3],
+    'scheme' => $argv[4],
+    'memory' => $node->memory,
+    'memory_overallocate' => $node->memory_overallocate,
+    'disk' => $node->disk,
+    'disk_overallocate' => $node->disk_overallocate,
+    'upload_size' => $node->upload_size,
+    'daemon_listen' => (int) $argv[5],
+    // An omitted SFTP override keeps the node's existing port. Carry the
+    // other required values forward as well; UpdatesNodes validates all of
+    // them even though this is only an address repair. Omitting extension
+    // values leaves their saved settings untouched and resetToken stays false.
+    'daemon_sftp' => $argv[6] === '' ? $node->daemonSFTP : (int) $argv[6],
+    'daemon_base' => $node->daemonBase,
+];
+
+try {
+    $app->make(AegisOne\Contracts\Nodes\UpdatesNodes::class)->update($node, $input);
+} catch (AegisOne\Exceptions\Service\Node\ConfigurationNotPersistedException) {
+    fwrite(STDERR, "The Panel node was updated, but Wings did not accept its configuration. Verify the node address and Wings logs, then rerun. Use WINGS_OVERRIDE_CONFIG=1 only if the generated configuration should replace the existing file.\n");
+    exit(2);
+}
+PHP
+
+  local sftp_port="$LOCAL_NODE_SFTP_PORT"
+  if [[ "$LOCAL_NODE_SFTP_PORT_EXPLICIT" == 0 ]]; then sftp_port=""; fi
+  if ! "$PHP_BIN" "$script" "$PANEL_PATH" "$LOCAL_NODE_ID" "$LOCAL_NODE_FQDN" \
+    "$LOCAL_NODE_SCHEME" "$LOCAL_NODE_PORT" "$sftp_port"; then
+    die "Could not update the existing local node's browser connection settings."
+  fi
+}
+
 create_local_node() {
   find_local_node
-  [[ -n "$LOCAL_NODE_ID" ]] && return 0
+  if [[ -n "$LOCAL_NODE_ID" ]]; then
+    local existing_host=""
+    existing_host="$(local_node_host)" || die "Could not read the existing local node's connection address."
+    [[ "$existing_host" =~ ^(https?)://(.+):([0-9]+)$ ]] || \
+      die "The existing local node has an invalid connection address: $existing_host"
+    local existing_scheme="${BASH_REMATCH[1]}" existing_port="${BASH_REMATCH[3]}"
+
+    # Unless explicitly overridden, retain the working Wings scheme and API
+    # port. The browser-facing hostname is the value being repaired.
+    if [[ "$LOCAL_NODE_SCHEME_EXPLICIT" == 0 ]]; then LOCAL_NODE_SCHEME="$existing_scheme"; fi
+    if [[ "$LOCAL_NODE_PORT_EXPLICIT" == 0 ]]; then LOCAL_NODE_PORT="$existing_port"; fi
+    local expected_host="$LOCAL_NODE_SCHEME://$LOCAL_NODE_FQDN:$LOCAL_NODE_PORT"
+    if [[ "$existing_host" != "$expected_host" ]]; then
+      log "Updating local node $LOCAL_NODE_ID to use the browser-reachable address $expected_host"
+      update_local_node
+    fi
+    return 0
+  fi
 
   if [[ -z "$LOCAL_LOCATION_ID" ]]; then
     local location_output=""
@@ -1659,6 +1765,7 @@ check_local_node_online() {
 run_local_node() {
   validate_install_paths
   require_existing_panel
+  set_local_node_defaults
   validate_local_node_settings
   make_work_dir
   prepare_source
