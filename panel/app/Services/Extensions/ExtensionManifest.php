@@ -42,7 +42,7 @@ class ExtensionManifest
      * panel's own Composer autoloader maps. Prefixes claimed by other extensions are
      * compared when an extension is enabled.
      */
-    public const array RESERVED_NAMESPACES = ['AegisOne\\', 'Illuminate\\', 'Laravel\\', 'Symfony\\'];
+    public const array RESERVED_NAMESPACES = ['AegisOne\\', 'Pterodactyl\\', 'Illuminate\\', 'Laravel\\', 'Symfony\\'];
 
     /** Lowercase slug a top-level URL prefix claimed under `routes.root` must match. */
     public const string ROOT_PREFIX_REGEX = '/^[a-z][a-z0-9-]{0,47}$/D';

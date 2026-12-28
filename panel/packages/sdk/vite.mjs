@@ -31,6 +31,11 @@ export const SHARED_RUNTIME_MODULES = [
     '@aegisone/sdk',
     '@aegisone/sdk/api',
     '@aegisone/sdk/theme',
+    // Keep prebuilt Pterodactyl 2 extensions and themes external as well. The
+    // panel's import map resolves these aliases to the same runtime chunks.
+    '@pterodactyl/sdk',
+    '@pterodactyl/sdk/api',
+    '@pterodactyl/sdk/theme',
 ];
 
 /** Entry CSS must load before setup; native ESM imports do not load Vite's extracted CSS. */
@@ -73,6 +78,41 @@ const extensionStyles = () => ({
 
 const sdkDirectory = fileURLToPath(new URL('.', import.meta.url));
 const quote = (value) => JSON.stringify(value);
+const isSdkSpecifier = (specifier) =>
+    specifier.startsWith('@aegisone/sdk/') || specifier.startsWith('@pterodactyl/sdk/');
+
+/** Resolve the SDK's CSS entry points for packages written against the old package name. */
+const pterodactylSdkStyles = () => ({
+    name: 'pterodactyl-sdk-styles',
+    enforce: 'pre',
+    transform(code, id) {
+        if (!id.split('?')[0].endsWith('.css') || !code.includes('@pterodactyl/sdk/')) return null;
+
+        // An old theme may have only @pterodactyl/sdk installed. Prefer that
+        // package when it resolves; use the renamed package only as a fallback.
+        const require = createRequire(resolve(id.split('?')[0]));
+        const resolves = (specifier) => {
+            try {
+                require.resolve(specifier);
+
+                return true;
+            } catch {
+                return false;
+            }
+        };
+        const specifiers = new Set(code.match(/@pterodactyl\/sdk\/[^\s'");]+/g) ?? []);
+        let output = code;
+
+        for (const specifier of specifiers) {
+            if (resolves(specifier)) continue;
+
+            const replacement = specifier.replace('@pterodactyl/sdk/', '@aegisone/sdk/');
+            if (resolves(replacement)) output = output.replaceAll(specifier, replacement);
+        }
+
+        return output === code ? null : { code: output, map: null };
+    },
+});
 
 /** A path a stylesheet in `from` can reference `to` by, with forward slashes. */
 function cssPath(from, to) {
@@ -132,7 +172,7 @@ function ownStylesheet(file, { postcss, asset, sources }, seen = new Set()) {
                 ? (node.params.match(/^\s*(?:url\(\s*)?(['"]?)([^'")\s]+)\1\s*\)?\s*(.*)$/s) ?? [])
                 : [];
         if (!specifier || /^(?:[a-z]+:)?\/\//i.test(specifier)) return;
-        if (specifier.startsWith('@aegisone/sdk/')) return void node.remove();
+        if (isSdkSpecifier(specifier)) return void node.remove();
 
         let target;
         try {
@@ -199,7 +239,7 @@ function themeBuild({ entry, stylesheet, extensions }, inherited) {
                 const postcss = dependency(root, 'postcss');
                 const css = postcss.parse(code, { from: sheet });
                 const sdk = css.nodes.find(
-                    (node) => node.type === 'atrule' && node.name === 'import' && /^\s*(?:url\(\s*)?['"]?@aegisone\/sdk\//.test(node.params)
+                    (node) => node.type === 'atrule' && node.name === 'import' && /^\s*(?:url\(\s*)?['"]?@(?:aegisone|pterodactyl)\/sdk\//.test(node.params)
                 );
                 if (!sdk && !parents.length) return null;
 
@@ -330,7 +370,7 @@ export function defineThemeConfig({ entry, stylesheet, extensions, outDir = 'dis
     const inherited = new Set();
 
     return {
-        plugins: [...plugins, ...themeBuild({ entry, stylesheet, extensions }, inherited)],
+        plugins: [...plugins, pterodactylSdkStyles(), ...themeBuild({ entry, stylesheet, extensions }, inherited)],
         // The import map shares react/jsx-runtime, never the development runtime.
         oxc: { jsx: { runtime: 'automatic', development: false } },
         // The panel serves a build from its own directory, so fonts and images resolve beside the file using them.
@@ -370,7 +410,7 @@ export function defineExtensionConfig({ entry, outDir = 'dist', plugins = [] } =
     }
 
     return {
-        plugins: [...plugins, extensionStyles()],
+        plugins: [...plugins, pterodactylSdkStyles(), extensionStyles()],
         // The panel serves a build from its own directory, so fonts and images resolve beside the file using them.
         base: './',
         publicDir: false,

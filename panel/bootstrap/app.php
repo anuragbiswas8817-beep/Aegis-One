@@ -41,6 +41,10 @@ use AegisOne\Http\Middleware\VerifyReCaptcha;
 use AegisOne\Services\Themes\ThemeResolver;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
+// Keep Pterodactyl 2 extension providers, contracts and models usable after the
+// AegisOne namespace rename. Composer has already been loaded by the entry point.
+require_once __DIR__.'/pterodactyl-compatibility.php';
+
 $app = Application::configure(basePath: $_ENV['APP_BASE_PATH'] ?? dirname(__DIR__))
     ->withRouting(using: function (): void {
         Route::middleware('web')->group(function (): void {

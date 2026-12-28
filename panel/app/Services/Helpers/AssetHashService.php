@@ -33,6 +33,11 @@ class AssetHashService
         '@aegisone/sdk' => 'resources/scripts/sdk/index.ts',
         '@aegisone/sdk/api' => 'resources/scripts/sdk/api.ts',
         '@aegisone/sdk/theme' => 'resources/scripts/sdk/theme.ts',
+        // Pterodactyl 2 packages were built before the AegisOne rename. Keep their
+        // bare specifiers resolving to these exact same module instances.
+        '@pterodactyl/sdk' => 'resources/scripts/sdk/index.ts',
+        '@pterodactyl/sdk/api' => 'resources/scripts/sdk/api.ts',
+        '@pterodactyl/sdk/theme' => 'resources/scripts/sdk/theme.ts',
     ];
 
     /** @var ViteManifest|null */

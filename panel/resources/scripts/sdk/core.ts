@@ -43,6 +43,10 @@ export function defineAegisOneExtension(definition: ExtensionDefinition): Extens
     return definition;
 }
 
+// Pterodactyl 2 extensions use this original SDK name. Keep the same function
+// object so both package names have identical runtime identity.
+export const definePterodactylExtension: typeof defineAegisOneExtension = defineAegisOneExtension;
+
 /** Like defineAegisOneExtension, with `config` decoded by `parseConfig` and typed screen ids. */
 export function defineConfiguredExtension<TConfig extends ExtensionConfig, TScreenId extends string = string>(
     parseConfig: (config: ExtensionConfig) => TConfig,

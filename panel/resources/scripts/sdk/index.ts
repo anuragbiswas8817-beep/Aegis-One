@@ -115,6 +115,7 @@ export {
     cn,
     defineConfiguredExtension,
     defineAegisOneExtension,
+    definePterodactylExtension,
     useCurrentServer,
     useCurrentServerPermissions,
     useCurrentServerRequired,

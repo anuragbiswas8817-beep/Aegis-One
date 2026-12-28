@@ -11,6 +11,7 @@ export declare function useCurrentServer<TData = SdkServer>(select?: (server: Sd
 export declare function useCurrentServerPermissions(): string[];
 /** Identity helper giving extension entrypoints full typing: `export default defineAegisOneExtension({...})`. */
 export declare function defineAegisOneExtension(definition: ExtensionDefinition): ExtensionDefinition;
+export declare const definePterodactylExtension: typeof defineAegisOneExtension;
 /** Like defineAegisOneExtension, with `config` decoded by `parseConfig` and typed screen ids. */
 export declare function defineConfiguredExtension<TConfig extends ExtensionConfig, TScreenId extends string = string>(parseConfig: (config: ExtensionConfig) => TConfig, definition: {
     setup(context: ConfiguredExtensionContext<TConfig, TScreenId>): void;
