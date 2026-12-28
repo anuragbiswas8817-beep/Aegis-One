@@ -10,6 +10,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasTable('minecraft_tools_operations')) {
+            return;
+        }
+
         Schema::create('minecraft_tools_operations', function (Blueprint $table): void {
             $table->id();
             $table->uuid('uuid')->unique();
