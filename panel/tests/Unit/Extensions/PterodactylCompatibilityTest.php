@@ -48,14 +48,22 @@ test('every AegisOne contract binding has a legacy container alias', function ()
 });
 
 test('legacy contracts resolve through the existing bindings when an extension scheduler is built', function (): void {
+    // These fixture classes are declared before the application boots. Container
+    // resolution must also load each legacy PHP interface for the type checks.
     $command = $this->app->make(CompatibilityScheduleRunCommand::class);
 
     expect($command->config->files->reader)->toBeInstanceOf(ReadFileContents::class)
+        ->and($command->config->files->reader)->toBeInstanceOf(ReadsFileContents::class)
         ->and($command->config->files->writer)->toBeInstanceOf(WriteFileContents::class)
+        ->and($command->config->files->writer)->toBeInstanceOf(WritesFileContents::class)
         ->and($command->config->files->directories)->toBeInstanceOf(ListDirectory::class)
+        ->and($command->config->files->directories)->toBeInstanceOf(ListsDirectories::class)
         ->and($command->config->files->deleter)->toBeInstanceOf(DeleteFiles::class)
+        ->and($command->config->files->deleter)->toBeInstanceOf(DeletesFiles::class)
         ->and($command->config->state)->toBeInstanceOf(ReadServerState::class)
-        ->and($command->config->power)->toBeInstanceOf(SendServerPower::class);
+        ->and($command->config->state)->toBeInstanceOf(ReadsServerState::class)
+        ->and($command->config->power)->toBeInstanceOf(SendServerPower::class)
+        ->and($command->config->power)->toBeInstanceOf(SendsServerPower::class);
 });
 
 final class CompatibilityConfigFiles

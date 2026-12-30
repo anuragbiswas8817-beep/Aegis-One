@@ -156,13 +156,29 @@ $app = Application::configure(basePath: $_ENV['APP_BASE_PATH'] ?? dirname(__DIR_
 // providers have registered, map every bound AegisOne contract to its former
 // Pterodactyl name before extension providers and their schedules are loaded.
 $app->registered(function (Application $app): void {
+    $legacyContracts = [];
+
     foreach (array_keys($app->getBindings()) as $abstract) {
         if (! is_string($abstract) || ! str_starts_with($abstract, 'AegisOne\\Contracts\\')) {
             continue;
         }
 
-        $app->alias($abstract, 'Pterodactyl\\'.mb_substr($abstract, mb_strlen('AegisOne\\')));
+        $legacy = 'Pterodactyl\\'.mb_substr($abstract, mb_strlen('AegisOne\\'));
+        $legacyContracts[$abstract] = $legacy;
+        $app->alias($abstract, $legacy);
     }
+
+    // A container alias resolves to the canonical binding without loading the
+    // legacy PHP interface. Load that interface through the existing lazy
+    // autoloader before the container returns an implementation to a legacy
+    // type hint, otherwise PHP rejects the otherwise valid AegisOne action.
+    $app->beforeResolving(static function (string $abstract) use ($legacyContracts): void {
+        if (! isset($legacyContracts[$abstract])) {
+            return;
+        }
+
+        interface_exists($legacyContracts[$abstract]);
+    });
 });
 
 // The panel's console kernel adds extension commands after its own. Artisan resolves the
