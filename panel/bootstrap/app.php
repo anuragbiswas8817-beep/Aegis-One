@@ -152,6 +152,19 @@ $app = Application::configure(basePath: $_ENV['APP_BASE_PATH'] ?? dirname(__DIR_
     })
     ->create();
 
+// PHP class aliases do not register Laravel container aliases. Once all core
+// providers have registered, map every bound AegisOne contract to its former
+// Pterodactyl name before extension providers and their schedules are loaded.
+$app->registered(function (Application $app): void {
+    foreach (array_keys($app->getBindings()) as $abstract) {
+        if (! is_string($abstract) || ! str_starts_with($abstract, 'AegisOne\\Contracts\\')) {
+            continue;
+        }
+
+        $app->alias($abstract, 'Pterodactyl\\'.mb_substr($abstract, mb_strlen('AegisOne\\')));
+    }
+});
+
 // The panel's console kernel adds extension commands after its own. Artisan resolves the
 // kernel before any provider registers, so it is bound here rather than in a provider.
 $app->singleton(ConsoleKernelContract::class, Kernel::class);
