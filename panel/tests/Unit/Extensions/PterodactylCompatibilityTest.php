@@ -10,13 +10,24 @@ use AegisOne\Actions\Files\ReadFileContents;
 use AegisOne\Actions\Files\WriteFileContents;
 use AegisOne\Actions\Servers\ReadServerState;
 use AegisOne\Actions\Servers\SendServerPower;
+use AegisOne\Models\Server;
+use AegisOne\Models\User;
 use AegisOne\Tests\TestCase;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Routing\Middleware\SubstituteBindings;
+use Illuminate\Support\Facades\Route;
 use Pterodactyl\Contracts\Files\DeletesFiles;
 use Pterodactyl\Contracts\Files\ListsDirectories;
 use Pterodactyl\Contracts\Files\ReadsFileContents;
 use Pterodactyl\Contracts\Files\WritesFileContents;
+use Pterodactyl\Contracts\Models\Identifiable as LegacyIdentifiable;
 use Pterodactyl\Contracts\Servers\ReadsServerState;
 use Pterodactyl\Contracts\Servers\SendsServerPower;
+use Pterodactyl\Models\Server as LegacyServer;
+use Pterodactyl\Models\User as LegacyUser;
+use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 
@@ -65,6 +76,77 @@ test('legacy contracts resolve through the existing bindings when an extension s
         ->and($command->config->power)->toBeInstanceOf(SendServerPower::class)
         ->and($command->config->power)->toBeInstanceOf(SendsServerPower::class);
 });
+
+test('legacy model and model contract type hints accept canonical panel models', function (): void {
+    $user = new User;
+    $server = new Server;
+    $service = new CompatibilityModelService;
+
+    expect($service->user($user))->toBe($user)
+        ->and($service->server($server))->toBe($server)
+        ->and($service->identifiable($user))->toBe($user);
+});
+
+test('legacy controller type hints accept the request user and bound server', function (): void {
+    $user = new User;
+    $server = new Server;
+    $this->actingAs($user);
+
+    Route::bind('server', fn (): Server => $server);
+    Route::middleware([SubstituteBindings::class])
+        ->get('/pterodactyl-compatibility/{server}', [CompatibilityController::class, 'show']);
+
+    $this->get('/pterodactyl-compatibility/test')
+        ->assertOk()
+        ->assertJson([
+            'server' => Server::class,
+            'user' => User::class,
+            'identifiable' => User::class,
+        ]);
+});
+
+final class CompatibilityModelService
+{
+    public function user(LegacyUser $user): LegacyUser
+    {
+        return $user;
+    }
+
+    public function server(LegacyServer $server): LegacyServer
+    {
+        return $server;
+    }
+
+    public function identifiable(LegacyIdentifiable $user): LegacyIdentifiable
+    {
+        return $user;
+    }
+
+    /** @return array{server: class-string, user: class-string, identifiable: class-string} */
+    public function build(LegacyServer $server, LegacyUser $user): array
+    {
+        $identifiable = $this->identifiable($user);
+
+        return [
+            'server' => $server::class,
+            'user' => $user::class,
+            'identifiable' => $identifiable::class,
+        ];
+    }
+}
+
+final class CompatibilityController extends Controller
+{
+    public function show(Request $request, LegacyServer $server, CompatibilityModelService $service): JsonResponse
+    {
+        $user = $request->user();
+        if (! $user instanceof User) {
+            throw new RuntimeException('The compatibility route requires a canonical panel user.');
+        }
+
+        return new JsonResponse($service->build($server, $user));
+    }
+}
 
 final class CompatibilityConfigFiles
 {
