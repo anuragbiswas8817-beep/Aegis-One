@@ -1,0 +1,7 @@
+﻿services:
+  aegisonequilld:
+    image: aegisonequilld
+    build:
+      context: .
+      dockerfile: Dockerfile
+

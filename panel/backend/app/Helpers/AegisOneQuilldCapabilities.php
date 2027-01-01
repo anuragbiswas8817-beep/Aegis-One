@@ -34,7 +34,7 @@ class AegisOneQuilldCapabilities
             'systemd_unit' => 'aegisonequilld',
             'display_name' => 'AegisOneQuilld',
             'github_owner' => 'anuragbiswas8817-beep',
-            'github_repo' => 'aegisonequilld',
+            'github_repo' => 'Aegis-One',
         ];
     }
 

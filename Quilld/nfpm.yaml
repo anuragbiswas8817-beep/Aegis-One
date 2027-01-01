@@ -1,0 +1,84 @@
+name: "${NFPM_NAME}"
+arch: "${NFPM_ARCH}"
+platform: linux
+version: "${NFPM_VERSION}"
+section: admin
+priority: optional
+maintainer: MythicalSystems <support@mythicalsystems.org>
+vendor: MythicalSystems
+description: |-
+  AegisOneQuilld web hosting node daemon for AegisOne.
+   AegisOneQuilld manages WebSpaces, reverse proxy, SFTP/FTP, and exposes an
+   HTTP API for AegisOne. Includes an interactive setup wizard (join-data
+   or OAuth) and systemd integration for production deployments.
+homepage: https://github.com/anuragbiswas8817-beep/Aegis-One
+license: MIT
+changelog: packaging/changelog.yaml
+depends:
+  - systemd
+  - ca-certificates
+recommends:
+  - curl
+  - gnupg
+  - docker-ce
+  - bash-completion
+conflicts:
+  - "${NFPM_CONFLICT}"
+replaces:
+  - "${NFPM_CONFLICT}"
+provides:
+  - aegisonequilld-daemon
+
+deb:
+  fields:
+    Bugs: https://github.com/anuragbiswas8817-beep/Aegis-One/issues
+    Vcs-Browser: https://github.com/anuragbiswas8817-beep/Aegis-One
+    Vcs-Git: https://github.com/anuragbiswas8817-beep/Aegis-One.git
+
+contents:
+  - src: dist/aegisonequilld
+    dst: /usr/local/bin/aegisonequilld
+    file_info:
+      mode: 0755
+  - src: /usr/local/bin/aegisonequilld
+    dst: /usr/local/bin/quilld
+    type: symlink
+  - src: bins/fqctl
+    dst: /usr/local/bin/fqctl
+    file_info:
+      mode: 0755
+  - src: packaging/aegisonequilld.service
+    dst: /lib/systemd/system/aegisonequilld.service
+    file_info:
+      mode: 0644
+  - src: packaging/aegisonequilld.metainfo.xml
+    dst: /usr/share/metainfo/org.mythicalsystems.AegisOneQuilld.metainfo.xml
+    file_info:
+      mode: 0644
+  - src: packaging/copyright
+    dst: /usr/share/doc/aegisonequilld/copyright
+    file_info:
+      mode: 0644
+  - src: packaging/README.Debian
+    dst: /usr/share/doc/aegisonequilld/README.Debian
+    file_info:
+      mode: 0644
+  - src: packaging/completions/aegisonequilld.bash
+    dst: /usr/share/bash-completion/completions/aegisonequilld
+    file_info:
+      mode: 0644
+  - src: /usr/share/bash-completion/completions/aegisonequilld
+    dst: /usr/share/bash-completion/completions/quilld
+    type: symlink
+  - src: packaging/completions/_aegisonequilld
+    dst: /usr/share/zsh/vendor-completions/_aegisonequilld
+    file_info:
+      mode: 0644
+  - src: packaging/completions/aegisonequilld.fish
+    dst: /usr/share/fish/vendor_completions.d/aegisonequilld.fish
+    file_info:
+      mode: 0644
+
+scripts:
+  preinstall: packaging/preinstall.sh
+  postinstall: packaging/postinstall.sh

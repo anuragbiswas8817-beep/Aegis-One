@@ -1,0 +1,14 @@
+id: hello
+name: Hello Plugin
+version: 0.3.0
+description: Sample plugin demonstrating full SDK surfaces.
+author: AegisOneQuilld
+main: AegisOneQuilld.Plugins.Hello.dll
+enabled: true
+capabilities:
+  - routes.public
+  - routes.system
+  - host.info
+  - webspaces.read
+settings:
+  greeting: Hello from plugin!

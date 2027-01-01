@@ -160,7 +160,7 @@ while [[ $# -gt 0 ]]; do
 		echo "  aegisonequilld|quilld   Same as --quilld-install-only"
 		echo "  aegisonetail|proxmox    Same as --aegisonetail-install-only"
 		echo "  Env for daemons:       AEGISONE_WINGS_METHOD = apt|direct  AEGISONE_WINGS_CHANNEL = stable|nightly"
-		echo "                         AEGISONE_QUILLD_CHANNEL = stable|nightly  (AegisOneQuilld is APT-only)"
+		echo "                         AEGISONE_QUILLD_CHANNEL = stable|nightly  (APT channel; GitHub/source are the defaults)"
 		echo "                         AEGISONE_TAIL_CHANNEL = stable|nightly  (AegisOneTail is APT-only)"
 		echo "                         AEGISONE_CLI_METHOD = apt|direct  AEGISONE_CLI_CHANNEL = stable|nightly"
 		echo "                         AEGISONE_SYSTEM_UPGRADE = yes|no  (optional full apt upgrade at start; default: ask / no if non-interactive)"
@@ -4613,7 +4613,7 @@ show_aegisonequilld_menu() {
 	draw_hr
 	echo ""
 	echo -e "  ${GREEN}${BOLD}[1]${NC} ${BOLD}Install AegisOneQuilld${NC}"
-	echo -e "     ${GREEN}→ ${BOLD}APT only${NC}${GREEN} via MythicalSystems repo (stable or nightly)${NC}"
+	echo -e "     ${GREEN}→ ${BOLD}GitHub release binary${NC}${GREEN} (recommended) or build from local checkout${NC}"
 	echo -e "     ${BLUE}→ Web hosting daemon (Docker + reverse proxy)${NC}"
 	echo -e "     ${BLUE}→ Launches ${BOLD}aegisonequilld configure${NC} / ${BOLD}quilld configure${NC} to finish setup${NC}"
 	echo ""
@@ -4622,7 +4622,7 @@ show_aegisonequilld_menu() {
 	echo -e "     ${BLUE}→ Stops and removes the APT package and optional data${NC}"
 	echo ""
 	echo -e "  ${YELLOW}${BOLD}[3]${NC} ${BOLD}Update AegisOneQuilld${NC}"
-	echo -e "     ${GREEN}→ ${BOLD}apt upgrade${NC}${GREEN} - clean updates, supports stable ↔ nightly switches${NC}"
+	echo -e "     ${GREEN}→ ${BOLD}GitHub/source${NC}${GREEN} updates (or apt upgrade for legacy APT installs)${NC}"
 	echo ""
 	draw_hr
 }
@@ -4681,17 +4681,142 @@ install_aegisonequilld_apt() {
 	log_success "Installed ${pkg} via APT (quilld is available as a short alias)."
 }
 
+# Write the systemd unit for a direct/source AegisOneQuilld install
+# (mirrors Quilld/packaging/aegisonequilld.service).
+write_aegisonequilld_systemd_unit() {
+	cat <<EOF | tee /etc/systemd/system/aegisonequilld.service >/dev/null
+[Unit]
+Description=AegisOneQuilld Web Node Daemon
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+ConditionPathExists=/etc/aegisonequilld/config.yml
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/etc/aegisonequilld
+ExecStart=/usr/local/bin/aegisonequilld --config /etc/aegisonequilld/config.yml
+Restart=on-failure
+RestartSec=5
+StartLimitInterval=180
+StartLimitBurst=30
+Environment=DOTNET_ENVIRONMENT=Production
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+EOF
+}
+
+# Build AegisOneQuilld from a checkout dir ($1/Quilld) via dotnet publish
+# and install the single-file binary to /usr/local/bin/aegisonequilld.
+build_aegisonequilld_from_checkout() {
+	local quilld_dir="$1/Quilld"
+	if [ ! -f "${quilld_dir}/AegisOneQuilld.csproj" ]; then
+		log_error "Quilld checkout not found under $1 (expected ${quilld_dir}/AegisOneQuilld.csproj)."
+		return 1
+	fi
+	if ! command -v dotnet >/dev/null 2>&1; then
+		log_error ".NET SDK is not installed; cannot build AegisOneQuilld from source. Install dotnet-sdk-10.0 or use the GitHub release binary."
+		return 1
+	fi
+	local rid out bin
+	rid="$([[ "$(uname -m)" == "x86_64" ]] && echo "linux-x64" || echo "linux-arm64")"
+	out="$(mktemp -d)"
+	log_info "Building AegisOneQuilld (${rid}) from ${quilld_dir}..."
+	if ! (cd "$quilld_dir" && dotnet publish AegisOneQuilld.csproj -c Release -r "$rid" --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o "$out" --nologo) >>"$LOG_FILE" 2>&1; then
+		log_error "Failed to build AegisOneQuilld (see log)."
+		rm -rf "$out"
+		return 1
+	fi
+	bin=""
+	for cand in "$out/aegisonequilld" "$out/AegisOneQuilld"; do
+		[ -f "$cand" ] && bin="$cand" && break
+	done
+	if [ -z "$bin" ]; then
+		log_error "Published AegisOneQuilld binary not found in build output."
+		rm -rf "$out"
+		return 1
+	fi
+	install -m 0755 "$bin" /usr/local/bin/aegisonequilld
+	rm -rf "$out"
+}
+
+# Download the AegisOneQuilld binary: built from the local checkout when
+# AEGISONE_LOCAL_DIR is set, otherwise the GitHub release asset
+# aegisonequilld_linux_{amd64,arm64} from this repo.
+download_aegisonequilld_binary_from_github() {
+	if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "${AEGISONE_LOCAL_DIR}/Quilld/AegisOneQuilld.csproj" ]; then
+		build_aegisonequilld_from_checkout "${AEGISONE_LOCAL_DIR}"
+		return $?
+	fi
+	local arch tmp url
+	arch="$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
+	url="https://github.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/releases/latest/download/aegisonequilld_linux_${arch}"
+	log_info "Downloading AegisOneQuilld from ${url}..."
+	tmp="$(mktemp)"
+	if ! curl -fL --retry 3 -o "$tmp" "$url"; then
+		log_error "Failed to download ${url}. Check the GitHub release exists and this host has network access (or build from a local checkout with --local)."
+		rm -f "$tmp"
+		return 1
+	fi
+	install -m 0755 "$tmp" /usr/local/bin/aegisonequilld
+	rm -f "$tmp"
+}
+
+install_aegisonequilld_direct() {
+	create_aegisonequilld_directories
+	if ! download_aegisonequilld_binary_from_github; then
+		return 1
+	fi
+	write_aegisonequilld_systemd_unit
+	systemctl daemon-reload >/dev/null 2>&1 || true
+	systemctl enable aegisonequilld >/dev/null 2>&1 || true
+}
+
+install_aegisonequilld_source() {
+	create_aegisonequilld_directories
+	if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "${AEGISONE_LOCAL_DIR}/Quilld/AegisOneQuilld.csproj" ]; then
+		build_aegisonequilld_from_checkout "${AEGISONE_LOCAL_DIR}" || return 1
+	else
+		local stage
+		stage="$(mktemp -d)"
+		log_step "Fetching AegisOneQuilld sources from GitHub..."
+		if ! aegisone_fetch_repo_tree "$stage"; then
+			rm -rf "$stage"
+			return 1
+		fi
+		build_aegisonequilld_from_checkout "$stage" || { rm -rf "$stage"; return 1; }
+		rm -rf "$stage"
+	fi
+	write_aegisonequilld_systemd_unit
+	systemctl daemon-reload >/dev/null 2>&1 || true
+	systemctl enable aegisonequilld >/dev/null 2>&1 || true
+}
+
 install_aegisonequilld() {
 	log_step "Installing AegisOneQuilld web hosting daemon..."
 
-	# AegisOneQuilld is APT-only (no direct GitHub binary installs).
-	if ! prompt_daemon_install_method "AegisOneQuilld" "AEGISONE_QUILLD_METHOD" "AEGISONE_QUILLD_CHANNEL" "apt_only"; then
+	# GitHub release binary (default) or local-checkout build; legacy APT opt-in.
+	if ! prompt_daemon_install_method "AegisOneQuilld" "AEGISONE_QUILLD_METHOD" "AEGISONE_QUILLD_CHANNEL"; then
 		return 1
 	fi
 	ensure_docker_for_daemon "AegisOneQuilld"
 
-	if ! install_aegisonequilld_apt; then
-		return 1
+	if [ "$DAEMON_INSTALL_METHOD" = "apt" ]; then
+		if ! install_aegisonequilld_apt; then
+			return 1
+		fi
+	elif [ "$DAEMON_INSTALL_METHOD" = "source" ]; then
+		if ! install_aegisonequilld_source; then
+			return 1
+		fi
+	else
+		if ! install_aegisonequilld_direct; then
+			return 1
+		fi
 	fi
 
 	log_success "AegisOneQuilld daemon installed successfully."
@@ -4775,17 +4900,32 @@ update_aegisonequilld() {
 		return 1
 	fi
 
-	if ! mythicalsystems_apt_supported; then
-		log_error "AegisOneQuilld updates are APT-only and require Debian/Ubuntu with apt-get."
-		return 1
-	fi
-
 	local apt_pkg
 	apt_pkg="$(aegisonequilld_apt_package_name)"
 
+	# Direct/source installs update from GitHub (or rebuild from the checkout).
+	if [ -z "$apt_pkg" ] && [ -x /usr/local/bin/aegisonequilld ]; then
+		systemctl stop aegisonequilld >/dev/null 2>&1 || true
+		log_info "Updating AegisOneQuilld binary (GitHub release / local checkout)..."
+		if ! download_aegisonequilld_binary_from_github; then
+			log_error "AegisOneQuilld binary update failed."
+			return 1
+		fi
+		write_aegisonequilld_systemd_unit
+		systemctl daemon-reload >/dev/null 2>&1 || true
+		systemctl start aegisonequilld >/dev/null 2>&1 || true
+		log_success "AegisOneQuilld daemon updated successfully."
+		return 0
+	fi
+
+	if ! mythicalsystems_apt_supported; then
+		log_error "AegisOneQuilld updates require either a direct binary install or Debian/Ubuntu with apt-get."
+		return 1
+	fi
+
 	# Legacy direct installs: migrate onto the APT package, then upgrade.
 	if [ -z "$apt_pkg" ]; then
-		log_warn "Direct binary install detected. AegisOneQuilld is APT-only - migrating to the APT package..."
+		log_warn "No binary or package install detected - installing via APT..."
 		DAEMON_APT_CHANNEL="stable"
 		if [ "${PREFER_DEV:-no}" = "yes" ]; then
 			DAEMON_APT_CHANNEL="nightly"

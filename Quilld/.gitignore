@@ -1,0 +1,29 @@
+bin/
+obj/
+/packages/
+/bins/
+/dist/
+/publish/
+native/fqctl/build/
+packaging/changelog.yaml
+packaging/aegisonequilld.metainfo.xml
+riderModule.iml
+/_ReSharper.Caches/
+logs/
+config.yml
+config.cfg
+
+# IDE / local Rider state
+.idea/
+*.user
+*.DotSettings.user
+
+# Reference clones only not part of AegisOneQuilld
+/wings/
+/fusequota/
+/aegisone/
+id_rsa
+sync.bash
+console.bash
+AegisOneWings/
+console.bash
