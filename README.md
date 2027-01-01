@@ -94,9 +94,10 @@ From a clone you can also install entirely offline/from LAN files:
 git clone https://github.com/anuragbiswas8817-beep/Aegis-One.git
 cd Aegis-One
 # Panel + Wings from this checkout only (no downloads for the trees):
-panel/installer/install.bash --local            # auto-detects the checkout
+./install.bash --local                          # repo-root installer; auto-detects the checkout
 # …or an explicit path / fully non-interactive:
-AEGISONE_COMPONENT=panel panel/installer/install.bash --local-dir "$PWD"
+AEGISONE_COMPONENT=panel ./install.bash --local-dir "$PWD"
+# (panel/installer/install.bash is the same installer.)
 ```
 
 `--local-node` additionally initializes a node on this host: it creates (or

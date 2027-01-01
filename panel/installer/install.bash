@@ -64,7 +64,7 @@ while [[ $# -gt 0 ]]; do
 		shift 2
 		;;
 	--local)
-		# Auto-detect a local checkout around this script (panel/installer/install.bash).
+		# Auto-detect a local checkout around this script (repo-root install.bash or panel/installer/install.bash).
 		LOCAL_DIR_CLI="__AUTO__"
 		shift
 		;;
@@ -168,7 +168,7 @@ while [[ $# -gt 0 ]]; do
 		echo "                         AEGISONE_SYSTEM_UPGRADE = yes|no  (optional full apt upgrade at start; default: ask / no if non-interactive)"
 		echo "                         AEGISONE_COMPONENT=aegisonequilld AEGISONE_ACTION=install AEGISONE_QUILLD_SKIP_CONFIGURE=true"
 		echo "  --local-dir DIR        Install panel + Wings files from a local checkout at DIR (no download)"
-	echo "  --local                Auto-detect a local checkout around this script (panel/installer/install.bash)"
+	echo "  --local                Auto-detect a local checkout around this script (./install.bash or panel/installer/install.bash)"
 	echo "  --local-node           Also initialize a local node: create Location + Node in the panel," 
 	echo "                         configure this Wings with join-data, start it and wait until it is online"
 	echo "  --wings-method M       Wings install method: github (release binary, default) | source (build) | apt (legacy upstream APT)"
@@ -228,7 +228,7 @@ if [ -z "$AEGISONE_LOCAL_DIR" ] && [ -n "$_aegisone_script_dir" ]; then
 fi
 if [ "$LOCAL_DIR_CLI" = "__AUTO__" ] && [ -z "$AEGISONE_LOCAL_DIR" ]; then
 	echo "Error: --local given but no AegisOne checkout found around this script." >&2
-	echo "Run it from a clone (panel/installer/install.bash) or pass --local-dir /path/to/Aegis-One." >&2
+	echo "Run it from a clone (./install.bash or panel/installer/install.bash) or pass --local-dir /path/to/Aegis-One." >&2
 	exit 1
 fi
 if [ -n "$AEGISONE_LOCAL_DIR" ] && [ ! -f "$AEGISONE_LOCAL_DIR/panel/docker-compose.yml" ]; then
@@ -244,7 +244,7 @@ case "$(printf '%s' "${AEGISONE_LOCAL_NODE:-}" | tr '[:upper:]' '[:lower:]')" in
 esac
 
 # Experimental C# installer, also switchable from the environment so `curl | bash` needs no flags:
-#   curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | AEGISONE_EXPERIMENTAL_INSTALLER=true bash
+#   curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/install.bash | AEGISONE_EXPERIMENTAL_INSTALLER=true bash
 # (the variable must be on the bash side of the pipe, or exported before).
 case "$(printf '%s' "${AEGISONE_EXPERIMENTAL_INSTALLER:-${AEGISONE_CLI_INSTALLER:-}}" | tr '[:upper:]' '[:lower:]')" in
 1 | true | yes | on) USE_CLI_INSTALLER=true ;;
@@ -320,7 +320,7 @@ aegisone_save_installer_to_root() {
 		fi
 		rm -f "$tmp"
 	fi
-	if curl -fsSL -o "$tmp" "$(aegisone_github_raw_url refs/heads/main/panel/installer/install.bash)" 2>/dev/null; then
+	if curl -fsSL -o "$tmp" "$(aegisone_github_raw_url refs/heads/main/install.bash)" 2>/dev/null || curl -fsSL -o "$tmp" "$(aegisone_github_raw_url refs/heads/main/panel/installer/install.bash)" 2>/dev/null; then
 		if mv -f "$tmp" "$dest" 2>/dev/null && chmod +x "$dest" 2>/dev/null; then
 			log_info "Installer saved to ${dest} (re-run anytime: ${dest})"
 			return 0
@@ -458,7 +458,7 @@ aegisone_github_url() {
 }
 
 aegisone_github_raw_url() {
-	# $1 = path suffix after the repo, e.g. refs/heads/main/panel/installer/install.bash
+	# $1 = path suffix after the repo, e.g. refs/heads/main/install.bash
 	echo "https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/$1"
 }
 
@@ -6482,7 +6482,7 @@ install_aegisone_command() {
 # Handle special "run-script" command
 if [ "$1" = "run-script" ]; then
     echo "Running aegisone installer script..."
-    curl -sSL https://raw.githubusercontent.com/__AEGISONE_GITHUB_OWNER__/__AEGISONE_GITHUB_REPO__/main/panel/installer/install.bash | bash
+    curl -sSL https://raw.githubusercontent.com/__AEGISONE_GITHUB_OWNER__/__AEGISONE_GITHUB_REPO__/main/install.bash | bash
     exit $?
 fi
 
@@ -10792,7 +10792,7 @@ if [ -f /etc/os-release ]; then
 			log_warn "AegisOneWings is not installed here - skipping wings update."
 		fi
 		# Refresh the /root copy from GitHub so the next run is current.
-		if [ -d /root ] && curl -fsSL -o "/root/install.bash.tmp.$$" "$(aegisone_github_raw_url refs/heads/main/panel/installer/install.bash)" 2>/dev/null; then
+		if [ -d /root ] && { curl -fsSL -o "/root/install.bash.tmp.$$" "$(aegisone_github_raw_url refs/heads/main/install.bash)" 2>/dev/null || curl -fsSL -o "/root/install.bash.tmp.$$" "$(aegisone_github_raw_url refs/heads/main/panel/installer/install.bash)" 2>/dev/null; }; then
 			mv -f "/root/install.bash.tmp.$$" /root/install.bash 2>/dev/null && chmod +x /root/install.bash 2>/dev/null || rm -f "/root/install.bash.tmp.$$"
 		fi
 		if [ "$_aegisone_failed" = true ]; then
