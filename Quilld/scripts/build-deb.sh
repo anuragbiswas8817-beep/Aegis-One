@@ -79,7 +79,7 @@ ensure_nfpm() {
 mkdir -p "${OUT_DIR}"
 ensure_nfpm
 
-VERSION="${VERSION}" ./scripts/generate-deb-metadata.sh
+VERSION="${VERSION}" bash scripts/generate-deb-metadata.sh
 
 echo "Building AegisOneQuilld ${VERSION} (${NFPM_NAME}) for: ${ARCHES}"
 

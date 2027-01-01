@@ -27,9 +27,9 @@ old/
 /blueprintconverter/
 .cursor/
 node_modules
-package-lock.json
-pnpm-lock.yaml
-package.json
+/package-lock.json
+/pnpm-lock.yaml
+/package.json
 tests
 !backend/tests/
 backend/tests/*

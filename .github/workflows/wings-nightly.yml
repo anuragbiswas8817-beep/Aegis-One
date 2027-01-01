@@ -41,7 +41,7 @@ jobs:
           PACKAGE_CHANNEL: dev
           CGO_ENABLED: 0
           SRC_PATH: github.com/anuragbiswas8817-beep/Aegis-One/wings
-        run: ./scripts/build-deb.sh
+        run: bash scripts/build-deb.sh
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -77,7 +77,7 @@ jobs:
 
           for deb_file in "${deb_files[@]}"; do
             set +e
-            ./scripts/nexus-upload-deb.sh "${deb_file}"
+            bash scripts/nexus-upload-deb.sh "${deb_file}"
             status=$?
             set -e
             if [ "${status}" -eq 1 ]; then

@@ -64,7 +64,7 @@ jobs:
         env:
           PACKAGE_CHANNEL: prod
           VERSION: ${{ steps.deb_version.outputs.version }}
-        run: ./scripts/build-deb.sh
+        run: bash scripts/build-deb.sh
 
       - name: Extract changelog
         env:
@@ -151,7 +151,7 @@ jobs:
                 ;;
             esac
             set +e
-            ./scripts/nexus-upload-deb.sh "${deb_file}"
+            bash scripts/nexus-upload-deb.sh "${deb_file}"
             status=$?
             set -e
             # 0 = uploaded, 2 = already present, 3 = refused dirty version
@@ -279,7 +279,7 @@ jobs:
                 ;;
             esac
             set +e
-            ./scripts/nexus-upload-deb.sh "${deb_file}"
+            bash scripts/nexus-upload-deb.sh "${deb_file}"
             status=$?
             set -e
             # 0 = uploaded, 2 = already present, 3 = refused dirty version

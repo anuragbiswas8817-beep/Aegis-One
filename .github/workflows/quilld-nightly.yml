@@ -46,7 +46,7 @@ jobs:
       - name: Build binaries and aegisonequilld-dev packages
         env:
           PACKAGE_CHANNEL: dev
-        run: ./scripts/build-deb.sh
+        run: bash scripts/build-deb.sh
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -68,8 +68,8 @@ jobs:
           set -euo pipefail
 
           if [ -z "${NEXUS_USERNAME}" ] || [ -z "${NEXUS_PASSWORD}" ]; then
-            echo "NEXUS_USERNAME and NEXUS_PASSWORD secrets must be configured"
-            exit 1
+            echo "Nexus credentials are not configured; skipping APT upload."
+            exit 0
           fi
 
           shopt -s nullglob
@@ -82,7 +82,7 @@ jobs:
 
           for deb_file in "${deb_files[@]}"; do
             set +e
-            ./scripts/nexus-upload-deb.sh "${deb_file}"
+            bash scripts/nexus-upload-deb.sh "${deb_file}"
             status=$?
             set -e
             if [ "${status}" -eq 1 ]; then
@@ -141,3 +141,30 @@ jobs:
           tags: ${{ steps.docker_meta.outputs.tags }}
           cache-from: type=gha,scope=aegisonequilld-docker
           cache-to: type=gha,mode=max,scope=aegisonequilld-docker
+
+  publish-nightly:
+    name: Publish nightly release
+    needs: build-and-publish
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: aegisonequilld-dev-${{ github.sha }}
+          path: dist
+
+      - name: Publish nightly release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: aegisonequilld-nightly
+          name: AegisOneQuilld Nightly
+          prerelease: true
+          make_latest: false
+          body: "Nightly build from commit ${{ github.sha }}."
+          fail_on_unmatched_files: true
+          files: |
+            dist/aegisonequilld_linux_*
+            dist/*.deb
+            dist/checksums.txt
