@@ -6280,7 +6280,7 @@ render_reverse_proxy_template() {
 	local domain="$2"
 	local dest="$3"
 	local local_file="/var/www/aegisone/${relative_path}"
-	local remote_url="https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/refs/heads/main/${relative_path}"
+	local remote_url="https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/refs/heads/main/panel/${relative_path}"
 	local tmp
 
 	if [ -z "$domain" ]; then

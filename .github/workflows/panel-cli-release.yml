@@ -31,7 +31,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.tag || github.ref }}
+          # Manual reruns backfill CLI binaries onto an existing panel release.
+          # Older tags (e.g. panel-v2.0.14) predate panel/cli/, so build from
+          # main and attach to the requested tag's release; tag pushes build
+          # from the tag itself.
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
 
       - name: Set version tag
         id: version
