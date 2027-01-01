@@ -17,7 +17,7 @@ public static class ReverseProxyService
     /// <param name="certDir">Directory holding fullchain.pem/privkey.pem. Null means /etc/letsencrypt/live/&lt;domain&gt;.</param>
     public static async Task<string> RenderAsync(WebServer server, bool ssl, string domain, int panelPort, string? certDir, Action<string> log)
     {
-        var relative = $".github/docker/{(ssl ? "ssl" : "plaintext")}/{(server == WebServer.Nginx ? "nginx.conf" : "apache2.conf")}";
+        var relative = $"panel/.github/docker/{(ssl ? "ssl" : "plaintext")}/{(server == WebServer.Nginx ? "nginx.conf" : "apache2.conf")}";
         var local = Path.Combine(InstallerPaths.PanelRoot, relative);
         string template;
         if (File.Exists(local))

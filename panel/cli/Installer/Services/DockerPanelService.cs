@@ -67,8 +67,8 @@ public static class DockerPanelService
     }
 
     public static string ComposeUrl(InstallerOptions o) => o.UseDev
-        ? $"{InstallerPaths.RawGitHub}/{o.DevBranch ?? "develop"}/docker-compose.v2.dev.yml"
-        : $"{InstallerPaths.RawGitHub}/main/docker-compose.yml";
+        ? $"{InstallerPaths.RawGitHub}/{o.DevBranch ?? "develop"}/panel/docker-compose.v2.dev.yml"
+        : $"{InstallerPaths.RawGitHub}/main/panel/docker-compose.yml";
 
     public static async Task DownloadComposeAsync(InstallerOptions o, Action<string> log)
     {
