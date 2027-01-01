@@ -6,7 +6,7 @@
 
 - The product was renamed from FeatherPanel to **AegisOne**, and Wings from FeatherWings to **AegisOneWings**. Sub-brand suffixes are preserved, e.g. FeatherOS → AegisOneOS, FeatherCloud → AegisOneCloud, FeatherZeroTrust → AegisOneZeroTrust, FeatherQuilld → AegisOneQuilld, FeatherTail → AegisOneTail, FeatherCli → AegisOneCli.
 - **Breaking for existing installs:** environment variables (`FEATHERPANEL_*`/`FEATHER_*` → `AEGISONE_*`, installer `FP_*` → `AEGISONE_*`), database tables/columns/settings keys, HTTP headers (`X-AegisOne-*`, `X-AegisOne-UI-*`), plugin API (`FP_ACTIONS`/`FP_EVENTS` → `AEGISONE_*`, `fp:` events → `aegisone:`, `fp-` CSS classes → `aegisone-`, `.fpa` packages → `.aegisone`, permission files `.fpperm` → `.aegisoneperm`), Docker image/service names and domains were renamed to match. Fresh installs are unaffected; see the rebrand mapping in the repository root `README.md` before upgrading an existing deployment.
-- New shield logo (repository `assets/logo.svg`) replaces the feather artwork, including the installer banner.
+- New emblem logo (repository `assets/logo.png`) replaces the feather artwork everywhere — default panel/PWA logo (`/logo.png`, `/assets/logo.png`), favicons and Apple touch icon, Wings packaging icons and the installer banner.
 
 ## v1.6.1 STABLE
 

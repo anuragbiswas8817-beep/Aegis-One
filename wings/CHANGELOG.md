@@ -2,7 +2,7 @@
 
 ### Changed (rebrand to AegisOneWings)
 
-- Wings was renamed from FeatherWings to **AegisOneWings**: Go module `github.com/mythicalltd/aegisonewings`, systemd unit and APT package `aegisonewings` (`aegisonewings-dev` for nightly), config under `/etc/aegisone/`, desktop/icon id `org.mythicalsystems.AegisOneWings`, and the internal proxy package `aegisoneproxy`. The new shield logo in `packaging/icons/` replaces the feather artwork. This is a breaking rename for existing nodes (unit name, package name, config paths and panel↔node headers changed); see the rebrand mapping in the repository root `README.md`.
+- Wings was renamed from FeatherWings to **AegisOneWings**: Go module `github.com/mythicalltd/aegisonewings`, systemd unit and APT package `aegisonewings` (`aegisonewings-dev` for nightly), config under `/etc/aegisone/`, desktop/icon id `org.mythicalsystems.AegisOneWings`, and the internal proxy package `aegisoneproxy`. The new emblem logo in `packaging/icons/` replaces the feather artwork. This is a breaking rename for existing nodes (unit name, package name, config paths and panel↔node headers changed); see the rebrand mapping in the repository root `README.md`.
 
 ### Added
 

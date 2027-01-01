@@ -8,26 +8,22 @@ public static class Banner
 {
     private static readonly string[] Logo =
     {
-        "⠀⠀⠀⠀⣀⣀⣀⣀⣀⣀⣠⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣄⣀⣀⣀⣀⣀⣀",
-        "⠀⠀⠀⣿⣿⠿⠿⠿⠿⠿⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠿⠿⠿⠿⠿⣿⣿",
-        "⠀⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿",
-        "⠀⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣼⣿⣾⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿",
-        "⠀⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣾⣿⠏⠘⢿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿",
-        "⠀⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣠⣿⡿⠃⠀⠀⠈⢿⣿⣦⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿",
-        "⠀⠀⠀⣿⣿⡀⠀⠀⠀⠀⠀⠀⣴⣿⣿⣷⣶⣶⣶⣶⣶⣿⣿⣧⡀⠀⠀⠀⠀⠀⢀⣿⣿",
-        "⠀⠀⠀⢸⣿⣇⠀⠀⠀⠀⢀⣾⣿⠟⠈⠉⠉⠉⠉⠉⠉⠁⠹⣿⣷⡀⠀⠀⠀⠀⣸⣿⡇",
-        "⠀⠀⠀⠀⢻⢿⣄⠀⠀⠀⠀⠈⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠁⠀⠀⠀⠀⣠⡿⡟",
-        "⠀⠀⠀⠀⠀⠙⢿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣾⡿⠋",
-        "⠀⠀⠀⠀⠀⠀⠀⠙⢿⣷⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣾⡿⠋",
-        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⢿⣷⣶⣤⣀⠀⠀⠀⠀⣀⣤⣶⣾⡿⠟⠋",
-        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠛⠿⣿⣶⢶⣿⠿⠛⠉⠉",
-        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠈",
+        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣼⣦⡀",
+        "⠀⠀⠀⠀⠀⠀⠀⢀⣀⣠⣤⣶⡾⢋⣴⣿⣿⣿⣿⣦⡙⢶⣶⣤⣄⣀",
+        "⠀⠀⠀⠀⠀⢀⣿⣿⠛⠛⠉⢁⣴⣿⣿⣿⠟⢿⣿⣿⣿⣦⠉⠉⠛⠻⣿⣿",
+        "⠀⠀⠀⠀⠀⢸⣿⣿⠀⠀⣰⣿⣿⣿⡿⠋⠀⠀⠙⠿⠿⠿⠷⢀⣀⣀⣋⣭⡤⠤⠖⠒⠂",
+        "⠀⠀⠀⠀⠀⢸⣿⠏⣠⣾⣿⣿⡿⢋⣠⣶⣶⣶⣾⣿⠿⠿⢟⣛⣫⣉⢥⣶",
+        "⠀⠀⠀⠀⠀⠈⣡⣾⣿⣿⣿⣿⣾⠿⠿⠛⠋⠉⠁⠐⠚⠛⠻⣿⣿⣿⣷⣝",
+        "⠀⠀⠀⠀⣠⣾⡿⠿⣛⣋⡉⠁⠀⠀⢀⣠⣴⣦⣄⡀⠀⠀⠀⣈⡻⠿⢿⣿⣷⣄",
+        "⠀⠀⠀⠈⠉⠀⠀⠀⠙⢿⣿⣦⣄⡈⠉⠉⠉⠉⠉⠉⢁⣤⣶⣿⠿⠁⠀⠀⠈⠉⠁",
+        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⠿⣿⣷⣦⣄⣠⣴⣾⣿⠿⠋⠁",
+        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⠿⠿⠛⠉",
     };
 
     private const string Title = "AegisOne Installer";
 
     /// <summary>
-    /// Draws the shield logo "growing" from the bottom point upwards while the gradient sweeps across it,
+    /// Draws the AegisOne emblem (braille trace of assets/logo.png) "growing" from the bottom upwards
     /// then types out the title. Falls back to a static banner when the terminal can't animate.
     /// </summary>
     public static async Task ShowAsync(bool animate)
