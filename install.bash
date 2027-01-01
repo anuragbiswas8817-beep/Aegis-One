@@ -256,6 +256,7 @@ if [ "$USE_CLI_INSTALLER" = false ] && { [ -t 0 ] || { [ -t 1 ] && { : </dev/tty
 	echo ""
 	echo "AegisOne has a new experimental C# installer."
 	echo "Would you like to try it? It may be less stable than this Bash installer."
+	echo "Answering y skips the Bash installer menu and runs the experimental C# installer instead."
 	printf "Use the experimental C# installer? (y/N): "
 	CLI_INSTALLER_CHOICE=""
 	if [ -t 0 ]; then
@@ -3395,7 +3396,7 @@ prompt() {
 	local __input=""
 	if [ -t 0 ]; then
 		read -r -p "$message" __input || true
-	elif [ -r /dev/tty ]; then
+	elif { : </dev/tty; } 2>/dev/null; then
 		# Read from the real terminal
 		read -r -p "$message" __input </dev/tty || true
 	fi
@@ -3409,7 +3410,7 @@ prompt_secret() {
 	if [ -t 0 ]; then
 		read -r -s -p "$message" __input || true
 		echo
-	elif [ -r /dev/tty ]; then
+	elif { : </dev/tty; } 2>/dev/null; then
 		# Read from the real terminal
 		read -r -s -p "$message" __input </dev/tty || true
 		echo
@@ -3878,7 +3879,7 @@ setup_mythicalsystems_apt_repo() {
 				install -d -m 0755 /etc/apt/keyrings || exit 1
 			tmp_keyring="$(mktemp "${keyring}.XXXXXX")" || exit 1
 			trap 'rm -f -- "$tmp_keyring"' EXIT
-			curl -fsSL https://apt.mythicalsystems.org/repository/keys/public.gpg |
+			curl -fsSL --connect-timeout 15 --max-time 60 https://apt.mythicalsystems.org/repository/keys/public.gpg |
 				gpg --batch --dearmor >"$tmp_keyring" &&
 				chmod 0644 "$tmp_keyring" &&
 				mv -fT -- "$tmp_keyring" "$keyring"
@@ -3899,7 +3900,7 @@ setup_mythicalsystems_apt_repo() {
 		return 1
 	fi
 
-	if ! apt-get update -qq >>"$LOG_FILE" 2>&1; then
+	if ! apt-get update -qq -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Acquire::Retries=2 >>"$LOG_FILE" 2>&1; then
 		log_error "Failed to refresh APT. See $LOG_FILE."
 		return 1
 	fi
@@ -5465,7 +5466,7 @@ install_aegisonecli_direct() {
 	if ! (
 		tmp_binary="$(mktemp "${target}.XXXXXX")" || exit 1
 		trap 'rm -f -- "$tmp_binary"' EXIT
-		curl -fL -o "$tmp_binary" "$url" &&
+		curl -fL --connect-timeout 20 --max-time 900 -o "$tmp_binary" "$url" &&
 			file -b "$tmp_binary" | grep -q '^ELF ' &&
 			chmod 0755 "$tmp_binary" &&
 			mv -fT -- "$tmp_binary" "$target"
@@ -8453,7 +8454,7 @@ install_aegisonecli_for_channel() {
 }
 
 ensure_aegisonecli_installer() {
-	local channel="${AEGISONE_CLI_CHANNEL:-}" method="${AEGISONE_CLI_METHOD:-apt}"
+	local channel="${AEGISONE_CLI_CHANNEL:-}" method="${AEGISONE_CLI_METHOD:-direct}"
 	case "${channel,,}" in
 	nightly | dev | development) channel="nightly" ;;
 	stable | release) channel="stable" ;;
@@ -8470,7 +8471,7 @@ ensure_aegisonecli_installer() {
 	esac
 	mythicalsystems_apt_supported || method="direct"
 
-	if [ "$method" = "apt" ]; then
+	if mythicalsystems_apt_supported; then
 		install_packages curl ca-certificates file
 	fi
 	if install_aegisonecli_for_channel "$channel" "$method"; then
@@ -8498,8 +8499,8 @@ if [ "$USE_CLI_INSTALLER" = true ]; then
 		fi
 		exec "$AEGISONECLI_BIN" install "${CLI_SUBCOMMAND[@]}" "${CLI_FORWARD_ARGS[@]}"
 	fi
-	log_error "Could not start the AegisOneCLI installer. See $LOG_FILE for details. The Bash installer was not started."
-	exit 1
+	log_warn "Could not start the AegisOneCLI installer (see $LOG_FILE for details). Falling back to the Bash installer."
+	USE_CLI_INSTALLER=false
 fi
 
 if [ -f /etc/os-release ]; then
@@ -8621,10 +8622,8 @@ if [ -f /etc/os-release ]; then
 
 	log_success "Supported OS detected: $OS $OS_VERSION"
 
-	# Update system and ensure essential packages (sudo, curl, etc.) are installed
-	ensure_system_ready || {
-		log_warn "System preparation had issues. Installation may fail. Continuing..."
-	}
+	# (ensure_system_ready runs after menu selection below, so the
+	# component/operation options are shown immediately.)
 
 	# Check if Docker is already installed
 	check_existing_docker() {
@@ -8916,6 +8915,10 @@ if [ -f /etc/os-release ]; then
 	while [[ ! "$COMPONENT_TYPE" =~ ^[1-9]$ ]]; do
 		show_main_menu
 		prompt "${BOLD}Enter component${NC} ${BLUE}(1/2/3/4/5/6/7/8/9)${NC}: " COMPONENT_TYPE
+		if [ -z "${COMPONENT_TYPE:-}" ] && [ ! -t 0 ] && ! { : </dev/tty; } 2>/dev/null; then
+			log_error "No terminal available to choose from the menu. Re-run in a terminal, or set AEGISONE_COMPONENT=panel|wings|cli|ssl|db|proxmox|aegisonequilld|config|update-all and AEGISONE_ACTION=install|update|uninstall."
+			exit 1
+		fi
 		if [[ ! "$COMPONENT_TYPE" =~ ^[1-9]$ ]]; then
 			echo -e "${RED}Invalid input.${NC} Please enter ${YELLOW}1${NC}, ${YELLOW}2${NC}, ${YELLOW}3${NC}, ${YELLOW}4${NC}, ${YELLOW}5${NC}, ${YELLOW}6${NC}, ${YELLOW}7${NC}, ${YELLOW}8${NC}, or ${YELLOW}9${NC}."
 			sleep 1
@@ -9164,6 +9167,12 @@ if [ -f /etc/os-release ]; then
 	panel_domain=""
 	PANEL_SSL_CHOICE=""
 	ALLOW_BROKEN_STACK=false
+
+	# Update system and ensure essential packages (sudo, curl, etc.) are
+	# installed — after menu selection, so options appear immediately.
+	ensure_system_ready || {
+		log_warn "System preparation had issues. Installation may fail. Continuing..."
+	}
 
 	# Handle operations based on component and action
 	if [ "$COMPONENT_TYPE" = "1" ] && [ "$INST_TYPE" = "1" ]; then
