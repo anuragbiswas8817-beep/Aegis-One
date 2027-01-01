@@ -5447,7 +5447,7 @@ install_aegisonecli_direct() {
 	local url="https://github.com/anuragbiswas8817-beep/Aegis-One/releases/${release}/${binary_name}"
 	local target="/usr/local/bin/${name}"
 
-	log_info "Downloading: ${binary_name} (${name})"
+	log_info "Downloading: ${binary_name} (${name}) from ${url}"
 	if ! (
 		tmp_binary="$(mktemp "${target}.XXXXXX")" || exit 1
 		trap 'rm -f -- "$tmp_binary"' EXIT
