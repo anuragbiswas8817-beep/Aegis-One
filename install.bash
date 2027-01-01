@@ -4136,7 +4136,15 @@ download_wings_binary_from_github() {
 		rm -rf "$tmp"
 		return 1
 	fi
-	local url="https://github.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/releases/latest/download/wings_linux_${arch}"
+	# Wings binaries are published on wings-vX.Y.Z releases, not the panel's
+	# latest release — resolve the newest wings-v* tag carrying the asset.
+	local url wings_tag=""
+	wings_tag=$(curl -fsSL "https://api.github.com/repos/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/releases?per_page=100" 2>/dev/null | grep -o '"tag_name": *"wings-v[^"]*"' | head -n 1 | sed 's/.*"\(wings-v[^"]*\)".*/\1/')
+	if [ -n "$wings_tag" ]; then
+		url="https://github.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/releases/download/${wings_tag}/wings_linux_${arch}"
+	else
+		url="https://github.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/releases/latest/download/wings_linux_${arch}"
+	fi
 	log_info "Downloading AegisOneWings from ${url}..."
 	tmp="$(mktemp)"
 	if ! curl -fL --retry 3 -o "$tmp" "$url"; then
@@ -4912,7 +4920,15 @@ download_aegisonequilld_binary_from_github() {
 	fi
 	local arch tmp url
 	arch="$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
-	url="https://github.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/releases/latest/download/aegisonequilld_linux_${arch}"
+	# No stable quilld-v* releases exist yet; the aegisonequilld-nightly rolling
+	# release carries the binaries. Prefer a stable quilld-v* tag when one appears.
+	local quilld_tag=""
+	quilld_tag=$(curl -fsSL "https://api.github.com/repos/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/releases?per_page=100" 2>/dev/null | grep -o '"tag_name": *"quilld-v[^"]*"' | head -n 1 | sed 's/.*"\(quilld-v[^"]*\)".*/\1/')
+	if [ -n "$quilld_tag" ]; then
+		url="https://github.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/releases/download/${quilld_tag}/aegisonequilld_linux_${arch}"
+	else
+		url="https://github.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/releases/download/aegisonequilld-nightly/aegisonequilld_linux_${arch}"
+	fi
 	log_info "Downloading AegisOneQuilld from ${url}..."
 	tmp="$(mktemp)"
 	if ! curl -fL --retry 3 -o "$tmp" "$url"; then
