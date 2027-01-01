@@ -4,10 +4,11 @@ on:
   push:
     tags:
       - "v*" # runs only when you tag a version like v1.0.0
+      - "panel-v*" # panel releases are tagged panel-vX.Y.Z
   workflow_dispatch:
     inputs:
       version:
-        description: "Version tag to build (e.g., v1.0.3). Leave empty to use current ref."
+        description: "Release tag to publish images for (e.g., panel-v2.0.14). Manual runs build from main; tag pushes build from the tag."
         required: false
         type: string
 
@@ -33,7 +34,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.version || github.ref }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
 
       - name: Set version tag
         id: version
@@ -98,7 +99,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.version || github.ref }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
 
       - name: Set version tag
         id: version
@@ -156,7 +157,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.version || github.ref }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
 
       - name: Set version tag
         id: version
@@ -258,7 +259,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.version || github.ref }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
 
       - name: Set version tag
         id: version
@@ -322,7 +323,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.version || github.ref }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
 
       - name: Set version tag
         id: version
@@ -386,7 +387,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.version || github.ref }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
 
       - name: Set version tag
         id: version
@@ -446,7 +447,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.version || github.ref }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
 
       - name: Set version tag
         id: version
@@ -504,7 +505,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.version || github.ref }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
 
       - name: Set version tag
         id: version
@@ -541,98 +542,3 @@ jobs:
             ghcr.io/anuragbiswas8817-beep/aegisone-mcp:${{ steps.version.outputs.tag }}-linux-amd64 \
             ghcr.io/anuragbiswas8817-beep/aegisone-mcp:${{ steps.version.outputs.tag }}-linux-arm64
 
-  publish-aegisonecli:
-    name: Build & Publish AegisOneCli (Release)
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.inputs.version || github.ref }}
-
-      - name: Set version tag
-        id: version
-        run: |
-          if [ -n "${{ github.event.inputs.version }}" ]; then
-            TAG="${{ github.event.inputs.version }}"
-          elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
-            TAG="${GITHUB_REF#refs/tags/}"
-          else
-            TAG=latest
-          fi
-          echo "tag=$TAG" >> $GITHUB_OUTPUT
-          echo "version=${TAG#v}" >> $GITHUB_OUTPUT
-          echo "Version: $TAG"
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: "10.0.x"
-
-      - name: Cache NuGet packages
-        uses: actions/cache@v4
-        with:
-          path: ~/.nuget/packages
-          key: aegisonecli-publish-nuget-${{ hashFiles('panel/cli/AegisOneCli.csproj') }}
-          restore-keys: aegisonecli-publish-nuget-
-
-      - name: Build binaries and debs
-        working-directory: panel/cli
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-          PACKAGE_CHANNEL: prod
-          ARCHES: amd64 arm64 armhf
-        run: |
-          if [ "$VERSION" = latest ]; then unset VERSION; fi
-          bash scripts/build-deb.sh
-          VERSION="$(cat dist/.deb-version)" bash scripts/publish-binaries.sh
-          bash scripts/write-update-manifest.sh stable "$(cat dist/.deb-version)" "$(git rev-parse HEAD)"
-
-      - name: Upload GitHub Release assets
-        if: github.ref_type == 'tag' || github.event.inputs.version != ''
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.version.outputs.tag }}
-          files: |
-            panel/cli/dist/aegisonecli-linux-x64
-            panel/cli/dist/aegisonecli-linux-arm64
-            panel/cli/dist/aegisonecli-linux-arm
-            panel/cli/dist/aegisonecli-osx-x64
-            panel/cli/dist/aegisonecli-osx-arm64
-            panel/cli/dist/aegisonecli-win-x64.exe
-            panel/cli/dist/aegisonecli-win-arm64.exe
-            panel/cli/dist/aegisonecli-win-x86.exe
-            panel/cli/dist/aegisonecli-version.json
-            panel/cli/scripts/install-aegisonecli.sh
-            panel/cli/scripts/Install-AegisOneCLI.ps1
-            panel/cli/dist/*.deb
-          fail_on_unmatched_files: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Upload debs to AegisOne APT (Nexus)
-        if: github.ref_type == 'tag' || github.event.inputs.version != ''
-        working-directory: panel/cli
-        env:
-          NEXUS_HOST: https://apt.aegisone.org
-          NEXUS_REPOSITORY: AegisOne
-          NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
-          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
-        run: |
-          if [ -z "$NEXUS_USERNAME" ] || [ -z "$NEXUS_PASSWORD" ]; then
-            echo "NEXUS_USERNAME/NEXUS_PASSWORD secrets missing; skipping APT upload."
-            exit 0
-          fi
-          shopt -s nullglob
-          for deb in dist/aegisonecli_*.deb; do
-            bash scripts/nexus-upload-deb.sh "$deb" || {
-              code=$?
-              if [ $code -eq 2 ]; then
-                echo "Already present: $deb"
-              else
-                exit $code
-              fi
-            }
-          done

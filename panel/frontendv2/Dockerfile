@@ -5,7 +5,7 @@ FROM node:24-alpine AS builder
 WORKDIR /app
 
 # Install pnpm
-RUN npm install -g pnpm
+RUN npm install -g pnpm@12
 
 # Copy package files and patches (required by patchedDependencies)
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -19,6 +19,7 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
 COPY . .
 
 # Build the application in standalone mode
+ENV NODE_OPTIONS=--max-old-space-size=8192
 RUN pnpm build
 
 # Production stage with Caddy + Node.js
