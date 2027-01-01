@@ -29,7 +29,17 @@ public static class DockerPanelService
         if (!await Shell.SucceedsAsync("docker", "info"))
             throw new InstallerException("The Docker daemon is not running.", "Check 'systemctl status docker' and 'journalctl -u docker'.");
         if (!await Shell.SucceedsAsync("docker", "compose", "version"))
-            throw new InstallerException("'docker compose' is not available.", "Install the docker-compose-plugin package.");
+        {
+            log("'docker compose' plugin missing; installing it");
+            // Docker's own apt repo calls it docker-compose-plugin; Ubuntu's calls it docker-compose-v2.
+            foreach (var pkg in new[] { "docker-compose-plugin", "docker-compose-v2" })
+            {
+                try { await Apt.EnsureAsync(new[] { pkg }, log); } catch (InstallerException) { }
+                if (await Shell.SucceedsAsync("docker", "compose", "version")) break;
+            }
+            if (!await Shell.SucceedsAsync("docker", "compose", "version"))
+                throw new InstallerException("'docker compose' is not available.", "Install the docker-compose-plugin (or docker-compose-v2) package, then re-run.");
+        }
     }
 
     /// <summary>armv6/armv7 have no native images: register QEMU binfmt handlers so amd64 images run.</summary>

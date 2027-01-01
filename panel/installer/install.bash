@@ -4023,10 +4023,25 @@ prompt_daemon_install_method() {
 	fi
 }
 
+ensure_docker_compose_plugin() {
+	if docker compose version >/dev/null 2>&1; then
+		return 0
+	fi
+	log_step "Docker Compose plugin missing; installing it..."
+	apt-get update -qq >>"$LOG_FILE" 2>&1 || true
+	if apt-get install -y docker-compose-plugin >>"$LOG_FILE" 2>&1 || apt-get install -y docker-compose-v2 >>"$LOG_FILE" 2>&1; then
+		log_success "Docker Compose plugin installed."
+		return 0
+	fi
+	log_warn "Could not install Docker Compose plugin automatically. Install docker-compose-plugin (or docker-compose-v2), then re-run."
+	return 1
+}
+
 ensure_docker_for_daemon() {
 	local label="${1:-daemon}"
 	if command -v docker &>/dev/null; then
 		log_info "Docker is already installed."
+		ensure_docker_compose_plugin || true
 		return 0
 	fi
 	log_step "Installing Docker engine (required for ${label}, this may take a minute)..."
@@ -7634,6 +7649,7 @@ import_migration() {
 			usermod -aG docker "$USER" 2>&1 | tee -a "$LOG_FILE" >/dev/null || true
 			log_success "Docker installed"
 		fi
+		ensure_docker_compose_plugin || return 1
 
 		# Download docker-compose.yml if not present
 		if [ ! -f /var/www/aegisone/docker-compose.yml ]; then
@@ -9476,6 +9492,7 @@ if [ -f /etc/os-release ]; then
 			usermod -aG docker "$USER" 2>&1 | tee -a "$LOG_FILE" >/dev/null || true
 			log_success "Docker installed. You may need to re-login for group changes to take effect."
 		fi
+		ensure_docker_compose_plugin || return 1
 
 		# Check ARM architecture and handle accordingly
 		ARCH=$(uname -m)
