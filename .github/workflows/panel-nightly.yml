@@ -33,17 +33,25 @@ jobs:
           key: aegisonecli-publish-nuget-${{ hashFiles('panel/cli/AegisOneCli.csproj') }}
           restore-keys: aegisonecli-publish-nuget-
 
-      - name: Build development packages and binaries
+      - name: Build development packages and Linux binaries
         working-directory: panel/cli
         env:
           PACKAGE_CHANNEL: dev
           ARCHES: amd64 arm64 armhf
+        run: bash scripts/build-deb.sh
+
+      - name: Publish Windows/macOS binaries
+        working-directory: panel/cli
+        env:
+          PACKAGE_CHANNEL: dev
         run: |
-          bash scripts/build-deb.sh
           VERSION="$(cat dist/.deb-version)"
           VERSION="${VERSION/\~/-}"
           VERSION="$VERSION" bash scripts/publish-binaries.sh
-          bash scripts/write-update-manifest.sh dev "$(cat dist/.deb-version)" "$GITHUB_SHA"
+
+      - name: Write update manifest
+        working-directory: panel/cli
+        run: bash scripts/write-update-manifest.sh dev "$(cat dist/.deb-version)" "$GITHUB_SHA"
 
       - name: Upload AegisOneCLI artifacts
         uses: actions/upload-artifact@v4
@@ -142,7 +150,7 @@ jobs:
         with:
           version: 10
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: pnpm
