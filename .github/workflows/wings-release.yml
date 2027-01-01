@@ -64,7 +64,7 @@ jobs:
           DEB_VERSION: ${{ steps.deb_version.outputs.version }}
           SRC_PATH: github.com/anuragbiswas8817-beep/Aegis-One/wings
         run: |
-          VERSION="${DEB_VERSION#v}" ./scripts/generate-deb-metadata.sh
+          VERSION="${DEB_VERSION#v}" bash scripts/generate-deb-metadata.sh
           mkdir -p dist
           for arch in amd64 arm64; do
             GOARCH="${arch}" go build -o dist/aegisonewings -v -trimpath \
