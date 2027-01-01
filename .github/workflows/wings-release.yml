@@ -229,6 +229,11 @@ jobs:
       contents: read
 
     steps:
+      # Checkout must come first: defaults.run.working-directory is wings/,
+      # which does not exist on a fresh runner until checkout creates it.
+      - name: Code Checkout
+        uses: actions/checkout@v4
+
       - name: Resolve release tag
         id: tag
         run: |
@@ -239,9 +244,6 @@ jobs:
           else
             echo "name=${{ needs.build-and-release.outputs.tag }}" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Code Checkout
-        uses: actions/checkout@v4
 
       - name: Download .deb release assets
         env:
