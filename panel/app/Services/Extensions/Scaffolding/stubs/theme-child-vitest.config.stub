@@ -1,9 +1,0 @@
-import { defineConfig } from 'vitest/config';
-import { aegisoneTestAliases, aegisoneTestSetup, aegisoneTestDirectory } from '@aegisone/sdk/vitest';
-
-// `extensions` lets the tests import the built entries of the themes this one extends: '{{parent}}/dist/client.js'.
-export default defineConfig({
-    server: { fs: { allow: [process.cwd(), aegisoneTestDirectory] } },
-    resolve: { alias: aegisoneTestAliases({ extensions: '{{extensions}}' }) },
-    test: { environment: 'jsdom', setupFiles: [aegisoneTestSetup] },
-});
