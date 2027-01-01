@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,11 +18,11 @@ import path from 'node:path';
 import { test, expect, ok } from './support/fixtures';
 
 function screenshotPath(name: string): string {
-    const preferred = '/workspace/fp-plugins-shots';
+    const preferred = '/workspace/aegisone-plugins-shots';
     if (existsSync(preferred)) {
         return path.join(preferred, name);
     }
-    const fallback = path.join(process.cwd(), 'test-results', 'fp-plugins-shots');
+    const fallback = path.join(process.cwd(), 'test-results', 'aegisone-plugins-shots');
     mkdirSync(fallback, { recursive: true });
     return path.join(fallback, name);
 }
@@ -46,7 +46,7 @@ const pluginInfo = (overrides: Record<string, unknown> = {}) => ({
     pendingMigrationCount: 1,
     permissions: [],
     subuserPermissions: [],
-    cleanupTables: ['fp_demoplayers_commands'],
+    cleanupTables: ['aegisone_demoplayers_commands'],
     ...overrides,
 });
 
@@ -162,10 +162,10 @@ test('plugin iframe SDK reports host context and resize', async ({ page, api, si
     await signIn();
     const state = pluginInfo({ pendingMigrations: [], pendingMigrationCount: 0 });
     mockPluginPageApis(api, () => state);
-    const sdkPath = path.join(process.cwd(), '..', 'backend/app/Plugins/Sdk/featherpanel-plugin.js');
+    const sdkPath = path.join(process.cwd(), '..', 'backend/app/Plugins/Sdk/aegisone-plugin.js');
     const sdk = readFileSync(sdkPath, 'utf8');
 
-    await page.route('**/components/_sdk/featherpanel-plugin.js', async (route) => {
+    await page.route('**/components/_sdk/aegisone-plugin.js', async (route) => {
         await route.fulfill({ status: 200, contentType: 'application/javascript; charset=utf-8', body: sdk });
     });
     await page.route('**/e2e-plugin-widget.html*', async (route) => {
@@ -176,9 +176,9 @@ test('plugin iframe SDK reports host context and resize', async ({ page, api, si
 <html>
   <body style="margin:0;background:transparent">
     <div id="box" style="height:520px;padding:16px;font-family:sans-serif">SDK widget</div>
-    <script src="/components/_sdk/featherpanel-plugin.js"></script>
+    <script src="/components/_sdk/aegisone-plugin.js"></script>
     <script>
-      window.FeatherPanelPlugin && window.FeatherPanelPlugin.ready();
+      window.AegisOnePlugin && window.AegisOnePlugin.ready();
     </script>
   </body>
 </html>`,
@@ -207,20 +207,20 @@ test('plugin iframe SDK reports host context and resize', async ({ page, api, si
                     [],
             ),
         )
-        .toEqual(expect.arrayContaining([expect.objectContaining({ type: 'featherpanel-resize' })]));
+        .toEqual(expect.arrayContaining([expect.objectContaining({ type: 'aegisone-resize' })]));
 
     const resize = await page.evaluate(() =>
         ((window as unknown as { __fpMessages: Array<{ type?: string; height?: number }> }).__fpMessages || []).find(
-            (message) => message.type === 'featherpanel-resize',
+            (message) => message.type === 'aegisone-resize',
         ),
     );
     expect(Number(resize?.height)).toBeGreaterThanOrEqual(520);
 
     const iframeContext = await page.locator('iframe[data-widget-id="e2e-sdk"]').evaluate((el) => {
         const win = (el as HTMLIFrameElement).contentWindow as Window & {
-            FeatherPanelPlugin?: { context: () => Record<string, string> };
+            AegisOnePlugin?: { context: () => Record<string, string> };
         };
-        return win.FeatherPanelPlugin?.context() ?? {};
+        return win.AegisOnePlugin?.context() ?? {};
     });
     expect(iframeContext.serverUuid).toBe('6f1c2b0e');
     expect(iframeContext.username).toBe('e2e-admin');

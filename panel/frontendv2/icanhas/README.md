@@ -2,7 +2,7 @@
 
 Hand-written Markdown, schemas, and a couple of HTML portals.
 
-`pnpm export:docs` copies this tree into `public/icanhasfeatherpanel/`, then fills in generated sections (widgets, pages, CLI, settings, API Redoc, RAG index, …). That output is gitignored.
+`pnpm export:docs` copies this tree into `public/icanhasaegisone/`, then fills in generated sections (widgets, pages, CLI, settings, API Redoc, RAG index, …). That output is gitignored.
 
 | Path                  | What                                                  |
 | --------------------- | ----------------------------------------------------- |
@@ -15,9 +15,9 @@ Hand-written Markdown, schemas, and a couple of HTML portals.
 ## Commands
 
 ```bash
-pnpm export:docs         # → public/icanhasfeatherpanel/  (panel + Docker bake)
+pnpm export:docs         # → public/icanhasaegisone/  (panel + Docker bake)
 pnpm build:public-docs   # → ../docs-site/                (GitHub Pages)
 pnpm build:with-docs     # export:docs + Next production build
 ```
 
-Same export feeds both GitHub Pages and the Docker/Next image. URL on a running panel: `/icanhasfeatherpanel/`.
+Same export feeds both GitHub Pages and the Docker/Next image. URL on a running panel: `/icanhasaegisone/`.

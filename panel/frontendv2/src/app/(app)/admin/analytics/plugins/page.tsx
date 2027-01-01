@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,9 +23,9 @@ import React, { useEffect, useState } from 'react';
 import api from '@/lib/api';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
 import { SimpleBarChart } from '@/components/admin/analytics/SharedCharts';
 import { Puzzle, ShieldCheck, Plug, Import, FileCode, FileJson, BookOpenText, ArrowLeftRight } from 'lucide-react';
 
@@ -82,28 +82,28 @@ export default function PluginsAnalyticsPage() {
                 />
                 <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-4'>
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={String(data.plugins.installed_plugins ?? 0)}
                         subtitle={t('admin.analytics.plugins.installed_plugins')}
                         description={t('admin.analytics.plugins.installed_plugins_desc')}
                         icon={Puzzle}
                     />
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={String(data.plugins.server_imports ?? 0)}
                         subtitle={t('admin.analytics.plugins.server_imports')}
                         description={t('admin.analytics.plugins.server_imports_desc')}
                         icon={Import}
                     />
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={String(data.plugins.server_proxies ?? 0)}
                         subtitle={t('admin.analytics.plugins.server_proxies')}
                         description={t('admin.analytics.plugins.server_proxies_desc')}
                         icon={Plug}
                     />
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={String(data.plugins.server_transfers ?? 0)}
                         subtitle={t('admin.analytics.plugins.server_transfers')}
                         description={t('admin.analytics.plugins.server_transfers_desc', {
@@ -112,28 +112,28 @@ export default function PluginsAnalyticsPage() {
                         icon={ArrowLeftRight}
                     />
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={String(data.totals.plugin_objects ?? 0)}
                         subtitle={t('admin.analytics.plugins.total_integration_objects')}
                         description={t('admin.analytics.plugins.total_integration_objects_desc')}
                         icon={ShieldCheck}
                     />
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={String(data.system_endpoints.plugin_css_sources ?? 0)}
                         subtitle={t('admin.analytics.plugins.plugin_css_sources')}
                         description={t('admin.analytics.plugins.plugin_css_sources_desc')}
                         icon={FileCode}
                     />
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={String(data.system_endpoints.plugin_sidebar_configs ?? 0)}
                         subtitle={t('admin.analytics.plugins.sidebar_configs')}
                         description={t('admin.analytics.plugins.sidebar_configs_desc')}
                         icon={FileJson}
                     />
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={`${data.system_endpoints.apidocs_cache_ttl_seconds ?? 0}s`}
                         subtitle={t('admin.analytics.plugins.openapi_cache_ttl')}
                         description={t('admin.analytics.plugins.openapi_cache_ttl_desc')}

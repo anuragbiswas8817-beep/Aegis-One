@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,12 +24,12 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { isEnabledUnlessExplicitlyFalse } from '@/lib/utils';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
 import { Tabs, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { ScrollableTabsList } from '@/components/ui/scrollable-tabs-list';
 import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetContent } from '@/components/ui/sheet';
-import { Input } from '@/components/featherui/Input';
+import { Input } from '@/components/aegisoneui/Input';
 import { toast } from 'sonner';
 import {
     Server,
@@ -59,7 +59,7 @@ import { ConfigurationTab } from './ConfigurationTab';
 import { NetworkTab } from './NetworkTab';
 import { RemoteSftpTab } from './RemoteSftpTab';
 import { AdvancedTab } from './AdvancedTab';
-import { FeatherQuilldTab } from './FeatherQuilldTab';
+import { AegisOneQuilldTab } from './AegisOneQuilldTab';
 import { StatusTab } from './StatusTab';
 import { DiagnosticsTab } from './DiagnosticsTab';
 import { PackageManagerTab } from './PackageManagerTab';
@@ -75,10 +75,10 @@ import {
     getFirstWebNodeErrorTab,
     getWebNodeTabLabelKey,
 } from '../../types';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 import { useIpMask } from '@/hooks/useIpMask';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 const WEB_NODE_EDIT_TABS = new Set([
     'status',
@@ -229,7 +229,7 @@ export default function EditWebNodePage() {
                 disk_overallocate: Number(node.disk_overallocate ?? 0),
                 upload_size: Number(node.upload_size ?? 100),
                 daemonListen: Number(node.daemonListen ?? 8989),
-                daemonBase: node.daemonBase || '/var/lib/featherquilld',
+                daemonBase: node.daemonBase || '/var/lib/aegisonequilld',
                 websitesPath: node.websitesPath || '',
                 backupsPath: node.backupsPath || '',
                 backupsProvider: node.backupsProvider || 'local',
@@ -418,7 +418,7 @@ export default function EditWebNodePage() {
                             <Terminal className='mr-2 h-4 w-4' />
                             {t('admin.webNodes.form.quilld_config')}
                         </Button>
-                        <Button onClick={() => handleSave()} loading={saving} data-fp-save-shortcut>
+                        <Button onClick={() => handleSave()} loading={saving} data-aegisone-save-shortcut>
                             <Save className='mr-2 h-4 w-4' />
                             {t('admin.webNodes.form.submit_save')}
                         </Button>
@@ -513,7 +513,7 @@ export default function EditWebNodePage() {
                         </TabsContent>
 
                         <TabsContent value='quilld' className='mt-0 focus-visible:ring-0 focus-visible:outline-none'>
-                            <FeatherQuilldTab
+                            <AegisOneQuilldTab
                                 nodeId={id}
                                 handleResetToken={handleResetToken}
                                 resetting={resettingToken}
@@ -528,7 +528,7 @@ export default function EditWebNodePage() {
                             activeTab !== 'hosting' &&
                             activeTab !== 'metrics' && (
                                 <div className='flex justify-end'>
-                                    <Button onClick={() => handleSave()} loading={saving} data-fp-save-shortcut>
+                                    <Button onClick={() => handleSave()} loading={saving} data-aegisone-save-shortcut>
                                         <Save className='mr-2 h-4 w-4' />
                                         {t('admin.webNodes.form.submit_save')}
                                     </Button>

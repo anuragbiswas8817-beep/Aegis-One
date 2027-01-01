@@ -12,8 +12,8 @@ import (
 	"github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/client"
 
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
 )
 
 // PortUnbinderFunc is a function type for unbinding ports
@@ -335,7 +335,7 @@ func (e *Environment) WaitForStop(ctx context.Context, duration time.Duration, t
 // Terminate forcefully terminates the container using the signal provided.
 func (e *Environment) Terminate(ctx context.Context, signal string) error {
 	// Always use a bounded inspect so a hung Docker daemon cannot block terminate
-	// before we even send a signal (FeatherPanel#199).
+	// before we even send a signal (AegisOne#199).
 	inspectCtx, inspectCancel := context.WithTimeout(ctx, DefaultDockerOpTimeout)
 	c, err := e.ContainerInspect(inspectCtx)
 	inspectCancel()

@@ -1,7 +1,7 @@
 using System.Globalization;
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Installer.Platform;
+namespace AegisOneCli.Installer.Platform;
 
 public enum ServiceKind { Container, Unit }
 
@@ -23,26 +23,26 @@ public sealed record ServiceRow(
     public string ShortName => Kind == ServiceKind.Unit && Name.EndsWith(".service", StringComparison.Ordinal) ? Name[..^8] : Name;
 }
 
-/// <summary>Lists, starts, stops and restarts the panel's containers and the systemd units FeatherPanel uses.</summary>
+/// <summary>Lists, starts, stops and restarts the panel's containers and the systemd units AegisOne uses.</summary>
 public static class ServiceControl
 {
     /// <summary>Units worth showing when they exist on this machine, with a plain description.</summary>
     public static readonly (string Unit, string Description)[] KnownUnits =
     {
         ("docker.service", "container engine"),
-        ("featherwings.service", "Wings, game servers"),
-        ("featherquilld.service", "Quilld, web hosting"),
-        ("featherproxy.service", "Proxy, WireGuard mesh"),
-        ("feathernest.service", "Nest, per-server databases"),
-        ("feathertail.service", "Tail, Proxmox agent"),
-        ("featherpanel-docker-updater.service", "in-panel updater"),
+        ("aegisonewings.service", "Wings, game servers"),
+        ("aegisonequilld.service", "Quilld, web hosting"),
+        ("aegisoneproxy.service", "Proxy, WireGuard mesh"),
+        ("aegisonenest.service", "Nest, per-server databases"),
+        ("aegisonetail.service", "Tail, Proxmox agent"),
+        ("aegisone-docker-updater.service", "in-panel updater"),
         ("cloudflared.service", "Cloudflare tunnel"),
         ("nginx.service", "web server"),
         ("apache2.service", "web server"),
         ("mariadb.service", "MariaDB on the host (database host or source install)"),
         ("redis-server.service", "Redis on the host"),
-        ("featherpanel-auto-update.timer", "automatic updates"),
-        ("featherpanel-auto-backup.timer", "scheduled backups"),
+        ("aegisone-auto-update.timer", "automatic updates"),
+        ("aegisone-auto-backup.timer", "scheduled backups"),
         ("certbot.timer", "certificate renewal"),
     };
 

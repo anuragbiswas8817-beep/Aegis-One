@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -44,7 +44,7 @@ class EmailLoginCode
      */
     public static function send(array $data): void
     {
-        MailTemplateSupport::queue(self::NAME, $data, self::extras($data), ['required' => ['login_code'], 'hide_in_panel' => !empty($data['hide_in_panel']), 'fallback_subject' => 'Your login code for ' . (string) ($data['app_name'] ?? 'FeatherPanel')]);
+        MailTemplateSupport::queue(self::NAME, $data, self::extras($data), ['required' => ['login_code'], 'hide_in_panel' => !empty($data['hide_in_panel']), 'fallback_subject' => 'Your login code for ' . (string) ($data['app_name'] ?? 'AegisOne')]);
     }
 
     /**

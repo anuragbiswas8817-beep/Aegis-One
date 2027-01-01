@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -34,19 +34,19 @@ import {
     User,
     Users,
 } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
 import { StatusBadge } from '@/components/servers/StatusBadge';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 
 interface LdapProvider {
     uuid: string;
@@ -246,7 +246,7 @@ export default function LdapProvidersPage() {
                     icon={Server}
                     actions={
                         !loading && providers.length > 0 ? (
-                            <Button onClick={handleCreateNew} data-fp-save-shortcut>
+                            <Button onClick={handleCreateNew} data-aegisone-save-shortcut>
                                 <Plus className='mr-2 h-4 w-4' />
                                 {t('admin.ldapProviders.addProvider')}
                             </Button>
@@ -803,7 +803,7 @@ export default function LdapProvidersPage() {
                                 <Button variant='outline' onClick={() => setEditing(null)} disabled={saving}>
                                     {t('admin.ldapProviders.cancel')}
                                 </Button>
-                                <Button onClick={handleSave} loading={saving} data-fp-save-shortcut>
+                                <Button onClick={handleSave} loading={saving} data-aegisone-save-shortcut>
                                     {t('admin.ldapProviders.save')}
                                 </Button>
                             </div>

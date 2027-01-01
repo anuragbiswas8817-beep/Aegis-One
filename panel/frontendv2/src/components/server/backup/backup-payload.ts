@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -31,7 +31,7 @@ export type BackupFields = {
     destination_id: number | null;
 };
 
-export const DEFAULT_DB_DIRECTORY = '/.featherpanel-database-backups';
+export const DEFAULT_DB_DIRECTORY = '/.aegisone-database-backups';
 
 export const emptyBackupFields = (): BackupFields => ({
     kind: 'files',

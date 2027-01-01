@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ use App\Config\ConfigInterface;
 
 /**
  * Bandwidth policy for game servers: the panel-wide defaults, the per-server
- * overrides and the bandwidth block sent to FeatherWings. Days and periods are UTC,
+ * overrides and the bandwidth block sent to AegisOneWings. Days and periods are UTC,
  * the same as on the nodes.
  */
 class ServerBandwidth
@@ -168,8 +168,8 @@ class ServerBandwidth
     }
 
     /**
-     * The bandwidth block of the server configuration sent to FeatherWings.
-     * The bonus goes with its period, so FeatherWings stops counting it when
+     * The bandwidth block of the server configuration sent to AegisOneWings.
+     * The bonus goes with its period, so AegisOneWings stops counting it when
      * that period ends without the panel having to sync again.
      *
      * @param array<string, mixed> $server

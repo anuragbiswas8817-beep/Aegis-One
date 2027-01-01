@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -381,13 +381,13 @@ export function useGlobalSearchItems(open: boolean, query: string) {
         if (isModuleEnabled(settings, 'game')) {
             const osTitle = `${settings?.app_name || 'Panel'} OS`;
             items.push({
-                id: 'featheros',
-                title: t('featheros.nav_open', { name: osTitle }),
-                subtitle: t('featheros.nav_open_hint'),
+                id: 'aegisoneos',
+                title: t('aegisoneos.nav_open', { name: osTitle }),
+                subtitle: t('aegisoneos.nav_open_hint'),
                 href: '/os',
                 category: 'pages',
                 icon: Monitor,
-                keywords: [osTitle, 'featheros', 'desktop', 'workspace', 'os', 'windows', 'apps'],
+                keywords: [osTitle, 'aegisoneos', 'desktop', 'workspace', 'os', 'windows', 'apps'],
             });
         }
 
@@ -717,8 +717,8 @@ export function useGlobalSearchItems(open: boolean, query: string) {
             try {
                 const { pluginActionHooks } = await import('@/lib/plugin-sdk/action-hooks');
                 const { pluginSearchRegistry } = await import('@/lib/plugin-sdk/registries');
-                const { FP_ACTIONS } = await import('@/lib/plugin-sdk/ids');
-                const ctx = await pluginActionHooks.run(FP_ACTIONS.SEARCH_QUERY, { query: q });
+                const { AEGISONE_ACTIONS } = await import('@/lib/plugin-sdk/ids');
+                const ctx = await pluginActionHooks.run(AEGISONE_ACTIONS.SEARCH_QUERY, { query: q });
                 if (ctx.cancelled || cancelled) return;
                 const finalQuery = typeof ctx.query === 'string' ? ctx.query : q;
                 const pluginResults = await pluginSearchRegistry.query(finalQuery);

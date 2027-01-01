@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ use App\Helpers\DaemonCapabilities;
 use App\Services\Wings\Exceptions\WingsConnectionException;
 
 /**
- * Talks to FeatherWings about the firewall rules derived from allocations
+ * Talks to AegisOneWings about the firewall rules derived from allocations
  * (system.allocation_firewall, /api/firewall/allocations).
  *
  * Wings derives the rules from the allocations in each server's configuration,
@@ -63,7 +63,7 @@ class AllocationFirewallSync
                 'system.allocation_firewall.enabled' => !empty($node['allocation_firewall_enabled']),
                 'system.allocation_firewall.backend' => Node::allocationFirewallBackend($node),
             ], false);
-            // FeatherWings answers applied=false when ignore_panel_config_updates is set.
+            // AegisOneWings answers applied=false when ignore_panel_config_updates is set.
             if (($result['applied'] ?? true) === false) {
                 return ['applied' => false, 'code' => 'ALLOCATION_FIREWALL_CONFIG_IGNORED', 'error' => 'The node ignores panel config updates (ignore_panel_config_updates)'];
             }

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 /**
- * @deprecated Import from `@/components/featherui/Textarea` instead.
- * Re-exports the canonical featherui Textarea for backward compatibility.
+ * @deprecated Import from `@/components/aegisoneui/Textarea` instead.
+ * Re-exports the canonical aegisoneui Textarea for backward compatibility.
  */
-export { Textarea, type TextareaProps } from '@/components/featherui/Textarea';
+export { Textarea, type TextareaProps } from '@/components/aegisoneui/Textarea';

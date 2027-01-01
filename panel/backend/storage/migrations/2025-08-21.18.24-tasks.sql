@@ -1,5 +1,5 @@
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_server_schedules_tasks` (
+	IF NOT EXISTS `aegisone_server_schedules_tasks` (
 		`id` int(11) NOT NULL AUTO_INCREMENT,
 		`schedule_id` int(11) NOT NULL,
 		`sequence_id` int(11) NOT NULL,
@@ -14,5 +14,5 @@ CREATE TABLE
 		KEY `tasks_schedule_id_sequence_id_index` (`schedule_id`, `sequence_id`),
 		KEY `tasks_action_index` (`action`),
 		KEY `tasks_is_queued_index` (`is_queued`),
-		CONSTRAINT `tasks_schedule_id_foreign` FOREIGN KEY (`schedule_id`) REFERENCES `featherpanel_server_schedules` (`id`) ON DELETE CASCADE
+		CONSTRAINT `tasks_schedule_id_foreign` FOREIGN KEY (`schedule_id`) REFERENCES `aegisone_server_schedules` (`id`) ON DELETE CASCADE
 	) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

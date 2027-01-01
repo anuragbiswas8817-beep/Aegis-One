@@ -11,7 +11,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/mythicalltd/featherwings/internal/models"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/models"
 )
 
 const testUUID = "5b8ad3c2-6d1f-4e4a-9a53-0f4f2d7c1e10"

@@ -5,14 +5,14 @@ using System.Runtime.InteropServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
-using FeatherCli.Core.Api.Models;
-using FeatherCli.Core.Api.Services;
-using FeatherCli.Core.Commands;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
+using AegisOneCli.Core.Api.Models;
+using AegisOneCli.Core.Api.Services;
+using AegisOneCli.Core.Commands;
 using Spectre.Console;
 
-namespace FeatherCli.Commands.Config;
+namespace AegisOneCli.Commands.Config;
 
 public class ConfigCommandModule : ICommandModule
 {
@@ -24,13 +24,13 @@ public class ConfigCommandModule : ICommandModule
         var configCommand = new Command(Name, Description);
 
         // Config setup command
-        var setupCommand = new Command("setup", "Setup FeatherCli configuration");
+        var setupCommand = new Command("setup", "Setup AegisOneCli configuration");
         setupCommand.SetHandler(async () =>
         {
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
 
-            AnsiConsole.MarkupLine("[bold blue]FeatherCli Configuration Setup[/]");
+            AnsiConsole.MarkupLine("[bold blue]AegisOneCli Configuration Setup[/]");
             AnsiConsole.MarkupLine("=====================================\n");
 
             // Ensure config directory exists
@@ -48,7 +48,7 @@ public class ConfigCommandModule : ICommandModule
             }
 
             // Step 1: Get Panel URL
-            var apiUrl = AnsiConsole.Ask<string>("[bold cyan]Enter your FeatherPanel URL[/] (e.g., https://panel.example.com):");
+            var apiUrl = AnsiConsole.Ask<string>("[bold cyan]Enter your AegisOne URL[/] (e.g., https://panel.example.com):");
             if (string.IsNullOrEmpty(apiUrl))
             {
                 AnsiConsole.MarkupLine("[red]✗ Panel URL is required[/]");
@@ -160,11 +160,11 @@ public class ConfigCommandModule : ICommandModule
         testCommand.SetHandler(async () =>
         {
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
 
             if (!await configManager.IsConfiguredAsync())
             {
-                AnsiConsole.MarkupLine("[red]✗ Configuration not found. Please run 'feathercli config setup' first.[/]");
+                AnsiConsole.MarkupLine("[red]✗ Configuration not found. Please run 'aegisonecli config setup' first.[/]");
                 return;
             }
 
@@ -304,11 +304,11 @@ public class ConfigCommandModule : ICommandModule
         // Create OAuth2 request
         var oauth2Request = new OAuth2AuthorizationRequest
         {
-            Name = "FeatherCli",
+            Name = "AegisOneCli",
             CallbackUrl = callbackUrl,
-            AppName = "FeatherCli",
-            AppLogo = "https://github.com/featherpanel-com.png",
-            Description = "FeatherPanel CLI Tool",
+            AppName = "AegisOneCli",
+            AppLogo = "https://github.com/aegisone-com.png",
+            Description = "AegisOne CLI Tool",
             Mode = "server",
             AllowedIps = restrictToServerIp ? callbackIp : null,
             AlertCors = restrictToServerIp && notifyOnForeignIp
@@ -376,7 +376,7 @@ public class ConfigCommandModule : ICommandModule
 <body>
     <div class='container'>
         <div class='success'>✓ Authorization Successful!</div>
-        <p>Your FeatherCli has been authorized with your FeatherPanel account.</p>
+        <p>Your AegisOneCli has been authorized with your AegisOne account.</p>
         <p>You can close this window and return to your terminal.</p>
     </div>
 </body>
@@ -496,7 +496,7 @@ public class ConfigCommandModule : ICommandModule
         AnsiConsole.MarkupLine("[bold]To generate an API key:[/]");
         AnsiConsole.MarkupLine($"1. Open: [cyan]{apiKeysUrl}[/]");
         AnsiConsole.MarkupLine("2. Click 'Create Token'");
-        AnsiConsole.MarkupLine("3. Enter a name for this CLI (e.g., 'FeatherCli')");
+        AnsiConsole.MarkupLine("3. Enter a name for this CLI (e.g., 'AegisOneCli')");
         AnsiConsole.MarkupLine("4. Copy the generated token\n");
 
         AnsiConsole.MarkupLine("[dim]Or paste an existing API token if you already have one[/]\n");

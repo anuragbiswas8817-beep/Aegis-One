@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/mythicalltd/featherwings/events"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/events"
 )
 
 const (

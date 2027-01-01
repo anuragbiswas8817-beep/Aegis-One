@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Panel wide audit log built on top of featherpanel_activity.
+ * Panel wide audit log built on top of aegisone_activity.
  */
 class AuditLogController
 {
@@ -60,12 +60,12 @@ class AuditLogController
         // The users join is only needed when a filter references it (free-text search).
         $join = '';
         if (preg_match('/\bu\./', $where) === 1) {
-            $join .= ' LEFT JOIN featherpanel_users u ON u.uuid = a.user_uuid';
+            $join .= ' LEFT JOIN aegisone_users u ON u.uuid = a.user_uuid';
         }
         if (preg_match('/\bactor\./', $where) === 1) {
-            $join .= ' LEFT JOIN featherpanel_users actor ON actor.uuid = a.actor_uuid';
+            $join .= ' LEFT JOIN aegisone_users actor ON actor.uuid = a.actor_uuid';
         }
-        $count = $pdo->prepare('SELECT COUNT(*) FROM featherpanel_activity a' . $join . $where);
+        $count = $pdo->prepare('SELECT COUNT(*) FROM aegisone_activity a' . $join . $where);
         $count->execute($params);
         $total = (int) $count->fetchColumn();
 
@@ -87,7 +87,7 @@ class AuditLogController
     public function filters(Request $request): Response
     {
         $pdo = Database::getPdoConnection();
-        $actions = $pdo->query('SELECT name, COUNT(*) AS total FROM featherpanel_activity GROUP BY name ORDER BY name ASC')->fetchAll(\PDO::FETCH_ASSOC);
+        $actions = $pdo->query('SELECT name, COUNT(*) AS total FROM aegisone_activity GROUP BY name ORDER BY name ASC')->fetchAll(\PDO::FETCH_ASSOC);
 
         return ApiResponse::success([
             'actions' => array_map(static fn ($a) => ['name' => $a['name'], 'total' => (int) $a['total']], $actions),
@@ -140,7 +140,7 @@ class AuditLogController
             // Resolve the username/email to a uuid first so the filter can use the
             // (user_uuid, created_at) index instead of scanning the whole activity table.
             $uuids = [$user];
-            $lookup = Database::getPdoConnection()->prepare('SELECT uuid FROM featherpanel_users WHERE username = :user_name OR email = :user_email');
+            $lookup = Database::getPdoConnection()->prepare('SELECT uuid FROM aegisone_users WHERE username = :user_name OR email = :user_email');
             $lookup->execute(['user_name' => $user, 'user_email' => $user]);
             foreach ($lookup->fetchAll(\PDO::FETCH_COLUMN) as $uuid) {
                 $uuids[] = (string) $uuid;
@@ -196,9 +196,9 @@ class AuditLogController
     {
         $sql = 'SELECT a.id, a.user_uuid, a.actor_uuid, a.name, a.context, a.ip_address, a.created_at, ' . $this->targetExpression() . ' AS target, '
             . 'u.username, u.email, u.avatar, actor.username AS actor_username '
-            . 'FROM featherpanel_activity a '
-            . 'LEFT JOIN featherpanel_users u ON u.uuid = a.user_uuid '
-            . 'LEFT JOIN featherpanel_users actor ON actor.uuid = a.actor_uuid'
+            . 'FROM aegisone_activity a '
+            . 'LEFT JOIN aegisone_users u ON u.uuid = a.user_uuid '
+            . 'LEFT JOIN aegisone_users actor ON actor.uuid = a.actor_uuid'
             . $where . ' ORDER BY a.created_at DESC, a.id DESC LIMIT :limit OFFSET :offset';
         $stmt = Database::getPdoConnection()->prepare($sql);
         foreach ($params as $k => $v) {
@@ -223,7 +223,7 @@ class AuditLogController
     private function namesForTarget(string $target): array
     {
         $stmt = Database::getPdoConnection()->prepare(
-            'SELECT a.name FROM (SELECT DISTINCT name FROM featherpanel_activity) a WHERE ' . $this->targetExpression() . ' = :target'
+            'SELECT a.name FROM (SELECT DISTINCT name FROM aegisone_activity) a WHERE ' . $this->targetExpression() . ' = :target'
         );
         $stmt->execute(['target' => $target]);
 

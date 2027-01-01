@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -26,14 +26,14 @@ const code = ts.transpileModule(readFileSync(new URL('../src/lib/development-cac
 function environment(mode, blocked = false) {
     const removed = [],
         unregistered = [];
-    const storage = { app_settings: 'old', translations_en_1: 'old', locale: 'ro', session: 'keep', featheros: 'keep' };
+    const storage = { app_settings: 'old', translations_en_1: 'old', locale: 'ro', session: 'keep', aegisoneos: 'keep' };
     Object.defineProperty(storage, 'removeItem', {
         value: (key) => {
             removed.push(key);
             delete storage[key];
         },
     });
-    const cacheKeys = new Set(['fp-pwa-v2', 'fp-pwa-v3', 'other-app']);
+    const cacheKeys = new Set(['aegisone-pwa-v2', 'aegisone-pwa-v3', 'other-app']);
     const caches = { keys: async () => [...cacheKeys], delete: async (key) => cacheKeys.delete(key) };
     const navigator = {
         serviceWorker: {
@@ -68,7 +68,7 @@ test('development removes only panel caches and its own worker', async () => {
     assert.deepEqual([...env.cacheKeys], ['other-app']);
     assert.deepEqual(env.unregistered, ['https://panel.test/sw.js']);
     assert.equal(env.storage.session, 'keep');
-    assert.equal(env.storage.featheros, 'keep');
+    assert.equal(env.storage.aegisoneos, 'keep');
     assert.equal(env.storage.locale, 'ro');
 });
 

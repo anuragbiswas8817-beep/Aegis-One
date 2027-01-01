@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -44,7 +44,7 @@ class DiscordController
      * GET /api/user/auth/discord/login.
      */
     /** Binds Discord hand-off tokens to the browser that finished the callback. */
-    private const HANDOFF_COOKIE = 'fp_discord_handoff';
+    private const HANDOFF_COOKIE = 'aegisone_discord_handoff';
 
     public function login(Request $request): RedirectResponse
     {
@@ -477,14 +477,14 @@ class DiscordController
     private function findUserByDiscordId(string $discordId): ?array
     {
         $pdo = \App\Chat\Database::getPdoConnection();
-        $stmt = $pdo->prepare('SELECT * FROM featherpanel_users WHERE discord_oauth2_id = :discord_id AND deleted = \'false\' LIMIT 1');
+        $stmt = $pdo->prepare('SELECT * FROM aegisone_users WHERE discord_oauth2_id = :discord_id AND deleted = \'false\' LIMIT 1');
         $stmt->execute(['discord_id' => $discordId]);
 
         return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
     }
 
     /**
-     * Auto-provision a new FeatherPanel user account from Discord OAuth data.
+     * Auto-provision a new AegisOne user account from Discord OAuth data.
      * Returns the created user array on success, or null on failure.
      */
     private function autoProvisionUser(

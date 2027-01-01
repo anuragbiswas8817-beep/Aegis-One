@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ use App\Chat\WebSpaceDatabase;
  */
 class WebSpaceDatabaseDumpService
 {
-    public const DUMPS_DIR = '.featherquilld/db-dumps';
+    public const DUMPS_DIR = '.aegisonequilld/db-dumps';
 
     /**
      * @param array<string, mixed> $space
@@ -41,7 +41,7 @@ class WebSpaceDatabaseDumpService
         }
 
         $uuid = (string) $space['uuid'];
-        FeatherQuilldClient::createWebSpaceDirectory($webNode, $uuid, self::DUMPS_DIR);
+        AegisOneQuilldClient::createWebSpaceDirectory($webNode, $uuid, self::DUMPS_DIR);
 
         $results = [];
         foreach (WebSpaceDatabase::listByWebSpaceId((int) ($space['id'] ?? 0)) as $record) {
@@ -55,7 +55,7 @@ class WebSpaceDatabaseDumpService
 
             try {
                 $sql = RemoteDatabaseProvisioner::dumpDatabase($host, $name);
-                $write = FeatherQuilldClient::writeWebSpaceFile($webNode, $uuid, $file, $sql);
+                $write = AegisOneQuilldClient::writeWebSpaceFile($webNode, $uuid, $file, $sql);
                 if (!$write['ok']) {
                     $results[] = ['database' => $name, 'file' => $file, 'bytes' => 0, 'error' => $write['error'] ?? 'write failed'];
                     continue;
@@ -91,7 +91,7 @@ class WebSpaceDatabaseDumpService
                 continue;
             }
 
-            $read = FeatherQuilldClient::getWebSpaceFileContents($webNode, $uuid, $file);
+            $read = AegisOneQuilldClient::getWebSpaceFileContents($webNode, $uuid, $file);
             if (!$read['ok']) {
                 $results[] = ['database' => $name, 'file' => $file, 'error' => 'dump not found'];
                 continue;

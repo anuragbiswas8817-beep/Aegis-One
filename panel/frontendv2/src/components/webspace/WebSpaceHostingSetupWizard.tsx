@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
  */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -32,7 +32,7 @@ import {
     Loader2,
     Sparkles,
 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
 
@@ -120,8 +120,8 @@ export function WebSpaceHostingSetupWizard({ webNodeId, className }: WebSpaceHos
     }
 
     const docUrl = step.doc_anchor
-        ? `https://github.com/MythicalSystems/FeatherPanel/blob/main/${data.doc_path}#${step.doc_anchor}`
-        : `https://github.com/MythicalSystems/FeatherPanel/blob/main/${data.doc_path}`;
+        ? `https://github.com/MythicalSystems/AegisOne/blob/main/${data.doc_path}#${step.doc_anchor}`
+        : `https://github.com/MythicalSystems/AegisOne/blob/main/${data.doc_path}`;
 
     return (
         <div className={cn('border-border/50 bg-card/60 overflow-hidden rounded-lg border shadow-sm', className)}>
@@ -167,7 +167,7 @@ export function WebSpaceHostingSetupWizard({ webNodeId, className }: WebSpaceHos
                     ))}
                 </ol>
 
-                <div className='fp-surface-inset space-y-4 rounded-lg border p-4'>
+                <div className='aegisone-surface-inset space-y-4 rounded-lg border p-4'>
                     <div className='flex items-start gap-3'>
                         {step.status === 'ready' ? (
                             <CheckCircle2 className='mt-0.5 h-5 w-5 shrink-0 text-emerald-500' />

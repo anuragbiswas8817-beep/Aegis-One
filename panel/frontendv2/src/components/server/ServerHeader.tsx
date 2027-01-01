@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { createPortal } from 'react-dom';
 import {
     Play,
@@ -126,7 +126,7 @@ export default function ServerHeader({
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
-            const saved = localStorage.getItem('featherpanel_skip_kill_confirm');
+            const saved = localStorage.getItem('aegisone_skip_kill_confirm');
             setSkipKillConfirm(saved === 'true');
         }
     }, []);
@@ -149,7 +149,7 @@ export default function ServerHeader({
 
     const handleKillConfirm = async () => {
         if (dontAskAgain && typeof window !== 'undefined') {
-            localStorage.setItem('featherpanel_skip_kill_confirm', 'true');
+            localStorage.setItem('aegisone_skip_kill_confirm', 'true');
             setSkipKillConfirm(true);
         }
 
@@ -211,7 +211,7 @@ export default function ServerHeader({
     );
 
     const powerGridInner = (
-        <div className='fp-mobile-actionbar grid shrink-0 grid-cols-[repeat(3,minmax(0,1fr))_auto] gap-2 sm:flex sm:items-center'>
+        <div className='aegisone-mobile-actionbar grid shrink-0 grid-cols-[repeat(3,minmax(0,1fr))_auto] gap-2 sm:flex sm:items-center'>
             {canStart && (
                 <Button
                     variant='secondary'
@@ -323,7 +323,7 @@ export default function ServerHeader({
     // Banner styles (strip / cover / hero) all render the spell art behind the hero, faded towards the
     // text so it stays readable; "off" keeps a plain card.
     return (
-        <div className='fp-surface relative overflow-hidden rounded-lg border'>
+        <div className='aegisone-surface relative overflow-hidden rounded-lg border'>
             {resolvedBanner ? (
                 <div className='pointer-events-none absolute inset-0' aria-hidden>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -335,13 +335,13 @@ export default function ServerHeader({
                             style === 'hero' ? 'w-full opacity-30' : 'w-full opacity-25 sm:w-1/2',
                         )}
                     />
-                    <div className='fp-fade-r absolute inset-0 [--fp-fade-to:0.3]' />
+                    <div className='aegisone-fade-r absolute inset-0 [--aegisone-fade-to:0.3]' />
                 </div>
             ) : null}
             <div className='relative flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-end lg:justify-between'>
                 <div className='min-w-0 space-y-3'>
                     <div className='flex min-w-0 items-center gap-3'>
-                        <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
+                        <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
                             <TitleIcon className='h-4 w-4' aria-hidden />
                         </span>
                         <div className='min-w-0'>

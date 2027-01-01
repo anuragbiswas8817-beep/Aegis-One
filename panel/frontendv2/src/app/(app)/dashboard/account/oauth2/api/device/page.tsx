@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,8 +19,8 @@ import { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ShieldCheck, Loader2, KeyRound, Lock, Globe } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { toast } from 'sonner';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSession } from '@/contexts/SessionContext';
@@ -155,7 +155,7 @@ export default function OAuth2DeviceAuthorizePage() {
     if (denied) {
         return (
             <div className='flex min-h-[70vh] items-center justify-center p-6'>
-                <div className='fp-surface w-full max-w-xl space-y-4 rounded-lg border p-6'>
+                <div className='aegisone-surface w-full max-w-xl space-y-4 rounded-lg border p-6'>
                     <h1 className='text-foreground text-xl font-semibold'>
                         {t('account.apiKeys.oauth2.deviceDeniedTitle')}
                     </h1>
@@ -168,7 +168,7 @@ export default function OAuth2DeviceAuthorizePage() {
     if (claiming) {
         return (
             <div className='flex min-h-[50vh] items-center justify-center'>
-                <div className='fp-surface text-muted-foreground flex items-center gap-3 rounded-lg border px-6 py-5'>
+                <div className='aegisone-surface text-muted-foreground flex items-center gap-3 rounded-lg border px-6 py-5'>
                     <Loader2 className='text-primary h-5 w-5 animate-spin' />
                     <span>{t('account.apiKeys.oauth2.deviceClaimLoading')}</span>
                 </div>
@@ -179,9 +179,9 @@ export default function OAuth2DeviceAuthorizePage() {
     if (!payload) {
         return (
             <div className='mx-auto w-full max-w-2xl space-y-5'>
-                <div className='fp-surface rounded-lg border p-6 sm:p-8'>
+                <div className='aegisone-surface rounded-lg border p-6 sm:p-8'>
                     <div className='flex items-start gap-4'>
-                        <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
                             <KeyRound className='h-4 w-4' />
                         </div>
                         <div className='min-w-0 flex-1'>
@@ -195,9 +195,9 @@ export default function OAuth2DeviceAuthorizePage() {
                     </div>
                 </div>
 
-                <div className='fp-surface overflow-hidden rounded-lg border p-5 sm:p-6'>
+                <div className='aegisone-surface overflow-hidden rounded-lg border p-5 sm:p-6'>
                     <form
-                        data-fp-save-shortcut
+                        data-aegisone-save-shortcut
                         className='space-y-5'
                         onSubmit={(event) => {
                             event.preventDefault();

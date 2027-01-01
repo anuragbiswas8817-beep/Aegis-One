@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -29,7 +29,7 @@ class WebSpaceContextBuilderTest extends TestCase
     {
         $prompt = WebSpaceContextBuilder::loadSystemPrompt();
         $this->assertNotSame('', $prompt);
-        $this->assertStringContainsString('FeatherPanel WebSpace AI', $prompt);
+        $this->assertStringContainsString('AegisOne WebSpace AI', $prompt);
         $this->assertStringContainsString('DNS', $prompt);
     }
 

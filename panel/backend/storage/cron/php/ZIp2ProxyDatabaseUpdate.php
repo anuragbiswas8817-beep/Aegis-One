@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -40,7 +40,7 @@ class ZIp2ProxyDatabaseUpdate implements TimeTask
             }
 
             $updater = new Ip2ProxyDatabaseUpdater();
-            if (!$updater->isDue($token, $database) && getenv('FP_CRON_FORCE') !== '1') {
+            if (!$updater->isDue($token, $database) && getenv('AEGISONE_CRON_FORCE') !== '1') {
                 return;
             }
 

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,8 +20,8 @@ import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useHideServerIps } from '@/contexts/PreferencesContext';
 import { maskEndpoint, maskIpLike } from '@/lib/ip-mask';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { Plug, Search, Trash2, RefreshCw, Star } from 'lucide-react';
@@ -128,7 +128,7 @@ export function AllocationsTab({
                         <div
                             role='button'
                             tabIndex={0}
-                            className='fp-surface-inset focus-visible:ring-ring flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+                            className='aegisone-surface-inset focus-visible:ring-ring flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
                             onClick={() => openAllocationModal('primary')}
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter' || e.key === ' ') {
@@ -169,7 +169,7 @@ export function AllocationsTab({
                 </div>
 
                 {serverAllocations.server && (
-                    <div className='fp-surface-inset flex items-center justify-between rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset flex items-center justify-between rounded-lg border p-4'>
                         <div className='text-sm'>
                             {t('admin.servers.edit.allocations.using')}{' '}
                             <span className='font-semibold'>{serverAllocations.server.current_allocations}</span>{' '}
@@ -190,7 +190,7 @@ export function AllocationsTab({
                         {serverAllocations.allocations.map((allocation) => (
                             <div
                                 key={allocation.id}
-                                className='fp-surface-inset flex items-center justify-between rounded-lg border p-4'
+                                className='aegisone-surface-inset flex items-center justify-between rounded-lg border p-4'
                             >
                                 <div className='flex min-w-0 items-center gap-3'>
                                     <Plug className='text-muted-foreground h-4 w-4 shrink-0' />

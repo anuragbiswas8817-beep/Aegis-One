@@ -1,6 +1,6 @@
 ## Server Transfers
 
-This document explains how server transfers work in FeatherWings, including the source and destination flows, configuration, endpoints, tokens, and example requests. It also includes sequence and flow diagrams to visualize the process.
+This document explains how server transfers work in AegisOneWings, including the source and destination flows, configuration, endpoints, tokens, and example requests. It also includes sequence and flow diagrams to visualize the process.
 
 ### Overview
 
@@ -21,7 +21,7 @@ This document explains how server transfers work in FeatherWings, including the 
   - `transfers.download_limit`: limit incoming transfer bandwidth (0 = unlimited).
   - `transfers.perform_checksum_checks`: **enable SHA-256 checksum validation on incoming transfers** (default: `false`).
   - `allowed_origins`: ensure Panel/UI origins are allowed for websockets and CORS, e.g.
-    - `- https://featherpanel.mythical.systems`
+    - `- https://aegisone.mythical.systems`
 
 ### High-level architecture
 
@@ -60,7 +60,7 @@ sequenceDiagram
   - Wings configures a Panel HTTP client with base URL: `/api/remote` on the Panel (see `remote/http.go`).
   - All calls include:
     - `Authorization: Bearer <token_id>.<token>` (node credentials from `config.yml`).
-    - `User-Agent: FeatherPanel Wings/v<version> (id:<token_id>)`.
+    - `User-Agent: AegisOne Wings/v<version> (id:<token_id>)`.
 
 - **Transfer status updates**
   - **Destination node** (success or failure at the end of an incoming transfer):

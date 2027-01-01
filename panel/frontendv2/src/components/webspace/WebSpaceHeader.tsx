@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { StatusBadge } from '@/components/servers/StatusBadge';
 import { Play, Square, RotateCw, Loader2, Server as ServerIcon, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -89,7 +89,7 @@ export function WebSpaceHeader({
         'border-border inline-flex h-6 max-w-full min-w-0 items-center gap-1.5 rounded-md border px-2 text-xs';
 
     return (
-        <div className='fp-surface overflow-hidden rounded-lg border'>
+        <div className='aegisone-surface overflow-hidden rounded-lg border'>
             <div className='flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5'>
                 <div className='min-w-0 space-y-2'>
                     <h1 className='truncate text-lg font-semibold tracking-tight sm:text-xl'>{name}</h1>

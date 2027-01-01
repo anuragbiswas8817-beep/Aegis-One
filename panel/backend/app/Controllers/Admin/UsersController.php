@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -40,7 +40,7 @@ use OpenApi\Attributes as OA;
 use App\Config\ConfigInterface;
 use App\Mail\templates\Welcome;
 use App\CloudFlare\CloudFlareRealIP;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\AbuseIPDBBanReporter;
 use App\Helpers\EmailDomainValidator;
 use App\Mail\templates\AccountBanned;
@@ -776,14 +776,14 @@ class UsersController
         try {
             Welcome::send([
                 'email' => $data['email'],
-                'subject' => 'Welcome to ' . $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems'),
+                'subject' => 'Welcome to ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
                 'first_name' => $data['first_name'],
                 'last_name' => $data['last_name'],
                 'password' => $tempPassword,
                 'username' => $data['username'],
-                'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+                'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
                 'uuid' => $data['uuid'],
                 'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
             ]);
@@ -1188,13 +1188,13 @@ class UsersController
             $abuseipdbReport = AbuseIPDBBanReporter::maybeReport($user, $banRequestBody, $banReasonForEmail);
             AccountBanned::send([
                 'email' => $user['email'],
-                'subject' => 'Your account has been suspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems'),
+                'subject' => 'Your account has been suspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
                 'first_name' => $user['first_name'],
                 'last_name' => $user['last_name'],
                 'username' => $user['username'],
-                'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+                'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
                 'uuid' => $user['uuid'],
                 'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
                 'suspension_time' => date('Y-m-d H:i:s'),
@@ -1205,13 +1205,13 @@ class UsersController
             self::unsuspendOwnedWebSpaces((int) $user['id']);
             AccountUnBanned::send([
                 'email' => $user['email'],
-                'subject' => 'Your account has been unsuspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems'),
+                'subject' => 'Your account has been unsuspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
                 'first_name' => $user['first_name'],
                 'last_name' => $user['last_name'],
                 'username' => $user['username'],
-                'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+                'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
                 'uuid' => $user['uuid'],
                 'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
                 'unsuspension_time' => date('Y-m-d H:i:s'),
@@ -2265,7 +2265,7 @@ class UsersController
             }
             $webNode = WebNode::getWebNodeById((int) ($space['web_node_id'] ?? 0));
             if ($webNode) {
-                FeatherQuilldClient::powerWebSpace($webNode, $uuid, 'stop');
+                AegisOneQuilldClient::powerWebSpace($webNode, $uuid, 'stop');
             }
             WebSpace::updateStatus($uuid, 'suspended');
         }
@@ -2292,13 +2292,13 @@ class UsersController
         $config = $app->getConfig();
         AccountBanned::send([
             'email' => $user['email'],
-            'subject' => 'Your account has been suspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-            'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-            'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems'),
+            'subject' => 'Your account has been suspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+            'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+            'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
             'first_name' => $user['first_name'],
             'last_name' => $user['last_name'],
             'username' => $user['username'],
-            'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+            'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
             'uuid' => $user['uuid'],
             'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
             'suspension_time' => date('Y-m-d H:i:s'),
@@ -2385,13 +2385,13 @@ class UsersController
         $config = $app->getConfig();
         AccountUnBanned::send([
             'email' => $user['email'],
-            'subject' => 'Your account has been unsuspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-            'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-            'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems'),
+            'subject' => 'Your account has been unsuspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+            'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+            'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
             'first_name' => $user['first_name'],
             'last_name' => $user['last_name'],
             'username' => $user['username'],
-            'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+            'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
             'uuid' => $user['uuid'],
             'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
             'unsuspension_time' => date('Y-m-d H:i:s'),

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -334,7 +334,7 @@ class PluginBuilderCatalog
                 'description' => $description,
                 'authors' => ['Plugin Builder'],
                 'website' => '',
-                'icon' => 'https://github.com/featherpanel-com.png',
+                'icon' => 'https://github.com/aegisone-com.png',
                 'min_panel_version' => '1.5.6',
                 'max_panel_version' => '',
                 'flags' => ['hasEvents'],
@@ -450,7 +450,7 @@ class PluginBuilderCatalog
     {
         $spec = self::baseSpec('cmdrunner', 'Command Runner', 'A server page that sends console commands.');
         $spec['settings'] = [
-            ['name' => 'default_command', 'display_name' => 'Default command', 'type' => 'text', 'description' => 'Pre-filled in the command box.', 'required' => false, 'default' => 'say Hello from FeatherPanel', 'scope' => 'server', 'options' => [], 'validation' => []],
+            ['name' => 'default_command', 'display_name' => 'Default command', 'type' => 'text', 'description' => 'Pre-filled in the command box.', 'required' => false, 'default' => 'say Hello from AegisOne', 'scope' => 'server', 'options' => [], 'validation' => []],
         ];
         $spec['subuser_permissions'] = [
             ['name' => 'commands.run', 'display_name' => 'Run commands', 'description' => 'Send console commands from the plugin page.'],

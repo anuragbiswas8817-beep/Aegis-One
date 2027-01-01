@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Loader2, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
@@ -170,19 +170,19 @@ export function IntegrityCheckDialog({ open, onOpenChange }: IntegrityCheckDialo
                     ) : data ? (
                         <div className='space-y-4 text-sm'>
                             <div className='grid grid-cols-2 gap-2 sm:grid-cols-3'>
-                                <div className='fp-surface-inset rounded-lg border px-3 py-2'>
+                                <div className='aegisone-surface-inset rounded-lg border px-3 py-2'>
                                     <p className='text-muted-foreground text-xs font-semibold'>
                                         {t('admin.version.integrity_files')}
                                     </p>
                                     <p className='text-lg font-semibold tabular-nums'>{data.files_scanned}</p>
                                 </div>
-                                <div className='fp-surface-inset rounded-lg border px-3 py-2'>
+                                <div className='aegisone-surface-inset rounded-lg border px-3 py-2'>
                                     <p className='text-muted-foreground text-xs font-semibold'>
                                         {t('admin.version.integrity_duration')}
                                     </p>
                                     <p className='text-lg font-semibold tabular-nums'>{data.duration_ms} ms</p>
                                 </div>
-                                <div className='fp-surface-inset col-span-2 rounded-lg border px-3 py-2 sm:col-span-1'>
+                                <div className='aegisone-surface-inset col-span-2 rounded-lg border px-3 py-2 sm:col-span-1'>
                                     <p className='text-muted-foreground text-xs font-semibold'>
                                         {t('admin.version.integrity_bytes')}
                                     </p>
@@ -195,7 +195,7 @@ export function IntegrityCheckDialog({ open, onOpenChange }: IntegrityCheckDialo
                             <p className='text-muted-foreground text-xs'>{t('admin.version.integrity_scope')}</p>
 
                             {data.baseline_present ? (
-                                <div className='fp-surface rounded-lg border px-3 py-2 text-xs'>
+                                <div className='aegisone-surface rounded-lg border px-3 py-2 text-xs'>
                                     <p className='text-foreground font-semibold'>
                                         {t('admin.version.integrity_baseline_title')}
                                     </p>
@@ -211,7 +211,7 @@ export function IntegrityCheckDialog({ open, onOpenChange }: IntegrityCheckDialo
                                     </p>
                                 </div>
                             ) : (
-                                <div className='text-foreground fp-surface-inset rounded-lg border px-3 py-2 text-xs [&_svg]:text-amber-500'>
+                                <div className='text-foreground aegisone-surface-inset rounded-lg border px-3 py-2 text-xs [&_svg]:text-amber-500'>
                                     {t('admin.version.integrity_no_baseline')}
                                 </div>
                             )}

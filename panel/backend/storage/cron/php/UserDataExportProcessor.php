@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -234,8 +234,8 @@ class UserDataExportProcessor implements TimeTask
         $pdo = Database::getPdoConnection();
         $stmt = $pdo->prepare(
             'SELECT backups.*, servers.uuid AS server_uuid, servers.node_id
-             FROM featherpanel_server_backups backups
-             INNER JOIN featherpanel_servers servers ON servers.id = backups.server_id
+             FROM aegisone_server_backups backups
+             INNER JOIN aegisone_servers servers ON servers.id = backups.server_id
              WHERE backups.name = :name
                AND backups.deleted_at IS NULL'
         );
@@ -357,7 +357,7 @@ class UserDataExportProcessor implements TimeTask
 
     private function buildSystemReplyMessage(string $filename): string
     {
-        $appName = App::getInstance(false, true)->getConfig()->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
+        $appName = App::getInstance(false, true)->getConfig()->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
 
         return implode("\n", [
             'Your personal data export has been generated automatically by ' . $appName . '.',

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,18 +16,18 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { AdminListToolbar } from '@/components/admin/AdminListToolbar';
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { usePersistedListFilters } from '@/hooks/usePersistedListFilters';
 import { toast } from 'sonner';
 import {
@@ -42,7 +42,7 @@ import {
     CalendarClock,
     Shield,
 } from 'lucide-react';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { BackupScheduleCalendar } from '@/components/admin/backups/BackupScheduleCalendar';
 
 type Policy = {
@@ -57,7 +57,7 @@ type Policy = {
     latest_run?: { status: string } | null;
 };
 
-const FILTERS_KEY = 'featherpanel_admin_backup_schedules_filters_v1';
+const FILTERS_KEY = 'aegisone_admin_backup_schedules_filters_v1';
 const FILTERS_DEFAULTS = { searchQuery: '', page: 1, pageSize: 10 };
 
 export default function AdminBackupSchedulesPage() {

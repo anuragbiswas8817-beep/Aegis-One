@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -14,8 +14,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select-native';
 import { Monitor, Network } from 'lucide-react';
@@ -54,7 +54,7 @@ export function ConnectionTab({ form, setForm, errors }: ConnectionTabProps) {
                             </Label>
                             <Input
                                 placeholder='mytoken'
-                                data-fp-sensitive=''
+                                data-aegisone-sensitive=''
                                 value={form.token_id}
                                 onChange={(e) => setForm({ ...form, token_id: e.target.value })}
                                 error={!!errors.token_id}
@@ -74,7 +74,7 @@ export function ConnectionTab({ form, setForm, errors }: ConnectionTabProps) {
                             <Input
                                 type='password'
                                 placeholder='••••••••'
-                                data-fp-sensitive=''
+                                data-aegisone-sensitive=''
                                 value={form.secret}
                                 onChange={(e) => setForm({ ...form, secret: e.target.value })}
                             />
@@ -90,7 +90,7 @@ export function ConnectionTab({ form, setForm, errors }: ConnectionTabProps) {
                                 </Label>
                                 <Input
                                     placeholder='proxmox.example.com'
-                                    data-fp-sensitive=''
+                                    data-aegisone-sensitive=''
                                     value={form.fqdn}
                                     onChange={(e) => setForm({ ...form, fqdn: e.target.value })}
                                     error={!!errors.fqdn}
@@ -190,7 +190,7 @@ export function ConnectionTab({ form, setForm, errors }: ConnectionTabProps) {
                         </Label>
                         <Input
                             placeholder={t('admin.vdsNodes.connection.vnc_upstream_host_placeholder')}
-                            data-fp-sensitive=''
+                            data-aegisone-sensitive=''
                             value={form.vnc_upstream_host}
                             onChange={(e) => setForm({ ...form, vnc_upstream_host: e.target.value })}
                         />

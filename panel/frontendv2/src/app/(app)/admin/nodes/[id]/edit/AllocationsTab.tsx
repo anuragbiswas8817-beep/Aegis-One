@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,10 +20,10 @@ import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -57,7 +57,7 @@ import {
 } from 'lucide-react';
 import { AllocationCreateForm } from '@/components/admin/AllocationCreateForm';
 import { Sensitive } from '@/components/common/Sensitive';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 interface Allocation {
     id: number;
@@ -563,7 +563,7 @@ export function AllocationsTab({ nodeId, nodeName }: AllocationsTabProps) {
             </PageCard>
 
             <div className='mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'>
-                <div className='fp-surface space-y-3 rounded-lg border p-6'>
+                <div className='aegisone-surface space-y-3 rounded-lg border p-6'>
                     <div className='text-primary flex items-center gap-3'>
                         <Network className='h-5 w-5' />
                         <h4 className='font-semibold'>{t('admin.node.allocations.help.what_are_allocations')}</h4>
@@ -572,7 +572,7 @@ export function AllocationsTab({ nodeId, nodeName }: AllocationsTabProps) {
                         {t('admin.node.allocations.help.what_are_allocations_text')}
                     </p>
                 </div>
-                <div className='fp-surface space-y-3 rounded-lg border p-6'>
+                <div className='aegisone-surface space-y-3 rounded-lg border p-6'>
                     <div className='text-primary flex items-center gap-3'>
                         <MapPin className='h-5 w-5' />
                         <h4 className='font-semibold'>{t('admin.node.allocations.help.what_you_will_need')}</h4>
@@ -584,7 +584,7 @@ export function AllocationsTab({ nodeId, nodeName }: AllocationsTabProps) {
                         <li>{t('admin.node.allocations.help.what_you_will_need_notes')}</li>
                     </ul>
                 </div>
-                <div className='fp-surface space-y-3 rounded-lg border p-6'>
+                <div className='aegisone-surface space-y-3 rounded-lg border p-6'>
                     <div className='text-primary flex items-center gap-3'>
                         <Gamepad2 className='h-5 w-5' />
                         <h4 className='font-semibold'>{t('admin.node.allocations.help.popular_game_ranges')}</h4>
@@ -593,7 +593,7 @@ export function AllocationsTab({ nodeId, nodeName }: AllocationsTabProps) {
                         {t('admin.node.allocations.help.recommendation')}
                     </p>
                 </div>
-                <div className='fp-surface space-y-3 rounded-lg border p-6 md:col-span-2 lg:col-span-3'>
+                <div className='aegisone-surface space-y-3 rounded-lg border p-6 md:col-span-2 lg:col-span-3'>
                     <div className='text-primary flex items-center gap-3'>
                         <Shield className='h-5 w-5' />
                         <h4 className='font-semibold'>{t('admin.node.allocations.help.protocols_and_firewall')}</h4>
@@ -618,32 +618,32 @@ export function AllocationsTab({ nodeId, nodeName }: AllocationsTabProps) {
                         <div className='grid grid-cols-2 gap-x-4 gap-y-6'>
                             <div className='space-y-1'>
                                 <Label className='text-sm font-medium'>{t('admin.node.allocations.ip_address')}</Label>
-                                <p className='fp-surface-inset rounded-lg border px-3 py-2 font-mono'>
+                                <p className='aegisone-surface-inset rounded-lg border px-3 py-2 font-mono'>
                                     <Sensitive>{viewingAllocation.ip}</Sensitive>
                                 </p>
                             </div>
                             <div className='space-y-1'>
                                 <Label className='text-sm font-medium'>{t('admin.node.allocations.port')}</Label>
-                                <p className='fp-surface-inset rounded-lg border px-3 py-2 font-mono'>
+                                <p className='aegisone-surface-inset rounded-lg border px-3 py-2 font-mono'>
                                     {viewingAllocation.port}
                                 </p>
                             </div>
                             <div className='col-span-2 space-y-1'>
                                 <Label className='text-sm font-medium'>{t('admin.node.allocations.ip_alias')}</Label>
-                                <p className='fp-surface-inset rounded-lg border px-3 py-2'>
+                                <p className='aegisone-surface-inset rounded-lg border px-3 py-2'>
                                     {viewingAllocation.ip_alias || '-'}
                                 </p>
                             </div>
                             <div className='col-span-2 space-y-1'>
                                 <Label className='text-sm font-medium'>{t('admin.node.allocations.server')}</Label>
-                                <p className='fp-surface-inset text-primary rounded-lg border px-3 py-2 font-medium'>
+                                <p className='aegisone-surface-inset text-primary rounded-lg border px-3 py-2 font-medium'>
                                     {viewingAllocation.server_name ||
                                         (viewingAllocation.server_id ? `ID: ${viewingAllocation.server_id}` : '-')}
                                 </p>
                             </div>
                             <div className='col-span-2 space-y-1'>
                                 <Label className='text-sm font-medium'>{t('admin.node.allocations.notes')}</Label>
-                                <p className='fp-surface-inset min-h-[100px] rounded-lg border px-3 py-2'>
+                                <p className='aegisone-surface-inset min-h-[100px] rounded-lg border px-3 py-2'>
                                     {viewingAllocation.notes || '-'}
                                 </p>
                             </div>
@@ -693,7 +693,7 @@ export function AllocationsTab({ nodeId, nodeName }: AllocationsTabProps) {
                             <div className='flex gap-2'>
                                 <Input
                                     placeholder='0.0.0.0'
-                                    data-fp-sensitive=''
+                                    data-aegisone-sensitive=''
                                     value={editForm.ip}
 
                                     onChange={(e) => setEditForm((prev) => ({ ...prev, ip: e.target.value }))}
@@ -806,7 +806,7 @@ export function AllocationsTab({ nodeId, nodeName }: AllocationsTabProps) {
                         </p>
                     </div>
 
-                    <div className='fp-surface-inset flex items-start gap-3 rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset flex items-start gap-3 rounded-lg border p-4'>
                         <input
                             type='checkbox'
                             id='bulkAllocationAddressAlias'

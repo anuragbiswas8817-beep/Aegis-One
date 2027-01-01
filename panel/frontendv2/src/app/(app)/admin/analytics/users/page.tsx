@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,8 +21,8 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import api from '@/lib/api';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { SimplePieChart, TrendChart } from '@/components/admin/analytics/UserCharts';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
@@ -37,7 +37,7 @@ import {
     CalendarDays,
 } from 'lucide-react';
 import { Sensitive } from '@/components/common/Sensitive';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 
 interface UserOverview {
     total: number;
@@ -223,7 +223,7 @@ export default function UserAnalyticsPage() {
                             subtitle={t('admin.analytics.users.total')}
                             description={t('admin.analytics.users.active_users', { count: String(overview.active) })}
                             icon={Users}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={overview.banned.toString()}
@@ -232,7 +232,7 @@ export default function UserAnalyticsPage() {
                                 percentage: String(overview.percentage_banned),
                             })}
                             icon={UserX}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={overview.verified.toString()}
@@ -241,7 +241,7 @@ export default function UserAnalyticsPage() {
                                 percentage: String(overview.percentage_verified),
                             })}
                             icon={UserCheck}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={overview.two_fa_enabled.toString()}
@@ -250,14 +250,14 @@ export default function UserAnalyticsPage() {
                                 percentage: String(overview.percentage_two_fa),
                             })}
                             icon={ShieldCheck}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={overview.unverified.toString()}
                             subtitle={t('admin.analytics.users.unverified')}
                             description={t('admin.analytics.users.pending_email_verification')}
                             icon={UserMinus}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={(securityOverview?.not_secured ?? 0).toString()}
@@ -266,7 +266,7 @@ export default function UserAnalyticsPage() {
                                 count: String(securityOverview?.fully_secured ?? 0),
                             })}
                             icon={ShieldAlert}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={String(activity24h?.active_users ?? 0)}
@@ -275,7 +275,7 @@ export default function UserAnalyticsPage() {
                                 count: String(activity24h?.new_users ?? 0),
                             })}
                             icon={Activity}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={String(activity7d?.active_users ?? 0)}
@@ -284,14 +284,14 @@ export default function UserAnalyticsPage() {
                                 count: String(activity7d?.new_users ?? 0),
                             })}
                             icon={CalendarDays}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                     </div>
                 )}
 
                 {growth && (
                     <div className='grid gap-4 md:grid-cols-2'>
-                        <Card className='fp-surface border'>
+                        <Card className='aegisone-surface border'>
                             <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
                                 <CardTitle className='text-sm font-medium'>
                                     {t('admin.analytics.users.growth_7d')}
@@ -313,7 +313,7 @@ export default function UserAnalyticsPage() {
                                 </p>
                             </CardContent>
                         </Card>
-                        <Card className='fp-surface border'>
+                        <Card className='aegisone-surface border'>
                             <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
                                 <CardTitle className='text-sm font-medium'>
                                     {t('admin.analytics.users.growth_30d')}
@@ -361,7 +361,7 @@ export default function UserAnalyticsPage() {
                         />
                     </div>
 
-                    <Card className='fp-surface col-span-1 border lg:col-span-2'>
+                    <Card className='aegisone-surface col-span-1 border lg:col-span-2'>
                         <CardHeader>
                             <CardTitle>{t('admin.analytics.users.top_users')}</CardTitle>
                             <CardDescription>{t('admin.analytics.users.top_users_desc')}</CardDescription>
@@ -399,7 +399,7 @@ export default function UserAnalyticsPage() {
                     </Card>
                 </div>
 
-                <Card className='fp-surface border'>
+                <Card className='aegisone-surface border'>
                     <CardHeader>
                         <CardTitle>{t('admin.analytics.users.banned_list_title')}</CardTitle>
                         <CardDescription>{t('admin.analytics.users.banned_list_desc')}</CardDescription>
@@ -410,7 +410,7 @@ export default function UserAnalyticsPage() {
                                 {banned.map((user) => (
                                     <li
                                         key={user.id}
-                                        className='fp-surface-inset flex min-w-0 items-center gap-3 rounded-lg border px-3 py-2'
+                                        className='aegisone-surface-inset flex min-w-0 items-center gap-3 rounded-lg border px-3 py-2'
                                     >
                                         <UserX className='h-4 w-4 shrink-0 text-red-500' aria-hidden />
                                         <span className='min-w-0 flex-1'>

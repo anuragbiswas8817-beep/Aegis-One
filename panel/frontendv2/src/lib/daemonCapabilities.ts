@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -13,7 +13,7 @@ by the Free Software Foundation, either version 3 of the License, or
 See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
-export type DaemonType = 'featherwings' | 'wings_rs';
+export type DaemonType = 'aegisonewings' | 'wings_rs';
 
 export type DaemonFeature =
     | 'core'
@@ -62,7 +62,7 @@ export type DaemonFeature =
 
 export type DaemonCapabilitiesMap = Record<DaemonFeature, boolean>;
 
-const FEATHERWINGS_CAPS: DaemonCapabilitiesMap = {
+const AEGISONEWINGS_CAPS: DaemonCapabilitiesMap = {
     core: true,
     modules: true,
     live_config: true,
@@ -155,11 +155,11 @@ const WINGS_RS_CAPS: DaemonCapabilitiesMap = {
 };
 
 export function normalizeDaemonType(type?: string | null): DaemonType {
-    return type === 'wings_rs' ? 'wings_rs' : 'featherwings';
+    return type === 'wings_rs' ? 'wings_rs' : 'aegisonewings';
 }
 
 export function capabilitiesForType(type?: string | null): DaemonCapabilitiesMap {
-    return normalizeDaemonType(type) === 'wings_rs' ? { ...WINGS_RS_CAPS } : { ...FEATHERWINGS_CAPS };
+    return normalizeDaemonType(type) === 'wings_rs' ? { ...WINGS_RS_CAPS } : { ...AEGISONEWINGS_CAPS };
 }
 
 /**
@@ -192,5 +192,5 @@ export function resolveCapabilities(
 export function defaultDaemonBase(type?: string | null): string {
     return normalizeDaemonType(type) === 'wings_rs'
         ? '/var/lib/calagopus-wings/volumes'
-        : '/var/lib/featherpanel/volumes';
+        : '/var/lib/aegisone/volumes';
 }

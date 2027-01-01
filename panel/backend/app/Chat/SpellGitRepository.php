@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -36,7 +36,7 @@ class SpellGitRepository
     public const STATUS_OK = 'ok';
     public const STATUS_ERROR = 'error';
 
-    private static string $table = 'featherpanel_spell_git_repositories';
+    private static string $table = 'aegisone_spell_git_repositories';
 
     public static function getTableName(): string
     {

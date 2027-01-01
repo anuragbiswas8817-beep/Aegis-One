@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class PasskeysEvent implements PluginEvent
      */
     public static function onPasskeyRegistered(): string
     {
-        return 'featherpanel:auth:passkey:registered';
+        return 'aegisone:auth:passkey:registered';
     }
 
     /**
@@ -34,7 +34,7 @@ class PasskeysEvent implements PluginEvent
      */
     public static function onPasskeyDeleted(): string
     {
-        return 'featherpanel:auth:passkey:deleted';
+        return 'aegisone:auth:passkey:deleted';
     }
 
     /**
@@ -42,7 +42,7 @@ class PasskeysEvent implements PluginEvent
      */
     public static function onPasskeyUpdated(): string
     {
-        return 'featherpanel:auth:passkey:updated';
+        return 'aegisone:auth:passkey:updated';
     }
 
     /**
@@ -50,7 +50,7 @@ class PasskeysEvent implements PluginEvent
      */
     public static function onPasskeyAuthenticationSuccess(): string
     {
-        return 'featherpanel:auth:passkey:authentication:success';
+        return 'aegisone:auth:passkey:authentication:success';
     }
 
     /**
@@ -58,6 +58,6 @@ class PasskeysEvent implements PluginEvent
      */
     public static function onPasskeyAuthenticationFailed(): string
     {
-        return 'featherpanel:auth:passkey:authentication:failed';
+        return 'aegisone:auth:passkey:authentication:failed';
     }
 }

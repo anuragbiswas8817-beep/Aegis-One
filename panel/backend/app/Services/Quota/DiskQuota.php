@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -49,7 +49,7 @@ class DiskQuota
     /** User override (MiB, 0 = unlimited) or null when the default applies. */
     public static function overrideMb(int $userId): ?int
     {
-        $stmt = Database::getPdoConnection()->prepare('SELECT disk_quota_mb FROM featherpanel_users WHERE id = :id');
+        $stmt = Database::getPdoConnection()->prepare('SELECT disk_quota_mb FROM aegisone_users WHERE id = :id');
         $stmt->execute(['id' => $userId]);
         $value = $stmt->fetchColumn();
 
@@ -58,7 +58,7 @@ class DiskQuota
 
     public static function setOverride(int $userId, ?int $mb): bool
     {
-        $stmt = Database::getPdoConnection()->prepare('UPDATE featherpanel_users SET disk_quota_mb = :mb WHERE id = :id');
+        $stmt = Database::getPdoConnection()->prepare('UPDATE aegisone_users SET disk_quota_mb = :mb WHERE id = :id');
 
         return $stmt->execute(['mb' => $mb === null ? null : self::clamp($mb), 'id' => $userId]);
     }
@@ -75,7 +75,7 @@ class DiskQuota
      */
     public static function allocated(int $userId, ?int $excludeServerId = null): array
     {
-        $sql = 'SELECT COALESCE(SUM(disk), 0) AS total, SUM(disk = 0) AS unlimited, COUNT(*) AS servers FROM featherpanel_servers WHERE owner_id = :uid';
+        $sql = 'SELECT COALESCE(SUM(disk), 0) AS total, SUM(disk = 0) AS unlimited, COUNT(*) AS servers FROM aegisone_servers WHERE owner_id = :uid';
         $params = ['uid' => $userId];
         if ($excludeServerId !== null) {
             $sql .= ' AND id <> :sid';

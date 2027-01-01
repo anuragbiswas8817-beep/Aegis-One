@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ namespace App\Chat;
  */
 class WebSpaceMailForwarder
 {
-    private static string $table = 'featherpanel_webspace_mail_forwarders';
+    private static string $table = 'aegisone_webspace_mail_forwarders';
 
     /**
      * @param array<string, mixed> $data
@@ -95,7 +95,7 @@ class WebSpaceMailForwarder
         $stmt = $pdo->prepare(
             'SELECT f.*, h.name as mail_host_name
              FROM ' . self::$table . ' f
-             LEFT JOIN featherpanel_mail_hosts h ON f.mail_host_id = h.id
+             LEFT JOIN aegisone_mail_hosts h ON f.mail_host_id = h.id
              WHERE f.webspace_id = :webspace_id
              ORDER BY f.created_at DESC'
         );

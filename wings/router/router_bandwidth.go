@@ -7,9 +7,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/featherwings/internal/bandwidth"
-	"github.com/mythicalltd/featherwings/router/middleware"
-	"github.com/mythicalltd/featherwings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/bandwidth"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/middleware"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
 )
 
 const (

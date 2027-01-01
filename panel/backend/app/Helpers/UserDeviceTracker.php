@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,14 +24,14 @@ use Symfony\Component\HttpFoundation\Request;
 
 class UserDeviceTracker
 {
-    public const CLIENT_COOKIE_NAME = '_fp_ui_sid';
+    public const CLIENT_COOKIE_NAME = '_aegisone_ui_sid';
 
-    public const CLIENT_HEADER_SYNC = 'X-FP-UI-Sync';
+    public const CLIENT_HEADER_SYNC = 'X-AEGISONE-UI-Sync';
 
-    public const CLIENT_HEADER_META = 'X-FP-UI-Meta';
+    public const CLIENT_HEADER_META = 'X-AEGISONE-UI-Meta';
 
     /** Set by the panel's cookie banner; device recognition is optional and needs 'granted'. */
-    public const CONSENT_COOKIE_NAME = 'featherpanel_analytics_consent_v2';
+    public const CONSENT_COOKIE_NAME = 'aegisone_analytics_consent_v2';
 
     /**
      * Device recognition runs only after the visitor accepted optional cookies, and never with Global Privacy Control.
@@ -118,7 +118,7 @@ class UserDeviceTracker
         }
 
         $clientToken = null;
-        $header = trim((string) ($_SERVER['HTTP_X_FP_UI_SYNC'] ?? ''));
+        $header = trim((string) ($_SERVER['HTTP_X_AEGISONE_UI_SYNC'] ?? ''));
         if ($header !== '' && preg_match('/^[a-f0-9\-]{16,64}$/i', $header)) {
             $clientToken = $header;
         } else {
@@ -133,7 +133,7 @@ class UserDeviceTracker
         }
 
         $signals = null;
-        $metaHeader = trim((string) ($_SERVER['HTTP_X_FP_UI_META'] ?? ''));
+        $metaHeader = trim((string) ($_SERVER['HTTP_X_AEGISONE_UI_META'] ?? ''));
         if ($metaHeader !== '') {
             $decoded = base64_decode(strtr($metaHeader, '-_', '+/'), true);
             if ($decoded !== false) {

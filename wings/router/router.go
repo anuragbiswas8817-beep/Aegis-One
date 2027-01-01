@@ -10,13 +10,13 @@ import (
 	"emperror.dev/errors"
 	"github.com/apex/log"
 	"github.com/gin-gonic/gin"
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment/docker"
-	"github.com/mythicalltd/featherwings/modules"
-	"github.com/mythicalltd/featherwings/modules/alwaysmotd"
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/router/middleware"
-	wserver "github.com/mythicalltd/featherwings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment/docker"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/modules"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/modules/alwaysmotd"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/middleware"
+	wserver "github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
 )
 
 var tokenRegex = regexp.MustCompile(`([?|&]token=)([^&]+)($|&)`)
@@ -169,10 +169,10 @@ func Configure(m *wserver.Manager, client remote.Client) *gin.Engine {
 	protected.GET("/api/system/docker/disk", getDockerDiskUsage)
 	protected.DELETE("/api/system/docker/image/prune", pruneDockerImages)
 	protected.GET("/api/system/ips", getSystemIps)
-	protected.GET("/api/featherproxy/*path", proxyFeatherProxy)
-	protected.PUT("/api/featherproxy/*path", proxyFeatherProxy)
-	protected.POST("/api/featherproxy/*path", proxyFeatherProxy)
-	protected.DELETE("/api/featherproxy/*path", proxyFeatherProxy)
+	protected.GET("/api/aegisoneproxy/*path", proxyAegisOneProxy)
+	protected.PUT("/api/aegisoneproxy/*path", proxyAegisOneProxy)
+	protected.POST("/api/aegisoneproxy/*path", proxyAegisOneProxy)
+	protected.DELETE("/api/aegisoneproxy/*path", proxyAegisOneProxy)
 	protected.GET("/api/system/utilization", getSystemUtilization)
 	protected.GET("/api/system/bandwidth", getSystemBandwidth)
 	protected.GET("/api/system/stats/ws", getSystemStatsWS)

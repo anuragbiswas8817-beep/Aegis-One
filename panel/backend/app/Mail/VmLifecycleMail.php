@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -49,12 +49,12 @@ final class VmLifecycleMail
             $config = App::getInstance(true)->getConfig();
             $payload = [
                 'email' => $user['email'],
-                'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems'),
+                'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
                 'first_name' => $user['first_name'] ?? '',
                 'last_name' => $user['last_name'] ?? '',
                 'username' => $user['username'] ?? '',
-                'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+                'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
                 'uuid' => $user['uuid'],
                 'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
                 'vm_hostname' => (string) ($instance['hostname'] ?? $extra['vm_hostname'] ?? 'VDS'),

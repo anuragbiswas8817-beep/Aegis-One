@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -61,7 +61,7 @@ class TotpVerifier
         }
         try {
             $stmt = Database::getPdoConnection()->prepare(
-                'UPDATE featherpanel_users SET two_fa_last_timestep = :ts WHERE id = :id AND (two_fa_last_timestep IS NULL OR two_fa_last_timestep < :ts2)'
+                'UPDATE aegisone_users SET two_fa_last_timestep = :ts WHERE id = :id AND (two_fa_last_timestep IS NULL OR two_fa_last_timestep < :ts2)'
             );
             $stmt->execute(['ts' => $timestep, 'id' => $userId, 'ts2' => $timestep]);
 

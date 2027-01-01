@@ -14,10 +14,10 @@ import (
 	ws "github.com/gorilla/websocket"
 	"golang.org/x/time/rate"
 
-	"github.com/mythicalltd/featherwings/router/middleware"
-	"github.com/mythicalltd/featherwings/router/websocket"
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/server/collab"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/middleware"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/websocket"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/collab"
 )
 
 var expectedCloseCodes = []int{

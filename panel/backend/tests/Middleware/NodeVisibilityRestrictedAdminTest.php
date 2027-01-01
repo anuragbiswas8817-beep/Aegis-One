@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -102,7 +102,7 @@ class NodeVisibilityRestrictedAdminTest extends TestCase
     protected function tearDown(): void
     {
         foreach ($this->mountIds as $id) {
-            $this->pdo->prepare('DELETE FROM featherpanel_mountables WHERE mount_id = :id')->execute(['id' => $id]);
+            $this->pdo->prepare('DELETE FROM aegisone_mountables WHERE mount_id = :id')->execute(['id' => $id]);
             Mount::deleteMountById($id);
         }
         foreach ($this->databaseIds as $id) {
@@ -111,12 +111,12 @@ class NodeVisibilityRestrictedAdminTest extends TestCase
         $nodes = [$this->visibleNode, $this->hiddenNode];
         $servers = [$this->visibleServer, $this->hiddenServer];
         foreach ($servers as $id) {
-            $this->pdo->prepare('DELETE FROM featherpanel_server_activities WHERE server_id = :id')->execute(['id' => $id]);
-            $this->pdo->prepare('DELETE FROM featherpanel_servers WHERE id = :id')->execute(['id' => $id]);
+            $this->pdo->prepare('DELETE FROM aegisone_server_activities WHERE server_id = :id')->execute(['id' => $id]);
+            $this->pdo->prepare('DELETE FROM aegisone_servers WHERE id = :id')->execute(['id' => $id]);
         }
         foreach ($nodes as $id) {
-            $this->pdo->prepare('DELETE FROM featherpanel_allocations WHERE node_id = :id')->execute(['id' => $id]);
-            $this->pdo->prepare('DELETE FROM featherpanel_nodes WHERE id = :id')->execute(['id' => $id]);
+            $this->pdo->prepare('DELETE FROM aegisone_allocations WHERE node_id = :id')->execute(['id' => $id]);
+            $this->pdo->prepare('DELETE FROM aegisone_nodes WHERE id = :id')->execute(['id' => $id]);
         }
         foreach ($this->roleIds as $roleId) {
             NodeVisibilityService::savePolicy('role', (string) $roleId, 'wings', false, []);
@@ -255,7 +255,7 @@ class NodeVisibilityRestrictedAdminTest extends TestCase
     {
         NodeVisibilityService::savePolicy('role', (string) $this->roleId, 'web', true, [99992]);
         $host = $this->insertDatabaseHost('webbound', $this->visibleNode);
-        $this->pdo->prepare('UPDATE featherpanel_databases SET web_node_id = 99991 WHERE id = :id')->execute(['id' => $host]);
+        $this->pdo->prepare('UPDATE aegisone_databases SET web_node_id = 99991 WHERE id = :id')->execute(['id' => $host]);
         $controller = new DatabasesController();
 
         $response = $controller->getByNode($this->request('GET', '/x'), $this->visibleNode);
@@ -365,7 +365,7 @@ class NodeVisibilityRestrictedAdminTest extends TestCase
             $response = (new NodeVisibilityController())->update($request, 'wings', 'role', (string) $target);
             self::assertSame(403, $response->getStatusCode());
         } finally {
-            $this->pdo->prepare('DELETE FROM featherpanel_nodes WHERE id = :id')->execute(['id' => $extraNode]);
+            $this->pdo->prepare('DELETE FROM aegisone_nodes WHERE id = :id')->execute(['id' => $extraNode]);
         }
     }
 
@@ -423,7 +423,7 @@ class NodeVisibilityRestrictedAdminTest extends TestCase
 
     private function insertNode(string $name): int
     {
-        $stmt = $this->pdo->prepare('INSERT INTO featherpanel_nodes (uuid, name, location_id, fqdn, daemon_token_id, daemon_token) VALUES (:uuid, :name, 1, :fqdn, :tid, :token)');
+        $stmt = $this->pdo->prepare('INSERT INTO aegisone_nodes (uuid, name, location_id, fqdn, daemon_token_id, daemon_token) VALUES (:uuid, :name, 1, :fqdn, :tid, :token)');
         $stmt->execute(['uuid' => $this->uuid(), 'name' => $name, 'fqdn' => $name . '.test', 'tid' => bin2hex(random_bytes(8)), 'token' => 'token']);
 
         return (int) $this->pdo->lastInsertId();
@@ -431,7 +431,7 @@ class NodeVisibilityRestrictedAdminTest extends TestCase
 
     private function insertAllocation(int $nodeId, int $port): int
     {
-        $stmt = $this->pdo->prepare('INSERT INTO featherpanel_allocations (node_id, ip, port) VALUES (:node, :ip, :port)');
+        $stmt = $this->pdo->prepare('INSERT INTO aegisone_allocations (node_id, ip, port) VALUES (:node, :ip, :port)');
         $stmt->execute(['node' => $nodeId, 'ip' => '10.20.30.40', 'port' => $port]);
 
         return (int) $this->pdo->lastInsertId();
@@ -440,7 +440,7 @@ class NodeVisibilityRestrictedAdminTest extends TestCase
     private function insertServer(int $nodeId): int
     {
         $uuid = $this->uuid();
-        $stmt = $this->pdo->prepare('INSERT INTO featherpanel_servers (uuid, uuidShort, node_id, name, owner_id, memory, swap, disk, io, cpu, allocation_id, realms_id, spell_id, startup, image) VALUES (:uuid, :short, :node, :name, 1, 512, 0, 1024, 500, 100, :alloc, 1, 1, :startup, :image)');
+        $stmt = $this->pdo->prepare('INSERT INTO aegisone_servers (uuid, uuidShort, node_id, name, owner_id, memory, swap, disk, io, cpu, allocation_id, realms_id, spell_id, startup, image) VALUES (:uuid, :short, :node, :name, 1, 512, 0, 1024, 500, 100, :alloc, 1, 1, :startup, :image)');
         $stmt->execute(['uuid' => $uuid, 'short' => substr($uuid, 0, 8), 'node' => $nodeId, 'alloc' => random_int(1000000, 2000000000), 'name' => 'nv-server-' . substr($uuid, 0, 6), 'startup' => 'run', 'image' => 'image:latest']);
 
         return (int) $this->pdo->lastInsertId();
@@ -448,7 +448,7 @@ class NodeVisibilityRestrictedAdminTest extends TestCase
 
     private function insertActivity(int $serverId, int $nodeId): void
     {
-        $stmt = $this->pdo->prepare('INSERT INTO featherpanel_server_activities (server_id, node_id, event) VALUES (:server, :node, :event)');
+        $stmt = $this->pdo->prepare('INSERT INTO aegisone_server_activities (server_id, node_id, event) VALUES (:server, :node, :event)');
         $stmt->execute(['server' => $serverId, 'node' => $nodeId, 'event' => 'nv:test']);
     }
 

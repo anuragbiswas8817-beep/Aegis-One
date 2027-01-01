@@ -1,16 +1,16 @@
 # Pterodactyl migrate fixtures
 
-- `schema.sql` — minimal tables FeatherCli migrate reads (v1 + v2 compatible: nullable `nest_id`, `tags`/`taggables`)
+- `schema.sql` — minimal tables AegisOneCli migrate reads (v1 + v2 compatible: nullable `nest_id`, `tags`/`taggables`)
 - `seed.sql` — **Pterodactyl v1-shaped** advanced anonymized seed (nests present)
 - `seed_v2.sql` — **Pterodactyl v2-shaped** advanced anonymized seed (empty nests, tags drive realms)
 - `panel.env` — CI APP_KEY used to encrypt daemon/db secrets in the seeds
-- `bootstrap_admin.php` — creates FeatherPanel admin API key for migrate smoke
+- `bootstrap_admin.php` — creates AegisOne admin API key for migrate smoke
 
 ## CI
 
 Every commit runs:
 
-1. **Build FeatherCli** on **amd64** + **arm64**
+1. **Build AegisOneCli** on **amd64** + **arm64**
 2. **Migrate smoke — Pterodactyl v1** on **amd64** + **arm64** (`seed.sql`)
 3. **Migrate smoke — Pterodactyl v2** on **amd64** + **arm64** (`seed_v2.sql`)
 

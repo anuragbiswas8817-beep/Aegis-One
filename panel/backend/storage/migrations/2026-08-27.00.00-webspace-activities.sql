@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_webspace_activities` (
+CREATE TABLE IF NOT EXISTS `aegisone_webspace_activities` (
 	`id` int(11) NOT NULL AUTO_INCREMENT,
 	`webspace_id` int(11) NOT NULL,
 	`web_node_id` int(11) NOT NULL,
@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS `featherpanel_webspace_activities` (
 	KEY `webspace_activities_user_id_foreign` (`user_id`),
 	KEY `webspace_activities_event_index` (`event`),
 	KEY `webspace_activities_timestamp_index` (`timestamp`),
-	CONSTRAINT `webspace_activities_webspace_id_foreign` FOREIGN KEY (`webspace_id`) REFERENCES `featherpanel_webspaces` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `webspace_activities_web_node_id_foreign` FOREIGN KEY (`web_node_id`) REFERENCES `featherpanel_web_nodes` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `webspace_activities_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `featherpanel_users` (`id`) ON DELETE SET NULL
+	CONSTRAINT `webspace_activities_webspace_id_foreign` FOREIGN KEY (`webspace_id`) REFERENCES `aegisone_webspaces` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `webspace_activities_web_node_id_foreign` FOREIGN KEY (`web_node_id`) REFERENCES `aegisone_web_nodes` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `webspace_activities_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `aegisone_users` (`id`) ON DELETE SET NULL
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

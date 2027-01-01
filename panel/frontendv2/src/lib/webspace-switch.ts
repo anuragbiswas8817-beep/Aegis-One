@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import type { WebSpace } from '@/types/webspace';
 
-const RECENT_WEBSPACES_KEY = 'featherpanel_recent_webspaces_v1';
+const RECENT_WEBSPACES_KEY = 'aegisone_recent_webspaces_v1';
 
 export type WebSpaceSwitcherTab = 'all' | 'favorites' | 'recent';
 

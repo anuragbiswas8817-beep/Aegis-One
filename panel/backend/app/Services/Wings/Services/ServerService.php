@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -95,7 +95,7 @@ class ServerService
     public function deleteServer(string $serverUuid, bool $keepBackups = false): WingsResponse
     {
         try {
-            // keep_backups is understood by FeatherWings with the keep_backups_on_delete feature;
+            // keep_backups is understood by AegisOneWings with the keep_backups_on_delete feature;
             // other daemons ignore the query string.
             $path = "/api/servers/{$serverUuid}" . ($keepBackups ? '?keep_backups=1' : '');
             $response = $this->connection->delete($path);
@@ -314,7 +314,7 @@ class ServerService
 
     /**
      * Search files with advanced filters.
-     * FeatherWings uses GET; Calagopus wings-rs uses POST - retry with POST on 404/405/501.
+     * AegisOneWings uses GET; Calagopus wings-rs uses POST - retry with POST on 404/405/501.
      *
      * @param array<string,mixed> $filters
      */
@@ -720,7 +720,7 @@ class ServerService
     }
 
     /**
-     * Map a Calagopus trash listing onto the FeatherWings shape the panel UI reads.
+     * Map a Calagopus trash listing onto the AegisOneWings shape the panel UI reads.
      *
      * @param array<string, mixed> $response
      *
@@ -971,7 +971,7 @@ class ServerService
     /**
      * Copy multiple files, using Calagopus' operation endpoint where available.
      *
-     * FeatherWings only exposes single-source copies, so those are attempted
+     * AegisOneWings only exposes single-source copies, so those are attempted
      * sequentially and failed destinations are returned as skipped entries.
      */
     public function copyManyFiles(
@@ -1228,7 +1228,7 @@ class ServerService
     public function createBackup(string $serverUuid, string $adapter, string $uuid, mixed $ignore = null): WingsResponse
     {
         try {
-            // Calagopus requires `ignore` (even empty); FeatherWings accepts empty string too.
+            // Calagopus requires `ignore` (even empty); AegisOneWings accepts empty string too.
             $data = [
                 'adapter' => $adapter,
                 'uuid' => $uuid,
@@ -1299,7 +1299,7 @@ class ServerService
     }
 
     /**
-     * Delete a backup kept after its server was deleted (FeatherWings keep_backups_on_delete feature).
+     * Delete a backup kept after its server was deleted (AegisOneWings keep_backups_on_delete feature).
      */
     public function deleteKeptBackup(string $sourceServerUuid, string $backupId, ?string $snapshot = null): WingsResponse
     {
@@ -1403,7 +1403,7 @@ class ServerService
 
     /**
      * Force Docker runtime reconciliation for a server stuck in starting/stopping
-     * or desynchronized from containerd (FeatherPanel#199).
+     * or desynchronized from containerd (AegisOne#199).
      */
     public function reconcileServer(string $serverUuid): WingsResponse
     {
@@ -1429,7 +1429,7 @@ class ServerService
 
                     return new WingsResponse($this->normalizeInstallLogsResponse($response), 200);
                 } catch (WingsRequestException $e) {
-                    // Fall through to FeatherWings path for mixed/compat daemons
+                    // Fall through to AegisOneWings path for mixed/compat daemons
                     if (!in_array((int) $e->getCode(), [404, 405], true)) {
                         throw $e;
                     }
@@ -1545,7 +1545,7 @@ class ServerService
     }
 
     /**
-     * List file revisions (FeatherWings + Calagopus wings-rs).
+     * List file revisions (AegisOneWings + Calagopus wings-rs).
      */
     public function getFileRevisions(string $serverUuid, string $file): WingsResponse
     {
@@ -1555,7 +1555,7 @@ class ServerService
 
             return new WingsResponse(is_array($response) ? $response : ['revisions' => []], 200);
         } catch (WingsRequestException $e) {
-            // Older FeatherWings builds without /files/revisions.
+            // Older AegisOneWings builds without /files/revisions.
             if (in_array($e->getCode(), [404, 405], true)) {
                 return new WingsResponse(['revisions' => []], 200);
             }
@@ -1567,7 +1567,7 @@ class ServerService
     }
 
     /**
-     * Read a single file revision's contents (FeatherWings + Calagopus wings-rs).
+     * Read a single file revision's contents (AegisOneWings + Calagopus wings-rs).
      */
     public function getFileRevisionContents(string $serverUuid, int $revisionId, string $file = ''): WingsResponse
     {
@@ -2052,7 +2052,7 @@ class ServerService
 
     /**
      * Normalize a daemon file path to an absolute server path (leading slash).
-     * FeatherWings does this itself; Calagopus expects the panel to send /path style paths.
+     * AegisOneWings does this itself; Calagopus expects the panel to send /path style paths.
      */
     private function normalizeDaemonFilePath(string $file): string
     {
@@ -2089,7 +2089,7 @@ class ServerService
     }
 
     /**
-     * Map Calagopus archive format names back to FeatherWings extensions.
+     * Map Calagopus archive format names back to AegisOneWings extensions.
      */
     private function mapCalagopusFormatToCompressExtension(string $format): string
     {

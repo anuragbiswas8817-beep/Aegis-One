@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -59,10 +59,10 @@ class SpellConfigurationsController
     public function options(Request $request): Response
     {
         $pdo = Database::getPdoConnection();
-        $realms = $pdo->query('SELECT id, name FROM featherpanel_realms ORDER BY name ASC')->fetchAll(\PDO::FETCH_ASSOC);
-        $spells = $pdo->query('SELECT id, name, realm_id FROM featherpanel_spells ORDER BY name ASC')->fetchAll(\PDO::FETCH_ASSOC);
-        $locations = $pdo->query('SELECT id, name FROM featherpanel_locations ORDER BY name ASC')->fetchAll(\PDO::FETCH_ASSOC);
-        $nodes = $pdo->query('SELECT id, name, location_id FROM featherpanel_nodes ORDER BY name ASC')->fetchAll(\PDO::FETCH_ASSOC);
+        $realms = $pdo->query('SELECT id, name FROM aegisone_realms ORDER BY name ASC')->fetchAll(\PDO::FETCH_ASSOC);
+        $spells = $pdo->query('SELECT id, name, realm_id FROM aegisone_spells ORDER BY name ASC')->fetchAll(\PDO::FETCH_ASSOC);
+        $locations = $pdo->query('SELECT id, name FROM aegisone_locations ORDER BY name ASC')->fetchAll(\PDO::FETCH_ASSOC);
+        $nodes = $pdo->query('SELECT id, name, location_id FROM aegisone_nodes ORDER BY name ASC')->fetchAll(\PDO::FETCH_ASSOC);
         $visible = NodeVisibilityService::filterVisibleIds($request->attributes->get('user'), 'wings', array_map(static fn ($n) => (int) $n['id'], $nodes));
         $nodes = array_values(array_filter($nodes, static fn ($n) => in_array((int) $n['id'], $visible, true)));
         $cast = static fn (array $rows): array => array_map(static function (array $row): array {

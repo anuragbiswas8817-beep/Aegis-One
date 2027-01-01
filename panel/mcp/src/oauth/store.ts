@@ -53,10 +53,10 @@ function storePath(): string | undefined {
     // Prefer a private data dir over world-readable /tmp when available.
     const dataDir = process.env.MCP_DATA_DIR?.trim() || process.env.HOME?.trim();
     if (dataDir) {
-        return `${dataDir.replace(/\/+$/, '')}/.featherpanel-mcp-oauth.json`;
+        return `${dataDir.replace(/\/+$/, '')}/.aegisone-mcp-oauth.json`;
     }
     // Last resort: still mode 0600, but operators should set MCP_OAUTH_STORE_PATH.
-    return '/tmp/featherpanel-mcp-oauth.json';
+    return '/tmp/aegisone-mcp-oauth.json';
 }
 
 export class OAuthStore {

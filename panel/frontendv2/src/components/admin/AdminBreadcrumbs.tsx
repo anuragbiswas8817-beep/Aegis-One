@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -42,7 +42,7 @@ export function AdminBreadcrumbs({ className }: { className?: string }) {
     if (crumbs.length < 2) return null;
 
     return (
-        <nav aria-label={t('breadcrumbs.label')} className={cn('fp-breadcrumbs min-w-0', className)}>
+        <nav aria-label={t('breadcrumbs.label')} className={cn('aegisone-breadcrumbs min-w-0', className)}>
             <ol className='text-muted-foreground flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs leading-5'>
                 {crumbs.map((crumb, i) => {
                     const last = i === crumbs.length - 1;

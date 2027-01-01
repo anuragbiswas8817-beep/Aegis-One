@@ -9,7 +9,7 @@ import (
 	"emperror.dev/errors"
 	"github.com/google/uuid"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 // Local backups used to be stored directly in the backup directory as

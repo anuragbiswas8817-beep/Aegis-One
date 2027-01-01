@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -44,12 +44,12 @@ class NodeAlertsController
         $allowedNodeIds = NodeVisibilityService::getEffectiveAllowedNodeIds($request->attributes->get('user'), 'wings');
         $health = [];
         if ($allowedNodeIds === null) {
-            $healthRows = $pdo->query('SELECT * FROM featherpanel_node_health')->fetchAll(\PDO::FETCH_ASSOC);
+            $healthRows = $pdo->query('SELECT * FROM aegisone_node_health')->fetchAll(\PDO::FETCH_ASSOC);
         } elseif ($allowedNodeIds === []) {
             $healthRows = [];
         } else {
             $placeholders = implode(',', array_fill(0, count($allowedNodeIds), '?'));
-            $healthStmt = $pdo->prepare('SELECT * FROM featherpanel_node_health WHERE node_id IN (' . $placeholders . ')');
+            $healthStmt = $pdo->prepare('SELECT * FROM aegisone_node_health WHERE node_id IN (' . $placeholders . ')');
             $healthStmt->execute($allowedNodeIds);
             $healthRows = $healthStmt->fetchAll(\PDO::FETCH_ASSOC);
         }
@@ -67,7 +67,7 @@ class NodeAlertsController
         if ($allowedNodeIds === null) {
             $failedRows = $pdo->query(
                 'SELECT s.node_id, b.id, b.name, b.completed_at, s.name AS server_name, s.uuidShort
-                 FROM featherpanel_server_backups b JOIN featherpanel_servers s ON s.id = b.server_id
+                 FROM aegisone_server_backups b JOIN aegisone_servers s ON s.id = b.server_id
                  WHERE b.is_successful = 0 AND b.completed_at IS NOT NULL AND b.deleted_at IS NULL
                    AND b.completed_at >= (NOW() - INTERVAL 7 DAY)
                  ORDER BY b.completed_at DESC LIMIT 200'
@@ -76,7 +76,7 @@ class NodeAlertsController
             $placeholders = implode(',', array_fill(0, count($allowedNodeIds), '?'));
             $failedStmt = $pdo->prepare(
                 'SELECT s.node_id, b.id, b.name, b.completed_at, s.name AS server_name, s.uuidShort
-                 FROM featherpanel_server_backups b JOIN featherpanel_servers s ON s.id = b.server_id
+                 FROM aegisone_server_backups b JOIN aegisone_servers s ON s.id = b.server_id
                  WHERE b.is_successful = 0 AND b.completed_at IS NOT NULL AND b.deleted_at IS NULL
                    AND b.completed_at >= (NOW() - INTERVAL 7 DAY) AND s.node_id IN (' . $placeholders . ')
                  ORDER BY b.completed_at DESC LIMIT 200'
@@ -98,9 +98,9 @@ class NodeAlertsController
                 ];
             }
         }
-        $open = $pdo->query("SELECT a.* FROM featherpanel_node_alerts a WHERE a.status = 'open' AND " . $this->visibleAlerts($request) . " ORDER BY FIELD(a.severity, 'critical', 'warning', 'info'), a.created_at DESC LIMIT 100")->fetchAll(\PDO::FETCH_ASSOC);
+        $open = $pdo->query("SELECT a.* FROM aegisone_node_alerts a WHERE a.status = 'open' AND " . $this->visibleAlerts($request) . " ORDER BY FIELD(a.severity, 'critical', 'warning', 'info'), a.created_at DESC LIMIT 100")->fetchAll(\PDO::FETCH_ASSOC);
         $policy = NodeAlertPolicy::get();
-        $lastRun = $pdo->query('SELECT MAX(last_checked_at) FROM featherpanel_node_health')->fetchColumn();
+        $lastRun = $pdo->query('SELECT MAX(last_checked_at) FROM aegisone_node_health')->fetchColumn();
 
         return ApiResponse::success([
             'health' => (object) $health,
@@ -144,10 +144,10 @@ class NodeAlertsController
         }
         $sql = ' WHERE ' . implode(' AND ', $where);
         $pdo = Database::getPdoConnection();
-        $count = $pdo->prepare('SELECT COUNT(*) FROM featherpanel_node_alerts a' . $sql);
+        $count = $pdo->prepare('SELECT COUNT(*) FROM aegisone_node_alerts a' . $sql);
         $count->execute($params);
         $total = (int) $count->fetchColumn();
-        $stmt = $pdo->prepare('SELECT a.*, COALESCE(n.name, wn.name) AS node_name FROM featherpanel_node_alerts a LEFT JOIN featherpanel_nodes n ON n.id = a.node_id LEFT JOIN featherpanel_web_nodes wn ON wn.id = a.web_node_id' . $sql . ' ORDER BY a.id DESC LIMIT ' . $limit . ' OFFSET ' . (($page - 1) * $limit));
+        $stmt = $pdo->prepare('SELECT a.*, COALESCE(n.name, wn.name) AS node_name FROM aegisone_node_alerts a LEFT JOIN aegisone_nodes n ON n.id = a.node_id LEFT JOIN aegisone_web_nodes wn ON wn.id = a.web_node_id' . $sql . ' ORDER BY a.id DESC LIMIT ' . $limit . ' OFFSET ' . (($page - 1) * $limit));
         $stmt->execute($params);
 
         return ApiResponse::success([
@@ -166,12 +166,12 @@ class NodeAlertsController
     public function resolve(Request $request, int $id): Response
     {
         $pdo = Database::getPdoConnection();
-        $lookup = $pdo->prepare('SELECT a.id FROM featherpanel_node_alerts a WHERE a.id = :id AND ' . $this->visibleAlerts($request));
+        $lookup = $pdo->prepare('SELECT a.id FROM aegisone_node_alerts a WHERE a.id = :id AND ' . $this->visibleAlerts($request));
         $lookup->execute(['id' => $id]);
         if ($lookup->fetchColumn() === false) {
             return ApiResponse::error('Alert not found', 'NODE_ALERT_NOT_FOUND', 404);
         }
-        $stmt = $pdo->prepare("UPDATE featherpanel_node_alerts SET status = 'resolved', resolved_at = NOW() WHERE id = :id AND status = 'open'");
+        $stmt = $pdo->prepare("UPDATE aegisone_node_alerts SET status = 'resolved', resolved_at = NOW() WHERE id = :id AND status = 'open'");
         $stmt->execute(['id' => $id]);
         if ($stmt->rowCount() === 0) {
             return ApiResponse::error('Alert not found or already resolved', 'NODE_ALERT_NOT_FOUND', 404);

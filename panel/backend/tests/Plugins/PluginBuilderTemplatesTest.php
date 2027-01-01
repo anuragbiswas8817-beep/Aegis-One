@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -41,7 +41,7 @@ class PluginBuilderTemplatesTest extends TestCase
             'meta' => ['identifier' => 'demo', 'name' => 'Demo', 'version' => '1.0.0'],
             'hooks' => [
                 ['id' => 'bad id', 'kind' => 'action', 'target' => ''],
-                ['id' => 'ok', 'kind' => 'action', 'target' => 'fp:files:contextmenu', 'graph_id' => 'missing'],
+                ['id' => 'ok', 'kind' => 'action', 'target' => 'aegisone:files:contextmenu', 'graph_id' => 'missing'],
             ],
             'mail_templates' => [
                 ['name' => '', 'subject' => '', 'body' => ''],
@@ -136,7 +136,7 @@ class PluginBuilderTemplatesTest extends TestCase
     {
         $generated = $this->generate('player_list');
         $this->assertArrayHasKey('Frontend/index.js', $generated['files']);
-        $this->assertStringContainsString('fp:files:contextmenu', $generated['files']['Frontend/index.js']);
+        $this->assertStringContainsString('aegisone:files:contextmenu', $generated['files']['Frontend/index.js']);
         $this->assertStringContainsString('Online players', $generated['files']['Frontend/index.js']);
         $this->assertArrayHasKey('Frontend/hooks.json', $generated['files']);
         $this->assertArrayHasKey('Frontend/overrides.json', $generated['files']);
@@ -198,7 +198,7 @@ class PluginBuilderTemplatesTest extends TestCase
                 $staged = $installer->stage($spec, false);
                 $this->assertDirectoryExists($staged['dir']);
                 $export = $installer->export($spec);
-                $this->assertSame($spec['meta']['identifier'] . '.fpa', $export['filename']);
+                $this->assertSame($spec['meta']['identifier'] . '.aegisone', $export['filename']);
                 $this->assertNotSame('', $export['contents']);
                 $this->assertContains('builder.json', $export['entries']);
                 $this->assertContains('conf.yml', $export['entries']);

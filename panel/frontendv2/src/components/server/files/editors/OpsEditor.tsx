@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,9 +17,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useState, useEffect } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/featherui/Input';
+import { Input } from '@/components/aegisoneui/Input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ArrowLeft, Plus, Save, Trash2 } from 'lucide-react';
 
@@ -98,7 +98,7 @@ export function OpsEditor({ content, readonly = false, saving = false, onSave, o
     };
 
     return (
-        <Card className='fp-surface flex flex-col overflow-hidden rounded-lg border'>
+        <Card className='aegisone-surface flex flex-col overflow-hidden rounded-lg border'>
             <CardHeader className='border-border/10 shrink-0 border-b pb-6'>
                 <div className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
                     <div className='space-y-2'>
@@ -114,7 +114,7 @@ export function OpsEditor({ content, readonly = false, saving = false, onSave, o
                             <ArrowLeft className='mr-2 h-4 w-4' />
                             {t('files.editors.opsConfig.actions.switchToRaw')}
                         </Button>
-                        <Button size='sm' disabled={readonly || saving} onClick={handleSave} data-fp-save-shortcut>
+                        <Button size='sm' disabled={readonly || saving} onClick={handleSave} data-aegisone-save-shortcut>
                             <Save className='mr-2 h-4 w-4' />
                             {saving
                                 ? t('files.editors.opsConfig.actions.saving')
@@ -140,7 +140,7 @@ export function OpsEditor({ content, readonly = false, saving = false, onSave, o
                         </div>
                     )}
                     {entries.map((entry, index) => (
-                        <div key={`op-${index}`} className='fp-surface-inset space-y-6 rounded-lg border p-6'>
+                        <div key={`op-${index}`} className='aegisone-surface-inset space-y-6 rounded-lg border p-6'>
                             <div className='flex items-start justify-between gap-4'>
                                 <div className='flex-1 space-y-3'>
                                     <label className='text-sm font-medium'>

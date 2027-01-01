@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import axios from 'axios';
@@ -24,17 +24,17 @@ import { toast } from 'sonner';
 import { useSession } from '@/contexts/SessionContext';
 import { WebSpacePageHeader as PageHeader } from '@/components/webspace/WebSpacePageHeader';
 import { WebSpacePageTips } from '@/components/webspace/WebSpacePageTips';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { WebSpacePageWidgets } from '@/components/webspace/WebSpacePageWidgets';
 import { useWebSpacePermissions } from '@/hooks/useWebSpacePermissions';
 import { WebSpaceSubuserPermissions } from '@/lib/webspace-permissions';
 import { copyToClipboard } from '@/lib/utils';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Lock } from 'lucide-react';
 import { getApiErrorMessage } from '@/lib/api-errors';
 
@@ -296,7 +296,7 @@ export default function WebSpaceAccessPage() {
                         icon={FolderOpen}
                     >
                         <div className='space-y-4'>
-                            <p className='text-foreground fp-surface-inset rounded-lg border px-3 py-2 text-xs leading-relaxed [&_svg]:text-amber-500'>
+                            <p className='text-foreground aegisone-surface-inset rounded-lg border px-3 py-2 text-xs leading-relaxed [&_svg]:text-amber-500'>
                                 {t('webSpaces.settings.ftpSecurityWarning')}
                             </p>
                             <div className='space-y-2'>

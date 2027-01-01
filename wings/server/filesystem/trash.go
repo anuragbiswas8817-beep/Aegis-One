@@ -17,7 +17,7 @@ import (
 
 var trashIndexMu sync.Mutex
 
-const TrashDirName = ".featherpanel-trash"
+const TrashDirName = ".aegisone-trash"
 
 type TrashLimits struct {
 	MaxSizeBytes  int64 `json:"max_size_bytes"`

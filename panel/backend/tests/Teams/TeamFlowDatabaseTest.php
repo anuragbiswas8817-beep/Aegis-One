@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -33,7 +33,7 @@ use App\SubuserPermissions;
 use App\Helpers\ServerGateway;
 use PHPUnit\Framework\TestCase;
 use App\Helpers\WebSpaceGateway;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\SubuserPermissionChecker;
 use Symfony\Component\HttpFoundation\Request;
 use App\Controllers\User\Teams\TeamController;
@@ -71,7 +71,7 @@ final class TeamFlowDatabaseTest extends TestCase
                 'email' => $username . '@example.com',
                 'password' => password_hash('Passw0rd!x', PASSWORD_BCRYPT),
                 'role_id' => 1,
-                'avatar' => 'https://cdn.mythical.systems/featherpanel/logo.png',
+                'avatar' => 'https://cdn.mythical.systems/aegisone/logo.png',
                 'remember_token' => bin2hex(random_bytes(16)),
             ]);
             $user = User::getUserByUsername($username);
@@ -79,22 +79,22 @@ final class TeamFlowDatabaseTest extends TestCase
             $this->users[$name] = $user;
         }
 
-        $pdo->prepare('INSERT INTO featherpanel_locations (name) VALUES (:n)')->execute(['n' => 'team-loc-' . $suffix]);
+        $pdo->prepare('INSERT INTO aegisone_locations (name) VALUES (:n)')->execute(['n' => 'team-loc-' . $suffix]);
         $this->ids['location'] = (int) $pdo->lastInsertId();
-        $pdo->prepare('INSERT INTO featherpanel_nodes (uuid, name, location_id, fqdn, daemon_token_id, daemon_token) VALUES (:u, :n, :l, :f, :ti, :t)')
+        $pdo->prepare('INSERT INTO aegisone_nodes (uuid, name, location_id, fqdn, daemon_token_id, daemon_token) VALUES (:u, :n, :l, :f, :ti, :t)')
             ->execute(['u' => UUIDUtils::generateV4(), 'n' => 'team-node-' . $suffix, 'l' => $this->ids['location'], 'f' => '127.0.0.1', 'ti' => 'x', 't' => 'y']);
         $this->ids['node'] = (int) $pdo->lastInsertId();
-        $pdo->prepare('INSERT INTO featherpanel_realms (name) VALUES (:n)')->execute(['n' => 'team-realm-' . $suffix]);
+        $pdo->prepare('INSERT INTO aegisone_realms (name) VALUES (:n)')->execute(['n' => 'team-realm-' . $suffix]);
         $this->ids['realm'] = (int) $pdo->lastInsertId();
-        $pdo->prepare('INSERT INTO featherpanel_spells (uuid, realm_id, author, name) VALUES (:u, :r, :a, :n)')
+        $pdo->prepare('INSERT INTO aegisone_spells (uuid, realm_id, author, name) VALUES (:u, :r, :a, :n)')
             ->execute(['u' => UUIDUtils::generateV4(), 'r' => $this->ids['realm'], 'a' => 'test@example.com', 'n' => 'team-spell']);
         $this->ids['spell'] = (int) $pdo->lastInsertId();
         foreach (['shared' => 'owner', 'private' => 'owner', 'system' => null] as $key => $ownerKey) {
-            $pdo->prepare('INSERT INTO featherpanel_allocations (node_id, ip, port) VALUES (:n, :ip, :p)')
+            $pdo->prepare('INSERT INTO aegisone_allocations (node_id, ip, port) VALUES (:n, :ip, :p)')
                 ->execute(['n' => $this->ids['node'], 'ip' => '127.0.0.1', 'p' => random_int(20000, 60000)]);
             $alloc = (int) $pdo->lastInsertId();
             $this->ids['alloc_' . $key] = $alloc;
-            $pdo->prepare('INSERT INTO featherpanel_servers (uuid, uuidShort, node_id, name, owner_id, is_system, memory, swap, disk, io, cpu, allocation_id, realms_id, spell_id, startup, image)
+            $pdo->prepare('INSERT INTO aegisone_servers (uuid, uuidShort, node_id, name, owner_id, is_system, memory, swap, disk, io, cpu, allocation_id, realms_id, spell_id, startup, image)
                 VALUES (:u, :s, :n, :name, :o, :sys, 1024, 0, 1024, 500, 100, :a, :r, :sp, :st, :i)')
                 ->execute([
                     'u' => UUIDUtils::generateV4(),
@@ -121,44 +121,44 @@ final class TeamFlowDatabaseTest extends TestCase
     protected function tearDown(): void
     {
         UserServerAccessRevoker::$sender = null;
-        FeatherQuilldClient::$sender = null;
+        AegisOneQuilldClient::$sender = null;
         $pdo = Database::getPdoConnection();
         if (isset($this->ids['vds'])) {
-            $pdo->prepare('DELETE FROM featherpanel_vm_instances WHERE id = :id')->execute(['id' => $this->ids['vds']]);
+            $pdo->prepare('DELETE FROM aegisone_vm_instances WHERE id = :id')->execute(['id' => $this->ids['vds']]);
         }
         foreach (['webspace', 'webspace_op'] as $key) {
             if (isset($this->ids[$key])) {
-                $pdo->prepare('DELETE FROM featherpanel_webspaces WHERE id = :id')->execute(['id' => $this->ids[$key]]);
+                $pdo->prepare('DELETE FROM aegisone_webspaces WHERE id = :id')->execute(['id' => $this->ids[$key]]);
             }
         }
         if (isset($this->ids['web_node'])) {
-            $pdo->prepare('DELETE FROM featherpanel_web_nodes WHERE id = :id')->execute(['id' => $this->ids['web_node']]);
+            $pdo->prepare('DELETE FROM aegisone_web_nodes WHERE id = :id')->execute(['id' => $this->ids['web_node']]);
         }
         foreach ($this->users as $user) {
-            $pdo->prepare('DELETE FROM featherpanel_teams WHERE owner_id = :id')->execute(['id' => (int) $user['id']]);
+            $pdo->prepare('DELETE FROM aegisone_teams WHERE owner_id = :id')->execute(['id' => (int) $user['id']]);
         }
         foreach (['shared', 'private', 'system'] as $key) {
             if (isset($this->ids['server_' . $key])) {
-                $pdo->prepare('DELETE FROM featherpanel_servers WHERE id = :id')->execute(['id' => $this->ids['server_' . $key]]);
+                $pdo->prepare('DELETE FROM aegisone_servers WHERE id = :id')->execute(['id' => $this->ids['server_' . $key]]);
             }
             if (isset($this->ids['alloc_' . $key])) {
-                $pdo->prepare('DELETE FROM featherpanel_allocations WHERE id = :id')->execute(['id' => $this->ids['alloc_' . $key]]);
+                $pdo->prepare('DELETE FROM aegisone_allocations WHERE id = :id')->execute(['id' => $this->ids['alloc_' . $key]]);
             }
         }
-        foreach (['spell' => 'featherpanel_spells', 'realm' => 'featherpanel_realms', 'node' => 'featherpanel_nodes', 'location' => 'featherpanel_locations'] as $key => $table) {
+        foreach (['spell' => 'aegisone_spells', 'realm' => 'aegisone_realms', 'node' => 'aegisone_nodes', 'location' => 'aegisone_locations'] as $key => $table) {
             if (isset($this->ids[$key])) {
                 $pdo->prepare('DELETE FROM ' . $table . ' WHERE id = :id')->execute(['id' => $this->ids[$key]]);
             }
         }
         foreach ($this->users as $user) {
-            $pdo->prepare('DELETE FROM featherpanel_users WHERE id = :id')->execute(['id' => (int) $user['id']]);
+            $pdo->prepare('DELETE FROM aegisone_users WHERE id = :id')->execute(['id' => (int) $user['id']]);
         }
     }
 
     public function testMigrationCanRunAgain(): void
     {
         Database::getPdoConnection()->exec((string) file_get_contents(__DIR__ . '/../../storage/migrations/2026-12-11.22.00-teams.sql'));
-        foreach (['featherpanel_teams', 'featherpanel_team_roles', 'featherpanel_team_members', 'featherpanel_team_servers', 'featherpanel_team_activities'] as $table) {
+        foreach (['aegisone_teams', 'aegisone_team_roles', 'aegisone_team_members', 'aegisone_team_servers', 'aegisone_team_activities'] as $table) {
             $this->assertTrue(Database::tableExists($table), $table);
         }
     }
@@ -263,7 +263,7 @@ final class TeamFlowDatabaseTest extends TestCase
 
         // An expired invitation is hidden from the invitee, cannot be accepted, and can be sent again.
         $operator = TeamMember::getByTeamAndUser($teamId, (int) $this->users['operator']['id']);
-        Database::getPdoConnection()->prepare('UPDATE featherpanel_team_members SET created_at = NOW() - INTERVAL 31 DAY WHERE id = :id')->execute(['id' => $operator['id']]);
+        Database::getPdoConnection()->prepare('UPDATE aegisone_team_members SET created_at = NOW() - INTERVAL 31 DAY WHERE id = :id')->execute(['id' => $operator['id']]);
         $this->assertTrue(TeamMember::inviteExpired((int) $operator['id']));
         $this->assertNotContains($uuid, array_column(TeamMember::invitesForUser((int) $this->users['operator']['id']), 'team_uuid'));
         [$s, $b] = $this->call($c->respondInvite($this->req('operator'), $uuid, true));
@@ -278,7 +278,7 @@ final class TeamFlowDatabaseTest extends TestCase
 
         // Inviting again over an expired invite replaces it.
         $manager = TeamMember::getByTeamAndUser($teamId, (int) $this->users['manager']['id']);
-        Database::getPdoConnection()->prepare('UPDATE featherpanel_team_members SET created_at = NOW() - INTERVAL 31 DAY WHERE id = :id')->execute(['id' => $manager['id']]);
+        Database::getPdoConnection()->prepare('UPDATE aegisone_team_members SET created_at = NOW() - INTERVAL 31 DAY WHERE id = :id')->execute(['id' => $manager['id']]);
         $this->assertSame(201, $this->call($c->inviteMember($this->req('owner', ['identifier' => $this->users['manager']['username']]), $uuid))[0]);
         $this->assertFalse(TeamMember::inviteExpired((int) TeamMember::getByTeamAndUser($teamId, (int) $this->users['manager']['id'])['id']));
 
@@ -308,11 +308,11 @@ final class TeamFlowDatabaseTest extends TestCase
         $pdo->exec((string) file_get_contents(__DIR__ . '/../../storage/migrations/2026-12-15.20.00-team-vds-webspaces.sql'));
         // Bare VDS and WebSpace rows owned by "owner"; their nodes do not matter here.
         $pdo->exec('SET FOREIGN_KEY_CHECKS=0');
-        $pdo->prepare('INSERT INTO featherpanel_vm_instances (vmid, vm_node_id, user_uuid, hostname) VALUES (:vmid, 999999, :uuid, :host)')
+        $pdo->prepare('INSERT INTO aegisone_vm_instances (vmid, vm_node_id, user_uuid, hostname) VALUES (:vmid, 999999, :uuid, :host)')
             ->execute(['vmid' => random_int(100000, 999999), 'uuid' => $this->users['owner']['uuid'], 'host' => 'team-vds']);
         $this->ids['vds'] = (int) $pdo->lastInsertId();
         $short = substr(bin2hex(random_bytes(4)), 0, 8);
-        $pdo->prepare('INSERT INTO featherpanel_webspaces (uuid, uuidShort, name, web_node_id, webplate_id, owner_id) VALUES (:uuid, :short, :name, 999999, 1, :owner)')
+        $pdo->prepare('INSERT INTO aegisone_webspaces (uuid, uuidShort, name, web_node_id, webplate_id, owner_id) VALUES (:uuid, :short, :name, 999999, 1, :owner)')
             ->execute(['uuid' => UUIDUtils::generateV4(), 'short' => $short, 'name' => 'team-site', 'owner' => (int) $this->users['owner']['id']]);
         $this->ids['webspace'] = (int) $pdo->lastInsertId();
         $pdo->exec('SET FOREIGN_KEY_CHECKS=1');
@@ -374,14 +374,14 @@ final class TeamFlowDatabaseTest extends TestCase
         // A member's own WebSpace leaves the team with them.
         $pdo->exec('SET FOREIGN_KEY_CHECKS=0');
         $opShort = substr(bin2hex(random_bytes(4)), 0, 8);
-        $pdo->prepare('INSERT INTO featherpanel_webspaces (uuid, uuidShort, name, web_node_id, webplate_id, owner_id) VALUES (:uuid, :short, :name, 999999, 1, :owner)')
+        $pdo->prepare('INSERT INTO aegisone_webspaces (uuid, uuidShort, name, web_node_id, webplate_id, owner_id) VALUES (:uuid, :short, :name, 999999, 1, :owner)')
             ->execute(['uuid' => UUIDUtils::generateV4(), 'short' => $opShort, 'name' => 'op-site', 'owner' => (int) $this->users['operator']['id']]);
         $this->ids['webspace_op'] = (int) $pdo->lastInsertId();
         $pdo->exec('SET FOREIGN_KEY_CHECKS=1');
         $this->assertSame(403, $this->call($c->attachResources($this->req('operator', ['webspaces' => [$opShort]]), $uuid, TeamResource::WEBSPACE))[0], 'a viewer may not share');
         $this->assertSame(201, $this->call($c->inviteMember($this->req('owner', ['identifier' => $this->users['outsider']['username'], 'role_id' => $roles['Manager']]), $uuid))[0]);
         $this->assertSame(200, $this->call($c->respondInvite($this->req('outsider'), $uuid, true))[0]);
-        $pdo->prepare('UPDATE featherpanel_webspaces SET owner_id = :o WHERE id = :id')->execute(['o' => (int) $this->users['outsider']['id'], 'id' => $this->ids['webspace_op']]);
+        $pdo->prepare('UPDATE aegisone_webspaces SET owner_id = :o WHERE id = :id')->execute(['o' => (int) $this->users['outsider']['id'], 'id' => $this->ids['webspace_op']]);
         $this->assertSame(201, $this->call($c->attachResources($this->req('outsider', ['webspaces' => [$opShort]]), $uuid, TeamResource::WEBSPACE))[0]);
         $this->assertTrue(WebSpaceGateway::canUserAccessWebSpace($op, $opShort));
         $this->assertSame(200, $this->call($c->leave($this->req('outsider'), $uuid))[0]);
@@ -416,19 +416,19 @@ final class TeamFlowDatabaseTest extends TestCase
     {
         $pdo = Database::getPdoConnection();
         $pdo->exec((string) file_get_contents(__DIR__ . '/../../storage/migrations/2026-12-15.20.00-team-vds-webspaces.sql'));
-        $pdo->prepare('INSERT INTO featherpanel_web_nodes (uuid, name, location_id, fqdn, daemon_token_id, daemon_token) VALUES (:u, :n, :l, :f, :ti, :t)')
+        $pdo->prepare('INSERT INTO aegisone_web_nodes (uuid, name, location_id, fqdn, daemon_token_id, daemon_token) VALUES (:u, :n, :l, :f, :ti, :t)')
             ->execute(['u' => UUIDUtils::generateV4(), 'n' => 'team-web-node', 'l' => $this->ids['location'], 'f' => '127.0.0.1', 'ti' => 'x', 't' => 'y']);
         $this->ids['web_node'] = (int) $pdo->lastInsertId();
         $short = substr(bin2hex(random_bytes(4)), 0, 8);
         $spaceUuid = UUIDUtils::generateV4();
         $pdo->exec('SET FOREIGN_KEY_CHECKS=0');
-        $pdo->prepare('INSERT INTO featherpanel_webspaces (uuid, uuidShort, name, web_node_id, webplate_id, owner_id) VALUES (:uuid, :short, :name, :node, 1, :owner)')
+        $pdo->prepare('INSERT INTO aegisone_webspaces (uuid, uuidShort, name, web_node_id, webplate_id, owner_id) VALUES (:uuid, :short, :name, :node, 1, :owner)')
             ->execute(['uuid' => $spaceUuid, 'short' => $short, 'name' => 'team-site', 'node' => $this->ids['web_node'], 'owner' => (int) $this->users['owner']['id']]);
         $this->ids['webspace'] = (int) $pdo->lastInsertId();
         $pdo->exec('SET FOREIGN_KEY_CHECKS=1');
 
         $calls = [];
-        FeatherQuilldClient::$sender = static function (array $node, string $method, string $path, ?array $body) use (&$calls): array {
+        AegisOneQuilldClient::$sender = static function (array $node, string $method, string $path, ?array $body) use (&$calls): array {
             $calls[] = ['path' => $path, 'body' => $body];
 
             return ['ok' => true, 'status' => 200, 'body' => null, 'error' => null];
@@ -508,7 +508,7 @@ final class TeamFlowDatabaseTest extends TestCase
 
     private function short(string $key): string
     {
-        $stmt = Database::getPdoConnection()->prepare('SELECT uuidShort FROM featherpanel_servers WHERE id = :id');
+        $stmt = Database::getPdoConnection()->prepare('SELECT uuidShort FROM aegisone_servers WHERE id = :id');
         $stmt->execute(['id' => $this->ids['server_' . $key]]);
 
         return (string) $stmt->fetchColumn();
@@ -516,7 +516,7 @@ final class TeamFlowDatabaseTest extends TestCase
 
     private function canAccess(string $who, string $server): bool
     {
-        $stmt = Database::getPdoConnection()->prepare('SELECT * FROM featherpanel_servers WHERE id = :id');
+        $stmt = Database::getPdoConnection()->prepare('SELECT * FROM aegisone_servers WHERE id = :id');
         $stmt->execute(['id' => $this->ids['server_' . $server]]);
         $row = $stmt->fetch(\PDO::FETCH_ASSOC);
 

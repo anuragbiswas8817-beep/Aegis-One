@@ -1,5 +1,5 @@
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_databases` (
+	IF NOT EXISTS `aegisone_databases` (
 		`id` INT (11) NOT NULL AUTO_INCREMENT,
 		`name` VARCHAR(255) NOT NULL,
 		`node_id` INT (11) NOT NULL,
@@ -11,6 +11,6 @@ CREATE TABLE
 		`created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		`updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 		PRIMARY KEY (`id`),
-		KEY `featherpanel_databases_node_id_foreign` (`node_id`),
-		CONSTRAINT `featherpanel_databases_node_id_foreign` FOREIGN KEY (`node_id`) REFERENCES `featherpanel_nodes` (`id`) ON DELETE CASCADE
+		KEY `aegisone_databases_node_id_foreign` (`node_id`),
+		CONSTRAINT `aegisone_databases_node_id_foreign` FOREIGN KEY (`node_id`) REFERENCES `aegisone_nodes` (`id`) ON DELETE CASCADE
 	) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

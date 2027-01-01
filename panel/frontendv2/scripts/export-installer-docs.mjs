@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -31,7 +31,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const INSTALLER_BASH = path.join(__dirname, '../../installer/install.bash');
-const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasfeatherpanel');
+const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasaegisone');
 const INSTALLER_DOCS_DIR = path.join(PUBLIC_DOCS_DIR, 'installer');
 
 function parseInstallerMeta(source) {
@@ -55,15 +55,15 @@ function parseInstallerMeta(source) {
         { flag: '--skip-system-update', description: 'Skip apt update and essential package installation' },
         {
             flag: '--refresh-docker-updater-only',
-            description: 'Rewrite /etc/featherpanel host updater scripts only (no full install)',
+            description: 'Rewrite /etc/aegisone host updater scripts only (no full install)',
         },
         {
             flag: '--wings-install-only',
-            description: 'Install FeatherWings only (no setup wizard)',
+            description: 'Install AegisOneWings only (no setup wizard)',
         },
         {
             flag: '--quilld-install-only',
-            description: 'Install FeatherQuilld only (no setup wizard)',
+            description: 'Install AegisOneQuilld only (no setup wizard)',
         },
         {
             flag: '--system-cleanup',
@@ -90,8 +90,8 @@ function parseInstallerMeta(source) {
                 { key: '3', label: 'CLI', description: 'Migration & server management helpers' },
                 { key: '4', label: 'SSL Certificates', description: "Let's Encrypt tools" },
                 { key: '5', label: 'Databases', description: 'Remote MySQL/MariaDB hosts' },
-                { key: '6', label: 'FeatherTail', description: 'Proxmox host agent (APT)' },
-                { key: '7', label: 'FeatherQuilld Daemon', description: 'WebHosting daemon' },
+                { key: '6', label: 'AegisOneTail', description: 'Proxmox host agent (APT)' },
+                { key: '7', label: 'AegisOneQuilld Daemon', description: 'WebHosting daemon' },
                 { key: '8', label: 'Configuration', description: 'Settings & preferences' },
             ],
         },
@@ -111,45 +111,45 @@ function parseInstallerMeta(source) {
 
     const envAutomation = [
         {
-            name: 'FP_COMPONENT',
-            description: 'Non-interactive target: panel | wings | featherquilld | …',
-            example: 'FP_COMPONENT=panel',
+            name: 'AEGISONE_COMPONENT',
+            description: 'Non-interactive target: panel | wings | aegisonequilld | …',
+            example: 'AEGISONE_COMPONENT=panel',
         },
         {
-            name: 'FP_ACTION',
+            name: 'AEGISONE_ACTION',
             description: 'Non-interactive action: install | update | uninstall | …',
-            example: 'FP_ACTION=update',
+            example: 'AEGISONE_ACTION=update',
         },
         {
-            name: 'FP_QUILLD_SKIP_CONFIGURE',
-            description: 'Skip FeatherQuilld configure wizard after install (panel step 2 handles join-data)',
-            example: 'FP_QUILLD_SKIP_CONFIGURE=true',
+            name: 'AEGISONE_QUILLD_SKIP_CONFIGURE',
+            description: 'Skip AegisOneQuilld configure wizard after install (panel step 2 handles join-data)',
+            example: 'AEGISONE_QUILLD_SKIP_CONFIGURE=true',
         },
         {
-            name: 'FP_TAIL_TOKEN',
-            description: 'Panel-issued FeatherTail api_token written to /etc/feathertail/feathertail.toml on install',
-            example: "FP_TAIL_TOKEN='…'",
+            name: 'AEGISONE_TAIL_TOKEN',
+            description: 'Panel-issued AegisOneTail api_token written to /etc/aegisonetail/aegisonetail.toml on install',
+            example: "AEGISONE_TAIL_TOKEN='…'",
         },
         {
-            name: 'FP_TAIL_SKIP_CONFIRM',
+            name: 'AEGISONE_TAIL_SKIP_CONFIRM',
             description: 'Skip interactive “are you on Proxmox?” prompt when host checks pass',
-            example: 'FP_TAIL_SKIP_CONFIRM=true',
+            example: 'AEGISONE_TAIL_SKIP_CONFIRM=true',
         },
         {
-            name: 'FP_TAIL_BIND',
-            description: 'Optional FeatherTail API bind (default 0.0.0.0:8686 when writing config from panel)',
-            example: 'FP_TAIL_BIND=0.0.0.0:8686',
+            name: 'AEGISONE_TAIL_BIND',
+            description: 'Optional AegisOneTail API bind (default 0.0.0.0:8686 when writing config from panel)',
+            example: 'AEGISONE_TAIL_BIND=0.0.0.0:8686',
         },
     ];
 
     const paths = {
-        install_root: '/var/www/featherpanel',
-        install_log: '/var/www/featherpanel/install.log',
-        config_file: '/var/www/featherpanel/.featherpanel.conf',
-        compose_file: '/var/www/featherpanel/docker-compose.yml',
-        wings_config: '/etc/featherpanel/config.yml',
-        global_cli: '/usr/local/bin/featherpanel',
-        backend_container: 'featherpanel_backend',
+        install_root: '/var/www/aegisone',
+        install_log: '/var/www/aegisone/install.log',
+        config_file: '/var/www/aegisone/.aegisone.conf',
+        compose_file: '/var/www/aegisone/docker-compose.yml',
+        wings_config: '/etc/aegisone/config.yml',
+        global_cli: '/usr/local/bin/aegisone',
+        backend_container: 'aegisone_backend',
     };
 
     return {
@@ -164,7 +164,7 @@ function parseInstallerMeta(source) {
 }
 
 function guideMarkdown(meta) {
-    return `# FeatherPanel installer (\`install.bash\`)
+    return `# AegisOne installer (\`install.bash\`)
 
 Docker-first installer/uninstaller for Ubuntu/Debian. Source: \`${meta.source_file}\` (version **${meta.script_version}**).
 
@@ -172,10 +172,10 @@ Docker-first installer/uninstaller for Ubuntu/Debian. Source: \`${meta.source_fi
 
 \`\`\`bash
 # Public one-liner (stable)
-curl -sSL https://get.featherpanel.com/stable.sh | bash
+curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | bash
 
 # Or via the global wrapper after a prior install
-featherpanel run-script
+aegisone run-script
 
 # From a git checkout
 sudo bash installer/install.bash
@@ -187,8 +187,8 @@ sudo bash installer/install.bash --help
 ## What it does (high level)
 
 1. Validates OS / virt / existing install (unless skipped).
-2. Interactive main menu (Panel, Wings, CLI helpers, SSL, DBs, FeatherTail, Quilld, Configuration).
-3. For Panel (Docker mode): installs Docker, writes compose + \`.featherpanel.conf\`, pulls images, starts \`featherpanel_backend\` (+ mysql/redis as configured), installs reverse proxy / tunnel options, installs global \`featherpanel\` CLI.
+2. Interactive main menu (Panel, Wings, CLI helpers, SSL, DBs, AegisOneTail, Quilld, Configuration).
+3. For Panel (Docker mode): installs Docker, writes compose + \`.aegisone.conf\`, pulls images, starts \`aegisone_backend\` (+ mysql/redis as configured), installs reverse proxy / tunnel options, installs global \`aegisone\` CLI.
 4. Logs to \`${meta.paths.install_log}\`. Failed installs may upload logs for support tickets.
 
 ## CLI flags
@@ -211,12 +211,12 @@ sudo bash installer/install.bash --dev-branch develop --dev-sha abc1234
 sudo bash installer/install.bash --wings-install-only
 \`\`\`
 
-### FeatherQuilld-only (web node quick-setup)
+### AegisOneQuilld-only (web node quick-setup)
 
 \`\`\`bash
 sudo bash installer/install.bash --quilld-install-only
-# or: sudo bash installer/install.bash featherquilld
-# or: curl -sSL https://get.featherpanel.com/installer.sh | env FP_COMPONENT=featherquilld FP_ACTION=install FP_QUILLD_SKIP_CONFIGURE=true bash
+# or: sudo bash installer/install.bash aegisonequilld
+# or: curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | env AEGISONE_COMPONENT=aegisonequilld AEGISONE_ACTION=install AEGISONE_QUILLD_SKIP_CONFIGURE=true bash
 \`\`\`
 
 ### Configuration manager only
@@ -228,8 +228,8 @@ sudo bash installer/install.bash --config
 ## Non-interactive automation
 
 \`\`\`bash
-sudo FP_COMPONENT=panel FP_ACTION=update bash installer/install.bash
-sudo FP_COMPONENT=panel FP_ACTION=install bash installer/install.bash --dev-branch develop
+sudo AEGISONE_COMPONENT=panel AEGISONE_ACTION=update bash installer/install.bash
+sudo AEGISONE_COMPONENT=panel AEGISONE_ACTION=install bash installer/install.bash --dev-branch develop
 \`\`\`
 
 | Variable | Meaning |
@@ -241,11 +241,11 @@ ${meta.env_automation.map((e) => `| \`${e.name}\` | ${e.description} (e.g. \`${e
 | Task | What to tell the user |
 | --- | --- |
 | Open panel | Visit the URL/port chosen during install (Nginx/Apache/Tunnel/Direct). |
-| Run migrations | \`featherpanel migrate\` |
-| Change settings | Admin → Settings (\`/admin/settings\`) or \`featherpanel settings\` |
-| Upload logs | \`featherpanel logs\` or share \`${meta.paths.install_log}\` |
-| Update panel | Re-run installer → Panel → Update, or \`FP_COMPONENT=panel FP_ACTION=update\` |
-| CLI help | \`featherpanel help\` |
+| Run migrations | \`aegisone migrate\` |
+| Change settings | Admin → Settings (\`/admin/settings\`) or \`aegisone settings\` |
+| Upload logs | \`aegisone logs\` or share \`${meta.paths.install_log}\` |
+| Update panel | Re-run installer → Panel → Update, or \`AEGISONE_COMPONENT=panel AEGISONE_ACTION=update\` |
+| CLI help | \`aegisone help\` |
 
 See [../cli/usage.md](../cli/usage.md) and [../settings/guide.md](../settings/guide.md).
 
@@ -272,14 +272,14 @@ ${meta.menus
 - Prefer Docker mode for most users; source mode is advanced.
 - Never invent flags - use the table above.
 - For install failures: ask for \`${meta.paths.install_log}\` and any paste URLs the installer printed.
-- Remote shell (sshx) is **only** when FeatherPanel staff request it in an active ticket (Admin → Settings → Support).
-- After install, \`featherpanel\` wraps \`docker exec … php cli\`.
+- Remote shell (sshx) is **only** when AegisOne staff request it in an active ticket (Admin → Settings → Support).
+- After install, \`aegisone\` wraps \`docker exec … php cli\`.
 - Settings keys: use [../settings/all.json](../settings/all.json), not guesses.
 `;
 }
 
 function indexMarkdown(meta) {
-    return `# FeatherPanel installer docs
+    return `# AegisOne installer docs
 
 - [Full guide](./guide.md)
 - [all.json](./all.json)
@@ -289,7 +289,7 @@ Script version: **${meta.script_version}**
 Quick start:
 
 \`\`\`bash
-curl -sSL https://get.featherpanel.com/stable.sh | bash
+curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | bash
 # or
 sudo bash installer/install.bash --help
 \`\`\`
@@ -300,13 +300,13 @@ function generatePage(meta) {
     const flagRows = meta.flags
         .map(
             (f) =>
-                `<tr data-fp-search-item data-fp-search-text="${escapeHtml(`${f.flag} ${f.description}`)}"><td><code>${escapeHtml(f.flag)}</code></td><td>${escapeHtml(f.description)}</td></tr>`,
+                `<tr data-aegisone-search-item data-aegisone-search-text="${escapeHtml(`${f.flag} ${f.description}`)}"><td><code>${escapeHtml(f.flag)}</code></td><td>${escapeHtml(f.description)}</td></tr>`,
         )
         .join('\n');
 
     const body = `${hero({
         title: 'Installer',
-        subtitle: `install.bash v${escapeHtml(meta.script_version)} - Docker-first Ubuntu/Debian installer, updates, Wings, SSL, and the global featherpanel CLI.`,
+        subtitle: `install.bash v${escapeHtml(meta.script_version)} - Docker-first Ubuntu/Debian installer, updates, Wings, SSL, and the global aegisone CLI.`,
         badges: [`${meta.flags.length} flags`, 'root required'],
         formats: [
             { href: `${DOCS_BASE}/installer/guide.md`, label: 'guide.md' },
@@ -314,21 +314,21 @@ function generatePage(meta) {
             { href: `${DOCS_BASE}/cli/usage.md`, label: 'CLI usage' },
         ],
     })}
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>One-liners</h2>
-  <pre><code>curl -sSL https://get.featherpanel.com/stable.sh | bash
+  <pre><code>curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | bash
 sudo bash installer/install.bash --help
-featherpanel run-script</code></pre>
+aegisone run-script</code></pre>
 </section>
-<section class="fp-section">
+<section class="aegisone-section">
   <h2>Flags</h2>
-  <input class="fp-search" type="search" placeholder="Filter flags…" data-fp-search />
-  <table class="fp-table">
+  <input class="aegisone-search" type="search" placeholder="Filter flags…" data-aegisone-search />
+  <table class="aegisone-table">
     <thead><tr><th>Flag</th><th>Description</th></tr></thead>
     <tbody>${flagRows}</tbody>
   </table>
 </section>
-<p class="fp-muted">Full AI/ops guide: <a href="${DOCS_BASE}/view.html?doc=installer/guide.md">installer/guide.md</a></p>`;
+<p class="aegisone-muted">Full AI/ops guide: <a href="${DOCS_BASE}/view.html?doc=installer/guide.md">installer/guide.md</a></p>`;
 
     return renderDocsPage({
         title: 'Installer',
@@ -348,16 +348,16 @@ writeText(path.join(INSTALLER_DOCS_DIR, 'index.html'), generatePage(meta));
 writeMarkdown(path.join(INSTALLER_DOCS_DIR, 'index.md'), indexMarkdown(meta));
 writeMarkdown(path.join(INSTALLER_DOCS_DIR, 'guide.md'), guideMarkdown(meta));
 writeJson(path.join(INSTALLER_DOCS_DIR, 'index.json'), {
-    type: 'featherpanel.installer.index',
+    type: 'aegisone.installer.index',
     script_version: meta.script_version,
     flag_count: meta.flags.length,
 });
 writeJson(path.join(INSTALLER_DOCS_DIR, 'all.json'), {
-    type: 'featherpanel.installer.all',
+    type: 'aegisone.installer.all',
     generated_at: new Date().toISOString(),
     ...meta,
     public_urls: {
-        stable: 'https://get.featherpanel.com/stable.sh',
+        stable: 'https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash',
         docs_cli: `${DOCS_BASE}/cli/usage.md`,
         docs_settings: `${DOCS_BASE}/settings/guide.md`,
     },

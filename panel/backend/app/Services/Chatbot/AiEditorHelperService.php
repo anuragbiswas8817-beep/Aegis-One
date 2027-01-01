@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -87,7 +87,7 @@ class AiEditorHelperService
         $wasRedacted = $redactedConsole !== $console || $redactedFile !== $fileContent || $redactedQuestion !== $question;
 
         $system = <<<'PROMPT'
-You are FeatherPanel's optional AI helper for game-server console errors and config/code files.
+You are AegisOne's optional AI helper for game-server console errors and config/code files.
 Your job:
 1) Explain what went wrong in plain language.
 2) When a file is provided and a fix is clear, suggest a full corrected file body.
@@ -144,7 +144,7 @@ PROMPT;
             'file_path' => $outPath,
             'suggested_content' => is_string($suggested) ? $suggested : null,
             'unified_diff' => $unified,
-            'model' => (string) ($result['model'] ?? 'FeatherPanel AI'),
+            'model' => (string) ($result['model'] ?? 'AegisOne AI'),
             'redacted' => $wasRedacted,
         ];
     }

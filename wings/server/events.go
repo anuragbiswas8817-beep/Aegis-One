@@ -1,9 +1,9 @@
 package server
 
 import (
-	"github.com/mythicalltd/featherwings/events"
-	"github.com/mythicalltd/featherwings/server/operations"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/events"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/operations"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 // Defines all the possible output events for a server.

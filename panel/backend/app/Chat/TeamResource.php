@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@
 namespace App\Chat;
 
 /**
- * VDS and WebSpaces shared with a team (featherpanel_team_vm_instances, featherpanel_team_webspaces).
+ * VDS and WebSpaces shared with a team (aegisone_team_vm_instances, aegisone_team_webspaces).
  * Game servers have their own table (TeamServer). The resource keeps its owner.
  */
 class TeamResource
@@ -28,8 +28,8 @@ class TeamResource
 
     /** @var array<string, array{table: string, column: string}> */
     public const TABLES = [
-        self::VDS => ['table' => 'featherpanel_team_vm_instances', 'column' => 'vm_instance_id'],
-        self::WEBSPACE => ['table' => 'featherpanel_team_webspaces', 'column' => 'webspace_id'],
+        self::VDS => ['table' => 'aegisone_team_vm_instances', 'column' => 'vm_instance_id'],
+        self::WEBSPACE => ['table' => 'aegisone_team_webspaces', 'column' => 'webspace_id'],
     ];
 
     public static function attach(string $type, int $teamId, int $resourceId, ?int $addedBy): bool
@@ -78,20 +78,20 @@ class TeamResource
         $sql = $type === self::VDS
             ? 'SELECT tr.created_at AS attached_at, i.id, i.hostname, i.status, i.suspended, i.ip_address, i.vm_type, i.user_uuid,
                     o.id AS owner_id, o.username AS owner_username, n.name AS node_name, ab.username AS added_by_username
-                FROM featherpanel_team_vm_instances tr
-                JOIN featherpanel_vm_instances i ON i.id = tr.vm_instance_id
-                LEFT JOIN featherpanel_users o ON o.uuid = i.user_uuid
-                LEFT JOIN featherpanel_vm_nodes n ON n.id = i.vm_node_id
-                LEFT JOIN featherpanel_users ab ON ab.id = tr.added_by
+                FROM aegisone_team_vm_instances tr
+                JOIN aegisone_vm_instances i ON i.id = tr.vm_instance_id
+                LEFT JOIN aegisone_users o ON o.uuid = i.user_uuid
+                LEFT JOIN aegisone_vm_nodes n ON n.id = i.vm_node_id
+                LEFT JOIN aegisone_users ab ON ab.id = tr.added_by
                 WHERE tr.team_id = :team_id
                 ORDER BY i.hostname ASC, i.id ASC'
             : 'SELECT tr.created_at AS attached_at, w.id, w.uuid, w.uuidShort, w.name, w.status, w.owner_id,
                     o.username AS owner_username, n.name AS node_name, ab.username AS added_by_username
-                FROM featherpanel_team_webspaces tr
-                JOIN featherpanel_webspaces w ON w.id = tr.webspace_id
-                LEFT JOIN featherpanel_users o ON o.id = w.owner_id
-                LEFT JOIN featherpanel_web_nodes n ON n.id = w.web_node_id
-                LEFT JOIN featherpanel_users ab ON ab.id = tr.added_by
+                FROM aegisone_team_webspaces tr
+                JOIN aegisone_webspaces w ON w.id = tr.webspace_id
+                LEFT JOIN aegisone_users o ON o.id = w.owner_id
+                LEFT JOIN aegisone_web_nodes n ON n.id = w.web_node_id
+                LEFT JOIN aegisone_users ab ON ab.id = tr.added_by
                 WHERE tr.team_id = :team_id
                 ORDER BY w.name ASC';
         $stmt = Database::getPdoConnection()->prepare($sql);

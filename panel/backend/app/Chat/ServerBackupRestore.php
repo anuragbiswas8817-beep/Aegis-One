@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@
 namespace App\Chat;
 
 /**
- * Restores queued for servers created from a backup (featherpanel_server_backup_restores).
+ * Restores queued for servers created from a backup (aegisone_server_backup_restores).
  *
  * pending:   the server was created; the restore starts when Wings reports the install finished.
  * running:   Wings accepted the restore request.
@@ -31,7 +31,7 @@ class ServerBackupRestore
     public const STATUS_COMPLETED = 'completed';
     public const STATUS_FAILED = 'failed';
 
-    private static string $table = 'featherpanel_server_backup_restores';
+    private static string $table = 'aegisone_server_backup_restores';
 
     public static function create(int $serverId, array $backup, bool $startOnCompletion, ?int $createdBy, string $status = self::STATUS_PENDING): int | false
     {
@@ -127,7 +127,7 @@ class ServerBackupRestore
      */
     public static function runningForBackupOnNode(string $backupUuid, int $nodeId): ?array
     {
-        $stmt = Database::getPdoConnection()->prepare('SELECT r.* FROM ' . self::$table . ' r INNER JOIN featherpanel_servers s ON s.id = r.server_id WHERE r.backup_uuid = :backup_uuid AND r.status = :status AND s.node_id = :node_id ORDER BY r.id DESC LIMIT 1');
+        $stmt = Database::getPdoConnection()->prepare('SELECT r.* FROM ' . self::$table . ' r INNER JOIN aegisone_servers s ON s.id = r.server_id WHERE r.backup_uuid = :backup_uuid AND r.status = :status AND s.node_id = :node_id ORDER BY r.id DESC LIMIT 1');
         $stmt->execute(['backup_uuid' => $backupUuid, 'status' => self::STATUS_RUNNING, 'node_id' => $nodeId]);
 
         return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;

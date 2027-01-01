@@ -2,9 +2,9 @@
 # After Wings is healthy, finish demo server install + start.
 set -euo pipefail
 
-CONFIG="${DEMO_WINGS_CONFIG_PATH:-/etc/featherpanel/config.yml}"
+CONFIG="${DEMO_WINGS_CONFIG_PATH:-/etc/aegisone/config.yml}"
 WINGS_URL="${DEMO_WINGS_INTERNAL_URL:-http://wings:8081}"
-ROOT="${DEMO_WINGS_ROOT_PATH:-/var/lib/featherpanel-demo}"
+ROOT="${DEMO_WINGS_ROOT_PATH:-/var/lib/aegisone-demo}"
 
 log() {
 	printf '[demo-servers] %s\n' "$*"
@@ -41,12 +41,12 @@ AUTH="Bearer ${TOKEN}"
 # Only auto-install/start healthy demo servers (skip suspended / failed / transferring junk).
 mapfile -t SERVERS < <(php -r '
 $host = getenv("DATABASE_HOST") ?: "mysql";
-$db = getenv("DATABASE_DATABASE") ?: "featherpanel";
-$user = getenv("DATABASE_USER") ?: "featherpanel";
+$db = getenv("DATABASE_DATABASE") ?: "aegisone";
+$user = getenv("DATABASE_USER") ?: "aegisone";
 $pass = getenv("DATABASE_PASSWORD") ?: "";
 try {
   $pdo = new PDO("mysql:host={$host};dbname={$db};charset=utf8mb4", $user, $pass);
-  $q = $pdo->query("SELECT uuid FROM featherpanel_servers
+  $q = $pdo->query("SELECT uuid FROM aegisone_servers
     WHERE COALESCE(suspended,0)=0
       AND (status IS NULL OR status NOT IN (\"suspended\",\"install_failed\",\"transferring\"))
       AND name IN (\"Survival World\",\"Creative Sandbox\",\"Admin Test Node\")");
@@ -88,15 +88,15 @@ for uuid in "${SERVERS[@]}"; do
 	vol="${ROOT}/volumes/${uuid}"
 	mkdir -p "${vol}/config" "${vol}/plugins" "${vol}/logs" "${vol}/.trash-demo"
 	cat >"${vol}/README-DEMO.txt" <<EOF
-FeatherPanel Demo Server
+AegisOne Demo Server
 ========================
-This volume is part of the public FeatherPanel demo.
+This volume is part of the public AegisOne demo.
 It wipes periodically. Feel free to browse files, edit configs,
 and try the trash bin - nothing here is production data.
 EOF
 	cat >"${vol}/server.properties" <<'EOF'
 # Demo sample config (not a real Minecraft server)
-motd=FeatherPanel Demo World
+motd=AegisOne Demo World
 max-players=20
 gamemode=survival
 difficulty=easy
@@ -105,7 +105,7 @@ online-mode=false
 EOF
 	cat >"${vol}/config/settings.yml" <<'EOF'
 demo: true
-panel: FeatherPanel
+panel: AegisOne
 features:
   - console
   - files
@@ -130,14 +130,14 @@ EOF
 	printf 'placeholder region file for file-manager demos\n' >"${vol}/world/region/r.0.0.mca.txt"
 	printf 'DemoMod v1.0 - safe to delete into trash\n' >"${vol}/mods/DemoMod.jar.txt"
 	cat >"${vol}/imports/README.txt" <<'EOF'
-Import staging folder for the FeatherPanel demo.
+Import staging folder for the AegisOne demo.
 Panel import history is seeded in MySQL; these files are for the file manager.
 EOF
-	# Sample files that look good in FeatherIDE (Monaco editor)
+	# Sample files that look good in AegisOneIDE (Monaco editor)
 	mkdir -p "${vol}/scripts"
 	cat >"${vol}/scripts/hello.js" <<'EOF'
-// FeatherIDE demo script - safe to edit
-console.log('Hello from FeatherPanel Demo');
+// AegisOneIDE demo script - safe to edit
+console.log('Hello from AegisOne Demo');
 function greet(name) {
   return `Welcome, ${name}!`;
 }
@@ -148,10 +148,10 @@ EOF
 # Demo backup helper - not executed by the panel automatically
 echo "Demo backup stub at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 EOF
-	cat >"${vol}/config/featheride-notes.md" <<'EOF'
-# FeatherIDE
+	cat >"${vol}/config/aegisoneide-notes.md" <<'EOF'
+# AegisOneIDE
 
-Open any of these files in the panel file manager / FeatherIDE:
+Open any of these files in the panel file manager / AegisOneIDE:
 - `server.properties`
 - `config/settings.yml`
 - `scripts/hello.js`

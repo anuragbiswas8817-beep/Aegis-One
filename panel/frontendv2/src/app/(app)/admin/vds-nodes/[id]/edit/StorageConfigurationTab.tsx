@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ import axios from 'axios';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select-native';
@@ -147,7 +147,7 @@ export function StorageConfigurationTab({ nodeId, form, setForm, errors }: Stora
                     </div>
                 </TabSection>
 
-                <div className='fp-surface-inset rounded-lg border p-4'>
+                <div className='aegisone-surface-inset rounded-lg border p-4'>
                     <p className='text-foreground text-sm font-medium'>
                         {t('ui.admin.vdsNodes.edit.storageConfigurationTab.tipPreventQemuImgResizeTimeouts')}
                     </p>

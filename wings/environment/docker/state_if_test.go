@@ -8,8 +8,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
 )
 
 func TestSetStateIf(t *testing.T) {

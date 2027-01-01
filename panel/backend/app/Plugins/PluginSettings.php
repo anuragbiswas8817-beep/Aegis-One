@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -59,7 +59,7 @@ class PluginSettings extends PluginDB
                 // with ER_CHECKREAD (1020) when innodb_snapshot_isolation is enabled.
                 $stmt = $conn->prepare('
                     SELECT id
-                    FROM featherpanel_addons_settings
+                    FROM aegisone_addons_settings
                     WHERE identifier = :identifier
                     AND `key` = :key
                     LIMIT 1
@@ -90,7 +90,7 @@ class PluginSettings extends PluginDB
 
                 if ($exists) {
                     $stmt = $conn->prepare("
-                        UPDATE featherpanel_addons_settings
+                        UPDATE aegisone_addons_settings
                         SET value = :value,
                             date = CURRENT_TIMESTAMP,
                             deleted = 'false'
@@ -99,7 +99,7 @@ class PluginSettings extends PluginDB
                     ");
                 } else {
                     $stmt = $conn->prepare("
-                        INSERT INTO featherpanel_addons_settings
+                        INSERT INTO aegisone_addons_settings
                         (identifier, `key`, value, locked, deleted, date)
                         VALUES (:identifier, :key, :value, 'false', 'false', CURRENT_TIMESTAMP)
                     ");
@@ -168,7 +168,7 @@ class PluginSettings extends PluginDB
             }
 
             $stmt = $conn->prepare("
-                UPDATE featherpanel_addons_settings
+                UPDATE aegisone_addons_settings
                 SET deleted = 'true',
                     date = CURRENT_TIMESTAMP
                 WHERE identifier = :identifier
@@ -222,7 +222,7 @@ class PluginSettings extends PluginDB
         try {
             $stmt = $conn->prepare("
 					SELECT value 
-					FROM featherpanel_addons_settings 
+					FROM aegisone_addons_settings 
 					WHERE identifier = :identifier 
 					AND `key` = :key 
 					AND deleted = 'false'
@@ -261,7 +261,7 @@ class PluginSettings extends PluginDB
         try {
             $stmt = $conn->prepare("
 					SELECT * 
-					FROM featherpanel_addons_settings 
+					FROM aegisone_addons_settings 
 					WHERE identifier = :identifier 
 					AND deleted = 'false'
 				");
@@ -332,7 +332,7 @@ class PluginSettings extends PluginDB
         self::validateInput($identifier);
 
         $conn = Database::getPdoConnection();
-        $stmt = $conn->prepare('DELETE FROM featherpanel_addons_settings WHERE identifier = :identifier');
+        $stmt = $conn->prepare('DELETE FROM aegisone_addons_settings WHERE identifier = :identifier');
         $stmt->execute([':identifier' => self::sanitizeInput($identifier)]);
 
         return $stmt->rowCount();

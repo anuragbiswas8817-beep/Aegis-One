@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,15 +20,15 @@ namespace App\Chat;
 use App\App;
 
 /**
- * SubdomainDomain service/model for CRUD operations on the featherpanel_subdomain_manager_domains table.
+ * SubdomainDomain service/model for CRUD operations on the aegisone_subdomain_manager_domains table.
  *
  * This class provides helpers to manage domains allowed for automatic subdomain provisioning
  * along with their related spell configuration.
  */
 class SubdomainDomain
 {
-    private static string $table = 'featherpanel_subdomain_manager_domains';
-    private static string $pivotTable = 'featherpanel_subdomain_manager_domain_spells';
+    private static string $table = 'aegisone_subdomain_manager_domains';
+    private static string $pivotTable = 'aegisone_subdomain_manager_domain_spells';
 
     /**
      * Fetch paginated list of domains with optional search.

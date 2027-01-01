@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ class Image
 {
     /** @var list<string> */
     public const REQUIRED_CREATE_FIELDS = ['name', 'url'];
-    private static string $table = 'featherpanel_images';
+    private static string $table = 'aegisone_images';
 
     public static function getAll(?string $search = null, int $limit = 10, int $offset = 0): array
     {

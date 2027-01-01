@@ -6,7 +6,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
-	"github.com/mythicalltd/featherwings/internal/metrics"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/metrics"
 	"io"
 	"mime"
 	"mime/multipart"
@@ -20,14 +20,14 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/firewall"
-	"github.com/mythicalltd/featherwings/router/middleware"
-	"github.com/mythicalltd/featherwings/router/tokens"
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/server/filesystem/quotas"
-	"github.com/mythicalltd/featherwings/server/installer"
-	"github.com/mythicalltd/featherwings/server/transfer"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/firewall"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/middleware"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/tokens"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem/quotas"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/installer"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/transfer"
 )
 
 // incomingClaims holds the IDs of servers an incoming transfer request is working
@@ -382,7 +382,7 @@ out:
 			case name == "checksum", strings.HasPrefix(name, "checksum_archive"):
 				trnsfr.Log().Debug("received archive checksum")
 				// Always consume the checksum part if present so the body is fully read.
-				// Calagopus sends "checksum"; FeatherWings historically sent "checksum_archive".
+				// Calagopus sends "checksum"; AegisOneWings historically sent "checksum_archive".
 				checksumData, err := readTransferChecksum(p)
 				if err != nil {
 					if errors.Is(err, errChecksumTooLarge) {

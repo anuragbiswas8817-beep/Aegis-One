@@ -24,7 +24,7 @@ spans many requests; it is still short lived and checked against the denylist.
 - One part can be at most `api.upload_limit` MiB (`max_chunk_size` in bytes).
 - The first part checks the file name, the denylist and that the server has room
   for `total_size`.
-- Parts are staged in `<system.data>/.featherwings-uploads/<server>/` and are
+- Parts are staged in `<system.data>/.aegisonewings-uploads/<server>/` and are
   removed after 24 hours without activity.
 - `complete` checks the size, optionally the SHA-256, then writes the file into
   the server through the normal filesystem (containment, denylist and disk

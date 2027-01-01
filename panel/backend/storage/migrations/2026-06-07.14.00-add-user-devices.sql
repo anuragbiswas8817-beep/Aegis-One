@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_user_devices` (
+CREATE TABLE IF NOT EXISTS `aegisone_user_devices` (
 	`id` INT NOT NULL AUTO_INCREMENT,
 	`user_uuid` CHAR(36) NOT NULL,
 	`device_hash` CHAR(64) NOT NULL,
@@ -16,6 +16,6 @@ CREATE TABLE IF NOT EXISTS `featherpanel_user_devices` (
 	KEY `user_devices_user_uuid_index` (`user_uuid`),
 	CONSTRAINT `user_devices_user_uuid_foreign`
 		FOREIGN KEY (`user_uuid`)
-		REFERENCES `featherpanel_users` (`uuid`)
+		REFERENCES `aegisone_users` (`uuid`)
 		ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

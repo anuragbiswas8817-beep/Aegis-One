@@ -1,14 +1,14 @@
-# FeatherPanel MCP Server
+# AegisOne MCP Server
 
-Model Context Protocol server for [FeatherPanel](https://github.com/mythicalltd/FeatherPanel). Lets Claude, Cursor, and other MCP clients manage servers, files, console, networking, VDS, and (for admin API keys) the full admin area through the panel REST API.
+Model Context Protocol server for [AegisOne](https://github.com/anuragbiswas8817-beep/AegisOne). Lets Claude, Cursor, and other MCP clients manage servers, files, console, networking, VDS, and (for admin API keys) the full admin area through the panel REST API.
 
 ## Auth (everything)
 
 | Client                         | How                                                                                               |
 | ------------------------------ | ------------------------------------------------------------------------------------------------- |
-| **Claude.ai custom connector** | Add `https://<panel>/mcp` → **Connect** → FeatherPanel OAuth consent (create key or paste `fp_…`) |
-| **Cursor / static headers**    | `Authorization: Bearer fp_…` or `x-api-key`                                                       |
-| **Stdio**                      | `FEATHERPANEL_API_KEY`                                                                            |
+| **Claude.ai custom connector** | Add `https://<panel>/mcp` → **Connect** → AegisOne OAuth consent (create key or paste `aegisone_…`) |
+| **Cursor / static headers**    | `Authorization: Bearer aegisone_…` or `x-api-key`                                                       |
+| **Stdio**                      | `AEGISONE_API_KEY`                                                                            |
 
 OAuth implements DCR + PKCE (`/authorize`, `/token`, `/register`) so Claude’s sign-in flow works.
 
@@ -31,7 +31,7 @@ Use `http://127.0.0.1:3000/mcp` (or your tunnel host).
 | `make mcp-dev`                   | MCP only on `:3001`                  |
 | `make mcp`                       | Build MCP                            |
 
-MCP calls the PHP API at `http://127.0.0.1:8721` by default (same as Next `/api` rewrites). Override with `FEATHERPANEL_URL`.
+MCP calls the PHP API at `http://127.0.0.1:8721` by default (same as Next `/api` rewrites). Override with `AEGISONE_URL`.
 
 ## Modes
 
@@ -44,8 +44,8 @@ Proxied at `https://<your-panel>/mcp`. Claude uses OAuth; other clients can send
 ```bash
 cd mcp
 pnpm install && pnpm build
-export FEATHERPANEL_URL=https://panel.example.com
-export FEATHERPANEL_API_KEY=YOUR_API_KEY
+export AEGISONE_URL=https://panel.example.com
+export AEGISONE_API_KEY=YOUR_API_KEY
 pnpm start:stdio
 ```
 
@@ -53,8 +53,8 @@ pnpm start:stdio
 
 | Variable                                    | Default                                                                      | Description                                                 |
 | ------------------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `FEATHERPANEL_URL`                          | `http://backend:80` (Docker) / `http://127.0.0.1:8721` (frontend `pnpm dev`) | Panel API base URL                                          |
-| `FEATHERPANEL_API_KEY`                      | -                                                                            | Required for stdio; remote can use OAuth or per-request key |
+| `AEGISONE_URL`                          | `http://backend:80` (Docker) / `http://127.0.0.1:8721` (frontend `pnpm dev`) | Panel API base URL                                          |
+| `AEGISONE_API_KEY`                      | -                                                                            | Required for stdio; remote can use OAuth or per-request key |
 | `MCP_HOST`                                  | `0.0.0.0` (Docker) / `127.0.0.1` (frontend `pnpm dev`)                       | HTTP bind address                                           |
 | `MCP_PORT`                                  | `3001`                                                                       | HTTP listen port                                            |
 | `MCP_DEV_URL`                               | `http://127.0.0.1:3001`                                                      | Next rewrite target for `/mcp` in local dev                 |
@@ -67,14 +67,14 @@ pnpm start:stdio
 | Workflow | When | What |
 | -------- | ---- | ---- |
 | `MCP Jobs` (`.github/workflows/mcp.yml`) | `mcp/**` push/PR | typecheck + build (Node 22/24), tool inventory, Docker smoke `/health` |
-| `Docker Build & Publish (Dev)` | `develop`, `main` | multi-arch push `ghcr.io/mythicalltd/featherpanel-mcp:dev*` |
+| `Docker Build & Publish (Dev)` | `develop`, `main` | multi-arch push `ghcr.io/anuragbiswas8817-beep/aegisone-mcp:dev*` |
 | `Docker Build & Publish (Release)` | `v*` tags | multi-arch push version + `latest` |
 
 ## Tools
 
 Tools are registered from panel public settings (`GET /api/system/settings`, see `mcp/src/features.ts`). A setting value of `"false"` disables that pack; missing values count as enabled. Disabled packs are omitted from `tools/list`.
 
-**Not exposed (by design):** FeatherOS, panel plugins/addons, webspace/VDS chatbots, multipart file uploads.
+**Not exposed (by design):** AegisOneOS, panel plugins/addons, webspace/VDS chatbots, multipart file uploads.
 
 ### Always available
 

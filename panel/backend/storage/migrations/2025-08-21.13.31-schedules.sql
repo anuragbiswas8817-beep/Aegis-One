@@ -1,5 +1,5 @@
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_server_schedules` (
+	IF NOT EXISTS `aegisone_server_schedules` (
 		`id` int(11) NOT NULL AUTO_INCREMENT,
 		`server_id` int(11) NOT NULL,
 		`name` varchar(191) NOT NULL,
@@ -17,5 +17,5 @@ CREATE TABLE
 		`updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 		PRIMARY KEY (`id`),
 		KEY `schedules_server_id_foreign` (`server_id`),
-		CONSTRAINT `schedules_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `featherpanel_servers` (`id`) ON DELETE CASCADE
+		CONSTRAINT `schedules_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `aegisone_servers` (`id`) ON DELETE CASCADE
 	) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

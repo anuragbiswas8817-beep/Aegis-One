@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -94,15 +94,15 @@ class S3DestinationClient implements DestinationClientInterface
 
     public function test(): void
     {
-        $key = $this->objectKey('.featherpanel_node_backup_probe');
+        $key = $this->objectKey('.aegisone_node_backup_probe');
         $tmp = tempnam(sys_get_temp_dir(), 'fpnb');
         if ($tmp === false) {
             throw new \RuntimeException('Unable to create temp probe file');
         }
         file_put_contents($tmp, 'ok');
         try {
-            $this->upload($tmp, '.featherpanel_node_backup_probe');
-            $this->delete('.featherpanel_node_backup_probe');
+            $this->upload($tmp, '.aegisone_node_backup_probe');
+            $this->delete('.aegisone_node_backup_probe');
         } finally {
             @unlink($tmp);
         }

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,21 +15,21 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { pluginEventBus, type EventHandler } from '@/lib/plugin-sdk/event-bus';
 import { pluginActionHooks } from '@/lib/plugin-sdk/action-hooks';
-import { FEATHERPANEL_HOST_VERSION } from '@/lib/plugin-sdk/types';
+import { AEGISONE_HOST_VERSION } from '@/lib/plugin-sdk/types';
 
 type BusMessage =
-    | { type: 'featherpanel-bus'; op: 'emit'; event: string; payload?: unknown; requestId?: string }
-    | { type: 'featherpanel-bus'; op: 'on'; event: string; subscriptionId: string }
-    | { type: 'featherpanel-bus'; op: 'off'; event: string; subscriptionId: string }
-    | { type: 'featherpanel-bus'; op: 'runAction'; actionId: string; ctx?: Record<string, unknown>; requestId: string }
+    | { type: 'aegisone-bus'; op: 'emit'; event: string; payload?: unknown; requestId?: string }
+    | { type: 'aegisone-bus'; op: 'on'; event: string; subscriptionId: string }
+    | { type: 'aegisone-bus'; op: 'off'; event: string; subscriptionId: string }
+    | { type: 'aegisone-bus'; op: 'runAction'; actionId: string; ctx?: Record<string, unknown>; requestId: string }
     | {
-          type: 'featherpanel-bus';
+          type: 'aegisone-bus';
           op: 'registerAction';
           actionId: string;
           handlerId: string;
           priority?: number;
       }
-    | { type: 'featherpanel-bus'; op: 'unregisterAction'; actionId: string; handlerId: string };
+    | { type: 'aegisone-bus'; op: 'unregisterAction'; actionId: string; handlerId: string };
 
 const iframeSubscriptions = new Map<string, { event: string; unsub: () => void; source: MessageEventSource }>();
 
@@ -40,13 +40,13 @@ export function installPostMessageBusBridge(): () => void {
     const onMessage = (event: MessageEvent) => {
         if (event.origin !== window.location.origin) return;
         const data = event.data as BusMessage | null;
-        if (!data || typeof data !== 'object' || data.type !== 'featherpanel-bus') return;
+        if (!data || typeof data !== 'object' || data.type !== 'aegisone-bus') return;
         if (!event.source) return;
 
         const reply = (payload: Record<string, unknown>) => {
             try {
                 (event.source as Window).postMessage(
-                    { type: 'featherpanel-bus-reply', version: FEATHERPANEL_HOST_VERSION, ...payload },
+                    { type: 'aegisone-bus-reply', version: AEGISONE_HOST_VERSION, ...payload },
                     window.location.origin,
                 );
             } catch {
@@ -71,8 +71,8 @@ export function installPostMessageBusBridge(): () => void {
                     try {
                         (source as Window).postMessage(
                             {
-                                type: 'featherpanel-bus-event',
-                                version: FEATHERPANEL_HOST_VERSION,
+                                type: 'aegisone-bus-event',
+                                version: AEGISONE_HOST_VERSION,
                                 subscriptionId: data.subscriptionId,
                                 event: data.event,
                                 payload,

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -46,10 +46,10 @@ import { toast } from 'sonner';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import Link from 'next/link';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { cn } from '@/lib/utils';
 import { WebSpaceTerminalPanel } from '@/components/webspace/WebSpaceTerminalPanel';
 import { WebSpaceAccessLinks } from '@/components/webspace/WebSpaceAccessLinks';

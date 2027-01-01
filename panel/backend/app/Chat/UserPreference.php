@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ namespace App\Chat;
 use App\App;
 
 /**
- * UserPreference service/model for CRUD operations on the featherpanel_user_preferences table.
+ * UserPreference service/model for CRUD operations on the aegisone_user_preferences table.
  * Stores entire localStorage as JSON for simplicity and future-proofing.
  */
 class UserPreference
@@ -33,7 +33,7 @@ class UserPreference
     /**
      * @var string The user preferences table name
      */
-    private static string $table = 'featherpanel_user_preferences';
+    private static string $table = 'aegisone_user_preferences';
 
     /**
      * Get all preferences for a specific user as a JSON object.

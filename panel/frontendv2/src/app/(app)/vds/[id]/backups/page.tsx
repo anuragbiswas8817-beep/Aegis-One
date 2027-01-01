@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -36,16 +36,16 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
 import { useVmInstance } from '@/contexts/VmInstanceContext';
 import { formatDateTimeInTz, formatRelativeTime } from '@/lib/dateUtils';
-import { StatBand } from '@/components/featherui/StatBand';
+import { StatBand } from '@/components/aegisoneui/StatBand';
 import { cn, formatMib } from '@/lib/utils';
 import { isBackupLimitDisabled } from '@/lib/server-utils';
 
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { VdsPageHeader } from '@/components/vds/VdsPageHeader';
 import { VdsPageLoading } from '@/components/vds/VdsPageLoading';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
@@ -380,7 +380,7 @@ export default function VdsBackupsPage() {
             )}
 
             {limitReached && !loadError && (
-                <div className='fp-surface-inset rounded-lg border px-3.5 py-3 text-sm'>
+                <div className='aegisone-surface-inset rounded-lg border px-3.5 py-3 text-sm'>
                     <div className='flex items-start gap-3'>
                         <div className='mt-0.5 shrink-0'>
                             <AlertTriangle className='h-4 w-4 text-amber-500' />
@@ -490,7 +490,7 @@ export default function VdsBackupsPage() {
                         }
                     />
                 ) : (
-                    <div className='fp-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
+                    <div className='aegisone-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
                         {filteredBackups.map((backup) => {
                             const isPending = backup.status === 'pending' || backup.status === 'running';
                             const isFailed = backup.status === 'failed';
@@ -504,7 +504,7 @@ export default function VdsBackupsPage() {
                                     <div className='flex min-w-0 flex-1 items-center gap-3'>
                                         <span
                                             className={cn(
-                                                'fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg',
+                                                'aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg',
                                                 isPending && 'text-sky-600 dark:text-sky-400',
                                                 isFailed && 'text-red-600 dark:text-red-400',
                                             )}
@@ -671,7 +671,7 @@ export default function VdsBackupsPage() {
                                 </p>
                                 <p>{t('serverBackups.restoreConfirm')}</p>
                                 {selectedForRestore && (
-                                    <div className='fp-surface-inset mt-4 rounded-lg border p-3'>
+                                    <div className='aegisone-surface-inset mt-4 rounded-lg border p-3'>
                                         <p className='text-muted-foreground font-mono text-sm'>
                                             {selectedForRestore.volid}
                                         </p>

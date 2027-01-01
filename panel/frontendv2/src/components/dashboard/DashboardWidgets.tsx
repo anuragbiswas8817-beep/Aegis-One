@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -165,7 +165,7 @@ function AllocGrid({ items }: { items: { label: string; value: string }[] }) {
     return (
         <dl
             className={cn(
-                'fp-surface-inset grid divide-x divide-[var(--fp-surface-border)] rounded-md border',
+                'aegisone-surface-inset grid divide-x divide-[var(--aegisone-surface-border)] rounded-md border',
                 items.length === 1 ? 'grid-cols-1' : items.length === 2 ? 'grid-cols-2' : 'grid-cols-3',
             )}
         >
@@ -185,7 +185,7 @@ function percentOf(used: number, limit: number): number | null {
 
 export function WidgetSkeleton({ rows = 3 }: { rows?: number }) {
     return (
-        <div className='fp-surface space-y-3 rounded-lg border p-4' aria-busy='true'>
+        <div className='aegisone-surface space-y-3 rounded-lg border p-4' aria-busy='true'>
             <div className='bg-muted h-4 w-28 animate-pulse rounded' />
             {Array.from({ length: rows }, (_, i) => (
                 <div key={i} className='bg-muted/40 h-6 animate-pulse rounded' />
@@ -455,7 +455,7 @@ export function NetworkWidget({
             {usage && (
                 <>
                     <div className='grid grid-cols-2 gap-3'>
-                        <div className='fp-surface-inset rounded-lg px-3 py-2'>
+                        <div className='aegisone-surface-inset rounded-lg px-3 py-2'>
                             <p className='text-muted-foreground flex items-center gap-1 text-xs font-medium'>
                                 <ArrowDown className='h-3 w-3' aria-hidden />
                                 {t('dashboard.widgets.network.inbound')}
@@ -464,7 +464,7 @@ export function NetworkWidget({
                                 {formatDisk(usage.network_rx_bytes)}
                             </p>
                         </div>
-                        <div className='fp-surface-inset rounded-lg px-3 py-2'>
+                        <div className='aegisone-surface-inset rounded-lg px-3 py-2'>
                             <p className='text-muted-foreground flex items-center gap-1 text-xs font-medium'>
                                 <ArrowUp className='h-3 w-3' aria-hidden />
                                 {t('dashboard.widgets.network.outbound')}
@@ -619,7 +619,7 @@ export function QuickActionsWidget({ actions }: { actions: QuickAction[] }) {
             <div className='grid grid-cols-2 gap-2'>
                 {actions.map(({ key, label, href, icon: Icon, external }) => {
                     const className =
-                        'fp-surface-inset hover:border-primary/40 hover:text-primary flex min-w-0 items-center gap-2 rounded-lg border border-transparent px-2.5 py-2 text-xs font-medium transition-colors';
+                        'aegisone-surface-inset hover:border-primary/40 hover:text-primary flex min-w-0 items-center gap-2 rounded-lg border border-transparent px-2.5 py-2 text-xs font-medium transition-colors';
                     const content = (
                         <>
                             <Icon className='h-4 w-4 shrink-0' aria-hidden />

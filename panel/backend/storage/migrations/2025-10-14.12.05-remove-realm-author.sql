@@ -1,1 +1,1 @@
-ALTER TABLE `featherpanel_realms` DROP `author`;
+ALTER TABLE `aegisone_realms` DROP `author`;

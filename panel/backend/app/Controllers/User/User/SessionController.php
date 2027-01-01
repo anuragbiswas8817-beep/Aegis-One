@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -783,12 +783,12 @@ class SessionController
             $baseUrl = App::getInstance(true)->getBaseUrl();
 
             // Use base URL for localhost/detection, or APP_URL if it's valid and not default
-            if (empty($appUrl) || strpos($appUrl, 'featherpanel.mythical.systems') !== false) {
+            if (empty($appUrl) || strpos($appUrl, 'aegisone.mythical.systems') !== false) {
                 $appUrl = $baseUrl;
             }
 
             if (empty($appUrl)) {
-                $appUrl = 'https://featherpanel.mythical.systems';
+                $appUrl = 'https://aegisone.mythical.systems';
             }
 
             $avatarUrl = rtrim($appUrl, '/') . '/attachments/avatars/' . $filename;

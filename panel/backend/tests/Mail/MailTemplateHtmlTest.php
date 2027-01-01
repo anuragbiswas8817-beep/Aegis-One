@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -123,7 +123,7 @@ class MailTemplateHtmlTest extends TestCase
         $edited = str_replace('Hello {first_name}', 'Goodbye {first_name}', $html);
         $this->assertFalse(MailTemplateHtml::matchesSpec($edited));
         $this->assertSame(MailTemplateHtml::stripSpec($edited), MailTemplateHtml::sanitizeStoredBody($edited));
-        $this->assertStringNotContainsString('fp-mail-builder:1:', MailTemplateHtml::sanitizeStoredBody($edited));
+        $this->assertStringNotContainsString('aegisone-mail-builder:1:', MailTemplateHtml::sanitizeStoredBody($edited));
         $this->assertSame($html, MailTemplateHtml::sanitizeStoredBody($html));
     }
 

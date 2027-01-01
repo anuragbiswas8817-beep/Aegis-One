@@ -120,7 +120,7 @@ func DefaultConfig() *Config {
 				ProtocolVersion:         0,                                                    // Use from state config
 				MinecraftVersion:        "",                                                   // Use from state config
 				FaviconEnabled:          true,                                                 // Enable favicon by default
-				FaviconURL:              "https://cdn.mythical.systems/featherpanel/logo.png", // Default favicon URL
+				FaviconURL:              "https://cdn.mythical.systems/aegisone/logo.png", // Default favicon URL
 				ShowAsUnhealthy:         true,                                                 // Don't respond to ping to show as unhealthy
 			},
 			Bedrock: BedrockConfig{
@@ -134,7 +134,7 @@ func DefaultConfig() *Config {
 			},
 			States: map[string]*StateConfig{
 				"offline": {
-					Version:       "FeatherPanel",
+					Version:       "AegisOne",
 					Protocol:      773,
 					MaxPlayers:    20,
 					OnlinePlayers: 0,
@@ -152,7 +152,7 @@ func DefaultConfig() *Config {
 					BedrockDescription: "§l§cSERVER OFFLINE§r\n\n§7Please check back later!",
 				},
 				"suspended": {
-					Version:       "FeatherPanel",
+					Version:       "AegisOne",
 					Protocol:      773,
 					MaxPlayers:    20,
 					OnlinePlayers: 0,
@@ -170,7 +170,7 @@ func DefaultConfig() *Config {
 					BedrockDescription: "§l§eSERVER SUSPENDED§r\n\n§7Contact an administrator for assistance.",
 				},
 				"installing": {
-					Version:       "FeatherPanel",
+					Version:       "AegisOne",
 					Protocol:      773,
 					MaxPlayers:    20,
 					OnlinePlayers: 0,
@@ -188,7 +188,7 @@ func DefaultConfig() *Config {
 					BedrockDescription: "§l§bSERVER INSTALLING§r\n\n§7Please wait while we set things up...",
 				},
 				"starting": {
-					Version:       "FeatherPanel",
+					Version:       "AegisOne",
 					Protocol:      773,
 					MaxPlayers:    20,
 					OnlinePlayers: 0,

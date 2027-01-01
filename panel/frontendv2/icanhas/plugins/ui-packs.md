@@ -90,8 +90,8 @@ Same visibility / component concepts as the UI pack schema. Use for finer slot s
 
 Scaffold writes `Frontend/index.js` that:
 
-- Listens for `fp:host:ready`
-- Registers `fp:server:power` middleware (confirm on kill)
+- Listens for `aegisone:host:ready`
+- Registers `aegisone:server:power` middleware (confirm on kill)
 - Contributes search results
 - Registers a keyboard shortcut
 

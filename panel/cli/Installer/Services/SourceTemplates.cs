@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 /// <summary>Where a source install lives and which local ports its services use.</summary>
 public sealed record SourceLayout(string PanelDir)
@@ -22,14 +22,14 @@ public sealed record SourceLayout(string PanelDir)
     /// <summary>
     /// V8 heap for "next build". Node sizes its default limit from the machine's RAM, which is too small for
     /// this frontend on common VPS sizes (the build dies with "JavaScript heap out of memory").
-    /// FEATHERPANEL_BUILD_HEAP_MB overrides it.
+    /// AEGISONE_BUILD_HEAP_MB overrides it.
     /// </summary>
     public const int DefaultBuildHeapMb = 4096;
     public const string PnpmVersion = "12";
     public const string PhpVersion = "8.5";
     public const string PhpZtsSeries = "85";
     public const string NvmDir = "/root/.nvm";
-    public const string McpDataDir = "/var/lib/featherpanel/mcp";
+    public const string McpDataDir = "/var/lib/aegisone/mcp";
 }
 
 public enum SourceSiteKind { Http, Https, CloudflareTunnel }
@@ -40,17 +40,17 @@ public enum SourceSiteKind { Http, Https, CloudflareTunnel }
 /// </summary>
 public static class SourceTemplates
 {
-    public const string ManagedBy = "Managed by FeatherCli (source install)";
+    public const string ManagedBy = "Managed by AegisOneCli (source install)";
 
-    public const string NginxSiteAvailable = "/etc/nginx/sites-available/FeatherPanel.conf";
-    public const string NginxSiteEnabled = "/etc/nginx/sites-enabled/FeatherPanel.conf";
-    public const string CronFile = "/etc/cron.d/featherpanel";
-    public const string BackendUnitName = "featherpanel-backend";
-    public const string NextUnitName = "featherpanel-next";
-    public const string RunnerUnitName = "featherpanel-async-runner";
-    public const string McpUnitName = "featherpanel-mcp";
-    public const string BackendEnvFile = "/etc/featherpanel/backend.env";
-    public const string PhpZtsIni = "/etc/php-zts/conf.d/99-featherpanel.ini";
+    public const string NginxSiteAvailable = "/etc/nginx/sites-available/AegisOne.conf";
+    public const string NginxSiteEnabled = "/etc/nginx/sites-enabled/AegisOne.conf";
+    public const string CronFile = "/etc/cron.d/aegisone";
+    public const string BackendUnitName = "aegisone-backend";
+    public const string NextUnitName = "aegisone-next";
+    public const string RunnerUnitName = "aegisone-async-runner";
+    public const string McpUnitName = "aegisone-mcp";
+    public const string BackendEnvFile = "/etc/aegisone/backend.env";
+    public const string PhpZtsIni = "/etc/php-zts/conf.d/99-aegisone.ini";
 
     public static string UnitPath(string name) => $"/etc/systemd/system/{name}.service";
 
@@ -61,7 +61,7 @@ public static class SourceTemplates
     public static string NextUnit(SourceLayout l) => $"""
         # {ManagedBy}
         [Unit]
-        Description=FeatherPanel Next.js Frontend
+        Description=AegisOne Next.js Frontend
         After=network.target {BackendUnitName}.service
 
         [Service]
@@ -88,7 +88,7 @@ public static class SourceTemplates
     public static string McpUnit(SourceLayout l) => $"""
         # {ManagedBy}
         [Unit]
-        Description=FeatherPanel MCP server
+        Description=AegisOne MCP server
         After=network.target {BackendUnitName}.service
 
         [Service]
@@ -97,7 +97,7 @@ public static class SourceTemplates
         Group=root
         WorkingDirectory={l.McpDir}
         Environment=NODE_ENV=production
-        Environment=FEATHERPANEL_URL=http://127.0.0.1:{SourceLayout.BackendPort}
+        Environment=AEGISONE_URL=http://127.0.0.1:{SourceLayout.BackendPort}
         Environment=MCP_HOST=127.0.0.1
         Environment=MCP_PORT={SourceLayout.McpPort}
         Environment=MCP_OAUTH_STORE_PATH={SourceLayout.McpDataDir}/oauth-store.json
@@ -113,7 +113,7 @@ public static class SourceTemplates
     public static string RunnerUnit(SourceLayout l) => $"""
         # {ManagedBy}
         [Unit]
-        Description=FeatherPanel Async Runner
+        Description=AegisOne Async Runner
         After=network.target mariadb.service redis-server.service
 
         [Service]
@@ -137,7 +137,7 @@ public static class SourceTemplates
     /// <summary>FrankenPHP running backend/Caddyfile in worker mode with the Mercure hub.</summary>
     public static string BackendUnit(SourceLayout l) => $"""
         [Unit]
-        Description=FeatherPanel backend (FrankenPHP worker mode + Mercure)
+        Description=AegisOne backend (FrankenPHP worker mode + Mercure)
         Documentation=https://frankenphp.dev/docs/
         After=network-online.target mariadb.service redis-server.service
         Wants=network-online.target
@@ -166,32 +166,32 @@ public static class SourceTemplates
 
     /// <summary>Backend service settings. Written once; later runs keep the admin's edits.</summary>
     public static string BackendEnv(SourceLayout l) => $"""
-        # FeatherPanel backend (FrankenPHP). Restart after editing:
+        # AegisOne backend (FrankenPHP). Restart after editing:
         #   systemctl restart {BackendUnitName}
         # Every variable is documented at the top of {l.BackendDir}/Caddyfile and
         # {l.BackendDir}/caddy/php-worker.caddyfile.
-        FEATHERPANEL_ROOT={l.BackendDir}
+        AEGISONE_ROOT={l.BackendDir}
         SERVER_NAME=:{SourceLayout.BackendPort}
         # nginx on this host is the public entry point: only listen locally.
-        FEATHERPANEL_BIND=127.0.0.1
+        AEGISONE_BIND=127.0.0.1
         CADDY_ADMIN_ADDRESS=localhost:2019
         # Worker mode (app stays booted). false = classic mode (boot per request).
         FRANKENPHP_WORKER=true
         # Live updates through the built-in Mercure hub (auto | off).
-        FEATHERPANEL_MERCURE=auto
+        AEGISONE_MERCURE=auto
         PHP_MEMORY_LIMIT=512M
         # Pool sizes default to the CPU count (2x workers, up to 4x under load):
-        #FEATHERPANEL_WORKERS=
-        #FEATHERPANEL_WORKER_MAX_THREADS=
-        #FEATHERPANEL_SLOW_WORKERS=2
-        #FEATHERPANEL_SLOW_MAX_THREADS=16
+        #AEGISONE_WORKERS=
+        #AEGISONE_WORKER_MAX_THREADS=
+        #AEGISONE_SLOW_WORKERS=2
+        #AEGISONE_SLOW_MAX_THREADS=16
         #FRANKENPHP_MAX_THREADS=auto
-        #FEATHERPANEL_ROUTE_CACHE=true
+        #AEGISONE_ROUTE_CACHE=true
 
         """;
 
     public const string PhpIni = """
-        ; Managed by the FeatherPanel installer.
+        ; Managed by the AegisOne installer.
         ; memory_limit for web requests is set in backend/Caddyfile (PHP_MEMORY_LIMIT).
         expose_php = Off
         session.upload_progress.enabled = Off
@@ -265,7 +265,7 @@ public static class SourceTemplates
         """;
 
     public static string McpLocation => $$"""
-            # FeatherPanel MCP server (Streamable HTTP + its OAuth endpoints), as in the Docker Caddyfile.
+            # AegisOne MCP server (Streamable HTTP + its OAuth endpoints), as in the Docker Caddyfile.
             location ~ ^/(mcp|\.well-known/oauth-protected-resource|\.well-known/oauth-authorization-server|authorize|token|register|revoke|oauth)(/|$) {
                 proxy_pass http://127.0.0.1:{{SourceLayout.McpPort}};
                 proxy_http_version 1.1;
@@ -400,7 +400,7 @@ public static class SourceTemplates
 
     /// <summary>
     /// Removes an old php-fpm "server { listen 8721 }" block so FrankenPHP can own the port (port of
-    /// fp_strip_nginx_fpm_backend). Returns the input unchanged when there is no such block.
+    /// aegisone_strip_nginx_fpm_backend). Returns the input unchanged when there is no such block.
     /// </summary>
     public static string StripFpmBackend(string site, int port = SourceLayout.BackendPort)
     {
@@ -485,6 +485,6 @@ public static class SourceTemplates
         if (Regex.IsMatch(redisConf, @"^\s*requirepass\s", RegexOptions.Multiline))
             return Regex.Replace(redisConf, @"^\s*requirepass\s.*$", line.Replace("$", "$$"), RegexOptions.Multiline);
         var sep = redisConf.EndsWith('\n') || redisConf.Length == 0 ? "" : "\n";
-        return $"{redisConf}{sep}\n# Set by FeatherCli (must match REDIS_PASSWORD in the panel .env).\n{line}\n";
+        return $"{redisConf}{sep}\n# Set by AegisOneCli (must match REDIS_PASSWORD in the panel .env).\n{line}\n";
     }
 }

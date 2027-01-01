@@ -1,6 +1,6 @@
 # OAuth2 API consent
 
-Issues a user API key (`fp_…`) after the user approves a third-party app. This is **not** login OIDC.
+Issues a user API key (`aegisone_…`) after the user approves a third-party app. This is **not** login OIDC.
 
 Requires API key creation to be allowed (`user_allow_api_keys_create`, or admin).
 
@@ -59,7 +59,7 @@ Deny: `POST …/authorize/deny` with the same body.
 **`mode=user`** - redirect with fragment (browser-only; not sent to your server logs):
 
 ```
-callbackurl#public_key=fp_…&private_key=fp_…&token_type=featherpanel_api_key&issued_at=…&authorization_code=fpoauthcode_…
+callbackurl#public_key=aegisone_…&private_key=aegisone_…&token_type=aegisone_api_key&issued_at=…&authorization_code=fpoauthcode_…
 ```
 
 **`mode=server`** - panel POSTs JSON to `callbackurl`; user stays on the panel success page. The URL must be `https://` on a public address (no custom schemes). Answer with a 2xx status directly: redirects are not followed and your response body is ignored.
@@ -83,7 +83,7 @@ For CLIs and anything that cannot host a redirect (RFC 8628-style).
 
 ```http
 POST /api/user/api-clients/oauth2/device
-{ "name": "My CLI", "appName": "Feather CLI", "description": "…" }
+{ "name": "My CLI", "appName": "AegisOne CLI", "description": "…" }
 ```
 
 Response includes `device_code` (secret, poll with this), `user_code` (`XXXX-XXXX`), `verification_uri`, `verification_uri_complete`, `expires_in` (900), `interval` (5).

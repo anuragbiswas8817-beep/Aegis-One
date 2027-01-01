@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,15 +18,15 @@
 namespace App\Helpers;
 
 use Symfony\Component\HttpFoundation\Response;
-use App\Services\FeatherCloud\FeatherCloudException;
+use App\Services\AegisOneCloud\AegisOneCloudException;
 
 /**
- * Blocks FeatherPanel / Mythic Cloud usage on demo-marked instances (app_demo_yes).
+ * Blocks AegisOne / Mythic Cloud usage on demo-marked instances (app_demo_yes).
  */
 class DemoCloudHelper
 {
     public const ERROR_CODE = 'CLOUD_DISABLED_IN_DEMO';
-    public const ERROR_MESSAGE = 'FeatherPanel Cloud is not available on demo instances.';
+    public const ERROR_MESSAGE = 'AegisOne Cloud is not available on demo instances.';
 
     public static function isBlocked(): bool
     {
@@ -34,12 +34,12 @@ class DemoCloudHelper
     }
 
     /**
-     * @throws FeatherCloudException
+     * @throws AegisOneCloudException
      */
     public static function assertAllowed(): void
     {
         if (self::isBlocked()) {
-            throw new FeatherCloudException(self::ERROR_MESSAGE, self::ERROR_CODE, 403);
+            throw new AegisOneCloudException(self::ERROR_MESSAGE, self::ERROR_CODE, 403);
         }
     }
 

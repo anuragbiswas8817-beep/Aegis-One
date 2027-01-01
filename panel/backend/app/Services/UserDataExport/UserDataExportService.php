@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -69,7 +69,7 @@ class UserDataExportService
 
         $rootDir = $this->getStorageRoot();
         $exportDir = $rootDir . '/' . $this->sanitizePathSegment((string) $export['uuid']);
-        $dataDir = $exportDir . '/featherpanel/database/tables';
+        $dataDir = $exportDir . '/aegisone/database/tables';
 
         $this->prepareDirectory($dataDir);
 
@@ -103,9 +103,9 @@ class UserDataExportService
             'secret_handling' => 'Sensitive columns are metadata-only. Raw values are not included.',
             'tables' => $summary,
             'folders' => [
-                'database' => 'featherpanel/database/tables',
-                'attachments' => 'featherpanel/attachments',
-                'servers' => 'featherpanel/servers',
+                'database' => 'aegisone/database/tables',
+                'attachments' => 'aegisone/attachments',
+                'servers' => 'aegisone/servers',
             ],
             'attachments' => $attachmentSummary,
             'servers' => $serverSummary,
@@ -125,16 +125,16 @@ class UserDataExportService
             ],
         ];
 
-        $this->prepareDirectory($exportDir . '/featherpanel/profile');
+        $this->prepareDirectory($exportDir . '/aegisone/profile');
         $this->writeJson($exportDir . '/manifest.json', $manifest);
-        $this->writeJson($exportDir . '/featherpanel/profile/user.json', [
+        $this->writeJson($exportDir . '/aegisone/profile/user.json', [
             'user' => $this->sanitizeRows([$user])[0],
             'export_uuid' => $export['uuid'],
             'generated_at' => $manifest['generated_at'],
         ]);
-        $this->writeJson($exportDir . '/featherpanel/profile/webspaces.json', [
-            'owned_webspace_ids' => $this->selectIds($pdo, 'featherpanel_webspaces', ['owner_id' => (int) $user['id']]),
-            'subuser_webspace_ids' => $this->selectIds($pdo, 'featherpanel_webspace_subusers', ['user_id' => (int) $user['id']], 'webspace_id'),
+        $this->writeJson($exportDir . '/aegisone/profile/webspaces.json', [
+            'owned_webspace_ids' => $this->selectIds($pdo, 'aegisone_webspaces', ['owner_id' => (int) $user['id']]),
+            'subuser_webspace_ids' => $this->selectIds($pdo, 'aegisone_webspace_subusers', ['user_id' => (int) $user['id']], 'webspace_id'),
             'webspace_ids' => $context['webspace_ids'] ?? [],
             'export_uuid' => $export['uuid'],
             'generated_at' => $manifest['generated_at'],
@@ -215,7 +215,7 @@ class UserDataExportService
 
     private function fetchUser(\PDO $pdo, string $userUuid): ?array
     {
-        $stmt = $pdo->prepare('SELECT * FROM `featherpanel_users` WHERE `uuid` = :uuid LIMIT 1');
+        $stmt = $pdo->prepare('SELECT * FROM `aegisone_users` WHERE `uuid` = :uuid LIMIT 1');
         $stmt->execute(['uuid' => $userUuid]);
 
         return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
@@ -242,36 +242,36 @@ class UserDataExportService
             'schedule_ids' => [],
         ];
 
-        $context['excluded_ticket_ids'] = $this->selectIds($pdo, 'featherpanel_user_data_exports', ['user_uuid' => $context['user_uuid']], 'ticket_id');
+        $context['excluded_ticket_ids'] = $this->selectIds($pdo, 'aegisone_user_data_exports', ['user_uuid' => $context['user_uuid']], 'ticket_id');
         $context['excluded_ticket_ids'][] = $ticketId;
         $context['excluded_ticket_ids'] = $this->uniqueInts($context['excluded_ticket_ids']);
 
         $context['ticket_ids'] = array_values(array_diff(
-            $this->selectIds($pdo, 'featherpanel_tickets', ['user_uuid' => $context['user_uuid']]),
+            $this->selectIds($pdo, 'aegisone_tickets', ['user_uuid' => $context['user_uuid']]),
             $context['excluded_ticket_ids']
         ));
         $context['ticket_ids'] = $this->uniqueInts($context['ticket_ids']);
 
         // Owned resources only: everything derived from these IDs (files, backups, dumps, table rows)
         // belongs to the owner. A subuser's own membership rows are still exported through `user_id`.
-        $context['server_ids'] = $this->selectIds($pdo, 'featherpanel_servers', ['owner_id' => $context['user_id']]);
+        $context['server_ids'] = $this->selectIds($pdo, 'aegisone_servers', ['owner_id' => $context['user_id']]);
         $context['database_dump_server_ids'] = $context['server_ids'];
-        $context['vm_instance_ids'] = $this->selectIds($pdo, 'featherpanel_vm_instances', ['user_uuid' => $context['user_uuid']]);
-        $context['webspace_ids'] = $this->selectIds($pdo, 'featherpanel_webspaces', ['owner_id' => $context['user_id']]);
+        $context['vm_instance_ids'] = $this->selectIds($pdo, 'aegisone_vm_instances', ['user_uuid' => $context['user_uuid']]);
+        $context['webspace_ids'] = $this->selectIds($pdo, 'aegisone_webspaces', ['owner_id' => $context['user_id']]);
 
-        $context['conversation_ids'] = $this->selectIds($pdo, 'featherpanel_chatbot_conversations', ['user_uuid' => $context['user_uuid']]);
+        $context['conversation_ids'] = $this->selectIds($pdo, 'aegisone_chatbot_conversations', ['user_uuid' => $context['user_uuid']]);
 
         if (!empty($context['ticket_ids'])) {
             $context['message_ids'] = $this->selectVisibleTicketMessageIds($pdo, $context['ticket_ids']);
         }
 
         if (!empty($context['server_ids'])) {
-            $context['schedule_ids'] = $this->selectIdsIn($pdo, 'featherpanel_server_schedules', 'server_id', $context['server_ids']);
-            $context['database_host_ids'] = $this->selectIdsIn($pdo, 'featherpanel_server_databases', 'server_id', $context['server_ids'], 'database_host_id');
-            $context['domain_ids'] = $this->selectIdsIn($pdo, 'featherpanel_subdomain_manager_subdomains', 'server_id', $context['server_ids'], 'domain_id');
+            $context['schedule_ids'] = $this->selectIdsIn($pdo, 'aegisone_server_schedules', 'server_id', $context['server_ids']);
+            $context['database_host_ids'] = $this->selectIdsIn($pdo, 'aegisone_server_databases', 'server_id', $context['server_ids'], 'database_host_id');
+            $context['domain_ids'] = $this->selectIdsIn($pdo, 'aegisone_subdomain_manager_subdomains', 'server_id', $context['server_ids'], 'domain_id');
             $context['spell_ids'] = $this->uniqueInts(array_merge(
-                $this->selectIdsIn($pdo, 'featherpanel_servers', 'id', $context['server_ids'], 'spell_id'),
-                $this->selectIdsIn($pdo, 'featherpanel_subdomain_manager_subdomains', 'server_id', $context['server_ids'], 'spell_id')
+                $this->selectIdsIn($pdo, 'aegisone_servers', 'id', $context['server_ids'], 'spell_id'),
+                $this->selectIdsIn($pdo, 'aegisone_subdomain_manager_subdomains', 'server_id', $context['server_ids'], 'spell_id')
             ));
         }
 
@@ -282,7 +282,7 @@ class UserDataExportService
     {
         $tables = [];
         foreach ($this->getTables($pdo) as $table) {
-            if (!str_starts_with($table, 'featherpanel_')) {
+            if (!str_starts_with($table, 'aegisone_')) {
                 continue;
             }
 
@@ -304,10 +304,10 @@ class UserDataExportService
 
     private function fetchRowsForContext(\PDO $pdo, string $table, array $columns, array $context): array
     {
-        if ($table === 'featherpanel_ticket_attachments') {
+        if ($table === 'aegisone_ticket_attachments') {
             return $this->fetchTicketAttachments($pdo, $context, false);
         }
-        if ($table === 'featherpanel_user_data_exports') {
+        if ($table === 'aegisone_user_data_exports') {
             return [];
         }
 
@@ -315,7 +315,7 @@ class UserDataExportService
         $params = [];
 
         $this->addEqualsFilter($clauses, $params, $columns, 'user_uuid', $context['user_uuid']);
-        $this->addEqualsFilter($clauses, $params, $columns, 'uuid', $context['user_uuid'], $table === 'featherpanel_users');
+        $this->addEqualsFilter($clauses, $params, $columns, 'uuid', $context['user_uuid'], $table === 'aegisone_users');
         $this->addEqualsFilter($clauses, $params, $columns, 'user_id', $context['user_id']);
         $this->addEqualsFilter($clauses, $params, $columns, 'owner_id', $context['user_id']);
         $this->addEqualsFilter($clauses, $params, $columns, 'created_by', $context['user_id']);
@@ -332,13 +332,13 @@ class UserDataExportService
         $this->addInFilter($clauses, $params, $columns, 'webspace_id', $context['webspace_ids'] ?? []);
         $this->addInFilter($clauses, $params, $columns, 'conversation_id', $context['conversation_ids']);
         $this->addInFilter($clauses, $params, $columns, 'schedule_id', $context['schedule_ids']);
-        $this->addExactIdFilter($clauses, $params, $table, $columns, 'featherpanel_servers', $context['server_ids']);
-        $this->addExactIdFilter($clauses, $params, $table, $columns, 'featherpanel_vm_instances', $context['vm_instance_ids']);
-        $this->addExactIdFilter($clauses, $params, $table, $columns, 'featherpanel_webspaces', $context['webspace_ids'] ?? []);
-        $this->addExactIdFilter($clauses, $params, $table, $columns, 'featherpanel_databases', $context['database_host_ids']);
-        $this->addExactIdFilter($clauses, $params, $table, $columns, 'featherpanel_subdomain_manager_domains', $context['domain_ids']);
-        $this->addExactIdFilter($clauses, $params, $table, $columns, 'featherpanel_spells', $context['spell_ids']);
-        if ($table === 'featherpanel_subdomain_manager_domain_spells') {
+        $this->addExactIdFilter($clauses, $params, $table, $columns, 'aegisone_servers', $context['server_ids']);
+        $this->addExactIdFilter($clauses, $params, $table, $columns, 'aegisone_vm_instances', $context['vm_instance_ids']);
+        $this->addExactIdFilter($clauses, $params, $table, $columns, 'aegisone_webspaces', $context['webspace_ids'] ?? []);
+        $this->addExactIdFilter($clauses, $params, $table, $columns, 'aegisone_databases', $context['database_host_ids']);
+        $this->addExactIdFilter($clauses, $params, $table, $columns, 'aegisone_subdomain_manager_domains', $context['domain_ids']);
+        $this->addExactIdFilter($clauses, $params, $table, $columns, 'aegisone_spells', $context['spell_ids']);
+        if ($table === 'aegisone_subdomain_manager_domain_spells') {
             $this->addInFilter($clauses, $params, $columns, 'domain_id', $context['domain_ids']);
         }
 
@@ -347,7 +347,7 @@ class UserDataExportService
         }
 
         $sql = 'SELECT * FROM `' . $table . '` WHERE (' . implode(' OR ', $clauses) . ')';
-        if ($table === 'featherpanel_ticket_messages' && in_array('is_internal', $columns, true)) {
+        if ($table === 'aegisone_ticket_messages' && in_array('is_internal', $columns, true)) {
             $sql .= ' AND `is_internal` = 0';
         }
         $sql .= $this->buildOrderByClause($columns) . ' LIMIT 10000';
@@ -359,13 +359,13 @@ class UserDataExportService
 
     private function fetchTicketAttachments(\PDO $pdo, array $context, bool $userDownloadableOnly = false): array
     {
-        if (!$this->tableExists($pdo, 'featherpanel_ticket_attachments')) {
+        if (!$this->tableExists($pdo, 'aegisone_ticket_attachments')) {
             return [];
         }
 
         $clauses = [];
         $params = [];
-        $columns = $this->getColumns($pdo, 'featherpanel_ticket_attachments');
+        $columns = $this->getColumns($pdo, 'aegisone_ticket_attachments');
         $this->addInFilter($clauses, $params, $columns, 'message_id', $context['message_ids']);
         if (in_array('ticket_id', $columns, true) && !empty($context['ticket_ids'])) {
             $placeholders = [];
@@ -385,7 +385,7 @@ class UserDataExportService
             return [];
         }
 
-        $stmt = $pdo->prepare('SELECT * FROM `featherpanel_ticket_attachments` WHERE ' . implode(' OR ', $clauses) . $this->buildOrderByClause($columns) . ' LIMIT 10000');
+        $stmt = $pdo->prepare('SELECT * FROM `aegisone_ticket_attachments` WHERE ' . implode(' OR ', $clauses) . $this->buildOrderByClause($columns) . ' LIMIT 10000');
         $stmt->execute($params);
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
@@ -393,12 +393,12 @@ class UserDataExportService
 
     private function exportAttachments(\PDO $pdo, array $context, string $exportDir): array
     {
-        $attachmentsDir = $exportDir . '/featherpanel/attachments';
+        $attachmentsDir = $exportDir . '/aegisone/attachments';
         $this->prepareDirectory($attachmentsDir);
 
         $attachments = $this->fetchTicketAttachments($pdo, $context, false);
-        $ticketMap = $this->fetchRowsByIds($pdo, 'featherpanel_tickets', $context['ticket_ids']);
-        $messageMap = $this->fetchRowsByIds($pdo, 'featherpanel_ticket_messages', $context['message_ids']);
+        $ticketMap = $this->fetchRowsByIds($pdo, 'aegisone_tickets', $context['ticket_ids']);
+        $messageMap = $this->fetchRowsByIds($pdo, 'aegisone_ticket_messages', $context['message_ids']);
 
         $summary = [
             'total_records' => count($attachments),
@@ -421,7 +421,7 @@ class UserDataExportService
             $sourcePath = \App\Chat\TicketAttachment::sanitizeAndResolveFilePath((string) ($attachment['file_path'] ?? ''));
             $targetName = $this->sanitizePathSegment((string) ($attachment['file_name'] ?? ('attachment-' . ($attachment['id'] ?? uniqid()))));
             $targetPath = $targetFolder . '/' . $targetName;
-            $relativeTarget = 'featherpanel/attachments/tickets/' . $this->sanitizePathSegment((string) $ticketUuid) . '/' . $targetName;
+            $relativeTarget = 'aegisone/attachments/tickets/' . $this->sanitizePathSegment((string) $ticketUuid) . '/' . $targetName;
 
             $entry = [
                 'attachment' => $this->sanitizeRows([$attachment])[0],
@@ -456,7 +456,7 @@ class UserDataExportService
 
     private function exportServers(\PDO $pdo, array $context, string $exportDir, string $exportUuid): array
     {
-        $serversDir = $exportDir . '/featherpanel/servers';
+        $serversDir = $exportDir . '/aegisone/servers';
         $this->prepareDirectory($serversDir);
 
         $summary = [
@@ -468,7 +468,7 @@ class UserDataExportService
         ];
 
         foreach ($context['server_ids'] as $serverId) {
-            $server = $this->fetchRowById($pdo, 'featherpanel_servers', (int) $serverId);
+            $server = $this->fetchRowById($pdo, 'aegisone_servers', (int) $serverId);
             if ($server === null) {
                 $summary['skipped'][] = ['server_id' => (int) $serverId, 'reason' => 'Server row not found'];
                 continue;
@@ -480,7 +480,7 @@ class UserDataExportService
 
             $this->writeJson($serverDir . '/server.json', ['server' => $this->sanitizeRows([$server])[0]]);
             $this->writeJson($serverDir . '/existing_backups.json', [
-                'backups' => $this->sanitizeRows($this->fetchRowsByColumn($pdo, 'featherpanel_server_backups', 'server_id', (int) $server['id'])),
+                'backups' => $this->sanitizeRows($this->fetchRowsByColumn($pdo, 'aegisone_server_backups', 'server_id', (int) $server['id'])),
             ]);
             $fileExport = $this->exportServerFilesFromBackup($server, $serverDir, $exportUuid);
             $summary['file_exports'][] = $fileExport;
@@ -624,14 +624,14 @@ class UserDataExportService
 
     private function fetchServerDatabasesWithDetails(\PDO $pdo, int $serverId): array
     {
-        if (!$this->tableExists($pdo, 'featherpanel_server_databases') || !$this->tableExists($pdo, 'featherpanel_databases')) {
+        if (!$this->tableExists($pdo, 'aegisone_server_databases') || !$this->tableExists($pdo, 'aegisone_databases')) {
             return [];
         }
 
         $stmt = $pdo->prepare(
             'SELECT server_databases.*, COALESCE(server_databases.nest_engine, database_hosts.database_type) AS database_type, COALESCE(server_databases.nest_host, database_hosts.database_host) AS database_host, COALESCE(server_databases.nest_port, database_hosts.database_port) AS database_port
-             FROM `featherpanel_server_databases` server_databases
-             INNER JOIN `featherpanel_databases` database_hosts ON database_hosts.id = server_databases.database_host_id
+             FROM `aegisone_server_databases` server_databases
+             INNER JOIN `aegisone_databases` database_hosts ON database_hosts.id = server_databases.database_host_id
              WHERE server_databases.server_id = :server_id
              ORDER BY server_databases.id ASC'
         );
@@ -678,7 +678,7 @@ class UserDataExportService
         };
 
         try {
-            $write('-- FeatherPanel SQL Dump');
+            $write('-- AegisOne SQL Dump');
             $write('-- Database: ' . $dbName);
             $write('-- Generated: ' . gmdate('Y-m-d H:i:s') . ' UTC');
             $write('-- Host: ' . $host . ':' . $port);
@@ -839,7 +839,7 @@ class UserDataExportService
             throw new \RuntimeException('Node not found for backup download');
         }
 
-        $owner = $this->fetchRowById(Database::getPdoConnection(), 'featherpanel_users', (int) $server['owner_id']);
+        $owner = $this->fetchRowById(Database::getPdoConnection(), 'aegisone_users', (int) $server['owner_id']);
         $ownerUuid = (string) ($owner['uuid'] ?? '');
         if ($ownerUuid === '') {
             throw new \RuntimeException('Server owner not found for backup download token');
@@ -1164,7 +1164,7 @@ class UserDataExportService
 
     private function selectVisibleTicketMessageIds(\PDO $pdo, array $ticketIds): array
     {
-        if (!$this->tableExists($pdo, 'featherpanel_ticket_messages') || empty($ticketIds)) {
+        if (!$this->tableExists($pdo, 'aegisone_ticket_messages') || empty($ticketIds)) {
             return [];
         }
 
@@ -1177,7 +1177,7 @@ class UserDataExportService
         }
 
         $stmt = $pdo->prepare(
-            'SELECT `id` FROM `featherpanel_ticket_messages`
+            'SELECT `id` FROM `aegisone_ticket_messages`
              WHERE `ticket_id` IN (' . implode(', ', $placeholders) . ')
                AND `is_internal` = 0'
         );

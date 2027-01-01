@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -87,7 +87,7 @@ export function HeadlessSelect({
                             onChange={(event) => setQuery(event.target.value)}
                             placeholder={searchPlaceholder}
                             aria-label={searchPlaceholder}
-                            className='fp-surface-inset placeholder:text-muted-foreground/70 focus-visible:border-primary focus-visible:outline-primary h-10 w-full rounded-lg border px-3 text-sm transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-1'
+                            className='aegisone-surface-inset placeholder:text-muted-foreground/70 focus-visible:border-primary focus-visible:outline-primary h-10 w-full rounded-lg border px-3 text-sm transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-1'
                         />
                     </div>
                 )}
@@ -129,7 +129,7 @@ export function HeadlessSelect({
                     transition
                     style={{ maxHeight: 'min(12rem, calc(100vh - 14rem))' }}
                     className={clsx(
-                        'fp-menu-surface custom-scrollbar z-50 w-[var(--button-width)] overflow-auto overscroll-contain rounded-lg border p-1 text-base [--anchor-gap:4px] focus:outline-none sm:text-sm',
+                        'aegisone-menu-surface custom-scrollbar z-50 w-[var(--button-width)] overflow-auto overscroll-contain rounded-lg border p-1 text-base [--anchor-gap:4px] focus:outline-none sm:text-sm',
                         'transition duration-200 ease-out data-closed:scale-95 data-closed:opacity-0',
                         anchorPosition === 'top' ? 'origin-bottom' : 'origin-top',
                     )}

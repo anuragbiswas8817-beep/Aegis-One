@@ -2,10 +2,10 @@ using System.Text;
 using System.Web;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
-using FeatherCli.Core.Api.Models;
-using FeatherCli.Core.Configuration;
+using AegisOneCli.Core.Api.Models;
+using AegisOneCli.Core.Configuration;
 
-namespace FeatherCli.Core.Api.Services;
+namespace AegisOneCli.Core.Api.Services;
 
 public class OAuth2Service
 {

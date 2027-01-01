@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,18 +19,18 @@ import { AdminPageTips } from '@/components/admin/AdminPageTips';
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import axios from 'axios';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Switch } from '@/components/ui/switch';
 import { RefreshCw, Save, RotateCcw, Activity } from 'lucide-react';
 import { toast } from 'sonner';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 
 interface RateLimitConfig {
     _enabled?: boolean;
@@ -275,7 +275,7 @@ export default function RateLimitsPage() {
                         <Button
                             onClick={handleSaveAll}
                             disabled={saving || changedRoutes.size === 0}
-                            data-fp-save-shortcut
+                            data-aegisone-save-shortcut
                         >
                             {saving ? (
                                 <RefreshCw className='mr-2 h-4 w-4 animate-spin' />
@@ -329,7 +329,7 @@ export default function RateLimitsPage() {
                 <div className='overflow-x-auto'>
                     <table className='w-full'>
                         <thead>
-                            <tr className='border-b border-[var(--fp-surface-border)] text-left'>
+                            <tr className='border-b border-[var(--aegisone-surface-border)] text-left'>
                                 <th className='text-muted-foreground p-4 font-medium'>
                                     {t('admin.rate_limits.routes.table.route')}
                                 </th>
@@ -367,7 +367,7 @@ export default function RateLimitsPage() {
                                 Object.entries(rateLimits).map(([route, config]) => (
                                     <tr
                                         key={route}
-                                        className='hover:bg-foreground/[0.04] border-b border-[var(--fp-surface-border)] transition-colors last:border-0'
+                                        className='hover:bg-foreground/[0.04] border-b border-[var(--aegisone-surface-border)] transition-colors last:border-0'
                                     >
                                         <td className='p-4 font-medium'>{route}</td>
                                         <td className='p-4'>

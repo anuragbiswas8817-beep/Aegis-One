@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -43,8 +43,8 @@ class BasicProvider implements ProviderInterface
 
         if (strpos($lowerMessage, 'hello') !== false || strpos($lowerMessage, 'hi') !== false) {
             $hello = $isDemo
-                ? "Hello! I'm Feather Demo AI - a basic chatbot with no external API key. Explore the panel, but remember this demo wipes and some actions are limited."
-                : "Hello! I'm your AI assistant for FeatherPanel. How can I help you today?";
+                ? "Hello! I'm AegisOne Demo AI - a basic chatbot with no external API key. Explore the panel, but remember this demo wipes and some actions are limited."
+                : "Hello! I'm your AI assistant for AegisOne. How can I help you today?";
 
             return $this->response($message, $hello);
         }
@@ -52,12 +52,12 @@ class BasicProvider implements ProviderInterface
         if (strpos($lowerMessage, 'demo') !== false || strpos($lowerMessage, 'wipe') !== false) {
             return $this->response(
                 $message,
-                "You're on the public FeatherPanel demo. It wipes on a schedule. Cloud linking, SMTP, secrets, plugin installs, developer console, and DB snapshots are disabled. Features like trash bin, status page, tickets, and this chatbot are enabled for showcase only - not production configs."
+                "You're on the public AegisOne demo. It wipes on a schedule. Cloud linking, SMTP, secrets, plugin installs, developer console, and DB snapshots are disabled. Features like trash bin, status page, tickets, and this chatbot are enabled for showcase only - not production configs."
             );
         }
 
         if (strpos($lowerMessage, 'help') !== false) {
-            return $this->response($message, "I can help you with various FeatherPanel tasks:\n\n" .
+            return $this->response($message, "I can help you with various AegisOne tasks:\n\n" .
                 "• Server management\n" .
                 "• Configuration questions\n" .
                 "• General panel information\n" .
@@ -92,7 +92,7 @@ class BasicProvider implements ProviderInterface
     {
         return [
             'response' => $output,
-            'model' => 'FeatherPanel AI',
+            'model' => 'AegisOne AI',
             'usage' => TokenUsage::estimate($input, $output),
         ];
     }

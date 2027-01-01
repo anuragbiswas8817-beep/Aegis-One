@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,7 +31,7 @@ final class BackupAdapterResolver
 
     public const ADAPTER_S3 = 's3';
 
-    /** FeatherWings streaming upload to a session URL (Google Drive, Dropbox, OneDrive, panel relay). */
+    /** AegisOneWings streaming upload to a session URL (Google Drive, Dropbox, OneDrive, panel relay). */
     public const ADAPTER_RESUMABLE = 'resumable';
 
     /** Calagopus kebab-case name for PBS. */
@@ -111,7 +111,7 @@ final class BackupAdapterResolver
     /**
      * Map a panel-stored adapter name to the string expected by the daemon API.
      *
-     * FeatherWings uses `pbs`; Calagopus wings-rs uses `proxmox-backup-server`.
+     * AegisOneWings uses `pbs`; Calagopus wings-rs uses `proxmox-backup-server`.
      */
     public static function toDaemonAdapter(string $adapter, Wings $wings): string
     {
@@ -168,7 +168,7 @@ final class BackupAdapterResolver
                 // Fall through - do not advertise every Calagopus driver as available.
             }
 
-            // Calagopus has no FeatherWings-style /api/system/backups; default to local wings only.
+            // Calagopus has no AegisOneWings-style /api/system/backups; default to local wings only.
             return [self::ADAPTER_WINGS];
         }
 
@@ -189,7 +189,7 @@ final class BackupAdapterResolver
     }
 
     /**
-     * Normalize a stored disk/adapter value from featherpanel_server_backups.disk.
+     * Normalize a stored disk/adapter value from aegisone_server_backups.disk.
      */
     public static function normalizeStored(mixed $disk): string
     {

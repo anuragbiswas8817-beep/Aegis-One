@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Monitor, Moon, Smartphone, Sun, Tablet } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Select } from '@/components/ui/select-native';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useTranslation } from '@/contexts/TranslationContext';
@@ -57,7 +57,7 @@ export function LivePreview({ html, loading, spec, surface, onSurfaceChange, onN
             if (!doc) return;
             doc.documentElement.classList.toggle('dark', theme === 'dark');
             doc.documentElement.classList.toggle('light', theme === 'light');
-            doc.documentElement.setAttribute('data-fp-theme', theme);
+            doc.documentElement.setAttribute('data-aegisone-theme', theme);
             doc.documentElement.setAttribute('data-fos-theme', theme);
             if (win) win.__FPB_THEME__ = theme;
         };
@@ -171,7 +171,7 @@ export function LivePreview({ html, loading, spec, surface, onSurfaceChange, onN
             </div>
             <div
                 {...themeProps}
-                className={cn('fp-surface flex justify-center rounded-lg border p-4', themeProps.className)}
+                className={cn('aegisone-surface flex justify-center rounded-lg border p-4', themeProps.className)}
                 data-testid='plugin-builder-preview-theme'
             >
                 {loading && engine === 'html' ? (

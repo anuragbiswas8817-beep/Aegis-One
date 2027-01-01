@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ use App\Helpers\WebSpaceGateway;
 use App\Chat\WebSpaceMailingList;
 use App\Chat\WebSpaceMailForwarder;
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\WebSpacePluginEvents;
 use App\Helpers\RemoteMailProvisioner;
 use App\Helpers\WebSpaceActivityLogger;
@@ -116,7 +116,7 @@ class WebSpaceMailboxController
             if ($primary && strtolower(trim((string) ($primary['provision_mode'] ?? ''))) === 'node') {
                 $webNode = \App\Chat\WebNode::getWebNodeById((int) ($space['web_node_id'] ?? 0));
                 if ($webNode) {
-                    $hints = FeatherQuilldClient::getMailDnsHints($webNode, $domain);
+                    $hints = AegisOneQuilldClient::getMailDnsHints($webNode, $domain);
                     if ($hints['ok'] && is_array($hints['body'])) {
                         $dkimReady = !empty($hints['body']['dkim_ready']);
                         $dkimSelector = trim((string) ($hints['body']['dkim_selector'] ?? $dkimSelector));
@@ -247,7 +247,7 @@ class WebSpaceMailboxController
             $publicIp = $ips[0] ?? null;
         }
         if ($webNode && $domains !== []) {
-            $daemon = FeatherQuilldClient::getMailDeliverability($webNode, (string) $domains[0], $publicIp);
+            $daemon = AegisOneQuilldClient::getMailDeliverability($webNode, (string) $domains[0], $publicIp);
             if ($daemon['ok'] && is_array($daemon['body'])) {
                 $daemonPayload = $daemon['body'];
             }
@@ -257,7 +257,7 @@ class WebSpaceMailboxController
         foreach ($domains as $domain) {
             $domainDaemon = $daemonPayload;
             if ($webNode && $domain !== ($domains[0] ?? '')) {
-                $daemon = FeatherQuilldClient::getMailDeliverability($webNode, (string) $domain, $publicIp ?? null);
+                $daemon = AegisOneQuilldClient::getMailDeliverability($webNode, (string) $domain, $publicIp ?? null);
                 if ($daemon['ok'] && is_array($daemon['body'])) {
                     $domainDaemon = $daemon['body'];
                 }
@@ -780,7 +780,7 @@ class WebSpaceMailboxController
         }
 
         $app = \App\App::getInstance(true);
-        $appUrl = $app->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems');
+        $appUrl = $app->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
         if (!preg_match('/^https?:\/\//', $appUrl)) {
             $appUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http')
                 . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost');

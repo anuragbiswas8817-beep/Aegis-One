@@ -6,10 +6,10 @@ import (
 
 	"emperror.dev/errors"
 
-	"github.com/mythicalltd/featherwings/internal/database"
-	"github.com/mythicalltd/featherwings/internal/models"
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/database"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/models"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 type activityCron struct {

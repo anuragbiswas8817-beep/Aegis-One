@@ -1,30 +1,30 @@
 using System.Reflection;
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 /// <summary>
 /// Host pieces the panel relies on outside its containers: the Docker updater the panel calls on
-/// 127.0.0.1:9418 (setup_host_docker_updater) and the global `featherpanel` command
-/// (install_featherpanel_command). The scripts are embedded byte-for-byte from install.bash.
+/// 127.0.0.1:9418 (setup_host_docker_updater) and the global `aegisone` command
+/// (install_aegisone_command). The scripts are embedded byte-for-byte from install.bash.
 /// </summary>
 public static class HostIntegrationService
 {
-    public const string UpdaterDir = "/etc/featherpanel";
+    public const string UpdaterDir = "/etc/aegisone";
     public const string RunnerScript = UpdaterDir + "/docker-updater-run.sh";
     public const string HandlerScript = UpdaterDir + "/docker-updater-handler.sh";
-    public const string UpdaterUnit = "featherpanel-docker-updater";
+    public const string UpdaterUnit = "aegisone-docker-updater";
     public const string UpdaterServiceFile = "/etc/systemd/system/" + UpdaterUnit + ".service";
     public const int UpdaterPort = 9418;
-    public const string PanelCommand = "/usr/local/bin/featherpanel";
+    public const string PanelCommand = "/usr/local/bin/aegisone";
 
     private const UnixFileMode Owner = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute;
     private const UnixFileMode Everyone = Owner | UnixFileMode.GroupRead | UnixFileMode.GroupExecute | UnixFileMode.OtherRead | UnixFileMode.OtherExecute;
 
     public static string Asset(string name)
     {
-        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream($"FeatherCli.Installer.Assets.{name}")
+        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream($"AegisOneCli.Installer.Assets.{name}")
                            ?? throw new InvalidOperationException($"Embedded asset {name} is missing from this build.");
         using var reader = new StreamReader(stream);
         return reader.ReadToEnd();
@@ -32,16 +32,16 @@ public static class HostIntegrationService
 
     public static bool UpdaterInstalled => File.Exists(UpdaterServiceFile);
 
-    /// <summary>True when the unit runs feathercli's updater rather than install.bash's socat handler.</summary>
+    /// <summary>True when the unit runs aegisonecli's updater rather than install.bash's socat handler.</summary>
     public static bool UpdaterIsNative => File.Exists(UpdaterServiceFile) && File.ReadAllText(UpdaterServiceFile).Contains("install updater serve");
 
-    /// <summary>Path systemd units should call; `dotnet FeatherCli.dll` during development falls back to the installed binary.</summary>
-    public static string FeatherCliPath() =>
+    /// <summary>Path systemd units should call; `dotnet AegisOneCli.dll` during development falls back to the installed binary.</summary>
+    public static string AegisOneCliPath() =>
         Environment.ProcessPath is { } p && !Path.GetFileNameWithoutExtension(p).Equals("dotnet", StringComparison.OrdinalIgnoreCase)
-            ? p : "/usr/local/bin/feathercli";
+            ? p : "/usr/local/bin/aegisonecli";
 
     /// <summary>
-    /// Installs the updater as `feathercli install updater serve`: bound to Docker's host gateway,
+    /// Installs the updater as `aegisonecli install updater serve`: bound to Docker's host gateway,
     /// panel networks only, async jobs with progress. Same unit name and port as install.bash's
     /// version, so panels keep working without a config change.
     /// </summary>
@@ -58,14 +58,14 @@ public static class HostIntegrationService
 
         await File.WriteAllTextAsync(UpdaterServiceFile, $"""
             [Unit]
-            Description=FeatherPanel host updater (feathercli)
+            Description=AegisOne host updater (aegisonecli)
             After=network-online.target docker.service
             Requires=docker.service
 
             [Service]
             Type=simple
-            ExecStart={FeatherCliPath()} install updater serve
-            Environment=FEATHERCLI_NO_ANIMATION=1
+            ExecStart={AegisOneCliPath()} install updater serve
+            Environment=AEGISONECLI_NO_ANIMATION=1
             Restart=always
             RestartSec=3
             # Updates run in their own transient units (systemd-run); stopping this service never interrupts them.
@@ -95,8 +95,8 @@ public static class HostIntegrationService
 
     public static void InstallPanelCommand(Action<string> log)
     {
-        File.WriteAllText(PanelCommand, Asset("featherpanel.sh"));
+        File.WriteAllText(PanelCommand, Asset("aegisone.sh"));
         Unix.Chmod(PanelCommand, Everyone);
-        log($"Installed {PanelCommand} (try: featherpanel help)");
+        log($"Installed {PanelCommand} (try: aegisone help)");
     }
 }

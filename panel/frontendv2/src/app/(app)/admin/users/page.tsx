@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -25,14 +25,14 @@ import { useDateFormatOptions } from '@/contexts/PreferencesContext';
 import axios from 'axios';
 import { usePersistedListFilters } from '@/hooks/usePersistedListFilters';
 import { Users as UsersIcon, Pencil, Trash2, UserPlus, CheckCircle2 } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { DataTable, RowActionsMenu, StatusDot, TableIdentity } from '@/components/featherui/DataTable';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { DataTable, RowActionsMenu, StatusDot, TableIdentity } from '@/components/aegisoneui/DataTable';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { Select } from '@/components/ui/select-native';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
@@ -97,7 +97,7 @@ interface AvailableRole {
     color: string;
 }
 
-const USERS_LIST_FILTERS_KEY = 'featherpanel_admin_users_filters_v2';
+const USERS_LIST_FILTERS_KEY = 'aegisone_admin_users_filters_v2';
 
 const USERS_LIST_FILTERS_DEFAULTS = {
     searchQuery: '',
@@ -249,9 +249,9 @@ function UserAuthBadges({ user }: { user: ApiUser }) {
               : t('admin.users.badges.local');
     return (
         <div className='flex flex-wrap items-center gap-1.5'>
-            <span className={cn(PILL, 'text-muted-foreground border-[var(--fp-surface-border)]')}>{source}</span>
+            <span className={cn(PILL, 'text-muted-foreground border-[var(--aegisone-surface-border)]')}>{source}</span>
             {user.two_fa_enabled === 'true' ? (
-                <span className={cn(PILL, 'text-muted-foreground border-[var(--fp-surface-border)]')}>
+                <span className={cn(PILL, 'text-muted-foreground border-[var(--aegisone-surface-border)]')}>
                     {t('admin.users.badges.2fa')}
                 </span>
             ) : null}

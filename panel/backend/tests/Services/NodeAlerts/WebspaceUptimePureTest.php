@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@
 namespace App\Tests\Services\NodeAlerts;
 
 use PHPUnit\Framework\TestCase;
-use App\Helpers\FeatherQuilldProbe;
+use App\Helpers\AegisOneQuilldProbe;
 use App\Services\NodeAlerts\WebspaceUptimeService;
 
 class WebspaceUptimePureTest extends TestCase
@@ -43,12 +43,12 @@ class WebspaceUptimePureTest extends TestCase
 
     public function testDaemonResponses(): void
     {
-        $this->assertTrue(FeatherQuilldProbe::parseWebspaceHealth(200, '[]')['online']);
-        $old = FeatherQuilldProbe::parseWebspaceHealth(404, '');
+        $this->assertTrue(AegisOneQuilldProbe::parseWebspaceHealth(200, '[]')['online']);
+        $old = AegisOneQuilldProbe::parseWebspaceHealth(404, '');
         $this->assertTrue($old['online']);
         $this->assertFalse($old['supported']);
         foreach ([[401, ''], [500, ''], [200, '<html>'], [200, '{"error":"x"}']] as [$status, $body]) {
-            $this->assertFalse(FeatherQuilldProbe::parseWebspaceHealth($status, $body)['online']);
+            $this->assertFalse(AegisOneQuilldProbe::parseWebspaceHealth($status, $body)['online']);
         }
     }
 }

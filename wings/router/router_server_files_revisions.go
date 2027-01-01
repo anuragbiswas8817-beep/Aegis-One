@@ -6,8 +6,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/featherwings/router/middleware"
-	"github.com/mythicalltd/featherwings/server/diff"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/middleware"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/diff"
 )
 
 // getServerFileRevisions lists the stored revisions for a file.

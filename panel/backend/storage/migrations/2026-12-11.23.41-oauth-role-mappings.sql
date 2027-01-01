@@ -2,7 +2,7 @@
 -- (dot paths and array claims supported) equals claim_value; the highest priority enabled rule wins.
 -- Users that log in without a matching rule keep their current role, so nothing changes until an
 -- admin adds a rule. Safe to re-run.
-CREATE TABLE IF NOT EXISTS `featherpanel_oauth_role_mappings` (
+CREATE TABLE IF NOT EXISTS `aegisone_oauth_role_mappings` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`provider` VARCHAR(191) NOT NULL DEFAULT '*' COMMENT '* = any provider, oidc:<uuid>, google or github',
 	`claim_key` VARCHAR(191) NOT NULL,
@@ -16,5 +16,5 @@ CREATE TABLE IF NOT EXISTS `featherpanel_oauth_role_mappings` (
 	PRIMARY KEY (`id`),
 	KEY `oauth_role_mappings_provider_index` (`provider`, `enabled`, `priority`),
 	KEY `oauth_role_mappings_role_id_index` (`role_id`),
-	CONSTRAINT `oauth_role_mappings_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `featherpanel_roles` (`id`) ON DELETE CASCADE
+	CONSTRAINT `oauth_role_mappings_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `aegisone_roles` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

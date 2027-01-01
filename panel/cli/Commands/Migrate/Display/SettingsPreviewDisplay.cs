@@ -1,7 +1,7 @@
-using FeatherCli.Commands.Migrate.Models;
+using AegisOneCli.Commands.Migrate.Models;
 using Spectre.Console;
 
-namespace FeatherCli.Commands.Migrate.Display;
+namespace AegisOneCli.Commands.Migrate.Display;
 
 public class SettingsPreviewDisplay
 {

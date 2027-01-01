@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import * as React from 'react';
 import axios, { AxiosError } from 'axios';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
@@ -26,8 +26,8 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { LifecycleStepForm } from '../../LifecycleStepForm';
 import {

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Lock, MessageSquare, Paperclip, Send, Upload, X } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { formatBytes } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -78,7 +78,7 @@ export function TicketComposer({
                 e.preventDefault();
                 submit();
             }}
-            data-fp-save-shortcut
+            data-aegisone-save-shortcut
             onDragOver={(e) => {
                 if (!e.dataTransfer.types.includes('Files')) return;
                 e.preventDefault();
@@ -94,7 +94,7 @@ export function TicketComposer({
                 if (e.dataTransfer.files?.length) onAddFiles(Array.from(e.dataTransfer.files));
             }}
             className={cn(
-                'fp-surface-field relative rounded-xl border transition-colors focus-within:ring-2',
+                'aegisone-surface-field relative rounded-xl border transition-colors focus-within:ring-2',
                 internal
                     ? 'border-amber-500/45 bg-amber-500/[0.04] focus-within:ring-amber-500/20'
                     : 'focus-within:border-primary/50 focus-within:ring-primary/15',

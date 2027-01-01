@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -100,7 +100,7 @@ class BackupStorageService
             $destination = UserStorageDestination::getById($destinationId);
             if ($destination !== null && ProviderRegistry::has((string) $destination['provider'])) {
                 if (!self::nodeSupportsResumable($wings)) {
-                    throw new StorageException('This node runs a FeatherWings version without resumable backup uploads, so it cannot send backups to ' . ProviderRegistry::get((string) $destination['provider'])->label() . '. Ask an administrator to update Wings.', 'NODE_RESUMABLE_UNSUPPORTED', 422);
+                    throw new StorageException('This node runs a AegisOneWings version without resumable backup uploads, so it cannot send backups to ' . ProviderRegistry::get((string) $destination['provider'])->label() . '. Ask an administrator to update Wings.', 'NODE_RESUMABLE_UNSUPPORTED', 422);
                 }
 
                 return BackupAdapterResolver::ADAPTER_RESUMABLE;
@@ -195,7 +195,7 @@ class BackupStorageService
             }
             $ref = $provider->completeUpload($destination, $server, $backup, (int) ($body['size'] ?? -1), strtolower((string) ($body['checksum'] ?? '')));
             if ($provider instanceof DropboxProvider) {
-                // FeatherWings with the Dropbox content_hash change reports it; older Wings only allow the size check.
+                // AegisOneWings with the Dropbox content_hash change reports it; older Wings only allow the size check.
                 $provider->verifyContentHash($destination, $server, $backup, strtolower(trim((string) ($body['content_hash'] ?? ''))));
             }
             Backup::updateBackup((int) $backup['id'], ['remote_ref' => $ref]);

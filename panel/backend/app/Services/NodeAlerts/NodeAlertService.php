@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -124,7 +124,7 @@ class NodeAlertService
             $stats['notified'] += $r['notified'];
         }
 
-        $pdo->exec('DELETE FROM featherpanel_node_alerts WHERE status = \'resolved\' AND created_at < (NOW() - INTERVAL ' . self::HISTORY_RETENTION_DAYS . ' DAY)');
+        $pdo->exec('DELETE FROM aegisone_node_alerts WHERE status = \'resolved\' AND created_at < (NOW() - INTERVAL ' . self::HISTORY_RETENTION_DAYS . ' DAY)');
 
         return $stats;
     }
@@ -138,7 +138,7 @@ class NodeAlertService
     {
         $result = ['inbox' => 'skipped', 'email' => 'skipped', 'webhook' => 'skipped'];
         $config = App::getInstance(true)->getConfig();
-        $appName = (string) $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
+        $appName = (string) $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
         $webNodeId = (int) ($alert['web_node_id'] ?? 0);
         [$link, $permission] = match ($alert['type']) {
             self::TYPE_WEBSPACE_DOWN => ['/admin/webspaces/uptime', Permissions::ADMIN_WEBSPACES_VIEW],
@@ -206,7 +206,7 @@ class NodeAlertService
     {
         $policy = NodeAlertPolicy::get();
         $pdo = Database::getPdoConnection();
-        $pdo->prepare('INSERT INTO featherpanel_node_alerts (node_id, type, fingerprint, severity, status, message, details, last_notified_at, resolved_at) VALUES (NULL, :t, :f, \'info\', \'resolved\', :m, \'{}\', NOW(), NOW())')
+        $pdo->prepare('INSERT INTO aegisone_node_alerts (node_id, type, fingerprint, severity, status, message, details, last_notified_at, resolved_at) VALUES (NULL, :t, :f, \'info\', \'resolved\', :m, \'{}\', NOW(), NOW())')
             ->execute(['t' => self::TYPE_TEST, 'f' => 'test:' . bin2hex(random_bytes(6)), 'm' => 'This is a test node alert']);
         $id = (int) $pdo->lastInsertId();
 
@@ -237,12 +237,12 @@ class NodeAlertService
     public function raise(?int $nodeId, string $type, string $fingerprint, string $severity, string $message, array $details, array $policy, int $occurrences = 1, ?int $webNodeId = null): array
     {
         $pdo = Database::getPdoConnection();
-        $stmt = $pdo->prepare('SELECT * FROM featherpanel_node_alerts WHERE fingerprint = :f AND status = \'open\' ORDER BY id DESC LIMIT 1');
+        $stmt = $pdo->prepare('SELECT * FROM aegisone_node_alerts WHERE fingerprint = :f AND status = \'open\' ORDER BY id DESC LIMIT 1');
         $stmt->execute(['f' => $fingerprint]);
         $open = $stmt->fetch(\PDO::FETCH_ASSOC);
         $json = (string) json_encode($details, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         if ($open === false) {
-            $pdo->prepare('INSERT INTO featherpanel_node_alerts (node_id, web_node_id, type, fingerprint, severity, status, message, details, occurrences, last_notified_at) VALUES (:n, :w, :t, :f, :s, \'open\', :m, :d, :o, NOW())')
+            $pdo->prepare('INSERT INTO aegisone_node_alerts (node_id, web_node_id, type, fingerprint, severity, status, message, details, occurrences, last_notified_at) VALUES (:n, :w, :t, :f, :s, \'open\', :m, :d, :o, NOW())')
                 ->execute(['n' => $nodeId, 'w' => $webNodeId, 't' => $type, 'f' => $fingerprint, 's' => $severity, 'm' => mb_substr($message, 0, 500), 'd' => $json, 'o' => $occurrences]);
             $alert = ['id' => (int) $pdo->lastInsertId(), 'node_id' => $nodeId, 'web_node_id' => $webNodeId, 'fingerprint' => $fingerprint, 'type' => $type, 'severity' => $severity, 'message' => $message, 'details' => $details, 'state' => 'triggered'];
             $this->deliver($alert, $policy);
@@ -250,7 +250,7 @@ class NodeAlertService
             return ['new' => 1, 'notified' => 1];
         }
         $cooldownOver = $open['last_notified_at'] === null || strtotime((string) $open['last_notified_at']) <= time() - $policy['cooldown_minutes'] * 60;
-        $pdo->prepare('UPDATE featherpanel_node_alerts SET message = :m, details = :d, severity = :s, occurrences = occurrences + :o' . ($cooldownOver ? ', last_notified_at = NOW()' : '') . ' WHERE id = :id')
+        $pdo->prepare('UPDATE aegisone_node_alerts SET message = :m, details = :d, severity = :s, occurrences = occurrences + :o' . ($cooldownOver ? ', last_notified_at = NOW()' : '') . ' WHERE id = :id')
             ->execute(['m' => mb_substr($message, 0, 500), 'd' => $json, 's' => $severity, 'o' => $type === self::TYPE_BACKUP_FAILED ? $occurrences : 1, 'id' => (int) $open['id']]);
         if (!$cooldownOver) {
             return ['new' => 0, 'notified' => 0];
@@ -263,13 +263,13 @@ class NodeAlertService
     public function resolve(string $fingerprint, array $policy, ?string $notice): int
     {
         $pdo = Database::getPdoConnection();
-        $stmt = $pdo->prepare('SELECT * FROM featherpanel_node_alerts WHERE fingerprint = :f AND status = \'open\'');
+        $stmt = $pdo->prepare('SELECT * FROM aegisone_node_alerts WHERE fingerprint = :f AND status = \'open\'');
         $stmt->execute(['f' => $fingerprint]);
         $rows = $stmt->fetchAll(\PDO::FETCH_ASSOC);
         if ($rows === []) {
             return 0;
         }
-        $pdo->prepare('UPDATE featherpanel_node_alerts SET status = \'resolved\', resolved_at = NOW() WHERE fingerprint = :f AND status = \'open\'')->execute(['f' => $fingerprint]);
+        $pdo->prepare('UPDATE aegisone_node_alerts SET status = \'resolved\', resolved_at = NOW() WHERE fingerprint = :f AND status = \'open\'')->execute(['f' => $fingerprint]);
         if ($policy['notify_resolved']) {
             $row = $rows[0];
             $this->deliver([
@@ -292,7 +292,7 @@ class NodeAlertService
     private function recordHealth(int $nodeId, bool $online, array $u, ?string $error): array
     {
         $pdo = Database::getPdoConnection();
-        $sql = 'INSERT INTO featherpanel_node_health (node_id, online, consecutive_failures, last_seen_at, last_checked_at, last_error, cpu_percent, memory_used, memory_total, disk_used, disk_total)
+        $sql = 'INSERT INTO aegisone_node_health (node_id, online, consecutive_failures, last_seen_at, last_checked_at, last_error, cpu_percent, memory_used, memory_total, disk_used, disk_total)
             VALUES (:id, :online, :fail, ' . ($online ? 'NOW()' : 'NULL') . ', NOW(), :err, :cpu, :mu, :mt, :du, :dt)
             ON DUPLICATE KEY UPDATE online = VALUES(online),
                 consecutive_failures = ' . ($online ? '0' : 'consecutive_failures + 1') . ',
@@ -311,7 +311,7 @@ class NodeAlertService
             'du' => $online && isset($u['disk_used']) ? (int) $u['disk_used'] : null,
             'dt' => $online && isset($u['disk_total']) ? (int) $u['disk_total'] : null,
         ]);
-        $row = $pdo->prepare('SELECT * FROM featherpanel_node_health WHERE node_id = :id');
+        $row = $pdo->prepare('SELECT * FROM aegisone_node_health WHERE node_id = :id');
         $row->execute(['id' => $nodeId]);
 
         return $row->fetch(\PDO::FETCH_ASSOC) ?: ['consecutive_failures' => 0];
@@ -326,7 +326,7 @@ class NodeAlertService
         $cursor = self::parseBackupCursor($config->getSetting(self::BACKUP_WATERMARK_KEY, null));
         if ($cursor === null) {
             // First run (or the old id-only watermark): start from now so old failures do not alert at once.
-            $last = $pdo->query('SELECT completed_at, id FROM featherpanel_server_backups WHERE completed_at IS NOT NULL ORDER BY completed_at DESC, id DESC LIMIT 1')->fetch(\PDO::FETCH_ASSOC);
+            $last = $pdo->query('SELECT completed_at, id FROM aegisone_server_backups WHERE completed_at IS NOT NULL ORDER BY completed_at DESC, id DESC LIMIT 1')->fetch(\PDO::FETCH_ASSOC);
             $config->setSetting(self::BACKUP_WATERMARK_KEY, self::formatBackupCursor($last ? (string) $last['completed_at'] : '1970-01-01 00:00:01', $last ? (int) $last['id'] : 0));
 
             return $out;
@@ -335,9 +335,9 @@ class NodeAlertService
         // finished after a newer one would otherwise fall behind the watermark and never alert.
         $stmt = $pdo->prepare(
             'SELECT b.id, b.uuid, b.name, b.is_successful, b.completed_at, s.id AS server_id, s.name AS server_name, s.uuidShort, s.node_id, n.name AS node_name
-             FROM featherpanel_server_backups b
-             JOIN featherpanel_servers s ON s.id = b.server_id
-             LEFT JOIN featherpanel_nodes n ON n.id = s.node_id
+             FROM aegisone_server_backups b
+             JOIN aegisone_servers s ON s.id = b.server_id
+             LEFT JOIN aegisone_nodes n ON n.id = s.node_id
              WHERE b.completed_at IS NOT NULL AND (b.completed_at > :t1 OR (b.completed_at = :t2 AND b.id > :id))
              ORDER BY b.completed_at ASC, b.id ASC LIMIT 500'
         );
@@ -400,8 +400,8 @@ class NodeAlertService
         }
         $pdo = Database::getPdoConnection();
         $stmt = $pdo->prepare(
-            "SELECT DISTINCT u.id, u.uuid, u.email, u.username FROM featherpanel_users u
-             JOIN featherpanel_permissions p ON p.role_id = u.role_id
+            "SELECT DISTINCT u.id, u.uuid, u.email, u.username FROM aegisone_users u
+             JOIN aegisone_permissions p ON p.role_id = u.role_id
              WHERE u.deleted = 'false' AND u.banned = 'false' AND p.permission IN ('admin.root', :perm)
              LIMIT 200"
         );

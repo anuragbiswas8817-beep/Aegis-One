@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,8 +16,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { activateOnKey } from '@/lib/a11y';
-import { PageLoading } from '@/components/featherui/PageLoading';
-import { DataTable, RowActionsMenu } from '@/components/featherui/DataTable';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
+import { DataTable, RowActionsMenu } from '@/components/aegisoneui/DataTable';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useRouter, usePathname } from 'next/navigation';
@@ -55,12 +55,12 @@ import { useServerPermissions } from '@/hooks/useServerPermissions';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { cn, copyToClipboard as copyUtil, isEnabledUnlessExplicitlyFalse } from '@/lib/utils';
 
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
 import { ServerPageTips } from '@/components/server/ServerPageTips';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogTitle, DialogDescription, DialogHeader, DialogFooter } from '@/components/ui/dialog';
@@ -68,14 +68,14 @@ import { Dialog, DialogTitle, DialogDescription, DialogHeader, DialogFooter } fr
 import { Database, DatabasesResponse, Server } from '@/types/server';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import { Sensitive } from '@/components/common/Sensitive';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { useQueryDialog } from '@/hooks/useQueryDialog';
 import { DatabaseCreateDialog } from './DatabaseCreateDialog';
 
 /** The table browser supports MySQL-compatible hosts only. */
 function isBrowsableDatabase(db: Database): boolean {
-    if (db.feathernest) {
-        return db.feathernest.browsable && db.feathernest.engine !== 'postgresql';
+    if (db.aegisonenest) {
+        return db.aegisonenest.browsable && db.aegisonenest.engine !== 'postgresql';
     }
     const type = (db.database_type ?? 'mysql').toLowerCase();
     return type === 'mysql' || type === 'mariadb';
@@ -83,8 +83,8 @@ function isBrowsableDatabase(db: Database): boolean {
 
 /** Export, import and the query runner need an SQL database the panel can reach. */
 function isSqlDatabase(db: Database): boolean {
-    if (db.feathernest) {
-        return db.feathernest.browsable;
+    if (db.aegisonenest) {
+        return db.aegisonenest.browsable;
     }
     return true;
 }
@@ -337,7 +337,7 @@ export default function ServerDatabasesPage() {
 
     const openViewDatabase = (db: Database) => {
         setViewingDatabase(db);
-        const remembered = localStorage.getItem('featherpanel-remember-sensitive-info') === 'true';
+        const remembered = localStorage.getItem('aegisone-remember-sensitive-info') === 'true';
 
         if (remembered) {
             setShowPassword(true);
@@ -349,7 +349,7 @@ export default function ServerDatabasesPage() {
 
     const confirmSensitiveWarning = () => {
         if (rememberSensitiveChoice) {
-            localStorage.setItem('featherpanel-remember-sensitive-info', 'true');
+            localStorage.setItem('aegisone-remember-sensitive-info', 'true');
         }
         setShowPassword(rememberSensitiveChoice);
         setSensitiveWarningOpen(false);
@@ -543,7 +543,7 @@ export default function ServerDatabasesPage() {
             />
 
             {limitReached && (
-                <div className='fp-surface-inset rounded-lg border px-3.5 py-3 text-sm'>
+                <div className='aegisone-surface-inset rounded-lg border px-3.5 py-3 text-sm'>
                     <div className='flex items-start gap-3'>
                         <div className='mt-0.5 shrink-0'>
                             <AlertTriangle className='h-4 w-4 text-amber-500' />
@@ -577,7 +577,7 @@ export default function ServerDatabasesPage() {
                 </div>
 
                 {canDelete && databases.length > 0 && (
-                    <div className='fp-surface-solid flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3'>
+                    <div className='aegisone-surface-solid flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3'>
                         <div className='flex items-center gap-3'>
                             <Checkbox
                                 checked={allSelected}
@@ -674,7 +674,7 @@ export default function ServerDatabasesPage() {
                                 header: t('serverDatabases.databaseName'),
                                 cell: (db) => (
                                     <div className='flex min-w-0 items-center gap-3'>
-                                        <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                                        <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                                             <DatabaseIcon className='h-4 w-4' />
                                         </span>
                                         <div className='min-w-0'>
@@ -740,7 +740,7 @@ export default function ServerDatabasesPage() {
                                             icon: Settings2,
                                             onClick: () =>
                                                 router.push(`/server/${uuidShort}/databases/${db.id}/instance`),
-                                            hidden: !canRead || !db.feathernest,
+                                            hidden: !canRead || !db.aegisonenest,
                                         },
                                         {
                                             label: t('serverDatabases.browse'),
@@ -768,7 +768,7 @@ export default function ServerDatabasesPage() {
                                             hidden:
                                                 !canViewPassword ||
                                                 !phpMyAdminInstalled ||
-                                                (!!db.feathernest && !isBrowsableDatabase(db)),
+                                                (!!db.aegisonenest && !isBrowsableDatabase(db)),
                                         },
                                         {
                                             label: t('serverDatabases.exportSql'),
@@ -833,7 +833,7 @@ export default function ServerDatabasesPage() {
                             >
                                 <ChevronLeft className='h-5 w-5' />
                             </Button>
-                            <span className='fp-icon-tile flex h-9 min-w-12 items-center justify-center rounded-lg border px-4 text-sm font-semibold'>
+                            <span className='aegisone-icon-tile flex h-9 min-w-12 items-center justify-center rounded-lg border px-4 text-sm font-semibold'>
                                 {pagination.current_page} / {pagination.last_page}
                             </span>
                             <Button
@@ -858,7 +858,7 @@ export default function ServerDatabasesPage() {
                 <div className='space-y-6 p-2'>
                     <DialogHeader>
                         <div className='flex items-center gap-4'>
-                            <div className='fp-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
+                            <div className='aegisone-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
                                 <Trash2 className='h-5 w-5 text-red-500' />
                             </div>
                             <div className='space-y-0.5'>
@@ -908,7 +908,7 @@ export default function ServerDatabasesPage() {
                     </DialogHeader>
 
                     <div
-                        className='fp-surface fp-surface-interactive group mx-1 flex cursor-pointer items-center gap-4 rounded-lg border p-5'
+                        className='aegisone-surface aegisone-surface-interactive group mx-1 flex cursor-pointer items-center gap-4 rounded-lg border p-5'
                         onClick={() => setRememberSensitiveChoice(!rememberSensitiveChoice)}
                     >
                         <Checkbox
@@ -946,7 +946,7 @@ export default function ServerDatabasesPage() {
                     <div className='space-y-6 p-2'>
                         <DialogHeader>
                             <div className='flex items-center gap-4'>
-                                <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                                <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                                     <DatabaseIcon className='h-4 w-4' />
                                 </div>
                                 <div className='space-y-0.5'>
@@ -957,7 +957,7 @@ export default function ServerDatabasesPage() {
                         </DialogHeader>
 
                         <div className='space-y-6 px-1'>
-                            <div className='fp-surface-inset space-y-4 rounded-lg border p-4'>
+                            <div className='aegisone-surface-inset space-y-4 rounded-lg border p-4'>
                                 <h3 className='text-sm font-semibold'>{t('serverDatabases.connectionDetails')}</h3>
                                 <div className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
                                     {[
@@ -984,7 +984,7 @@ export default function ServerDatabasesPage() {
                                             <div className='group relative'>
                                                 <Input
                                                     readOnly
-                                                    data-fp-sensitive={i < 2 ? '' : undefined}
+                                                    data-aegisone-sensitive={i < 2 ? '' : undefined}
                                                     value={item.value || 'N/A'}
                                                     className='pr-10 font-mono text-sm'
                                                 />
@@ -1003,7 +1003,7 @@ export default function ServerDatabasesPage() {
                                 </div>
                             </div>
 
-                            <div className='fp-surface-inset space-y-4 rounded-lg border p-4'>
+                            <div className='aegisone-surface-inset space-y-4 rounded-lg border p-4'>
                                 <h3 className='text-sm font-semibold'>{t('serverDatabases.loginCredentials')}</h3>
                                 <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
                                     <div className='space-y-2'>
@@ -1013,7 +1013,7 @@ export default function ServerDatabasesPage() {
                                         <div className='group relative'>
                                             <Input
                                                 readOnly
-                                                data-fp-sensitive=''
+                                                data-aegisone-sensitive=''
                                                 value={viewingDatabase.username}
                                                 className='pr-10 font-mono text-sm'
                                             />
@@ -1044,7 +1044,7 @@ export default function ServerDatabasesPage() {
                                             <Input
                                                 readOnly
                                                 type={showPassword ? 'text' : 'password'}
-                                                data-fp-sensitive=''
+                                                data-aegisone-sensitive=''
                                                 value={viewingDatabase.password || ''}
                                                 className='pr-10 font-mono text-sm'
                                             />
@@ -1067,7 +1067,7 @@ export default function ServerDatabasesPage() {
                             <Button
                                 variant='ghost'
                                 onClick={() => {
-                                    localStorage.removeItem('featherpanel-remember-sensitive-info');
+                                    localStorage.removeItem('aegisone-remember-sensitive-info');
                                     toast.success(t('serverDatabases.rememberedChoiceCleared'));
                                 }}
                                 className='text-xs font-semibold opacity-40 transition-opacity hover:opacity-100 sm:mr-auto'
@@ -1139,7 +1139,7 @@ export default function ServerDatabasesPage() {
                 <div className='space-y-6 p-2'>
                     <DialogHeader>
                         <div className='flex items-center gap-4'>
-                            <div className='fp-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
+                            <div className='aegisone-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
                                 <Upload className='h-5 w-5 text-amber-600 dark:text-amber-400' />
                             </div>
                             <div className='space-y-0.5'>
@@ -1225,7 +1225,7 @@ export default function ServerDatabasesPage() {
                                 <div className='bg-border h-px flex-1' />
                             </div>
                             <textarea
-                                className='fp-surface-inset text-foreground placeholder:text-muted-foreground focus:ring-primary min-h-[160px] w-full resize-none rounded-lg border p-3 font-mono text-xs focus:ring-1 focus:outline-none'
+                                className='aegisone-surface-inset text-foreground placeholder:text-muted-foreground focus:ring-primary min-h-[160px] w-full resize-none rounded-lg border p-3 font-mono text-xs focus:ring-1 focus:outline-none'
                                 placeholder='-- Paste your SQL here...'
                                 value={importSql}
                                 onChange={(e) => setImportSql(e.target.value)}
@@ -1233,7 +1233,7 @@ export default function ServerDatabasesPage() {
                             />
                             <button
                                 type='button'
-                                className='border-border/40 fp-surface hover:bg-accent/30 flex w-full items-center gap-3 rounded-lg border p-4 text-left transition-colors'
+                                className='border-border/40 aegisone-surface hover:bg-accent/30 flex w-full items-center gap-3 rounded-lg border p-4 text-left transition-colors'
                                 onClick={() => setImportIgnoreErrors(!importIgnoreErrors)}
                             >
                                 <Checkbox
@@ -1287,7 +1287,7 @@ export default function ServerDatabasesPage() {
                 <div className='space-y-5 p-2'>
                     <DialogHeader>
                         <div className='flex items-center gap-4'>
-                            <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                            <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                                 <Terminal className='h-4 w-4' />
                             </div>
                             <div className='space-y-0.5'>
@@ -1299,7 +1299,7 @@ export default function ServerDatabasesPage() {
 
                     <div className='relative'>
                         <textarea
-                            className='fp-surface-inset text-foreground placeholder:text-muted-foreground focus:ring-primary/50 min-h-[120px] w-full resize-none rounded-lg border p-4 font-mono text-sm focus:ring-1 focus:outline-none'
+                            className='aegisone-surface-inset text-foreground placeholder:text-muted-foreground focus:ring-primary/50 min-h-[120px] w-full resize-none rounded-lg border p-4 font-mono text-sm focus:ring-1 focus:outline-none'
                             placeholder='SELECT * FROM your_table LIMIT 10;'
                             value={queryText}
                             onChange={(e) => setQueryText(e.target.value)}

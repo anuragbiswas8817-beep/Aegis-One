@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 func TestWebsocketOriginAllowed(t *testing.T) {

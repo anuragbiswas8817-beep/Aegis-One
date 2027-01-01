@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 /// <summary>
 /// Reads data from mythicalsystems.org, a Laravel + Inertia app, the way its own frontend does: a GET with

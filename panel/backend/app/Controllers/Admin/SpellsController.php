@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -1148,7 +1148,7 @@ class SpellsController
     #[OA\Get(
         path: '/api/admin/spells/{id}/export',
         summary: 'Export spell to file',
-        description: 'Export a spell to a JSON file with complete metadata, variables, and FeatherPanel-specific information.',
+        description: 'Export a spell to a JSON file with complete metadata, variables, and AegisOne-specific information.',
         tags: ['Admin - Spells'],
         parameters: [
             new OA\Parameter(
@@ -1484,7 +1484,7 @@ class SpellsController
     #[OA\Get(
         path: '/api/admin/spells/online/list',
         summary: 'List online spells',
-        description: 'Retrieve spells from the online FeatherPanel spell registry with search and pagination.',
+        description: 'Retrieve spells from the online AegisOne spell registry with search and pagination.',
         tags: ['Admin - Spells'],
         parameters: [
             new OA\Parameter(
@@ -1551,7 +1551,7 @@ class SpellsController
                     'http' => [
                         'timeout' => 10,
                         'ignore_errors' => true,
-                        'user_agent' => 'FeatherPanel/1.0',
+                        'user_agent' => 'AegisOne/1.0',
                     ],
                 ]);
 
@@ -1643,7 +1643,7 @@ class SpellsController
     #[OA\Post(
         path: '/api/admin/spells/online/install',
         summary: 'Install spell from online registry',
-        description: 'Install a spell from the online FeatherPanel spell registry with comprehensive validation, variable import, and metadata preservation.',
+        description: 'Install a spell from the online AegisOne spell registry with comprehensive validation, variable import, and metadata preservation.',
         tags: ['Admin - Spells'],
         requestBody: new OA\RequestBody(
             required: true,
@@ -1694,8 +1694,8 @@ class SpellsController
             // Prefer Mythic Eggs API download when available
             try {
                 $config = App::getInstance(true)->getConfig();
-                if (($config->getSetting(ConfigInterface::FEATHERCLOUD_EGGS_ENABLED, 'true') ?? 'true') === 'true') {
-                    $client = new \App\Services\FeatherCloud\MythicEggsClient();
+                if (($config->getSetting(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED, 'true') ?? 'true') === 'true') {
+                    $client = new \App\Services\AegisOneCloud\MythicEggsClient();
                     $fileContent = $client->downloadEgg($identifier);
                     $installedFromCloud = true;
                     $match = [
@@ -1715,7 +1715,7 @@ class SpellsController
                     'http' => [
                         'timeout' => 15,
                         'ignore_errors' => true,
-                        'user_agent' => 'FeatherPanel/1.0',
+                        'user_agent' => 'AegisOne/1.0',
                     ],
                 ]);
 
@@ -1766,8 +1766,8 @@ class SpellsController
                 'description' => $jsonData['description'] ?? $match['description'] ?? '',
             ]);
 
-            // Preserve original UUID if it exists in FeatherPanel metadata or legacy raw exports
-            $originalUuid = $jsonData['_featherpanel']['spell_metadata']['uuid'] ?? $jsonData['uuid'] ?? null;
+            // Preserve original UUID if it exists in AegisOne metadata or legacy raw exports
+            $originalUuid = $jsonData['_aegisone']['spell_metadata']['uuid'] ?? $jsonData['uuid'] ?? null;
             if (is_string($originalUuid) && $originalUuid !== '') {
                 $existingSpell = Spell::getSpellByUuid($originalUuid);
                 if (!$existingSpell) {
@@ -1837,7 +1837,7 @@ class SpellsController
 
             $admin = $request->attributes->get('user');
             SpellVersionService::markInstalled((int) $spellId, $installedFromCloud ? (string) $identifier : null, null);
-            SpellVersionService::record((int) $spellId, 'install', 'Installed from ' . ($installedFromCloud ? 'FeatherCloud' : 'the online catalog'), null, $admin['uuid'] ?? null);
+            SpellVersionService::record((int) $spellId, 'install', 'Installed from ' . ($installedFromCloud ? 'AegisOneCloud' : 'the online catalog'), null, $admin['uuid'] ?? null);
             $spell = Spell::getSpellById($spellId);
 
             if ($skippedVariablesCount > 0) {
@@ -1901,8 +1901,8 @@ class SpellsController
         // Map JSON data to spell format
         $spellData = self::mapImportJsonToSpellData($jsonData, $realmId);
 
-        // Preserve original UUID if it exists in FeatherPanel metadata or legacy raw exports
-        $originalUuid = $jsonData['_featherpanel']['spell_metadata']['uuid'] ?? $jsonData['uuid'] ?? null;
+        // Preserve original UUID if it exists in AegisOne metadata or legacy raw exports
+        $originalUuid = $jsonData['_aegisone']['spell_metadata']['uuid'] ?? $jsonData['uuid'] ?? null;
         if (is_string($originalUuid) && $originalUuid !== '') {
             $existingSpell = Spell::getSpellByUuid($originalUuid);
             if (!$existingSpell) {
@@ -1912,10 +1912,10 @@ class SpellsController
 
         // Preserve original metadata if available
         $importMetadata = null;
-        if (isset($jsonData['_featherpanel'])) {
+        if (isset($jsonData['_aegisone'])) {
             $importMetadata = [
-                'original_export_info' => $jsonData['_featherpanel']['export_info'] ?? null,
-                'original_spell_metadata' => $jsonData['_featherpanel']['spell_metadata'] ?? null,
+                'original_export_info' => $jsonData['_aegisone']['export_info'] ?? null,
+                'original_spell_metadata' => $jsonData['_aegisone']['spell_metadata'] ?? null,
                 'import_info' => [
                     'imported_by' => $admin['username'] ?? 'Unknown',
                     'imported_at' => date('Y-m-d H:i:s'),
@@ -2019,7 +2019,7 @@ class SpellsController
     {
         try {
             $config = App::getInstance(true)->getConfig();
-            if (($config->getSetting(ConfigInterface::FEATHERCLOUD_EGGS_ENABLED, 'true') ?? 'true') !== 'true') {
+            if (($config->getSetting(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED, 'true') ?? 'true') !== 'true') {
                 return null;
             }
 
@@ -2032,7 +2032,7 @@ class SpellsController
                 'sort' => $sort !== '' ? $sort : null,
             ], static fn ($v) => $v !== null && $v !== '');
 
-            $client = new \App\Services\FeatherCloud\MythicEggsClient();
+            $client = new \App\Services\AegisOneCloud\MythicEggsClient();
             $payload = $client->listEggs($query);
             $eggs = is_array($payload['data'] ?? null) ? $payload['data'] : [];
 
@@ -2183,7 +2183,7 @@ class SpellsController
             if ($version === 'PTDL_v1') {
                 $jsonData['docker_images'] = $jsonData['images'] ?? [$jsonData['image'] ?? 'nil'];
             }
-            foreach (['config', 'scripts', 'meta', '_featherpanel'] as $field) {
+            foreach (['config', 'scripts', 'meta', '_aegisone'] as $field) {
                 if (isset($jsonData[$field]) && !is_array($jsonData[$field])) {
                     throw new \InvalidArgumentException('Invalid egg ' . $field . ' structure.');
                 }
@@ -2244,7 +2244,7 @@ class SpellsController
                 }
                 $variable['description'] = (string) ($variable['description'] ?? '');
                 $variable['default_value'] = (string) ($variable['default_value'] ?? '');
-                $variable['field_type'] = $jsonData['_featherpanel']['variable_field_types'][$variable['env_variable']]
+                $variable['field_type'] = $jsonData['_aegisone']['variable_field_types'][$variable['env_variable']]
                     ?? $variable['field_type'] ?? 'text';
                 foreach (['user_viewable', 'user_editable'] as $field) {
                     $variable[$field] = filter_var($variable[$field] ?? false, FILTER_VALIDATE_BOOLEAN);
@@ -2292,7 +2292,7 @@ class SpellsController
                 ],
             ],
             'variables' => is_array($jsonData['variables'] ?? null) ? $jsonData['variables'] : [],
-            '_featherpanel' => $metadata === [] ? [] : ['spell_metadata' => $metadata],
+            '_aegisone' => $metadata === [] ? [] : ['spell_metadata' => $metadata],
         ]);
     }
 
@@ -2323,7 +2323,7 @@ class SpellsController
 
         // Build export data structure matching the import format
         $exportData = [
-            '_comment' => 'DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY FEATHERPANEL',
+            '_comment' => 'DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY AEGISONE',
             'meta' => [
                 'update_url' => $spell['update_url'],
                 'version' => 'PTDL_v2',
@@ -2352,8 +2352,8 @@ class SpellsController
                 ],
             ],
             'variables' => [],
-            // FeatherPanel-specific metadata (won't affect import compatibility)
-            '_featherpanel' => [
+            // AegisOne-specific metadata (won't affect import compatibility)
+            '_aegisone' => [
                 'export_info' => [
                     'exported_by' => $admin['username'] ?? 'Unknown',
                     'exported_at' => date('Y-m-d H:i:s'),
@@ -2389,7 +2389,7 @@ class SpellsController
                 'user_editable' => (bool) $variable['user_editable'],
                 'rules' => $variable['rules'],
             ];
-            $exportData['_featherpanel']['variable_field_types'][$variable['env_variable']] = $variable['field_type'] ?? 'text';
+            $exportData['_aegisone']['variable_field_types'][$variable['env_variable']] = $variable['field_type'] ?? 'text';
         }
 
         return $exportData;
@@ -2449,7 +2449,7 @@ class SpellsController
     private static function mapImportJsonToSpellData(array $jsonData, int $realmId, array $overrides = []): array
     {
         $jsonData = self::normalizeSpellImportJson($jsonData);
-        $metadata = $jsonData['_featherpanel']['spell_metadata'] ?? [];
+        $metadata = $jsonData['_aegisone']['spell_metadata'] ?? [];
 
         $spellData = [
             'realm_id' => $realmId,

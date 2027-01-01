@@ -1,1 +1,1 @@
-ALTER TABLE `featherpanel_realms` DROP `logo`;
+ALTER TABLE `aegisone_realms` DROP `logo`;

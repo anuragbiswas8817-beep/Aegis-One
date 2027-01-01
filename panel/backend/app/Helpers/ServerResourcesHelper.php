@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -148,7 +148,7 @@ class ServerResourcesHelper
                 $connection = Wings::fromNode($node, $timeout)->getConnection();
                 $headers = [
                     'Accept' => 'application/json',
-                    'User-Agent' => 'FeatherPanel/v1.0.0',
+                    'User-Agent' => 'AegisOne/v1.0.0',
                     'X-Request-Id' => RequestContext::id(),
                 ];
                 if ($connection->getAuthToken() !== '') {

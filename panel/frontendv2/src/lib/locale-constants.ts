@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -14,7 +14,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
 /** Cookie used so SSR can resolve the UI locale on hard refresh. */
-export const LOCALE_COOKIE_NAME = 'fp_locale';
+export const LOCALE_COOKIE_NAME = 'aegisone_locale';
 
 /** Cookie used so SSR can match the user's sidebar icon library (avoids Lucide→Tabler swap). */
-export const ICON_LIBRARY_COOKIE_NAME = 'fp_icon_library';
+export const ICON_LIBRARY_COOKIE_NAME = 'aegisone_icon_library';

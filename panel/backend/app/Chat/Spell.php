@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,14 +20,14 @@ namespace App\Chat;
 use App\App;
 
 /**
- * Spell service/model for CRUD operations on the featherpanel_spells table.
+ * Spell service/model for CRUD operations on the aegisone_spells table.
  */
 class Spell
 {
     /**
      * @var string The spells table name
      */
-    private static string $table = 'featherpanel_spells';
+    private static string $table = 'aegisone_spells';
 
     /**
      * Create a new spell.
@@ -342,7 +342,7 @@ class Spell
         $params = [];
 
         $sql = 'SELECT s.*, r.name as realm_name FROM ' . self::$table . ' s';
-        $sql .= ' LEFT JOIN featherpanel_realms r ON s.realm_id = r.id';
+        $sql .= ' LEFT JOIN aegisone_realms r ON s.realm_id = r.id';
         $sql .= ' WHERE 1=1';
 
         if (!empty($search)) {
@@ -617,7 +617,7 @@ class Spell
         $stmt = $pdo->prepare('
             SELECT s.*, r.name as realm_name, r.description as realm_description 
             FROM ' . self::$table . ' s 
-            LEFT JOIN featherpanel_realms r ON s.realm_id = r.id 
+            LEFT JOIN aegisone_realms r ON s.realm_id = r.id 
             WHERE s.id = :id LIMIT 1
         ');
         $stmt->execute(['id' => $id]);
@@ -634,7 +634,7 @@ class Spell
         $stmt = $pdo->prepare('
             SELECT s.*, r.name as realm_name, r.description as realm_description 
             FROM ' . self::$table . ' s 
-            LEFT JOIN featherpanel_realms r ON s.realm_id = r.id 
+            LEFT JOIN aegisone_realms r ON s.realm_id = r.id 
             ORDER BY s.sort_order ASC, s.name ASC
         ');
         $stmt->execute();

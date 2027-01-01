@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ import type { NavigationItem } from '@/types/navigation';
 export type PterodactylImporterVisibility = 'auto' | 'always' | 'hidden';
 
 export const PTERODACTYL_IMPORTER_NAV_ID = 'admin-pterodactyl-importer';
-const CACHE_KEY = 'fp_pterodactyl_importer_requirements';
+const CACHE_KEY = 'aegisone_pterodactyl_importer_requirements';
 const CACHE_TTL_MS = 10 * 60 * 1000;
 
 export function getPterodactylImporterVisibility(value: string | undefined | null): PterodactylImporterVisibility {

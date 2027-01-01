@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -32,7 +32,7 @@ class AAdminBackupPolicyProcessor implements TimeTask
     public function run()
     {
         $cron = new Cron('admin-backup-policy-processor', '1M');
-        $force = getenv('FP_CRON_FORCE') === '1';
+        $force = getenv('AEGISONE_CRON_FORCE') === '1';
         try {
             $cron->runIfDue(function () {
                 $this->processPolicies();

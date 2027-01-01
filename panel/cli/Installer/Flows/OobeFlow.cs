@@ -1,16 +1,16 @@
 using System.Text.RegularExpressions;
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Services;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Services;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherCli.Installer.Flows;
+namespace AegisOneCli.Installer.Flows;
 
 /// <summary>What the first-run setup collected, and what it changed.</summary>
 public sealed class OobeAnswers
 {
-    public string PanelName { get; set; } = "FeatherPanel";
+    public string PanelName { get; set; } = "AegisOne";
     public string PanelUrl { get; set; } = "";
     public string? SupportUrl { get; set; }
     public string Timezone { get; set; } = "UTC";
@@ -46,7 +46,7 @@ public sealed class OobeAnswers
 
 /// <summary>
 /// First-run setup in the terminal: the panel's name and address, the first admin account, which parts of the panel
-/// are on, then one apply step. Runs right after an install, from the control center, or as `feathercli install setup`.
+/// are on, then one apply step. Runs right after an install, from the control center, or as `aegisonecli install setup`.
 /// The panel's own web wizard covers the rest (mail, captcha, logos) and stays closed once this finishes.
 /// </summary>
 public static class OobeFlow
@@ -56,8 +56,8 @@ public static class OobeFlow
     public static readonly Feature[] Features =
     {
         new("module_game_enabled", "Game servers", "Wings nodes, servers, spells"),
-        new("module_web_enabled", "Web hosting", "webspaces through FeatherQuilld"),
-        new("module_vds_enabled", "Virtual servers", "VPS through FeatherTail / Proxmox"),
+        new("module_web_enabled", "Web hosting", "webspaces through AegisOneQuilld"),
+        new("module_vds_enabled", "Virtual servers", "VPS through AegisOneTail / Proxmox"),
         new("ticket_system_enabled", "Support tickets", ""),
         new("knowledgebase_enabled", "Knowledge base", "articles for your users"),
         new("status_page_enabled", "Status page", "public uptime page"),
@@ -65,15 +65,15 @@ public static class OobeFlow
 
     private static readonly string[] StepNames = { "Panel", "Admin", "Features", "Review" };
 
-    private static bool Animate => Theme.Interactive && InstallerOptions.Env("FEATHERCLI_NO_ANIMATION") == null;
+    private static bool Animate => Theme.Interactive && InstallerOptions.Env("AEGISONECLI_NO_ANIMATION") == null;
 
     /// <summary>Asks first, then runs. Used right after an install.</summary>
     public static async Task<OobeAnswers?> OfferAsync(InstallerConfig config, string? url)
     {
-        var unattended = InstallerOptions.Env("FP_ADMIN_PASSWORD") != null;
+        var unattended = InstallerOptions.Env("AEGISONE_ADMIN_PASSWORD") != null;
         if (!Theme.Interactive && !unattended)
         {
-            AnsiConsole.MarkupLine("[grey]Finish setup later with:[/] feathercli install setup [grey](or set FP_ADMIN_* to do it during the install)[/]");
+            AnsiConsole.MarkupLine("[grey]Finish setup later with:[/] aegisonecli install setup [grey](or set AEGISONE_ADMIN_* to do it during the install)[/]");
             return null;
         }
         if (!unattended && !Ask.Confirm("Set up the panel now? (admin account, name, features; about a minute)", true)) return null;
@@ -101,7 +101,7 @@ public static class OobeFlow
         if (!ready)
         {
             Fail("The panel API doesn't answer on 127.0.0.1:" + config.PanelPort + ".",
-                "Check the containers on the Services page, then run: feathercli install setup");
+                "Check the containers on the Services page, then run: aegisonecli install setup");
             return null;
         }
 
@@ -119,9 +119,9 @@ public static class OobeFlow
 
         var a = new OobeAnswers
         {
-            PanelName = S("app_name", "FeatherPanel"),
+            PanelName = S("app_name", "AegisOne"),
             PanelUrl = BestUrl(url, S("app_url")),
-            SupportUrl = S("app_support_url") is { Length: > 0 } su && su != "https://discord.mythical.systems" ? su : null,
+            SupportUrl = S("app_support_url") is { Length: > 0 } su && su != "https://github.com/anuragbiswas8817-beep/Aegis-One/issues" ? su : null,
             Timezone = S("app_timezone") is { Length: > 0 } tz && tz != "UTC" ? tz : HostTimezone(),
             CreateAccount = !hasUsers,
             Registration = S("registration_enabled", "true") == "true" && hasUsers,
@@ -129,7 +129,7 @@ public static class OobeFlow
             Enabled = Features.Select(f => f.Key).ToHashSet(),
         };
 
-        if (InstallerOptions.Env("FP_ADMIN_PASSWORD") is { } unattendedPassword)
+        if (InstallerOptions.Env("AEGISONE_ADMIN_PASSWORD") is { } unattendedPassword)
         {
             if (!FromEnvironment(a, unattendedPassword)) return null;
         }
@@ -177,7 +177,7 @@ public static class OobeFlow
         Card("Pick what the panel offers", "Turn off what you don't sell; menus for it disappear. Everything can be changed later under Admin → Settings.");
         a.Enabled = Ask.Toggles("Features", Features.Select(f => new Choice<string>(f.Key, f.Label, f.Hint.Length > 0 ? f.Hint : null)).ToList(), a.Enabled).ToHashSet();
         a.Registration = Ask.Confirm("Let people create accounts on their own?", a.Registration, "Open sign-up", "Invite only");
-        a.Telemetry = Ask.Confirm("Send anonymous usage stats to help the FeatherPanel team?", a.Telemetry, "Sure", "No thanks");
+        a.Telemetry = Ask.Confirm("Send anonymous usage stats to help the AegisOne team?", a.Telemetry, "Sure", "No thanks");
 
         Rail(3);
         AnsiConsole.Write(Review(a));
@@ -189,32 +189,32 @@ public static class OobeFlow
     private static bool FromEnvironment(OobeAnswers a, string password)
     {
         string E(string key, string fallback) => InstallerOptions.Env(key) ?? fallback;
-        a.PanelName = E("FP_PANEL_NAME", a.PanelName);
-        a.PanelUrl = E("FP_PANEL_URL", a.PanelUrl).TrimEnd('/');
-        a.Timezone = E("FP_PANEL_TIMEZONE", a.Timezone);
-        a.SupportUrl = InstallerOptions.Env("FP_PANEL_SUPPORT_URL") ?? a.SupportUrl;
-        a.Username = E("FP_ADMIN_USERNAME", "admin");
-        a.Email = E("FP_ADMIN_EMAIL", "");
-        a.FirstName = E("FP_ADMIN_FIRST_NAME", "Panel");
-        a.LastName = E("FP_ADMIN_LAST_NAME", "Admin");
+        a.PanelName = E("AEGISONE_PANEL_NAME", a.PanelName);
+        a.PanelUrl = E("AEGISONE_PANEL_URL", a.PanelUrl).TrimEnd('/');
+        a.Timezone = E("AEGISONE_PANEL_TIMEZONE", a.Timezone);
+        a.SupportUrl = InstallerOptions.Env("AEGISONE_PANEL_SUPPORT_URL") ?? a.SupportUrl;
+        a.Username = E("AEGISONE_ADMIN_USERNAME", "admin");
+        a.Email = E("AEGISONE_ADMIN_EMAIL", "");
+        a.FirstName = E("AEGISONE_ADMIN_FIRST_NAME", "Panel");
+        a.LastName = E("AEGISONE_ADMIN_LAST_NAME", "Admin");
         a.Password = password;
-        if (InstallerOptions.Env("FP_PANEL_FEATURES") is { } list)
+        if (InstallerOptions.Env("AEGISONE_PANEL_FEATURES") is { } list)
             a.Enabled = list.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .Select(FeatureKey).OfType<string>().ToHashSet();
-        if (InstallerOptions.Env("FP_REGISTRATION") is { } reg) a.Registration = reg is "yes" or "true" or "1";
-        var problem = !Regex.IsMatch(a.Username, "^[a-zA-Z0-9_]{3,64}$") ? "FP_ADMIN_USERNAME must be 3–64 letters, digits or _"
-            : Ask.Email(a.Email) != null ? "FP_ADMIN_EMAIL is missing or not an email address"
-            : password.Length < 8 ? "FP_ADMIN_PASSWORD needs at least 8 characters"
-            : NameError(a.FirstName) != null || NameError(a.LastName) != null ? "FP_ADMIN_FIRST_NAME / FP_ADMIN_LAST_NAME need 3–64 characters"
-            : UrlError(a.PanelUrl) != null ? "FP_PANEL_URL must be a full URL such as https://panel.example.com"
-            : !TimezoneValid(a.Timezone) ? "FP_PANEL_TIMEZONE must be a name like Europe/Berlin or UTC"
+        if (InstallerOptions.Env("AEGISONE_REGISTRATION") is { } reg) a.Registration = reg is "yes" or "true" or "1";
+        var problem = !Regex.IsMatch(a.Username, "^[a-zA-Z0-9_]{3,64}$") ? "AEGISONE_ADMIN_USERNAME must be 3–64 letters, digits or _"
+            : Ask.Email(a.Email) != null ? "AEGISONE_ADMIN_EMAIL is missing or not an email address"
+            : password.Length < 8 ? "AEGISONE_ADMIN_PASSWORD needs at least 8 characters"
+            : NameError(a.FirstName) != null || NameError(a.LastName) != null ? "AEGISONE_ADMIN_FIRST_NAME / AEGISONE_ADMIN_LAST_NAME need 3–64 characters"
+            : UrlError(a.PanelUrl) != null ? "AEGISONE_PANEL_URL must be a full URL such as https://panel.example.com"
+            : !TimezoneValid(a.Timezone) ? "AEGISONE_PANEL_TIMEZONE must be a name like Europe/Berlin or UTC"
             : null;
         if (problem != null)
         {
-            Fail(problem, "Fix the answer and run: feathercli install setup");
+            Fail(problem, "Fix the answer and run: aegisonecli install setup");
             return false;
         }
-        AnsiConsole.MarkupLine($"[grey]First-run setup from FP_ADMIN_* / FP_PANEL_*: {Markup.Escape(a.Username)} · {Markup.Escape(a.PanelName)}[/]");
+        AnsiConsole.MarkupLine($"[grey]First-run setup from AEGISONE_ADMIN_* / AEGISONE_PANEL_*: {Markup.Escape(a.Username)} · {Markup.Escape(a.PanelName)}[/]");
         return true;
     }
 
@@ -257,10 +257,10 @@ public static class OobeFlow
                 }
                 if (r.Data?["requires_email_verification"]?.GetValue<bool>() == true)
                     throw new InstallerException("The account needs email verification before it can sign in.",
-                        "Verify it from the email, then run: feathercli install setup");
+                        "Verify it from the email, then run: aegisonecli install setup");
                 if (!api.SignedIn)
                     throw new InstallerException("The panel did not start a session.",
-                        a.CreateAccount ? "The account exists; run feathercli install setup again and sign in." : "If two-factor sign-in is on, finish the setup in the browser.");
+                        a.CreateAccount ? "The account exists; run aegisonecli install setup again and sign in." : "If two-factor sign-in is on, finish the setup in the browser.");
             }
             ctx.Note(a.CreateAccount ? "root admin" : "signed in");
         }),
@@ -319,12 +319,12 @@ public static class OobeFlow
 
     private static string? Advice(PanelApi.Result r) => r.Code switch
     {
-        "REGISTRATION_NOT_ENABLED" => "Registration is off. Run feathercli install setup again and sign in as an admin.",
+        "REGISTRATION_NOT_ENABLED" => "Registration is off. Run aegisonecli install setup again and sign in as an admin.",
         "TWO_FACTOR_REQUIRED" => "This account uses two-factor sign-in; finish the setup in the browser.",
         "CAPTCHA_TOKEN_REQUIRED" or "CAPTCHA_VALIDATION_FAILED" => "A captcha is on; finish the setup in the browser.",
         "EMAIL_VERIFICATION_SMTP_REQUIRED" => "Email verification is on but mail isn't set up; finish the setup in the browser.",
         "LOCAL_LOGIN_DISABLED" => "Password sign-in is off on this panel; finish the setup in the browser.",
-        _ when r.Status == 429 => "Too many attempts; wait a minute and run feathercli install setup again.",
+        _ when r.Status == 429 => "Too many attempts; wait a minute and run aegisonecli install setup again.",
         _ => null,
     };
 
@@ -376,7 +376,7 @@ public static class OobeFlow
             .Border(BoxBorder.Rounded).BorderColor(Theme.Accent).Padding(2, 1);
     }
 
-    /// <summary>Short names for FP_PANEL_FEATURES ("game,tickets,kb") or the setting key itself.</summary>
+    /// <summary>Short names for AEGISONE_PANEL_FEATURES ("game,tickets,kb") or the setting key itself.</summary>
     public static string? FeatureKey(string name) => name.ToLowerInvariant() switch
     {
         "game" or "games" or "game_servers" => "module_game_enabled",
@@ -531,7 +531,7 @@ public static class OobeFlow
     /// <summary>The install's address wins over the stored default (which is a placeholder on a new panel).</summary>
     public static string BestUrl(string? fromInstall, string stored)
     {
-        static bool Placeholder(string u) => string.IsNullOrWhiteSpace(u) || u.Contains("featherpanel.mythical.systems")
+        static bool Placeholder(string u) => string.IsNullOrWhiteSpace(u) || u.Contains("aegisone.mythical.systems")
                                              || u.Contains("localhost") || u.Contains("127.0.0.1") || u.Contains("example.com");
         if (!string.IsNullOrWhiteSpace(fromInstall) && !fromInstall.Contains('<')) return fromInstall.TrimEnd('/');
         if (!Placeholder(stored)) return stored.TrimEnd('/');

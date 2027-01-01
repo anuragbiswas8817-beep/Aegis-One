@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -286,7 +286,7 @@ class StepUpAuth
             'last_name' => $user['last_name'] ?? '',
             'email' => $user['email'],
             'username' => $user['username'] ?? '',
-            'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
+            'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
             'app_url' => $config->getSetting(ConfigInterface::APP_URL, ''),
             'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, ''),
             'login_code' => $code,

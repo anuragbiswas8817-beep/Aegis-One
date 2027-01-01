@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,10 +17,10 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useState, useEffect, useMemo, type ComponentType } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select } from '@/components/ui/select-native';
 import {
@@ -69,7 +69,7 @@ function SectionHeader({
 }) {
     return (
         <div className='border-border/10 flex items-center gap-4 border-b pb-6'>
-            <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+            <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                 <Icon className='h-4 w-4' />
             </div>
             <div className='space-y-0.5'>
@@ -94,7 +94,7 @@ function CheckboxSetting({
     disabled?: boolean;
 }) {
     return (
-        <div className='fp-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
+        <div className='aegisone-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
             <div className='flex items-start justify-between gap-4'>
                 <div className='space-y-1'>
                     <label className='text-sm font-medium'>{label}</label>
@@ -126,7 +126,7 @@ function NumberSetting({
     icon?: ComponentType<{ className?: string }>;
 }) {
     return (
-        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
             <label className='text-muted-foreground ml-1 flex items-center gap-2 text-xs font-medium'>
                 {Icon ? <Icon className='text-primary h-3 w-3' /> : null}
                 {label}
@@ -164,7 +164,7 @@ function TextSetting({
     multiline?: boolean;
 }) {
     return (
-        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
             <label className='text-muted-foreground ml-1 flex items-center gap-2 text-xs font-medium'>
                 {Icon ? <Icon className='text-primary h-3 w-3' /> : null}
                 {label}
@@ -219,7 +219,7 @@ export function MinecraftServerPropertiesEditor({
     };
 
     return (
-        <Card className='fp-surface flex flex-col overflow-hidden rounded-lg border'>
+        <Card className='aegisone-surface flex flex-col overflow-hidden rounded-lg border'>
             <CardHeader className='border-border/10 shrink-0 border-b pb-6'>
                 <div className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
                     <div className='space-y-2'>
@@ -238,7 +238,7 @@ export function MinecraftServerPropertiesEditor({
                             <ArrowLeft className='mr-2 h-4 w-4' />
                             {tr('files.editors.minecraftProperties.actions.switchToRaw', 'Switch to Raw Editor')}
                         </Button>
-                        <Button size='sm' disabled={readonly || saving} onClick={handleSave} data-fp-save-shortcut>
+                        <Button size='sm' disabled={readonly || saving} onClick={handleSave} data-aegisone-save-shortcut>
                             <Save className='mr-2 h-4 w-4' />
                             {saving
                                 ? tr('files.editors.minecraftProperties.actions.saving', 'Saving...')
@@ -291,7 +291,7 @@ export function MinecraftServerPropertiesEditor({
                             readOnly={readonly}
                             min={1}
                         />
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {tr('files.editors.minecraftProperties.fields.gamemode.label', 'Default Gamemode')}
                             </label>
@@ -314,7 +314,7 @@ export function MinecraftServerPropertiesEditor({
                                 </option>
                             </Select>
                         </div>
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {tr('files.editors.minecraftProperties.fields.difficulty.label', 'Difficulty')}
                             </label>
@@ -373,7 +373,7 @@ export function MinecraftServerPropertiesEditor({
                             readOnly={readonly}
                             placeholder={t('ui.components.server.files.editors.minecraftServerPropertiesEditor.random')}
                         />
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {tr('files.editors.minecraftProperties.fields.levelType.label', 'Level Type')}
                             </label>
@@ -1096,7 +1096,7 @@ export function MinecraftServerPropertiesEditor({
                             readOnly={readonly}
                             min={0}
                         />
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {tr(
                                     'files.editors.minecraftProperties.fields.regionFileCompression.label',

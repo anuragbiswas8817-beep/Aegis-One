@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,12 +20,12 @@ namespace App\Chat;
 use App\App;
 
 /**
- * WebSpace schedule rows for FeatherQuilld daemon config and panel CRUD.
+ * WebSpace schedule rows for AegisOneQuilld daemon config and panel CRUD.
  */
 class WebSpaceSchedule
 {
-    private static string $table = 'featherpanel_webspace_schedules';
-    private static string $tasksTable = 'featherpanel_webspace_schedule_tasks';
+    private static string $table = 'aegisone_webspace_schedules';
+    private static string $tasksTable = 'aegisone_webspace_schedule_tasks';
 
     /**
      * @return list<array<string, mixed>>

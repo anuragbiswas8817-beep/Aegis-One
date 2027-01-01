@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -27,8 +27,8 @@ interface EditorTab {
     file: string;
 }
 
-const tabsKey = (server: string) => `fp-editor-tabs:${server}`;
-const draftKey = (server: string, path: string) => `fp-editor-draft:${server}:${path}`;
+const tabsKey = (server: string) => `aegisone-editor-tabs:${server}`;
+const draftKey = (server: string, path: string) => `aegisone-editor-draft:${server}:${path}`;
 const joinTab = (tab: EditorTab) => (tab.directory.endsWith('/') ? tab.directory : `${tab.directory}/`) + tab.file;
 
 function readTabs(server: string): EditorTab[] {
@@ -143,7 +143,7 @@ export function EditorTabs({
 
     return (
         <div
-            className='fp-surface no-scrollbar flex items-stretch gap-1 overflow-x-auto rounded-lg border p-1'
+            className='aegisone-surface no-scrollbar flex items-stretch gap-1 overflow-x-auto rounded-lg border p-1'
             role='tablist'
         >
             {tabs.map((tab) => {

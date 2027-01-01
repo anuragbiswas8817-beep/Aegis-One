@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,25 +31,25 @@ return function (RouteCollection $routes): void {
     App::getInstance(true)->registerApiRoute(
         $routes,
         'plugin-sdk-js',
-        '/components/_sdk/featherpanel-plugin.js',
+        '/components/_sdk/aegisone-plugin.js',
         $serveJs,
     );
     App::getInstance(true)->registerApiRoute(
         $routes,
         'plugin-sdk-js-api',
-        '/api/system/plugin-sdk/featherpanel-plugin.js',
+        '/api/system/plugin-sdk/aegisone-plugin.js',
         $serveJs,
     );
     App::getInstance(true)->registerApiRoute(
         $routes,
         'plugin-sdk-dts',
-        '/components/_sdk/featherpanel-plugin.d.ts',
+        '/components/_sdk/aegisone-plugin.d.ts',
         $serveDts,
     );
     App::getInstance(true)->registerApiRoute(
         $routes,
         'plugin-sdk-dts-api',
-        '/api/system/plugin-sdk/featherpanel-plugin.d.ts',
+        '/api/system/plugin-sdk/aegisone-plugin.d.ts',
         $serveDts,
     );
 };

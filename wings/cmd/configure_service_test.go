@@ -4,20 +4,20 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
-func TestBuildFeatherwingsUnit(t *testing.T) {
-	unit := buildFeatherwingsUnit("/usr/local/bin/featherwings", config.DefaultLocation)
+func TestBuildAegisOneWingsUnit(t *testing.T) {
+	unit := buildAegisOneWingsUnit("/usr/local/bin/aegisonewings", config.DefaultLocation)
 
 	for _, want := range []string{
-		"Description=FeatherWings Daemon",
+		"Description=AegisOneWings Daemon",
 		"After=docker.service",
 		"Requires=docker.service",
 		"PartOf=docker.service",
 		"User=root",
-		"WorkingDirectory=/etc/featherpanel",
-		"ExecStart=/usr/local/bin/featherwings",
+		"WorkingDirectory=/etc/aegisone",
+		"ExecStart=/usr/local/bin/aegisonewings",
 		"Restart=always",
 		"RestartSec=5",
 		"StartLimitInterval=180",
@@ -32,9 +32,9 @@ func TestBuildFeatherwingsUnit(t *testing.T) {
 	}
 }
 
-func TestBuildFeatherwingsUnitCustomConfig(t *testing.T) {
-	unit := buildFeatherwingsUnit("/usr/local/bin/featherwings", "/opt/wings/config.yml")
-	if !strings.Contains(unit, "ExecStart=/usr/local/bin/featherwings --config /opt/wings/config.yml") {
+func TestBuildAegisOneWingsUnitCustomConfig(t *testing.T) {
+	unit := buildAegisOneWingsUnit("/usr/local/bin/aegisonewings", "/opt/wings/config.yml")
+	if !strings.Contains(unit, "ExecStart=/usr/local/bin/aegisonewings --config /opt/wings/config.yml") {
 		t.Fatalf("expected custom config in ExecStart, got:\n%s", unit)
 	}
 	if !strings.Contains(unit, "WorkingDirectory=/opt/wings") {
@@ -44,16 +44,16 @@ func TestBuildFeatherwingsUnitCustomConfig(t *testing.T) {
 
 func TestPromptConfigureServiceInstallSkipsPackageManaged(t *testing.T) {
 	prevFlags := configureFlags
-	prevManaged := packageManagedFeatherwings
+	prevManaged := packageManagedAegisOneWings
 	t.Cleanup(func() {
 		configureFlags = prevFlags
-		packageManagedFeatherwings = prevManaged
+		packageManagedAegisOneWings = prevManaged
 	})
 
 	configureFlags.InstallService = true
 	configureFlags.NoService = false
 	configureFlags.Quiet = true
-	packageManagedFeatherwings = func() bool { return true }
+	packageManagedAegisOneWings = func() bool { return true }
 
 	got, err := promptConfigureServiceInstall()
 	if err != nil {
@@ -64,18 +64,18 @@ func TestPromptConfigureServiceInstallSkipsPackageManaged(t *testing.T) {
 	}
 }
 
-func TestInstallFeatherwingsServiceSkipsPackageManaged(t *testing.T) {
+func TestInstallAegisOneWingsServiceSkipsPackageManaged(t *testing.T) {
 	prevFlags := configureFlags
-	prevManaged := packageManagedFeatherwings
+	prevManaged := packageManagedAegisOneWings
 	t.Cleanup(func() {
 		configureFlags = prevFlags
-		packageManagedFeatherwings = prevManaged
+		packageManagedAegisOneWings = prevManaged
 	})
 
 	configureFlags.NoService = false
-	packageManagedFeatherwings = func() bool { return true }
+	packageManagedAegisOneWings = func() bool { return true }
 
-	result, err := installFeatherwingsService(config.DefaultLocation, nil)
+	result, err := installAegisOneWingsService(config.DefaultLocation, nil)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -90,24 +90,24 @@ func TestInstallFeatherwingsServiceSkipsPackageManaged(t *testing.T) {
 	}
 }
 
-func TestFeatherwingsServiceSkipResult(t *testing.T) {
+func TestAegisOneWingsServiceSkipResult(t *testing.T) {
 	prevFlags := configureFlags
-	prevManaged := packageManagedFeatherwings
+	prevManaged := packageManagedAegisOneWings
 	t.Cleanup(func() {
 		configureFlags = prevFlags
-		packageManagedFeatherwings = prevManaged
+		packageManagedAegisOneWings = prevManaged
 	})
 
 	configureFlags.NoService = true
-	packageManagedFeatherwings = func() bool { return false }
-	result := featherwingsServiceSkipResult()
+	packageManagedAegisOneWings = func() bool { return false }
+	result := aegisonewingsServiceSkipResult()
 	if !result.Skipped || result.Message != "skipped by --no-service" {
 		t.Fatalf("unexpected --no-service skip: %+v", result)
 	}
 
 	configureFlags.NoService = false
-	packageManagedFeatherwings = func() bool { return true }
-	result = featherwingsServiceSkipResult()
+	packageManagedAegisOneWings = func() bool { return true }
+	result = aegisonewingsServiceSkipResult()
 	if !result.Skipped || !strings.Contains(result.Message, "apt package") {
 		t.Fatalf("unexpected apt skip: %+v", result)
 	}

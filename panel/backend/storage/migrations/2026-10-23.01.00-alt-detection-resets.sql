@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_alt_detection_resets` (
+CREATE TABLE IF NOT EXISTS `aegisone_alt_detection_resets` (
     `user_uuid` VARCHAR(36) NOT NULL,
     `reset_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`user_uuid`)

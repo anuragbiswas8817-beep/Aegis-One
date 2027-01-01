@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -295,15 +295,15 @@ export function DashboardPackedGrid({
         const grid = gridRef.current;
         if (!grid || columns === 1) return;
         // Read natural heights: drop the stretch for one synchronous read.
-        grid.classList.add('fp-pack-measuring');
+        grid.classList.add('aegisone-pack-measuring');
         const rows: { id: string; size: DashboardWidgetSize; rows: number }[] = [];
         for (const item of items) {
-            const cell = grid.querySelector<HTMLElement>(`[data-pack-id="${CSS.escape(item.id)}"] > .fp-pack-cell`);
+            const cell = grid.querySelector<HTMLElement>(`[data-pack-id="${CSS.escape(item.id)}"] > .aegisone-pack-cell`);
             const height = cell ? cell.getBoundingClientRect().height : 0;
             if (height < 1) continue; // Renders nothing right now.
             rows.push({ id: item.id, size: item.size, rows: Math.ceil((height + gapPx) / ROW_UNIT) });
         }
-        grid.classList.remove('fp-pack-measuring');
+        grid.classList.remove('aegisone-pack-measuring');
         const next = packLayout(rows, columns);
         setPlacements((prev) => {
             if (prev && prev.size === next.size) {
@@ -338,7 +338,7 @@ export function DashboardPackedGrid({
         };
         const observer = new ResizeObserver(schedule);
         // Observe each card and its direct children, so content shrinking inside a stretched card is noticed too.
-        grid.querySelectorAll<HTMLElement>('.fp-pack-cell').forEach((cell) => {
+        grid.querySelectorAll<HTMLElement>('.aegisone-pack-cell').forEach((cell) => {
             observer.observe(cell);
             for (const child of Array.from(cell.children)) {
                 observer.observe(child);
@@ -357,7 +357,7 @@ export function DashboardPackedGrid({
         return (
             <div className={cn('flex flex-col', compact ? 'gap-3' : 'gap-4', className)}>
                 {items.map((item) => (
-                    <div key={item.id} className='fp-collapse-empty-block min-w-0'>
+                    <div key={item.id} className='aegisone-collapse-empty-block min-w-0'>
                         {item.node}
                     </div>
                 ))}
@@ -368,7 +368,7 @@ export function DashboardPackedGrid({
     return (
         <div
             ref={gridRef}
-            className={cn('fp-pack-grid relative grid', className)}
+            className={cn('aegisone-pack-grid relative grid', className)}
             style={
                 {
                     gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
@@ -400,7 +400,7 @@ export function DashboardPackedGrid({
                       };
                 return (
                     <div key={item.id} data-pack-id={item.id} className='min-w-0' style={style}>
-                        <div className='fp-pack-cell fp-collapse-empty-block'>{item.node}</div>
+                        <div className='aegisone-pack-cell aegisone-collapse-empty-block'>{item.node}</div>
                     </div>
                 );
             })}

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ class ServerDatabaseDumpPathHelpersTest extends TestCase
 {
     public function testDefaultAndLegacyDirectoryConstants(): void
     {
-        $this->assertSame('/.featherpanel-database-backups', ServerDatabaseDumpService::DEFAULT_BACKUP_DIRECTORY);
+        $this->assertSame('/.aegisone-database-backups', ServerDatabaseDumpService::DEFAULT_BACKUP_DIRECTORY);
         $this->assertSame('/database-backups', ServerDatabaseDumpService::LEGACY_BACKUP_DIRECTORY);
         $this->assertSame(10000, ServerDatabaseDumpService::DEFAULT_MAX_ROWS_PER_TABLE);
     }
@@ -42,7 +42,7 @@ class ServerDatabaseDumpPathHelpersTest extends TestCase
         yield 'backslash' => ['\\a\\b', '/a/b'];
         yield 'dot segments' => ['/a/./b', '/a/b'];
         yield 'trailing slash collapsed' => ['/a/b/', '/a/b'];
-        yield 'already absolute' => ['/.featherpanel-database-backups', '/.featherpanel-database-backups'];
+        yield 'already absolute' => ['/.aegisone-database-backups', '/.aegisone-database-backups'];
     }
 
     #[DataProvider('normalizePathCases')]
@@ -84,9 +84,9 @@ class ServerDatabaseDumpPathHelpersTest extends TestCase
 
     public function testDumpPathInDirectorySanitizesNameAndTimestamp(): void
     {
-        $path = ServerDatabaseDumpService::dumpPathInDirectory('/.featherpanel-database-backups', 'my db!name');
+        $path = ServerDatabaseDumpService::dumpPathInDirectory('/.aegisone-database-backups', 'my db!name');
         $this->assertMatchesRegularExpression(
-            '#^/\.featherpanel-database-backups/my_db_name_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.sql$#',
+            '#^/\.aegisone-database-backups/my_db_name_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.sql$#',
             $path
         );
     }

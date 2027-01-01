@@ -3,7 +3,7 @@ package fastdl
 import (
 	"testing"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 func TestResolveNginxServerName_UsesPublicHostname(t *testing.T) {

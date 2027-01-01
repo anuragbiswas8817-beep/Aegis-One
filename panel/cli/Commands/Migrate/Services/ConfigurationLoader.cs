@@ -1,8 +1,8 @@
 using System.IO;
-using FeatherCli.Commands.Migrate.Models;
-using FeatherCli.Commands.Migrate.Utils;
+using AegisOneCli.Commands.Migrate.Models;
+using AegisOneCli.Commands.Migrate.Utils;
 
-namespace FeatherCli.Commands.Migrate.Services;
+namespace AegisOneCli.Commands.Migrate.Services;
 
 public class ConfigurationLoader
 {

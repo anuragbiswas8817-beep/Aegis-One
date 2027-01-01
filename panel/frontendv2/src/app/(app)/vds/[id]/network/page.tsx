@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,17 +15,17 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { BlockedState } from '@/components/featherui/BlockedState';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
 import * as React from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useVmInstance } from '@/contexts/VmInstanceContext';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { VdsPageHeader } from '@/components/vds/VdsPageHeader';
 import { VdsPageLoading } from '@/components/vds/VdsPageLoading';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { toast } from 'sonner';
 import { Globe, Loader2, Network, RefreshCw, Server, ShieldCheck } from 'lucide-react';
@@ -185,7 +185,7 @@ export default function VdsNetworkingPage() {
                                 networking.assigned_ips.map((ip) => (
                                     <div
                                         key={`${ip.network_key}-${ip.vm_ip_id}`}
-                                        className='fp-surface-inset space-y-3 rounded-lg border p-4'
+                                        className='aegisone-surface-inset space-y-3 rounded-lg border p-4'
                                     >
                                         <div className='flex flex-wrap items-center justify-between gap-2'>
                                             <div className='flex items-center gap-2'>
@@ -232,7 +232,7 @@ export default function VdsNetworkingPage() {
                                     </div>
                                 ))
                             ) : (
-                                <div className='fp-surface-inset text-muted-foreground rounded-lg border border-dashed p-6 text-sm'>
+                                <div className='aegisone-surface-inset text-muted-foreground rounded-lg border border-dashed p-6 text-sm'>
                                     {t('vds.networking.assigned_ips.empty')}
                                 </div>
                             )}
@@ -278,7 +278,7 @@ export default function VdsNetworkingPage() {
                                 </div>
                             )}
 
-                            <div className='fp-surface-inset space-y-2 rounded-lg border px-4 py-3'>
+                            <div className='aegisone-surface-inset space-y-2 rounded-lg border px-4 py-3'>
                                 <div className='text-muted-foreground/60 text-xs font-medium'>
                                     {t('vds.networking.primary_ip_label')}
                                 </div>
@@ -293,7 +293,7 @@ export default function VdsNetworkingPage() {
                                     </Button>
                                 </div>
                             ) : (
-                                <div className='fp-surface-inset text-muted-foreground rounded-lg border px-4 py-3 text-sm'>
+                                <div className='aegisone-surface-inset text-muted-foreground rounded-lg border px-4 py-3 text-sm'>
                                     {t('vds.networking.dns.readonly_notice')}
                                 </div>
                             )}
@@ -310,11 +310,11 @@ export default function VdsNetworkingPage() {
                     </CardTitle>
                 </CardHeader>
                 <CardContent className='text-muted-foreground grid grid-cols-1 gap-4 text-sm md:grid-cols-2'>
-                    <div className='fp-surface-inset rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset rounded-lg border p-4'>
                         <div className='text-foreground mb-1 font-semibold'>QEMU / KVM</div>
                         <p>{t('vds.networking.notes.qemu')}</p>
                     </div>
-                    <div className='fp-surface-inset rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset rounded-lg border p-4'>
                         <div className='text-foreground mb-1 font-semibold'>LXC</div>
                         <p>{t('vds.networking.notes.lxc')}</p>
                     </div>

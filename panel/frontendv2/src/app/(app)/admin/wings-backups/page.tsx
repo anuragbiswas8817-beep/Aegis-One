@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
@@ -33,12 +33,12 @@ import {
     CalendarClock,
     Shield,
 } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/featherui/ResourceCard';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/aegisoneui/ResourceCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { useTranslation } from '@/contexts/TranslationContext';

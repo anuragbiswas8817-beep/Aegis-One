@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -29,9 +29,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { getClientSyncHeaders } from '@/lib/clientIdentity';
 
 const ENDPOINT = '/api/user/preferences/ui';
-const STATE_KEY = 'featherpanel_ui_sync_state_v1';
-const RELOAD_GUARD_KEY = 'featherpanel_ui_sync_reloaded';
-const APPLIED_FLAG_KEY = 'featherpanel_ui_sync_applied';
+const STATE_KEY = 'aegisone_ui_sync_state_v1';
+const RELOAD_GUARD_KEY = 'aegisone_ui_sync_reloaded';
+const APPLIED_FLAG_KEY = 'aegisone_ui_sync_applied';
 const FLUSH_DELAY_MS = 2000;
 const RELOAD_GUARD_MS = 30_000;
 const MAX_VALUE_LENGTH = 60_000;
@@ -63,56 +63,56 @@ const SYNCED_KEYS = new Set<string>([
     'uiPackId',
     'uiPackUserOverride',
     // Admin donation nudge (dismissed per admin for 30 days)
-    'featherpanel_donation_nudge_dismissed_at',
+    'aegisone_donation_nudge_dismissed_at',
     // Language
     'locale',
     'localeUserOverride',
     // Sidebar, dock and chrome
-    'featherpanel_sidebar_density',
-    'featherpanel_sidebar_style',
-    'featherpanel_sidebar_position',
-    'featherpanel_sidebar_collapsed',
-    'featherpanel_collapsed_submenus',
-    'featherpanel_sidebar_toggle_placement',
-    'featherpanel_dock_display',
-    'featherpanel_dock_size',
-    'featherpanel_chrome_glow',
-    'featherpanel_icon_library',
-    'featherpanel-chrome-layout',
-    'featherpanel_navbar_sticky',
-    'featherpanel_navbar_hover_reveal',
+    'aegisone_sidebar_density',
+    'aegisone_sidebar_style',
+    'aegisone_sidebar_position',
+    'aegisone_sidebar_collapsed',
+    'aegisone_collapsed_submenus',
+    'aegisone_sidebar_toggle_placement',
+    'aegisone_dock_display',
+    'aegisone_dock_size',
+    'aegisone_chrome_glow',
+    'aegisone_icon_library',
+    'aegisone-chrome-layout',
+    'aegisone_navbar_sticky',
+    'aegisone_navbar_hover_reveal',
     // Lists, folders and views
     'servers_preferences',
     'webspaces_preferences',
     'server_folders',
     'server_folder_assignments',
-    'featherpanel_vms_sort',
-    'featherpanel_vms_running_only',
-    'featherpanel_vms_layout',
+    'aegisone_vms_sort',
+    'aegisone_vms_running_only',
+    'aegisone_vms_layout',
     'admin-hidden-widgets',
-    'featherpanel_server_switcher_tab',
-    'featherpanel_webspace_switcher_tab',
+    'aegisone_server_switcher_tab',
+    'aegisone_webspace_switcher_tab',
     // Dashboard and recents
-    'featherpanel_dashboard_layout_v1',
-    'featherpanel_recent_servers_v1',
-    'featherpanel_recent_webspaces_v1',
+    'aegisone_dashboard_layout_v1',
+    'aegisone_recent_servers_v1',
+    'aegisone_recent_webspaces_v1',
     // Console, files and misc behaviour
-    'featherpanel_terminal_autoscroll',
-    'featherpanel_console_stats_layout',
-    'featherpanel_skip_kill_confirm',
-    'featherpanel_dismissed_notifications',
-    'featherpanel_onboarding_tour',
-    'featherpanel_files_view_prefs',
-    'featherpanel_files_quick_access',
-    'featherpanel-file-editor-engine',
-    'featherpanel.calagopus.uriScheme',
+    'aegisone_terminal_autoscroll',
+    'aegisone_console_stats_layout',
+    'aegisone_skip_kill_confirm',
+    'aegisone_dismissed_notifications',
+    'aegisone_onboarding_tour',
+    'aegisone_files_view_prefs',
+    'aegisone_files_quick_access',
+    'aegisone-file-editor-engine',
+    'aegisone.calagopus.uriScheme',
 ]);
 
 /** Families of keys (admin list filters with page size and columns, console filters, newer dashboard versions). */
 const SYNCED_PATTERNS: RegExp[] = [
-    /^featherpanel_admin_[a-z0-9_-]+_filters_v\d+$/i,
-    /^featherpanel_console_filters_[A-Za-z0-9_.:-]+$/,
-    /^featherpanel_dashboard_[a-z0-9_]+_v\d+$/i,
+    /^aegisone_admin_[a-z0-9_-]+_filters_v\d+$/i,
+    /^aegisone_console_filters_[A-Za-z0-9_.:-]+$/,
+    /^aegisone_dashboard_[a-z0-9_]+_v\d+$/i,
 ];
 
 /**
@@ -120,20 +120,20 @@ const SYNCED_PATTERNS: RegExp[] = [
  * storage event is enough for anything listening.
  */
 const LIVE_KEYS = new Set<string>([
-    'featherpanel_recent_servers_v1',
-    'featherpanel_recent_webspaces_v1',
-    'featherpanel_dismissed_notifications',
-    'featherpanel_server_switcher_tab',
-    'featherpanel_webspace_switcher_tab',
-    'featherpanel_terminal_autoscroll',
-    'featherpanel_console_stats_layout',
-    'featherpanel_skip_kill_confirm',
-    'featherpanel-file-editor-engine',
-    'featherpanel.calagopus.uriScheme',
+    'aegisone_recent_servers_v1',
+    'aegisone_recent_webspaces_v1',
+    'aegisone_dismissed_notifications',
+    'aegisone_server_switcher_tab',
+    'aegisone_webspace_switcher_tab',
+    'aegisone_terminal_autoscroll',
+    'aegisone_console_stats_layout',
+    'aegisone_skip_kill_confirm',
+    'aegisone-file-editor-engine',
+    'aegisone.calagopus.uriScheme',
 ]);
 
 function isLiveKey(key: string): boolean {
-    return LIVE_KEYS.has(key) || key.startsWith('featherpanel_console_filters_');
+    return LIVE_KEYS.has(key) || key.startsWith('aegisone_console_filters_');
 }
 
 const KEY_SHAPE = /^[A-Za-z0-9_.:-]{1,128}$/;

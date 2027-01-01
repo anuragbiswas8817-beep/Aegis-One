@@ -1,4 +1,4 @@
-ALTER TABLE `featherpanel_chatbot_messages`
+ALTER TABLE `aegisone_chatbot_messages`
 ADD COLUMN `input_tokens` INT UNSIGNED DEFAULT NULL AFTER `model`,
 ADD COLUMN `output_tokens` INT UNSIGNED DEFAULT NULL AFTER `input_tokens`,
 ADD COLUMN `total_tokens` INT UNSIGNED DEFAULT NULL AFTER `output_tokens`,

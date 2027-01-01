@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,7 @@ use App\Helpers\ApiResponse;
 use App\Helpers\WebSpaceGateway;
 use App\Helpers\WebSpaceDaemonSync;
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\WebSpaceWafSettings;
 use App\Helpers\WebSpacePathValidator;
 use App\Helpers\WebSpaceActivityLogger;
@@ -151,7 +151,7 @@ class WebSpaceWafController
         $dirs = array_slice(array_values(array_unique($dirs)), 0, 8);
 
         foreach ($dirs as $dir) {
-            $list = FeatherQuilldClient::listWebSpaceFiles($webNode, $uuid, ['directory' => $dir, 'per_page' => 250]);
+            $list = AegisOneQuilldClient::listWebSpaceFiles($webNode, $uuid, ['directory' => $dir, 'per_page' => 250]);
             if (!$list['ok']) {
                 continue;
             }
@@ -184,7 +184,7 @@ class WebSpaceWafController
             if (count($pages) >= self::MAX_PAGES) {
                 break;
             }
-            $read = FeatherQuilldClient::getWebSpaceFileContents($webNode, $uuid, ltrim($path, '/'));
+            $read = AegisOneQuilldClient::getWebSpaceFileContents($webNode, $uuid, ltrim($path, '/'));
             if (!$read['ok']) {
                 continue;
             }
@@ -215,7 +215,7 @@ class WebSpaceWafController
      */
     private function stats(array $ctx, string $range, int $events): array
     {
-        $daemon = FeatherQuilldClient::getWebSpaceWafStats($ctx['webNode'], (string) $ctx['space']['uuid'], $range, $events);
+        $daemon = AegisOneQuilldClient::getWebSpaceWafStats($ctx['webNode'], (string) $ctx['space']['uuid'], $range, $events);
         if (!$daemon['ok'] || !is_array($daemon['body'])) {
             return [];
         }
@@ -345,7 +345,7 @@ class WebSpaceWafController
             if (!WebSpaceWafSettings::isValidPath($file)) {
                 continue;
             }
-            $read = FeatherQuilldClient::getWebSpaceFileContents($webNode, $uuid, ltrim($file, '/'));
+            $read = AegisOneQuilldClient::getWebSpaceFileContents($webNode, $uuid, ltrim($file, '/'));
             if (!$read['ok']) {
                 continue;
             }

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -36,7 +36,7 @@ class DatabaseManagmentController
      * @var array<string, list<string>>
      */
     private const PLUGIN_IDENTIFIER_ALIASES = [
-        'featherimages' => ['imagehosting'],
+        'aegisoneimages' => ['imagehosting'],
     ];
 
     #[OA\Get(
@@ -159,7 +159,7 @@ class DatabaseManagmentController
             $lines[] = '✅ Connected to database! (' . $connectionTime . 'ms)';
 
             // Ensure migrations table exists
-            $migrationsSql = "CREATE TABLE IF NOT EXISTS `featherpanel_migrations` (
+            $migrationsSql = "CREATE TABLE IF NOT EXISTS `aegisone_migrations` (
 				`id` INT NOT NULL AUTO_INCREMENT COMMENT 'The id of the migration!',
 				`script` TEXT NOT NULL COMMENT 'The script to be migrated!',
 				`migrated` ENUM('true','false') NOT NULL DEFAULT 'true' COMMENT 'Did we migrate this already?',
@@ -216,7 +216,7 @@ class DatabaseManagmentController
                 $mt = microtime(true);
                 try {
                     $pdo->exec($sql);
-                    $ins = $pdo->prepare('INSERT INTO featherpanel_migrations (script, migrated) VALUES (:script, :migrated)');
+                    $ins = $pdo->prepare('INSERT INTO aegisone_migrations (script, migrated) VALUES (:script, :migrated)');
                     $ins->execute(['script' => $scriptIdentifier, 'migrated' => 'true']);
                     $lines[] = '✅ Success: ' . $displayName . ' (' . round((microtime(true) - $mt) * 1000, 2) . 'ms)';
                     ++$executed;
@@ -398,7 +398,7 @@ class DatabaseManagmentController
 
         $placeholders = implode(', ', array_fill(0, count($candidates), '?'));
         $stmt = $pdo->prepare(
-            "SELECT script FROM featherpanel_migrations WHERE migrated = 'true' AND script IN ({$placeholders}) LIMIT 1"
+            "SELECT script FROM aegisone_migrations WHERE migrated = 'true' AND script IN ({$placeholders}) LIMIT 1"
         );
         $stmt->execute($candidates);
         $matchedScript = $stmt->fetchColumn();
@@ -409,14 +409,14 @@ class DatabaseManagmentController
 
         if ($matchedScript !== $scriptIdentifier) {
             $existsStmt = $pdo->prepare(
-                "SELECT COUNT(*) FROM featherpanel_migrations WHERE script = :script AND migrated = 'true'"
+                "SELECT COUNT(*) FROM aegisone_migrations WHERE script = :script AND migrated = 'true'"
             );
             $existsStmt->execute(['script' => $scriptIdentifier]);
             if ((int) $existsStmt->fetchColumn() > 0) {
-                $delete = $pdo->prepare('DELETE FROM featherpanel_migrations WHERE script = :old_script');
+                $delete = $pdo->prepare('DELETE FROM aegisone_migrations WHERE script = :old_script');
                 $delete->execute(['old_script' => $matchedScript]);
             } else {
-                $update = $pdo->prepare('UPDATE featherpanel_migrations SET script = :new_script WHERE script = :old_script');
+                $update = $pdo->prepare('UPDATE aegisone_migrations SET script = :new_script WHERE script = :old_script');
                 $update->execute([
                     'new_script' => $scriptIdentifier,
                     'old_script' => $matchedScript,

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { useCallback, useEffect, useMemo, useState, Fragment } from 'react';
 import axios from 'axios';
 import {
@@ -47,7 +47,7 @@ import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { WebSpaceCard, type DashboardWebSpace } from '@/components/webspace/WebSpaceCard';
 import { WebSpaceEmptyState } from '@/components/webspace/WebSpaceEmptyState';
 import { cn } from '@/lib/utils';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Checkbox } from '@/components/ui/checkbox';
 import { getWebSpaceRouteId } from '@/lib/webspace-switch';
 import { displayWebSpaceStatus } from '@/lib/webspace-utils';
@@ -320,7 +320,7 @@ export default function WebSpacesDashboardPage() {
                     <div
                         className={cn(
                             'flex min-h-9 flex-wrap items-center justify-between gap-3',
-                            selectedIds.length > 0 && 'fp-surface-solid rounded-lg border px-4 py-2',
+                            selectedIds.length > 0 && 'aegisone-surface-solid rounded-lg border px-4 py-2',
                         )}
                     >
                         <div className='flex flex-wrap items-center gap-2 text-sm'>
@@ -414,7 +414,7 @@ export default function WebSpacesDashboardPage() {
                     ) : (
                         <>
                             {totalPages > 1 && (
-                                <div className='fp-surface-solid mb-4 flex items-center justify-between gap-4 rounded-lg border px-4 py-3'>
+                                <div className='aegisone-surface-solid mb-4 flex items-center justify-between gap-4 rounded-lg border px-4 py-3'>
                                     <button
                                         onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                                         disabled={currentPage <= 1}

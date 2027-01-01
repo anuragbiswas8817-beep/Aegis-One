@@ -1,37 +1,37 @@
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 /// <summary>
-/// One-time agreement to the MythicalSystems terms, privacy policy and EULA and the FeatherPanel license,
+/// One-time agreement to the MythicalSystems terms, privacy policy and EULA and the AegisOne license,
 /// asked before the installer changes anything. The documents can be read right here (fetched and shown in a
-/// scrolling reader). Recorded in .featherpanel.conf (TERMS_ACCEPTED_VERSION / _AT) and in <see cref="StateFile"/>,
+/// scrolling reader). Recorded in .aegisone.conf (TERMS_ACCEPTED_VERSION / _AT) and in <see cref="StateFile"/>,
 /// which an uninstall leaves alone, so the question comes once per machine.
 /// Bump <see cref="Version"/> when the documents change so everyone is asked again.
-/// Without a terminal, FP_ACCEPT_TERMS=yes (answers file: accept_terms) accepts.
+/// Without a terminal, AEGISONE_ACCEPT_TERMS=yes (answers file: accept_terms) accepts.
 /// </summary>
 public static class TermsService
 {
-    public const int Version = 1;
+    public const int Version = 2;
 
     public sealed record Document(string Name, string Url, string Summary);
 
     public static readonly Document[] Documents =
     {
-        new("Terms of Service", "https://www.mythicalsystems.org/terms", "rules for using MythicalSystems software and services"),
-        new("Privacy Policy", "https://www.mythicalsystems.org/privacy", "what is collected (for example support log uploads) and how it is handled"),
-        new("End User License Agreement", "https://www.mythicalsystems.org/eula", "your rights to install and run the software"),
-        new("FeatherPanel License (AGPL-3.0)", "https://github.com/MythicalLTD/FeatherPanel/blob/main/LICENSE",
-            "if you modify FeatherPanel and offer it to others over a network, you share your changes"),
+        new("Terms of Service", "https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE", "rules for using AegisOne software and services"),
+        new("Privacy Policy", "https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE", "what is collected (for example support log uploads) and how it is handled"),
+        new("End User License Agreement", "https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE", "your rights to install and run the software"),
+        new("AegisOne License (AGPL-3.0)", "https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE",
+            "if you modify AegisOne and offer it to others over a network, you share your changes"),
     };
 
-    /// <summary>Outside the panel folder (~/.config/feathercli for root on Linux), so uninstalling keeps the answer.</summary>
+    /// <summary>Outside the panel folder (~/.config/aegisonecli for root on Linux), so uninstalling keeps the answer.</summary>
     public static string StateFile => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create) is { Length: > 0 } dir
             ? dir : Path.GetTempPath(),
-        "feathercli", "terms-accepted");
+        "aegisonecli", "terms-accepted");
 
     public static bool Accepted(InstallerConfig config)
     {
@@ -65,16 +65,16 @@ public static class TermsService
     {
         if (Accepted(config)) return true;
 
-        if (InstallerOptions.Env("FP_ACCEPT_TERMS")?.ToLowerInvariant() is "1" or "y" or "yes" or "true")
+        if (InstallerOptions.Env("AEGISONE_ACCEPT_TERMS")?.ToLowerInvariant() is "1" or "y" or "yes" or "true")
         {
-            Record(config, "FP_ACCEPT_TERMS");
+            Record(config, "AEGISONE_ACCEPT_TERMS");
             return true;
         }
 
         AnsiConsole.Write(Card());
         if (!Theme.Interactive || unattended)
         {
-            AnsiConsole.MarkupLine("[red]The terms have not been accepted.[/] Read them, then set [bold]FP_ACCEPT_TERMS=yes[/] (answers file: [bold]accept_terms: yes[/]).");
+            AnsiConsole.MarkupLine("[red]The terms have not been accepted.[/] Read them, then set [bold]AEGISONE_ACCEPT_TERMS=yes[/] (answers file: [bold]accept_terms: yes[/]).");
             return false;
         }
 

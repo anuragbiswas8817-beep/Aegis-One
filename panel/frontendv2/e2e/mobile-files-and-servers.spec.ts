@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -71,7 +71,7 @@ for (const [name, viewport] of Object.entries({
                 });
             }
             // A desktop preference must not override the touch default.
-            await context.addInitScript(() => localStorage.setItem('featherpanel-file-editor-engine', 'monaco'));
+            await context.addInitScript(() => localStorage.setItem('aegisone-file-editor-engine', 'monaco'));
             await signIn();
             mockEditor(api);
             await page.goto(EDIT_URL);
@@ -196,7 +196,7 @@ test.describe('web space', () => {
                 state = 'stopped';
                 return current();
             });
-        await context.addInitScript(() => localStorage.setItem('featherpanel-file-editor-engine', 'codemirror'));
+        await context.addInitScript(() => localStorage.setItem('aegisone-file-editor-engine', 'codemirror'));
 
         await page.goto(`/webspace/${SPACE}/files`);
         await page.getByRole('button', { name: 'Stop', exact: true }).click();

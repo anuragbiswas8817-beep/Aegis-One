@@ -16,8 +16,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/zeebo/blake3"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem"
 )
 
 const reconcileInterval = time.Second

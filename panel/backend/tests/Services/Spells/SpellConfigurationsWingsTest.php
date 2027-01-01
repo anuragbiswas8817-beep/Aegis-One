@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -75,13 +75,13 @@ class SpellConfigurationsWingsTest extends TestCase
         $this->tokenId = 'tid' . bin2hex(random_bytes(6));
         $this->tokenSecret = 'sec' . bin2hex(random_bytes(12));
 
-        $this->pdo->prepare('INSERT INTO featherpanel_locations (name, description) VALUES (?, ?)')->execute(['cfg-loc-' . $this->suffix, 't']);
+        $this->pdo->prepare('INSERT INTO aegisone_locations (name, description) VALUES (?, ?)')->execute(['cfg-loc-' . $this->suffix, 't']);
         $this->locationId = (int) $this->pdo->lastInsertId();
-        $this->pdo->prepare('INSERT INTO featherpanel_locations (name, description) VALUES (?, ?)')->execute(['cfg-loc2-' . $this->suffix, 't']);
+        $this->pdo->prepare('INSERT INTO aegisone_locations (name, description) VALUES (?, ?)')->execute(['cfg-loc2-' . $this->suffix, 't']);
         $this->otherLocationId = (int) $this->pdo->lastInsertId();
-        $this->pdo->prepare('INSERT INTO featherpanel_realms (name) VALUES (?)')->execute(['cfg-realm-' . $this->suffix]);
+        $this->pdo->prepare('INSERT INTO aegisone_realms (name) VALUES (?)')->execute(['cfg-realm-' . $this->suffix]);
         $this->realmId = (int) $this->pdo->lastInsertId();
-        $this->pdo->prepare('INSERT INTO featherpanel_spells (uuid, realm_id, author, name, startup, docker_images, config_files, config_startup, config_logs, config_stop, features) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        $this->pdo->prepare('INSERT INTO aegisone_spells (uuid, realm_id, author, name, startup, docker_images, config_files, config_startup, config_logs, config_stop, features) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
             ->execute([
                 $this->uuid(), $this->realmId, 'test@example.com', 'cfg-spell-' . $this->suffix,
                 'java -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}}',
@@ -93,24 +93,24 @@ class SpellConfigurationsWingsTest extends TestCase
                 '["eula"]',
             ]);
         $this->spellId = (int) $this->pdo->lastInsertId();
-        $this->pdo->prepare('INSERT INTO featherpanel_nodes (uuid, name, location_id, fqdn, daemonListen, daemon_token_id, daemon_token) VALUES (?, ?, ?, ?, ?, ?, ?)')
+        $this->pdo->prepare('INSERT INTO aegisone_nodes (uuid, name, location_id, fqdn, daemonListen, daemon_token_id, daemon_token) VALUES (?, ?, ?, ?, ?, ?, ?)')
             ->execute([$this->uuid(), 'cfg-node-' . $this->suffix, $this->locationId, '127.0.0.1', 1, $app->encryptValue($this->tokenId), $app->encryptValue($this->tokenSecret)]);
         $this->nodeId = (int) $this->pdo->lastInsertId();
-        $this->pdo->prepare('INSERT INTO featherpanel_allocations (node_id, ip, port) VALUES (?, ?, ?)')->execute([$this->nodeId, '192.0.2.20', random_int(20000, 60000)]);
+        $this->pdo->prepare('INSERT INTO aegisone_allocations (node_id, ip, port) VALUES (?, ?, ?)')->execute([$this->nodeId, '192.0.2.20', random_int(20000, 60000)]);
         $this->allocationId = (int) $this->pdo->lastInsertId();
-        $owner = (int) $this->pdo->query('SELECT id FROM featherpanel_users ORDER BY id ASC LIMIT 1')->fetchColumn();
+        $owner = (int) $this->pdo->query('SELECT id FROM aegisone_users ORDER BY id ASC LIMIT 1')->fetchColumn();
         if ($owner <= 0) {
-            $this->pdo->prepare('INSERT INTO featherpanel_users (username, first_name, last_name, email, password, remember_token, uuid, role_id) VALUES (?, ?, ?, ?, ?, ?, ?, 1)')
+            $this->pdo->prepare('INSERT INTO aegisone_users (username, first_name, last_name, email, password, remember_token, uuid, role_id) VALUES (?, ?, ?, ?, ?, ?, ?, 1)')
                 ->execute(['cfgowner' . $this->suffix, 'C', 'O', 'cfgowner' . $this->suffix . '@example.com', 'x', bin2hex(random_bytes(16)), $this->uuid()]);
             $owner = (int) $this->pdo->lastInsertId();
             $this->createdOwnerId = $owner;
         }
-        $this->admin = (array) $this->pdo->query('SELECT * FROM featherpanel_users WHERE id = ' . $owner)->fetch(\PDO::FETCH_ASSOC);
+        $this->admin = (array) $this->pdo->query('SELECT * FROM aegisone_users WHERE id = ' . $owner)->fetch(\PDO::FETCH_ASSOC);
         $this->serverUuid = $this->uuid();
-        $this->pdo->prepare('INSERT INTO featherpanel_servers (uuid, uuidShort, node_id, name, owner_id, memory, swap, disk, io, cpu, allocation_id, realms_id, spell_id, startup, image) VALUES (?, ?, ?, ?, ?, 2048, 0, 1024, 500, 100, ?, ?, ?, ?, ?)')
+        $this->pdo->prepare('INSERT INTO aegisone_servers (uuid, uuidShort, node_id, name, owner_id, memory, swap, disk, io, cpu, allocation_id, realms_id, spell_id, startup, image) VALUES (?, ?, ?, ?, ?, 2048, 0, 1024, 500, 100, ?, ?, ?, ?, ?)')
             ->execute([$this->serverUuid, substr(str_replace('-', '', $this->serverUuid), 0, 8), $this->nodeId, 'cfg-server-' . $this->suffix, $owner, $this->allocationId, $this->realmId, $this->spellId, 'java -Xmx{{SERVER_MEMORY}}M -jar server.jar', 'ghcr.io/test/java:21']);
         $this->serverId = (int) $this->pdo->lastInsertId();
-        $this->pdo->prepare('UPDATE featherpanel_allocations SET server_id = ? WHERE id = ?')->execute([$this->serverId, $this->allocationId]);
+        $this->pdo->prepare('UPDATE aegisone_allocations SET server_id = ? WHERE id = ?')->execute([$this->serverId, $this->allocationId]);
     }
 
     protected function tearDown(): void
@@ -125,14 +125,14 @@ class SpellConfigurationsWingsTest extends TestCase
                 ->execute(array_values($row));
         }
         foreach ([
-            ['featherpanel_servers', $this->serverId],
-            ['featherpanel_allocations', $this->allocationId],
-            ['featherpanel_nodes', $this->nodeId],
-            ['featherpanel_spells', $this->spellId],
-            ['featherpanel_realms', $this->realmId],
-            ['featherpanel_locations', $this->locationId],
-            ['featherpanel_locations', $this->otherLocationId],
-            ['featherpanel_users', $this->createdOwnerId],
+            ['aegisone_servers', $this->serverId],
+            ['aegisone_allocations', $this->allocationId],
+            ['aegisone_nodes', $this->nodeId],
+            ['aegisone_spells', $this->spellId],
+            ['aegisone_realms', $this->realmId],
+            ['aegisone_locations', $this->locationId],
+            ['aegisone_locations', $this->otherLocationId],
+            ['aegisone_users', $this->createdOwnerId],
         ] as [$table, $id]) {
             if ($id > 0) {
                 $this->pdo->prepare('DELETE FROM ' . $table . ' WHERE id = ?')->execute([$id]);
@@ -152,7 +152,7 @@ class SpellConfigurationsWingsTest extends TestCase
         $this->createConfig(['name' => 'Off', 'enabled' => false, 'docker_image_override' => 'ghcr.io/off:1']);
 
         $this->assertSame($this->normalize($before), $this->normalize($this->wingsConfig()));
-        $this->assertStringContainsString('# Added by FeatherPanel (Server Startup)', $before['settings']['invocation']);
+        $this->assertStringContainsString('# Added by AegisOne (Server Startup)', $before['settings']['invocation']);
     }
 
     public function testMatchingConfigurationsReachWingsInPriorityOrder(): void
@@ -181,7 +181,7 @@ class SpellConfigurationsWingsTest extends TestCase
 
         $config = $this->wingsConfig();
         $settings = $config['settings'];
-        $this->assertSame('java -Xmx{{SERVER_MEMORY}}M -Dnode=1 -jar server.jar # Added by FeatherPanel (Spell Configuration)', $settings['invocation']);
+        $this->assertSame('java -Xmx{{SERVER_MEMORY}}M -Dnode=1 -jar server.jar # Added by AegisOne (Spell Configuration)', $settings['invocation']);
         $this->assertSame('ghcr.io/test/java:17', $settings['container']['image']);
         $this->assertSame('80', $settings['environment']['MAX_PLAYERS']);
         $this->assertSame('Europe/Vienna', $settings['environment']['TZ']);

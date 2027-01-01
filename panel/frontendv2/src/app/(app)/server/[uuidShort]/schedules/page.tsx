@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,8 +16,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { activateOnKey } from '@/lib/a11y';
-import { BlockedState } from '@/components/featherui/BlockedState';
-import { DataTable, RowActionsMenu } from '@/components/featherui/DataTable';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
+import { DataTable, RowActionsMenu } from '@/components/aegisoneui/DataTable';
 
 import * as React from 'react';
 import { useParams, useRouter, usePathname } from 'next/navigation';
@@ -46,15 +46,15 @@ import {
 
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
 import { ServerPageTips } from '@/components/server/ServerPageTips';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { Button } from '@/components/featherui/Button';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { Button } from '@/components/aegisoneui/Button';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
 import { formatDateTimeInTz, formatRelativeTime } from '@/lib/dateUtils';
 import { describeCronParts } from '@/lib/cron-describe';
-import { StatBand, type StatBandItem } from '@/components/featherui/StatBand';
+import { StatBand, type StatBandItem } from '@/components/aegisoneui/StatBand';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
@@ -62,10 +62,10 @@ import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { cn, isEnabledUnlessExplicitlyFalse } from '@/lib/utils';
 import type { Schedule, SchedulePagination } from '@/types/server';
 import { safeBack } from '@/lib/safe-back';
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import { ScheduleRunsSheet } from '@/components/server/schedule/ScheduleRunsSheet';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { StatusBadge } from '@/components/servers/StatusBadge';
 import { useQueryDialog } from '@/hooks/useQueryDialog';
 import { ScheduleFormDialog } from './ScheduleFormDialog';
@@ -452,7 +452,7 @@ export default function ServerSchedulesPage() {
                                 header: t('serverSchedules.name'),
                                 cell: (schedule) => (
                                     <div className='flex min-w-0 items-center gap-3'>
-                                        <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                                        <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                                             <Calendar className='h-4 w-4' />
                                         </span>
                                         <p className='truncate font-medium'>{schedule.name}</p>
@@ -712,7 +712,7 @@ export default function ServerSchedulesPage() {
                         <div className='bg-border h-px flex-1' />
                     </div>
                     <textarea
-                        className='fp-surface-inset text-foreground placeholder:text-muted-foreground focus:ring-primary min-h-40 w-full resize-none rounded-lg border p-3 font-mono text-xs focus:ring-1 focus:outline-none'
+                        className='aegisone-surface-inset text-foreground placeholder:text-muted-foreground focus:ring-primary min-h-40 w-full resize-none rounded-lg border p-3 font-mono text-xs focus:ring-1 focus:outline-none'
                         placeholder='{"name": "My Schedule", "cron_minute": "0", ...}'
                         value={importJson}
                         onChange={(e) => setImportJson(e.target.value)}

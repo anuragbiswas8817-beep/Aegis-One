@@ -2,7 +2,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Spectre.Console;
 
-namespace FeatherCli.Installer.Ui;
+namespace AegisOneCli.Installer.Ui;
 
 /// <summary>
 /// Turns Markdown (or plain text) into Spectre markup lines wrapped to a width: headings, bold and italic, inline

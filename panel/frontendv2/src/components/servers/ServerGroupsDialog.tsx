@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,8 +19,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { Check, Layers, Loader2, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { Dialog, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { cn } from '@/lib/utils';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { serversApi } from '@/lib/servers-api';
@@ -219,7 +219,7 @@ export function ServerGroupsDialog({ open, onClose, groups, onGroupsChange, t }:
             <div className='space-y-5 p-2' data-testid='server-groups-dialog'>
                 <DialogHeader>
                     <div className='flex items-start gap-4'>
-                        <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                             <Layers className='h-4 w-4' />
                         </div>
                         <div className='min-w-0 flex-1 space-y-0.5'>

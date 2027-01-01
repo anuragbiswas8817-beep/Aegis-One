@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,8 +18,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useSession } from '@/contexts/SessionContext';
-import { Input } from '@/components/featherui/Input';
-import { Button } from '@/components/featherui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Button } from '@/components/aegisoneui/Button';
 import { Mail, Lock, User, ArrowRight } from 'lucide-react';
 import { useSettings } from '@/contexts/SettingsContext';
 import { GoogleIcon, GitHubIcon, ssoLoginUrl } from '@/components/auth/SsoProviderIcons';
@@ -137,7 +137,7 @@ export default function RegisterForm() {
             if (payload?.error_code === 'TWO_FACTOR_REQUIRED' && payload.data?.email) {
                 if (payload.data.challenge) {
                     try {
-                        sessionStorage.setItem('fp_2fa_challenge', payload.data.challenge);
+                        sessionStorage.setItem('aegisone_2fa_challenge', payload.data.challenge);
                     } catch {
                         /* ignore */
                     }

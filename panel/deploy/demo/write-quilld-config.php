@@ -4,7 +4,7 @@
 declare(strict_types=1);
 
 /**
- * Writes FeatherQuilld config.yml from the demo web node (for optional daemon use).
+ * Writes AegisOneQuilld config.yml from the demo web node (for optional daemon use).
  */
 
 define('APP_PUBLIC', '/var/www/html');
@@ -31,8 +31,8 @@ if (!file_exists(APP_PUBLIC . '/storage/config/.env')) {
 // Replace kernel soft-boot with CLI DB boot
 $app = new App(false, false, true);
 
-$configPath = getenv('DEMO_QUILL_CONFIG_PATH') ?: '/etc/featherquilld/config.yml';
-$nodeName = getenv('DEMO_QUILL_NODE_NAME') ?: 'Demo FeatherQuill';
+$configPath = getenv('DEMO_QUILL_CONFIG_PATH') ?: '/etc/aegisonequilld/config.yml';
+$nodeName = getenv('DEMO_QUILL_NODE_NAME') ?: 'Demo AegisOneQuill';
 
 $node = null;
 foreach (WebNode::getAllWebNodes() as $row) {
@@ -55,20 +55,20 @@ if ($panelUrl === '') {
     $panelUrl = 'http://backend:80';
 }
 
-$quillRoot = rtrim(getenv('DEMO_QUILL_ROOT_PATH') ?: '/var/lib/featherquilld-demo', '/');
+$quillRoot = rtrim(getenv('DEMO_QUILL_ROOT_PATH') ?: '/var/lib/aegisonequilld-demo', '/');
 $port = (int) ($node['daemonListen'] ?? 8989);
 $sftpPort = (int) (getenv('DEMO_QUILL_SFTP_PORT') ?: 2222);
 
 // Panel builder is minimal; append Docker-friendly system paths (host==container).
-$baseYaml = WebNode::generateFeatherQuilldConfigYaml($node, $panelUrl);
+$baseYaml = WebNode::generateAegisOneQuilldConfigYaml($node, $panelUrl);
 $extra = <<<YAML
 
 # --- demo docker overrides ---
 system:
   data: {$quillRoot}/webspaces
   root_directory: {$quillRoot}
-  tmp_directory: /tmp/featherquilld-demo
-  log_directory: /var/log/featherquilld
+  tmp_directory: /tmp/aegisonequilld-demo
+  log_directory: /var/log/aegisonequilld
 api:
   host: 0.0.0.0
   port: {$port}
@@ -100,15 +100,15 @@ remote:
   panel: '{$panelUrl}'
   config_path: /api/quilld-remote/config
   health_path: /api/quilld-remote/health
-  app_name: 'FeatherPanel Demo'
+  app_name: 'AegisOne Demo'
   timeout: 30
   retry_limit: 10
   custom_headers: {  }
 system:
   root_directory: {$quillRoot}
   data: {$quillRoot}/webspaces
-  tmp_directory: /tmp/featherquilld-demo
-  log_directory: /var/log/featherquilld
+  tmp_directory: /tmp/aegisonequilld-demo
+  log_directory: /var/log/aegisonequilld
   backups:
     provider: local
   proxy:
@@ -144,5 +144,5 @@ if (file_put_contents($configPath, $yaml) === false) {
 }
 
 chmod($configPath, 0640);
-quill_log('Wrote FeatherQuilld config for "' . $nodeName . '" → ' . $configPath . " (remote={$panelUrl}, root={$quillRoot})");
+quill_log('Wrote AegisOneQuilld config for "' . $nodeName . '" → ' . $configPath . " (remote={$panelUrl}, root={$quillRoot})");
 exit(0);

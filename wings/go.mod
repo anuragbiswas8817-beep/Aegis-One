@@ -1,4 +1,4 @@
-module github.com/mythicalltd/featherwings
+module github.com/anuragbiswas8817-beep/Aegis-One/wings
 
 go 1.26.0
 

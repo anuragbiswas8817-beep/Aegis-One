@@ -1,30 +1,30 @@
 #!/bin/bash
-# LEGACY: only installer/install.bash still runs this. FeatherCli installs, updates and removes
+# LEGACY: only installer/install.bash still runs this. AegisOneCli installs, updates and removes
 # source installs natively (cli/Installer/Services/SourcePanelService.cs); change both until install.bash is retired.
 
 set -euo pipefail
 
-PANEL_DIR="${PANEL_DIR:-/var/www/featherpanel}"
+PANEL_DIR="${PANEL_DIR:-/var/www/aegisone}"
 PANEL_GIT_REF_TYPE="${PANEL_GIT_REF_TYPE:-branch}"
 PANEL_GIT_REF="${PANEL_GIT_REF:-develop}"
 BACKEND_DIR="${BACKEND_DIR:-${PANEL_DIR}/backend}"
 FRONTEND_DIR="${FRONTEND_DIR:-${PANEL_DIR}/frontendv2}"
 RUNNER_DIR="${RUNNER_DIR:-${PANEL_DIR}/runner}"
 MCP_DIR="${MCP_DIR:-${PANEL_DIR}/mcp}"
-MCP_SERVICE_NAME="${MCP_SERVICE_NAME:-featherpanel-mcp}"
+MCP_SERVICE_NAME="${MCP_SERVICE_NAME:-aegisone-mcp}"
 # Node major the frontend is built and tested with.
 NODE_VERSION="${NODE_VERSION:-24}"
 # V8 heap for "next build": Node's default limit (sized from RAM) is too small for
 # this frontend on common VPS sizes ("JavaScript heap out of memory").
 FRONTEND_BUILD_HEAP_MB="${FRONTEND_BUILD_HEAP_MB:-4096}"
 
-NEXT_SERVICE_NAME="${NEXT_SERVICE_NAME:-featherpanel-next}"
-RUNNER_SERVICE_NAME="${RUNNER_SERVICE_NAME:-featherpanel-async-runner}"
-NGINX_SITE_NAME="${NGINX_SITE_NAME:-FeatherPanel.conf}"
+NEXT_SERVICE_NAME="${NEXT_SERVICE_NAME:-aegisone-next}"
+RUNNER_SERVICE_NAME="${RUNNER_SERVICE_NAME:-aegisone-async-runner}"
+NGINX_SITE_NAME="${NGINX_SITE_NAME:-AegisOne.conf}"
 NGINX_SITE_FILE="${NGINX_SITE_FILE:-/etc/nginx/sites-available/${NGINX_SITE_NAME}}"
 # frankenphp (default): FrankenPHP worker mode + Mercure on 127.0.0.1:8721.
 # fpm: keep an existing nginx + php-fpm backend untouched.
-FEATHERPANEL_BACKEND="${FEATHERPANEL_BACKEND:-frankenphp}"
+AEGISONE_BACKEND="${AEGISONE_BACKEND:-frankenphp}"
 
 GIT_CLEAN_EXCLUDES=(
     -e 'backend/public/pma'
@@ -47,7 +47,7 @@ step() {
 banner() {
     echo ""
     echo "######################################################################"
-    echo "#                   FEATHERPANEL SOURCE PANEL UPDATE                 #"
+    echo "#                   AEGISONE SOURCE PANEL UPDATE                 #"
     echo "######################################################################"
 }
 
@@ -101,13 +101,13 @@ preserve_runtime_dirs() {
     PMA_UPDATE_BACKUP=""
     WEBMAIL_UPDATE_BACKUP=""
     if [ -f "${BACKEND_DIR}/public/pma/index.php" ]; then
-        PMA_UPDATE_BACKUP="$(mktemp -d /tmp/featherpanel-pma-XXXXXX)"
+        PMA_UPDATE_BACKUP="$(mktemp -d /tmp/aegisone-pma-XXXXXX)"
         cp -a "${BACKEND_DIR}/public/pma/." "${PMA_UPDATE_BACKUP}/"
         mkdir -p "${BACKEND_DIR}/storage/config"
         printf '%s\n' 'preserved' > "${BACKEND_DIR}/storage/config/phpmyadmin.installed"
     fi
     if [ -f "${BACKEND_DIR}/public/webmail/index.php" ]; then
-        WEBMAIL_UPDATE_BACKUP="$(mktemp -d /tmp/featherpanel-webmail-XXXXXX)"
+        WEBMAIL_UPDATE_BACKUP="$(mktemp -d /tmp/aegisone-webmail-XXXXXX)"
         cp -a "${BACKEND_DIR}/public/webmail/." "${WEBMAIL_UPDATE_BACKUP}/"
         mkdir -p "${BACKEND_DIR}/storage/config"
         printf '%s\n' 'preserved' > "${BACKEND_DIR}/storage/config/roundcube.installed"
@@ -178,7 +178,7 @@ set_runtime_permissions() {
         "${BACKEND_DIR}/public/webmail"
 
     chmod -R u+rwX,g+rwX,o-rwx "${BACKEND_DIR}/storage"
-    chown -R www-data:www-data /var/www/featherpanel/*
+    chown -R www-data:www-data /var/www/aegisone/*
 }
 
 update_repo() {
@@ -249,9 +249,9 @@ ensure_nginx_webmail_location() {
     local site_file=""
     for candidate in \
         "$NGINX_SITE_FILE" \
-        /etc/nginx/sites-available/FeatherPanel.conf \
-        /etc/nginx/sites-available/featherpanel.conf \
-        /etc/nginx/sites-available/featherpanel
+        /etc/nginx/sites-available/AegisOne.conf \
+        /etc/nginx/sites-available/aegisone.conf \
+        /etc/nginx/sites-available/aegisone
     do
         if [ -f "$candidate" ]; then
             site_file="$candidate"
@@ -260,7 +260,7 @@ ensure_nginx_webmail_location() {
     done
 
     if [ -z "$site_file" ]; then
-        echo "No FeatherPanel nginx site found; skipping /webmail location patch." >&2
+        echo "No AegisOne nginx site found; skipping /webmail location patch." >&2
         return 0
     fi
 
@@ -323,12 +323,12 @@ ensure_nginx_proxy_buffers() {
     local candidate
     for candidate in \
         "$NGINX_SITE_FILE" \
-        /etc/nginx/sites-available/FeatherPanel.conf \
-        /etc/nginx/sites-available/featherpanel.conf \
-        /etc/nginx/sites-available/featherpanel \
-        /etc/nginx/sites-enabled/featherpanel.conf \
-        /etc/nginx/sites-enabled/featherpanel \
-        /etc/nginx/sites-enabled/FeatherPanel.conf
+        /etc/nginx/sites-available/AegisOne.conf \
+        /etc/nginx/sites-available/aegisone.conf \
+        /etc/nginx/sites-available/aegisone \
+        /etc/nginx/sites-enabled/aegisone.conf \
+        /etc/nginx/sites-enabled/aegisone \
+        /etc/nginx/sites-enabled/AegisOne.conf
     do
         if [ -e "$candidate" ]; then
             site_file="$(readlink -f "$candidate" 2>/dev/null || printf '%s' "$candidate")"
@@ -337,7 +337,7 @@ ensure_nginx_proxy_buffers() {
     done
 
     if [ -z "$site_file" ] || [ ! -f "$site_file" ]; then
-        echo "No FeatherPanel nginx site found; skipping proxy buffer patch." >&2
+        echo "No AegisOne nginx site found; skipping proxy buffer patch." >&2
         return 0
     fi
 
@@ -397,8 +397,8 @@ ensure_nginx_proxy_buffers() {
 setup_frankenphp_backend() {
     local lib="${PANEL_DIR}/installer/source/lib/frankenphp.bash"
     local migrated=0 snapshot
-    if [ "$FEATHERPANEL_BACKEND" = "fpm" ]; then
-        echo "FEATHERPANEL_BACKEND=fpm: leaving the php-fpm backend as it is."
+    if [ "$AEGISONE_BACKEND" = "fpm" ]; then
+        echo "AEGISONE_BACKEND=fpm: leaving the php-fpm backend as it is."
         return 0
     fi
     if [ ! -f "$lib" ]; then
@@ -409,7 +409,7 @@ setup_frankenphp_backend() {
     . "$lib"
 
     step "Setting up the FrankenPHP backend (worker mode, Mercure, OPcache)..."
-    if ! (fp_setup_backend "$BACKEND_DIR"); then
+    if ! (aegisone_setup_backend "$BACKEND_DIR"); then
         echo "FrankenPHP setup failed; the backend stays on its current setup." >&2
         return 0
     fi
@@ -417,34 +417,34 @@ setup_frankenphp_backend() {
     snapshot="${NGINX_SITE_FILE}.bak.pre-frankenphp-update"
     [ -f "$NGINX_SITE_FILE" ] && cp -a "$NGINX_SITE_FILE" "$snapshot"
 
-    if [ -f "$NGINX_SITE_FILE" ] && grep -Eq "listen[[:space:]]+(127\.0\.0\.1:)?${FP_BACKEND_PORT}[[:space:];]" "$NGINX_SITE_FILE"; then
-        fp_strip_nginx_fpm_backend "$NGINX_SITE_FILE"
+    if [ -f "$NGINX_SITE_FILE" ] && grep -Eq "listen[[:space:]]+(127\.0\.0\.1:)?${AEGISONE_BACKEND_PORT}[[:space:];]" "$NGINX_SITE_FILE"; then
+        aegisone_strip_nginx_fpm_backend "$NGINX_SITE_FILE"
         migrated=1
     fi
-    fp_ensure_nginx_mercure_location "$NGINX_SITE_FILE"
+    aegisone_ensure_nginx_mercure_location "$NGINX_SITE_FILE"
     if ! nginx -t; then
         echo "nginx rejected the updated config, restoring the previous one." >&2
         restore_nginx_backup "$snapshot"
         return 0
     fi
-    # nginx must release port ${FP_BACKEND_PORT} before FrankenPHP binds it.
+    # nginx must release port ${AEGISONE_BACKEND_PORT} before FrankenPHP binds it.
     if [ "$migrated" -eq 1 ]; then
         systemctl restart nginx
     fi
 
-    if ! (fp_start_backend); then
+    if ! (aegisone_start_backend); then
         if [ "$migrated" -eq 1 ]; then
             echo "FrankenPHP did not start: rolling back to nginx + php-fpm." >&2
-            # shellcheck disable=SC2153 # FP_SERVICE_NAME comes from lib/frankenphp.bash
-            systemctl disable --now "${FP_SERVICE_NAME}.service" || true
+            # shellcheck disable=SC2153 # AEGISONE_SERVICE_NAME comes from lib/frankenphp.bash
+            systemctl disable --now "${AEGISONE_SERVICE_NAME}.service" || true
             restore_nginx_backup "$snapshot"
             nginx -t && systemctl restart nginx
         fi
-        echo "Backend left on the previous setup. Check: journalctl -u ${FP_SERVICE_NAME}" >&2
+        echo "Backend left on the previous setup. Check: journalctl -u ${AEGISONE_SERVICE_NAME}" >&2
         return 0
     fi
     if [ "$migrated" -eq 1 ]; then
-        echo "Backend moved to FrankenPHP. php-fpm is no longer used by FeatherPanel;"
+        echo "Backend moved to FrankenPHP. php-fpm is no longer used by AegisOne;"
         echo "disable it if nothing else needs it: systemctl disable --now 'php*-fpm'"
     fi
 }

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -100,7 +100,7 @@ import { FallbackImg } from '@/components/ui/fallback-img';
 
 /** Rows shown per VDS / web space section; the rest is one click away on the full list. */
 const SECTION_LIMIT = 6;
-const RECENT_SERVERS_KEY = 'featherpanel_recent_servers_v1';
+const RECENT_SERVERS_KEY = 'aegisone_recent_servers_v1';
 
 /** Servers the user opened lately, newest first, from the console's history in this browser. */
 function readRecent(): { uuidShort: string; lastViewedAt?: string }[] {
@@ -326,8 +326,8 @@ export default function DashboardPage() {
         if (!ticketsEnabled) return;
         void fetchTickets();
         const onReplied = () => void fetchTickets();
-        window.addEventListener('featherpanel:ticket-replied', onReplied);
-        return () => window.removeEventListener('featherpanel:ticket-replied', onReplied);
+        window.addEventListener('aegisone:ticket-replied', onReplied);
+        return () => window.removeEventListener('aegisone:ticket-replied', onReplied);
     }, [ticketsEnabled, fetchTickets]);
 
     /** Websocket data when connected, otherwise the last overview snapshot. */
@@ -629,7 +629,7 @@ export default function DashboardPage() {
 
     // Modules without resources get no tile; support stays as the way to ask for help.
     const statsBlock = loadingResources ? (
-        <div className='fp-surface h-[7.5rem] animate-pulse rounded-lg border' aria-busy='true' />
+        <div className='aegisone-surface h-[7.5rem] animate-pulse rounded-lg border' aria-busy='true' />
     ) : statTiles.length > 0 ? (
         <DashboardStatBand items={statTiles} compact={compact} />
     ) : null;
@@ -644,7 +644,7 @@ export default function DashboardPage() {
         ) : null;
 
     const sectionSkeleton = (
-        <div className='fp-surface space-y-2 rounded-lg border p-4' aria-busy='true'>
+        <div className='aegisone-surface space-y-2 rounded-lg border p-4' aria-busy='true'>
             <div className='bg-muted h-4 w-32 animate-pulse rounded' />
             {[0, 1, 2].map((i) => (
                 <div key={i} className='bg-muted/40 h-14 animate-pulse rounded-lg' style={{ opacity: 1 - i * 0.2 }} />
@@ -657,8 +657,8 @@ export default function DashboardPage() {
         .map((w) => w.id)
         .filter((id) => id === 'servers' || id === 'vds' || id === 'webspaces');
     const onboarding = (
-        <section className='fp-surface rounded-lg border p-6 text-center sm:p-8'>
-            <span className='fp-icon-tile mx-auto flex h-9 w-9 items-center justify-center rounded-lg'>
+        <section className='aegisone-surface rounded-lg border p-6 text-center sm:p-8'>
+            <span className='aegisone-icon-tile mx-auto flex h-9 w-9 items-center justify-center rounded-lg'>
                 <Server className='h-4 w-4' aria-hidden />
             </span>
             <h2 className='mt-4 text-base font-semibold'>{t('dashboard.home.onboarding.title')}</h2>
@@ -678,7 +678,7 @@ export default function DashboardPage() {
                 {kbEnabled && (
                     <Link
                         href='/dashboard/knowledgebase'
-                        className='fp-surface hover:text-foreground inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium'
+                        className='aegisone-surface hover:text-foreground inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium'
                     >
                         <BookOpen className='h-4 w-4' aria-hidden />
                         {t('dashboard.home.onboarding.guides')}
@@ -686,7 +686,7 @@ export default function DashboardPage() {
                 )}
                 <Link
                     href='/dashboard/account'
-                    className='fp-surface hover:text-foreground inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium'
+                    className='aegisone-surface hover:text-foreground inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium'
                 >
                     <Settings2 className='h-4 w-4' aria-hidden />
                     {t('dashboard.home.onboarding.account')}
@@ -768,7 +768,7 @@ export default function DashboardPage() {
         ) : null;
 
     const activityBlock = loadingActivity ? (
-        <div className='fp-surface space-y-2 rounded-lg border p-4' aria-busy='true'>
+        <div className='aegisone-surface space-y-2 rounded-lg border p-4' aria-busy='true'>
             <div className='bg-muted h-4 w-28 animate-pulse rounded' />
             {[0, 1, 2].map((i) => (
                 <div key={i} className='bg-muted/40 h-10 animate-pulse rounded-lg' />
@@ -796,7 +796,7 @@ export default function DashboardPage() {
     const profileBlock = user ? (
         <Link
             href='/dashboard/account'
-            className='fp-surface fp-surface-interactive flex min-w-0 items-center gap-3 rounded-lg border p-4'
+            className='aegisone-surface aegisone-surface-interactive flex min-w-0 items-center gap-3 rounded-lg border p-4'
         >
             <FallbackImg
                 src={user.avatar}
@@ -804,7 +804,7 @@ export default function DashboardPage() {
                 height={48}
                 className='border-primary/20 h-12 w-12 rounded-full border object-cover'
                 fallback={
-                    <span className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-full text-lg font-semibold'>
+                    <span className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-full text-lg font-semibold'>
                         {`${user.first_name?.[0] || ''}${user.last_name?.[0] || ''}`.toUpperCase()}
                     </span>
                 }
@@ -827,8 +827,8 @@ export default function DashboardPage() {
             icon: QUICK_ACTION_ICONS.servers,
         },
         serverTotal > 0 && {
-            key: 'featheros',
-            label: t('featheros.nav_open', { name: `${settings?.app_name || 'Panel'} OS` }),
+            key: 'aegisoneos',
+            label: t('aegisoneos.nav_open', { name: `${settings?.app_name || 'Panel'} OS` }),
             href: '/os',
             icon: QUICK_ACTION_ICONS.os,
             external: true,

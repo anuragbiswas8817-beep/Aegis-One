@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -306,7 +306,7 @@ class ObservabilityController
                 'redis_available' => $redis !== null,
                 'json_log_file' => $jsonFile,
                 'json_log_file_bytes' => is_file($jsonFile) ? (int) filesize($jsonFile) : 0,
-                'json_log_env_override' => strtolower(trim((string) App::env('FEATHERPANEL_LOG_FORMAT', ''))) === 'json',
+                'json_log_env_override' => strtolower(trim((string) App::env('AEGISONE_LOG_FORMAT', ''))) === 'json',
                 'loki' => LokiShipper::stats(),
                 'loki_push_url' => $config['loki_url'] !== '' ? LokiShipper::pushUrl($config['loki_url']) : null,
             ],

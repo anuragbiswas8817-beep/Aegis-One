@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,8 +22,8 @@ import { useWingsWebSocket, type CommandSuggestResponse } from '@/hooks/useWings
 import ServerHeader from '@/components/server/ServerHeader';
 import ServerConsoleStats from '@/components/server/ServerConsoleStats';
 import type { ServerTerminalRef, ConsoleFilterRule } from '@/components/server/ServerTerminal';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
 import { AlertTriangle, Wifi, WifiOff, Loader2, Copy } from 'lucide-react';
@@ -108,7 +108,7 @@ const ServerResourceGraphsLazy = lazy(() =>
 const MAX_PENDING_CONSOLE_LINES = 2000;
 
 function ConsoleTerminalFallback() {
-    return <div className='fp-surface h-full min-h-[22rem] w-full animate-pulse rounded-lg border' aria-hidden />;
+    return <div className='aegisone-surface h-full min-h-[22rem] w-full animate-pulse rounded-lg border' aria-hidden />;
 }
 
 export default function ServerConsolePage() {
@@ -213,7 +213,7 @@ export default function ServerConsolePage() {
         if (!serverUuid) return;
         hasLoadedFilters.current = false;
         try {
-            const stored = localStorage.getItem(`featherpanel_console_filters_${serverUuid}`);
+            const stored = localStorage.getItem(`aegisone_console_filters_${serverUuid}`);
             if (stored) {
                 const parsed = JSON.parse(stored) as ConsoleFilterRule[];
                 setConsoleFilters(parsed);
@@ -230,7 +230,7 @@ export default function ServerConsolePage() {
     useEffect(() => {
         if (!serverUuid || !hasLoadedFilters.current) return;
         try {
-            localStorage.setItem(`featherpanel_console_filters_${serverUuid}`, JSON.stringify(consoleFilters));
+            localStorage.setItem(`aegisone_console_filters_${serverUuid}`, JSON.stringify(consoleFilters));
         } catch {}
     }, [serverUuid, consoleFilters]);
 
@@ -516,11 +516,11 @@ export default function ServerConsolePage() {
     );
 
     const handleInstallStarted = useCallback(() => {
-        writeConsoleLine('\u001b[33m[FeatherPanel] Install started...\u001b[0m');
+        writeConsoleLine('\u001b[33m[AegisOne] Install started...\u001b[0m');
     }, [writeConsoleLine]);
 
     const handleInstallCompleted = useCallback(() => {
-        writeConsoleLine('\u001b[32m[FeatherPanel] Install completed.\u001b[0m');
+        writeConsoleLine('\u001b[32m[AegisOne] Install completed.\u001b[0m');
     }, [writeConsoleLine]);
 
     const handleCommandSuggestions = useCallback((response: CommandSuggestResponse) => {
@@ -650,8 +650,8 @@ export default function ServerConsolePage() {
     useEffect(() => {
         if (!server) return;
         void import('@/lib/plugin-sdk/event-bus').then(({ pluginEventBus }) =>
-            import('@/lib/plugin-sdk/ids').then(({ FP_EVENTS }) => {
-                pluginEventBus.emit(FP_EVENTS.SERVER_CONSOLE_READY, {
+            import('@/lib/plugin-sdk/ids').then(({ AEGISONE_EVENTS }) => {
+                pluginEventBus.emit(AEGISONE_EVENTS.SERVER_CONSOLE_READY, {
                     uuid: server.uuid,
                     uuidShort: server.uuidShort ?? serverUuid,
                 });
@@ -755,7 +755,7 @@ export default function ServerConsolePage() {
                     ) : (
                         <div
                             role='status'
-                            className='fp-surface-inset mt-24 flex w-full max-w-lg items-center gap-2.5 self-center rounded-lg border px-3 py-2 text-sm'
+                            className='aegisone-surface-inset mt-24 flex w-full max-w-lg items-center gap-2.5 self-center rounded-lg border px-3 py-2 text-sm'
                         >
                             <AlertTriangle className='h-4 w-4 shrink-0 text-amber-500' />
                             <span className='font-medium'>{t('serverConsole.subuserNoAccess')}</span>
@@ -899,7 +899,7 @@ export default function ServerConsolePage() {
                     {!canConnect && (
                         <div
                             role='status'
-                            className='fp-surface-inset flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm'
+                            className='aegisone-surface-inset flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm'
                         >
                             <AlertTriangle className='h-4 w-4 shrink-0 text-amber-500' />
                             <span className='font-medium'>{t('serverConsole.subuserNoAccess')}</span>
@@ -911,7 +911,7 @@ export default function ServerConsolePage() {
                     {canConnect && isServerSuspended && (
                         <div
                             role='status'
-                            className='fp-surface-inset flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm'
+                            className='aegisone-surface-inset flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm'
                         >
                             <AlertTriangle className='h-4 w-4 shrink-0 text-amber-500' />
                             <span className='font-medium'>{t('servers.status.suspended')}</span>

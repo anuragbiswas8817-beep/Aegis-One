@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -74,7 +74,7 @@ export function ChoicePickerSheet({
                             aria-pressed={selected}
                             className='border-border/50 hover:border-primary hover:bg-primary/5 flex w-full cursor-pointer items-center gap-3 rounded-lg border p-4 text-left transition-all'
                         >
-                            <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                            <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                                 {selected ? <Check className='h-4 w-4' /> : <Search className='h-4 w-4' />}
                             </span>
                             <span className='min-w-0 flex-1'>
@@ -108,7 +108,7 @@ export function PickerTrigger({ value, detail, placeholder, onClick, disabled }:
             onClick={onClick}
             disabled={disabled}
             aria-label={placeholder}
-            className='fp-surface-inset hover:border-primary/50 focus-visible:ring-ring flex min-h-12 w-full min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-lg border px-4 py-2 text-left text-sm transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50'
+            className='aegisone-surface-inset hover:border-primary/50 focus-visible:ring-ring flex min-h-12 w-full min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-lg border px-4 py-2 text-left text-sm transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50'
         >
             <span className='min-w-0 flex-1'>
                 <span className={value ? 'block truncate font-semibold' : 'text-muted-foreground block truncate'}>

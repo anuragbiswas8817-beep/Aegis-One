@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 
-const STORAGE_KEY = 'featherpanel_navbar_hover_reveal';
+const STORAGE_KEY = 'aegisone_navbar_hover_reveal';
 
 const listeners = new Set<() => void>();
 

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -32,7 +32,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Node status and live metrics read from the daemons' /health/ready and /metrics
- * endpoints, for game nodes (FeatherWings) and web nodes (FeatherQuilld).
+ * endpoints, for game nodes (AegisOneWings) and web nodes (AegisOneQuilld).
  */
 class NodeDaemonMetricsController
 {

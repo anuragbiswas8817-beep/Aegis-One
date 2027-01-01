@@ -1,18 +1,18 @@
 /**
- * Thin HTTP client for the FeatherPanel user API.
+ * Thin HTTP client for the AegisOne user API.
  */
 
 import { getApiKey } from "./auth.js";
 import { formatToolError, type ToolErrorContext } from "./errors.js";
 
-export class FeatherPanelApiError extends Error {
+export class AegisOneApiError extends Error {
   constructor(
     message: string,
     public readonly status: number,
     public readonly body: unknown,
   ) {
     super(message);
-    this.name = "FeatherPanelApiError";
+    this.name = "AegisOneApiError";
   }
 }
 
@@ -28,11 +28,11 @@ export type ApiEnvelope<T = unknown> = {
 };
 
 function panelBaseUrl(): string {
-  const raw = process.env.FEATHERPANEL_URL?.trim() || "http://localhost:4831";
+  const raw = process.env.AEGISONE_URL?.trim() || "http://localhost:4831";
   return raw.replace(/\/+$/, "");
 }
 
-export class FeatherPanelClient {
+export class AegisOneClient {
   constructor(private readonly apiKey: string) {}
 
   async request<T = unknown>(
@@ -85,7 +85,7 @@ export class FeatherPanelClient {
     if (options.rawResponse) {
       if (!response.ok) {
         const text = await response.text();
-        throw new FeatherPanelApiError(
+        throw new AegisOneApiError(
           `HTTP ${response.status}: ${text.slice(0, 500)}`,
           response.status,
           text,
@@ -102,8 +102,8 @@ export class FeatherPanelClient {
       const message =
         json?.error_message ||
         json?.message ||
-        `FeatherPanel API error (${response.status})`;
-      throw new FeatherPanelApiError(message, response.status, json);
+        `AegisOne API error (${response.status})`;
+      throw new AegisOneApiError(message, response.status, json);
     }
 
     return (json?.data ?? json) as T;
@@ -156,8 +156,8 @@ export class FeatherPanelClient {
   }
 }
 
-export function createClient(sessionId?: string): FeatherPanelClient {
-  return new FeatherPanelClient(getApiKey(sessionId));
+export function createClient(sessionId?: string): AegisOneClient {
+  return new AegisOneClient(getApiKey(sessionId));
 }
 
 export function toolText(data: unknown): {

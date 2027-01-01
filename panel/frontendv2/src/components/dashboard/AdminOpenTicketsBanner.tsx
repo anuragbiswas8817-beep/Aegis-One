@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,10 +21,10 @@ import { AlertTriangle, X } from 'lucide-react';
 import { useSession } from '@/contexts/SessionContext';
 import { useTranslation } from '@/contexts/TranslationContext';
 import Permissions from '@/lib/permissions';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { cn } from '@/lib/utils';
 
-const DISMISS_STORAGE_KEY = 'featherpanel_dismiss_admin_open_tickets_dashboard';
+const DISMISS_STORAGE_KEY = 'aegisone_dismiss_admin_open_tickets_dashboard';
 
 function readDismissedCount(): number | null {
     if (typeof window === 'undefined') {
@@ -86,7 +86,7 @@ export function AdminOpenTicketsBanner({ className }: { className?: string }) {
     }
 
     return (
-        <div className={cn('fp-surface relative shrink-0 rounded-lg border p-4', className)}>
+        <div className={cn('aegisone-surface relative shrink-0 rounded-lg border p-4', className)}>
             <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4'>
                 <div className='flex min-w-0 flex-1 items-start gap-3 pr-8 sm:pr-0'>
                     <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0 text-amber-500' />

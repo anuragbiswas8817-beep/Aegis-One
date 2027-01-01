@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ namespace App\Helpers;
 /**
  * Defense-in-depth path validation for WebSpace file-manager operations.
  *
- * FeatherQuilld (the daemon that actually touches the filesystem) is
+ * AegisOneQuilld (the daemon that actually touches the filesystem) is
  * expected to normalize/contain every path it receives, but this panel
  * proxies raw, user-controlled path strings straight through to it with
  * no validation of its own. That leaves a single point of failure: any

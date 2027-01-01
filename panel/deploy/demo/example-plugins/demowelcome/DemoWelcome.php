@@ -8,7 +8,7 @@ use App\Plugins\AppPlugin;
 use App\Plugins\PluginEvents;
 
 /**
- * Free example plugin for the public FeatherPanel demo.
+ * Free example plugin for the public AegisOne demo.
  * Intentionally minimal - shows up in the plugins list after bootstrap.
  */
 class DemoWelcome implements AppPlugin

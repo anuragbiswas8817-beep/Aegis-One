@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,8 +25,8 @@ use App\Chat\Database;
  */
 final class WebhookStore
 {
-    public const TABLE = 'featherpanel_webhooks';
-    public const DELIVERIES = 'featherpanel_webhook_deliveries';
+    public const TABLE = 'aegisone_webhooks';
+    public const DELIVERIES = 'aegisone_webhook_deliveries';
 
     public const STATUS_PENDING = 'pending';
     public const STATUS_SENDING = 'sending';

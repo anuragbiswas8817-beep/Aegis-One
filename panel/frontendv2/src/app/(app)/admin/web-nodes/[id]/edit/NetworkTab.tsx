@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,8 +16,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Input } from '@/components/aegisoneui/Input';
 import { Select } from '@/components/ui/select-native';
 import { Label } from '@/components/ui/label';
 import { Layers, Network, Plug, ShieldCheck } from 'lucide-react';
@@ -44,7 +44,7 @@ export function NetworkTab({ form, setForm, errors }: NetworkTabProps) {
                         <Label className='text-sm font-medium'>{t('admin.webNodes.form.fqdn')}</Label>
                         <Input
                             placeholder='web.node.example.com'
-                            data-fp-sensitive=''
+                            data-aegisone-sensitive=''
                             value={form.fqdn}
                             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                                 setForm({ ...form, fqdn: e.target.value })

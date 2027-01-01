@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -39,7 +39,7 @@ import {
 import { displayWebSpaceStatus, getWebSpaceStatusDotColor } from '@/lib/webspace-utils';
 import type { WebSpace } from '@/types/webspace';
 
-const SWITCHER_TAB_KEY = 'featherpanel_webspace_switcher_tab';
+const SWITCHER_TAB_KEY = 'aegisone_webspace_switcher_tab';
 
 interface WebSpaceSwitcherProps {
     fallbackTitle?: string;

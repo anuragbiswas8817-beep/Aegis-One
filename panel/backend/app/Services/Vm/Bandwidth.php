@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -66,7 +66,7 @@ class Bandwidth
 
     public static function usage(\PDO $pdo, int $instanceId, int $months = 6): array
     {
-        $stmt = $pdo->prepare('SELECT * FROM featherpanel_vm_bandwidth WHERE vm_instance_id = :id ORDER BY period DESC LIMIT ' . max(1, $months));
+        $stmt = $pdo->prepare('SELECT * FROM aegisone_vm_bandwidth WHERE vm_instance_id = :id ORDER BY period DESC LIMIT ' . max(1, $months));
         $stmt->execute(['id' => $instanceId]);
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
@@ -84,17 +84,17 @@ class Bandwidth
         $netout = max(0, (int) ($vm['netout'] ?? 0));
         $running = ($vm['status'] ?? '') === 'running';
 
-        $stmt = $pdo->prepare('SELECT * FROM featherpanel_vm_bandwidth WHERE vm_instance_id = :id AND period = :p');
+        $stmt = $pdo->prepare('SELECT * FROM aegisone_vm_bandwidth WHERE vm_instance_id = :id AND period = :p');
         $stmt->execute(['id' => $id, 'p' => $period]);
         $row = $stmt->fetch(\PDO::FETCH_ASSOC);
 
         if (!$row) {
             // New month: carry the counter baseline over and lift last month's actions.
-            $prev = $pdo->prepare('SELECT * FROM featherpanel_vm_bandwidth WHERE vm_instance_id = :id AND period < :p ORDER BY period DESC LIMIT 1');
+            $prev = $pdo->prepare('SELECT * FROM aegisone_vm_bandwidth WHERE vm_instance_id = :id AND period < :p ORDER BY period DESC LIMIT 1');
             $prev->execute(['id' => $id, 'p' => $period]);
             $last = $prev->fetch(\PDO::FETCH_ASSOC) ?: null;
             $row = ['vm_instance_id' => $id, 'period' => $period, 'rx_bytes' => 0, 'tx_bytes' => 0, 'last_netin' => $last['last_netin'] ?? null, 'last_netout' => $last['last_netout'] ?? null, 'warned' => 0, 'action_taken' => 'none', 'throttle_backup' => null];
-            $pdo->prepare('INSERT INTO featherpanel_vm_bandwidth (vm_instance_id, period, last_netin, last_netout) VALUES (:id, :p, :i, :o)')
+            $pdo->prepare('INSERT INTO aegisone_vm_bandwidth (vm_instance_id, period, last_netin, last_netout) VALUES (:id, :p, :i, :o)')
                 ->execute(['id' => $id, 'p' => $period, 'i' => $row['last_netin'], 'o' => $row['last_netout']]);
             if ($last && $client) {
                 self::lift($pdo, $instance, $last, $client, (string) ($vm['node'] ?? ''), (string) ($vm['type'] ?? 'qemu'));
@@ -110,7 +110,7 @@ class Bandwidth
         }
         $row['rx_bytes'] = (int) $row['rx_bytes'] + $rxDelta;
         $row['tx_bytes'] = (int) $row['tx_bytes'] + $txDelta;
-        $pdo->prepare('UPDATE featherpanel_vm_bandwidth SET rx_bytes = :rx, tx_bytes = :tx, last_netin = :i, last_netout = :o WHERE vm_instance_id = :id AND period = :p')
+        $pdo->prepare('UPDATE aegisone_vm_bandwidth SET rx_bytes = :rx, tx_bytes = :tx, last_netin = :i, last_netout = :o WHERE vm_instance_id = :id AND period = :p')
             ->execute(['rx' => $row['rx_bytes'], 'tx' => $row['tx_bytes'], 'i' => $running ? $netin : null, 'o' => $running ? $netout : null, 'id' => $id, 'p' => $period]);
 
         if ($client) {
@@ -130,7 +130,7 @@ class Bandwidth
         $warnAt = max(0, min(100, (int) $config->getSetting(ConfigInterface::VDS_BANDWIDTH_WARN_PERCENT, '80')));
         $usedGb = number_format($used / self::GB, 1, '.', '');
         $limitGb = (string) (int) round($limit / self::GB);
-        $set = static fn (array $f) => $pdo->prepare('UPDATE featherpanel_vm_bandwidth SET ' . implode(', ', array_map(static fn ($k) => "`$k` = :$k", array_keys($f))) . ' WHERE vm_instance_id = :id AND period = :p')
+        $set = static fn (array $f) => $pdo->prepare('UPDATE aegisone_vm_bandwidth SET ' . implode(', ', array_map(static fn ($k) => "`$k` = :$k", array_keys($f))) . ' WHERE vm_instance_id = :id AND period = :p')
             ->execute($f + ['id' => $row['vm_instance_id'], 'p' => $row['period']]);
 
         if ($percent < 100) {

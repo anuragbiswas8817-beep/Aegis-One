@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -169,7 +169,7 @@ const PerformanceChartCard = React.memo(function PerformanceChartCard({
     }, [formatTooltip, lines]);
 
     return (
-        <div className='fp-surface min-w-0 rounded-lg border p-4 sm:p-5'>
+        <div className='aegisone-surface min-w-0 rounded-lg border p-4 sm:p-5'>
             <div className='mb-3 flex items-center justify-between gap-2'>
                 <h3 className='text-foreground truncate text-sm font-medium'>{title}</h3>
                 <div className='flex items-center gap-2'>

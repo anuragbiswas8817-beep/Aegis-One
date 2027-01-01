@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,9 +23,9 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { ArrowLeft, CheckCircle2, Info, Lock, Pencil, RefreshCw, Unlock } from 'lucide-react';
 
 import { HeadlessSelect } from '@/components/ui/headless-select';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { toast } from 'sonner';
 import Link from 'next/link';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
@@ -530,7 +530,7 @@ export default function TicketViewPage() {
             <WidgetRenderer widgets={getWidgets('admin-tickets-view', 'after-header')} />
 
             <div className='grid min-h-0 flex-1 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_20rem]'>
-                <section className='fp-surface flex h-full min-h-0 flex-col overflow-hidden rounded-lg border'>
+                <section className='aegisone-surface flex h-full min-h-0 flex-col overflow-hidden rounded-lg border'>
                     <div className='custom-scrollbar flex-1 overflow-y-auto px-4 py-5 sm:px-6' ref={scrollRef}>
                         <TicketThread entries={entries} />
                     </div>
@@ -586,7 +586,7 @@ export default function TicketViewPage() {
                     <SheetDescription>{t('admin.tickets.view.edit_description')}</SheetDescription>
                 </SheetHeader>
 
-                <form onSubmit={handleUpdate} className='mt-6 space-y-6' data-fp-save-shortcut>
+                <form onSubmit={handleUpdate} className='mt-6 space-y-6' data-aegisone-save-shortcut>
                     <div className='space-y-2'>
                         <Label>{t('admin.tickets.table.title')}</Label>
                         <Input

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { AdminListToolbar } from '@/components/admin/AdminListToolbar';
-import { TipCard } from '@/components/featherui/TipCard';
+import { TipCard } from '@/components/aegisoneui/TipCard';
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import axios from 'axios';
@@ -24,12 +24,12 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { isEnabledUnlessExplicitlyFalse } from '@/lib/utils';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { DataTable, RowActionsMenu, StatusDot, TableIdentity } from '@/components/featherui/DataTable';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { DataTable, RowActionsMenu, StatusDot, TableIdentity } from '@/components/aegisoneui/DataTable';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { usePersistedListFilters } from '@/hooks/usePersistedListFilters';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
@@ -50,10 +50,10 @@ import {
     MemoryStick,
     HardDrive,
 } from 'lucide-react';
-import { StatBand, type StatBandItem } from '@/components/featherui/StatBand';
+import { StatBand, type StatBandItem } from '@/components/aegisoneui/StatBand';
 import { MassTransferServersDialog } from '@/components/admin/MassTransferServersDialog';
 import { useIpMask } from '@/hooks/useIpMask';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import {
     DaemonHealthBadge,
     useDaemonHealthSummaries,
@@ -97,7 +97,7 @@ interface Pagination {
     hasPrev: boolean;
 }
 
-const NODES_LIST_FILTERS_KEY = 'featherpanel_admin_nodes_filters_v1';
+const NODES_LIST_FILTERS_KEY = 'aegisone_admin_nodes_filters_v1';
 const NODES_LIST_FILTERS_DEFAULTS = {
     searchQuery: '',
     locationId: '',

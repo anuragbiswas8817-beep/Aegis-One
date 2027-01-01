@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -54,7 +54,7 @@ import {
     ShieldOff,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
@@ -281,7 +281,7 @@ function Panel({
     return (
         <section
             className={cn(
-                'waf-rise fp-surface hover:border-foreground/20 rounded-lg border p-5 transition-colors',
+                'waf-rise aegisone-surface hover:border-foreground/20 rounded-lg border p-5 transition-colors',
                 className,
             )}
         >
@@ -333,7 +333,7 @@ function Stat({
 
 function StatRow({ children }: { children: React.ReactNode }) {
     return (
-        <div className='waf-rise fp-surface grid grid-cols-2 overflow-hidden rounded-lg border sm:grid-cols-4'>
+        <div className='waf-rise aegisone-surface grid grid-cols-2 overflow-hidden rounded-lg border sm:grid-cols-4'>
             {children}
         </div>
     );
@@ -918,17 +918,17 @@ export function WebSpaceWafDashboard({
             <style>{WAF_CSS}</style>
 
             {overview.daemon_unreachable ? (
-                <p className='text-foreground fp-surface-inset rounded-lg border p-3 text-sm'>
+                <p className='text-foreground aegisone-surface-inset rounded-lg border p-3 text-sm'>
                     {t('webSpaces.wafDashboard.nodeUnreachable')}
                 </p>
             ) : !overview.engine_available ? (
-                <p className='text-foreground fp-surface-inset rounded-lg border p-3 text-sm'>
+                <p className='text-foreground aegisone-surface-inset rounded-lg border p-3 text-sm'>
                     {t('webSpaces.wafDashboard.engineMissing')}
                 </p>
             ) : null}
 
             <div className='flex flex-col gap-4 lg:flex-row lg:items-start'>
-                <aside className='waf-rise fp-surface rounded-lg border p-2 lg:sticky lg:top-4 lg:w-60 lg:shrink-0'>
+                <aside className='waf-rise aegisone-surface rounded-lg border p-2 lg:sticky lg:top-4 lg:w-60 lg:shrink-0'>
                     <nav className='flex flex-wrap gap-1 lg:block lg:space-y-4 lg:py-1'>
                         {menu.map((g) => {
                             const isOpen = !closed.has(g.id);

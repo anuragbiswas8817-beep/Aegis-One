@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,21 +16,21 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { AdminListToolbar } from '@/components/admin/AdminListToolbar';
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { APP_MONO_FONT_STACK } from '@/lib/mono-font';
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import axios, { isAxiosError } from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
 import { StatusBadge } from '@/components/servers/StatusBadge';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from '@/components/ui/sheet';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
@@ -323,7 +323,7 @@ export default function TranslationsPage() {
                             {t('admin.translations.create')}
                         </Button>
                         <DropdownMenu>
-                            <DropdownMenuTrigger className='focus-visible:ring-ring text-foreground hover:bg-foreground/[0.05] fp-control inline-flex h-9 items-center justify-center rounded-md border border-[var(--fp-surface-border)] px-3.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-1 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50'>
+                            <DropdownMenuTrigger className='focus-visible:ring-ring text-foreground hover:bg-foreground/[0.05] aegisone-control inline-flex h-9 items-center justify-center rounded-md border border-[var(--aegisone-surface-border)] px-3.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-1 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50'>
                                 <MoreHorizontal className='mr-2 h-4 w-4' />
                                 {t('common.actions')}
                             </DropdownMenuTrigger>
@@ -343,7 +343,7 @@ export default function TranslationsPage() {
                                 <DropdownMenuItem
                                     onClick={() =>
                                         window.open(
-                                            'https://translate.mythicalsystems.org/featherpanel',
+                                            'https://translate.mythicalsystems.org/aegisone',
                                             '_blank',
                                             'noopener,noreferrer',
                                         )
@@ -352,7 +352,7 @@ export default function TranslationsPage() {
                                     <ExternalLink className='mr-2 h-4 w-4' />
                                     {t('admin.translations.community_made')}
                                 </DropdownMenuItem>
-                                <DropdownMenuItem onClick={() => router.push('/admin/feathercloud/translations')}>
+                                <DropdownMenuItem onClick={() => router.push('/admin/aegisonecloud/translations')}>
                                     <Globe className='mr-2 h-4 w-4' />
                                     {t('ui.admin.translations.mythicTranslateInstall')}
                                 </DropdownMenuItem>
@@ -505,7 +505,7 @@ export default function TranslationsPage() {
                         <Button variant='outline' onClick={() => setEditOpen(false)}>
                             {t('common.cancel')}
                         </Button>
-                        <Button onClick={handleUpdate} loading={isSubmitting} data-fp-save-shortcut>
+                        <Button onClick={handleUpdate} loading={isSubmitting} data-aegisone-save-shortcut>
                             {t('admin.translations.form.submit_update')}
                         </Button>
                     </SheetFooter>
@@ -518,7 +518,7 @@ export default function TranslationsPage() {
                         <SheetTitle>{t('admin.translations.form.create_title')}</SheetTitle>
                         <SheetDescription>{t('admin.translations.form.create_description')}</SheetDescription>
                     </SheetHeader>
-                    <form onSubmit={handleCreate} className='space-y-4' data-fp-save-shortcut>
+                    <form onSubmit={handleCreate} className='space-y-4' data-aegisone-save-shortcut>
                         <div className='space-y-2'>
                             <Label>{t('admin.translations.form.language_code')}</Label>
                             <Input

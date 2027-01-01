@@ -5,26 +5,26 @@
 SET @cnt := (
     SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
     WHERE TABLE_SCHEMA = DATABASE()
-      AND TABLE_NAME = 'featherpanel_server_schedules'
+      AND TABLE_NAME = 'aegisone_server_schedules'
       AND COLUMN_NAME = 'conditions'
 );
 SET @sql := IF(@cnt = 0,
-    'ALTER TABLE `featherpanel_server_schedules` ADD COLUMN `conditions` TEXT NULL DEFAULT NULL AFTER `only_when_online`',
+    'ALTER TABLE `aegisone_server_schedules` ADD COLUMN `conditions` TEXT NULL DEFAULT NULL AFTER `only_when_online`',
     'DO 0');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
 SET @cnt := (
     SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
     WHERE TABLE_SCHEMA = DATABASE()
-      AND TABLE_NAME = 'featherpanel_server_schedules'
+      AND TABLE_NAME = 'aegisone_server_schedules'
       AND COLUMN_NAME = 'chain_state'
 );
 SET @sql := IF(@cnt = 0,
-    'ALTER TABLE `featherpanel_server_schedules` ADD COLUMN `chain_state` MEDIUMTEXT NULL DEFAULT NULL AFTER `chain_claim`',
+    'ALTER TABLE `aegisone_server_schedules` ADD COLUMN `chain_state` MEDIUMTEXT NULL DEFAULT NULL AFTER `chain_claim`',
     'DO 0');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
-CREATE TABLE IF NOT EXISTS `featherpanel_server_schedule_runs` (
+CREATE TABLE IF NOT EXISTS `aegisone_server_schedule_runs` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
     `schedule_id` int(11) NOT NULL,
     `server_id` int(11) NOT NULL,
@@ -42,8 +42,8 @@ CREATE TABLE IF NOT EXISTS `featherpanel_server_schedule_runs` (
     `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     KEY `schedule_runs_schedule_id_index` (`schedule_id`, `id`),
-    CONSTRAINT `schedule_runs_schedule_id_foreign` FOREIGN KEY (`schedule_id`) REFERENCES `featherpanel_server_schedules` (`id`) ON DELETE CASCADE
+    CONSTRAINT `schedule_runs_schedule_id_foreign` FOREIGN KEY (`schedule_id`) REFERENCES `aegisone_server_schedules` (`id`) ON DELETE CASCADE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;
 
 -- File write / HTTP steps can carry larger payloads than TEXT holds.
-ALTER TABLE `featherpanel_server_schedules_tasks` MODIFY `payload` MEDIUMTEXT NOT NULL;
+ALTER TABLE `aegisone_server_schedules_tasks` MODIFY `payload` MEDIUMTEXT NOT NULL;

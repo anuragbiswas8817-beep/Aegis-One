@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -39,16 +39,16 @@ import { formatDateTimeInTz, formatRelativeTime } from '@/lib/dateUtils';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import Permissions from '@/lib/permissions';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { DataTable } from '@/components/featherui/DataTable';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ListPagination } from '@/components/featherui/ListPagination';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { DataTable } from '@/components/aegisoneui/DataTable';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { Select } from '@/components/ui/select-native';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Badge } from '@/components/ui/badge';
 import { StatusBadge } from '@/components/servers/StatusBadge';
 
@@ -121,7 +121,7 @@ function AlertRow({
     return (
         <li className='flex flex-col gap-3 py-3 sm:flex-row sm:items-center'>
             <div className='flex min-w-0 flex-1 items-start gap-3'>
-                <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
+                <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
                     <Icon className={cn('h-4 w-4', SEVERITY_ICON[alert.severity] ?? SEVERITY_ICON.info)} />
                 </span>
                 <div className='min-w-0'>
@@ -292,7 +292,7 @@ function SettingsTab({ onSaved }: { onSaved: () => void }) {
     return (
         <div className='space-y-4'>
             <div className='grid gap-4 lg:grid-cols-2'>
-                <section className='fp-surface-inset rounded-lg border p-4'>
+                <section className='aegisone-surface-inset rounded-lg border p-4'>
                     <h3 className='mb-1 flex items-center gap-2 font-semibold'>
                         <ShieldAlert className='text-primary h-4 w-4' />
                         {t('adminNodeAlerts.settings.rulesTitle')}
@@ -382,7 +382,7 @@ function SettingsTab({ onSaved }: { onSaved: () => void }) {
                         disabled={off}
                     />
                 </section>
-                <section className='fp-surface-inset rounded-lg border p-4'>
+                <section className='aegisone-surface-inset rounded-lg border p-4'>
                     <h3 className='mb-1 flex items-center gap-2 font-semibold'>
                         <BellRing className='text-primary h-4 w-4' />
                         {t('adminNodeAlerts.settings.channelsTitle')}
@@ -414,7 +414,7 @@ function SettingsTab({ onSaved }: { onSaved: () => void }) {
                     <div className='space-y-2 pt-2'>
                         <Input
                             aria-label={t('adminNodeAlerts.settings.webhookUrl')}
-                            placeholder='https://hooks.example.com/featherpanel'
+                            placeholder='https://hooks.example.com/aegisone'
                             value={settings.webhook_url}
                             onChange={(e) => update('webhook_url', e.target.value)}
                             disabled={!canEdit}
@@ -444,7 +444,7 @@ function SettingsTab({ onSaved }: { onSaved: () => void }) {
                 </section>
             </div>
             {testResult && (
-                <div className='fp-surface-inset flex flex-wrap gap-2 rounded-lg border p-3 text-xs'>
+                <div className='aegisone-surface-inset flex flex-wrap gap-2 rounded-lg border p-3 text-xs'>
                     {Object.entries(testResult).map(([channel, result]) => (
                         <Badge
                             key={channel}
@@ -697,10 +697,10 @@ export function NodeAlertsPanel({
     };
 
     return (
-        <section className='fp-surface rounded-lg border p-4 sm:p-5'>
+        <section className='aegisone-surface rounded-lg border p-4 sm:p-5'>
             <div className='mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between'>
                 <div className='flex items-start gap-3'>
-                    <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                    <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                         <BellRing className='h-4 w-4' />
                     </div>
                     <div>

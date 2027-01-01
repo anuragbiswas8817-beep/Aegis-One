@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ namespace App\Chat;
 use App\App;
 
 /**
- * ServerActivity service/model for CRUD operations on the featherpanel_server_activities table.
+ * ServerActivity service/model for CRUD operations on the aegisone_server_activities table.
  *
  * This handles server-specific activities like:
  * - server:power.start
@@ -36,7 +36,7 @@ class ServerActivity
     /**
      * @var string The server activities table name
      */
-    private static string $table = 'featherpanel_server_activities';
+    private static string $table = 'aegisone_server_activities';
 
     /**
      * Create a new server activity log.
@@ -272,10 +272,10 @@ class ServerActivity
                        u.avatar as user_avatar,
                        r.name as user_role_name
 				FROM ' . self::$table . ' sa
-				LEFT JOIN featherpanel_servers s ON sa.server_id = s.id
-				LEFT JOIN featherpanel_nodes n ON sa.node_id = n.id
-				LEFT JOIN featherpanel_users u ON sa.user_id = u.id
-				LEFT JOIN featherpanel_roles r ON u.role_id = r.id
+				LEFT JOIN aegisone_servers s ON sa.server_id = s.id
+				LEFT JOIN aegisone_nodes n ON sa.node_id = n.id
+				LEFT JOIN aegisone_users u ON sa.user_id = u.id
+				LEFT JOIN aegisone_roles r ON u.role_id = r.id
 				WHERE sa.user_id = :user_id 
 				ORDER BY sa.timestamp DESC 
 				LIMIT :limit';
@@ -323,7 +323,7 @@ class ServerActivity
     {
         $pdo = Database::getPdoConnection();
         $stmt = $pdo->prepare('SELECT DISTINCT u.id, u.username, u.avatar FROM ' . self::$table . ' sa
-            INNER JOIN featherpanel_users u ON sa.user_id = u.id
+            INNER JOIN aegisone_users u ON sa.user_id = u.id
             WHERE sa.server_id = :server_id ORDER BY u.username ASC LIMIT :limit');
         $stmt->bindValue(':server_id', $serverId, \PDO::PARAM_INT);
         $stmt->bindValue(':limit', $limit, \PDO::PARAM_INT);
@@ -448,8 +448,8 @@ class ServerActivity
                        u.avatar as user_avatar,
                        r.name as user_role_name
                 FROM ' . self::$table . ' sa
-                LEFT JOIN featherpanel_users u ON sa.user_id = u.id
-                LEFT JOIN featherpanel_roles r ON u.role_id = r.id
+                LEFT JOIN aegisone_users u ON sa.user_id = u.id
+                LEFT JOIN aegisone_roles r ON u.role_id = r.id
                 ' . $whereClause . ' 
                 ORDER BY sa.timestamp DESC 
                 LIMIT :limit OFFSET :offset';

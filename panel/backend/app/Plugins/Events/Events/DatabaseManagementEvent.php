@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class DatabaseManagementEvent implements PluginEvent
      */
     public static function onMigrationsExecuted(): string
     {
-        return 'featherpanel:admin:database_management:migrations:executed';
+        return 'aegisone:admin:database_management:migrations:executed';
     }
 
     /**
@@ -35,7 +35,7 @@ class DatabaseManagementEvent implements PluginEvent
      */
     public static function onStatusRetrieved(): string
     {
-        return 'featherpanel:admin:database_management:status:retrieved';
+        return 'aegisone:admin:database_management:status:retrieved';
     }
 
     // Database Management Error Events
@@ -44,6 +44,6 @@ class DatabaseManagementEvent implements PluginEvent
      */
     public static function onDatabaseManagementError(): string
     {
-        return 'featherpanel:admin:database_management:error';
+        return 'aegisone:admin:database_management:error';
     }
 }

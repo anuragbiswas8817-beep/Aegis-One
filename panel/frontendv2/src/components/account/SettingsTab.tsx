@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useSession } from '@/contexts/SessionContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { usePreferences, useDateFormatOptions } from '@/contexts/PreferencesContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import {
     ArrowUpRight,
     ShieldCheck,
@@ -61,7 +61,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { Input } from '@/components/featherui/Input';
+import { Input } from '@/components/aegisoneui/Input';
 import { Select } from '@/components/ui/select-native';
 
 type AuthProvider = {
@@ -834,10 +834,10 @@ export default function SettingsTab() {
                 <p className='text-muted-foreground mt-1 text-sm'>{t('account.preferences.description')}</p>
             </div>
 
-            <div className='fp-surface-inset rounded-lg border p-6'>
+            <div className='aegisone-surface-inset rounded-lg border p-6'>
                 <div className='flex items-start gap-4'>
                     <div className='shrink-0'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                             <Clock className='h-4 w-4' />
                         </div>
                     </div>
@@ -879,7 +879,7 @@ export default function SettingsTab() {
             <div className='border-border relative overflow-hidden rounded-lg border p-5 sm:p-6'>
                 <div className='relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between'>
                     <div className='flex min-w-0 items-start gap-3'>
-                        <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
+                        <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
                             <ShieldCheck className='h-4 w-4' />
                         </span>
                         <div className='min-w-0'>
@@ -937,9 +937,9 @@ export default function SettingsTab() {
             <Link
                 href='/dashboard/account/login-device'
                 aria-label={t('account.loginDevice.menuLabel')}
-                className='fp-surface-inset hover:border-foreground/20 focus-visible:ring-primary/60 group hover:bg-foreground/[0.02] flex items-center gap-4 rounded-lg border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none sm:p-5'
+                className='aegisone-surface-inset hover:border-foreground/20 focus-visible:ring-primary/60 group hover:bg-foreground/[0.02] flex items-center gap-4 rounded-lg border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none sm:p-5'
             >
-                <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
+                <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
                     <Smartphone className='h-4 w-4' />
                 </div>
                 <div className='min-w-0 flex-1'>
@@ -960,10 +960,10 @@ export default function SettingsTab() {
                 <ActiveSessionsCard />
             </div>
 
-            <div className='fp-surface-inset rounded-lg border p-6'>
+            <div className='aegisone-surface-inset rounded-lg border p-6'>
                 <div className='flex items-start gap-4'>
                     <div className='shrink-0'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                             <ShieldCheck className='h-4 w-4' />
                         </div>
                     </div>
@@ -1019,10 +1019,10 @@ export default function SettingsTab() {
                 </div>
             </div>
 
-            <div className='fp-surface-inset rounded-lg border p-6'>
+            <div className='aegisone-surface-inset rounded-lg border p-6'>
                 <div className='flex items-start gap-4'>
                     <div className='shrink-0'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                             <Fingerprint className='h-4 w-4' />
                         </div>
                     </div>
@@ -1048,7 +1048,7 @@ export default function SettingsTab() {
                         {passkeysLoading ? (
                             <p className='text-muted-foreground text-sm'>{t('account.loadingSettings')}</p>
                         ) : passkeys.length === 0 ? (
-                            <div className='fp-surface-inset rounded-lg border border-dashed px-4 py-6 text-center'>
+                            <div className='aegisone-surface-inset rounded-lg border border-dashed px-4 py-6 text-center'>
                                 <p className='text-muted-foreground text-sm'>{t('auth.passkey.emptyList')}</p>
                             </div>
                         ) : (
@@ -1071,7 +1071,7 @@ export default function SettingsTab() {
                                     return (
                                         <li
                                             key={p.id}
-                                            className='fp-surface-inset flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between'
+                                            className='aegisone-surface-inset flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between'
                                         >
                                             <div className='min-w-0 flex-1'>
                                                 <p className='text-foreground truncate font-medium'>{title}</p>
@@ -1113,7 +1113,7 @@ export default function SettingsTab() {
             </div>
 
             {isEnabled(settings?.discord_oauth_enabled) && (
-                <div className='fp-surface-inset rounded-lg border p-6'>
+                <div className='aegisone-surface-inset rounded-lg border p-6'>
                     <div className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
                         <div className='flex-1'>
                             <h4 className='text-foreground text-sm font-medium'>{t('account.discordAccount')}</h4>
@@ -1151,7 +1151,7 @@ export default function SettingsTab() {
             )}
 
             {(builtinSsoProviders.length > 0 || ssoIdentities.length > 0) && (
-                <div className='fp-surface-inset rounded-lg border p-6'>
+                <div className='aegisone-surface-inset rounded-lg border p-6'>
                     <h4 className='text-foreground text-sm font-medium'>{t('account.sso.title')}</h4>
                     <p className='text-muted-foreground mt-1 text-sm'>{t('account.sso.description')}</p>
                     {ssoLinkErrorMessage && <p className='text-destructive mt-2 text-sm'>{ssoLinkErrorMessage}</p>}
@@ -1220,10 +1220,10 @@ export default function SettingsTab() {
             )}
 
             {oidcProviders.length > 0 && (
-                <div className='fp-surface-inset rounded-lg border p-6'>
+                <div className='aegisone-surface-inset rounded-lg border p-6'>
                     <div className='flex items-start gap-4'>
                         <div className='shrink-0'>
-                            <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                            <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                                 <ShieldCheck className='h-4 w-4' />
                             </div>
                         </div>
@@ -1290,10 +1290,10 @@ export default function SettingsTab() {
             )}
 
             {ldapProviders.length > 0 && (
-                <div className='fp-surface-inset rounded-lg border p-6'>
+                <div className='aegisone-surface-inset rounded-lg border p-6'>
                     <div className='flex items-start gap-4'>
                         <div className='shrink-0'>
-                            <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                            <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                                 <Network className='h-4 w-4' />
                             </div>
                         </div>
@@ -1368,10 +1368,10 @@ export default function SettingsTab() {
                 </div>
             )}
 
-            <div className='fp-surface-inset rounded-lg border p-6'>
+            <div className='aegisone-surface-inset rounded-lg border p-6'>
                 <div className='flex items-start gap-4'>
                     <div className='shrink-0'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                             <FileText className='h-4 w-4' />
                         </div>
                     </div>
@@ -1475,7 +1475,7 @@ export default function SettingsTab() {
                 </div>
             )}
 
-            <div className='fp-surface-inset rounded-lg border p-6'>
+            <div className='aegisone-surface-inset rounded-lg border p-6'>
                 <div className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
                     <div className='flex-1'>
                         <h4 className='text-foreground text-sm font-medium'>{t('account.sessionManagement')}</h4>
@@ -1563,7 +1563,7 @@ export default function SettingsTab() {
                             type='button'
                             disabled={isSubmitting}
                             onClick={() => void handleSaveRenamePasskey()}
-                            data-fp-save-shortcut
+                            data-aegisone-save-shortcut
                         >
                             {isSubmitting ? t('common.saving') : t('common.save')}
                         </Button>

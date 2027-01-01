@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -35,11 +35,11 @@ class Device
         ['name' => 'DRI', 'host_path' => '/dev/dri', 'container_path' => '/dev/dri', 'permissions' => 'rwm'],
     ];
 
-    private static string $table = 'featherpanel_devices';
+    private static string $table = 'aegisone_devices';
 
-    private static string $nodesTable = 'featherpanel_device_nodes';
+    private static string $nodesTable = 'aegisone_device_nodes';
 
-    private static string $serversTable = 'featherpanel_server_devices';
+    private static string $serversTable = 'aegisone_server_devices';
 
     /**
      * A device path must be a clean absolute path under /dev, without separators
@@ -271,7 +271,7 @@ class Device
                 $pdo->prepare('DELETE FROM ' . self::$serversTable . ' WHERE device_id = :id')->execute(['id' => $deviceId]);
             } else {
                 $in = implode(',', $nodeIds);
-                $pdo->prepare('DELETE sd FROM ' . self::$serversTable . ' sd JOIN featherpanel_servers s ON s.id = sd.server_id
+                $pdo->prepare('DELETE sd FROM ' . self::$serversTable . ' sd JOIN aegisone_servers s ON s.id = sd.server_id
                     WHERE sd.device_id = :id AND s.node_id NOT IN (' . $in . ')')->execute(['id' => $deviceId]);
             }
             $pdo->commit();
@@ -311,7 +311,7 @@ class Device
     public static function getServers(int $deviceId): array
     {
         $stmt = Database::getPdoConnection()->prepare('SELECT s.id, s.uuid, s.uuidShort, s.name, s.node_id FROM ' . self::$serversTable . ' sd
-            JOIN featherpanel_servers s ON s.id = sd.server_id WHERE sd.device_id = :id ORDER BY s.name');
+            JOIN aegisone_servers s ON s.id = sd.server_id WHERE sd.device_id = :id ORDER BY s.name');
         $stmt->execute(['id' => $deviceId]);
 
         return array_map(static fn ($r) => [

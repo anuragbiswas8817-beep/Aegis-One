@@ -9,9 +9,9 @@ import (
 	"emperror.dev/errors"
 	"github.com/apex/log"
 
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/events"
-	"github.com/mythicalltd/featherwings/internal/bandwidth"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/events"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/bandwidth"
 )
 
 const (

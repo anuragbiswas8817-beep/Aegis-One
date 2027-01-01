@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,8 +21,8 @@ import axios from 'axios';
 import { AlertTriangle, ChevronDown, Database, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { FormDialog, FormField } from '@/components/featherui/FormDialog';
-import { Input } from '@/components/featherui/Input';
+import { FormDialog, FormField } from '@/components/aegisoneui/FormDialog';
+import { Input } from '@/components/aegisoneui/Input';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
@@ -93,7 +93,7 @@ export function DatabaseCreateDialog({
     }, [open, uuidShort, t, fetchWidgets]);
 
     const selectedHost = hosts.find((h) => String(h.id) === form.database_host_id);
-    const nestEngines = selectedHost?.feathernest?.engines ?? [];
+    const nestEngines = selectedHost?.aegisonenest?.engines ?? [];
     const isNestHost = nestEngines.length > 0;
     const engine = isNestHost && nestEngines.includes(form.engine as never) ? form.engine : (nestEngines[0] ?? '');
     const blocked = Boolean(blockedReason);
@@ -161,7 +161,7 @@ export function DatabaseCreateDialog({
         >
             <WidgetRenderer widgets={getWidgets('server-databases-new', 'top-of-page')} />
             {blockedReason && (
-                <p className='text-foreground fp-surface-inset flex items-start gap-2 rounded-lg border px-3 py-2 text-sm [&_svg]:text-amber-500'>
+                <p className='text-foreground aegisone-surface-inset flex items-start gap-2 rounded-lg border px-3 py-2 text-sm [&_svg]:text-amber-500'>
                     <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0' />
                     {blockedReason}
                 </p>
@@ -200,7 +200,7 @@ export function DatabaseCreateDialog({
                             onChange={(val) => setForm({ ...form, database_host_id: String(val) })}
                             options={hosts.map((h) => ({
                                 id: String(h.id),
-                                name: h.feathernest
+                                name: h.aegisonenest
                                     ? `${h.name} (${t('serverDatabases.instance.dedicatedHost')})`
                                     : `${h.name} (${h.database_type}) - ${h.database_subdomain || h.database_host}:${h.database_port}`,
                             }))}
@@ -219,7 +219,7 @@ export function DatabaseCreateDialog({
                             label={t('serverDatabases.instance.engine')}
                             required
                             hint={
-                                selectedHost?.feathernest?.exposure === 'private'
+                                selectedHost?.aegisonenest?.exposure === 'private'
                                     ? t('serverDatabases.instance.engineHelpPrivate')
                                     : t('serverDatabases.instance.engineHelp')
                             }

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,11 +20,11 @@ namespace App\Chat;
 use App\App;
 
 /**
- * External mail hosts used for WebSpace mailboxes (featherpanel_mail_hosts).
+ * External mail hosts used for WebSpace mailboxes (aegisone_mail_hosts).
  */
 class MailHost
 {
-    private static string $table = 'featherpanel_mail_hosts';
+    private static string $table = 'aegisone_mail_hosts';
 
     /** @var list<string> */
     private static array $allowedFields = [

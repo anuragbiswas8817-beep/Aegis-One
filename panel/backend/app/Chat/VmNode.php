@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,16 +20,16 @@ namespace App\Chat;
 use App\App;
 
 /**
- * VmNode service/model for CRUD operations on the featherpanel_vm_nodes table.
+ * VmNode service/model for CRUD operations on the aegisone_vm_nodes table.
  *
- * Represents Proxmox (VDS/VPS) hypervisor nodes that FeatherPanel can talk to.
+ * Represents Proxmox (VDS/VPS) hypervisor nodes that AegisOne can talk to.
  */
 class VmNode
 {
     /**
      * @var string The VM nodes table name
      */
-    private static string $table = 'featherpanel_vm_nodes';
+    private static string $table = 'aegisone_vm_nodes';
 
     /**
      * Whitelist of allowed field names for SQL queries to prevent injection.
@@ -58,10 +58,10 @@ class VmNode
         'storage_iso_user',
         'storage_iso_allowed',
         'rescue_iso',
-        'feathertail_enabled',
-        'feathertail_url',
-        'feathertail_token',
-        'feathertail_tls_no_verify',
+        'aegisonetail_enabled',
+        'aegisonetail_url',
+        'aegisonetail_token',
+        'aegisonetail_tls_no_verify',
     ];
 
     /**
@@ -175,7 +175,7 @@ class VmNode
         $data['token_id'] = App::getInstance(true)->encryptValue((string) $data['token_id']);
         $data['secret'] = App::getInstance(true)->encryptValue((string) $data['secret']);
 
-        $data = self::normalizeFeatherTailFieldsOnWrite($data, true);
+        $data = self::normalizeAegisOneTailFieldsOnWrite($data, true);
 
         $hasId = isset($data['id']) && is_int($data['id']) && $data['id'] > 0;
 
@@ -266,7 +266,7 @@ class VmNode
         $params = [];
 
         $sql = 'SELECT n.*, l.name as location_name, l.type as location_type FROM ' . self::$table . ' n';
-        $sql .= ' LEFT JOIN featherpanel_locations l ON n.location_id = l.id';
+        $sql .= ' LEFT JOIN aegisone_locations l ON n.location_id = l.id';
         $sql .= ' WHERE 1=1';
 
         if (!empty($search)) {
@@ -327,7 +327,7 @@ class VmNode
         $params = [];
 
         $sql = 'SELECT COUNT(*) FROM ' . self::$table . ' n';
-        $sql .= ' LEFT JOIN featherpanel_locations l ON n.location_id = l.id';
+        $sql .= ' LEFT JOIN aegisone_locations l ON n.location_id = l.id';
         $sql .= " WHERE 1=1 AND l.type = 'vps'";
 
         if (!empty($search)) {
@@ -407,7 +407,7 @@ class VmNode
             $data['secret'] = App::getInstance(true)->encryptValue($data['secret']);
         }
 
-        $data = self::normalizeFeatherTailFieldsOnWrite($data, false);
+        $data = self::normalizeAegisOneTailFieldsOnWrite($data, false);
 
         $filteredData = array_intersect_key($data, array_flip(self::$allowedFields));
 
@@ -488,9 +488,9 @@ class VmNode
     }
 
     /**
-     * Generate a FeatherTail API Bearer token (64 alphanumeric chars).
+     * Generate a AegisOneTail API Bearer token (64 alphanumeric chars).
      */
-    public static function generateFeatherTailToken(): string
+    public static function generateAegisOneTailToken(): string
     {
         $chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
         $token = '';
@@ -503,7 +503,7 @@ class VmNode
     }
 
     /**
-     * Strip FeatherTail token from admin list/show payloads (use setup-command / reset instead).
+     * Strip AegisOneTail token from admin list/show payloads (use setup-command / reset instead).
      *
      * @param array<string, mixed> $row
      *
@@ -511,7 +511,7 @@ class VmNode
      */
     public static function sanitizeForAdminResponse(array $row): array
     {
-        unset($row['feathertail_token']);
+        unset($row['aegisonetail_token']);
 
         return $row;
     }
@@ -519,7 +519,7 @@ class VmNode
     /**
      * Default public agent URL for a node FQDN.
      */
-    public static function defaultFeatherTailUrl(string $fqdn): string
+    public static function defaultAegisOneTailUrl(string $fqdn): string
     {
         $host = trim($fqdn);
         if ($host === '') {
@@ -541,7 +541,7 @@ class VmNode
         $sensitiveFields = [
             'token_id',
             'secret',
-            'feathertail_token',
+            'aegisonetail_token',
         ];
 
         $sanitized = $data;
@@ -555,40 +555,40 @@ class VmNode
     }
 
     /**
-     * Normalize / encrypt FeatherTail fields before INSERT/UPDATE.
+     * Normalize / encrypt AegisOneTail fields before INSERT/UPDATE.
      *
      * @param array<string, mixed> $data
      *
      * @return array<string, mixed>
      */
-    private static function normalizeFeatherTailFieldsOnWrite(array $data, bool $isCreate): array
+    private static function normalizeAegisOneTailFieldsOnWrite(array $data, bool $isCreate): array
     {
         if ($isCreate) {
-            if (!isset($data['feathertail_enabled'])) {
-                $data['feathertail_enabled'] = 0;
+            if (!isset($data['aegisonetail_enabled'])) {
+                $data['aegisonetail_enabled'] = 0;
             }
-            if (!isset($data['feathertail_tls_no_verify'])) {
-                $data['feathertail_tls_no_verify'] = 0;
+            if (!isset($data['aegisonetail_tls_no_verify'])) {
+                $data['aegisonetail_tls_no_verify'] = 0;
             }
-            if (!isset($data['feathertail_url']) || trim((string) $data['feathertail_url']) === '') {
-                $data['feathertail_url'] = self::defaultFeatherTailUrl((string) ($data['fqdn'] ?? ''));
+            if (!isset($data['aegisonetail_url']) || trim((string) $data['aegisonetail_url']) === '') {
+                $data['aegisonetail_url'] = self::defaultAegisOneTailUrl((string) ($data['fqdn'] ?? ''));
             }
-            if (!isset($data['feathertail_token']) || trim((string) $data['feathertail_token']) === '') {
-                $data['feathertail_token'] = self::generateFeatherTailToken();
+            if (!isset($data['aegisonetail_token']) || trim((string) $data['aegisonetail_token']) === '') {
+                $data['aegisonetail_token'] = self::generateAegisOneTailToken();
             }
         }
 
-        if (array_key_exists('feathertail_enabled', $data)) {
-            $data['feathertail_enabled'] = self::toTinyIntBool($data['feathertail_enabled']);
+        if (array_key_exists('aegisonetail_enabled', $data)) {
+            $data['aegisonetail_enabled'] = self::toTinyIntBool($data['aegisonetail_enabled']);
         }
-        if (array_key_exists('feathertail_tls_no_verify', $data)) {
-            $data['feathertail_tls_no_verify'] = self::toTinyIntBool($data['feathertail_tls_no_verify']);
+        if (array_key_exists('aegisonetail_tls_no_verify', $data)) {
+            $data['aegisonetail_tls_no_verify'] = self::toTinyIntBool($data['aegisonetail_tls_no_verify']);
         }
-        if (isset($data['feathertail_url']) && is_string($data['feathertail_url'])) {
-            $data['feathertail_url'] = rtrim(trim($data['feathertail_url']), '/');
+        if (isset($data['aegisonetail_url']) && is_string($data['aegisonetail_url'])) {
+            $data['aegisonetail_url'] = rtrim(trim($data['aegisonetail_url']), '/');
         }
-        if (isset($data['feathertail_token']) && is_string($data['feathertail_token']) && $data['feathertail_token'] !== '') {
-            $data['feathertail_token'] = App::getInstance(true)->encryptValue($data['feathertail_token']);
+        if (isset($data['aegisonetail_token']) && is_string($data['aegisonetail_token']) && $data['aegisonetail_token'] !== '') {
+            $data['aegisonetail_token'] = App::getInstance(true)->encryptValue($data['aegisonetail_token']);
         }
 
         return $data;
@@ -623,18 +623,18 @@ class VmNode
             if (isset($row['secret']) && is_string($row['secret']) && $row['secret'] !== '') {
                 $row['secret'] = App::getInstance(true)->decryptValue($row['secret']);
             }
-            if (isset($row['feathertail_token']) && is_string($row['feathertail_token']) && $row['feathertail_token'] !== '') {
-                $row['feathertail_token'] = App::getInstance(true)->decryptValue($row['feathertail_token']);
+            if (isset($row['aegisonetail_token']) && is_string($row['aegisonetail_token']) && $row['aegisonetail_token'] !== '') {
+                $row['aegisonetail_token'] = App::getInstance(true)->decryptValue($row['aegisonetail_token']);
             }
         } catch (\Throwable $e) {
             App::getInstance(true)->getLogger()->error('Failed to decrypt VM node sensitive fields: ' . $e->getMessage());
         }
 
-        if (isset($row['feathertail_enabled'])) {
-            $row['feathertail_enabled'] = (int) $row['feathertail_enabled'];
+        if (isset($row['aegisonetail_enabled'])) {
+            $row['aegisonetail_enabled'] = (int) $row['aegisonetail_enabled'];
         }
-        if (isset($row['feathertail_tls_no_verify'])) {
-            $row['feathertail_tls_no_verify'] = (int) $row['feathertail_tls_no_verify'];
+        if (isset($row['aegisonetail_tls_no_verify'])) {
+            $row['aegisonetail_tls_no_verify'] = (int) $row['aegisonetail_tls_no_verify'];
         }
 
         return $row;

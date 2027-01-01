@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -48,7 +48,7 @@ class BServerResourceSampler implements TimeTask
     public function run()
     {
         $cron = new Cron('server-resource-sampler', '5M');
-        $force = getenv('FP_CRON_FORCE') === '1';
+        $force = getenv('AEGISONE_CRON_FORCE') === '1';
         try {
             $cron->runIfDue(function () {
                 $this->processTask();
@@ -66,7 +66,7 @@ class BServerResourceSampler implements TimeTask
         $pruned = ServerResourceSample::prune();
 
         $pdo = Database::getPdoConnection();
-        $servers = $pdo->query('SELECT id, uuid, uuidShort, name, owner_id, node_id, memory, disk, cpu FROM featherpanel_servers WHERE suspended = 0 AND node_id IS NOT NULL')
+        $servers = $pdo->query('SELECT id, uuid, uuidShort, name, owner_id, node_id, memory, disk, cpu FROM aegisone_servers WHERE suspended = 0 AND node_id IS NOT NULL')
             ->fetchAll(\PDO::FETCH_ASSOC);
         if ($servers === []) {
             MinecraftColorCodeSupport::sendOutputWithNewLine('&7No servers to sample');

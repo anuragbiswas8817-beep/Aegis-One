@@ -14,7 +14,7 @@ import (
 )
 
 // Namespace is the prefix of every metric Wings exports.
-const Namespace = "featherwings"
+const Namespace = "aegisonewings"
 
 var (
 	registry = prometheus.NewRegistry()

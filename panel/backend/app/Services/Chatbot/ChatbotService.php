@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -60,7 +60,7 @@ class ChatbotService
         if ($enabled !== 'true') {
             return [
                 'response' => 'The AI chatbot is currently disabled by the administrator.',
-                'model' => 'FeatherPanel AI (Disabled)',
+                'model' => 'AegisOne AI (Disabled)',
             ];
         }
 
@@ -147,7 +147,7 @@ class ChatbotService
 
             return [
                 'response' => $errorMessage,
-                'model' => 'FeatherPanel AI (Error)',
+                'model' => 'AegisOne AI (Error)',
             ];
         }
 
@@ -167,7 +167,7 @@ class ChatbotService
         $toolExecutions = []; // Store tool execution results for frontend
         $toolActivity = [];
         $usageItems = [];
-        $result = ['response' => '', 'model' => 'FeatherPanel AI'];
+        $result = ['response' => '', 'model' => 'AegisOne AI'];
         $requiredTool = $this->detectRequiredTool($message, $history);
         $allowedSingleExecutionTools = $this->detectAllowedSingleExecutionTools($message, $history);
         $lastToolResultsText = '';
@@ -348,7 +348,7 @@ class ChatbotService
 
         return [
             'response' => trim($finalResponse),
-            'model' => $result['model'] ?? 'FeatherPanel AI',
+            'model' => $result['model'] ?? 'AegisOne AI',
             'tool_executions' => $toolExecutions, // Include tool execution results for frontend
             'tool_activity' => $toolActivity,
             'usage' => TokenUsage::aggregate($usageItems),
@@ -387,7 +387,7 @@ class ChatbotService
 
         return [
             'response' => (string) ($result['response'] ?? ''),
-            'model' => (string) ($result['model'] ?? 'FeatherPanel AI'),
+            'model' => (string) ($result['model'] ?? 'AegisOne AI'),
             'usage' => is_array($result['usage'] ?? null) ? $result['usage'] : null,
         ];
     }

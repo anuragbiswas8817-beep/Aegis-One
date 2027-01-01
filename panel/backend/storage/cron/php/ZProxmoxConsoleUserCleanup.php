@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,9 +18,9 @@
 namespace App\Cron;
 
 /**
- * ProxmoxConsoleUserCleanup - Removes expired fp-console-* Proxmox users.
+ * ProxmoxConsoleUserCleanup - Removes expired aegisone-console-* Proxmox users.
  *
- * FeatherPanel creates short-lived Proxmox users for VNC console access. Proxmox
+ * AegisOne creates short-lived Proxmox users for VNC console access. Proxmox
  * does not remove users when their expire date passes, so this job deletes them.
  *
  * Schedule: every hour.
@@ -80,7 +80,7 @@ class ZProxmoxConsoleUserCleanup implements TimeTask
                 : ('#' . ($vmNode['id'] ?? '?'));
 
             try {
-                $result = VmInstanceUtil::cleanupExpiredFpConsoleUsersOnNode($vmNode);
+                $result = VmInstanceUtil::cleanupExpiredAegisOneConsoleUsersOnNode($vmNode);
                 $totalDeleted += $result['deleted'];
                 $totalErrors += $result['errors'];
 

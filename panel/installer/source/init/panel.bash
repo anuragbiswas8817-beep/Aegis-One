@@ -1,5 +1,5 @@
 #!/bin/bash
-# LEGACY: only installer/install.bash still runs this. FeatherCli installs, updates and removes
+# LEGACY: only installer/install.bash still runs this. AegisOneCli installs, updates and removes
 # source installs natively (cli/Installer/Services/SourcePanelService.cs); change both until install.bash is retired.
 
 set -euo pipefail
@@ -9,8 +9,8 @@ APT_LOCK_TIMEOUT="${APT_LOCK_TIMEOUT:-900}"
 APT_RETRY_COUNT="${APT_RETRY_COUNT:-5}"
 APT_RETRY_DELAY="${APT_RETRY_DELAY:-5}"
 
-PANEL_DIR="${PANEL_DIR:-/var/www/featherpanel}"
-PANEL_REPO="${PANEL_REPO:-https://github.com/mythicalltd/featherpanel.git}"
+PANEL_DIR="${PANEL_DIR:-/var/www/aegisone}"
+PANEL_REPO="${PANEL_REPO:-https://github.com/${AEGISONE_GITHUB_OWNER:-anuragbiswas8817-beep}/${AEGISONE_GITHUB_REPO:-Aegis-One}.git}"
 PANEL_GIT_REF_TYPE="${PANEL_GIT_REF_TYPE:-branch}"
 PANEL_GIT_REF="${PANEL_GIT_REF:-develop}"
 BACKEND_DIR="${BACKEND_DIR:-${PANEL_DIR}/backend}"
@@ -23,8 +23,8 @@ CF_TUNNEL_SETUP="${CF_TUNNEL_SETUP:-}"
 CF_TUNNEL_TOKEN="${CF_TUNNEL_TOKEN:-}"
 CF_TUNNEL_LOCAL_PORT="${CF_TUNNEL_LOCAL_PORT:-8080}"
 
-DB_NAME="${DB_NAME:-featherpanel}"
-DB_USER="${DB_USER:-featherpanel}"
+DB_NAME="${DB_NAME:-aegisone}"
+DB_USER="${DB_USER:-aegisone}"
 DB_HOST="${DB_HOST:-127.0.0.1}"
 DB_PORT="${DB_PORT:-3306}"
 # Empty: reuse the password from an existing .env, else generate one.
@@ -36,22 +36,22 @@ REDIS_HOST="${REDIS_HOST:-127.0.0.1}"
 REDIS_CONF="${REDIS_CONF:-/etc/redis/redis.conf}"
 MARIADB_ROOT_PASSWORD="${MARIADB_ROOT_PASSWORD:-}"
 
-CRON_FILE="/etc/cron.d/featherpanel"
+CRON_FILE="/etc/cron.d/aegisone"
 CRON_RUNNER_BASH="* * * * * www-data bash ${BACKEND_DIR}/storage/cron/runner.bash >/dev/null 2>&1"
 CRON_RUNNER_PHP="* * * * * www-data php ${BACKEND_DIR}/storage/cron/runner.php >/dev/null 2>&1"
-NGINX_SITE_NAME="FeatherPanel.conf"
+NGINX_SITE_NAME="AegisOne.conf"
 NGINX_SITE_FILE="/etc/nginx/sites-available/${NGINX_SITE_NAME}"
-NEXT_SERVICE_NAME="featherpanel-next"
+NEXT_SERVICE_NAME="aegisone-next"
 NEXT_SERVICE_FILE="/etc/systemd/system/${NEXT_SERVICE_NAME}.service"
 RUNNER_DIR="${RUNNER_DIR:-${PANEL_DIR}/runner}"
-RUNNER_SERVICE_NAME="featherpanel-async-runner"
+RUNNER_SERVICE_NAME="aegisone-async-runner"
 RUNNER_SERVICE_FILE="/etc/systemd/system/${RUNNER_SERVICE_NAME}.service"
 VNC_PROXY_PORT="${VNC_PROXY_PORT:-9100}"
 NEXT_PORT="${NEXT_PORT:-3000}"
 MCP_DIR="${MCP_DIR:-${PANEL_DIR}/mcp}"
 MCP_PORT="${MCP_PORT:-3001}"
-MCP_DATA_DIR="${MCP_DATA_DIR:-/var/lib/featherpanel/mcp}"
-MCP_SERVICE_NAME="featherpanel-mcp"
+MCP_DATA_DIR="${MCP_DATA_DIR:-/var/lib/aegisone/mcp}"
+MCP_SERVICE_NAME="aegisone-mcp"
 MCP_SERVICE_FILE="/etc/systemd/system/${MCP_SERVICE_NAME}.service"
 # Node major the frontend is built and tested with (installed by universal.bash).
 NODE_VERSION="${NODE_VERSION:-24}"
@@ -59,8 +59,8 @@ NODE_VERSION="${NODE_VERSION:-24}"
 # this frontend on common VPS sizes ("JavaScript heap out of memory").
 FRONTEND_BUILD_HEAP_MB="${FRONTEND_BUILD_HEAP_MB:-4096}"
 NVM_DIR_ROOT="/root/.nvm"
-# 1 = never ask on the terminal (FeatherCli runs this script with its output captured).
-FP_NONINTERACTIVE="${FP_NONINTERACTIVE:-0}"
+# 1 = never ask on the terminal (AegisOneCli runs this script with its output captured).
+AEGISONE_NONINTERACTIVE="${AEGISONE_NONINTERACTIVE:-0}"
 
 step() {
     echo ""
@@ -72,7 +72,7 @@ step() {
 banner() {
     echo ""
     echo "######################################################################"
-    echo "#                  FEATHERPANEL SOURCE PANEL INSTALL                 #"
+    echo "#                  AEGISONE SOURCE PANEL INSTALL                 #"
     echo "######################################################################"
 }
 
@@ -121,7 +121,7 @@ ensure_node_toolchain() {
 # True when a question can be asked on the terminal. Opening /dev/tty is the
 # real test: "-r /dev/tty" is true even for processes without a terminal.
 can_prompt() {
-    [ "$FP_NONINTERACTIVE" != "1" ] || return 1
+    [ "$AEGISONE_NONINTERACTIVE" != "1" ] || return 1
     { : </dev/tty; } 2>/dev/null
 }
 
@@ -222,11 +222,24 @@ set_runtime_permissions() {
         "${BACKEND_DIR}/public/components"
 
     chmod -R u+rwX,g+rwX,o-rwx "${BACKEND_DIR}/storage"
-    chown -R www-data:www-data /var/www/featherpanel/*
+    chown -R www-data:www-data /var/www/aegisone/*
 }
 
 sync_repo() {
     mkdir -p /var/www
+    # Local checkout fast-path (offline/IPv6-only): copy the panel tree
+    # straight from AEGISONE_LOCAL_DIR instead of cloning.
+    if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "${AEGISONE_LOCAL_DIR}/panel/backend/composer.json" ]; then
+        echo "Using local AegisOne checkout: ${AEGISONE_LOCAL_DIR}"
+        mkdir -p "$PANEL_DIR"
+        if command -v rsync >/dev/null 2>&1; then
+            rsync -a --exclude=.git --exclude=node_modules --exclude=.next --exclude=vendor --exclude=dist "${AEGISONE_LOCAL_DIR}/panel/" "${PANEL_DIR}/" || exit 1
+        else
+            (cd "${AEGISONE_LOCAL_DIR}/panel" && tar --exclude=node_modules --exclude=.next --exclude=vendor --exclude=dist -cf - .) | (cd "$PANEL_DIR" && tar -xf -) || exit 1
+        fi
+        chown -R root:root "$PANEL_DIR"
+        return 0
+    fi
     if [ -d "${PANEL_DIR}/.git" ]; then
         git -C "$PANEL_DIR" fetch --all --prune
         if [ "$PANEL_GIT_REF_TYPE" = "tag" ]; then
@@ -252,6 +265,13 @@ sync_repo() {
             git -C "$PANEL_DIR" checkout -f -B "$PANEL_GIT_REF" "origin/$PANEL_GIT_REF"
             git -C "$PANEL_DIR" branch --set-upstream-to="origin/$PANEL_GIT_REF" "$PANEL_GIT_REF" >/dev/null
         fi
+    fi
+    # Monorepo normalization: the GitHub repo now keeps the panel under
+    # panel/; flatten it so BACKEND_DIR (${PANEL_DIR}/backend) exists.
+    if [ -f "${PANEL_DIR}/panel/backend/composer.json" ] && [ ! -f "${PANEL_DIR}/backend/composer.json" ]; then
+        echo "Detected monorepo layout; flattening panel/ into ${PANEL_DIR}."
+        (cd "${PANEL_DIR}/panel" && tar -cf - .) | (cd "$PANEL_DIR" && tar -xf -) || exit 1
+        rm -rf "${PANEL_DIR}/panel" "${PANEL_DIR}/wings"
     fi
     chown -R root:root "$PANEL_DIR"
 }
@@ -331,13 +351,13 @@ configure_redis() {
         # awk reads the password from the environment, so |, & and \ in it are written as they are.
         local tmp
         tmp="$(mktemp "${REDIS_CONF}.XXXXXX")"
-        FP_REDIS_PASSWORD="$REDIS_PASSWORD" awk '
-            /^[[:space:]]*requirepass[[:space:]]/ { print "requirepass " ENVIRON["FP_REDIS_PASSWORD"]; next }
+        AEGISONE_REDIS_PASSWORD="$REDIS_PASSWORD" awk '
+            /^[[:space:]]*requirepass[[:space:]]/ { print "requirepass " ENVIRON["AEGISONE_REDIS_PASSWORD"]; next }
             { print }
         ' "$REDIS_CONF" >"$tmp" && cat "$tmp" >"$REDIS_CONF"
         rm -f "$tmp"
     else
-        printf '\n# Set by the FeatherPanel source installer (must match REDIS_PASSWORD in the panel .env).\nrequirepass %s\n' "$REDIS_PASSWORD" >>"$REDIS_CONF"
+        printf '\n# Set by the AegisOne source installer (must match REDIS_PASSWORD in the panel .env).\nrequirepass %s\n' "$REDIS_PASSWORD" >>"$REDIS_CONF"
     fi
     systemctl enable redis-server >/dev/null 2>&1 || true
     systemctl restart redis-server
@@ -449,8 +469,8 @@ setup_next_service() {
     # public entry point.
     cat >"$NEXT_SERVICE_FILE" <<EOF
 [Unit]
-Description=FeatherPanel Next.js Frontend
-After=network.target featherpanel-backend.service
+Description=AegisOne Next.js Frontend
+After=network.target aegisone-backend.service
 
 [Service]
 Type=simple
@@ -487,8 +507,8 @@ setup_mcp_service() {
 
     cat >"$MCP_SERVICE_FILE" <<EOF
 [Unit]
-Description=FeatherPanel MCP server
-After=network.target featherpanel-backend.service
+Description=AegisOne MCP server
+After=network.target aegisone-backend.service
 
 [Service]
 Type=simple
@@ -496,7 +516,7 @@ User=root
 Group=root
 WorkingDirectory=${MCP_DIR}
 Environment=NODE_ENV=production
-Environment=FEATHERPANEL_URL=http://127.0.0.1:8721
+Environment=AEGISONE_URL=http://127.0.0.1:8721
 Environment=MCP_HOST=127.0.0.1
 Environment=MCP_PORT=${MCP_PORT}
 Environment=MCP_OAUTH_STORE_PATH=${MCP_DATA_DIR}/oauth-store.json
@@ -658,7 +678,7 @@ build_runner_binary() {
 }
 
 setup_runner_service() {
-    local runner_service_template="${RUNNER_DIR}/featherpanel-async-runner.service"
+    local runner_service_template="${RUNNER_DIR}/aegisone-async-runner.service"
     local panel_env_file="${BACKEND_DIR}/storage/config/.env"
 
     if [ -f "$runner_service_template" ]; then
@@ -673,7 +693,7 @@ setup_runner_service() {
     else
         cat >"$RUNNER_SERVICE_FILE" <<EOF
 [Unit]
-Description=FeatherPanel Async Runner
+Description=AegisOne Async Runner
 After=network.target mysql.service redis.service
 
 [Service]
@@ -787,7 +807,7 @@ nginx_panel_locations() {
         proxy_read_timeout 1h;
     }
 
-    # FeatherPanel MCP server (Streamable HTTP + its OAuth endpoints), as in the Docker Caddyfile.
+    # AegisOne MCP server (Streamable HTTP + its OAuth endpoints), as in the Docker Caddyfile.
     location ~ ^/(mcp|\.well-known/oauth-protected-resource|\.well-known/oauth-authorization-server|authorize|token|register|revoke|oauth)(/|\$) {
         proxy_pass http://127.0.0.1:${MCP_PORT};
         proxy_http_version 1.1;
@@ -1019,9 +1039,9 @@ main() {
     step "Running database migrations..."
     run_database_migrations
     step "Installing FrankenPHP backend (worker mode, Mercure, OPcache)..."
-    fp_setup_backend "$BACKEND_DIR"
+    aegisone_setup_backend "$BACKEND_DIR"
     set_runtime_permissions
-    fp_start_backend
+    aegisone_start_backend
     step "Building async runner..."
     build_runner_binary
     step "Installing async runner service..."

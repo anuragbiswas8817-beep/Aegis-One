@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import type { Server } from '@/types/server';
 
-const RECENT_SERVERS_KEY = 'featherpanel_recent_servers_v1';
+const RECENT_SERVERS_KEY = 'aegisone_recent_servers_v1';
 
 export type ServerSwitcherTab = 'all' | 'favorites' | 'recent';
 

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -58,7 +58,7 @@ class WebSpaceWordPressInstaller
         $uuid = (string) $space['uuid'];
         self::ensureRunning($webNode, $space);
 
-        $pull = FeatherQuilldClient::pullWebSpaceFile(
+        $pull = AegisOneQuilldClient::pullWebSpaceFile(
             $webNode,
             $uuid,
             'https://wordpress.org/latest.zip',
@@ -70,13 +70,13 @@ class WebSpaceWordPressInstaller
         }
 
         $zipPath = rtrim($directory, '/') . '/wordpress.zip';
-        $decompress = FeatherQuilldClient::decompressWebSpaceFile($webNode, $uuid, $zipPath, $directory);
+        $decompress = AegisOneQuilldClient::decompressWebSpaceFile($webNode, $uuid, $zipPath, $directory);
         if (!$decompress['ok']) {
             throw new \RuntimeException($decompress['error'] ?? 'Failed to extract WordPress');
         }
 
         $containerPath = WebSpaceAppsCatalog::containerPath($runtime, $directory);
-        $flatten = FeatherQuilldClient::execWebSpaceCommand(
+        $flatten = AegisOneQuilldClient::execWebSpaceCommand(
             $webNode,
             $uuid,
             'cd ' . self::shellQuote($containerPath)
@@ -110,7 +110,7 @@ class WebSpaceWordPressInstaller
             . ' --admin_password=' . self::shellQuote($adminPassword)
             . ' --admin_email=' . self::shellQuote($adminEmail);
 
-        $install = FeatherQuilldClient::execWebSpaceCommand($webNode, $uuid, $wpCli, 180);
+        $install = AegisOneQuilldClient::execWebSpaceCommand($webNode, $uuid, $wpCli, 180);
         if (!$install['ok']) {
             throw new \RuntimeException($install['error'] ?? 'wp-cli failed');
         }
@@ -189,7 +189,7 @@ class WebSpaceWordPressInstaller
         $srcPath = self::containerPath($source);
         $dstPath = self::containerPath($directory);
 
-        $copy = FeatherQuilldClient::execWebSpaceCommand(
+        $copy = AegisOneQuilldClient::execWebSpaceCommand(
             $webNode,
             $uuid,
             'mkdir -p ' . self::shellQuote($dstPath)
@@ -210,7 +210,7 @@ class WebSpaceWordPressInstaller
         $stagingUrl = rtrim($liveUrl, '/') . ($directory === '/' ? '' : $directory);
 
         $cmd = self::wpCliBootstrap()
-            . ' && php /tmp/wp-cli.phar db export /tmp/fp-wp-staging.sql --allow-root --path=' . self::shellQuote($srcPath)
+            . ' && php /tmp/wp-cli.phar db export /tmp/aegisone-wp-staging.sql --allow-root --path=' . self::shellQuote($srcPath)
             . ' && php /tmp/wp-cli.phar config set DB_NAME ' . self::shellQuote($db['database'])
             . ' --allow-root --path=' . self::shellQuote($dstPath)
             . ' && php /tmp/wp-cli.phar config set DB_USER ' . self::shellQuote($db['username'])
@@ -219,10 +219,10 @@ class WebSpaceWordPressInstaller
             . ' --allow-root --path=' . self::shellQuote($dstPath)
             . ' && php /tmp/wp-cli.phar config set DB_HOST ' . self::shellQuote($dbHost)
             . ' --allow-root --path=' . self::shellQuote($dstPath)
-            . ' && php /tmp/wp-cli.phar db import /tmp/fp-wp-staging.sql --allow-root --path=' . self::shellQuote($dstPath)
+            . ' && php /tmp/wp-cli.phar db import /tmp/aegisone-wp-staging.sql --allow-root --path=' . self::shellQuote($dstPath)
             . ' && php /tmp/wp-cli.phar search-replace ' . self::shellQuote($liveUrl) . ' ' . self::shellQuote($stagingUrl)
             . ' --allow-root --skip-columns=guid --path=' . self::shellQuote($dstPath)
-            . ' ; rm -f /tmp/fp-wp-staging.sql';
+            . ' ; rm -f /tmp/aegisone-wp-staging.sql';
 
         $output = self::runExec($webNode, $uuid, $cmd, 300, 'WordPress staging failed');
 
@@ -271,18 +271,18 @@ class WebSpaceWordPressInstaller
             . ' && PROD_USER=$(php /tmp/wp-cli.phar config get DB_USER --allow-root --path=' . self::shellQuote($srcPath) . ')'
             . ' && PROD_PASS=$(php /tmp/wp-cli.phar config get DB_PASSWORD --allow-root --path=' . self::shellQuote($srcPath) . ')'
             . ' && PROD_HOST=$(php /tmp/wp-cli.phar config get DB_HOST --allow-root --path=' . self::shellQuote($srcPath) . ')'
-            . ' && php /tmp/wp-cli.phar db export /tmp/fp-wp-promote.sql --allow-root --path=' . self::shellQuote($stgPath)
-            . ' && find ' . self::shellQuote($srcPath) . ' -mindepth 1 -maxdepth 1 ! -name ' . self::shellQuote('.featherpanel-trash')
+            . ' && php /tmp/wp-cli.phar db export /tmp/aegisone-wp-promote.sql --allow-root --path=' . self::shellQuote($stgPath)
+            . ' && find ' . self::shellQuote($srcPath) . ' -mindepth 1 -maxdepth 1 ! -name ' . self::shellQuote('.aegisone-trash')
             . ' ! -name ' . self::shellQuote('.install') . ' -exec rm -rf {} +'
             . ' && cp -a ' . self::shellQuote($stgPath) . '/. ' . self::shellQuote($srcPath) . '/'
             . ' && php /tmp/wp-cli.phar config set DB_NAME "$PROD_DB" --allow-root --path=' . self::shellQuote($srcPath)
             . ' && php /tmp/wp-cli.phar config set DB_USER "$PROD_USER" --allow-root --path=' . self::shellQuote($srcPath)
             . ' && php /tmp/wp-cli.phar config set DB_PASSWORD "$PROD_PASS" --allow-root --path=' . self::shellQuote($srcPath)
             . ' && php /tmp/wp-cli.phar config set DB_HOST "$PROD_HOST" --allow-root --path=' . self::shellQuote($srcPath)
-            . ' && php /tmp/wp-cli.phar db import /tmp/fp-wp-promote.sql --allow-root --path=' . self::shellQuote($srcPath)
+            . ' && php /tmp/wp-cli.phar db import /tmp/aegisone-wp-promote.sql --allow-root --path=' . self::shellQuote($srcPath)
             . ' && php /tmp/wp-cli.phar search-replace ' . self::shellQuote($stagingUrl) . ' ' . self::shellQuote($liveUrl)
             . ' --allow-root --skip-columns=guid --path=' . self::shellQuote($srcPath)
-            . ' ; rm -f /tmp/fp-wp-promote.sql';
+            . ' ; rm -f /tmp/aegisone-wp-promote.sql';
 
         $output = self::runExec($webNode, $uuid, $cmd, 300, 'WordPress staging promote failed');
 
@@ -358,7 +358,7 @@ class WebSpaceWordPressInstaller
      */
     private static function runExec(array $webNode, string $uuid, string $cmd, int $timeout, string $fallback): string
     {
-        $result = FeatherQuilldClient::execWebSpaceCommand($webNode, $uuid, $cmd, $timeout);
+        $result = AegisOneQuilldClient::execWebSpaceCommand($webNode, $uuid, $cmd, $timeout);
         if (!$result['ok']) {
             throw new \RuntimeException($result['error'] ?? $fallback);
         }
@@ -397,14 +397,14 @@ class WebSpaceWordPressInstaller
             return;
         }
 
-        $power = FeatherQuilldClient::powerWebSpace($webNode, (string) $space['uuid'], 'start');
+        $power = AegisOneQuilldClient::powerWebSpace($webNode, (string) $space['uuid'], 'start');
         if (!$power['ok']) {
             throw new \RuntimeException($power['error'] ?? 'Failed to start WebSpace');
         }
 
         $deadline = time() + 30;
         while (time() < $deadline) {
-            $status = FeatherQuilldClient::getWebSpaceStatus($webNode, (string) $space['uuid']);
+            $status = AegisOneQuilldClient::getWebSpaceStatus($webNode, (string) $space['uuid']);
             $body = is_array($status['body']) ? $status['body'] : [];
             if (strtolower((string) ($body['state'] ?? '')) === 'running') {
                 $space['state'] = 'running';

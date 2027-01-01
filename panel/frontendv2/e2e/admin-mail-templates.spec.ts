@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,12 +23,12 @@ const MUTED = '#6b7280';
 const BORDER = '#e5e7eb';
 
 const builtinComponents: Record<string, string> = {
-    default_header: `<tr><td style="padding:28px 32px 24px 32px;background-color:#ffffff;border-bottom:1px solid ${BORDER};text-align:center;"><div style="font-size:20px;font-weight:700;color:${TEXT};">FeatherPanel</div></td></tr>`,
+    default_header: `<tr><td style="padding:28px 32px 24px 32px;background-color:#ffffff;border-bottom:1px solid ${BORDER};text-align:center;"><div style="font-size:20px;font-weight:700;color:${TEXT};">AegisOne</div></td></tr>`,
     default_footer: `<tr><td style="padding:28px 32px 32px 32px;background-color:#ffffff;border-top:1px solid ${BORDER};text-align:center;"><p style="margin:0 0 8px 0;color:${MUTED};font-size:13px;">This email was sent to <strong>ada@example.com</strong>.</p><p style="margin:0;font-size:13px;"><a href="https://panel.example.com/support" style="color:${TEXT};text-decoration:underline;">Contact support</a></p></td></tr>`,
     support_box: `<tr><td style="padding:16px 32px 0 32px;"><p style="margin:0;font-size:15px;color:#4b5563;">Need help? Our support team is ready to assist you.</p></td></tr><tr><td style="padding:24px 32px 8px 32px;text-align:center;"><a href="https://panel.example.com/support" style="display:inline-block;padding:13px 28px;font-size:15px;font-weight:600;color:#ffffff;background-color:${TEXT};border-radius:6px;text-decoration:none;">Contact support</a></td></tr>`,
 };
 
-function monochromeEmail(innerRows: string, title = 'FeatherPanel'): string {
+function monochromeEmail(innerRows: string, title = 'AegisOne'): string {
     return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>${title}</title></head><body style="margin:0;padding:0;background-color:${PAGE_BG};"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${PAGE_BG};width:100%;"><tr><td align="center" style="padding:32px 16px;"><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid ${BORDER};border-radius:8px;overflow:hidden;">${innerRows}</table></td></tr></table></body></html>`;
 }
 
@@ -53,7 +53,7 @@ function renderBlock(block: { type: string; text?: string; url?: string; slug?: 
 
 function applyValues(input: string): string {
     return input
-        .replaceAll('{app_name}', 'FeatherPanel')
+        .replaceAll('{app_name}', 'AegisOne')
         .replaceAll('{first_name}', 'Ada')
         .replaceAll('{email}', 'ada@example.com')
         .replaceAll('{dashboard_url}', 'https://panel.example.com/dashboard')
@@ -136,7 +136,7 @@ const welcome = {
     has_default: true,
     builder_supported: false,
     placeholders: [
-        { key: 'app_name', label: 'App name', category: 'global', sample: 'FeatherPanel', raw: false, description: '' },
+        { key: 'app_name', label: 'App name', category: 'global', sample: 'AegisOne', raw: false, description: '' },
         { key: 'first_name', label: 'First name', category: 'user', sample: 'Ada', raw: false, description: '' },
         {
             key: 'dashboard_url',
@@ -190,7 +190,7 @@ function renderPreview(subject: string, body: string, blocks?: Array<{ type: str
         missing_components: [],
         component_cycles: [],
         values: {
-            app_name: 'FeatherPanel',
+            app_name: 'AegisOne',
             first_name: 'Ada',
             dashboard_url: 'https://panel.example.com/dashboard',
         },
@@ -269,7 +269,7 @@ test('admin can edit a mail template in the visual builder and see a live previe
     await sheet.getByText('{first_name}', { exact: true }).first().click();
 
     await expect(
-        sheet.getByText('Hello Ada, welcome to FeatherPanel.').or(sheet.frameLocator('iframe').getByText('Ada')),
+        sheet.getByText('Hello Ada, welcome to AegisOne.').or(sheet.frameLocator('iframe').getByText('Ada')),
     ).toBeTruthy();
     await expect(sheet.locator('iframe').contentFrame().getByText('Ada').first()).toBeVisible({ timeout: 10_000 });
     await expect(sheet.locator('iframe').contentFrame().getByText('{first_name}')).toHaveCount(0);
@@ -398,7 +398,7 @@ test('admin can reuse a mail component and see a monochrome live preview', async
     const sheet = page.getByRole('dialog');
     await expect(sheet.getByRole('heading', { name: 'Edit Template' })).toBeVisible();
     await expect(sheet.getByText('Reusable component').first()).toBeVisible();
-    await expect(sheet.locator('iframe').contentFrame().getByText('FeatherPanel').first()).toBeVisible({ timeout: 10_000 });
+    await expect(sheet.locator('iframe').contentFrame().getByText('AegisOne').first()).toBeVisible({ timeout: 10_000 });
     await expect(sheet.locator('iframe').contentFrame().getByRole('link', { name: 'Open dashboard' })).toBeVisible();
     await sheet.getByLabel('Subject').click();
     await scrollSheetTop(sheet);

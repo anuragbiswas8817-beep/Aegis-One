@@ -1,5 +1,5 @@
 -- VDS scheduled tasks (auto reboot / auto snapshot with rotation) executed by the panel cron.
-CREATE TABLE IF NOT EXISTS `featherpanel_vm_schedules` (
+CREATE TABLE IF NOT EXISTS `aegisone_vm_schedules` (
     `id` INT NOT NULL AUTO_INCREMENT,
     `vm_instance_id` INT NOT NULL,
     `name` VARCHAR(80) NOT NULL,
@@ -18,6 +18,6 @@ CREATE TABLE IF NOT EXISTS `featherpanel_vm_schedules` (
     `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
-    KEY `featherpanel_vm_schedules_due` (`enabled`, `next_run_at`),
-    CONSTRAINT `featherpanel_vm_schedules_instance_fk` FOREIGN KEY (`vm_instance_id`) REFERENCES `featherpanel_vm_instances` (`id`) ON DELETE CASCADE
+    KEY `aegisone_vm_schedules_due` (`enabled`, `next_run_at`),
+    CONSTRAINT `aegisone_vm_schedules_instance_fk` FOREIGN KEY (`vm_instance_id`) REFERENCES `aegisone_vm_instances` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

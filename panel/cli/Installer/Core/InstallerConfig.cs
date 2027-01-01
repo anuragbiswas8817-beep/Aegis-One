@@ -1,7 +1,7 @@
-namespace FeatherCli.Installer.Core;
+namespace AegisOneCli.Installer.Core;
 
 /// <summary>
-/// Reads and writes /var/www/featherpanel/.featherpanel.conf (KEY=value lines), the file install.bash keeps
+/// Reads and writes /var/www/aegisone/.aegisone.conf (KEY=value lines), the file install.bash keeps
 /// its preferences in. Unknown keys and comments are preserved on save.
 /// </summary>
 public sealed class InstallerConfig
@@ -84,7 +84,7 @@ public sealed class InstallerConfig
             }
         }
 
-        if (output.Count == 0) output.Add("# FeatherPanel Configuration (written by feathercli install)");
+        if (output.Count == 0) output.Add("# AegisOne Configuration (written by aegisonecli install)");
         foreach (var (key, value) in _values)
             if (!written.Contains(key)) output.Add($"{key}={Quote(value)}");
 

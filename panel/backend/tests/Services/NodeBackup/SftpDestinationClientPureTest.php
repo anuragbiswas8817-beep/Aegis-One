@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -103,7 +103,7 @@ class SftpDestinationClientPureTest extends TestCase
         $client = new SftpDestinationClient(['host' => 'h', 'username' => 'u']);
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('Local file missing:');
-        $client->upload('/tmp/definitely-missing-fp-node-backup-' . uniqid('', true), 'wings/x.tar.gz');
+        $client->upload('/tmp/definitely-missing-aegisone-node-backup-' . uniqid('', true), 'wings/x.tar.gz');
     }
 
     private function invoke(object $client, string $method, mixed ...$args): mixed

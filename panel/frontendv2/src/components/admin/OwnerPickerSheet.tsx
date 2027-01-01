@@ -1,10 +1,10 @@
 /*
  * Owner (user) picker for admin server create: browse or create a new user.
  *
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@
 import { useState } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { PickerSheet } from '@/components/ui/picker-sheet';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { UserCircle, Search as SearchIcon, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { OwnerCreateForm } from '@/components/admin/OwnerCreateForm';

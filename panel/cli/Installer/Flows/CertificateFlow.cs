@@ -1,11 +1,11 @@
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
-using FeatherCli.Installer.Services;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
+using AegisOneCli.Installer.Services;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherCli.Installer.Flows;
+namespace AegisOneCli.Installer.Flows;
 
 public static class CertificateFlow
 {

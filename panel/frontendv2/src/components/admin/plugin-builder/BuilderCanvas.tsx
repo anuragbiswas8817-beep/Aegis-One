@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -30,9 +30,9 @@ import {
     Trash2,
     Type,
 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select-native';
 import { Switch } from '@/components/ui/switch';
@@ -60,7 +60,7 @@ import {
 } from '@/lib/plugin-builder';
 import { PluginSurfaceRenderer } from '@/components/plugins/PluginSurfaceRenderer';
 
-const DND_MIME = 'application/x-fp-plugin-builder';
+const DND_MIME = 'application/x-aegisone-plugin-builder';
 
 type DragPayload = { kind: 'new'; type: BlockType } | { kind: 'move'; id: string };
 
@@ -212,7 +212,7 @@ export function BuilderCanvas({
                                 : t('admin.dev.plugin_builder.canvas.no_surface')
                         }
                         onDropPayload={(payload) => applyDrop(payload, null, 0, -1)}
-                        className='fp-surface min-h-[480px] rounded-lg border p-4'
+                        className='aegisone-surface min-h-[480px] rounded-lg border p-4'
                         testId='plugin-builder-canvas'
                     >
                         {blocks.map((block) => (
@@ -233,7 +233,7 @@ export function BuilderCanvas({
                 </div>
                 {surface && blocks.length > 0 && (
                     <div
-                        className={cn('fp-surface mx-auto w-full rounded-lg border p-4', frameClass)}
+                        className={cn('aegisone-surface mx-auto w-full rounded-lg border p-4', frameClass)}
                         data-testid='plugin-builder-native-preview'
                     >
                         <PluginSurfaceRenderer
@@ -318,7 +318,7 @@ function SurfaceList({
     };
 
     return (
-        <div className='fp-surface space-y-3 rounded-lg border p-3'>
+        <div className='aegisone-surface space-y-3 rounded-lg border p-3'>
             <div className='flex items-center justify-between'>
                 <h3 className='text-sm font-semibold'>{t('admin.dev.plugin_builder.surfaces.pages')}</h3>
                 <Button
@@ -471,7 +471,7 @@ function BlockPalette({
     }, [catalog]);
 
     return (
-        <div className='fp-surface space-y-3 rounded-lg border p-3' data-testid='plugin-builder-palette'>
+        <div className='aegisone-surface space-y-3 rounded-lg border p-3' data-testid='plugin-builder-palette'>
             <h3 className='text-sm font-semibold'>{t('admin.dev.plugin_builder.palette.title')}</h3>
             <p className='text-muted-foreground text-xs'>{t('admin.dev.plugin_builder.palette.hint')}</p>
             {groups.map(([group, items]) => (
@@ -693,7 +693,7 @@ function Inspector({
     const selected = selectedBlockId && current ? findBlock(current.blocks, selectedBlockId) : null;
 
     return (
-        <div className='fp-surface space-y-4 rounded-lg border p-3' data-testid='plugin-builder-inspector'>
+        <div className='aegisone-surface space-y-4 rounded-lg border p-3' data-testid='plugin-builder-inspector'>
             <h3 className='text-sm font-semibold'>
                 {selected
                     ? t('admin.dev.plugin_builder.inspector.block')

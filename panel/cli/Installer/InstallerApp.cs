@@ -1,15 +1,15 @@
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Flows;
-using FeatherCli.Installer.Platform;
-using FeatherCli.Installer.Services;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Flows;
+using AegisOneCli.Installer.Platform;
+using AegisOneCli.Installer.Services;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 
-namespace FeatherCli.Installer;
+namespace AegisOneCli.Installer;
 
 public enum InstallTarget { Menu, Panel, Wings, Certificates, Doctor, Update, Quilld, Tail, Backup, Support, Proxy, Nest, Setup, DatabaseHost }
 
-/// <summary>Entry point for `feathercli install`: banner, system scan, OS gate, then the chosen flow.</summary>
+/// <summary>Entry point for `aegisonecli install`: banner, system scan, OS gate, then the chosen flow.</summary>
 public static class InstallerApp
 {
     private enum MainAction { Panel, Wings, Certificates, WebServer, Doctor, Bash, Exit }
@@ -24,7 +24,7 @@ public static class InstallerApp
         }
         if (!IsRoot())
         {
-            AnsiConsole.MarkupLine("[red]✗ The installer must run as root.[/] Try: [bold]sudo feathercli install[/]");
+            AnsiConsole.MarkupLine("[red]✗ The installer must run as root.[/] Try: [bold]sudo aegisonecli install[/]");
             return 1;
         }
 
@@ -32,7 +32,7 @@ public static class InstallerApp
         {
             if (!options.Unattended)
             {
-                await Banner.ShowAsync(!options.NoAnimation && InstallerOptions.Env("FEATHERCLI_NO_ANIMATION") == null);
+                await Banner.ShowAsync(!options.NoAnimation && InstallerOptions.Env("AEGISONECLI_NO_ANIMATION") == null);
                 AnsiConsole.MarkupLine("[yellow]Experimental:[/] [grey]install.bash remains the supported installer; it is one key away (x) in the control center.[/]");
                 AnsiConsole.WriteLine();
             }
@@ -43,8 +43,8 @@ public static class InstallerApp
 
             var sys = await SystemFlow.ScanAsync();
             var config = InstallerConfig.Load();
-            Theme.Apply(InstallerOptions.Env("FEATHERCLI_THEME") ?? config.Get("TUI_THEME"));
-            InstallLog.Info($"feathercli install: {sys.OsPrettyName} {sys.Machine} virt={sys.Virtualization}");
+            Theme.Apply(InstallerOptions.Env("AEGISONECLI_THEME") ?? config.Get("TUI_THEME"));
+            InstallLog.Info($"aegisonecli install: {sys.OsPrettyName} {sys.Machine} virt={sys.Virtualization}");
 
             if (target == InstallTarget.Doctor)
             {
@@ -60,7 +60,7 @@ public static class InstallerApp
             {
                 if (!DockerPanelService.IsInstalled)
                 {
-                    AnsiConsole.MarkupLine("[red]FeatherPanel isn't installed here.[/] Install it first: feathercli install panel");
+                    AnsiConsole.MarkupLine("[red]AegisOne isn't installed here.[/] Install it first: aegisonecli install panel");
                     return 1;
                 }
                 return await OobeFlow.RunAsync(config, null) != null ? 0 : 1;
@@ -82,8 +82,8 @@ public static class InstallerApp
             switch (target)
             {
                 case InstallTarget.Panel:
-                    // FP_PANEL_MODE=source mirrors install.bash: build from the git checkout instead of Docker.
-                    if (InstallerOptions.Env("FP_PANEL_MODE")?.ToLowerInvariant() == "source")
+                    // AEGISONE_PANEL_MODE=source mirrors install.bash: build from the git checkout instead of Docker.
+                    if (InstallerOptions.Env("AEGISONE_PANEL_MODE")?.ToLowerInvariant() == "source")
                         return await Tui.Ops.SourceInstallAsync(new Tui.AppState(sys, options, config)) ? 0 : 1;
                     return await PanelFlow.InstallAsync(sys, options, config, null) ? 0 : 1;
                 case InstallTarget.Wings:
@@ -103,14 +103,14 @@ public static class InstallerApp
 
             if (!Theme.Interactive)
             {
-                AnsiConsole.MarkupLine("[red]No terminal for the menu.[/] Use a subcommand: feathercli install panel | wings | doctor");
+                AnsiConsole.MarkupLine("[red]No terminal for the menu.[/] Use a subcommand: aegisonecli install panel | wings | doctor");
                 return 1;
             }
             if (options.Classic)
                 await MainMenuAsync(sys, options, config);
             else
                 await new Tui.TuiApp(new Tui.AppState(sys, options, config)).RunAsync();
-            AnsiConsole.MarkupLine("[grey]Bye. Logs: /var/www/featherpanel/install.log[/]");
+            AnsiConsole.MarkupLine("[grey]Bye. Logs: /var/www/aegisone/install.log[/]");
             return 0;
         }
         catch (PromptCancelledException)
@@ -126,9 +126,9 @@ public static class InstallerApp
         }
         catch (InvalidOperationException ex)
         {
-            // Raised by Ask when a required answer has no terminal and no FP_* variable.
+            // Raised by Ask when a required answer has no terminal and no AEGISONE_* variable.
             AnsiConsole.MarkupLine($"[red]✗ {Markup.Escape(ex.Message)}[/]");
-            AnsiConsole.MarkupLine("[grey]Set the matching FP_* variable (see feathercli README) or run in a terminal.[/]");
+            AnsiConsole.MarkupLine("[grey]Set the matching AEGISONE_* variable (see aegisonecli README) or run in a terminal.[/]");
             return 1;
         }
     }
@@ -142,7 +142,7 @@ public static class InstallerApp
         }
         if (!DockerPanelService.IsInstalled)
         {
-            AnsiConsole.MarkupLine("[red]FeatherPanel is not installed here.[/] Install it with: feathercli install panel");
+            AnsiConsole.MarkupLine("[red]AegisOne is not installed here.[/] Install it with: aegisonecli install panel");
             return 1;
         }
         InstallLog.Info(o.Unattended ? "Automatic update started by timer" : "Panel update started");
@@ -160,8 +160,8 @@ public static class InstallerApp
             if (target is InstallTarget.Support) return await SupportAsync();
             if (!options.Unattended)
             {
-                await Banner.ShowAsync(!options.NoAnimation && InstallerOptions.Env("FEATHERCLI_NO_ANIMATION") == null);
-                AnsiConsole.MarkupLine($"[yellow]Experimental:[/] [grey]FeatherPanel on Docker Desktop, for local use and testing. Production panels belong on a Linux server.[/]");
+                await Banner.ShowAsync(!options.NoAnimation && InstallerOptions.Env("AEGISONECLI_NO_ANIMATION") == null);
+                AnsiConsole.MarkupLine($"[yellow]Experimental:[/] [grey]AegisOne on Docker Desktop, for local use and testing. Production panels belong on a Linux server.[/]");
                 AnsiConsole.WriteLine();
             }
             if (target != InstallTarget.Doctor && !(target == InstallTarget.Update && options.Unattended)
@@ -185,7 +185,7 @@ public static class InstallerApp
         var config = InstallerConfig.Load();
         if (!DockerPanelService.IsInstalled || SourcePanelService.Mode() == "source")
         {
-            AnsiConsole.MarkupLine("[red]Backups need a Docker install of FeatherPanel.[/]");
+            AnsiConsole.MarkupLine("[red]Backups need a Docker install of AegisOne.[/]");
             return 1;
         }
         string? created = null;
@@ -213,11 +213,11 @@ public static class InstallerApp
     private static async Task<int> SupportAsync()
     {
         Banner.Section("Support");
-        AnsiConsole.MarkupLine("[grey]The newest part of install.log is uploaded to pastes.mythicalsystems.org. Tokens, keys and passwords are removed first.[/]");
+        AnsiConsole.MarkupLine("[grey]The newest part of install.log is uploaded to the configured paste service (AEGISONE_PASTE_URL). Tokens, keys and passwords are removed first.[/]");
         if (Theme.Interactive && !Ask.Confirm("Upload now?", true)) return 0;
         try
         {
-            var paste = await SupportService.UploadAsync("feathercli install support");
+            var paste = await SupportService.UploadAsync("aegisonecli install support");
             AnsiConsole.MarkupLine($"[green]✓[/] Share this link with support: [bold][link={paste.Url}]{Markup.Escape(paste.Url)}[/][/]");
         }
         catch (Exception ex)

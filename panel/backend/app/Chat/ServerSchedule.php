@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,14 +21,14 @@ use App\App;
 use Cron\Schedule\CrontabSchedule;
 
 /**
- * ServerSchedule service/model for CRUD operations on the featherpanel_server_schedules table.
+ * ServerSchedule service/model for CRUD operations on the aegisone_server_schedules table.
  */
 class ServerSchedule
 {
     /**
      * @var string The server_schedules table name
      */
-    private static string $table = 'featherpanel_server_schedules';
+    private static string $table = 'aegisone_server_schedules';
 
     private static ?bool $hasChainState = null;
 
@@ -624,7 +624,7 @@ class ServerSchedule
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT s.*, sr.name as server_name, sr.uuid as server_uuid 
                 FROM ' . self::$table . ' s 
-                LEFT JOIN featherpanel_servers sr ON s.server_id = sr.id 
+                LEFT JOIN aegisone_servers sr ON s.server_id = sr.id 
                 WHERE s.id = :id LIMIT 1';
         $stmt = $pdo->prepare($sql);
         $stmt->execute(['id' => $id]);
@@ -643,7 +643,7 @@ class ServerSchedule
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT s.*, sr.name as server_name, sr.uuid as server_uuid 
                 FROM ' . self::$table . ' s 
-                LEFT JOIN featherpanel_servers sr ON s.server_id = sr.id 
+                LEFT JOIN aegisone_servers sr ON s.server_id = sr.id 
                 WHERE s.server_id = :server_id 
                 ORDER BY s.created_at DESC';
         $stmt = $pdo->prepare($sql);

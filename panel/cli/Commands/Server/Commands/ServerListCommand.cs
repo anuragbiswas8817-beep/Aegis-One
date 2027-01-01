@@ -1,10 +1,10 @@
 using System.CommandLine;
 using Microsoft.Extensions.DependencyInjection;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
 using Spectre.Console;
 
-namespace FeatherCli.Commands.Server.Commands;
+namespace AegisOneCli.Commands.Server.Commands;
 
 public class ServerListCommand : BaseServerCommand
 {
@@ -23,7 +23,7 @@ public class ServerListCommand : BaseServerCommand
         
         listCommand.SetHandler(async (int page, int limit, string? search, bool all) =>
         {
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
 
             if (!await ValidateConfigurationAsync(configManager, apiClient))

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -35,7 +35,7 @@ import {
     Trash2,
     XCircle,
 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
@@ -97,10 +97,10 @@ function Card({
     return (
         <section
             style={delay ? { animationDelay: `${delay}ms` } : undefined}
-            className={cn('fp-surface rounded-lg border p-4 duration-500', className)}
+            className={cn('aegisone-surface rounded-lg border p-4 duration-500', className)}
         >
             <div className='mb-3 flex items-center gap-2'>
-                <span className='fp-icon-tile flex h-7 w-7 items-center justify-center rounded-lg'>
+                <span className='aegisone-icon-tile flex h-7 w-7 items-center justify-center rounded-lg'>
                     <Icon className='h-3.5 w-3.5' />
                 </span>
                 <h3 className='text-sm font-semibold'>{title}</h3>
@@ -139,7 +139,7 @@ export function PanelDebugServerSection({ enabled }: { enabled: boolean }) {
         const [h, r, p] = await Promise.all([
             axios.get('/api/admin/health').catch(() => null),
             axios.get('/api/admin/debug/runtime').catch(() => null),
-            axios.get('/api/admin/featherpanel-premium', { params: { refresh: '0' } }).catch(() => null),
+            axios.get('/api/admin/aegisone-premium', { params: { refresh: '0' } }).catch(() => null),
         ]);
         setHealth(h?.data?.data ?? null);
         setRuntime(r?.data?.data ?? null);
@@ -244,7 +244,7 @@ export function PanelDebugServerSection({ enabled }: { enabled: boolean }) {
                             {connectivity.map(([name, status, detail]) => (
                                 <li
                                     key={name}
-                                    className='fp-surface-inset flex items-center gap-2.5 rounded-lg border px-3 py-2'
+                                    className='aegisone-surface-inset flex items-center gap-2.5 rounded-lg border px-3 py-2'
                                 >
                                     <StatusDot status={status} />
                                     <div className='min-w-0'>
@@ -306,7 +306,7 @@ export function PanelDebugServerSection({ enabled }: { enabled: boolean }) {
                         {runtime?.nodes?.length ? (
                             <ul className='space-y-2'>
                                 {runtime.nodes.map((node) => (
-                                    <li key={node.id} className='fp-surface-inset rounded-lg border px-3 py-2'>
+                                    <li key={node.id} className='aegisone-surface-inset rounded-lg border px-3 py-2'>
                                         <div className='flex items-center justify-between gap-2'>
                                             <p className='text-xs font-medium'>
                                                 {node.name} <span className='text-muted-foreground'>#{node.id}</span>

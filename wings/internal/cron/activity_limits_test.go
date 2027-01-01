@@ -6,8 +6,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/featherwings/internal/database"
-	"github.com/mythicalltd/featherwings/internal/models"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/database"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/models"
 )
 
 func TestSharedLimit(t *testing.T) {

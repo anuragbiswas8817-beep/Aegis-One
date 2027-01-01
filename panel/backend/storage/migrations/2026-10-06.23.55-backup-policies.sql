@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_backup_policies` (
+CREATE TABLE IF NOT EXISTS `aegisone_backup_policies` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`uuid` CHAR(36) NOT NULL,
 	`name` VARCHAR(191) NOT NULL,
@@ -26,19 +26,19 @@ CREATE TABLE IF NOT EXISTS `featherpanel_backup_policies` (
 	KEY `backup_policies_node_id_foreign` (`node_id`),
 	KEY `backup_policies_is_active_next_run_index` (`is_active`, `next_run_at`),
 	KEY `backup_policies_is_processing_index` (`is_processing`),
-	CONSTRAINT `backup_policies_node_id_foreign` FOREIGN KEY (`node_id`) REFERENCES `featherpanel_nodes` (`id`) ON DELETE SET NULL
+	CONSTRAINT `backup_policies_node_id_foreign` FOREIGN KEY (`node_id`) REFERENCES `aegisone_nodes` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-CREATE TABLE IF NOT EXISTS `featherpanel_backup_policy_servers` (
+CREATE TABLE IF NOT EXISTS `aegisone_backup_policy_servers` (
 	`policy_id` INT(11) NOT NULL,
 	`server_id` INT(11) NOT NULL,
 	PRIMARY KEY (`policy_id`, `server_id`),
 	KEY `backup_policy_servers_server_id_foreign` (`server_id`),
-	CONSTRAINT `backup_policy_servers_policy_id_foreign` FOREIGN KEY (`policy_id`) REFERENCES `featherpanel_backup_policies` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `backup_policy_servers_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `featherpanel_servers` (`id`) ON DELETE CASCADE
+	CONSTRAINT `backup_policy_servers_policy_id_foreign` FOREIGN KEY (`policy_id`) REFERENCES `aegisone_backup_policies` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `backup_policy_servers_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `aegisone_servers` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-CREATE TABLE IF NOT EXISTS `featherpanel_backup_policy_runs` (
+CREATE TABLE IF NOT EXISTS `aegisone_backup_policy_runs` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`policy_id` INT(11) NOT NULL,
 	`status` ENUM('pending', 'running', 'completed', 'failed', 'partial') NOT NULL DEFAULT 'pending',
@@ -53,10 +53,10 @@ CREATE TABLE IF NOT EXISTS `featherpanel_backup_policy_runs` (
 	PRIMARY KEY (`id`),
 	KEY `backup_policy_runs_policy_id_foreign` (`policy_id`),
 	KEY `backup_policy_runs_status_index` (`status`),
-	CONSTRAINT `backup_policy_runs_policy_id_foreign` FOREIGN KEY (`policy_id`) REFERENCES `featherpanel_backup_policies` (`id`) ON DELETE CASCADE
+	CONSTRAINT `backup_policy_runs_policy_id_foreign` FOREIGN KEY (`policy_id`) REFERENCES `aegisone_backup_policies` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-CREATE TABLE IF NOT EXISTS `featherpanel_backup_policy_run_items` (
+CREATE TABLE IF NOT EXISTS `aegisone_backup_policy_run_items` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`run_id` INT(11) NOT NULL,
 	`server_id` INT(11) NOT NULL,
@@ -72,6 +72,6 @@ CREATE TABLE IF NOT EXISTS `featherpanel_backup_policy_run_items` (
 	KEY `backup_policy_run_items_run_id_foreign` (`run_id`),
 	KEY `backup_policy_run_items_server_id_foreign` (`server_id`),
 	KEY `backup_policy_run_items_status_index` (`status`),
-	CONSTRAINT `backup_policy_run_items_run_id_foreign` FOREIGN KEY (`run_id`) REFERENCES `featherpanel_backup_policy_runs` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `backup_policy_run_items_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `featherpanel_servers` (`id`) ON DELETE CASCADE
+	CONSTRAINT `backup_policy_run_items_run_id_foreign` FOREIGN KEY (`run_id`) REFERENCES `aegisone_backup_policy_runs` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `backup_policy_run_items_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `aegisone_servers` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

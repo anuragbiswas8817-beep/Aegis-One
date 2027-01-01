@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -56,12 +56,12 @@ class ServerDatabaseFilesystemBackupPathTest extends TestCase
         ServerDatabaseFilesystemBackupService::ensureServerDirectoryExists(
             $wings,
             'abc-uuid',
-            '/.featherpanel-database-backups/nested/db.sql'
+            '/.aegisone-database-backups/nested/db.sql'
         );
 
         $this->assertSame([
-            ['abc-uuid', '.featherpanel-database-backups', '/'],
-            ['abc-uuid', 'nested', '/.featherpanel-database-backups'],
+            ['abc-uuid', '.aegisone-database-backups', '/'],
+            ['abc-uuid', 'nested', '/.aegisone-database-backups'],
         ], $calls);
     }
 }

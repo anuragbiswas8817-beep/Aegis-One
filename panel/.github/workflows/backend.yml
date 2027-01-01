@@ -169,8 +169,8 @@ jobs:
             echo 'ERROR: Expected at least 5 tables, but only found: ' . implode(', ', \$tables) . PHP_EOL;
             exit(1);
           }
-          if (!in_array('featherpanel_users', \$tables)) {
-            echo 'ERROR: featherpanel_users table not found!' . PHP_EOL;
+          if (!in_array('aegisone_users', \$tables)) {
+            echo 'ERROR: aegisone_users table not found!' . PHP_EOL;
             exit(1);
           }
           echo 'Migration verification successful!' . PHP_EOL;

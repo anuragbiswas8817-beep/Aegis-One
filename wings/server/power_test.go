@@ -9,9 +9,9 @@ import (
 
 	. "github.com/franela/goblin"
 
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 func TestPower(t *testing.T) {

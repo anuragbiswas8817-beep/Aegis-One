@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,11 +20,11 @@ import { useParams, useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { PageLoading } from '@/components/featherui/PageLoading';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import { toast } from 'sonner';
 import { Archive, ArrowLeft, ChevronDown, ChevronRight, ExternalLink } from 'lucide-react';
 import { safeBack } from '@/lib/safe-back';
@@ -150,7 +150,7 @@ export default function BackupScheduleRunsPage() {
                                 }
                             />
                             {expanded === run.id && (
-                                <div className='fp-surface-inset ml-2 space-y-2 rounded-md border p-3 text-sm'>
+                                <div className='aegisone-surface-inset ml-2 space-y-2 rounded-md border p-3 text-sm'>
                                     {loadingItems === run.id ? (
                                         <p className='text-muted-foreground'>{t('common.loading')}</p>
                                     ) : (items[run.id] ?? []).length === 0 ? (

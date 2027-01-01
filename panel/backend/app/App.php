@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -46,7 +46,7 @@ use App\Middleware\ServerMiddleware;
 use App\Observability\StructuredLog;
 use Symfony\Component\Routing\Route;
 use App\Plugins\Events\Events\AppEvent;
-use App\Middleware\FeatherQuilldMiddleware;
+use App\Middleware\AegisOneQuilldMiddleware;
 use App\Middleware\NodeVisibilityMiddleware;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -810,9 +810,9 @@ class App
     }
 
     /**
-     * Register a FeatherQuilld remote route (web hosting daemons only).
+     * Register a AegisOneQuilld remote route (web hosting daemons only).
      *
-     * Uses FeatherQuilldMiddleware - game node (FeatherWings) tokens are rejected.
+     * Uses AegisOneQuilldMiddleware - game node (AegisOneWings) tokens are rejected.
      *
      * @param RouteCollection $routes The Symfony RouteCollection instance to add the route to
      * @param string $name The name of the route
@@ -831,7 +831,7 @@ class App
         ?Rate $rateLimit = null,
         ?string $rateLimitNamespace = null,
     ): void {
-        $middleware = [FeatherQuilldMiddleware::class];
+        $middleware = [AegisOneQuilldMiddleware::class];
 
         $routeAttributes = [
             '_controller' => $controller,
@@ -1024,7 +1024,7 @@ class App
      */
     public function getWebServerLogger(): LoggerFactory
     {
-        return new LoggerFactory(__DIR__ . '/../storage/logs/featherpanel-web.fplog');
+        return new LoggerFactory(__DIR__ . '/../storage/logs/aegisone-web.fplog');
     }
 
     /**

@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://featherpanel.com/schemas/plugin-theme.json",
-  "title": "FeatherPanel Plugin Theme Pack",
+  "$id": "https://aegisone.com/schemas/plugin-theme.json",
+  "title": "AegisOne Plugin Theme Pack",
   "type": "object",
-  "description": "Frontend/theme.json: selectable design token pack for FeatherPanel.",
+  "description": "Frontend/theme.json: selectable design token pack for AegisOne.",
   "properties": {
     "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$" },
     "name": { "type": "string", "minLength": 1 },

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,8 +19,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import axios from 'axios';
 import { toast } from 'sonner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Select } from '@/components/ui/select-native';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
@@ -351,7 +351,7 @@ export function FilterBarBlock({ block }: { block: BuilderBlock }) {
 
     return (
         <form
-            className='fp-surface flex flex-wrap items-end gap-3 rounded-lg border p-4'
+            className='aegisone-surface flex flex-wrap items-end gap-3 rounded-lg border p-4'
             data-testid='plugin-surface-filter-bar'
             onSubmit={(event: FormEvent<HTMLFormElement>) => {
                 event.preventDefault();
@@ -723,7 +723,7 @@ export function DetailPanelBlock({ block, row }: { block: BuilderBlock; row: Row
     if (!row) {
         return (
             <div
-                className='fp-surface text-muted-foreground rounded-lg border border-dashed p-4 text-sm'
+                className='aegisone-surface text-muted-foreground rounded-lg border border-dashed p-4 text-sm'
                 data-testid='plugin-surface-detail-panel'
             >
                 {str(p.empty) || t('plugins.surface.empty')}
@@ -773,7 +773,7 @@ export function DetailPanelBlock({ block, row }: { block: BuilderBlock; row: Row
     };
 
     return (
-        <div className='fp-surface space-y-3 rounded-lg border p-4' data-testid='plugin-surface-detail-panel'>
+        <div className='aegisone-surface space-y-3 rounded-lg border p-4' data-testid='plugin-surface-detail-panel'>
             <div className='text-sm font-semibold'>
                 {str(p.title) || t('plugins.surface.details')}: {String(row.name || row.title || row.id || '')}
             </div>

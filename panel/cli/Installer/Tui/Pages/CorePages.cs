@@ -1,12 +1,12 @@
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Flows;
-using FeatherCli.Installer.Platform;
-using FeatherCli.Installer.Services;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Flows;
+using AegisOneCli.Installer.Platform;
+using AegisOneCli.Installer.Services;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherCli.Installer.Tui.Pages;
+namespace AegisOneCli.Installer.Tui.Pages;
 
 /// <summary>One step of the getting-started checklist on the overview.</summary>
 public sealed record SetupStep(string Label, bool Done, string Hint, Func<Task> Run, bool Optional = false);
@@ -105,7 +105,7 @@ public sealed class OverviewPage(AppState app) : TuiPage(app)
             if (!_devImages) _releases = await ChangelogService.ReleasesAsync(); // cached for an hour, never throws on network errors
         }
         _wings = WingsService.IsInstalled;
-        _wingsActive = _wings && await Shell.ServiceActiveAsync("featherwings");
+        _wingsActive = _wings && await Shell.ServiceActiveAsync("aegisonewings");
         _wingsConfigured = File.Exists(WingsBackupService.ConfigFile);
         _tunnelStatus = await CloudflareService.StatusAsync();
         _tunnel = _tunnelStatus.ServiceActive;
@@ -147,7 +147,7 @@ public sealed class OverviewPage(AppState app) : TuiPage(app)
                 list.Add(new Alert(c.DaysLeft <= 3 ? Badge.Bad : Badge.Warn, $"Certificate {c.Name} expires in {c.DaysLeft}d", "Certificates", renew));
             if (UpdateAvailable is { } upd)
                 list.Add(new Alert(upd.Security ? Badge.Bad : Badge.Warn,
-                    $"FeatherPanel {upd.Latest} is out (this server runs {ChangelogService.Display(_panelVersion!)}){(upd.Security ? " · security fixes" : "")}", "Panel",
+                    $"AegisOne {upd.Latest} is out (this server runs {ChangelogService.Display(_panelVersion!)}){(upd.Security ? " · security fixes" : "")}", "Panel",
                     new TuiAction('u', $"Update to {upd.Latest}", () => Ops.UpdatePanelAsync(App))));
 
             if (PanelInstalled)
@@ -163,7 +163,7 @@ public sealed class OverviewPage(AppState app) : TuiPage(app)
             }
             if (_wings && !_wingsActive)
                 list.Add(new Alert(Badge.Bad, "Wings is stopped", "Daemons",
-                    new TuiAction('r', "Start Wings", () => Shell.RunAsync("systemctl", new[] { "start", "featherwings" }))));
+                    new TuiAction('r', "Start Wings", () => Shell.RunAsync("systemctl", new[] { "start", "aegisonewings" }))));
             if (!PanelInstalled && HostIntegrationService.UpdaterInstalled)
                 list.Add(new Alert(Badge.Warn, "Host updater still installed without a panel; Panel → Remove leftovers", "Panel"));
             foreach (var u in _units.Where(u => u.State == "failed"))
@@ -305,7 +305,7 @@ public sealed class OverviewPage(AppState app) : TuiPage(app)
             grid.AddRow(chunk.Concat(Enumerable.Repeat("", cols - chunk.Length)).ToArray());
         rows.Add(grid);
 
-        var name = _panelName ?? _counts?.AppName ?? "FeatherPanel";
+        var name = _panelName ?? _counts?.AppName ?? "AegisOne";
         var header = $" {Theme.GradientText(name, ctx.Frame / 90.0, bold: true)}" +
                      (_panelVersion != null ? $" [grey]v{Markup.Escape(_panelVersion)}[/]" : "") +
                      (UpdateAvailable is { } upd ? $" [{Theme.Hex(upd.Security ? Theme.Bad : Theme.Warn)}]→ {Markup.Escape(upd.Latest)} available[/]" : "") +
@@ -402,7 +402,7 @@ public sealed class OverviewPage(AppState app) : TuiPage(app)
 
         var installed = _daemons.Where(d => d.Value.Installed).ToList();
         var daemonTile = Draw.Tile("Daemons", installed.Count == 0 ? Badge.None : installed.All(d => d.Value.Active) ? Badge.Good : Badge.Warn, ctx.Frame,
-            installed.Count == 0 ? "[grey]none installed[/]" : string.Join(" ", installed.Select(d => $"{(d.Value.Active ? "[green]●[/]" : "[red]●[/]")} {Markup.Escape(d.Key.Title.Replace("Feather", ""))}")),
+            installed.Count == 0 ? "[grey]none installed[/]" : string.Join(" ", installed.Select(d => $"{(d.Value.Active ? "[green]●[/]" : "[red]●[/]")} {Markup.Escape(d.Key.Title.Replace("AegisOne", ""))}")),
             installed.Count == 0 ? "[grey]Quilld Proxy Nest Tail[/]" : $"[grey]{installed.Count(d => d.Value.Active)}/{installed.Count} running[/]");
         var backupTile = Draw.Tile("Backups", _lastBackup == null ? (PanelInstalled ? Badge.Warn : Badge.None)
                 : DateTime.Now - _lastBackup.Created > TimeSpan.FromDays(7) ? Badge.Warn : Badge.Good, ctx.Frame,
@@ -472,7 +472,7 @@ public sealed class PanelPage(AppState app) : TuiPage(app)
     {
         if (_mode == "unknown")
             return new Rows(
-                new Markup("[grey]FeatherPanel is not installed on this server.[/]"),
+                new Markup("[grey]AegisOne is not installed on this server.[/]"),
                 new Text(""),
                 new Markup("Press [bold]i[/] to install with Docker (recommended) or from source."),
                 new Markup("Moving from another server? Use [bold]Backups → Import migration[/]."));
@@ -485,7 +485,7 @@ public sealed class PanelPage(AppState app) : TuiPage(app)
             ("updater", _mode != "docker" ? "[grey]—[/]"
                 : _updaterActive ? $"[green]listening[/] [grey]127.0.0.1:{HostIntegrationService.UpdaterPort} (in-panel updates)[/]"
                 : HostIntegrationService.UpdaterInstalled ? "[red]stopped[/] [grey]press h[/]" : "[yellow]not installed[/] [grey]press h[/]"),
-            ("command", File.Exists(HostIntegrationService.PanelCommand) ? "[green]featherpanel[/] [grey]<command>[/]" : "[yellow]missing[/] [grey]press h[/]"));
+            ("command", File.Exists(HostIntegrationService.PanelCommand) ? "[green]aegisone[/] [grey]<command>[/]" : "[yellow]missing[/] [grey]press h[/]"));
         if (_mode == "source") return info;
 
         var table = new Table().Border(TableBorder.Simple).BorderColor(Theme.Muted).Expand()
@@ -512,7 +512,7 @@ public sealed class PanelPage(AppState app) : TuiPage(app)
             {
                 var none = new List<TuiAction>
                 {
-                    new('i', "Install FeatherPanel", () => Ops.InstallPanelAsync(App)),
+                    new('i', "Install AegisOne", () => Ops.InstallPanelAsync(App)),
                     new('m', "Import migration package", () => Ops.PanelRestoreAsync(App, import: true)),
                 };
                 if (HostIntegrationService.UpdaterInstalled || File.Exists(HostIntegrationService.PanelCommand))
@@ -523,13 +523,13 @@ public sealed class PanelPage(AppState app) : TuiPage(app)
                             if (!HostIntegrationService.UpdaterInstalled) StepContext.Skip("not installed");
                             await HostIntegrationService.RemoveUpdaterAsync(c.Log);
                         }),
-                        new InstallStep("Remove 'featherpanel' command", c =>
+                        new InstallStep("Remove 'aegisone' command", c =>
                         {
                             if (!File.Exists(HostIntegrationService.PanelCommand)) StepContext.Skip("not there");
                             File.Delete(HostIntegrationService.PanelCommand);
                             return Task.CompletedTask;
                         }),
-                    }).RunAsync(), "updater service, featherpanel command"));
+                    }).RunAsync(), "updater service, aegisone command"));
                 return none;
             }
             var list = new List<TuiAction> { new('u', "Update", () => Ops.UpdatePanelAsync(App)) };
@@ -545,7 +545,7 @@ public sealed class PanelPage(AppState app) : TuiPage(app)
                 list.Add(new('h', "Host updater + command", () => new StepRunner("Host integration", new[]
                 {
                     new InstallStep("Docker updater service", c => HostIntegrationService.InstallUpdaterAsync(c.Log)),
-                    new InstallStep("Global 'featherpanel' command", c => { HostIntegrationService.InstallPanelCommand(c.Log); return Task.CompletedTask; }),
+                    new InstallStep("Global 'aegisone' command", c => { HostIntegrationService.InstallPanelCommand(c.Log); return Task.CompletedTask; }),
                 }).RunAsync(), "reinstall"));
             }
             list.Add(new('f', "Firewall rules", () => Ops.FirewallAsync(App)));
@@ -556,7 +556,7 @@ public sealed class PanelPage(AppState app) : TuiPage(app)
 }
 
 /// <summary>
-/// FeatherWings details and actions. Not a sidebar section of its own: the Daemons tab shows it as the first
+/// AegisOneWings details and actions. Not a sidebar section of its own: the Daemons tab shows it as the first
 /// node component, next to Quilld, Proxy, Nest and Tail.
 /// </summary>
 public sealed class WingsPage(AppState app) : TuiPage(app)
@@ -588,10 +588,10 @@ public sealed class WingsPage(AppState app) : TuiPage(app)
         _pkg = Apt.Available ? await WingsService.AptPackageAsync() : null;
         _canMigrateToApt = _pkg == null && WingsService.CanMigrateToApt;
         _version = _pkg != null ? (await Shell.RunAsync("dpkg-query", new[] { "-W", "-f=${Version}", _pkg })).Output.Trim() : null;
-        _active = _installed && await Shell.ServiceActiveAsync("featherwings");
-        _since = _active ? (await Shell.RunAsync("systemctl", new[] { "show", "featherwings", "-p", "ActiveEnterTimestamp", "--value" })).Output.Trim() : null;
+        _active = _installed && await Shell.ServiceActiveAsync("aegisonewings");
+        _since = _active ? (await Shell.RunAsync("systemctl", new[] { "show", "aegisonewings", "-p", "ActiveEnterTimestamp", "--value" })).Output.Trim() : null;
         _journal = _installed
-            ? (await Shell.RunAsync("journalctl", new[] { "-u", "featherwings", "-n", "8", "--no-pager", "-o", "cat" })).Output
+            ? (await Shell.RunAsync("journalctl", new[] { "-u", "aegisonewings", "-n", "8", "--no-pager", "-o", "cat" })).Output
                 .Split('\n', StringSplitOptions.RemoveEmptyEntries)
             : Array.Empty<string>();
     }
@@ -599,7 +599,7 @@ public sealed class WingsPage(AppState app) : TuiPage(app)
     public override IRenderable Render(RenderContext ctx)
     {
         if (!_installed)
-            return new Rows(new Markup("[grey]FeatherWings is not installed.[/]"), new Text(""),
+            return new Rows(new Markup("[grey]AegisOneWings is not installed.[/]"), new Text(""),
                 new Markup("Wings runs your game servers in Docker. Press [bold]i[/] to install it, then the setup wizard connects it to your panel."));
 
         var info = Draw.KeyValues(
@@ -624,8 +624,8 @@ public sealed class WingsPage(AppState app) : TuiPage(app)
             var actions = new List<TuiAction>
             {
                 new('c', "Setup wizard", () => WingsFlow.ConfigureAsync(null), "connect to panel"),
-                new('r', "Restart", () => Shell.RunAsync("systemctl", new[] { "restart", "featherwings" })) { Quick = true },
-                new('l', "Follow logs", () => Ops.FollowAsync("journalctl", "-u", "featherwings", "-f", "-n", "100"), "Ctrl+C to return") { Quick = true },
+                new('r', "Restart", () => Shell.RunAsync("systemctl", new[] { "restart", "aegisonewings" })) { Quick = true },
+                new('l', "Follow logs", () => Ops.FollowAsync("journalctl", "-u", "aegisonewings", "-f", "-n", "100"), "Ctrl+C to return") { Quick = true },
                 new('u', "Update", () => new StepRunner("Updating Wings", new[] { new InstallStep("Update and restart", c => WingsService.UpdateAsync(App.System, c.Log, c.Note)) }).RunAsync()),
                 new('s', "Certificate for this node", () => CertificateFlow.IssueAsync(dns: false)),
                 new('x', "Uninstall", async () =>
@@ -648,7 +648,7 @@ public sealed class DaemonsPage(AppState app) : TuiPage(app)
     public override string Subtitle => "Wings · Quilld · Proxy · Nest · Tail · CLI";
     public override TimeSpan RefreshEvery => TimeSpan.FromSeconds(8);
 
-    private const string WingsTitle = "FeatherWings";
+    private const string WingsTitle = "AegisOneWings";
     private const string WingsDescription = "game servers in Docker";
 
     private readonly Dictionary<Daemon, DaemonStatus> _status = new();
@@ -662,7 +662,7 @@ public sealed class DaemonsPage(AppState app) : TuiPage(app)
 
     public override Badge Badge =>
         _wings.Installed && !_wings.Active ? Badge.Bad
-        : _status.Values.Any(s => s.Installed && !s.Active && s.AptPackage != "feathercli" && s.AptPackage != "feathercli-dev") ? Badge.Warn
+        : _status.Values.Any(s => s.Installed && !s.Active && s.AptPackage != "aegisonecli" && s.AptPackage != "aegisonecli-dev") ? Badge.Warn
         : _wings.Installed || _status.Values.Any(s => s.Installed) ? Badge.Good : Badge.None;
 
     protected override async Task LoadAsync()
@@ -734,13 +734,13 @@ public sealed class DaemonsPage(AppState app) : TuiPage(app)
         var c = Current;
         var info = c switch
         {
-            _ when c == Daemon.Quilld => "Hosts websites (PHP, Node, static) on this node for FeatherPanel's web hosting. Needs Docker; the setup wizard links it to the panel.",
+            _ when c == Daemon.Quilld => "Hosts websites (PHP, Node, static) on this node for AegisOne's web hosting. Needs Docker; the setup wizard links it to the panel.",
             _ when c == Daemon.Proxy => $"Encrypted WireGuard mesh between Wings nodes, so game servers on different machines reach each other by private IP or name. Needs the node config from Admin → Private networks; nodes talk over UDP {DaemonService.ProxyWireGuardPort}.",
-            _ when c == Daemon.Nest => "A dedicated, resource-limited database container per FeatherPanel server (MariaDB, MySQL, Postgres, Redis, MongoDB), each with its own port, credentials, disk quota and backups. Needs Docker.",
+            _ when c == Daemon.Nest => "A dedicated, resource-limited database container per AegisOne server (MariaDB, MySQL, Postgres, Redis, MongoDB), each with its own port, credentials, disk quota and backups. Needs Docker.",
             _ when c == Daemon.Tail => DaemonService.IsProxmoxHost()
-                ? "DHCP leases, VM/LXC helpers and noVNC for FeatherPanel's VDS module, on this Proxmox VE host."
-                : "[yellow]Installs on a Proxmox VE host only.[/] [grey]It manages DHCP and VMs/containers for FeatherPanel's VDS module.[/]",
-            _ => "This tool. 'feathercli update' updates it in place; the nightly build is the feathercli-dev package.",
+                ? "DHCP leases, VM/LXC helpers and noVNC for AegisOne's VDS module, on this Proxmox VE host."
+                : "[yellow]Installs on a Proxmox VE host only.[/] [grey]It manages DHCP and VMs/containers for AegisOne's VDS module.[/]",
+            _ => "This tool. 'aegisonecli update' updates it in place; the nightly build is the aegisonecli-dev package.",
         };
         var card = new Panel(new Markup(info)).Header($" [bold]{c.Title}[/] ").Border(BoxBorder.Rounded)
             .BorderStyle(new Style(Theme.Muted)).Padding(1, 0).Expand();

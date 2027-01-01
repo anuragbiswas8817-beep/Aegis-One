@@ -71,7 +71,7 @@ func TestGroupFileDefault(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if c.System.User.GroupFile != "/etc/featherpanel/group" {
+	if c.System.User.GroupFile != "/etc/aegisone/group" {
 		t.Fatalf("GroupFile default = %q", c.System.User.GroupFile)
 	}
 }

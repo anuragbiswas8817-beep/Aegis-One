@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,10 +21,10 @@ use App\App;
 use App\Chat\WebNode;
 use App\Chat\Database;
 use App\Config\ConfigInterface;
-use App\Helpers\FeatherQuilldProbe;
+use App\Helpers\AegisOneQuilldProbe;
 
 /**
- * Website uptime: FeatherQuilld checks its own sites in the background, this reads the results,
+ * Website uptime: AegisOneQuilld checks its own sites in the background, this reads the results,
  * keeps the current state plus daily counts, and alerts after N failed checks in a row.
  * When a node cannot be reached its sites keep their last state and only the node is alerted.
  */
@@ -40,7 +40,7 @@ class WebspaceUptimeService
 
     private const RETENTION_DAYS = 90;
 
-    private const LOCK = 'fp_webspace_uptime';
+    private const LOCK = 'aegisone_webspace_uptime';
 
     private const ERRORS = [
         'container_stopped' => 'the container stopped',
@@ -59,7 +59,7 @@ class WebspaceUptimeService
         $this->alerts = $alerts ?? new NodeAlertService();
     }
 
-    /** @param array<string, mixed> $entry one site as reported by FeatherQuilld */
+    /** @param array<string, mixed> $entry one site as reported by AegisOneQuilld */
     public static function classify(array $entry): string
     {
         if (
@@ -111,7 +111,7 @@ class WebspaceUptimeService
             $policy = NodeAlertPolicy::get();
             $nodes = WebNode::getAllWebNodes();
             $stats['nodes'] = count($nodes);
-            $probes = $nodes === [] ? [] : (self::$prober !== null ? (self::$prober)($nodes) : FeatherQuilldProbe::fetchWebspaceHealth($nodes));
+            $probes = $nodes === [] ? [] : (self::$prober !== null ? (self::$prober)($nodes) : AegisOneQuilldProbe::fetchWebspaceHealth($nodes));
             $open = $this->openFingerprints($pdo);
 
             foreach ($nodes as $node) {
@@ -124,7 +124,7 @@ class WebspaceUptimeService
             if ($policy['enabled']) {
                 $this->resolveDeleted($pdo, $policy, $stats);
             }
-            $pdo->exec('DELETE FROM featherpanel_webspace_uptime_daily WHERE day < (CURRENT_DATE - INTERVAL ' . self::RETENTION_DAYS . ' DAY)');
+            $pdo->exec('DELETE FROM aegisone_webspace_uptime_daily WHERE day < (CURRENT_DATE - INTERVAL ' . self::RETENTION_DAYS . ' DAY)');
         } finally {
             $pdo->prepare('DO RELEASE_LOCK(:name)')->execute(['name' => self::LOCK]);
         }
@@ -139,7 +139,7 @@ class WebspaceUptimeService
         $online = (bool) $probe['online'];
         $error = $online ? null : mb_substr((string) ($probe['error'] ?? 'Unreachable'), 0, 500);
         $pdo->prepare(
-            'INSERT INTO featherpanel_web_node_health (web_node_id, online, uptime_supported, consecutive_failures, last_checked_at, last_error)
+            'INSERT INTO aegisone_web_node_health (web_node_id, online, uptime_supported, consecutive_failures, last_checked_at, last_error)
              VALUES (:id, :online, :supported, :fail, NOW(), :err)
              ON DUPLICATE KEY UPDATE online = VALUES(online), last_checked_at = NOW(), last_error = VALUES(last_error)'
             . ($online ? ', uptime_supported = VALUES(uptime_supported), consecutive_failures = 0' : ', consecutive_failures = consecutive_failures + 1')
@@ -157,7 +157,7 @@ class WebspaceUptimeService
 
             return;
         }
-        $stmt = $pdo->prepare('SELECT consecutive_failures FROM featherpanel_web_node_health WHERE web_node_id = :id');
+        $stmt = $pdo->prepare('SELECT consecutive_failures FROM aegisone_web_node_health WHERE web_node_id = :id');
         $stmt->execute(['id' => $nodeId]);
         $failures = (int) $stmt->fetchColumn();
         if ($failures >= $policy['node_down_after_checks']) {
@@ -175,7 +175,7 @@ class WebspaceUptimeService
         // Only sites the panel has on this node: a node must not report on another node's sites.
         $stmt = $pdo->prepare(
             'SELECT w.id, w.uuid, w.name, w.status, u.state, u.consecutive_failures, u.daemon_checked_at
-             FROM featherpanel_webspaces w LEFT JOIN featherpanel_webspace_uptime u ON u.webspace_id = w.id
+             FROM aegisone_webspaces w LEFT JOIN aegisone_webspace_uptime u ON u.webspace_id = w.id
              WHERE w.web_node_id = :node'
         );
         $stmt->execute(['node' => (int) $node['id']]);
@@ -184,7 +184,7 @@ class WebspaceUptimeService
             $sites[strtolower((string) $row['uuid'])] = $row;
         }
         $save = $pdo->prepare(
-            'INSERT INTO featherpanel_webspace_uptime (webspace_id, state, consecutive_failures, http_code, response_time_ms, error, down_since, daemon_checked_at, last_checked_at)
+            'INSERT INTO aegisone_webspace_uptime (webspace_id, state, consecutive_failures, http_code, response_time_ms, error, down_since, daemon_checked_at, last_checked_at)
              VALUES (:id, :state, :fail, :code, :ms, :err, IF(:down1 = 1, NOW(), NULL), :checked, NOW())
              ON DUPLICATE KEY UPDATE state = VALUES(state), consecutive_failures = VALUES(consecutive_failures), http_code = VALUES(http_code),
                 response_time_ms = VALUES(response_time_ms), error = VALUES(error),
@@ -192,7 +192,7 @@ class WebspaceUptimeService
                 daemon_checked_at = VALUES(daemon_checked_at), last_checked_at = NOW()'
         );
         $count = $pdo->prepare(
-            'INSERT INTO featherpanel_webspace_uptime_daily (webspace_id, day, up_checks, down_checks) VALUES (:id, CURRENT_DATE, :up, :down)
+            'INSERT INTO aegisone_webspace_uptime_daily (webspace_id, day, up_checks, down_checks) VALUES (:id, CURRENT_DATE, :up, :down)
              ON DUPLICATE KEY UPDATE up_checks = up_checks + VALUES(up_checks), down_checks = down_checks + VALUES(down_checks)'
         );
 
@@ -262,7 +262,7 @@ class WebspaceUptimeService
     /** @return array<string, true> */
     private function openFingerprints(\PDO $pdo): array
     {
-        $rows = $pdo->query("SELECT fingerprint FROM featherpanel_node_alerts WHERE status = 'open' AND web_node_id IS NOT NULL")->fetchAll(\PDO::FETCH_COLUMN);
+        $rows = $pdo->query("SELECT fingerprint FROM aegisone_node_alerts WHERE status = 'open' AND web_node_id IS NOT NULL")->fetchAll(\PDO::FETCH_COLUMN);
 
         return array_fill_keys($rows, true);
     }
@@ -271,9 +271,9 @@ class WebspaceUptimeService
     private function resolveDeleted(\PDO $pdo, array $policy, array &$stats): void
     {
         $rows = $pdo->query(
-            "SELECT DISTINCT a.fingerprint FROM featherpanel_node_alerts a
-             LEFT JOIN featherpanel_web_nodes n ON n.id = a.web_node_id
-             LEFT JOIN featherpanel_webspaces w ON a.type = 'webspace_down' AND a.fingerprint = CONCAT('webspace_down:', w.id)
+            "SELECT DISTINCT a.fingerprint FROM aegisone_node_alerts a
+             LEFT JOIN aegisone_web_nodes n ON n.id = a.web_node_id
+             LEFT JOIN aegisone_webspaces w ON a.type = 'webspace_down' AND a.fingerprint = CONCAT('webspace_down:', w.id)
              WHERE a.status = 'open' AND a.web_node_id IS NOT NULL
                AND (n.id IS NULL OR (a.type = 'webspace_down' AND (w.id IS NULL OR w.web_node_id <> a.web_node_id)))"
         )->fetchAll(\PDO::FETCH_COLUMN);

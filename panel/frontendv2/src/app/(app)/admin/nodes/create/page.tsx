@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,11 +20,11 @@ import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorCode, getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Select } from '@/components/ui/select-native';
 import { Label } from '@/components/ui/label';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
@@ -36,9 +36,9 @@ import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { safeBack } from '@/lib/safe-back';
 import { defaultDaemonBase, supportsDaemonFeature, type DaemonType } from '@/lib/daemonCapabilities';
 import { DaemonTypeField } from '@/components/admin/DaemonTypeField';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 interface Location {
     id: number;
@@ -89,8 +89,8 @@ export default function CreateNodePage() {
         daemonListen: 8443,
         daemonSFTP: 2022,
         fastdl_port: 80,
-        daemonBase: '/var/lib/featherpanel/volumes',
-        daemon_type: 'featherwings' as DaemonType,
+        daemonBase: '/var/lib/aegisone/volumes',
+        daemon_type: 'aegisonewings' as DaemonType,
         public_ip_v4: '',
         public_ip_v6: '',
         sftp_subdomain: '',
@@ -181,7 +181,7 @@ export default function CreateNodePage() {
             newErrors.fqdn = t('admin.node.form.fqdn_required');
         } else {
             const fqdnRegex =
-                /^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+                /^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*|\[?[0-9a-fA-F]{0,4}(:[0-9a-fA-F]{0,4}){2,7}\]?(%\w+)?)$/;
             if (!fqdnRegex.test(form.fqdn)) {
                 newErrors.fqdn = t('admin.node.form.fqdn_invalid');
             }
@@ -319,7 +319,7 @@ export default function CreateNodePage() {
 
             <WidgetRenderer widgets={getWidgets('admin-nodes-create', 'after-header')} />
 
-            <form onSubmit={handleSubmit} className='mt-8 space-y-8' data-fp-save-shortcut>
+            <form onSubmit={handleSubmit} className='mt-8 space-y-8' data-aegisone-save-shortcut>
                 <div className='grid grid-cols-1 gap-8 lg:grid-cols-2'>
                     <div className='space-y-8'>
                         <PageCard title={t('admin.node.form.basic_details')} icon={Server}>
@@ -349,7 +349,7 @@ export default function CreateNodePage() {
                                             type='button'
                                             onClick={openLocationPicker}
                                             aria-label={t('admin.node.form.select_location')}
-                                            className='fp-surface-inset hover:bg-muted/45 hover:border-border flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-left text-sm transition-colors'
+                                            className='aegisone-surface-inset hover:bg-muted/45 hover:border-border flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-left text-sm transition-colors'
                                         >
                                             {form.location_id && selectedLocationName ? (
                                                 <div className='flex items-center gap-2'>
@@ -517,7 +517,7 @@ export default function CreateNodePage() {
                                     <Label className='text-sm font-medium'>{t('admin.node.form.fqdn')}</Label>
                                     <Input
                                         placeholder='node.example.com'
-                                        data-fp-sensitive=''
+                                        data-aegisone-sensitive=''
                                         value={form.fqdn}
                                         onChange={(e) => setForm({ ...form, fqdn: e.target.value })}
                                         error={!!errors.fqdn}
@@ -622,7 +622,7 @@ export default function CreateNodePage() {
                                     <Label className='text-sm font-medium'>{t('admin.node.form.sftp_subdomain')}</Label>
                                     <Input
                                         placeholder={t('admin.node.form.sftp_subdomain_placeholder')}
-                                        data-fp-sensitive=''
+                                        data-aegisone-sensitive=''
                                         value={form.sftp_subdomain}
                                         onChange={(e) => setForm({ ...form, sftp_subdomain: e.target.value })}
                                         error={!!errors.sftp_subdomain}
@@ -732,7 +732,7 @@ export default function CreateNodePage() {
                         </div>
 
                         {locationPickerMode === 'create' ? (
-                            <form onSubmit={handleCreateLocationInline} className='space-y-4' data-fp-save-shortcut>
+                            <form onSubmit={handleCreateLocationInline} className='space-y-4' data-aegisone-save-shortcut>
                                 <div className='space-y-2'>
                                     <Label htmlFor='inline-loc-name'>
                                         {t('admin.locations.form.name')}{' '}

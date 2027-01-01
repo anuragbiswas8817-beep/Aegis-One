@@ -1,5 +1,5 @@
--- Web node restic / Proxmox Backup Server provider settings for FeatherQuilld
-ALTER TABLE `featherpanel_web_nodes`
+-- Web node restic / Proxmox Backup Server provider settings for AegisOneQuilld
+ALTER TABLE `aegisone_web_nodes`
 	ADD COLUMN IF NOT EXISTS `backupsResticRepository` VARCHAR(512) NULL DEFAULT NULL AFTER `backupsS3ForcePathStyle`,
 	ADD COLUMN IF NOT EXISTS `backupsResticPassword` TEXT NULL DEFAULT NULL AFTER `backupsResticRepository`,
 	ADD COLUMN IF NOT EXISTS `backupsResticBinary` VARCHAR(191) NULL DEFAULT NULL AFTER `backupsResticPassword`,

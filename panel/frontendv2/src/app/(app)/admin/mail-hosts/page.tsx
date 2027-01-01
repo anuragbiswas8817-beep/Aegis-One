@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,14 +22,14 @@ import axios from 'axios';
 import { toast } from 'sonner';
 import { CheckCircle2, ExternalLink, Mail, Plus, RefreshCw, Server, Trash2, Wrench } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Select } from '@/components/ui/select-native';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -276,7 +276,7 @@ export default function AdminMailHostsPage() {
 
                             <a
                                 className='text-primary inline-flex items-center gap-1 text-xs hover:underline'
-                                href='https://github.com/MythicalLTD/FeatherQuilld/blob/master/docs/mail-backends.md'
+                                href='https://github.com/anuragbiswas8817-beep/Aegis-OneQuilld/blob/master/docs/mail-backends.md'
                                 target='_blank'
                                 rel='noreferrer'
                             >
@@ -518,7 +518,7 @@ export default function AdminMailHostsPage() {
                                             <Input
                                                 id='mail-ext-key'
                                                 type='password'
-                                                data-fp-sensitive=''
+                                                data-aegisone-sensitive=''
                                                 value={externalForm.provision_api_key}
                                                 onChange={(e) =>
                                                     setExternalForm({
@@ -565,7 +565,7 @@ export default function AdminMailHostsPage() {
                                             <Label htmlFor='mail-ext-imap'>{t('admin.mailHosts.form.imapHost')}</Label>
                                             <Input
                                                 id='mail-ext-imap'
-                                                data-fp-sensitive=''
+                                                data-aegisone-sensitive=''
                                                 value={externalForm.imap_host}
                                                 onChange={(e) =>
                                                     setExternalForm({
@@ -580,7 +580,7 @@ export default function AdminMailHostsPage() {
                                             <Label htmlFor='mail-ext-smtp'>{t('admin.mailHosts.form.smtpHost')}</Label>
                                             <Input
                                                 id='mail-ext-smtp'
-                                                data-fp-sensitive=''
+                                                data-aegisone-sensitive=''
                                                 value={externalForm.smtp_host}
                                                 onChange={(e) =>
                                                     setExternalForm({

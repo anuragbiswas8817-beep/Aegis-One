@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -168,8 +168,8 @@ writeFileSync(join(publicDir, 'open-source-texts.json'), JSON.stringify(texts) +
 
 const rule = '-'.repeat(78);
 const notices = [
-    'Third-party notices for the FeatherPanel web interface',
-    `Generated ${generatedAt}. FeatherPanel itself is licensed under AGPL-3.0-or-later.`,
+    'Third-party notices for the AegisOne web interface',
+    `Generated ${generatedAt}. AegisOne itself is licensed under AGPL-3.0-or-later.`,
     '',
     ...packages.flatMap((pkg) => [
         rule,

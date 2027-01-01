@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -26,10 +26,10 @@ import { LogicCanvas } from './LogicCanvas';
 import './builder-studio.css';
 
 const QUICK_EVENTS = [
-    { id: 'featherpanel:server:created', labelKey: 'admin.dev.plugin_builder.architecture.quick_server_created' },
-    { id: 'featherpanel:server:power:action', labelKey: 'admin.dev.plugin_builder.architecture.quick_server_power' },
-    { id: 'featherpanel:server:delete', labelKey: 'admin.dev.plugin_builder.architecture.quick_server_deleted' },
-    { id: 'featherpanel:user:created', labelKey: 'admin.dev.plugin_builder.architecture.quick_user_created' },
+    { id: 'aegisone:server:created', labelKey: 'admin.dev.plugin_builder.architecture.quick_server_created' },
+    { id: 'aegisone:server:power:action', labelKey: 'admin.dev.plugin_builder.architecture.quick_server_power' },
+    { id: 'aegisone:server:delete', labelKey: 'admin.dev.plugin_builder.architecture.quick_server_deleted' },
+    { id: 'aegisone:user:created', labelKey: 'admin.dev.plugin_builder.architecture.quick_user_created' },
 ] as const;
 
 interface EventsBoardProps {
@@ -117,16 +117,16 @@ export function EventsBoard({ spec, catalog, onChange }: EventsBoardProps) {
     };
 
     return (
-        <div className='fp-builder-events' data-testid='builder-studio-events'>
-            <div className='fp-builder-events__list'>
-                <div className='fp-builder-browser__toolbar'>
-                    <span className='fp-builder-browser__title'>{t('admin.builder.stages.events')}</span>
+        <div className='aegisone-builder-events' data-testid='builder-studio-events'>
+            <div className='aegisone-builder-events__list'>
+                <div className='aegisone-builder-browser__toolbar'>
+                    <span className='aegisone-builder-browser__title'>{t('admin.builder.stages.events')}</span>
                     <button
                         type='button'
-                        className='fp-builder-toolbtn'
+                        className='aegisone-builder-toolbtn'
                         onClick={() =>
                             addListener(
-                                catalog?.events[0]?.id ?? 'featherpanel:server:created',
+                                catalog?.events[0]?.id ?? 'aegisone:server:created',
                                 t('admin.dev.plugin_builder.architecture.listener_card'),
                             )
                         }
@@ -137,14 +137,14 @@ export function EventsBoard({ spec, catalog, onChange }: EventsBoardProps) {
                     </button>
                 </div>
 
-                <div className='fp-builder-events__quick'>
+                <div className='aegisone-builder-events__quick'>
                     {QUICK_EVENTS.map((preset) => {
                         if (!(catalog?.events ?? []).some((item) => item.id === preset.id)) return null;
                         return (
                             <button
                                 key={preset.id}
                                 type='button'
-                                className='fp-builder-toolbtn'
+                                className='aegisone-builder-toolbtn'
                                 onClick={() => addListener(preset.id, t(preset.labelKey))}
                             >
                                 <Plus className='h-3 w-3' />
@@ -155,17 +155,17 @@ export function EventsBoard({ spec, catalog, onChange }: EventsBoardProps) {
                 </div>
 
                 {listeners.length === 0 ? (
-                    <div className='fp-builder-empty'>
+                    <div className='aegisone-builder-empty'>
                         <p>{t('admin.dev.plugin_builder.architecture.event_listeners_empty')}</p>
                     </div>
                 ) : (
-                    <ul className='fp-builder-events__rows'>
+                    <ul className='aegisone-builder-events__rows'>
                         {listeners.map((listener) => (
                             <li key={listener.id}>
                                 <button
                                     type='button'
                                     className={cn(
-                                        'fp-builder-events__row',
+                                        'aegisone-builder-events__row',
                                         selected?.id === listener.id && 'is-selected',
                                     )}
                                     onClick={() => {
@@ -176,13 +176,13 @@ export function EventsBoard({ spec, catalog, onChange }: EventsBoardProps) {
                                 >
                                     <Workflow className='h-3.5 w-3.5 shrink-0 opacity-70' />
                                     <span className='min-w-0 flex-1 truncate'>{friendly(listener.event)}</span>
-                                    <span className='fp-builder-muted shrink-0 text-xs'>
+                                    <span className='aegisone-builder-muted shrink-0 text-xs'>
                                         {listener.action || 'listen'}
                                     </span>
                                 </button>
                                 <button
                                     type='button'
-                                    className='fp-builder-toolbtn fp-builder-toolbtn--danger'
+                                    className='aegisone-builder-toolbtn aegisone-builder-toolbtn--danger'
                                     title={t('admin.dev.plugin_builder.actions.remove')}
                                     onClick={() => removeListener(listener.id)}
                                 >
@@ -194,7 +194,7 @@ export function EventsBoard({ spec, catalog, onChange }: EventsBoardProps) {
                 )}
             </div>
 
-            <div className='fp-builder-events__board'>
+            <div className='aegisone-builder-events__board'>
                 {selected && graphId ? (
                     <LogicCanvas
                         key={graphId}
@@ -205,11 +205,11 @@ export function EventsBoard({ spec, catalog, onChange }: EventsBoardProps) {
                         hideGraphChrome
                     />
                 ) : selected ? (
-                    <div className='fp-builder-empty'>
+                    <div className='aegisone-builder-empty'>
                         <p>{t('admin.builder.events.open_board')}</p>
                         <button
                             type='button'
-                            className='fp-builder-toolbtn fp-builder-toolbtn--accent'
+                            className='aegisone-builder-toolbtn aegisone-builder-toolbtn--accent'
                             onClick={() => ensureGraph(selected)}
                         >
                             <Workflow className='h-3.5 w-3.5' />
@@ -217,7 +217,7 @@ export function EventsBoard({ spec, catalog, onChange }: EventsBoardProps) {
                         </button>
                     </div>
                 ) : (
-                    <div className='fp-builder-empty'>
+                    <div className='aegisone-builder-empty'>
                         <p>{t('admin.builder.events.pick_listener')}</p>
                     </div>
                 )}

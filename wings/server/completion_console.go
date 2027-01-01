@@ -5,7 +5,7 @@ import (
 
 	"github.com/goccy/go-json"
 
-	"github.com/mythicalltd/featherwings/server/completion"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/completion"
 )
 
 // ConsoleSuggest returns Tab-completion suggestions for any server console.

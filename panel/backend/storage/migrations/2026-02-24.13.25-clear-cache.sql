@@ -1,1 +1,1 @@
-TRUNCATE TABLE `featherpanel_timed_tasks`;
+TRUNCATE TABLE `aegisone_timed_tasks`;

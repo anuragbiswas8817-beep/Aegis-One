@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,20 +16,20 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { AdminListToolbar } from '@/components/admin/AdminListToolbar';
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { Flag, Plus, Pencil, Trash2, Zap, Palette, AlertTriangle, ChevronUp, ChevronDown } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { TicketSettingsTabs } from '@/components/admin/TicketSettingsTabs';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
 import { TicketPriorityTag } from '@/components/tickets/TicketBits';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from '@/components/ui/sheet';
 import { toast } from 'sonner';
 import { Label } from '@/components/ui/label';
@@ -371,7 +371,7 @@ export default function TicketPrioritiesPage() {
                             <SheetTitle>{t('admin.tickets.priorities.create')}</SheetTitle>
                             <SheetDescription>{t('admin.tickets.priorities.subtitle')}</SheetDescription>
                         </SheetHeader>
-                        <form onSubmit={handleCreate} className='space-y-4' data-fp-save-shortcut>
+                        <form onSubmit={handleCreate} className='space-y-4' data-aegisone-save-shortcut>
                             {renderPriorityFormFields('create')}
                             <SheetFooter>
                                 <Button type='submit' loading={isSubmitting}>
@@ -389,7 +389,7 @@ export default function TicketPrioritiesPage() {
                             <SheetDescription>{t('admin.tickets.priorities.subtitle')}</SheetDescription>
                         </SheetHeader>
                         {editingPriority && (
-                            <form onSubmit={handleUpdate} className='space-y-4' data-fp-save-shortcut>
+                            <form onSubmit={handleUpdate} className='space-y-4' data-aegisone-save-shortcut>
                                 {renderPriorityFormFields('edit')}
                                 <SheetFooter>
                                     <Button type='submit' loading={isSubmitting}>

@@ -1,7 +1,7 @@
 -- Migration: User self-service account deletion
 -- Created: 2026-07-23
 
-ALTER TABLE `featherpanel_users`
+ALTER TABLE `aegisone_users`
 	ADD COLUMN `deletion_requested_at` DATETIME NULL DEFAULT NULL AFTER `deleted`,
 	ADD COLUMN `deletion_scheduled_at` DATETIME NULL DEFAULT NULL AFTER `deletion_requested_at`,
 	ADD COLUMN `deletion_mode` VARCHAR(32) NULL DEFAULT NULL AFTER `deletion_scheduled_at`,
@@ -10,7 +10,7 @@ ALTER TABLE `featherpanel_users`
 	ADD INDEX `users_deletion_scheduled_at_index` (`deletion_scheduled_at`),
 	ADD INDEX `users_deletion_requested_at_index` (`deletion_requested_at`);
 
-INSERT INTO `featherpanel_settings` (`name`, `value`)
+INSERT INTO `aegisone_settings` (`name`, `value`)
 VALUES
 	('user_allow_account_deletion', 'false'),
 	('user_account_deletion_mode', 'instant'),
@@ -19,11 +19,11 @@ VALUES
 	('user_account_deletion_verify_email_otp', 'true')
 ON DUPLICATE KEY UPDATE `name` = `name`;
 
-DELETE FROM `featherpanel_mail_templates`
-WHERE `featherpanel_mail_templates`.`name` IN ('account_deletion_otp', 'account_deletion_scheduled');
+DELETE FROM `aegisone_mail_templates`
+WHERE `aegisone_mail_templates`.`name` IN ('account_deletion_otp', 'account_deletion_scheduled');
 
 INSERT INTO
-	`featherpanel_mail_templates` (
+	`aegisone_mail_templates` (
 		`name`,
 		`subject`,
 		`body`,

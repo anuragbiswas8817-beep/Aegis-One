@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -13,7 +13,7 @@ by the Free Software Foundation, either version 3 of the License, or
 See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
-/** Wire helpers for the daemon's collaborative editing events (FeatherWings and Calagopus share them). */
+/** Wire helpers for the daemon's collaborative editing events (AegisOneWings and Calagopus share them). */
 
 export const COLLAB_EVENTS = {
     subscribe: 'file collab subscribe',

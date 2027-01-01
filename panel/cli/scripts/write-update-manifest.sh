@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Writes feathercli-version.json, the file `feathercli update` reads from a release.
+# Writes aegisonecli-version.json, the file `aegisonecli update` reads from a release.
 # Usage: write-update-manifest.sh <stable|dev> <version> <commit> [dist-dir]
 set -euo pipefail
 
@@ -9,9 +9,9 @@ commit="${3:?commit}"
 dir="${4:-dist}"
 
 assets=(
-  feathercli-linux-x64 feathercli-linux-arm64 feathercli-linux-arm
-  feathercli-osx-x64 feathercli-osx-arm64
-  feathercli-win-x64.exe feathercli-win-arm64.exe feathercli-win-x86.exe
+  aegisonecli-linux-x64 aegisonecli-linux-arm64 aegisonecli-linux-arm
+  aegisonecli-osx-x64 aegisonecli-osx-arm64
+  aegisonecli-win-x64.exe aegisonecli-win-arm64.exe aegisonecli-win-x86.exe
 )
 
 {
@@ -23,6 +23,6 @@ assets=(
     sep=$',\n'
   done
   printf '\n  }\n}\n'
-} > "$dir/feathercli-version.json"
+} > "$dir/aegisonecli-version.json"
 
-cat "$dir/feathercli-version.json"
+cat "$dir/aegisonecli-version.json"

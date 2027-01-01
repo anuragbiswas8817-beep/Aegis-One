@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,11 +23,11 @@ import { activityLabel } from '@/lib/activity-labels';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { ActivityTrendChart, ActivityBreakdownChart } from '@/components/admin/analytics/ActivityCharts';
 import { RankedList, SimpleBarChart } from '@/components/admin/analytics/SharedCharts';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { Activity, Clock, Calendar, TrendingUp, List } from 'lucide-react';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 
 interface ActivityStats {
     total: number;
@@ -135,35 +135,35 @@ export default function ActivityAnalyticsPage() {
                                 count: String(stats.active_users_today),
                             })}
                             icon={Activity}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={stats.this_week.toString()}
                             subtitle={t('admin.analytics.activity.this_week')}
                             description={t('admin.analytics.activity.last_7_days')}
                             icon={Calendar}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={stats.this_month.toString()}
                             subtitle={t('admin.analytics.activity.this_month')}
                             description={t('admin.analytics.activity.last_30_days')}
                             icon={Calendar}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={`${stats.peak_hour}:00`}
                             subtitle={t('admin.analytics.activity.peak_hour')}
                             description={t('admin.analytics.activity.most_active_time')}
                             icon={Clock}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={stats.total.toString()}
                             subtitle={t('admin.analytics.activity.total_activities')}
                             description={t('admin.analytics.activity.all_time_activity_events')}
                             icon={TrendingUp}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={(topActivities[0]?.count ?? 0).toString()}
@@ -174,7 +174,7 @@ export default function ActivityAnalyticsPage() {
                                     : t('admin.analytics.activity.no_activity_data')
                             }
                             icon={List}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                     </div>
                 )}

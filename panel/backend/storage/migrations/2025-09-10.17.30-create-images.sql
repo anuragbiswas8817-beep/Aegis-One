@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_images` (
+CREATE TABLE IF NOT EXISTS `aegisone_images` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
     `name` varchar(191) NOT NULL,
     `url` varchar(191) NOT NULL,

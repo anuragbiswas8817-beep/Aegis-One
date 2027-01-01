@@ -1,4 +1,4 @@
-# FeatherPanel All-in-One (OCI) Docker Compose
+# AegisOne All-in-One (OCI) Docker Compose
 # Single container deployment for OCI-compliant runtimes
 # Usage (from repo root):
 #   docker compose -f deploy/oci/docker-compose.yml up -d
@@ -21,25 +21,25 @@
 # The container regenerates addon symlinks on every start, so addons persist.
 
 services:
-  featherpanel:
+  aegisone:
     build:
       context: ../..
       dockerfile: deploy/oci/Dockerfile
-    image: ${FEATHERPANEL_OCI_IMAGE:-featherpanel-oci:latest}
-    container_name: featherpanel
+    image: ${AEGISONE_OCI_IMAGE:-aegisone-oci:latest}
+    container_name: aegisone
     restart: unless-stopped
     ports:
-      - "${FEATHERPANEL_PANEL_PORT:-80}:80"
+      - "${AEGISONE_PANEL_PORT:-80}:80"
     environment:
-      - DATABASE_DATABASE=${MARIADB_DATABASE:-featherpanel}
-      - DATABASE_USER=${MARIADB_USER:-featherpanel}
-      - DATABASE_PASSWORD=${MARIADB_PASSWORD:-featherpanel_password}
-      - REDIS_PASSWORD=${REDIS_PASSWORD:-featherpanel_redis}
-      - MARIADB_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD:-featherpanel_root}
+      - DATABASE_DATABASE=${MARIADB_DATABASE:-aegisone}
+      - DATABASE_USER=${MARIADB_USER:-aegisone}
+      - DATABASE_PASSWORD=${MARIADB_PASSWORD:-aegisone_password}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-aegisone_redis}
+      - MARIADB_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD:-aegisone_root}
       # First admin user (only created if no users exist)
-      - FEATHERPANEL_ADMIN_EMAIL=${FEATHERPANEL_ADMIN_EMAIL:-admin@localhost}
-      - FEATHERPANEL_ADMIN_USERNAME=${FEATHERPANEL_ADMIN_USERNAME:-admin}
-      - FEATHERPANEL_ADMIN_PASSWORD=${FEATHERPANEL_ADMIN_PASSWORD:-}
+      - AEGISONE_ADMIN_EMAIL=${AEGISONE_ADMIN_EMAIL:-admin@localhost}
+      - AEGISONE_ADMIN_USERNAME=${AEGISONE_ADMIN_USERNAME:-admin}
+      - AEGISONE_ADMIN_PASSWORD=${AEGISONE_ADMIN_PASSWORD:-}
       # Service toggles (set to "false" to disable)
       - ENABLE_MARIADB=${ENABLE_MARIADB:-true}
       - ENABLE_REDIS=${ENABLE_REDIS:-true}
@@ -57,10 +57,10 @@ services:
       - FRANKENPHP_WORKER=${FRANKENPHP_WORKER:-true}
       - TRUST_PROXY_HEADERS=true
       # Shown on container console login banner (optional; else parsed from app_url in .env when present)
-      - FEATHERPANEL_APP_URL=${FEATHERPANEL_APP_URL:-}
+      - AEGISONE_APP_URL=${AEGISONE_APP_URL:-}
     volumes:
       # Single volume for all persistent data
-      - featherpanel_data:/data
+      - aegisone_data:/data
       # Optional: bind mount for easier access to specific data
       # - ./data:/data
     healthcheck:
@@ -84,5 +84,5 @@ services:
     #       memory: 2G
 
 volumes:
-  featherpanel_data:
+  aegisone_data:
     driver: local

@@ -1,15 +1,15 @@
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
-/// <summary>The Docker Compose panel stack in /var/www/featherpanel (port of the docker branch of install.bash).</summary>
+/// <summary>The Docker Compose panel stack in /var/www/aegisone (port of the docker branch of install.bash).</summary>
 public static class DockerPanelService
 {
     private static readonly string[] Images =
-        { "featherpanel-backend", "featherpanel-frontend", "featherpanel-frontendv2", "featherpanel-mcp", "featherpanel-async-runner" };
+        { "aegisone-backend", "aegisone-frontend", "aegisone-frontendv2", "aegisone-mcp", "aegisone-async-runner" };
 
     public static async Task InstallDockerEngineAsync(Action<string> log)
     {
@@ -88,12 +88,12 @@ public static class DockerPanelService
 
     public static readonly string RollbackFile = InstallerPaths.PanelRoot + "/docker-compose.rollback.yml";
     private static readonly string PreUpdateCompose = InstallerPaths.ComposeFile + ".pre-update";
-    private const string DevBranchHeader = "# feathercli-dev-branch: ";
+    private const string DevBranchHeader = "# aegisonecli-dev-branch: ";
 
     /// <summary>True when the current compose file runs development images.</summary>
     public static bool ComposeUsesDev() =>
         File.Exists(InstallerPaths.ComposeFile) &&
-        Regex.IsMatch(File.ReadAllText(InstallerPaths.ComposeFile), @"featherpanel-(backend|frontendv2|async-runner):dev");
+        Regex.IsMatch(File.ReadAllText(InstallerPaths.ComposeFile), @"aegisone-(backend|frontendv2|async-runner):dev");
 
     public static string? ComposeDevBranch()
     {
@@ -102,7 +102,7 @@ public static class DockerPanelService
         var branch = Regex.Match(text, $@"^{Regex.Escape(DevBranchHeader)}(\S+)", RegexOptions.Multiline);
         if (branch.Success) return branch.Groups[1].Value;
 
-        var tag = Regex.Match(text, @"featherpanel-backend:dev-([A-Za-z0-9_.-]+)");
+        var tag = Regex.Match(text, @"aegisone-backend:dev-([A-Za-z0-9_.-]+)");
         return tag.Success ? Regex.Replace(tag.Groups[1].Value, "-[0-9a-f]{7}$", "") : null;
     }
 
@@ -152,7 +152,7 @@ public static class DockerPanelService
         var args = new List<string> { "compose", "-f", InstallerPaths.ComposeFile };
         if (snapshot.Count > 0)
         {
-            var yaml = "# Written by feathercli after a failed update: pins the images that worked.\n" +
+            var yaml = "# Written by aegisonecli after a failed update: pins the images that worked.\n" +
                        "# The next update removes it.\nservices:\n" +
                        string.Concat(snapshot.Select(kv => $"  {kv.Key}:\n    image: {kv.Value}\n"));
             await File.WriteAllTextAsync(RollbackFile, yaml);
@@ -176,7 +176,7 @@ public static class DockerPanelService
     {
         if (!File.Exists(InstallerPaths.ComposeFile)) return;
         var text = File.ReadAllText(InstallerPaths.ComposeFile);
-        text = Regex.Replace(text, @"- ""\$\{(PANEL_PORT|FEATHERPANEL_PANEL_PORT):-4831\}:80""", @"- ""${FEATHERPANEL_PANEL_PORT:-4831}:80""");
+        text = Regex.Replace(text, @"- ""\$\{(PANEL_PORT|AEGISONE_PANEL_PORT):-4831\}:80""", @"- ""${AEGISONE_PANEL_PORT:-4831}:80""");
         text = Regex.Replace(text, @"- ""\d{1,5}:80""", $"- \"{port}:80\"");
         File.WriteAllText(InstallerPaths.ComposeFile, text);
         log($"Panel port mapping: {port}:80");
@@ -198,14 +198,14 @@ public static class DockerPanelService
         var rewritten = 0;
         foreach (var image in Images)
         {
-            var pattern = $@"^(?<key>[ \t]+image:[ \t]*)[""']?(?:[^\s""'#]+/)?mythicalltd/{Regex.Escape(image)}(?::[^\s""'#@]+)?(?:@[^\s""'#]+)?[""']?(?=[ \t]*(?:#|\r?$))";
+            var pattern = $@"^(?<key>[ \t]+image:[ \t]*)[""']?(?:[^\s""'#]+/)?anuragbiswas8817-beep/{Regex.Escape(image)}(?::[^\s""'#@]+)?(?:@[^\s""'#]+)?[""']?(?=[ \t]*(?:#|\r?$))";
             if (!Regex.IsMatch(text, pattern, RegexOptions.Multiline)) continue;
-            text = Regex.Replace(text, pattern, match => $"{match.Groups["key"].Value}{registry}/mythicalltd/{image}:{requested}", RegexOptions.Multiline);
+            text = Regex.Replace(text, pattern, match => $"{match.Groups["key"].Value}{registry}/anuragbiswas8817-beep/{image}:{requested}", RegexOptions.Multiline);
             rewritten++;
             log($"{image} → {requested}");
         }
         if (rewritten == 0)
-            throw new InstallerException("No FeatherPanel images were found in docker-compose.yml to switch to development tags.");
+            throw new InstallerException("No AegisOne images were found in docker-compose.yml to switch to development tags.");
 
         var branch = o.DevBranch ?? "develop";
         text = Regex.Replace(text, $@"^{Regex.Escape(DevBranchHeader)}[^\r\n]*\r?\n", "", RegexOptions.Multiline);
@@ -213,7 +213,7 @@ public static class DockerPanelService
         await File.WriteAllTextAsync(InstallerPaths.ComposeFile, $"{DevBranchHeader}{branch}\n{text}");
     }
 
-    /// <summary>compose down, then stop stray featherpanel_* containers left by v1 installs.</summary>
+    /// <summary>compose down, then stop stray aegisone_* containers left by v1 installs.</summary>
     public static async Task StopExistingAsync(Action<string> log)
     {
         if (File.Exists(InstallerPaths.ComposeFile))
@@ -221,7 +221,7 @@ public static class DockerPanelService
 
         var names = (await Shell.RunAsync("docker", new[] { "ps", "--format", "{{.Names}}" })).Output
             .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            .Where(n => n.StartsWith("featherpanel_"))
+            .Where(n => n.StartsWith("aegisone_"))
             .ToList();
         foreach (var name in names)
         {
@@ -311,7 +311,7 @@ public static class DockerPanelService
     }
 
     /// <summary>
-    /// Removes the Docker panel: tunnel, containers and volumes (all data), secrets and /var/www/featherpanel.
+    /// Removes the Docker panel: tunnel, containers and volumes (all data), secrets and /var/www/aegisone.
     /// Refuses when the directory is a git checkout, so a development tree is never wiped.
     /// </summary>
     public static async Task UninstallAsync(Action<string> log)
@@ -345,11 +345,11 @@ public static class DockerPanelService
         foreach (var entry in Directory.EnumerateFileSystemEntries(InstallerPaths.PanelRoot))
         {
             var name = Path.GetFileName(entry);
-            // .featherpanel.conf holds the dashboard's settings (theme, schedules, terms answer), not panel data.
-            if (name is "backups" or "migrations" or "install.log" or ".featherpanel.conf") continue;
+            // .aegisone.conf holds the dashboard's settings (theme, schedules, terms answer), not panel data.
+            if (name is "backups" or "migrations" or "install.log" or ".aegisone.conf") continue;
             if (Directory.Exists(entry)) Directory.Delete(entry, true); else File.Delete(entry);
         }
-        log("Kept backups/, migrations/, install.log and .featherpanel.conf");
+        log("Kept backups/, migrations/, install.log and .aegisone.conf");
     }
 
     public static Task ComposeActionAsync(string action, Action<string> log) => action switch
@@ -369,17 +369,17 @@ public static class DockerPanelService
         if (logs.Contains("no space left", StringComparison.OrdinalIgnoreCase))
             return new InstallerException("The disk is full.", "Free up disk space ('docker system prune' can help) and retry.");
         if (logs.Contains("address already in use", StringComparison.OrdinalIgnoreCase) || logs.Contains("port is already allocated"))
-            return new InstallerException("The panel port is already in use.", "Pick another port in 'feathercli install config' or stop the other service.");
+            return new InstallerException("The panel port is already in use.", "Pick another port in 'aegisonecli install config' or stop the other service.");
         if (logs.Contains("permission denied", StringComparison.OrdinalIgnoreCase))
             return new InstallerException("Docker reported permission denied.", "Run the installer as root.");
-        return new InstallerException("The FeatherPanel stack failed to start.",
+        return new InstallerException("The AegisOne stack failed to start.",
             $"Check 'docker compose -f {InstallerPaths.ComposeFile} logs'.");
     }
 
     private static Dictionary<string, string> PortEnv()
     {
         var config = InstallerConfig.Load();
-        return new Dictionary<string, string> { ["FEATHERPANEL_PANEL_PORT"] = config.PanelPort.ToString() };
+        return new Dictionary<string, string> { ["AEGISONE_PANEL_PORT"] = config.PanelPort.ToString() };
     }
 
     private static async Task Compose(string[] args, Action<string> log, bool throwOnError = true)

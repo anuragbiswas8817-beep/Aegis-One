@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -49,9 +49,9 @@ class ExpiredModerationService
     public static function run(): array
     {
         return [
-            'users' => self::each('featherpanel_users', "banned = 'true' AND deleted = 'false' AND ban_expires_at", self::liftUser(...)),
+            'users' => self::each('aegisone_users', "banned = 'true' AND deleted = 'false' AND ban_expires_at", self::liftUser(...)),
             'servers' => self::liftServers(),
-            'vds' => self::each('featherpanel_vm_instances', 'suspended = 1 AND suspension_expires_at', self::liftVds(...)),
+            'vds' => self::each('aegisone_vm_instances', 'suspended = 1 AND suspension_expires_at', self::liftVds(...)),
         ];
     }
 
@@ -68,7 +68,7 @@ class ExpiredModerationService
         $failedNodes = [];
 
         return self::each(
-            'featherpanel_servers',
+            'aegisone_servers',
             'suspended = 1 AND suspension_expires_at',
             static function (array $server) use (&$failedNodes): bool {
                 $id = (int) $server['id'];
@@ -79,7 +79,7 @@ class ExpiredModerationService
                     return false;
                 }
                 // One unreachable node must not hold up the rest of the run with timeouts.
-                if (isset($failedNodes[$nodeId]) || !self::claim('featherpanel_servers', $id, 'suspension_expires_at', ModerationReasonHelper::suspensionClearedFields())) {
+                if (isset($failedNodes[$nodeId]) || !self::claim('aegisone_servers', $id, 'suspension_expires_at', ModerationReasonHelper::suspensionClearedFields())) {
                     return false;
                 }
                 if (!WingsSuspensionSync::afterUnsuspend($server)) {
@@ -115,7 +115,7 @@ class ExpiredModerationService
     private static function liftUser(array $user): bool
     {
         $fields = ModerationReasonHelper::banClearedFields();
-        if (!self::claim('featherpanel_users', (int) $user['id'], 'ban_expires_at', $fields)) {
+        if (!self::claim('aegisone_users', (int) $user['id'], 'ban_expires_at', $fields)) {
             return false;
         }
 
@@ -149,7 +149,7 @@ class ExpiredModerationService
 
             return false;
         }
-        if (!self::claim('featherpanel_vm_instances', $id, 'suspension_expires_at', ModerationReasonHelper::suspensionClearedFields())) {
+        if (!self::claim('aegisone_vm_instances', $id, 'suspension_expires_at', ModerationReasonHelper::suspensionClearedFields())) {
             return false;
         }
 
@@ -228,7 +228,7 @@ class ExpiredModerationService
             return;
         }
         $config = App::getInstance(true)->getConfig();
-        $appName = $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
+        $appName = $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
         try {
             $template::send($data + [
                 'email' => $user['email'],
@@ -238,7 +238,7 @@ class ExpiredModerationService
                 'first_name' => $user['first_name'],
                 'last_name' => $user['last_name'],
                 'username' => $user['username'],
-                'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+                'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
                 'uuid' => $user['uuid'],
                 'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
             ]);
@@ -262,7 +262,7 @@ class ExpiredModerationService
 
     private static function appUrl(): string
     {
-        return (string) App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems');
+        return (string) App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
     }
 
     private static function logger(): \App\Logger\LoggerFactory

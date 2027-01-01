@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -65,15 +65,15 @@ export function AnnouncementBanner({
     const getTypeStyles = (type: Notification['type']) => {
         switch (type) {
             case 'success':
-                return 'border-emerald-500/25 [&_.fp-ann-icon]:text-emerald-500';
+                return 'border-emerald-500/25 [&_.aegisone-ann-icon]:text-emerald-500';
             case 'warning':
-                return 'border-amber-500/30 [&_.fp-ann-icon]:text-amber-500';
+                return 'border-amber-500/30 [&_.aegisone-ann-icon]:text-amber-500';
             case 'error':
             case 'danger':
-                return 'border-red-500/30 [&_.fp-ann-icon]:text-red-500';
+                return 'border-red-500/30 [&_.aegisone-ann-icon]:text-red-500';
             case 'info':
             default:
-                return 'border-border [&_.fp-ann-icon]:text-sky-500';
+                return 'border-border [&_.aegisone-ann-icon]:text-sky-500';
         }
     };
 
@@ -102,7 +102,7 @@ export function AnnouncementBanner({
                     <div
                         key={notification.id}
                         className={cn(
-                            'fp-surface relative overflow-hidden rounded-lg border',
+                            'aegisone-surface relative overflow-hidden rounded-lg border',
                             compact ? 'p-3' : 'p-4',
                             styles,
                         )}
@@ -110,7 +110,7 @@ export function AnnouncementBanner({
                         <div className='flex items-start justify-between gap-4'>
                             <div className='flex-1'>
                                 <div className='mb-1 flex items-center gap-2'>
-                                    <Icon className='fp-ann-icon h-4 w-4' />
+                                    <Icon className='aegisone-ann-icon h-4 w-4' />
                                     <h3 className={cn('text-sm font-semibold')}>{notification.title}</h3>
                                 </div>
                                 <div className='prose prose-sm dark:prose-invert prose-p:my-0 prose-headings:my-1 prose-a:text-inherit prose-a:underline text-muted-foreground max-w-none pl-6 text-sm'>

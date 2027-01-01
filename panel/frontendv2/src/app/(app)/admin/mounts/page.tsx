@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,17 +21,17 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { getFeatherpanelApiErrorMessage } from '@/lib/api';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { PageCard } from '@/components/featherui/PageCard';
-import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { getAegisOneApiErrorMessage } from '@/lib/api';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Switch } from '@/components/ui/switch';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet';
@@ -41,7 +41,7 @@ import { usePersistedListFilters } from '@/hooks/usePersistedListFilters';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { HardDrive, Plus, Pencil, Trash2, RefreshCw } from 'lucide-react';
 import { Sensitive } from '@/components/common/Sensitive';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 export interface AdminMount {
     id: number;
@@ -80,7 +80,7 @@ interface Pagination {
 
 const MAX_ADMIN_LIST_PAGES = 500;
 
-const MOUNTS_LIST_FILTERS_KEY = 'featherpanel_admin_mounts_filters_v1';
+const MOUNTS_LIST_FILTERS_KEY = 'aegisone_admin_mounts_filters_v1';
 const MOUNTS_LIST_FILTERS_DEFAULTS = {
     searchQuery: '',
     page: 1,
@@ -338,7 +338,7 @@ export default function AdminMountsPage() {
                     await axios.delete(`/api/admin/mounts/${newId}`).catch((error) => {
                         console.error(
                             'Failed to roll back mount after link save failure:',
-                            getFeatherpanelApiErrorMessage(error) || error,
+                            getAegisOneApiErrorMessage(error) || error,
                         );
                         toast.error(getApiErrorMessage(error, t, 'admin.mounts.rollback_failed'));
                     });
@@ -480,7 +480,7 @@ export default function AdminMountsPage() {
                         if (!m.user_mountable) {
                             badges.push({
                                 label: t('admin.mounts.admin_only'),
-                                className: 'bg-zinc-500/10 text-zinc-600 border-[var(--fp-surface-border)]',
+                                className: 'bg-zinc-500/10 text-zinc-600 border-[var(--aegisone-surface-border)]',
                             });
                         }
                         return (
@@ -685,7 +685,7 @@ export default function AdminMountsPage() {
                         <Button variant='outline' onClick={() => setSheetOpen(false)} disabled={saving}>
                             {t('common.cancel')}
                         </Button>
-                        <Button onClick={() => void handleSave()} loading={saving} data-fp-save-shortcut>
+                        <Button onClick={() => void handleSave()} loading={saving} data-aegisone-save-shortcut>
                             {t('common.save')}
                         </Button>
                     </SheetFooter>

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -40,7 +40,7 @@ export function GlobalSearchTrigger({
                 'group text-muted-foreground hover:text-foreground focus-visible:ring-ring focus-visible:ring-offset-background @container flex min-w-0 items-center gap-2 transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
                 isModern
                     ? 'bg-foreground/[0.03] hover:bg-foreground/[0.05] border-border w-full rounded-lg border px-2.5 py-1.5'
-                    : 'fp-surface-inset hover:bg-accent/50 hidden w-full rounded-lg border px-3 py-2 md:flex',
+                    : 'aegisone-surface-inset hover:bg-accent/50 hidden w-full rounded-lg border px-3 py-2 md:flex',
                 className,
             )}
             aria-label={t('globalSearch.open')}

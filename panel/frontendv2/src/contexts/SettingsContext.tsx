@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { createContext, useContext, useEffect, useState, ReactNode, useCallback, useMemo } from 'react';
 import type { AppSettings, CoreInfo } from '@/types/settings';
 import { settingsApi } from '@/lib/settings-api';
-import { getFeatherpanelApiErrorMessage } from '@/lib/api';
+import { getAegisOneApiErrorMessage } from '@/lib/api';
 
 interface SettingsContextType {
     settings: AppSettings | null;
@@ -80,7 +80,7 @@ export function SettingsProvider({ children, initialSettings = null, initialCore
             }
         } catch (err) {
             const errorMessage =
-                getFeatherpanelApiErrorMessage(err) ||
+                getAegisOneApiErrorMessage(err) ||
                 (err instanceof Error ? err.message : null) ||
                 'Failed to load settings';
             setError(errorMessage);

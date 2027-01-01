@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,8 +18,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useTranslation } from '@/contexts/TranslationContext';
 import { HideIpsToggle } from '@/components/preferences/HideIpsToggle';
 import { maskEndpoint } from '@/lib/ip-mask';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import { Label } from '@/components/ui/label';
 import { Network, Search, MapPin, Server, Plug, Gauge, Hand } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -102,7 +102,7 @@ export function Step2Allocation({
                             <div
                                 role='button'
                                 tabIndex={0}
-                                className='fp-surface-inset focus-visible:ring-ring flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+                                className='aegisone-surface-inset focus-visible:ring-ring flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
                                 onClick={openLocationModal}
                                 onKeyDown={(e) => {
                                     if (e.key === 'Enter' || e.key === ' ') {
@@ -205,7 +205,7 @@ export function Step2Allocation({
                                         role='button'
                                         tabIndex={formData.locationId ? 0 : -1}
                                         className={cn(
-                                            'fp-surface-inset focus-visible:ring-ring flex h-11 flex-1 items-center rounded-lg border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+                                            'aegisone-surface-inset focus-visible:ring-ring flex h-11 flex-1 items-center rounded-lg border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
                                             formData.locationId ? 'cursor-pointer' : 'cursor-not-allowed opacity-50',
                                         )}
                                         onClick={openNodeModal}
@@ -257,7 +257,7 @@ export function Step2Allocation({
                                         role='button'
                                         tabIndex={formData.nodeId ? 0 : -1}
                                         className={cn(
-                                            'fp-surface-inset focus-visible:ring-ring flex h-11 flex-1 items-center rounded-lg border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+                                            'aegisone-surface-inset focus-visible:ring-ring flex h-11 flex-1 items-center rounded-lg border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
                                             formData.nodeId ? 'cursor-pointer' : 'cursor-not-allowed opacity-50',
                                         )}
                                         onClick={openAllocationModal}

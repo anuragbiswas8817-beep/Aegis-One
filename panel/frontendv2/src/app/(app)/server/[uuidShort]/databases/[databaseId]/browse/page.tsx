@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { BlockedState } from '@/components/featherui/BlockedState';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import axios from 'axios';
@@ -39,9 +39,9 @@ import {
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { PageLoading } from '@/components/featherui/PageLoading';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { cn, isEnabledUnlessExplicitlyFalse } from '@/lib/utils';
 import { useSettings } from '@/contexts/SettingsContext';
@@ -399,7 +399,7 @@ export default function DatabaseBrowserPage() {
             ) : (
                 <div className='grid gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]'>
                     <aside
-                        className='fp-surface flex max-h-[70vh] flex-col rounded-lg border'
+                        className='aegisone-surface flex max-h-[70vh] flex-col rounded-lg border'
                         data-testid='db-browser-tables'
                     >
                         <div className='border-border/60 border-b p-3'>
@@ -450,7 +450,7 @@ export default function DatabaseBrowserPage() {
                         </div>
                     </aside>
 
-                    <section className='fp-surface min-w-0 rounded-lg border' data-testid='db-browser-rows'>
+                    <section className='aegisone-surface min-w-0 rounded-lg border' data-testid='db-browser-rows'>
                         {!activeTable ? (
                             <div className='text-muted-foreground flex min-h-[20rem] items-center justify-center p-6 text-sm'>
                                 {tablesLoading ? null : t('serverDatabases.browser.pickTable')}
@@ -692,7 +692,7 @@ export default function DatabaseBrowserPage() {
                 {editor && data && (
                     <form
                         className='space-y-5 p-2'
-                        data-fp-save-shortcut
+                        data-aegisone-save-shortcut
                         data-testid='db-browser-editor'
                         onSubmit={(e) => {
                             e.preventDefault();

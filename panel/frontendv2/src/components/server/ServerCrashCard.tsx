@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,8 +20,8 @@ import axios from 'axios';
 import { toast } from 'sonner';
 import Link from 'next/link';
 import { History, RotateCcw, Sparkles, TriangleAlert, X } from 'lucide-react';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import { Switch } from '@/components/ui/switch';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
@@ -156,7 +156,7 @@ export function ServerCrashCard({
         >
             <div className='space-y-4'>
                 {info.last_crash.lines.length > 0 ? (
-                    <pre className='fp-surface-inset max-h-72 overflow-auto rounded-lg border p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap'>
+                    <pre className='aegisone-surface-inset max-h-72 overflow-auto rounded-lg border p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap'>
                         {info.last_crash.lines.join('\n')}
                     </pre>
                 ) : (

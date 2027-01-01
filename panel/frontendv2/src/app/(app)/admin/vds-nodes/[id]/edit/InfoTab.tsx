@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,9 +18,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import {
     Info,
     RefreshCw,
@@ -390,7 +390,7 @@ export function InfoTab({ nodeId, nodeName }: InfoTabProps) {
                                 value: info.version.console ?? t('admin.vdsNodes.info.pve_console_default'),
                             },
                         ].map(({ icon: Icon, label, value }) => (
-                            <div key={label} className='fp-surface-inset flex items-start gap-3 rounded-lg border p-4'>
+                            <div key={label} className='aegisone-surface-inset flex items-start gap-3 rounded-lg border p-4'>
                                 <Icon className='text-primary mt-0.5 h-5 w-5 shrink-0' />
                                 <div>
                                     <p className='text-muted-foreground text-xs font-medium'>{label}</p>

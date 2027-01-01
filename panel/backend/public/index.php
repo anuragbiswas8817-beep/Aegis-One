@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,12 +24,12 @@ use App\Telemetry\SentryTelemetry;
  * one PHP request boots the application and handles exactly one HTTP request.
  * FrankenPHP worker mode uses boot/worker.php instead.
  */
-$featherpanelStart = microtime(true);
+$aegisoneStart = microtime(true);
 
 /**
  * @deprecated use App\Runtime\RequestContext::startTime()
  */
-define('APP_START', $featherpanelStart);
+define('APP_START', $aegisoneStart);
 
 /**
  * Define the environment path.
@@ -44,8 +44,8 @@ require_once APP_DIR . '/boot/kernel.php';
  * Start the APP. with kernel!
  */
 try {
-    $featherpanelApp = new App(false, false, false, false);
-    $featherpanelApp->handle(null, $featherpanelStart);
+    $aegisoneApp = new App(false, false, false, false);
+    $aegisoneApp->handle(null, $aegisoneStart);
 } catch (Throwable $e) {
     $eventId = SentryTelemetry::captureException($e);
     http_response_code(500);

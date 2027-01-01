@@ -20,19 +20,19 @@ import (
 	"github.com/creasty/defaults"
 	"github.com/goccy/go-json"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/events"
-	"github.com/mythicalltd/featherwings/internal/models"
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/server/backup"
-	"github.com/mythicalltd/featherwings/server/collab"
-	"github.com/mythicalltd/featherwings/server/diff"
-	"github.com/mythicalltd/featherwings/server/filesystem"
-	"github.com/mythicalltd/featherwings/server/filesystem/quotas"
-	"github.com/mythicalltd/featherwings/server/operations"
-	"github.com/mythicalltd/featherwings/server/schedules"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/events"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/models"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/backup"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/collab"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/diff"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem/quotas"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/operations"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/schedules"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 // Server is the high level definition for a server instance being controlled
@@ -65,7 +65,7 @@ type Server struct {
 	emitter *events.Bus
 
 	// Defines the process configuration for the server instance. This is dynamically
-	// fetched from the FeatherPanel Server instance each time the server process is
+	// fetched from the AegisOne Server instance each time the server process is
 	// started, and then cached here.
 	procConfig *remote.ProcessConfiguration
 
@@ -106,7 +106,7 @@ type Server struct {
 	logSink     *system.SinkPool
 	installSink *system.SinkPool
 
-	// Tracks Docker runtime health for reconciliation (FeatherPanel#199).
+	// Tracks Docker runtime health for reconciliation (AegisOne#199).
 	runtimeOnce sync.Once
 	runtime     *runtimeTracker
 

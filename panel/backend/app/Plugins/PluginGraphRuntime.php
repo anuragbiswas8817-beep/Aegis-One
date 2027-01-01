@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -162,7 +162,7 @@ class PluginGraphRuntime
 
     /**
      * Normalize plugin event listener args into a payload object graphs can read.
-     * FeatherPanel emits named arrays, but PluginEvents reindexes them positionally.
+     * AegisOne emits named arrays, but PluginEvents reindexes them positionally.
      */
     public static function eventPayload(mixed $args): mixed
     {
@@ -1076,7 +1076,7 @@ class PluginGraphRuntime
             return null;
         }
 
-        return 'featherpanel_' . $this->plugin . '_' . $table;
+        return 'aegisone_' . $this->plugin . '_' . $table;
     }
 
     /**
@@ -1652,10 +1652,10 @@ class PluginGraphRuntime
         }
         $this->resolveServer('Deleting databases needs a server.');
         $row = \App\Chat\ServerDatabase::getServerDatabaseById($databaseId);
-        if ($row !== null && \App\Services\FeatherNest\FeatherNestInstances::isNestRow($row)) {
+        if ($row !== null && \App\Services\AegisOneNest\AegisOneNestInstances::isNestRow($row)) {
             $host = \App\Chat\DatabaseInstance::getDatabaseById((int) $row['database_host_id']);
             if ($host !== null) {
-                \App\Services\FeatherNest\FeatherNestInstances::destroy($row, $host);
+                \App\Services\AegisOneNest\AegisOneNestInstances::destroy($row, $host);
             }
         }
         if (!\App\Chat\ServerDatabase::deleteServerDatabase($databaseId)) {

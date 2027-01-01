@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ final class MailTemplateCatalog
     public static function globalPlaceholders(): array
     {
         return [
-            self::placeholder('app_name', 'App name', 'global', 'FeatherPanel', 'The panel name from settings.'),
+            self::placeholder('app_name', 'App name', 'global', 'AegisOne', 'The panel name from settings.'),
             self::placeholder('app_url', 'App URL', 'global', 'https://panel.example.com', 'The public panel URL.'),
             self::placeholder('app_logo', 'Logo URL', 'global', 'https://panel.example.com/logo.png', 'URL of the panel logo, if set.'),
             self::placeholder('app_logo_html', 'Logo HTML', 'global', '', 'Ready-to-use logo image markup. Empty when no logo is set.', true),
@@ -139,7 +139,7 @@ final class MailTemplateCatalog
         if (($values['app_logo_html'] ?? '') === '' && ($values['app_logo'] ?? '') !== '') {
             $values['app_logo_html'] = MailTemplateSupport::logoHtml(
                 (string) $values['app_logo'],
-                (string) ($values['app_name'] ?? 'FeatherPanel')
+                (string) ($values['app_name'] ?? 'AegisOne')
             );
         }
 

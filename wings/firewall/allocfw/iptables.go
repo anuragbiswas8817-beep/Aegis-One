@@ -15,7 +15,7 @@ const (
 	// in FORWARD before Docker's own chains.
 	ParentChain = "DOCKER-USER"
 	// Comment tags every rule and jump created by this package.
-	Comment = "featherwings-alloc"
+	Comment = "aegisonewings-alloc"
 	// waitSeconds is passed to -w so commands wait for the xtables lock.
 	waitSeconds = "5"
 )
@@ -29,8 +29,8 @@ type familySpec struct {
 }
 
 var families = []familySpec{
-	{Family: IPv4, Binary: "iptables", Restore: "iptables-restore", Chain: "FEATHER-ALLOC"},
-	{Family: IPv6, Binary: "ip6tables", Restore: "ip6tables-restore", Chain: "FEATHER-ALLOC6"},
+	{Family: IPv4, Binary: "iptables", Restore: "iptables-restore", Chain: "AEGISONE-ALLOC"},
+	{Family: IPv6, Binary: "ip6tables", Restore: "ip6tables-restore", Chain: "AEGISONE-ALLOC6"},
 }
 
 func specFor(f Family) familySpec {
@@ -216,7 +216,7 @@ type FamilyPlan struct {
 	unknownRules int
 }
 
-// iptablesBackend manages the FEATHER-ALLOC chains through iptables.
+// iptablesBackend manages the AEGISONE-ALLOC chains through iptables.
 type iptablesBackend struct {
 	runner Runner
 }

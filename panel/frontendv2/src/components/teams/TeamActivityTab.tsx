@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -29,11 +29,11 @@ import {
     Users,
     type LucideIcon,
 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { Button } from '@/components/aegisoneui/Button';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { Select } from '@/components/ui/select-native';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
@@ -214,12 +214,12 @@ export function TeamActivityTab({
                             <h4 className='text-muted-foreground text-xs font-semibold tracking-wide uppercase'>
                                 {group.label}
                             </h4>
-                            <ol className='fp-surface divide-y divide-[var(--fp-surface-border)] overflow-hidden rounded-lg border'>
+                            <ol className='aegisone-surface divide-y divide-[var(--aegisone-surface-border)] overflow-hidden rounded-lg border'>
                                 {group.entries.map((entry) => {
                                     const Icon = eventIcon(entry.event);
                                     return (
                                         <li key={entry.id} className='flex items-start gap-3 px-4 py-3'>
-                                            <div className='fp-icon-tile mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md'>
+                                            <div className='aegisone-icon-tile mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md'>
                                                 <Icon className='h-3.5 w-3.5' />
                                             </div>
                                             <div className='min-w-0 flex-1'>

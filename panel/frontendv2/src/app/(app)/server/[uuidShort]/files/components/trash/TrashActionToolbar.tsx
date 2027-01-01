@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -14,7 +14,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
 import Link from 'next/link';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
 import { ArchiveRestore, ArrowLeft, RefreshCw, Trash2 } from 'lucide-react';
@@ -55,11 +55,11 @@ export function TrashActionToolbar({
 
     return (
         <div className='sticky top-0 z-20 pb-4'>
-            <div className='fp-surface flex flex-col gap-4 rounded-lg border p-2 sm:flex-row sm:items-center sm:justify-between'>
+            <div className='aegisone-surface flex flex-col gap-4 rounded-lg border p-2 sm:flex-row sm:items-center sm:justify-between'>
                 {hasSelection ? (
                     <>
                         <div className='flex items-center gap-3 px-2'>
-                            <div className='fp-icon-tile animate-in zoom-in-50 flex h-8 w-8 items-center justify-center rounded-lg duration-300'>
+                            <div className='aegisone-icon-tile animate-in zoom-in-50 flex h-8 w-8 items-center justify-center rounded-lg duration-300'>
                                 <span className='text-xs font-semibold'>{selectedCount}</span>
                             </div>
                             <span className='text-muted-foreground xs:inline hidden text-sm font-medium'>

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,28 +31,28 @@ class ObservabilityTest extends TestCase
     public function testPrometheusTextRendersFamiliesOnceWithEscapedLabels(): void
     {
         $out = new PrometheusText();
-        $out->gauge('fp_test', 'A "test" gauge.', 1, ['name' => "we\"ird\\label\n"]);
-        $out->gauge('fp_test', 'A "test" gauge.', 2.5, ['name' => 'b']);
-        $out->counter('fp_hits_total', 'Hits.', 3);
+        $out->gauge('aegisone_test', 'A "test" gauge.', 1, ['name' => "we\"ird\\label\n"]);
+        $out->gauge('aegisone_test', 'A "test" gauge.', 2.5, ['name' => 'b']);
+        $out->counter('aegisone_hits_total', 'Hits.', 3);
         $text = $out->render();
 
-        $this->assertSame(1, substr_count($text, '# TYPE fp_test gauge'));
-        $this->assertStringContainsString('fp_test{name="we\\"ird\\\\label\\n"} 1', $text);
-        $this->assertStringContainsString('fp_test{name="b"} 2.5', $text);
-        $this->assertStringContainsString("# TYPE fp_hits_total counter\nfp_hits_total 3\n", $text);
+        $this->assertSame(1, substr_count($text, '# TYPE aegisone_test gauge'));
+        $this->assertStringContainsString('aegisone_test{name="we\\"ird\\\\label\\n"} 1', $text);
+        $this->assertStringContainsString('aegisone_test{name="b"} 2.5', $text);
+        $this->assertStringContainsString("# TYPE aegisone_hits_total counter\naegisone_hits_total 3\n", $text);
     }
 
     public function testHistogramIsCumulative(): void
     {
         $out = new PrometheusText();
-        $out->histogram('fp_latency_seconds', 'Latency.', [0.1, 1.0], [0 => 2, 1 => 3, 2 => 1], 4.2, ['route' => '/x']);
+        $out->histogram('aegisone_latency_seconds', 'Latency.', [0.1, 1.0], [0 => 2, 1 => 3, 2 => 1], 4.2, ['route' => '/x']);
         $text = $out->render();
 
-        $this->assertStringContainsString('fp_latency_seconds_bucket{route="/x",le="0.1"} 2', $text);
-        $this->assertStringContainsString('fp_latency_seconds_bucket{route="/x",le="1"} 5', $text);
-        $this->assertStringContainsString('fp_latency_seconds_bucket{route="/x",le="+Inf"} 6', $text);
-        $this->assertStringContainsString('fp_latency_seconds_count{route="/x"} 6', $text);
-        $this->assertStringContainsString('fp_latency_seconds_sum{route="/x"} 4.2', $text);
+        $this->assertStringContainsString('aegisone_latency_seconds_bucket{route="/x",le="0.1"} 2', $text);
+        $this->assertStringContainsString('aegisone_latency_seconds_bucket{route="/x",le="1"} 5', $text);
+        $this->assertStringContainsString('aegisone_latency_seconds_bucket{route="/x",le="+Inf"} 6', $text);
+        $this->assertStringContainsString('aegisone_latency_seconds_count{route="/x"} 6', $text);
+        $this->assertStringContainsString('aegisone_latency_seconds_sum{route="/x"} 4.2', $text);
     }
 
     public function testValueFormatting(): void
@@ -153,7 +153,7 @@ class ObservabilityTest extends TestCase
         $payload = LokiShipper::buildPayload($items, ['env' => 'prod'], 'panel-1');
         $this->assertCount(2, $payload['streams']);
         $error = $payload['streams'][0];
-        $this->assertSame(['app' => 'featherpanel', 'job' => 'featherpanel', 'instance' => 'panel-1', 'level' => 'error', 'env' => 'prod'], $error['stream']);
+        $this->assertSame(['app' => 'aegisone', 'job' => 'aegisone', 'instance' => 'panel-1', 'level' => 'error', 'env' => 'prod'], $error['stream']);
         $this->assertSame([['1700000000000000001', '{"m":"a"}'], ['1700000000000000002', '{"m":"b"}']], $error['values']);
         $this->assertSame('warning', $payload['streams'][1]['stream']['level']);
     }

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -36,7 +36,7 @@ export function TicketSettingsTabs({ className }: { className?: string }) {
     return (
         <nav
             aria-label={t('navigation.items.ticketConfigs')}
-            className={cn('fp-surface-field inline-flex flex-wrap gap-0.5 rounded-md border p-0.5', className)}
+            className={cn('aegisone-surface-field inline-flex flex-wrap gap-0.5 rounded-md border p-0.5', className)}
         >
             {TABS.map((tab) => {
                 const current = pathname === tab.href || pathname.startsWith(`${tab.href}/`);

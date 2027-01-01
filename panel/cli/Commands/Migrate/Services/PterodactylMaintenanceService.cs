@@ -3,7 +3,7 @@ using System.IO;
 using Microsoft.Extensions.Logging;
 using Spectre.Console;
 
-namespace FeatherCli.Commands.Migrate.Services;
+namespace AegisOneCli.Commands.Migrate.Services;
 
 public class PterodactylMaintenanceService
 {

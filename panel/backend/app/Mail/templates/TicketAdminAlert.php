@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -44,7 +44,7 @@ class TicketAdminAlert
      */
     public static function send(array $data): void
     {
-        MailTemplateSupport::queue(self::NAME, $data, self::extras($data), ['required' => ['ticket_title', 'ticket_url'], 'fallback_subject' => (($data['event'] ?? '') === 'user_reply') ? '[' . (string) ($data['app_name'] ?? 'FeatherPanel') . '] New reply on support ticket' : '[' . (string) ($data['app_name'] ?? 'FeatherPanel') . '] New support ticket']);
+        MailTemplateSupport::queue(self::NAME, $data, self::extras($data), ['required' => ['ticket_title', 'ticket_url'], 'fallback_subject' => (($data['event'] ?? '') === 'user_reply') ? '[' . (string) ($data['app_name'] ?? 'AegisOne') . '] New reply on support ticket' : '[' . (string) ($data['app_name'] ?? 'AegisOne') . '] New support ticket']);
     }
 
     /**

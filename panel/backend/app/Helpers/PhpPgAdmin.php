@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -249,14 +249,14 @@ if (!empty($_SESSION['ppa_login']) && empty($_POST['loginServer'])) {
     }
 }
 PHP;
-        @file_put_contents($targetPath . '/conf/featherpanel-login.php', $loginHook);
+        @file_put_contents($targetPath . '/conf/aegisone-login.php', $loginHook);
         $configPath = $targetPath . '/conf/config.inc.php';
         if (is_file($configPath)) {
             $existing = (string) file_get_contents($configPath);
-            if (!str_contains($existing, 'featherpanel-login.php')) {
+            if (!str_contains($existing, 'aegisone-login.php')) {
                 file_put_contents(
                     $configPath,
-                    $existing . "\nrequire_once __DIR__ . '/featherpanel-login.php';\n"
+                    $existing . "\nrequire_once __DIR__ . '/aegisone-login.php';\n"
                 );
             }
         }

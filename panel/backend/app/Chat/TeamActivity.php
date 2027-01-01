@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,13 +18,13 @@
 namespace App\Chat;
 
 /**
- * Team audit log (featherpanel_team_activities).
+ * Team audit log (aegisone_team_activities).
  */
 class TeamActivity
 {
     /** Filters for the activity feed, by event prefix. */
     public const CATEGORIES = ['team', 'member', 'role', 'server', 'vds', 'webspace', 'network'];
-    private static string $table = 'featherpanel_team_activities';
+    private static string $table = 'aegisone_team_activities';
 
     /**
      * @param array<string, mixed>|null $metadata
@@ -67,7 +67,7 @@ class TeamActivity
             'team' => " AND a.event LIKE 'team.%' AND a.event NOT LIKE 'team.network.%'",
             default => '',
         };
-        $from = ' FROM ' . self::$table . ' a LEFT JOIN featherpanel_users u ON u.id = a.user_id WHERE ' . $where;
+        $from = ' FROM ' . self::$table . ' a LEFT JOIN aegisone_users u ON u.id = a.user_id WHERE ' . $where;
         $count = $pdo->prepare('SELECT COUNT(*)' . $from);
         $count->execute($params);
         $total = (int) $count->fetchColumn();

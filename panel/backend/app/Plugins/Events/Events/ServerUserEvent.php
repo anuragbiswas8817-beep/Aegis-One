@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class ServerUserEvent implements PluginEvent
      */
     public static function onServerUserUpdated(): string
     {
-        return 'featherpanel:user:server:updated';
+        return 'aegisone:user:server:updated';
     }
 
     /**
@@ -35,7 +35,7 @@ class ServerUserEvent implements PluginEvent
      */
     public static function onServerUserDeleted(): string
     {
-        return 'featherpanel:user:server:deleted';
+        return 'aegisone:user:server:deleted';
     }
 
     // Error Events
@@ -44,6 +44,6 @@ class ServerUserEvent implements PluginEvent
      */
     public static function onServerUserError(): string
     {
-        return 'featherpanel:user:server:error';
+        return 'aegisone:user:server:error';
     }
 }

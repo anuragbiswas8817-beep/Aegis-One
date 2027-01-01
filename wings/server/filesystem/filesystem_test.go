@@ -13,9 +13,9 @@ import (
 
 	. "github.com/franela/goblin"
 
-	"github.com/mythicalltd/featherwings/internal/ufs"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/ufs"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 func NewFs() (*Filesystem, *rootFs) {
@@ -27,7 +27,7 @@ func NewFs() (*Filesystem, *rootFs) {
 		},
 	})
 
-	tmpDir, err := os.MkdirTemp(os.TempDir(), "featherpanel")
+	tmpDir, err := os.MkdirTemp(os.TempDir(), "aegisone")
 	if err != nil {
 		panic(err)
 	}

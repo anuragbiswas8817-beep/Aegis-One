@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { Info, ShieldAlert } from 'lucide-react';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { useTranslation } from '@/contexts/TranslationContext';
 
 export function TutorialVM() {
@@ -133,7 +133,7 @@ qm set 9000 --serial0 socket --vga serial0`}</code>
                     <span className='text-foreground font-semibold'>
                         {t('ui.admin.vdsNodes.edit.tutorialVM.doNotRemoveTheCloudInitDrive')}
                     </span>{' '}
-                    - it is required for FeatherPanel to inject IP, user, password and SSH keys. Finally, right‑click
+                    - it is required for AegisOne to inject IP, user, password and SSH keys. Finally, right‑click
                     the VM in the tree, choose <code>{t('ui.admin.vdsNodes.edit.tutorialVM.convertToTemplate')}</code>{' '}
                     and confirm. This gives you a ready‑to‑use cloud-init template for that OS.
                 </p>
@@ -218,7 +218,7 @@ qm set 9001 --serial0 socket --vga serial0`}</code>
                     <span className='text-foreground font-semibold'>
                         {t('ui.admin.vdsNodes.edit.tutorialVM.doNotRemoveTheCloudInitDrive')}
                     </span>{' '}
-                    - it is required for FeatherPanel to inject IP, user, password and SSH keys. Finally, right‑click
+                    - it is required for AegisOne to inject IP, user, password and SSH keys. Finally, right‑click
                     the VM in the tree, choose <code>{t('ui.admin.vdsNodes.edit.tutorialVM.convertToTemplate')}</code>{' '}
                     and confirm. This gives you a ready‑to‑use cloud-init template for that OS.
                 </p>
@@ -232,7 +232,7 @@ qm set 9001 --serial0 socket --vga serial0`}</code>
                 <p className='font-medium'>{t('admin.vdsNodes.tutorial.vm.step4')}</p>
                 <p>
                     {t('ui.admin.vdsNodes.edit.tutorialVM.inYourPlansProductsUseTemplate')} <code>9000</code> for Debian
-                    13 and <code>9001</code> for Ubuntu 24.04. FeatherPanel will clone these templates, apply cloud-init
+                    13 and <code>9001</code> for Ubuntu 24.04. AegisOne will clone these templates, apply cloud-init
                     (IP, user, password / SSH keys) and the VNC Console button will open the Proxmox noVNC URL directly.
                     These steps are written for official Debian/Ubuntu cloud-init images, but the same pattern generally
                     works for other distros that ship proper cloud-init images and UEFI support.

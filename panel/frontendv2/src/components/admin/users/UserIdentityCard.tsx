@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,8 +18,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { Ban, Copy, Key, Mail, RefreshCw, Unlock, ShieldCheck, ShieldAlert } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { RoleBadge } from '@/components/RoleBadge';
 import { Sensitive } from '@/components/common/Sensitive';
 import { ModerationStatusCard } from '@/components/admin/ModerationStatusCard';
@@ -57,7 +57,7 @@ export function UserIdentityCard({
     const pendingDeletion = Boolean(user.deletion_scheduled_at || user.deletion_requested_at);
 
     return (
-        <div className='fp-surface space-y-3 rounded-lg border p-3 sm:p-4'>
+        <div className='aegisone-surface space-y-3 rounded-lg border p-3 sm:p-4'>
             <div className='flex flex-wrap items-start gap-x-4 gap-y-3'>
                 <Avatar className='h-14 w-14 shrink-0'>
                     <AvatarFallback name={user.username} className='text-base' />

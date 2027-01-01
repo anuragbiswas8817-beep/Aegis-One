@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -34,7 +34,7 @@ class SpellConfigurationOverride
     /** Plain text override columns. */
     public const TEXT_FIELDS = ['config_stop', 'startup_override', 'docker_image_override'];
 
-    private static string $table = 'featherpanel_spell_configurations';
+    private static string $table = 'aegisone_spell_configurations';
 
     public static function getTableName(): string
     {

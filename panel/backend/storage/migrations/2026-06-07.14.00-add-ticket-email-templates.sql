@@ -1,9 +1,9 @@
-DELETE FROM featherpanel_mail_templates
+DELETE FROM aegisone_mail_templates
 WHERE
-	`featherpanel_mail_templates`.`name` IN ('ticket_replied', 'ticket_closed', 'ticket_reopened');
+	`aegisone_mail_templates`.`name` IN ('ticket_replied', 'ticket_closed', 'ticket_reopened');
 
 INSERT INTO
-	`featherpanel_mail_templates` (
+	`aegisone_mail_templates` (
 		`name`,
 		`subject`,
 		`body`,

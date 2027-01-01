@@ -1,5 +1,5 @@
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_settings` (
+	IF NOT EXISTS `aegisone_settings` (
 		`id` INT NOT NULL AUTO_INCREMENT,
 		`name` TEXT NOT NULL,
 		`value` TEXT NOT NULL,

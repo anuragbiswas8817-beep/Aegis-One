@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_dns_hosts` (
+CREATE TABLE IF NOT EXISTS `aegisone_dns_hosts` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`name` VARCHAR(191) NOT NULL,
 	`provider` VARCHAR(32) NOT NULL DEFAULT 'cloudflare',
@@ -7,10 +7,10 @@ CREATE TABLE IF NOT EXISTS `featherpanel_dns_hosts` (
 	`created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
 	`updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
-	KEY `featherpanel_dns_hosts_provider` (`provider`)
+	KEY `aegisone_dns_hosts_provider` (`provider`)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;
 
-CREATE TABLE IF NOT EXISTS `featherpanel_webspace_dns_zones` (
+CREATE TABLE IF NOT EXISTS `aegisone_webspace_dns_zones` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`webspace_id` INT(11) NOT NULL,
 	`dns_host_id` INT(11) NOT NULL,
@@ -20,11 +20,11 @@ CREATE TABLE IF NOT EXISTS `featherpanel_webspace_dns_zones` (
 	`created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
 	`updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
-	UNIQUE KEY `featherpanel_webspace_dns_zones_zone_name_unique` (`zone_name`),
-	KEY `featherpanel_webspace_dns_zones_webspace_id` (`webspace_id`),
-	KEY `featherpanel_webspace_dns_zones_dns_host_id` (`dns_host_id`),
-	CONSTRAINT `featherpanel_webspace_dns_zones_webspace_id_foreign`
-		FOREIGN KEY (`webspace_id`) REFERENCES `featherpanel_webspaces` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `featherpanel_webspace_dns_zones_dns_host_id_foreign`
-		FOREIGN KEY (`dns_host_id`) REFERENCES `featherpanel_dns_hosts` (`id`) ON DELETE RESTRICT
+	UNIQUE KEY `aegisone_webspace_dns_zones_zone_name_unique` (`zone_name`),
+	KEY `aegisone_webspace_dns_zones_webspace_id` (`webspace_id`),
+	KEY `aegisone_webspace_dns_zones_dns_host_id` (`dns_host_id`),
+	CONSTRAINT `aegisone_webspace_dns_zones_webspace_id_foreign`
+		FOREIGN KEY (`webspace_id`) REFERENCES `aegisone_webspaces` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `aegisone_webspace_dns_zones_dns_host_id_foreign`
+		FOREIGN KEY (`dns_host_id`) REFERENCES `aegisone_dns_hosts` (`id`) ON DELETE RESTRICT
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

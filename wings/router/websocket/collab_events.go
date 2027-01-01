@@ -1,7 +1,7 @@
 package websocket
 
 import (
-	"github.com/mythicalltd/featherwings/server/collab"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/collab"
 )
 
 const (

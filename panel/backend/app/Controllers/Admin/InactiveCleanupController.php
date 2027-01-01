@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -164,7 +164,7 @@ class InactiveCleanupController
         if ($server === null || !NodeVisibilityService::canViewNode($request->attributes->get('user'), 'wings', (int) ($server['node_id'] ?? 0))) {
             return ApiResponse::error('Server not found', 'SERVER_NOT_FOUND', 404);
         }
-        $stmt = Database::getPdoConnection()->prepare('SELECT MAX(timestamp) FROM featherpanel_server_activities WHERE server_id = :id AND user_id IS NOT NULL');
+        $stmt = Database::getPdoConnection()->prepare('SELECT MAX(timestamp) FROM aegisone_server_activities WHERE server_id = :id AND user_id IS NOT NULL');
         $stmt->execute(['id' => $id]);
         $last = $stmt->fetchColumn() ?: null;
 
@@ -188,9 +188,9 @@ class InactiveCleanupController
             $ids = array_values(array_unique(array_filter(array_map('intval', $allowedNodeIds), static fn (int $id): bool => $id > 0)));
             $scope = $ids === [] ? ' WHERE 1 = 0' : ' WHERE a.node_id IN (' . implode(',', $ids) . ')';
         }
-        $total = (int) $pdo->query('SELECT COUNT(*) FROM featherpanel_server_archives a' . $scope)->fetchColumn();
+        $total = (int) $pdo->query('SELECT COUNT(*) FROM aegisone_server_archives a' . $scope)->fetchColumn();
         $stmt = $pdo->prepare('SELECT a.id, a.server_uuid, a.server_name, a.owner_id, u.username AS owner_username, a.node_id, a.backup_uuid, a.backup_disk, a.bytes, a.last_activity_at, a.created_at
-            FROM featherpanel_server_archives a LEFT JOIN featherpanel_users u ON u.id = a.owner_id' . $scope . ' ORDER BY a.id DESC LIMIT ' . $limit . ' OFFSET ' . (($page - 1) * $limit));
+            FROM aegisone_server_archives a LEFT JOIN aegisone_users u ON u.id = a.owner_id' . $scope . ' ORDER BY a.id DESC LIMIT ' . $limit . ' OFFSET ' . (($page - 1) * $limit));
         $stmt->execute();
 
         return ApiResponse::success([

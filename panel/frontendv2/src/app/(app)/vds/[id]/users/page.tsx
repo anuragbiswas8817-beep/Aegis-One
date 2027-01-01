@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { BlockedState } from '@/components/featherui/BlockedState';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
 import * as React from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import axios, { isAxiosError } from 'axios';
@@ -23,11 +23,11 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useVmInstance } from '@/contexts/VmInstanceContext';
 import { VdsPageHeader } from '@/components/vds/VdsPageHeader';
 import { VdsPageLoading } from '@/components/vds/VdsPageLoading';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import { Users, Plus, RefreshCw, Trash2, User, Loader2, AlertTriangle, Shield, CheckCircle2 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
@@ -292,7 +292,7 @@ export default function VdsSubusersPage() {
                     }
                 />
             ) : (
-                <div className='fp-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
+                <div className='aegisone-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
                     {subusers.map((sub) => {
                         const name = sub.username || `User #${sub.user_id}`;
                         const perms = sub.permissions || [];

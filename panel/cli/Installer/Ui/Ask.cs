@@ -1,6 +1,6 @@
 using Spectre.Console;
 
-namespace FeatherCli.Installer.Ui;
+namespace AegisOneCli.Installer.Ui;
 
 public sealed record Choice<T>(T Value, string Label, string? Hint = null);
 
@@ -10,8 +10,8 @@ public sealed record Choice<T>(T Value, string Label, string? Hint = null);
 /// </summary>
 public static class Ask
 {
-    /// <summary>FEATHERCLI_SIMPLE_PROMPTS=1 falls back to plain Spectre prompts (screen readers, odd terminals).</summary>
-    private static bool Rich => Environment.GetEnvironmentVariable("FEATHERCLI_SIMPLE_PROMPTS") is not ("1" or "true" or "yes");
+    /// <summary>AEGISONECLI_SIMPLE_PROMPTS=1 falls back to plain Spectre prompts (screen readers, odd terminals).</summary>
+    private static bool Rich => Environment.GetEnvironmentVariable("AEGISONECLI_SIMPLE_PROMPTS") is not ("1" or "true" or "yes");
 
     /// <summary>Pick from a list. Without a terminal the first choice is used.</summary>
     public static T Select<T>(string title, IReadOnlyList<Choice<T>> choices) =>

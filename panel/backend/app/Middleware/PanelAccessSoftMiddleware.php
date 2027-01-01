@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -49,8 +49,8 @@ class PanelAccessSoftMiddleware implements MiddlewareInterface
         }
 
         $config = App::getInstance(true)->getConfig();
-        $accessPublic = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PUBLIC_KEY, '') ?? ''));
-        $accessPrivate = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PRIVATE_KEY, '') ?? ''));
+        $accessPublic = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, '') ?? ''));
+        $accessPrivate = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, '') ?? ''));
 
         if ($accessPublic === '' || $accessPrivate === '') {
             return ApiResponse::error(
@@ -68,7 +68,7 @@ class PanelAccessSoftMiddleware implements MiddlewareInterface
             );
         }
 
-        $request->attributes->set('feathercloud_mythic_authenticated', true);
+        $request->attributes->set('aegisonecloud_mythic_authenticated', true);
 
         return $next($request);
     }

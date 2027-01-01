@@ -1,10 +1,10 @@
 using System.Text;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Models;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Models;
 
-namespace FeatherCli.Core.Api.Services;
+namespace AegisOneCli.Core.Api.Services;
 
 public class BackupService : BaseApiService
 {

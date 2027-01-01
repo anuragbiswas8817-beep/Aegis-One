@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,11 +20,11 @@ namespace App\Chat;
 use App\WebSpaceSubuserPermissions;
 
 /**
- * WebSpace subuser model (featherpanel_webspace_subusers).
+ * WebSpace subuser model (aegisone_webspace_subusers).
  */
 class WebSpaceSubuser
 {
-    private static string $table = 'featherpanel_webspace_subusers';
+    private static string $table = 'aegisone_webspace_subusers';
 
     /**
      * @param array{user_id: int, webspace_id: int, permissions: array<int, string>|string} $data
@@ -127,7 +127,7 @@ class WebSpaceSubuser
         $stmt = $pdo->prepare(
             'SELECT s.*, u.username, u.email, u.first_name, u.last_name, u.uuid, u.avatar
              FROM ' . self::$table . ' s
-             LEFT JOIN featherpanel_users u ON s.user_id = u.id
+             LEFT JOIN aegisone_users u ON s.user_id = u.id
              WHERE s.webspace_id = :webspace_id
              ORDER BY s.created_at DESC'
         );

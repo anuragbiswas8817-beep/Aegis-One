@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -47,14 +47,14 @@ trait WebSpacePhpAppInstallerTrait
             return;
         }
 
-        $power = FeatherQuilldClient::powerWebSpace($webNode, (string) $space['uuid'], 'start');
+        $power = AegisOneQuilldClient::powerWebSpace($webNode, (string) $space['uuid'], 'start');
         if (!$power['ok']) {
             throw new \RuntimeException($power['error'] ?? 'Failed to start WebSpace');
         }
 
         $deadline = time() + 30;
         while (time() < $deadline) {
-            $status = FeatherQuilldClient::getWebSpaceStatus($webNode, (string) $space['uuid']);
+            $status = AegisOneQuilldClient::getWebSpaceStatus($webNode, (string) $space['uuid']);
             $body = is_array($status['body']) ? $status['body'] : [];
             if (strtolower((string) ($body['state'] ?? '')) === 'running') {
                 $space['state'] = 'running';
@@ -73,7 +73,7 @@ trait WebSpacePhpAppInstallerTrait
      */
     private static function execInWebSpace(array $webNode, string $uuid, string $cmd, int $timeout, string $fallback): string
     {
-        $result = FeatherQuilldClient::execWebSpaceCommand($webNode, $uuid, $cmd, $timeout);
+        $result = AegisOneQuilldClient::execWebSpaceCommand($webNode, $uuid, $cmd, $timeout);
         if (!$result['ok']) {
             throw new \RuntimeException($result['error'] ?? $fallback);
         }

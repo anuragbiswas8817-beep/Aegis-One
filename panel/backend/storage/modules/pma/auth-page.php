@@ -199,7 +199,7 @@ $pmaPostLoadScript = $pmaPostLoadScript ?? '';
             </div>
             <div>
                 <a id="app-home-link" class="app-name" href="/">
-                    <span id="app-name">FeatherPanel</span>
+                    <span id="app-name">AegisOne</span>
                 </a>
                 <p id="brand-subtitle" class="brand-subtitle" data-i18n="databaseManagement">Database Management</p>
             </div>
@@ -223,7 +223,7 @@ $pmaPostLoadScript = $pmaPostLoadScript ?? '';
             </div>
 
             <div id="powered-by-footer" class="footer">
-                <span id="powered-by-prefix"></span><a id="powered-by-link" href="https://featherpanel.com" target="_blank" rel="noopener noreferrer"><span id="powered-by-name">FeatherPanel</span></a>
+                <span id="powered-by-prefix"></span><a id="powered-by-link" href="https://aegisone.com" target="_blank" rel="noopener noreferrer"><span id="powered-by-name">AegisOne</span></a>
             </div>
         </div>
     </div>
@@ -287,7 +287,7 @@ $pmaPostLoadScript = $pmaPostLoadScript ?? '';
 
             function readContext() {
                 try {
-                    var raw = localStorage.getItem('fp_pma_auth');
+                    var raw = localStorage.getItem('aegisone_pma_auth');
                     if (!raw) return null;
                     var parsed = JSON.parse(raw);
                     if (!parsed || parsed.version !== 1) return null;
@@ -364,7 +364,7 @@ $pmaPostLoadScript = $pmaPostLoadScript ?? '';
             var branding = {
                 appName: (context && context.branding && context.branding.appName)
                     || (settings && settings.app_name)
-                    || 'FeatherPanel',
+                    || 'AegisOne',
                 logoDark: (context && context.branding && context.branding.logoDark)
                     || (settings && settings.app_logo_dark)
                     || '',
@@ -381,7 +381,7 @@ $pmaPostLoadScript = $pmaPostLoadScript ?? '';
 
             // Never send users to the seeded demo host from the auth interstitial.
             if (!branding.appUrl
-                || branding.appUrl.indexOf('featherpanel.mythical.systems') !== -1) {
+                || branding.appUrl.indexOf('aegisone.mythical.systems') !== -1) {
                 branding.appUrl = '/';
             }
 

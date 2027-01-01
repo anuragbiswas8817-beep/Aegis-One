@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -31,17 +31,17 @@ import {
     Server,
     ShieldCheck,
 } from 'lucide-react';
-import { DataTable, StatusDot, TableIdentity, type DataTableColumn } from '@/components/featherui/DataTable';
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { DataTable, StatusDot, TableIdentity, type DataTableColumn } from '@/components/aegisoneui/DataTable';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { isModuleEnabled } from '@/lib/modules';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ReleaseNotesPanel } from '@/components/admin/ReleaseNotesPanel';
 import { useAdminDashboard } from '@/hooks/useAdminDashboard';
@@ -50,7 +50,7 @@ import { cn } from '@/lib/utils';
 import axios from 'axios';
 import { toast } from 'sonner';
 import {
-    FEATHERPANEL_CATEGORY_SLUG,
+    AEGISONE_CATEGORY_SLUG,
     type StoreItem,
     comparePluginVersions,
     downloadAndInstall,
@@ -61,7 +61,7 @@ import {
     productSlug,
     resolveInstallVersion,
     storeLatestVersion,
-} from '@/app/(app)/admin/feathercloud/products/_shared';
+} from '@/app/(app)/admin/aegisonecloud/products/_shared';
 import { Sensitive } from '@/components/common/Sensitive';
 import { PanelUpdateDialog, PanelUpdateProgress } from '@/components/admin/PanelUpdater';
 import type { DockerUpdateJob } from '@/lib/admin-settings-api';
@@ -173,7 +173,7 @@ export default function AdminUpdatesPage() {
             const response = await axios.get('/api/admin/web-nodes?limit=100');
             setWebNodes(response.data?.data?.web_nodes || []);
         } catch (error) {
-            toast.error(getApiErrorMessage(error, t, 'admin_updates.featherquilld.failed'));
+            toast.error(getApiErrorMessage(error, t, 'admin_updates.aegisonequilld.failed'));
             setWebNodes([]);
         } finally {
             setWebNodesLoading(false);
@@ -269,7 +269,7 @@ export default function AdminUpdatesPage() {
                     params: {
                         page: 1,
                         limit: 100,
-                        category: FEATHERPANEL_CATEGORY_SLUG,
+                        category: AEGISONE_CATEGORY_SLUG,
                         type: 'product',
                     },
                 });
@@ -643,7 +643,7 @@ export default function AdminUpdatesPage() {
         },
         {
             key: 'node',
-            header: t('admin_updates.featherquilld.column_node'),
+            header: t('admin_updates.aegisonequilld.column_node'),
             cell: (node) => (
                 <TableIdentity title={node.name} subtitle={<Sensitive>{node.fqdn}</Sensitive>} icon={Globe} />
             ),
@@ -685,13 +685,13 @@ export default function AdminUpdatesPage() {
                 }
             />
 
-            <section className='fp-surface relative overflow-hidden rounded-lg border p-5 sm:p-6'>
+            <section className='aegisone-surface relative overflow-hidden rounded-lg border p-5 sm:p-6'>
                 <div className='flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between'>
                     <div className='flex min-w-0 gap-4'>
                         <div
                             className={cn(
                                 'flex h-10 w-10 shrink-0 items-center justify-center rounded-lg',
-                                panelUpdate ? 'fp-icon-tile' : 'fp-icon-tile !text-emerald-500',
+                                panelUpdate ? 'aegisone-icon-tile' : 'aegisone-icon-tile !text-emerald-500',
                             )}
                         >
                             {panelUpdate ? <ArrowUpCircle className='h-6 w-6' /> : <ShieldCheck className='h-6 w-6' />}
@@ -833,7 +833,7 @@ export default function AdminUpdatesPage() {
                 {webEnabled ? (
                     <SummaryTile
                         icon={Globe}
-                        label={t('admin_updates.overview.featherquilld')}
+                        label={t('admin_updates.overview.aegisonequilld')}
                         tone={webNodeUpdateCount > 0 ? 'warning' : 'success'}
                         value={
                             webNodeUpdateCount > 0
@@ -862,7 +862,7 @@ export default function AdminUpdatesPage() {
                     <ol className='space-y-4'>
                         {steps.map((step, index) => (
                             <li key={step.key} className='flex gap-3'>
-                                <span className='fp-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-semibold'>
+                                <span className='aegisone-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-semibold'>
                                     {index + 1}
                                 </span>
                                 <div className='min-w-0'>
@@ -880,7 +880,7 @@ export default function AdminUpdatesPage() {
                 </PageCard>
             </div>
 
-            <div className='fp-surface flex flex-col gap-3 rounded-lg border p-2 sm:flex-row sm:items-center'>
+            <div className='aegisone-surface flex flex-col gap-3 rounded-lg border p-2 sm:flex-row sm:items-center'>
                 <div className='relative min-w-0 flex-1'>
                     <Search className='text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2' />
                     <Input
@@ -951,7 +951,7 @@ export default function AdminUpdatesPage() {
                         >
                             {t('admin_updates.select_updates')}
                         </Button>
-                        <Button size='sm' variant='outline' onClick={() => router.push('/admin/feathercloud/products')}>
+                        <Button size='sm' variant='outline' onClick={() => router.push('/admin/aegisonecloud/products')}>
                             {t('admin_updates.open_store')}
                         </Button>
                     </div>
@@ -1077,16 +1077,16 @@ export default function AdminUpdatesPage() {
 
             {webEnabled ? (
                 <PageCard
-                    title={t('admin_updates.featherquilld.title')}
-                    description={t('admin_updates.featherquilld.description')}
+                    title={t('admin_updates.aegisonequilld.title')}
+                    description={t('admin_updates.aegisonequilld.description')}
                     icon={Globe}
                     action={
                         <div className='flex flex-wrap items-center gap-2'>
                             <FilterTabs
                                 value={webNodeFilter}
                                 onChange={setWebNodeFilter}
-                                updatesLabel={t('admin_updates.featherquilld.filter_needs_update')}
-                                allLabel={t('admin_updates.featherquilld.filter_all')}
+                                updatesLabel={t('admin_updates.aegisonequilld.filter_needs_update')}
+                                allLabel={t('admin_updates.aegisonequilld.filter_all')}
                             />
                             <Button
                                 size='sm'
@@ -1101,14 +1101,14 @@ export default function AdminUpdatesPage() {
                 >
                     {webNodesLoading ? (
                         <div className='text-muted-foreground flex items-center gap-2 py-10 text-sm'>
-                            <Loader2 className='h-4 w-4 animate-spin' /> {t('admin_updates.featherquilld.loading')}
+                            <Loader2 className='h-4 w-4 animate-spin' /> {t('admin_updates.aegisonequilld.loading')}
                         </div>
                     ) : filteredWebNodes.length === 0 ? (
                         <EmptyState
                             title={
                                 webNodeFilter === 'updates'
-                                    ? t('admin_updates.featherquilld.up_to_date')
-                                    : t('admin_updates.featherquilld.no_nodes')
+                                    ? t('admin_updates.aegisonequilld.up_to_date')
+                                    : t('admin_updates.aegisonequilld.no_nodes')
                             }
                             icon={Globe}
                         />
@@ -1173,7 +1173,7 @@ function VersionChip({ label, value, highlight }: { label: string; value: string
                 'inline-flex items-center gap-2 rounded-lg border px-2.5 py-1 text-xs',
                 highlight
                     ? 'border-primary/30 bg-primary/10 text-primary'
-                    : 'fp-surface-inset border-[var(--fp-surface-border)]',
+                    : 'aegisone-surface-inset border-[var(--aegisone-surface-border)]',
             )}
         >
             <span className={highlight ? 'text-primary/80' : 'text-muted-foreground'}>{label}</span>
@@ -1194,8 +1194,8 @@ function SummaryTile({
     tone: 'success' | 'warning' | 'muted';
 }) {
     return (
-        <div className='fp-surface flex items-center gap-3 rounded-lg border px-4 py-3'>
-            <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+        <div className='aegisone-surface flex items-center gap-3 rounded-lg border px-4 py-3'>
+            <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                 <Icon className='h-4 w-4' />
             </div>
             <div className='min-w-0'>
@@ -1220,7 +1220,7 @@ function FilterTabs({
     allLabel: string;
 }) {
     return (
-        <div className='fp-surface-inset inline-flex rounded-lg border p-0.5'>
+        <div className='aegisone-surface-inset inline-flex rounded-lg border p-0.5'>
             {(['updates', 'all'] as const).map((key) => (
                 <button
                     key={key}

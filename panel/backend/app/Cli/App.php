@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,9 +23,9 @@ use App\Cli\Utils\PluginCommandLocator;
 
 class App extends Utils\MinecraftColorCodeSupport
 {
-    // FeatherPanel CLI prefix - using bold golden yellow for "Feather", aqua for "Panel", then a stylish gold/gray divider
-    // FeatherPanel CLI Colors: refined, professional palette
-    public $prefix = '&8[&3&lFeather&b&lPanel&8] &3❱ &f';
+    // AegisOne CLI prefix - bold aqua "Aegis" and bright "One" inside a gold/gray divider
+    // AegisOne CLI Colors: refined, professional palette
+    public $prefix = '&8[&3&lAegis&b&lOne&8] &3❱ &f';
     public $color1 = '&3'; // deep blue accent (primary brand)
     public $color2 = '&b'; // aqua highlight (secondary/active)
     public $color3 = '&7'; // soft gray (subtle details and prompts)
@@ -61,9 +61,9 @@ class App extends Utils\MinecraftColorCodeSupport
         if (!$skipPathCheck) {
             $cwd = getcwd();
             $validDirs = [
-                '/var/www/featherpanel',
+                '/var/www/aegisone',
                 '/var/www/html',
-                '/var/www/featherpanel/backend',
+                '/var/www/aegisone/backend',
             ];
             if (!in_array($cwd, $validDirs, true)) {
                 exit('We detected that you are not running this command from the root directory of App. Please run this command from the root directory.');

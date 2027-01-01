@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,8 +15,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { BlockedState } from '@/components/featherui/BlockedState';
-import { DataTable, RowActionsMenu } from '@/components/featherui/DataTable';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
+import { DataTable, RowActionsMenu } from '@/components/aegisoneui/DataTable';
 
 import * as React from 'react';
 import { useParams, useRouter, usePathname } from 'next/navigation';
@@ -24,8 +24,8 @@ import axios, { AxiosError } from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
 import { ServerPageTips } from '@/components/server/ServerPageTips';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import {
     Users,
     Plus,
@@ -41,9 +41,9 @@ import {
     EyeOff,
 } from 'lucide-react';
 
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
@@ -53,12 +53,12 @@ import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { cn, isEnabled } from '@/lib/utils';
 import type { Subuser, SubuserPagination, SubusersResponse, SubuserPermissionsResponse } from '@/types/server';
 import { safeBack } from '@/lib/safe-back';
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 import { useDiscardConfirm } from '@/hooks/useUnsavedChangesGuard';
 import { Sensitive } from '@/components/common/Sensitive';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { SubuserInviteManager } from '@/components/server/SubuserInviteManager';
 import { SubuserPresetPicker } from '@/components/server/SubuserPresetPicker';
 
@@ -421,7 +421,7 @@ export default function ServerSubusersPage() {
                     )}
 
                     {subusers.length === 0 ? (
-                        <div className='fp-surface border-border/60 rounded-4xl border border-dashed py-12 text-center'>
+                        <div className='aegisone-surface border-border/60 rounded-4xl border border-dashed py-12 text-center'>
                             <h3 className='text-base font-semibold'>{t('serverSubusers.noResults')}</h3>
                             <p className='text-muted-foreground mt-1'>{t('serverSubusers.noResultsDescription')}</p>
                             <Button
@@ -445,7 +445,7 @@ export default function ServerSubusersPage() {
                                     header: t('serverSubusers.username'),
                                     cell: (sub) => (
                                         <div className='flex min-w-0 items-center gap-3'>
-                                            <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                                            <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                                                 <Users className='h-4 w-4' />
                                             </span>
                                             <p className='truncate font-medium'>{sub.username || sub.email}</p>
@@ -639,9 +639,9 @@ export default function ServerSubusersPage() {
                     <DialogDescription>{t('serverSubusers.managePermissionsDescription')}</DialogDescription>
                 </DialogHeader>
                 <div className='space-y-6 pt-4'>
-                    <div className='fp-surface flex items-center justify-between rounded-lg border p-5'>
+                    <div className='aegisone-surface flex items-center justify-between rounded-lg border p-5'>
                         <div className='flex items-center gap-4'>
-                            <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                            <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                                 <Mail className='h-4 w-4' />
                             </div>
                             <div className='flex flex-col'>
@@ -675,7 +675,7 @@ export default function ServerSubusersPage() {
                             <div className='scrollbar-thin scrollbar-thumb-muted-foreground/10 max-h-[50vh] space-y-6 overflow-y-auto pr-2'>
                                 {Object.entries(groupedPermissions).map(([category, data]) => (
                                     <div key={category} className='space-y-4'>
-                                        <div className='fp-chrome-surface border-border/5 sticky top-0 z-10 -mx-2 border-b px-2 py-3'>
+                                        <div className='aegisone-chrome-surface border-border/5 sticky top-0 z-10 -mx-2 border-b px-2 py-3'>
                                             <h4 className='text-primary text-base font-semibold tracking-tight'>
                                                 {t(`serverSubusers.permissionCategories.${category}.name`)}
                                             </h4>
@@ -691,7 +691,7 @@ export default function ServerSubusersPage() {
                                                         'group flex cursor-pointer items-start gap-4 rounded-lg border p-4 transition-all',
                                                         selectedPermissions.includes(perm)
                                                             ? 'bg-primary/5 border-primary/20'
-                                                            : 'fp-surface border-border/5 hover:border-border/20',
+                                                            : 'aegisone-surface border-border/5 hover:border-border/20',
                                                     )}
                                                 >
                                                     <div className='relative mt-1 shrink-0'>
@@ -732,7 +732,7 @@ export default function ServerSubusersPage() {
                     )}
 
                     {!permissionsLoadingData && (
-                        <div className='fp-surface space-y-3 rounded-lg border p-5' data-testid='subuser-ignored-files'>
+                        <div className='aegisone-surface space-y-3 rounded-lg border p-5' data-testid='subuser-ignored-files'>
                             <div className='flex items-start justify-between gap-3'>
                                 <div className='space-y-1'>
                                     <label
@@ -780,7 +780,7 @@ export default function ServerSubusersPage() {
                             onClick={handleSavePermissions}
                             disabled={savingPermissions}
 
-                            data-fp-save-shortcut
+                            data-aegisone-save-shortcut
                         >
                             {savingPermissions ? (
                                 <Loader2 className='mr-2 h-5 w-5 animate-spin' />

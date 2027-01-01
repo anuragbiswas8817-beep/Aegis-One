@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -231,7 +231,7 @@ export default function OAuth2ApiAuthorizePage() {
                     title={t('account.apiKeys.oauth2.noRequestTitle')}
                     body={t('account.apiKeys.oauth2.noRequestDescription')}
                 >
-                    <p className='fp-surface-inset text-muted-foreground mb-4 rounded-lg border px-3.5 py-3 text-sm leading-relaxed'>
+                    <p className='aegisone-surface-inset text-muted-foreground mb-4 rounded-lg border px-3.5 py-3 text-sm leading-relaxed'>
                         <strong className='text-foreground'>{t('account.apiKeys.oauth2.noRequestWarningTitle')}</strong>
                         <br />
                         {t('account.apiKeys.oauth2.noRequestWarningBody')}
@@ -241,7 +241,7 @@ export default function OAuth2ApiAuthorizePage() {
                             {t('account.apiKeys.oauth2.returnToApiKeys')}
                         </OAuthConsentButton>
                         <OAuthConsentButton
-                            onClick={() => window.open('/icanhasfeatherpanel/api/oauth2-playground.html', '_blank')}
+                            onClick={() => window.open('/icanhasaegisone/api/oauth2-playground.html', '_blank')}
                         >
                             {t('account.apiKeys.oauth2.openPlayground')}
                         </OAuthConsentButton>

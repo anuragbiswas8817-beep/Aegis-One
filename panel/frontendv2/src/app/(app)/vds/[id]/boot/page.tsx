@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ import { HardDrive } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useVmInstance } from '@/contexts/VmInstanceContext';
 import { useVdsFeatures } from '@/hooks/useVdsFeatures';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { VdsPageHeader } from '@/components/vds/VdsPageHeader';
 import { VdsPageLoading } from '@/components/vds/VdsPageLoading';
 import { VdsBootOrderCard } from '@/components/vds/VdsBootOrderCard';
@@ -58,7 +58,7 @@ export default function VdsBootPage() {
 
     if (!isQemu) {
         return (
-            <div className='mx-auto flex w-full max-w-(--fp-content-max,80rem) flex-1 flex-col gap-6 px-0 pb-10'>
+            <div className='mx-auto flex w-full max-w-(--aegisone-content-max,80rem) flex-1 flex-col gap-6 px-0 pb-10'>
                 <VdsPageHeader
                     title={t('vds.boot.title')}
                     description={t('vds.boot.lxc_unsupported')}
@@ -74,7 +74,7 @@ export default function VdsBootPage() {
     }
 
     return (
-        <div className='mx-auto flex w-full max-w-(--fp-content-max,80rem) flex-1 flex-col gap-6 px-0 pb-10'>
+        <div className='mx-auto flex w-full max-w-(--aegisone-content-max,80rem) flex-1 flex-col gap-6 px-0 pb-10'>
             <VdsPageHeader title={t('vds.boot.title')} description={t('vds.boot.description')} icon={HardDrive} />
 
             <VdsBootOrderCard vmId={vmId} canEdit={canSettings} refreshKey={orderRefresh} />

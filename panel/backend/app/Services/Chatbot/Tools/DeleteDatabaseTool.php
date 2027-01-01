@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ use App\Chat\ServerActivity;
 use App\Chat\ServerDatabase;
 use App\Chat\DatabaseInstance;
 use App\Plugins\Events\Events\ServerEvent;
-use App\Services\FeatherNest\FeatherNestInstances;
+use App\Services\AegisOneNest\AegisOneNestInstances;
 
 /**
  * Tool to delete a database for a server.
@@ -153,8 +153,8 @@ class DeleteDatabaseTool implements ToolInterface
         try {
             // Delete from database host (this is a simplified version - actual implementation may vary)
             // The controller has a deleteDatabaseFromHost method, but we'll use the Chat model method
-            if (FeatherNestInstances::isNestRow($database)) {
-                FeatherNestInstances::destroy($database, $databaseHost);
+            if (AegisOneNestInstances::isNestRow($database)) {
+                AegisOneNestInstances::destroy($database, $databaseHost);
             }
             if (!ServerDatabase::deleteServerDatabase($database['id'])) {
                 return [

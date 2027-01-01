@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ namespace App\Helpers;
 
 /**
  * Staging store for resumable chunked uploads that go through the panel
- * (WebSpaces). Same protocol as FeatherWings' /upload/chunk:
+ * (WebSpaces). Same protocol as AegisOneWings' /upload/chunk:
  * parts are appended in order at an offset, a part past the stored size is
  * refused with 409 and the stored offset, an already stored part is
  * acknowledged, and complete() checks size and optional SHA-256.

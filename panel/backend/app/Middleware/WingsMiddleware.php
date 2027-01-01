@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,10 +26,10 @@ use Symfony\Component\HttpFoundation\Response;
 class WingsMiddleware implements MiddlewareInterface
 {
     /**
-     * Authenticates FeatherWings (game) daemons only.
+     * Authenticates AegisOneWings (game) daemons only.
      *
-     * Web hosting tokens (featherpanel_web_nodes) must use /api/quilld-remote/*
-     * with FeatherQuilldMiddleware instead.
+     * Web hosting tokens (aegisone_web_nodes) must use /api/quilld-remote/*
+     * with AegisOneQuilldMiddleware instead.
      */
     public function handle(Request $request, callable $next): Response
     {
@@ -49,7 +49,7 @@ class WingsMiddleware implements MiddlewareInterface
         $tokenId = $parts[0] ?? '';
         $tokenSecret = $parts[1] ?? '';
 
-        // Game nodes (FeatherWings) only - web nodes use FeatherQuilldMiddleware on /api/quilld-remote/*
+        // Game nodes (AegisOneWings) only - web nodes use AegisOneQuilldMiddleware on /api/quilld-remote/*
         $node = Node::getNodeByWingsAuth($tokenId, $tokenSecret);
         if ($node === null) {
             self::emitWings(WingsEvent::onWingsError(), [

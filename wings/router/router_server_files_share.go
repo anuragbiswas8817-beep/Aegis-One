@@ -9,9 +9,9 @@ import (
 	"emperror.dev/errors"
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/featherwings/internal/tempfiles"
-	"github.com/mythicalltd/featherwings/router/middleware"
-	"github.com/mythicalltd/featherwings/router/sharer"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/tempfiles"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/middleware"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/sharer"
 )
 
 // getServerShareJobs lists active temp upload share jobs for a server.

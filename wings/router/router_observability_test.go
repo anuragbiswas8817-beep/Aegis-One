@@ -12,10 +12,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/internal/metrics"
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/metrics"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
 )
 
 func setObservabilityConfig(t *testing.T, mc config.MetricsConfiguration) {
@@ -138,13 +138,13 @@ func TestGetMetricsOnMainAPI(t *testing.T) {
 	}
 	body := w.Body.String()
 	for _, want := range []string{
-		"featherwings_http_requests_total",
-		"featherwings_servers{state=\"running\"}",
-		"featherwings_websocket_connections",
-		"featherwings_transfers_in_progress{direction=\"incoming\"}",
-		"featherwings_backups_total{result=\"failure\"}",
-		"featherwings_sftp_sessions",
-		"featherwings_docker_up",
+		"aegisonewings_http_requests_total",
+		"aegisonewings_servers{state=\"running\"}",
+		"aegisonewings_websocket_connections",
+		"aegisonewings_transfers_in_progress{direction=\"incoming\"}",
+		"aegisonewings_backups_total{result=\"failure\"}",
+		"aegisonewings_sftp_sessions",
+		"aegisonewings_docker_up",
 		"go_goroutines",
 	} {
 		if !strings.Contains(body, want) {
@@ -242,7 +242,7 @@ func TestHealthReady(t *testing.T) {
 	// A data directory that cannot be written to fails readiness.
 	stubHealthDeps(t, nil, nil, true)
 	cfg := config.Get()
-	cfg.System.Data = "/nonexistent/featherwings-health"
+	cfg.System.Data = "/nonexistent/aegisonewings-health"
 	config.Set(cfg)
 	stubHealthDeps(t, nil, nil, true)
 	if w := doRequest(r, "/health/ready", "", ""); w.Code != http.StatusServiceUnavailable {
@@ -283,9 +283,9 @@ func TestPerServerMetrics(t *testing.T) {
 	r.GET("/metrics", getMetrics)
 	body := doRequest(r, "/metrics", "Bearer s3cret", "").Body.String()
 	for _, want := range []string{
-		`featherwings_servers{state="running"} 1`,
-		`featherwings_server_state{server="11111111-2222-3333-4444-555555555555",state="running"} 1`,
-		`featherwings_server_state{server="11111111-2222-3333-4444-555555555555",state="offline"} 0`,
+		`aegisonewings_servers{state="running"} 1`,
+		`aegisonewings_server_state{server="11111111-2222-3333-4444-555555555555",state="running"} 1`,
+		`aegisonewings_server_state{server="11111111-2222-3333-4444-555555555555",state="offline"} 0`,
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("metrics output is missing %s", want)

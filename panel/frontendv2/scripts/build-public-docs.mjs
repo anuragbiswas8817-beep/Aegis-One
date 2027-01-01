@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,7 @@ const __dirname = path.dirname(__filename);
 
 const FRONTEND_DIR = path.join(__dirname, '..');
 const REPO_ROOT = path.join(FRONTEND_DIR, '..');
-const PUBLIC_DOCS_DIR = path.join(FRONTEND_DIR, 'public/icanhasfeatherpanel');
+const PUBLIC_DOCS_DIR = path.join(FRONTEND_DIR, 'public/icanhasaegisone');
 const OUTPUT_DIR = process.env.DOCS_OUTPUT_DIR || path.join(REPO_ROOT, 'docs-site');
 const OPENAPI_SOURCE = process.env.OPENAPI_JSON || path.join(REPO_ROOT, 'backend/openapi.json');
 const BASE_PATH = (process.env.DOCS_BASE_PATH || '').replace(/\/$/, '');
@@ -45,11 +45,11 @@ function ensureOpenApiSpec() {
 
 function rewriteHtmlPaths(html) {
     return html
-        .replaceAll('href="/icanhasfeatherpanel/', `href="${BASE_PATH}/icanhasfeatherpanel/`)
-        .replaceAll("href='/icanhasfeatherpanel/", `href='${BASE_PATH}/icanhasfeatherpanel/`)
-        .replaceAll('src="/icanhasfeatherpanel/', `src="${BASE_PATH}/icanhasfeatherpanel/`)
-        .replaceAll("src='/icanhasfeatherpanel/", `src='${BASE_PATH}/icanhasfeatherpanel/`)
-        .replaceAll('url(/icanhasfeatherpanel/', `url(${BASE_PATH}/icanhasfeatherpanel/`);
+        .replaceAll('href="/icanhasaegisone/', `href="${BASE_PATH}/icanhasaegisone/`)
+        .replaceAll("href='/icanhasaegisone/", `href='${BASE_PATH}/icanhasaegisone/`)
+        .replaceAll('src="/icanhasaegisone/', `src="${BASE_PATH}/icanhasaegisone/`)
+        .replaceAll("src='/icanhasaegisone/", `src='${BASE_PATH}/icanhasaegisone/`)
+        .replaceAll('url(/icanhasaegisone/', `url(${BASE_PATH}/icanhasaegisone/`);
 }
 
 function copyRecursive(source, destination) {
@@ -84,19 +84,19 @@ function countByExt(dir, ext, acc = { count: 0 }) {
 }
 
 function writeRootIndex() {
-    const target = './icanhasfeatherpanel/index.html';
+    const target = './icanhasaegisone/index.html';
     const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>FeatherPanel Developer Docs</title>
+  <title>AegisOne Developer Docs</title>
   <meta http-equiv="refresh" content="0; url=${target}" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="canonical" href="${target}" />
 </head>
 <body>
-  <p>Redirecting to <a href="${target}">FeatherPanel developer documentation</a>…</p>
-  <p>RAG: <a href="./icanhasfeatherpanel/catalog.json">catalog.json</a> · <a href="./icanhasfeatherpanel/llms.txt">llms.txt</a></p>
+  <p>Redirecting to <a href="${target}">AegisOne developer documentation</a>…</p>
+  <p>RAG: <a href="./icanhasaegisone/catalog.json">catalog.json</a> · <a href="./icanhasaegisone/llms.txt">llms.txt</a></p>
 </body>
 </html>
 `;
@@ -111,8 +111,8 @@ function main() {
         );
     }
 
-    // One script builds the entire public/icanhasfeatherpanel tree
-    console.log('Building complete icanhasfeatherpanel docs…');
+    // One script builds the entire public/icanhasaegisone tree
+    console.log('Building complete icanhasaegisone docs…');
     execSync('pnpm export:docs', {
         cwd: FRONTEND_DIR,
         stdio: 'inherit',
@@ -129,13 +129,13 @@ function main() {
     fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
     console.log(`Assembling GitHub Pages site in ${OUTPUT_DIR}…`);
-    copyRecursive(PUBLIC_DOCS_DIR, path.join(OUTPUT_DIR, 'icanhasfeatherpanel'));
+    copyRecursive(PUBLIC_DOCS_DIR, path.join(OUTPUT_DIR, 'icanhasaegisone'));
 
     fs.mkdirSync(path.join(OUTPUT_DIR, 'api'), { recursive: true });
     fs.copyFileSync(OPENAPI_SOURCE, path.join(OUTPUT_DIR, 'api/openapi.json'));
 
-    const docsLlms = path.join(OUTPUT_DIR, 'icanhasfeatherpanel/llms.txt');
-    const docsCatalog = path.join(OUTPUT_DIR, 'icanhasfeatherpanel/catalog.json');
+    const docsLlms = path.join(OUTPUT_DIR, 'icanhasaegisone/llms.txt');
+    const docsCatalog = path.join(OUTPUT_DIR, 'icanhasaegisone/catalog.json');
     if (fs.existsSync(docsLlms)) fs.copyFileSync(docsLlms, path.join(OUTPUT_DIR, 'llms.txt'));
     if (fs.existsSync(docsCatalog)) fs.copyFileSync(docsCatalog, path.join(OUTPUT_DIR, 'catalog.json'));
 
@@ -143,9 +143,9 @@ function main() {
     fs.writeFileSync(path.join(OUTPUT_DIR, '.nojekyll'), '');
 
     console.log('✅ Public docs site ready.');
-    console.log(`   - Entry: ${BASE_PATH || ''}/icanhasfeatherpanel/index.html`);
-    console.log(`   - Markdown: ${countByExt(path.join(OUTPUT_DIR, 'icanhasfeatherpanel'), '.md')}`);
-    console.log(`   - JSON: ${countByExt(path.join(OUTPUT_DIR, 'icanhasfeatherpanel'), '.json')}`);
+    console.log(`   - Entry: ${BASE_PATH || ''}/icanhasaegisone/index.html`);
+    console.log(`   - Markdown: ${countByExt(path.join(OUTPUT_DIR, 'icanhasaegisone'), '.md')}`);
+    console.log(`   - JSON: ${countByExt(path.join(OUTPUT_DIR, 'icanhasaegisone'), '.json')}`);
 }
 
 main();

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -42,7 +42,7 @@ import { getApiErrorMessage } from '@/lib/api-errors';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { isModuleEnabled, type PanelModule } from '@/lib/modules';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { ModuleBadge } from '@/components/ui/module-badge';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
@@ -216,7 +216,7 @@ export default function AnalyticsDashboardPage() {
                     icon={Activity}
                 />
 
-                <div className='fp-surface grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 rounded-lg border p-3 sm:flex sm:items-center'>
+                <div className='aegisone-surface grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 rounded-lg border p-3 sm:flex sm:items-center'>
                     <div className='flex min-w-0 flex-1 items-center gap-2'>
                         <CalendarRange className='text-muted-foreground hidden h-4 w-4 shrink-0 sm:block' />
                         <div
@@ -278,7 +278,7 @@ export default function AnalyticsDashboardPage() {
                 </div>
 
                 {error && !data && (
-                    <div className='fp-surface flex flex-col items-center gap-3 rounded-lg border p-8 text-center'>
+                    <div className='aegisone-surface flex flex-col items-center gap-3 rounded-lg border p-8 text-center'>
                         <p className='text-sm'>{error}</p>
                         <button
                             type='button'
@@ -294,7 +294,7 @@ export default function AnalyticsDashboardPage() {
                 {!data && loading && (
                     <div className='grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4' aria-busy='true'>
                         {Array.from({ length: 8 }).map((_, i) => (
-                            <div key={i} className='fp-surface h-36 animate-pulse rounded-lg border' />
+                            <div key={i} className='aegisone-surface h-36 animate-pulse rounded-lg border' />
                         ))}
                         <span className='sr-only'>{t('admin.analytics.overview.loading')}</span>
                     </div>
@@ -348,9 +348,9 @@ export default function AnalyticsDashboardPage() {
                             <Link
                                 key={r.href}
                                 href={r.href}
-                                className='fp-surface fp-surface-interactive group flex items-center gap-3 rounded-lg border p-3'
+                                className='aegisone-surface aegisone-surface-interactive group flex items-center gap-3 rounded-lg border p-3'
                             >
-                                <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                                <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                                     <r.icon className='h-4 w-4' />
                                 </span>
                                 <span className='min-w-0 flex-1'>

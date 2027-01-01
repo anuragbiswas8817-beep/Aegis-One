@@ -13,20 +13,20 @@
 1. Addon install / update (`CloudPluginsController::runAddonMigrations`)
 2. `php cli migrate` (includes plugin migrations with a namespaced tracking id)
 
-Tracked in `featherpanel_migrations`.
+Tracked in `aegisone_migrations`.
 
 ### Conventions
 
-- Prefer table names `featherpanel_{identifier}_…` or a clear product prefix (`featherpanel_imagehosting_*` in featherimages)
+- Prefer table names `aegisone_{identifier}_…` or a clear product prefix (`aegisone_imagehosting_*` in aegisoneimages)
 - Use InnoDB + `utf8mb4`
 - Prefer idempotent statements: `CREATE TABLE IF NOT EXISTS`, `INSERT IGNORE`
 - Filename with timestamp prefix, e.g. `2025-12-15-01.00-image_hosting.sql`
 - Add FKs carefully; match core user/server id types
 
-### Example (featherimages style)
+### Example (aegisoneimages style)
 
 ```sql
-CREATE TABLE IF NOT EXISTS `featherpanel_imagehosting_uploads` (
+CREATE TABLE IF NOT EXISTS `aegisone_imagehosting_uploads` (
   `id` INT NOT NULL AUTO_INCREMENT,
   -- columns…
   PRIMARY KEY (`id`)
@@ -54,17 +54,17 @@ namespace App\Addons\{identifier}\Chat;
 
 Pattern mirrors core `App\Chat\*` models: static methods, PDO via `App\Chat\Database::getPdoConnection()`, private `$table` string.
 
-### Real example - featherimages `Chat/Upload.php`
+### Real example - aegisoneimages `Chat/Upload.php`
 
 ```php
-namespace App\Addons\featherimages\Chat;
+namespace App\Addons\aegisoneimages\Chat;
 
 use App\App;
 use App\Chat\Database;
 
 class Upload
 {
-    private static string $table = 'featherpanel_imagehosting_uploads';
+    private static string $table = 'aegisone_imagehosting_uploads';
 
     public static function getById(int $id): ?array
     {
@@ -106,6 +106,6 @@ Do **not** put large binaries in git; write into `Storage/` at runtime.
 
 ## Related
 
-- [examples.md](./examples.md) - featherimages, billinglinks  
+- [examples.md](./examples.md) - aegisoneimages, billinglinks  
 - [backend.md](./backend.md) - controllers calling Chat models  
 - [packaging.md](./packaging.md) - Storage preservation on update  

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class AllocationsEvent implements PluginEvent
      */
     public static function onAllocationsRetrieved(): string
     {
-        return 'featherpanel:admin:allocations:retrieved';
+        return 'aegisone:admin:allocations:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class AllocationsEvent implements PluginEvent
      */
     public static function onAllocationRetrieved(): string
     {
-        return 'featherpanel:admin:allocations:allocation:retrieved';
+        return 'aegisone:admin:allocations:allocation:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class AllocationsEvent implements PluginEvent
      */
     public static function onAllocationCreated(): string
     {
-        return 'featherpanel:admin:allocations:allocation:created';
+        return 'aegisone:admin:allocations:allocation:created';
     }
 
     /**
@@ -51,7 +51,7 @@ class AllocationsEvent implements PluginEvent
      */
     public static function onAllocationUpdated(): string
     {
-        return 'featherpanel:admin:allocations:allocation:updated';
+        return 'aegisone:admin:allocations:allocation:updated';
     }
 
     /**
@@ -59,7 +59,7 @@ class AllocationsEvent implements PluginEvent
      */
     public static function onAllocationDeleted(): string
     {
-        return 'featherpanel:admin:allocations:allocation:deleted';
+        return 'aegisone:admin:allocations:allocation:deleted';
     }
 
     // Allocations Error Events
@@ -68,7 +68,7 @@ class AllocationsEvent implements PluginEvent
      */
     public static function onAllocationsError(): string
     {
-        return 'featherpanel:admin:allocations:error';
+        return 'aegisone:admin:allocations:error';
     }
 
     /**
@@ -76,6 +76,6 @@ class AllocationsEvent implements PluginEvent
      */
     public static function onAllocationNotFound(): string
     {
-        return 'featherpanel:admin:allocations:allocation:not:found';
+        return 'aegisone:admin:allocations:allocation:not:found';
     }
 }

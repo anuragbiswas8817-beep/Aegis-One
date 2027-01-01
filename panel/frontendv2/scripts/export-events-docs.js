@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -32,7 +32,7 @@ const __dirname = path.dirname(__filename);
 
 const EVENTS_DIR = path.join(__dirname, '../../backend/app/Plugins/Events/Events');
 const CONTROLLERS_DIR = path.join(__dirname, '../../backend/app/Controllers');
-const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasfeatherpanel');
+const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasaegisone');
 const EVENTS_DOCS_DIR = path.join(PUBLIC_DOCS_DIR, 'events');
 const APP_DIR = path.join(__dirname, '../../backend/app');
 const EMIT_SCAN_DIRS = [
@@ -208,13 +208,13 @@ function generateMainPage(categories, grouped, totalEvents, emittedCount, define
             const list = grouped[category] || [];
             const emitted = list.filter((e) => e.emitted).length;
             const definedOnly = list.length - emitted;
-            return `<li class="fp-item" data-fp-search-item data-fp-search-text="${escapeHtml(category)}">
+            return `<li class="aegisone-item" data-aegisone-search-item data-aegisone-search-text="${escapeHtml(category)}">
   <a href="${DOCS_BASE}/events/${sanitized}.html"><h2>${escapeHtml(category)}</h2></a>
-  <div class="fp-meta">
-    <span class="fp-badge ok">${emitted} emitted</span>
-    ${definedOnly > 0 ? `<span class="fp-badge warn">${definedOnly} defined only</span>` : ''}
+  <div class="aegisone-meta">
+    <span class="aegisone-badge ok">${emitted} emitted</span>
+    ${definedOnly > 0 ? `<span class="aegisone-badge warn">${definedOnly} defined only</span>` : ''}
   </div>
-  <div class="fp-formats">
+  <div class="aegisone-formats">
     <a href="${DOCS_BASE}/events/${sanitized}.md">Markdown</a>
     <a href="${DOCS_BASE}/events/${sanitized}.json">JSON</a>
   </div>
@@ -225,7 +225,7 @@ function generateMainPage(categories, grouped, totalEvents, emittedCount, define
     const body = `${hero({
         title: 'Plugin Events &amp; Hooks',
         subtitle:
-            'Event catalog for FeatherPanel plugins. Emitted events have at least one runtime emit site; defined-only events exist in the catalog but are not currently fired.',
+            'Event catalog for AegisOne plugins. Emitted events have at least one runtime emit site; defined-only events exist in the catalog but are not currently fired.',
         badges: [
             `${categories.length} categories`,
             `${totalEvents} events`,
@@ -239,17 +239,17 @@ function generateMainPage(categories, grouped, totalEvents, emittedCount, define
             { href: `${DOCS_BASE}/view.html?doc=events/index.md`, label: 'View Markdown' },
         ],
     })}
-<section class="fp-section">
+<section class="aegisone-section">
   <h2>Categories</h2>
-  <input class="fp-search" type="search" placeholder="Filter event categories…" data-fp-search />
-  <p class="fp-muted fp-hidden" data-fp-search-empty>No categories match.</p>
-  <ul class="fp-list">${items}</ul>
+  <input class="aegisone-search" type="search" placeholder="Filter event categories…" data-aegisone-search />
+  <p class="aegisone-muted aegisone-hidden" data-aegisone-search-empty>No categories match.</p>
+  <ul class="aegisone-list">${items}</ul>
 </section>
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>Registering listeners</h2>
   <pre><code>public static function processEvents(PluginEvents $event): void
 {
-    $event->on('featherpanel:user:created', function ($user) {
+    $event->on('aegisone:user:created', function ($user) {
         // Handle user creation
     });
 }</code></pre>
@@ -270,24 +270,24 @@ function generateCategoryPage(category, events) {
             const dataKeys = event.actualData?.length ? event.actualData.join(', ') : 'N/A';
             const sourceFiles = event.sourceFiles?.length
                 ? event.sourceFiles.map((f) => `<li><code>${escapeHtml(f)}</code></li>`).join('\n')
-                : '<li class="fp-muted">No known emission locations.</li>';
+                : '<li class="aegisone-muted">No known emission locations.</li>';
             const status = event.emitted
-                ? '<span class="fp-badge ok">Emitted</span>'
-                : '<span class="fp-badge warn">Defined only</span>';
-            return `<article class="fp-item" data-fp-search-item data-fp-search-text="${escapeHtml(
+                ? '<span class="aegisone-badge ok">Emitted</span>'
+                : '<span class="aegisone-badge warn">Defined only</span>';
+            return `<article class="aegisone-item" data-aegisone-search-item data-aegisone-search-text="${escapeHtml(
                 `${event.name} ${event.method} ${dataKeys}`,
             )}">
   <h2><code>${escapeHtml(event.name)}</code> ${status}</h2>
-  <p class="fp-muted"><strong>Method:</strong> <code>${escapeHtml(event.method)}</code></p>
-  <p class="fp-muted"><strong>Callback:</strong> ${escapeHtml(event.callback)}</p>
-  <p class="fp-muted"><strong>Data keys:</strong> ${escapeHtml(dataKeys)}</p>
+  <p class="aegisone-muted"><strong>Method:</strong> <code>${escapeHtml(event.method)}</code></p>
+  <p class="aegisone-muted"><strong>Callback:</strong> ${escapeHtml(event.callback)}</p>
+  <p class="aegisone-muted"><strong>Data keys:</strong> ${escapeHtml(dataKeys)}</p>
   <h3>Emitted from</h3>
   <ul>${sourceFiles}</ul>
 </article>`;
         })
         .join('\n');
 
-    const body = `<a class="fp-back" href="${DOCS_BASE}/events/">&larr; All event categories</a>
+    const body = `<a class="aegisone-back" href="${DOCS_BASE}/events/">&larr; All event categories</a>
 ${hero({
         title: escapeHtml(category),
         subtitle: `${events.length} events · ${events.filter((e) => e.emitted).length} emitted · ${events.filter((e) => !e.emitted).length} defined only`,
@@ -296,9 +296,9 @@ ${hero({
             { href: `${DOCS_BASE}/events/${sanitized}.json`, label: 'JSON' },
         ],
     })}
-<input class="fp-search" type="search" placeholder="Filter events…" data-fp-search />
-<p class="fp-muted fp-hidden" data-fp-search-empty>No events match.</p>
-<div class="fp-list">${items}</div>`;
+<input class="aegisone-search" type="search" placeholder="Filter events…" data-aegisone-search />
+<p class="aegisone-muted aegisone-hidden" data-aegisone-search-empty>No events match.</p>
+<div class="aegisone-list">${items}</div>`;
 
     return renderDocsPage({
         title: `Events: ${category}`,
@@ -347,7 +347,7 @@ function indexMarkdown(categories, grouped, events, emittedCount, definedOnlyCou
         })
         .join('\n');
 
-    return `# FeatherPanel Plugin Events
+    return `# AegisOne Plugin Events
 
 Total: **${events.length}** events (**${emittedCount}** emitted, **${definedOnlyCount}** defined only).
 
@@ -373,7 +373,7 @@ writeText(
     generateMainPage(categories, grouped, events.length, emittedCount, definedOnlyCount),
 );
 writeJson(path.join(EVENTS_DOCS_DIR, 'index.json'), {
-    type: 'featherpanel.events.index',
+    type: 'aegisone.events.index',
     total: events.length,
     emitted: emittedCount,
     defined_only: definedOnlyCount,
@@ -392,7 +392,7 @@ writeJson(path.join(EVENTS_DOCS_DIR, 'index.json'), {
     }),
 });
 writeJson(path.join(EVENTS_DOCS_DIR, 'all.json'), {
-    type: 'featherpanel.events.all',
+    type: 'aegisone.events.all',
     total: events.length,
     emitted: emittedCount,
     defined_only: definedOnlyCount,
@@ -408,7 +408,7 @@ categories.forEach((category) => {
     const list = grouped[category];
     writeText(path.join(EVENTS_DOCS_DIR, `${sanitized}.html`), generateCategoryPage(category, list));
     writeJson(path.join(EVENTS_DOCS_DIR, `${sanitized}.json`), {
-        type: 'featherpanel.events.category',
+        type: 'aegisone.events.category',
         category,
         slug: sanitized,
         total: list.length,

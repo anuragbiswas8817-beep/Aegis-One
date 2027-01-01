@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -145,7 +145,7 @@ class ExternalNotifier
                 return;
             }
             $config = App::getInstance(true)->getConfig();
-            $appName = (string) $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
+            $appName = (string) $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
             $url = rtrim((string) $config->getSetting(ConfigInterface::APP_URL, ''), '/') . $link;
             $title = self::TITLES[$kind] ?? 'Server event';
             $lines = self::describe($kind, $data);

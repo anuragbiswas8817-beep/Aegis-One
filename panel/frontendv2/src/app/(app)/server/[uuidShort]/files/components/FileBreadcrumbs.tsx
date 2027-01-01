@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -13,11 +13,11 @@ by the Free Software Foundation, either version 3 of the License, or
 See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Check, ChevronRight, Copy, Folder, Home, ListFilter, Pin, PinOff, Search, X } from 'lucide-react';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { toast } from 'sonner';
-import { Input } from '@/components/featherui/Input';
+import { Input } from '@/components/aegisoneui/Input';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
@@ -40,7 +40,7 @@ interface FileBreadcrumbsProps {
     trailing?: React.ReactNode;
 }
 
-const DRAG_MIME = 'application/x-featherpanel-files';
+const DRAG_MIME = 'application/x-aegisone-files';
 
 interface CrumbButtonProps {
     path: string;
@@ -142,7 +142,7 @@ function SiblingFolders({
             <MenuItems
                 transition
                 anchor='bottom start'
-                className='fp-menu-surface fp-menu-anim z-50 mt-1 max-h-72 w-56 overflow-y-auto rounded-lg border p-1 shadow-sm focus:outline-none'
+                className='aegisone-menu-surface aegisone-menu-anim z-50 mt-1 max-h-72 w-56 overflow-y-auto rounded-lg border p-1 shadow-sm focus:outline-none'
             >
                 {folders === null ? (
                     <div className='text-muted-foreground px-3 py-2 text-xs'>{t('common.loading')}</div>

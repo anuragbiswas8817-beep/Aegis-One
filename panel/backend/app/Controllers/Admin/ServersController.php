@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -62,7 +62,7 @@ use Symfony\Component\HttpFoundation\Request;
 use App\Services\Notifications\WarningService;
 use Symfony\Component\HttpFoundation\Response;
 use App\Services\Placement\NodePlacementService;
-use App\Services\FeatherNest\FeatherNestInstances;
+use App\Services\AegisOneNest\AegisOneNestInstances;
 use App\Services\Subdomain\SubdomainCleanupService;
 
 #[OA\Schema(
@@ -1508,19 +1508,19 @@ class ServersController
 
         try {
             $allocation = Allocation::getAllocationById($data['allocation_id']);
-            $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems');
+            $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
             $createdServer = Server::getServerById((int) $serverId);
             $uuidShort = is_array($createdServer) ? (string) ($createdServer['uuidShort'] ?? '') : '';
             if ($user !== null) {
                 ServerCreated::send([
                     'email' => $user['email'],
-                    'subject' => 'New server created on ' . $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
+                    'subject' => 'New server created on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
                     'app_url' => $appUrl,
                     'first_name' => $user['first_name'],
                     'last_name' => $user['last_name'],
                     'username' => $user['username'],
-                    'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+                    'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
                     'uuid' => $user['uuid'],
                     'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
                     'server_name' => $data['name'],
@@ -2635,13 +2635,13 @@ class ServersController
             if ($user !== null) {
                 ServerDeleted::send([
                     'email' => $user['email'],
-                    'subject' => 'Server deleted on ' . $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems'),
+                    'subject' => 'Server deleted on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
                     'first_name' => $user['first_name'],
                     'last_name' => $user['last_name'],
                     'username' => $user['username'],
-                    'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+                    'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
                     'uuid' => $user['uuid'],
                     'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
                     'server_name' => $server['name'],
@@ -2766,13 +2766,13 @@ class ServersController
             if ($user !== null) {
                 ServerDeleted::send([
                     'email' => $user['email'],
-                    'subject' => 'Server deleted on ' . $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems'),
+                    'subject' => 'Server deleted on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
                     'first_name' => $user['first_name'],
                     'last_name' => $user['last_name'],
                     'username' => $user['username'],
-                    'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+                    'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
                     'uuid' => $user['uuid'],
                     'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
                     'server_name' => $server['name'],
@@ -3165,17 +3165,17 @@ class ServersController
         ]);
 
         try {
-            $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems');
+            $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
             if ($user !== null) {
                 ServerBanned::send([
                     'email' => $user['email'],
-                    'subject' => 'Server suspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
+                    'subject' => 'Server suspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
                     'app_url' => $appUrl,
                     'first_name' => $user['first_name'],
                     'last_name' => $user['last_name'],
                     'username' => $user['username'],
-                    'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+                    'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
                     'uuid' => $user['uuid'],
                     'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
                     'server_name' => $server['name'],
@@ -3381,18 +3381,18 @@ class ServersController
         ]);
 
         try {
-            $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems');
+            $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
             $restoredAt = date('Y-m-d H:i');
             if ($user !== null) {
                 ServerUnbanned::send([
                     'email' => $user['email'],
-                    'subject' => 'Server unsuspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
+                    'subject' => 'Server unsuspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
                     'app_url' => $appUrl,
                     'first_name' => $user['first_name'],
                     'last_name' => $user['last_name'],
                     'username' => $user['username'],
-                    'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+                    'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
                     'uuid' => $user['uuid'],
                     'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
                     'server_name' => $server['name'],
@@ -3704,7 +3704,7 @@ class ServersController
     }
 
     /**
-     * Force Docker runtime reconciliation via Wings (FeatherPanel#199).
+     * Force Docker runtime reconciliation via Wings (AegisOne#199).
      */
     #[OA\Post(
         path: '/api/admin/servers/{id}/reconcile',
@@ -4079,10 +4079,10 @@ class ServersController
 
             App::getInstance(true)->getLogger()->info('Cleaning up ' . count($databases) . ' databases for server ID: ' . $serverId);
 
-            // FeatherNest instances are removed on their node (with a sweep per node).
+            // AegisOneNest instances are removed on their node (with a sweep per node).
             $server = Server::getServerById($serverId);
             if ($server) {
-                FeatherNestInstances::cleanupServer($server);
+                AegisOneNestInstances::cleanupServer($server);
             }
 
             foreach ($databases as $database) {
@@ -4095,7 +4095,7 @@ class ServersController
                     }
 
                     // Delete database and user from the database host
-                    if (!FeatherNestInstances::isNestRow($database)) {
+                    if (!AegisOneNestInstances::isNestRow($database)) {
                         $this->deleteDatabaseFromHost($databaseHost, $database['database'], $database['username']);
                     }
 

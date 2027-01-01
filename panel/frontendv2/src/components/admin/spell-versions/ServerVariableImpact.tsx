@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -53,7 +53,7 @@ export function ServerVariableImpact({ plan, removedMode, onRemovedModeChange }:
             </div>
 
             {plan.invalid_count > 0 && (
-                <div className='text-foreground fp-surface-inset flex gap-2 rounded-md border p-3 text-sm [&_svg]:text-amber-500'>
+                <div className='text-foreground aegisone-surface-inset flex gap-2 rounded-md border p-3 text-sm [&_svg]:text-amber-500'>
                     <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0' />
                     <div>
                         <p className='font-medium'>

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState, lazy, Suspense } from 'react';
 import { useParams } from 'next/navigation';
@@ -23,9 +23,9 @@ import axios from 'axios';
 import { Activity, AlertTriangle, BarChart3, Globe, RefreshCw, TrendingUp } from 'lucide-react';
 import { WebSpacePageHeader as PageHeader } from '@/components/webspace/WebSpacePageHeader';
 import { HeadlessSelect } from '@/components/ui/headless-select';
-import { Button } from '@/components/featherui/Button';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { Button } from '@/components/aegisoneui/Button';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import { Progress } from '@/components/ui/progress';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { WebSpacePageWidgets } from '@/components/webspace/WebSpacePageWidgets';
@@ -121,7 +121,7 @@ function StatCard({
     className?: string;
 }) {
     return (
-        <div className={cn('fp-surface rounded-lg border p-5', className)}>
+        <div className={cn('aegisone-surface rounded-lg border p-5', className)}>
             <p className='text-2xl font-semibold tracking-tight tabular-nums'>{value}</p>
             <p className='text-muted-foreground mt-1 text-sm'>{label}</p>
             {hint ? <p className='text-muted-foreground/80 mt-2 text-xs'>{hint}</p> : null}
@@ -338,7 +338,7 @@ export default function WebSpaceAnalyticsPage() {
                 ) : (
                     <>
                         {trafficError && hasTraffic ? (
-                            <div className='text-foreground fp-surface-inset flex items-start gap-3 rounded-lg border px-4 py-3 text-sm [&_svg]:text-amber-500'>
+                            <div className='text-foreground aegisone-surface-inset flex items-start gap-3 rounded-lg border px-4 py-3 text-sm [&_svg]:text-amber-500'>
                                 <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0' />
                                 <div>
                                     <p className='font-medium'>{t('webSpaces.analytics.trafficUnavailable')}</p>
@@ -393,7 +393,7 @@ export default function WebSpaceAnalyticsPage() {
                                     </div>
 
                                     {bandwidthPct != null ? (
-                                        <div className='fp-surface rounded-lg border p-5'>
+                                        <div className='aegisone-surface rounded-lg border p-5'>
                                             <div className='mb-2 flex items-center justify-between text-sm'>
                                                 <span className='font-medium'>
                                                     {t('webSpaces.analytics.bandwidthQuota')}
@@ -412,7 +412,7 @@ export default function WebSpaceAnalyticsPage() {
                                         </div>
                                     ) : null}
 
-                                    <div className='fp-surface rounded-lg border p-5'>
+                                    <div className='aegisone-surface rounded-lg border p-5'>
                                         <h3 className='mb-4 text-sm font-medium'>
                                             {t('webSpaces.analytics.httpByDay')}
                                         </h3>
@@ -420,7 +420,7 @@ export default function WebSpaceAnalyticsPage() {
                                     </div>
 
                                     <div className='grid gap-4 lg:grid-cols-2'>
-                                        <div className='fp-surface rounded-lg border p-5'>
+                                        <div className='aegisone-surface rounded-lg border p-5'>
                                             <h3 className='mb-4 text-sm font-medium'>
                                                 {t('webSpaces.analytics.statusGroups')}
                                             </h3>
@@ -449,7 +449,7 @@ export default function WebSpaceAnalyticsPage() {
                                             </ul>
                                         </div>
 
-                                        <div className='fp-surface rounded-lg border p-5'>
+                                        <div className='aegisone-surface rounded-lg border p-5'>
                                             <h3 className='mb-4 text-sm font-medium'>
                                                 {t('webSpaces.analytics.statusCodes')}
                                             </h3>
@@ -481,7 +481,7 @@ export default function WebSpaceAnalyticsPage() {
                                     </div>
 
                                     {domainRows.length > 1 ? (
-                                        <div className='fp-surface rounded-lg border p-5'>
+                                        <div className='aegisone-surface rounded-lg border p-5'>
                                             <h3 className='mb-4 text-sm font-medium'>
                                                 {t('webSpaces.analytics.byDomain')}
                                             </h3>
@@ -537,7 +537,7 @@ export default function WebSpaceAnalyticsPage() {
                                         value={(summary?.total ?? 0).toLocaleString()}
                                         hint={t('webSpaces.analytics.periodHint', { days: String(dayCount) })}
                                     />
-                                    <div className='fp-surface rounded-lg border p-5 lg:col-span-2'>
+                                    <div className='aegisone-surface rounded-lg border p-5 lg:col-span-2'>
                                         <div className='mb-4 flex items-center gap-2'>
                                             <TrendingUp className='text-muted-foreground h-4 w-4' />
                                             <h3 className='text-sm font-medium'>{t('webSpaces.analytics.byDay')}</h3>
@@ -549,7 +549,7 @@ export default function WebSpaceAnalyticsPage() {
                                             barClassName='bg-violet-500/80 group-hover:bg-violet-500'
                                         />
                                     </div>
-                                    <div className='fp-surface rounded-lg border p-5 lg:col-span-3'>
+                                    <div className='aegisone-surface rounded-lg border p-5 lg:col-span-3'>
                                         <h3 className='mb-4 text-sm font-medium'>
                                             {t('webSpaces.analytics.topEvents')}
                                         </h3>

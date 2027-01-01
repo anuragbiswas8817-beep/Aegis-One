@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -165,7 +165,7 @@ final class SpellGitSync
         $credentials = SpellGitRepository::credentials($repo);
         $secrets = array_values(array_filter([$credentials['secret'], $credentials['username']], static fn ($v) => is_string($v) && strlen($v) >= 3));
 
-        $lock = PlacementLock::acquire(Database::getPdoConnection(), 'fp_spell_git_sync_' . $id, 0);
+        $lock = PlacementLock::acquire(Database::getPdoConnection(), 'aegisone_spell_git_sync_' . $id, 0);
         if ($lock === null) {
             return ['status' => SpellGitRepository::STATUS_ERROR, 'commit_sha' => null, 'entries' => 0, 'skipped' => 0, 'error' => 'A sync of this repository is already running.'];
         }
@@ -213,7 +213,7 @@ final class SpellGitSync
             throw new SpellGitSyncException('Enter a valid branch name.', 'SPELL_GIT_INVALID_BRANCH');
         }
 
-        $helper = $work . '/.fp-helper';
+        $helper = $work . '/.aegisone-helper';
         $checkout = $work . '/checkout';
         if (!@mkdir($helper, 0700, true) && !is_dir($helper)) {
             throw new SpellGitSyncException('Could not create the working directory.', 'SPELL_GIT_STORAGE');
@@ -246,8 +246,8 @@ final class SpellGitSync
             file_put_contents($askpass, self::askpassScript());
             chmod($askpass, 0700);
             $env['GIT_ASKPASS'] = $askpass;
-            $env['FP_GIT_ASKPASS_USERNAME'] = $username !== '' ? $username : 'x-access-token';
-            $env['FP_GIT_ASKPASS_SECRET'] = $secret;
+            $env['AEGISONE_GIT_ASKPASS_USERNAME'] = $username !== '' ? $username : 'x-access-token';
+            $env['AEGISONE_GIT_ASKPASS_SECRET'] = $secret;
         }
 
         $sshOptions = ['-F', '/dev/null', '-o', 'BatchMode=yes', '-o', 'GlobalKnownHostsFile=/dev/null', '-o', 'ConnectTimeout=20'];
@@ -318,7 +318,7 @@ final class SpellGitSync
             }
             sort($items);
             foreach ($items as $item) {
-                if ($item === '.' || $item === '..' || $item === '.git' || $item === '.fp-helper') {
+                if ($item === '.' || $item === '..' || $item === '.git' || $item === '.aegisone-helper') {
                     continue;
                 }
                 $path = $dir . '/' . $item;
@@ -376,14 +376,14 @@ final class SpellGitSync
         $hasRuntime = (is_string($data['startup'] ?? null) && trim($data['startup']) !== '')
             || (is_array($data['docker_images'] ?? null) && $data['docker_images'] !== [])
             || is_array($data['scripts']['installation'] ?? null);
-        if ($parsed['format'] === 'featherpanel' && !isset($data['_featherpanel'])) {
+        if ($parsed['format'] === 'aegisone' && !isset($data['_aegisone'])) {
             if (!(is_string($data['startup'] ?? null) && is_array($data['docker_images'] ?? null))) {
                 return null;
             }
         } elseif (!$hasRuntime) {
             return null;
         }
-        $uuid = $data['_featherpanel']['spell_metadata']['uuid'] ?? $data['uuid'] ?? null;
+        $uuid = $data['_aegisone']['spell_metadata']['uuid'] ?? $data['uuid'] ?? null;
 
         return [
             'path' => $path,
@@ -467,7 +467,7 @@ final class SpellGitSync
         if (is_string($uuid) && $uuid !== '' && ($spell = Spell::getSpellByUuid($uuid))) {
             return ['spell' => $spell, 'via' => 'uuid'];
         }
-        $stmt = Database::getPdoConnection()->prepare('SELECT * FROM featherpanel_spells WHERE name = :name AND author <=> :author ORDER BY id ASC LIMIT 1');
+        $stmt = Database::getPdoConnection()->prepare('SELECT * FROM aegisone_spells WHERE name = :name AND author <=> :author ORDER BY id ASC LIMIT 1');
         $stmt->execute(['name' => (string) $entry['name'], 'author' => $entry['author'] ?? null]);
         $spell = $stmt->fetch(\PDO::FETCH_ASSOC);
 
@@ -502,8 +502,8 @@ final class SpellGitSync
         return <<<'SH'
             #!/bin/sh
             case "$1" in
-              *[Uu]sername*) printf '%s\n' "$FP_GIT_ASKPASS_USERNAME" ;;
-              *) printf '%s\n' "$FP_GIT_ASKPASS_SECRET" ;;
+              *[Uu]sername*) printf '%s\n' "$AEGISONE_GIT_ASKPASS_USERNAME" ;;
+              *) printf '%s\n' "$AEGISONE_GIT_ASKPASS_SECRET" ;;
             esac
 
             SH;

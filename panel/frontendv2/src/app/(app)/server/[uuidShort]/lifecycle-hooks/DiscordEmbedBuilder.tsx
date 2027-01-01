@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,10 +20,10 @@ import { Plus, Trash2, GripVertical, LayoutTemplate } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Label } from '@/components/ui/label';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import {
     createEmptyDiscordEmbed,
     createEmptyDiscordField,
@@ -343,7 +343,7 @@ export function DiscordEmbedBuilder({
                                             </label>
                                         </div>
 
-                                        <details className='fp-surface-inset rounded-lg border px-3 py-2'>
+                                        <details className='aegisone-surface-inset rounded-lg border px-3 py-2'>
                                             <summary className='cursor-pointer py-2 text-sm font-semibold'>
                                                 {t('lifecycleHooks.discord.mediaAndFooter')}
                                             </summary>
@@ -453,7 +453,7 @@ export function DiscordEmbedBuilder({
                                                     {embed.fields.map((field, fi) => (
                                                         <div
                                                             key={fi}
-                                                            className='fp-surface-inset space-y-2 rounded-lg border p-3'
+                                                            className='aegisone-surface-inset space-y-2 rounded-lg border p-3'
                                                         >
                                                             <div className='flex gap-2'>
                                                                 <Input

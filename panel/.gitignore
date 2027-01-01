@@ -3,7 +3,7 @@ dockerfiles/mariadb/data
 ./package.json
 ./yarn.lock
 /frontend/.vite
-*.fpa
+*.aegisone
 *.backup.*
 installer.log
 devlogs.log
@@ -15,7 +15,7 @@ backend/public/addons/*
 backend/public/components/*
 backend/public/pma/
 install.log
-featherwings/
+aegisonewings/
 count-results/
 tis/
 pelican/
@@ -57,8 +57,8 @@ backend/tests/*
 !backend/tests/Vm/*.php
 !backend/tests/Teams/
 !backend/tests/Teams/*.php
-!backend/tests/FeatherProxy/
-!backend/tests/FeatherProxy/*.php
+!backend/tests/AegisOneProxy/
+!backend/tests/AegisOneProxy/*.php
 !backend/tests/fixtures/
 !backend/tests/fixtures/**
 runner/async-runner.out
@@ -74,13 +74,13 @@ wings/
 docs-site/
 backend/openapi.json
 Untitled
-.featherpanel.conf
+.aegisone.conf
 # Never commit real environment files again. The demo .env is tracked on
 # purpose for the dev stack; everything else belongs in .env.example files.
 .env
 .env.*
 !.env.example
-FeatherTail/
+AegisOneTail/
 cli/bin/
 cli/obj/
 cli/publish/

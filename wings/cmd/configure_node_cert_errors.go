@@ -119,7 +119,7 @@ func formatCertbotFailureMessage(output string, runErr error) (summary, hint str
 	case strings.Contains(lower, "could not bind tcp port 80"):
 		return "Port 80 is already in use on this machine.", "Stop the service using port 80 or choose “Stop web servers and retry”."
 	case strings.Contains(lower, "no such plugin"), strings.Contains(lower, "the requested nginx plugin"):
-		return "The Certbot nginx plugin is not installed.", "FeatherWings will install python3-certbot-nginx on the next attempt."
+		return "The Certbot nginx plugin is not installed.", "AegisOneWings will install python3-certbot-nginx on the next attempt."
 	case strings.Contains(lower, "dns problem"):
 		return "Let's Encrypt could not verify this domain via DNS.", adviceForCertbotDetail("dns problem")
 	case strings.Contains(lower, "too many certificates"):
@@ -161,7 +161,7 @@ func formatCertbotFailureMessage(output string, runErr error) (summary, hint str
 	case strings.Contains(lower, "could not bind tcp port 80"):
 		return "Port 80 is already in use on this machine.", "Stop the service using port 80 or choose “Stop web servers and retry”."
 	case strings.Contains(lower, "no such plugin"), strings.Contains(lower, "the requested nginx plugin"):
-		return "The Certbot nginx plugin is not installed.", "FeatherWings will install python3-certbot-nginx on the next attempt."
+		return "The Certbot nginx plugin is not installed.", "AegisOneWings will install python3-certbot-nginx on the next attempt."
 	case strings.Contains(lower, "dns problem"):
 		return "Let's Encrypt could not verify this domain via DNS.", adviceForCertbotDetail("dns problem")
 	case strings.Contains(lower, "too many certificates"):

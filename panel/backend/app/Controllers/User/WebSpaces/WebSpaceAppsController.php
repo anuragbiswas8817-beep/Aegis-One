@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ use App\Config\ConfigInterface;
 use App\Helpers\WebSpaceLimits;
 use App\Helpers\WebSpaceGateway;
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\WebSpaceAppsCatalog;
 use App\Helpers\WebSpacePluginEvents;
 use App\Helpers\WebSpaceActivityLogger;
@@ -642,7 +642,7 @@ class WebSpaceAppsController
 
         $webNode = WebNode::getWebNodeById((int) $space['web_node_id']);
         if ($webNode) {
-            FeatherQuilldClient::syncWebSpaceSchedules($webNode, (string) $space['uuid']);
+            AegisOneQuilldClient::syncWebSpaceSchedules($webNode, (string) $space['uuid']);
         }
 
         $user = $request->attributes->get('user');

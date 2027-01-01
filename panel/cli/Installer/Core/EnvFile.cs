@@ -1,7 +1,7 @@
-namespace FeatherCli.Installer.Core;
+namespace AegisOneCli.Installer.Core;
 
 /// <summary>
-/// KEY="value" files such as /var/www/featherpanel/.env. Updates keys in place and keeps everything else,
+/// KEY="value" files such as /var/www/aegisone/.env. Updates keys in place and keeps everything else,
 /// so writing Cloudflare settings never wipes DOCKER_UPDATER_TOKEN (install.bash overwrote the whole file).
 /// </summary>
 public static class EnvFile

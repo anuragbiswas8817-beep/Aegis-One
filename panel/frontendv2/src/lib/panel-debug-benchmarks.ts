@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -98,7 +98,7 @@ export async function runPanelBenchmarkSuite(snapshot: Record<string, unknown>):
 
     // localStorage write/read
     {
-        const key = 'featherpanel:debug:bench';
+        const key = 'aegisone:debug:bench';
         const started = performance.now();
         const blob = 'x'.repeat(64 * 1024);
         try {

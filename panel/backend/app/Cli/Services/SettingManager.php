@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -112,7 +112,7 @@ class SettingManager
         }
         try {
             // The async runner keeps its own copy of the settings.
-            $app->getRedisConnection()?->publish('featherpanel:settings:reload', (string) json_encode(['reason' => 'settings_updated']));
+            $app->getRedisConnection()?->publish('aegisone:settings:reload', (string) json_encode(['reason' => 'settings_updated']));
         } catch (\Throwable $e) {
             $app->getLogger()->error('CLI: settings reload notice was not sent: ' . $e->getMessage());
         }

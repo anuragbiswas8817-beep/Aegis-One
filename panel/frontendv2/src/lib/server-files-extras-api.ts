@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -126,7 +126,7 @@ export interface FileOperationProgress {
 
 /**
  * Read the progress payload of an "operation progress" websocket event.
- * FeatherWings sends bytes_processed / bytes_total; Calagopus sends progress / total.
+ * AegisOneWings sends bytes_processed / bytes_total; Calagopus sends progress / total.
  */
 export function parseFileOperationProgress(raw: unknown): FileOperationProgress | null {
     let value: unknown = raw;

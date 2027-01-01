@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class PermissionsEvent implements PluginEvent
      */
     public static function onPermissionsRetrieved(): string
     {
-        return 'featherpanel:admin:permissions:retrieved';
+        return 'aegisone:admin:permissions:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class PermissionsEvent implements PluginEvent
      */
     public static function onPermissionRetrieved(): string
     {
-        return 'featherpanel:admin:permissions:permission:retrieved';
+        return 'aegisone:admin:permissions:permission:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class PermissionsEvent implements PluginEvent
      */
     public static function onPermissionCreated(): string
     {
-        return 'featherpanel:admin:permissions:permission:created';
+        return 'aegisone:admin:permissions:permission:created';
     }
 
     /**
@@ -51,7 +51,7 @@ class PermissionsEvent implements PluginEvent
      */
     public static function onPermissionUpdated(): string
     {
-        return 'featherpanel:admin:permissions:permission:updated';
+        return 'aegisone:admin:permissions:permission:updated';
     }
 
     /**
@@ -59,7 +59,7 @@ class PermissionsEvent implements PluginEvent
      */
     public static function onPermissionDeleted(): string
     {
-        return 'featherpanel:admin:permissions:permission:deleted';
+        return 'aegisone:admin:permissions:permission:deleted';
     }
 
     // Permissions Error Events
@@ -68,7 +68,7 @@ class PermissionsEvent implements PluginEvent
      */
     public static function onPermissionsError(): string
     {
-        return 'featherpanel:admin:permissions:error';
+        return 'aegisone:admin:permissions:error';
     }
 
     /**
@@ -76,6 +76,6 @@ class PermissionsEvent implements PluginEvent
      */
     public static function onPermissionNotFound(): string
     {
-        return 'featherpanel:admin:permissions:permission:not:found';
+        return 'aegisone:admin:permissions:permission:not:found';
     }
 }

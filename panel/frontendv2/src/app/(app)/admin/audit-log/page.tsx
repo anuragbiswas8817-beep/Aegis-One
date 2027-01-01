@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,13 +23,13 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
 import { formatDateInTz } from '@/lib/dateUtils';
 import { formatActivityContext } from '@/lib/activity-labels';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { DataTable } from '@/components/featherui/DataTable';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListPagination } from '@/components/featherui/ListPagination';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { DataTable } from '@/components/aegisoneui/DataTable';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Select } from '@/components/ui/select-native';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Sensitive } from '@/components/common/Sensitive';
@@ -50,7 +50,7 @@ interface AuditEntry {
     avatar: string | null;
 }
 
-const FILTERS_KEY = 'featherpanel_admin_audit_log_filters_v1';
+const FILTERS_KEY = 'aegisone_admin_audit_log_filters_v1';
 const FILTER_DEFAULTS = { search: '', user: '', action: '', target: '', from: '', to: '', page: 1 };
 const PAGE_SIZE = 25;
 
@@ -160,7 +160,7 @@ export default function AuditLogPage() {
                 }
             />
 
-            <div className='fp-surface grid gap-3 rounded-lg border p-4 sm:grid-cols-2 lg:grid-cols-6'>
+            <div className='aegisone-surface grid gap-3 rounded-lg border p-4 sm:grid-cols-2 lg:grid-cols-6'>
                 <div className='group relative sm:col-span-2 lg:col-span-3'>
                     <Search className='text-muted-foreground group-focus-within:text-primary absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2' />
                     <Input
@@ -355,12 +355,12 @@ export default function AuditLogPage() {
                                     [t('admin.audit_log.ip'), <Sensitive key='i'>{selected.ip_address}</Sensitive>],
                                     [t('admin.audit_log.event_id'), `#${selected.id}`],
                                 ].map(([label, value]) => (
-                                    <div key={String(label)} className='fp-surface-inset rounded-lg border p-3'>
+                                    <div key={String(label)} className='aegisone-surface-inset rounded-lg border p-3'>
                                         <dt className='text-muted-foreground text-xs'>{label}</dt>
                                         <dd className='mt-1 font-mono text-xs break-all'>{value || '-'}</dd>
                                     </div>
                                 ))}
-                                <div className='fp-surface-inset rounded-lg border p-3'>
+                                <div className='aegisone-surface-inset rounded-lg border p-3'>
                                     <dt className='text-muted-foreground text-xs'>{t('admin.audit_log.context')}</dt>
                                     <dd className='mt-1 text-sm break-words whitespace-pre-wrap'>
                                         {formatActivityContext(selected.context) || '-'}

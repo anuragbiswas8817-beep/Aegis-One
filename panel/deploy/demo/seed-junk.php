@@ -139,7 +139,7 @@ function ensure_banned_users(): void
     for ($i = 1; $i <= 12; ++$i) {
         ensure_user(
             sprintf('player%02d', $i),
-            sprintf('player%02d@demo.featherpanel.local', $i),
+            sprintf('player%02d@demo.aegisone.local', $i),
             'Player',
             (string) $i,
             1,
@@ -554,7 +554,7 @@ function ensure_tickets(): void
         ],
         [
             'user' => User::getUserByUsername('player02') ?? $demo,
-            'title' => 'How do I enable FeatherQuill SSL?',
+            'title' => 'How do I enable AegisOneQuill SSL?',
             'description' => 'Want HTTPS on blog.demo.local via the webspace UI.',
             'category' => $general,
             'priority' => $low,
@@ -612,7 +612,7 @@ function ensure_tickets(): void
 
 function ensure_extra_webspaces(): void
 {
-    $nodeName = env_str('DEMO_QUILL_NODE_NAME', 'Demo FeatherQuill');
+    $nodeName = env_str('DEMO_QUILL_NODE_NAME', 'Demo AegisOneQuill');
     $webNode = null;
     foreach (WebNode::getAllWebNodes() as $row) {
         if (($row['name'] ?? '') === $nodeName) {

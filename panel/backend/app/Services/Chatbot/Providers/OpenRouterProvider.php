@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -63,8 +63,8 @@ class OpenRouterProvider implements ProviderInterface
                 'headers' => [
                     'Content-Type' => 'application/json',
                     'Authorization' => 'Bearer ' . $this->apiKey,
-                    'HTTP-Referer' => 'https://featherpanel.mythical.systems',
-                    'X-Title' => 'FeatherPanel',
+                    'HTTP-Referer' => 'https://aegisone.mythical.systems',
+                    'X-Title' => 'AegisOne',
                 ],
                 'json' => $payload,
             ]);

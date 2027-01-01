@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useMemo, useState } from 'react';
 import { CheckCircle2, ChevronDown, Code2, Copy, Loader2, TriangleAlert } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Badge } from '@/components/ui/badge';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { copyToClipboard } from '@/lib/utils';
@@ -91,7 +91,7 @@ export function CalagopusAuthorizeView({
     if (completedKey !== undefined && completedKey !== null) {
         return (
             <div className='flex min-h-[70vh] items-center justify-center p-6'>
-                <div className='fp-surface w-full max-w-2xl space-y-6 rounded-lg border border-emerald-500/30 p-6 md:p-8'>
+                <div className='aegisone-surface w-full max-w-2xl space-y-6 rounded-lg border border-emerald-500/30 p-6 md:p-8'>
                     <div className='flex min-w-0 items-center gap-4'>
                         <div className='flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/15'>
                             <CheckCircle2 className='h-6 w-6 text-emerald-400' />
@@ -105,7 +105,7 @@ export function CalagopusAuthorizeView({
                     </div>
 
                     {completedKey ? (
-                        <div className='fp-surface-inset space-y-2 rounded-lg border p-3'>
+                        <div className='aegisone-surface-inset space-y-2 rounded-lg border p-3'>
                             <p className='text-muted-foreground text-sm'>{t('account.calagopus.apiKeyLabel')}</p>
                             <div className='flex items-start gap-2'>
                                 <code className='bg-muted/60 flex-1 rounded-md px-3 py-2 font-mono text-xs break-all'>
@@ -145,7 +145,7 @@ export function CalagopusAuthorizeView({
 
     return (
         <div className='flex min-h-[70vh] items-center justify-center p-6'>
-            <div className='fp-surface w-full max-w-2xl space-y-6 rounded-lg border p-6 md:p-8'>
+            <div className='aegisone-surface w-full max-w-2xl space-y-6 rounded-lg border p-6 md:p-8'>
                 <div className='flex min-w-0 items-center gap-4'>
                     <div className='bg-muted flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border'>
                         <Code2 className='text-muted-foreground h-6 w-6' />
@@ -157,32 +157,32 @@ export function CalagopusAuthorizeView({
                 </div>
 
                 {errorMessage ? (
-                    <div className='text-foreground fp-surface-inset flex gap-3 rounded-lg border p-4 text-sm [&_svg]:text-amber-500'>
+                    <div className='text-foreground aegisone-surface-inset flex gap-3 rounded-lg border p-4 text-sm [&_svg]:text-amber-500'>
                         <TriangleAlert className='mt-0.5 h-4 w-4 shrink-0' />
                         <p>{errorMessage}</p>
                     </div>
                 ) : (
-                    <div className='fp-surface-inset rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset rounded-lg border p-4'>
                         <p className='text-foreground text-sm font-medium'>{t('account.calagopus.permissionsNote')}</p>
                     </div>
                 )}
 
                 <div className='grid gap-3 text-sm md:grid-cols-2'>
-                    <div className='fp-surface-inset rounded-lg border p-3'>
+                    <div className='aegisone-surface-inset rounded-lg border p-3'>
                         <p className='text-muted-foreground'>{t('account.calagopus.keyName')}</p>
                         <p className='font-medium break-all'>{keyName}</p>
                     </div>
-                    <div className='fp-surface-inset rounded-lg border p-3'>
+                    <div className='aegisone-surface-inset rounded-lg border p-3'>
                         <p className='text-muted-foreground'>{t('account.calagopus.client')}</p>
                         <p className='font-medium break-all'>{t('account.calagopus.clientValue')}</p>
                     </div>
                     {callbackUrl ? (
-                        <div className='fp-surface-inset rounded-lg border p-3 md:col-span-2'>
+                        <div className='aegisone-surface-inset rounded-lg border p-3 md:col-span-2'>
                             <p className='text-muted-foreground'>{t('account.calagopus.returnTo')}</p>
                             <p className='font-medium break-all'>{safeHost(callbackUrl)}</p>
                         </div>
                     ) : null}
-                    <div className='fp-surface-inset rounded-lg border p-3 md:col-span-2'>
+                    <div className='aegisone-surface-inset rounded-lg border p-3 md:col-span-2'>
                         <p className='text-muted-foreground'>{t('account.calagopus.accessTitle')}</p>
                         <p className='font-medium'>{accessLines.join(' · ')}</p>
                     </div>

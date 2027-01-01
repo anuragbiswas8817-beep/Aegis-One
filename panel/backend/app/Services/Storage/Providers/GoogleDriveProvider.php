@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,14 +25,14 @@ use App\Services\Storage\StorageException;
  * Google Drive, with the drive.file scope: the panel only sees files it created itself.
  *
  * Uploads use a Drive resumable session (the session URL carries its own authorization, so
- * Wings gets no token for uploads). Each file is tagged with appProperties.fp_backup = backup uuid,
+ * Wings gets no token for uploads). Each file is tagged with appProperties.aegisone_backup = backup uuid,
  * which is how the panel finds and verifies it (size and sha1Checksum) when Wings reports success.
  */
 class GoogleDriveProvider extends OAuthProvider
 {
     public const API = 'https://www.googleapis.com/drive/v3';
     public const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
-    public const FOLDER_NAME = 'FeatherPanel Backups';
+    public const FOLDER_NAME = 'AegisOne Backups';
 
     /** 16 MiB: a multiple of 256 KiB as Drive requires. */
     public const CHUNK = 16777216;
@@ -55,7 +55,7 @@ class GoogleDriveProvider extends OAuthProvider
         $meta = [
             'name' => self::fileName($server, $backup),
             'mimeType' => 'application/gzip',
-            'appProperties' => ['fp_backup' => (string) $backup['uuid'], 'fp_server' => (string) $server['uuid']],
+            'appProperties' => ['aegisone_backup' => (string) $backup['uuid'], 'aegisone_server' => (string) $server['uuid']],
         ];
         if (!empty($config['folder_id'])) {
             $meta['parents'] = [(string) $config['folder_id']];
@@ -202,7 +202,7 @@ class GoogleDriveProvider extends OAuthProvider
         }
         $folder = ProviderHttp::request('POST', self::API . '/files?fields=id', [
             'headers' => $auth,
-            'json' => ['name' => self::FOLDER_NAME, 'mimeType' => 'application/vnd.google-apps.folder', 'appProperties' => ['fp_folder' => '1']],
+            'json' => ['name' => self::FOLDER_NAME, 'mimeType' => 'application/vnd.google-apps.folder', 'appProperties' => ['aegisone_folder' => '1']],
         ]);
         $folderId = (string) (ProviderHttp::json($folder)['id'] ?? '');
         if ($folder->getStatusCode() !== 200 || $folderId === '') {
@@ -231,7 +231,7 @@ class GoogleDriveProvider extends OAuthProvider
         if (!preg_match('/^[a-f0-9-]{36}$/i', $backupUuid)) {
             return null;
         }
-        $q = "appProperties has { key='fp_backup' and value='" . $backupUuid . "' } and trashed = false";
+        $q = "appProperties has { key='aegisone_backup' and value='" . $backupUuid . "' } and trashed = false";
         $res = $this->authed($dest, 'GET', self::API . '/files?' . http_build_query([
             'q' => $q,
             'spaces' => 'drive',

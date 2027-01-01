@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { reportPanelInteraction } from '@/lib/panel-analytics';
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useFileManagerApi } from '@/contexts/FileManagerApiContext';
-import { filterFeatherTrashFiles, isHiddenServerEntry } from '@/lib/feather-trash';
+import { filterAegisOneTrashFiles, isHiddenServerEntry } from '@/lib/aegisone-trash';
 import { FileObject } from '@/types/server';
 import { toast } from 'sonner';
 import { useTranslation } from '@/contexts/TranslationContext';
@@ -114,7 +114,7 @@ export function useFileManager(serverUuid: string, options: UseFileManagerOption
 
     // Load ignored patterns
     const refreshIgnored = useCallback(() => {
-        const saved = localStorage.getItem(`feather_ignored_${serverUuid}`);
+        const saved = localStorage.getItem(`aegisone_ignored_${serverUuid}`);
         if (saved) {
             try {
                 setIgnoredPatterns(JSON.parse(saved));
@@ -222,7 +222,7 @@ export function useFileManager(serverUuid: string, options: UseFileManagerOption
     );
 
     const filteredFiles = useMemo(() => {
-        let result = filterFeatherTrashFiles(currentFiles);
+        let result = filterAegisOneTrashFiles(currentFiles);
 
         if (ignoredPatterns.length > 0) {
             result = result.filter((file) => {
@@ -260,7 +260,7 @@ export function useFileManager(serverUuid: string, options: UseFileManagerOption
         // app shell and could push the mobile top bar out of view. Reset the page's own scroller instead.
         router.push(`?${params.toString()}`, { scroll: false });
         if (typeof document !== 'undefined') {
-            document.querySelector<HTMLElement>('.fp-shell-main')?.scrollTo({ top: 0 });
+            document.querySelector<HTMLElement>('.aegisone-shell-main')?.scrollTo({ top: 0 });
         }
     };
 

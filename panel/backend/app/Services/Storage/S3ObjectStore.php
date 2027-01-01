@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -201,7 +201,7 @@ final class S3ObjectStore
      */
     public function test(): void
     {
-        $key = $this->keyFor('.featherpanel-probe-' . bin2hex(random_bytes(6)));
+        $key = $this->keyFor('.aegisone-probe-' . bin2hex(random_bytes(6)));
         $res = $this->send('PUT', $key, [], ['content-type' => 'text/plain'], 'ok');
         $this->assertOk($res, 'PutObject');
         $this->deleteObject($key);

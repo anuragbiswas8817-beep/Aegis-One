@@ -1,7 +1,7 @@
 -- Server Proxies Table
 -- Stores reverse proxy configurations for servers
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_server_proxies` (
+	IF NOT EXISTS `aegisone_server_proxies` (
 		`id` INT NOT NULL AUTO_INCREMENT,
 		`server_id` INT NOT NULL,
 		`domain` VARCHAR(255) NOT NULL,
@@ -21,5 +21,5 @@ CREATE TABLE
 		KEY `server_proxies_created_at_index` (`created_at`),
 		KEY `server_proxies_updated_at_index` (`updated_at`),
 		UNIQUE KEY `server_proxies_server_domain_port_unique` (`server_id`, `domain`, `port`),
-		CONSTRAINT `server_proxies_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `featherpanel_servers` (`id`) ON DELETE CASCADE
+		CONSTRAINT `server_proxies_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `aegisone_servers` (`id`) ON DELETE CASCADE
 	) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,13 +19,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { GitBranch, Loader2, Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/featherui/ResourceCard';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/aegisoneui/ResourceCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { Switch } from '@/components/ui/switch';
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -229,7 +229,7 @@ export default function OAuthRoleMappingsPage() {
                 }
             />
 
-            <div className='fp-surface text-muted-foreground space-y-1 rounded-lg border p-4 text-sm'>
+            <div className='aegisone-surface text-muted-foreground space-y-1 rounded-lg border p-4 text-sm'>
                 <p>{t('admin.oauthRoleMappings.howItWorks')}</p>
                 <p>{t('admin.oauthRoleMappings.howSync')}</p>
             </div>
@@ -327,7 +327,7 @@ export default function OAuthRoleMappingsPage() {
             <Dialog open={editingId !== null} onClose={() => !saving && setEditingId(null)} className='max-w-xl'>
                 <form
                     className='space-y-5 p-2'
-                    data-fp-save-shortcut
+                    data-aegisone-save-shortcut
                     data-testid='oauth-mapping-form'
                     onSubmit={(e) => {
                         e.preventDefault();

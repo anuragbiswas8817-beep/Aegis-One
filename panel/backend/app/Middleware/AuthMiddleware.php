@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -250,7 +250,7 @@ class AuthMiddleware implements MiddlewareInterface
         if ($request->attributes->get('api_client_public_key_auth') === true) {
             // Tell clients that still send the public key to switch to the private key.
             $response->headers->set('Deprecation', 'true');
-            $response->headers->set('X-FeatherPanel-Auth-Notice', 'public-key-bearer-deprecated; use the private key');
+            $response->headers->set('X-AegisOne-Auth-Notice', 'public-key-bearer-deprecated; use the private key');
         }
 
         // Audit every mutating request made while impersonating (admin X as user Y).

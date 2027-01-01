@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,11 +18,11 @@
 namespace App\Chat;
 
 /**
- * Stored versions of a spell (featherpanel_spell_revisions).
+ * Stored versions of a spell (aegisone_spell_revisions).
  */
 class SpellRevision
 {
-    private static string $table = 'featherpanel_spell_revisions';
+    private static string $table = 'aegisone_spell_revisions';
 
     /**
      * @param array<string, mixed> $snapshot
@@ -121,7 +121,7 @@ class SpellRevision
         $uuids = array_values(array_unique(array_filter(array_column($rows, 'created_by'), static fn ($uuid): bool => is_string($uuid) && $uuid !== '')));
         $usernames = [];
         if ($uuids !== []) {
-            $users = $pdo->prepare('SELECT `uuid`, `username` FROM featherpanel_users WHERE `uuid` IN (' . implode(',', array_fill(0, count($uuids), '?')) . ')');
+            $users = $pdo->prepare('SELECT `uuid`, `username` FROM aegisone_users WHERE `uuid` IN (' . implode(',', array_fill(0, count($uuids), '?')) . ')');
             $users->execute($uuids);
             foreach ($users->fetchAll(\PDO::FETCH_ASSOC) as $user) {
                 $usernames[(string) $user['uuid']] = (string) $user['username'];

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -33,7 +33,7 @@ async function typeAtStart(page: Page, text: string) {
         page.evaluate(
             (needle) =>
                 Object.keys(sessionStorage).some(
-                    (key) => key.startsWith('fp-editor-draft:') && sessionStorage.getItem(key)?.includes(needle),
+                    (key) => key.startsWith('aegisone-editor-draft:') && sessionStorage.getItem(key)?.includes(needle),
                 ),
             typed,
         );
@@ -68,7 +68,7 @@ function mockFiles(api: MockApi) {
 }
 
 test.beforeEach(async ({ context }) => {
-    await context.addInitScript(() => localStorage.setItem('featherpanel-file-editor-engine', 'codemirror'));
+    await context.addInitScript(() => localStorage.setItem('aegisone-file-editor-engine', 'codemirror'));
 });
 
 test('each editor tab keeps its own buffer and saves to its own file', async ({ page, api, signIn }) => {

@@ -1,25 +1,25 @@
 <div align="center">
 
-# 🪶 FeatherPanel
+# 🪶 AegisOne
 
 **Open-source game server management fast, secure, and built for operators.**
 
 <br />
 
-[![Frontend](https://img.shields.io/github/actions/workflow/status/mythicalltd/featherpanel/frontend.yml?branch=develop&label=Frontend&style=for-the-badge&logo=react&logoColor=white)](https://github.com/mythicalltd/featherpanel/actions/workflows/frontend.yml)
-[![Backend](https://img.shields.io/github/actions/workflow/status/mythicalltd/featherpanel/backend.yml?branch=develop&label=Backend&style=for-the-badge&logo=php&logoColor=white)](https://github.com/mythicalltd/featherpanel/actions/workflows/backend.yml)
-[![Async Runner](https://img.shields.io/github/actions/workflow/status/mythicalltd/featherpanel/runner.yml?branch=develop&label=Async%20Runner&style=for-the-badge&logo=rust&logoColor=white)](https://github.com/mythicalltd/featherpanel/actions/workflows/runner.yml)
-[![Installer](https://img.shields.io/github/actions/workflow/status/mythicalltd/featherpanel/shell-lint.yml?branch=develop&label=Installer&style=for-the-badge&logo=gnubash&logoColor=white)](https://github.com/mythicalltd/featherpanel/actions/workflows/shell-lint.yml)
-[![Developer Docs](https://img.shields.io/github/actions/workflow/status/mythicalltd/featherpanel/docs-pages.yml?branch=develop&label=Developer%20Docs&style=for-the-badge&logo=readthedocs&logoColor=white)](https://github.com/mythicalltd/featherpanel/actions/workflows/docs-pages.yml)
+[![Frontend](https://img.shields.io/github/actions/workflow/status/anuragbiswas8817-beep/aegisone/frontend.yml?branch=develop&label=Frontend&style=for-the-badge&logo=react&logoColor=white)](https://github.com/anuragbiswas8817-beep/Aegis-One/actions/workflows/frontend.yml)
+[![Backend](https://img.shields.io/github/actions/workflow/status/anuragbiswas8817-beep/aegisone/backend.yml?branch=develop&label=Backend&style=for-the-badge&logo=php&logoColor=white)](https://github.com/anuragbiswas8817-beep/Aegis-One/actions/workflows/backend.yml)
+[![Async Runner](https://img.shields.io/github/actions/workflow/status/anuragbiswas8817-beep/aegisone/runner.yml?branch=develop&label=Async%20Runner&style=for-the-badge&logo=rust&logoColor=white)](https://github.com/anuragbiswas8817-beep/Aegis-One/actions/workflows/runner.yml)
+[![Installer](https://img.shields.io/github/actions/workflow/status/anuragbiswas8817-beep/aegisone/shell-lint.yml?branch=develop&label=Installer&style=for-the-badge&logo=gnubash&logoColor=white)](https://github.com/anuragbiswas8817-beep/Aegis-One/actions/workflows/shell-lint.yml)
+[![Developer Docs](https://img.shields.io/github/actions/workflow/status/anuragbiswas8817-beep/aegisone/docs-pages.yml?branch=develop&label=Developer%20Docs&style=for-the-badge&logo=readthedocs&logoColor=white)](https://github.com/anuragbiswas8817-beep/Aegis-One/actions/workflows/docs-pages.yml)
 
 <br />
 
-[![License](https://img.shields.io/github/license/mythicalltd/featherpanel?style=for-the-badge&color=2563eb)](https://github.com/mythicalltd/featherpanel/blob/develop/LICENSE)
-[![Release](https://img.shields.io/github/v/release/mythicalltd/featherpanel?style=for-the-badge&color=f97316)](https://github.com/mythicalltd/featherpanel/releases)
-[![Stars](https://img.shields.io/github/stars/mythicalltd/featherpanel?style=for-the-badge&color=eab308)](https://github.com/mythicalltd/featherpanel/stargazers)
-[![Issues](https://img.shields.io/github/issues/mythicalltd/featherpanel?style=for-the-badge&color=ef4444)](https://github.com/mythicalltd/featherpanel/issues)
-[![Discord](https://img.shields.io/discord/1399372922480492608?style=for-the-badge&logo=discord&logoColor=white&label=Discord&color=5865F2)](https://discord.mythical.systems)
-[![Last Commit](https://img.shields.io/github/last-commit/mythicalltd/featherpanel/develop?style=for-the-badge&color=a855f7)](https://github.com/mythicalltd/featherpanel/commits/develop)
+[![License](https://img.shields.io/github/license/anuragbiswas8817-beep/aegisone?style=for-the-badge&color=2563eb)](https://github.com/anuragbiswas8817-beep/Aegis-One/blob/develop/LICENSE)
+[![Release](https://img.shields.io/github/v/release/anuragbiswas8817-beep/aegisone?style=for-the-badge&color=f97316)](https://github.com/anuragbiswas8817-beep/Aegis-One/releases)
+[![Stars](https://img.shields.io/github/stars/anuragbiswas8817-beep/aegisone?style=for-the-badge&color=eab308)](https://github.com/anuragbiswas8817-beep/Aegis-One/stargazers)
+[![Issues](https://img.shields.io/github/issues/anuragbiswas8817-beep/aegisone?style=for-the-badge&color=ef4444)](https://github.com/anuragbiswas8817-beep/Aegis-One/issues)
+[![Discord](https://img.shields.io/discord/1399372922480492608?style=for-the-badge&logo=discord&logoColor=white&label=Discord&color=5865F2)](https://github.com/anuragbiswas8817-beep/Aegis-One/issues)
+[![Last Commit](https://img.shields.io/github/last-commit/anuragbiswas8817-beep/aegisone/develop?style=for-the-badge&color=a855f7)](https://github.com/anuragbiswas8817-beep/Aegis-One/commits/develop)
 
 </div>
 
@@ -34,7 +34,7 @@
 
 **Do not run `develop` in production.**
 
-This branch ships experimental features that may be unstable, incomplete, or unsafe. For live environments, install a [stable release](https://github.com/mythicalltd/featherpanel/releases) and follow the [official docs](https://docs.mythical.systems/docs).
+This branch ships experimental features that may be unstable, incomplete, or unsafe. For live environments, install a [stable release](https://github.com/anuragbiswas8817-beep/Aegis-One/releases) and follow the [official docs](https://github.com/anuragbiswas8817-beep/Aegis-One/docs).
 
 </td>
 </tr>
@@ -53,25 +53,25 @@ This branch ships experimental features that may be unstable, incomplete, or uns
 <tr>
 <td valign="top">
 
-- [Installation guides](https://docs.mythical.systems/docs)
-- [FeatherPanel on Linux VMs](../deploy/oci/README.md)
-- [Install FeatherCLI](../cli/README.md)
-- [Configuration](https://docs.mythical.systems/docs)
-- [Releases](https://github.com/mythicalltd/featherpanel/releases)
-- [Changelog](https://github.com/mythicalltd/featherpanel/blob/develop/CHANGELOG.md)
+- [Installation guides](https://github.com/anuragbiswas8817-beep/Aegis-One/docs)
+- [AegisOne on Linux VMs](../deploy/oci/README.md)
+- [Install AegisOneCLI](../cli/README.md)
+- [Configuration](https://github.com/anuragbiswas8817-beep/Aegis-One/docs)
+- [Releases](https://github.com/anuragbiswas8817-beep/Aegis-One/releases)
+- [Changelog](https://github.com/anuragbiswas8817-beep/Aegis-One/blob/develop/CHANGELOG.md)
 
 </td>
 <td valign="top">
 
-- [icanhasfeatherpanel](https://mythicalltd.github.io/FeatherPanel/icanhasfeatherpanel/) widgets, permissions, events
-- [OpenAPI / Redoc](https://mythicalltd.github.io/FeatherPanel/icanhasfeatherpanel/api/) full API reference
+- [icanhasaegisone](https://anuragbiswas8817-beep.github.io/Aegis-One/icanhasaegisone/) widgets, permissions, events
+- [OpenAPI / Redoc](https://anuragbiswas8817-beep.github.io/Aegis-One/icanhasaegisone/api/) full API reference
 
 </td>
 <td valign="top">
 
-- [Discord](https://discord.mythical.systems)
-- [GitHub Issues](https://github.com/mythicalltd/featherpanel/issues)
-- [Contributors graph](https://github.com/mythicalltd/featherpanel/graphs/contributors)
+- [Discord](https://github.com/anuragbiswas8817-beep/Aegis-One/issues)
+- [GitHub Issues](https://github.com/anuragbiswas8817-beep/Aegis-One/issues)
+- [Contributors graph](https://github.com/anuragbiswas8817-beep/Aegis-One/graphs/contributors)
 
 </td>
 </tr>
@@ -113,9 +113,9 @@ Docker images for the backend, frontend, and async runner are published through 
 
 ---
 
-## 📚 icanhasfeatherpanel public developer docs
+## 📚 icanhasaegisone public developer docs
 
-**icanhasfeatherpanel** is FeatherPanel’s static developer reference. No running panel is required to browse it.
+**icanhasaegisone** is AegisOne’s static developer reference. No running panel is required to browse it.
 
 <details open>
 <summary><strong>What’s included</strong></summary>
@@ -127,7 +127,7 @@ Docker images for the backend, frontend, and async runner are published through 
 | 🧩 **Plugins**           | Full Markdown guides for building addons (`conf.yml`, backend, frontend, SDK, packaging, AI recipes) |
 | 🧭 **Pages**             | Every frontend Next.js route/slug (`pages/all.json`) for UI navigation guidance                      |
 | 🧩 **Widgets**           | Injection points as HTML + `.md` + `.json`                                                           |
-| ⌨️ **CLI**               | All `featherpanel` / `php cli` commands + production usage (`cli/usage.md`, `cli/all.json`)          |
+| ⌨️ **CLI**               | All `aegisone` / `php cli` commands + production usage (`cli/usage.md`, `cli/all.json`)          |
 | ⚙️ **Settings**          | Admin settings keys, types, options, categories from `SettingsController` (`settings/all.json`)      |
 | 🧰 **Installer**         | `install.bash` flags, menus, automation env vars (`installer/guide.md`)                              |
 | 🔐 **Permissions**       | Every permission node as HTML + `.md` + `.json` (`all.json`)                                         |
@@ -143,17 +143,17 @@ Docker images for the backend, frontend, and async runner are published through 
 
 <br />
 
-**https://mythicalltd.github.io/FeatherPanel/icanhasfeatherpanel/**
+**https://anuragbiswas8817-beep.github.io/Aegis-One/icanhasaegisone/**
 
 Plugin authoring (Markdown + AI index):
 
-**https://mythicalltd.github.io/FeatherPanel/icanhasfeatherpanel/plugins/**
+**https://anuragbiswas8817-beep.github.io/Aegis-One/icanhasaegisone/plugins/**
 
 RAG / machine-readable index:
 
-- **https://mythicalltd.github.io/FeatherPanel/icanhasfeatherpanel/rag/**
-- **https://mythicalltd.github.io/FeatherPanel/catalog.json**
-- **https://mythicalltd.github.io/FeatherPanel/llms.txt**
+- **https://anuragbiswas8817-beep.github.io/Aegis-One/icanhasaegisone/rag/**
+- **https://anuragbiswas8817-beep.github.io/Aegis-One/catalog.json**
+- **https://anuragbiswas8817-beep.github.io/Aegis-One/llms.txt**
 
 Examples for crawlers: `…/pages/all.json`, `…/cli/all.json`, `…/cli/usage.md`, `…/settings/all.json`, `…/installer/guide.md`, `…/permissions/all.json`, `…/events/all.json`, `…/widgets/index.json`, `…/api/openapi.json`, `…/plugins/ai-guide.md`.
 
@@ -165,7 +165,7 @@ Examples for crawlers: `…/pages/all.json`, `…/cli/all.json`, `…/cli/usage.
 
 <br />
 
-Hand-authored inputs live in `frontendv2/icanhas/` (plugin Markdown, auth guides, assets, schemas). One command - `pnpm export:docs` - builds the **entire** `public/icanhasfeatherpanel/` tree (widgets, pages, permissions, events, API + OpenAPI, CLI, settings, installer, plugins/auth indexes, RAG). That output is gitignored and produced at ship time for **both** GitHub Pages (`pnpm build:public-docs`) and Docker/panel images (host `export:docs` then `frontendv2` image build, or `pnpm build:with-docs` / `make frontend`).
+Hand-authored inputs live in `frontendv2/icanhas/` (plugin Markdown, auth guides, assets, schemas). One command - `pnpm export:docs` - builds the **entire** `public/icanhasaegisone/` tree (widgets, pages, permissions, events, API + OpenAPI, CLI, settings, installer, plugins/auth indexes, RAG). That output is gitignored and produced at ship time for **both** GitHub Pages (`pnpm build:public-docs`) and Docker/panel images (host `export:docs` then `frontendv2` image build, or `pnpm build:with-docs` / `make frontend`).
 
 ```bash
 # 1. Generate OpenAPI from PHP controller annotations
@@ -182,7 +182,7 @@ pnpm build:public-docs
 python3 -m http.server 8080 --directory ../docs-site
 ```
 
-For a normal panel image / local Next build that should include `/icanhasfeatherpanel/`:
+For a normal panel image / local Next build that should include `/icanhasaegisone/`:
 
 ```bash
 cd frontendv2
@@ -194,7 +194,7 @@ Optional environment variables for `build:public-docs`:
 | Variable          | Purpose                                                                                |
 | ----------------- | -------------------------------------------------------------------------------------- |
 | `DOCS_OUTPUT_DIR` | Output directory (default: `docs-site/`)                                               |
-| `DOCS_BASE_PATH`  | URL prefix for GitHub Pages project sites (CI sets `/FeatherPanel` from the repo name) |
+| `DOCS_BASE_PATH`  | URL prefix for GitHub Pages project sites (CI sets `/AegisOne` from the repo name) |
 | `OPENAPI_JSON`    | Path to the generated OpenAPI file                                                     |
 
 </details>
@@ -226,7 +226,7 @@ Optional environment variables for `build:public-docs`:
 </tr>
 <tr>
 <td><a href="workflows/docs-pages.yml">docs-pages.yml</a></td>
-<td>Generates icanhasfeatherpanel (not committed) + OpenAPI and deploys the static site to GitHub Pages</td>
+<td>Generates icanhasaegisone (not committed) + OpenAPI and deploys the static site to GitHub Pages</td>
 </tr>
 <tr>
 <td><a href="workflows/docker-dev.yml">docker-dev.yml</a></td>
@@ -289,7 +289,7 @@ These commands install the latest **stable** build ideal for evaluation, not for
 <td valign="top">
 
 ```bash
-curl -sSL https://get.featherpanel.com/stable.sh | bash
+curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | bash
 ```
 
 </td>
@@ -298,13 +298,13 @@ curl -sSL https://get.featherpanel.com/stable.sh | bash
 **PowerShell**
 
 ```powershell
-iwr https://get.featherpanel.com/stable.ps1 | iex
+iwr https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.ps1 | iex
 ```
 
 **CMD**
 
 ```cmd
-powershell -ExecutionPolicy Bypass -Command "iwr https://get.featherpanel.com/stable.ps1 | iex"
+powershell -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.ps1 | iex"
 ```
 
 </td>
@@ -317,8 +317,8 @@ powershell -ExecutionPolicy Bypass -Command "iwr https://get.featherpanel.com/st
 <br />
 
 1. Register the first account it becomes the admin automatically.
-2. Follow the [configuration docs](https://docs.mythical.systems/docs).
-3. Report bugs on [GitHub Issues](https://github.com/mythicalltd/featherpanel/issues).
+2. Follow the [configuration docs](https://github.com/anuragbiswas8817-beep/Aegis-One/docs).
+3. Report bugs on [GitHub Issues](https://github.com/anuragbiswas8817-beep/Aegis-One/issues).
 
 </details>
 
@@ -330,7 +330,7 @@ Contributions are welcome. Please read the [contributing guide](CONTRIBUTING.md)
 
 <div align="center">
 
-[![Contributors](https://contrib.rocks/image?repo=mythicalltd/featherpanel)](https://github.com/mythicalltd/featherpanel/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=anuragbiswas8817-beep/aegisone)](https://github.com/anuragbiswas8817-beep/Aegis-One/graphs/contributors)
 
 </div>
 
@@ -338,7 +338,7 @@ Contributions are welcome. Please read the [contributing guide](CONTRIBUTING.md)
 
 ## 📄 License
 
-FeatherPanel is licensed under the **[GNU Affero General Public License v3.0](../LICENSE)**.
+AegisOne is licensed under the **[GNU Affero General Public License v3.0](../LICENSE)**.
 
 ---
 
@@ -348,14 +348,14 @@ FeatherPanel is licensed under the **[GNU Affero General Public License v3.0](..
 
 <br /><br />
 
-<a href="https://docs.mythical.systems/docs">Documentation</a>
+<a href="https://github.com/anuragbiswas8817-beep/Aegis-One/docs">Documentation</a>
 &nbsp;·&nbsp;
-<a href="https://mythicalltd.github.io/FeatherPanel/icanhasfeatherpanel/">Developer docs</a>
+<a href="https://anuragbiswas8817-beep.github.io/Aegis-One/icanhasaegisone/">Developer docs</a>
 &nbsp;·&nbsp;
-<a href="https://discord.mythical.systems">Discord</a>
+<a href="https://github.com/anuragbiswas8817-beep/Aegis-One/issues">Discord</a>
 &nbsp;·&nbsp;
-<a href="https://github.com/mythicalltd/featherpanel/issues">Issues</a>
+<a href="https://github.com/anuragbiswas8817-beep/Aegis-One/issues">Issues</a>
 &nbsp;·&nbsp;
-<a href="https://github.com/mythicalltd/featherpanel/releases">Releases</a>
+<a href="https://github.com/anuragbiswas8817-beep/Aegis-One/releases">Releases</a>
 
 </div>

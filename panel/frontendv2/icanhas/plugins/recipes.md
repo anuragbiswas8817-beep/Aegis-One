@@ -12,12 +12,12 @@ Replace `helloplugin` / `HelloPlugin` consistently. Prefer studying [examples.md
 plugin:
   name: HelloPlugin
   identifier: helloplugin
-  description: "Hello world FeatherPanel plugin."
+  description: "Hello world AegisOne plugin."
   flags: [hasEvents]
   version: 1.0.0
   target: v3
   author: [Example Author]
-  icon: "https://cdn.mythical.systems/featherpanel/logo.png"
+  icon: "https://cdn.mythical.systems/aegisone/logo.png"
   requiredConfigs: []
   dependencies:
     - php=8.5
@@ -45,7 +45,7 @@ class HelloPlugin implements AppPlugin
 
 ## Recipe 2 - Authenticated JSON API
 
-`Routes/helloplugin.php` + `Controllers/User/HelloController.php` - see previous docs / discordplus & featherimages for `registerAuthRoute` + `ApiResponse::success`.
+`Routes/helloplugin.php` + `Controllers/User/HelloController.php` - see previous docs / discordplus & aegisoneimages for `registerAuthRoute` + `ApiResponse::success`.
 
 ---
 
@@ -77,7 +77,7 @@ if (PluginSettings::getSetting('helloplugin', 'greeting') === null) {
 
 ## Recipe 6 - Migration + Chat model
 
-SQL in `Migrations/` + class in `Chat/` using `Database::getPdoConnection()` - copy idioms from featherimages ([database.md](./database.md)).
+SQL in `Migrations/` + class in `Chat/` using `Database::getPdoConnection()` - copy idioms from aegisoneimages ([database.md](./database.md)).
 
 ---
 

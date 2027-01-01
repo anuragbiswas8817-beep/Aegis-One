@@ -32,7 +32,7 @@ export default {
 
                 // Check if license header already exists anywhere in the file
                 if (
-                    text.includes('This file is part of FeatherPanel') &&
+                    text.includes('This file is part of AegisOne') &&
                     text.includes('GNU Affero General Public License')
                 ) {
                     return;

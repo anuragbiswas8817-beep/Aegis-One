@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ use App\Helpers\ApiResponse;
 use App\Chat\WebSpaceActivity;
 use App\Helpers\WebSpaceGateway;
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\CheckWebSpacePermission;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -55,7 +55,7 @@ class WebSpaceAnalyticsController
         $trafficError = null;
         $webNode = WebNode::getWebNodeById((int) ($space['web_node_id'] ?? 0));
         if ($webNode) {
-            $logs = FeatherQuilldClient::getWebSpaceProxyLogs(
+            $logs = AegisOneQuilldClient::getWebSpaceProxyLogs(
                 $webNode,
                 (string) $space['uuid'],
                 $domain !== '' ? $domain : null,

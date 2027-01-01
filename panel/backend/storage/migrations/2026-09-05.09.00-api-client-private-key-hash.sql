@@ -16,24 +16,24 @@
 -- it only fills NULL hashes, skips already-encrypted values (enc:v1:...),
 -- and must run before application code that looks up by private_key_hash.
 -- Re-run after database restores that reintroduce plaintext rows.
-SET @fp_sql = IF(
-	(SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'featherpanel_apikeys_client' AND COLUMN_NAME = 'private_key_hash') = 0,
-	'ALTER TABLE `featherpanel_apikeys_client` ADD COLUMN `private_key_hash` CHAR(64) DEFAULT NULL AFTER `private_key`',
+SET @aegisone_sql = IF(
+	(SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'aegisone_apikeys_client' AND COLUMN_NAME = 'private_key_hash') = 0,
+	'ALTER TABLE `aegisone_apikeys_client` ADD COLUMN `private_key_hash` CHAR(64) DEFAULT NULL AFTER `private_key`',
 	'SELECT 1'
 );
-PREPARE fp_stmt FROM @fp_sql;
-EXECUTE fp_stmt;
-DEALLOCATE PREPARE fp_stmt;
-SET @fp_sql = IF(
-	(SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'featherpanel_apikeys_client' AND INDEX_NAME = 'featherpanel_apikeys_client_private_key_hash_unique') = 0,
-	'ALTER TABLE `featherpanel_apikeys_client` ADD UNIQUE KEY `featherpanel_apikeys_client_private_key_hash_unique` (`private_key_hash`)',
+PREPARE aegisone_stmt FROM @aegisone_sql;
+EXECUTE aegisone_stmt;
+DEALLOCATE PREPARE aegisone_stmt;
+SET @aegisone_sql = IF(
+	(SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'aegisone_apikeys_client' AND INDEX_NAME = 'aegisone_apikeys_client_private_key_hash_unique') = 0,
+	'ALTER TABLE `aegisone_apikeys_client` ADD UNIQUE KEY `aegisone_apikeys_client_private_key_hash_unique` (`private_key_hash`)',
 	'SELECT 1'
 );
-PREPARE fp_stmt FROM @fp_sql;
-EXECUTE fp_stmt;
-DEALLOCATE PREPARE fp_stmt;
+PREPARE aegisone_stmt FROM @aegisone_sql;
+EXECUTE aegisone_stmt;
+DEALLOCATE PREPARE aegisone_stmt;
 
-UPDATE `featherpanel_apikeys_client`
+UPDATE `aegisone_apikeys_client`
 SET `private_key_hash` = SHA2(`private_key`, 256)
 WHERE `private_key_hash` IS NULL
 	AND `private_key` IS NOT NULL

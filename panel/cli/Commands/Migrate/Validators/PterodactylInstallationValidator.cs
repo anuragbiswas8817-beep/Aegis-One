@@ -1,7 +1,7 @@
 using System.IO;
 using Spectre.Console;
 
-namespace FeatherCli.Commands.Migrate.Validators;
+namespace AegisOneCli.Commands.Migrate.Validators;
 
 public class PterodactylInstallationValidator
 {

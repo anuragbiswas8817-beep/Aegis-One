@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -56,7 +56,7 @@ export function PluginSlot({
 
     if (!pluginUi) {
         return (
-            <div className={className} data-fp-slot={id}>
+            <div className={className} data-aegisone-slot={id}>
                 {children}
             </div>
         );
@@ -78,7 +78,7 @@ export function PluginSlot({
         const wrapClass = className === 'contents' ? undefined : className;
         return (
             <PluginErrorBoundary>
-                <div className={cn('fp-plugin-slot', wrapClass)} data-fp-slot={id} data-fp-slot-replaced='1'>
+                <div className={cn('aegisone-plugin-slot', wrapClass)} data-aegisone-slot={id} data-aegisone-slot-replaced='1'>
                     {replaced}
                 </div>
             </PluginErrorBoundary>
@@ -89,10 +89,10 @@ export function PluginSlot({
 
     return (
         <PluginErrorBoundary>
-            <div className={cn('fp-plugin-slot', className)} data-fp-slot={id}>
+            <div className={cn('aegisone-plugin-slot', className)} data-aegisone-slot={id}>
                 {children}
                 {actions.length > 0 ? (
-                    <div className='fp-plugin-slot-actions mt-2 flex flex-wrap gap-2' data-fp-slot-actions={id}>
+                    <div className='aegisone-plugin-slot-actions mt-2 flex flex-wrap gap-2' data-aegisone-slot-actions={id}>
                         {actions.map((action) => (
                             <button
                                 key={action.id}

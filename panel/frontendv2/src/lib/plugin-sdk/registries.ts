@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -71,7 +71,7 @@ class PluginModalRegistry {
 
     open(id: string, props: Record<string, unknown> = {}): void {
         if (!this.modals.has(id)) {
-            console.warn(`[FeatherPanel] Unknown modal: ${id}`);
+            console.warn(`[AegisOne] Unknown modal: ${id}`);
             return;
         }
         this.state = { open: true, id, props };
@@ -122,7 +122,7 @@ class PluginSearchRegistry {
                 const results = await provider.search(query);
                 out.push(...results);
             } catch (err) {
-                console.error(`[FeatherPanel] search provider ${provider.id} failed`, err);
+                console.error(`[AegisOne] search provider ${provider.id} failed`, err);
             }
         }
         return out;

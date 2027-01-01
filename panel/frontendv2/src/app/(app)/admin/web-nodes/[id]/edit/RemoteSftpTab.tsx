@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,8 +17,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Input } from '@/components/aegisoneui/Input';
 import { Select } from '@/components/ui/select-native';
 import { Label } from '@/components/ui/label';
 import { Globe, KeyRound } from 'lucide-react';
@@ -34,7 +34,7 @@ interface RemoteSftpTabProps {
 export function RemoteSftpTab({ form, setForm, errors }: RemoteSftpTabProps) {
     const { t } = useTranslation();
     const { settings } = useSettings();
-    const panelAppName = settings?.app_name?.trim() || 'FeatherPanel';
+    const panelAppName = settings?.app_name?.trim() || 'AegisOne';
 
     return (
         <div className='space-y-6'>
@@ -158,7 +158,7 @@ export function RemoteSftpTab({ form, setForm, errors }: RemoteSftpTabProps) {
             >
                 <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
                     <div className='space-y-2 md:col-span-2'>
-                        <p className='text-muted-foreground fp-surface-inset rounded-lg border px-3 py-2 text-xs leading-relaxed'>
+                        <p className='text-muted-foreground aegisone-surface-inset rounded-lg border px-3 py-2 text-xs leading-relaxed'>
                             {t('admin.webNodes.form.ftp_security_note')}
                         </p>
                     </div>

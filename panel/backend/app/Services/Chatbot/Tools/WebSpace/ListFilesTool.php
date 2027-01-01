@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@
 namespace App\Services\Chatbot\Tools\WebSpace;
 
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Services\Chatbot\Tools\ToolInterface;
 
 class ListFilesTool implements ToolInterface
@@ -33,7 +33,7 @@ class ListFilesTool implements ToolInterface
             return ['success' => false, 'error' => 'Web node not found.'];
         }
         $directory = isset($params['directory']) && is_scalar($params['directory']) ? (string) $params['directory'] : '/';
-        $daemon = FeatherQuilldClient::listWebSpaceFiles($access['webNode'], $access['uuid'], $directory);
+        $daemon = AegisOneQuilldClient::listWebSpaceFiles($access['webNode'], $access['uuid'], $directory);
         if (!$daemon['ok']) {
             return ['success' => false, 'error' => $daemon['error'] ?? 'Failed to list files'];
         }

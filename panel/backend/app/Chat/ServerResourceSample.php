@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,7 +30,7 @@ class ServerResourceSample
     /** Seven days plus one bucket, so a full 7 day window is always available. */
     public const RETENTION_SECONDS = 7 * 86400 + self::INTERVAL_SECONDS;
 
-    private static string $table = 'featherpanel_server_resource_samples';
+    private static string $table = 'aegisone_server_resource_samples';
 
     /**
      * Store one sample per server for a bucket. Re-running the same bucket is a no-op.

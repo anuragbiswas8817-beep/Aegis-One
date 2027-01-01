@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import axios, { AxiosError, type AxiosInstance } from 'axios';
 
 /**
- * Resumable chunked uploads to FeatherWings (`/upload/chunk`).
+ * Resumable chunked uploads to AegisOneWings (`/upload/chunk`).
  *
  * Big files are sent as raw parts below the proxy's per-request limit
  * (Cloudflare: 100 MB). The upload id is derived from the server, folder and
@@ -66,7 +66,7 @@ function hash53(str: string, seed = 0): number {
 /** Stable id for one file going to one folder on one server. */
 export function chunkedUploadId(serverUuid: string, directory: string, file: File): string {
     const key = `${serverUuid}|${directory}|${file.name}|${file.size}|${file.lastModified}`;
-    return `fp-${hash53(key).toString(36)}-${hash53(key, 7).toString(36)}`;
+    return `aegisone-${hash53(key).toString(36)}-${hash53(key, 7).toString(36)}`;
 }
 
 function withParams(url: string, params: Record<string, string | number>): string {

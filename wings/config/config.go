@@ -25,10 +25,10 @@ import (
 	"github.com/creasty/defaults"
 	"gopkg.in/yaml.v2"
 
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
-const DefaultLocation = "/etc/featherpanel/config.yml"
+const DefaultLocation = "/etc/aegisone/config.yml"
 
 // DefaultTLSConfig sets sane defaults to use when configuring the internal
 // webserver to listen for public connections.
@@ -100,8 +100,8 @@ type FastDLConfiguration struct {
 	PublicHostname string `json:"public_hostname" yaml:"public_hostname"`
 
 	// NginxConfigPath is the path where nginx config files will be written.
-	// Defaults to /etc/nginx/sites-available/featherwings-fastdl
-	NginxConfigPath string `default:"/etc/nginx/sites-available/featherwings-fastdl" json:"nginx_config_path" yaml:"nginx_config_path"`
+	// Defaults to /etc/nginx/sites-available/aegisonewings-fastdl
+	NginxConfigPath string `default:"/etc/nginx/sites-available/aegisonewings-fastdl" json:"nginx_config_path" yaml:"nginx_config_path"`
 }
 
 // ApiConfiguration defines the configuration for the internal API that is
@@ -208,13 +208,13 @@ type UpdateConfiguration struct {
 	DisableChecksum bool `default:"false" yaml:"disable_checksum"`
 
 	// RestartCommand, when set, is executed after a successful self-update.
-	RestartCommand string `default:"systemctl restart featherwings" yaml:"restart_command"`
+	RestartCommand string `default:"systemctl restart aegisonewings" yaml:"restart_command"`
 
 	// RepoOwner defines the default GitHub repository owner used for self-updates.
-	RepoOwner string `default:"mythicalltd" yaml:"repo_owner"`
+	RepoOwner string `default:"anuragbiswas8817-beep" yaml:"repo_owner"`
 
 	// RepoName defines the default GitHub repository name used for self-updates.
-	RepoName string `default:"featherwings" yaml:"repo_name"`
+	RepoName string `default:"Aegis-One" yaml:"repo_name"`
 
 	// GitHubBinaryTemplate defines the asset name template (supports {arch} placeholder).
 	GitHubBinaryTemplate string `default:"wings_linux_{arch}" yaml:"github_binary_template"`
@@ -230,7 +230,7 @@ type UpdateConfiguration struct {
 // server allocations.
 type AllocationFirewallConfiguration struct {
 	// Enabled adds an ACCEPT rule for every port allocated to a server on this
-	// node to the FEATHER-ALLOC chains, reached from Docker's DOCKER-USER chain.
+	// node to the AEGISONE-ALLOC chains, reached from Docker's DOCKER-USER chain.
 	// The rules are removed again when an allocation goes away or this is
 	// turned off. Rules never drop or reject traffic.
 	Enabled bool `default:"false" json:"enabled" yaml:"enabled"`
@@ -252,34 +252,34 @@ type SystemConfiguration struct {
 	// in the host firewall. Off by default.
 	AllocationFirewall AllocationFirewallConfiguration `json:"allocation_firewall" yaml:"allocation_firewall"`
 
-	// The root directory where all of the featherpanel data is stored at.
-	RootDirectory string `default:"/var/lib/featherpanel" json:"-" yaml:"root_directory"`
+	// The root directory where all of the aegisone data is stored at.
+	RootDirectory string `default:"/var/lib/aegisone" json:"-" yaml:"root_directory"`
 
 	// Directory where logs for server installations and other wings events are logged.
-	LogDirectory string `default:"/var/log/featherpanel" json:"-" yaml:"log_directory"`
+	LogDirectory string `default:"/var/log/aegisone" json:"-" yaml:"log_directory"`
 
 	// Directory where the server data is stored at.
-	Data string `default:"/var/lib/featherpanel/volumes" json:"-" yaml:"data"`
+	Data string `default:"/var/lib/aegisone/volumes" json:"-" yaml:"data"`
 
 	// Directory where server archives for transferring will be stored.
-	ArchiveDirectory string `default:"/var/lib/featherpanel/archives" json:"-" yaml:"archive_directory"`
+	ArchiveDirectory string `default:"/var/lib/aegisone/archives" json:"-" yaml:"archive_directory"`
 
 	// Directory where local backups will be stored on the machine.
-	BackupDirectory string `default:"/var/lib/featherpanel/backups" json:"-" yaml:"backup_directory"`
+	BackupDirectory string `default:"/var/lib/aegisone/backups" json:"-" yaml:"backup_directory"`
 
 	// Directory where whole-node Wings backups are stored (outside volumes so they
 	// are not exposed over SFTP).
-	NodeBackupDirectory string `default:"/var/lib/featherpanel/wings_backup" json:"-" yaml:"node_backup_directory"`
+	NodeBackupDirectory string `default:"/var/lib/aegisone/wings_backup" json:"-" yaml:"node_backup_directory"`
 
 	// Directory where per-server file revision databases are stored.
-	DiffsDirectory string `default:"/var/lib/featherpanel/diffs" json:"-" yaml:"diffs_directory"`
+	DiffsDirectory string `default:"/var/lib/aegisone/diffs" json:"-" yaml:"diffs_directory"`
 
-	// TmpDirectory specifies where temporary files for featherpanel installation processes
+	// TmpDirectory specifies where temporary files for aegisone installation processes
 	// should be created. This supports environments running docker-in-docker.
-	TmpDirectory string `default:"/tmp/featherpanel" json:"-" yaml:"tmp_directory"`
+	TmpDirectory string `default:"/tmp/aegisone" json:"-" yaml:"tmp_directory"`
 
 	// The user that should own all of the server files, and be used for containers.
-	Username string `default:"featherpanel" yaml:"username"`
+	Username string `default:"aegisone" yaml:"username"`
 
 	// The timezone for this Wings instance. This is detected by Wings automatically if possible,
 	// and falls back to UTC if not able to be detected. If you need to set this manually, that
@@ -312,8 +312,8 @@ type SystemConfiguration struct {
 		// read-only in the container at /etc/passwd and /etc/group, so the
 		// container user has a name and a group.
 		Passwd     bool   `json:"mount_passwd" yaml:"mount_passwd" default:"true"`
-		PasswdFile string `json:"passwd_file" yaml:"passwd_file" default:"/etc/featherpanel/passwd"`
-		GroupFile  string `json:"group_file" yaml:"group_file" default:"/etc/featherpanel/group"`
+		PasswdFile string `json:"passwd_file" yaml:"passwd_file" default:"/etc/aegisone/passwd"`
+		GroupFile  string `json:"group_file" yaml:"group_file" default:"/etc/aegisone/group"`
 	} `yaml:"user"`
 
 	// MachineID controls the mounting of a generated `/etc/machine-id` file into containers started by Wings.
@@ -494,7 +494,7 @@ type ResticBackups struct {
 	// Binary is the restic executable path or name.
 	Binary string `default:"restic" json:"binary" yaml:"binary"`
 
-	// Repository is the restic repository, for example "/var/lib/featherpanel/restic",
+	// Repository is the restic repository, for example "/var/lib/aegisone/restic",
 	// "s3:s3.amazonaws.com/bucket/path", "b2:bucket:path", "sftp:user@host:/path"
 	// or "rclone:remote:path". It is passed as RESTIC_REPOSITORY.
 	Repository string `json:"repository" yaml:"repository"`
@@ -511,7 +511,7 @@ type ResticBackups struct {
 	Env map[string]string `json:"env" yaml:"env"`
 
 	// Host is the host name stored with each snapshot (--host).
-	Host string `default:"featherwings" json:"host" yaml:"host"`
+	Host string `default:"aegisonewings" json:"host" yaml:"host"`
 
 	// AutoInit initializes the repository when it does not exist yet.
 	AutoInit bool `default:"true" json:"auto_init" yaml:"auto_init"`
@@ -546,7 +546,7 @@ type KopiaBackups struct {
 
 	// RepositoryType and RepositoryFlags describe the repository to connect to
 	// when ConfigFile does not exist yet, e.g. "filesystem" with
-	// ["--path=/var/lib/featherpanel/kopia"], or "s3" with
+	// ["--path=/var/lib/aegisone/kopia"], or "s3" with
 	// ["--bucket=backups", "--endpoint=s3.example.com"]. Every flag must start
 	// with "--". Credentials belong in Env (AWS_SECRET_ACCESS_KEY, B2_KEY, ...).
 	RepositoryType  string   `json:"repository_type" yaml:"repository_type"`
@@ -601,8 +601,8 @@ type PBSBackups struct {
 	// Set only for self-signed or otherwise untrusted certificates.
 	Fingerprint string `json:"fingerprint" yaml:"fingerprint"`
 
-	// Namespace is the PBS namespace for FeatherPanel backups (default "featherpanel").
-	Namespace string `default:"featherpanel" json:"namespace" yaml:"namespace"`
+	// Namespace is the PBS namespace for AegisOne backups (default "aegisone").
+	Namespace string `default:"aegisone" json:"namespace" yaml:"namespace"`
 
 	// Binary is the proxmox-backup-client executable path/name.
 	Binary string `default:"proxmox-backup-client" json:"binary" yaml:"binary"`
@@ -711,7 +711,7 @@ type Token struct {
 }
 
 // SentryConfiguration configures error reporting to GlitchTip or any
-// Sentry-compatible backend. Ships enabled with the FeatherPanel default DSN;
+// Sentry-compatible backend. Ships enabled with the AegisOne default DSN;
 // operators can point dsn at their own project or set enabled: false.
 type SentryConfiguration struct {
 	// Enabled controls whether the SDK is initialized. When false, no events are sent.
@@ -743,7 +743,7 @@ type Configuration struct {
 	// ignored if debug mode is enabled.
 	Quiet bool
 
-	AppName string `default:"FeatherPanel" json:"app_name" yaml:"app_name"`
+	AppName string `default:"AegisOne" json:"app_name" yaml:"app_name"`
 
 	// A unique identifier for this node in the Panel.
 	Uuid string
@@ -802,15 +802,15 @@ type Configuration struct {
 	// Health controls the thresholds used by the readiness check.
 	Health HealthConfiguration `json:"-" yaml:"health"`
 
-	// FeatherProxy connects server containers to private networks managed by
-	// the FeatherProxy agent running on this node.
-	FeatherProxy FeatherProxyConfiguration `json:"featherproxy" yaml:"featherproxy"`
+	// AegisOneProxy connects server containers to private networks managed by
+	// the AegisOneProxy agent running on this node.
+	AegisOneProxy AegisOneProxyConfiguration `json:"aegisoneproxy" yaml:"aegisoneproxy"`
 }
 
-// FeatherProxyConfiguration points Wings at the local FeatherProxy agent.
-type FeatherProxyConfiguration struct {
+// AegisOneProxyConfiguration points Wings at the local AegisOneProxy agent.
+type AegisOneProxyConfiguration struct {
 	// Enabled turns on the integration. Servers then get their private network
-	// addresses, FEATHERPROXY_* variables and internal DNS when created.
+	// addresses, AEGISONEPROXY_* variables and internal DNS when created.
 	Enabled bool `default:"false" json:"enabled" yaml:"enabled"`
 
 	// Url is the base URL of the agent's API.
@@ -821,7 +821,7 @@ type FeatherProxyConfiguration struct {
 
 	// ConfigFile is the agent's configuration, read for its API token when
 	// Token is empty.
-	ConfigFile string `default:"/etc/featherproxy/config.yml" json:"config_file" yaml:"config_file"`
+	ConfigFile string `default:"/etc/aegisoneproxy/config.yml" json:"config_file" yaml:"config_file"`
 
 	// Timeout, in seconds, of a request to the agent.
 	Timeout int `default:"5" json:"timeout" yaml:"timeout"`
@@ -1078,14 +1078,14 @@ func WriteToDisk(c *Configuration) error {
 	return writeFileAtomic(c.path, b)
 }
 
-// EnsureFeatherUser ensures that the FeatherPanel core user exists on the
+// EnsureAegisOneUser ensures that the AegisOne core user exists on the
 // system. This user will be the owner of all data in the root data directory
 // and is used as the user within containers. If files are not owned by this
 // user there will be issues with permissions on Docker mount points.
 //
 // This function IS NOT thread safe and should only be called in the main thread
 // when the application is booting.
-func EnsureFeatherUser() error {
+func EnsureAegisOneUser() error {
 	sysName, err := getSystemName()
 	if err != nil {
 		return err
@@ -1105,7 +1105,7 @@ func EnsureFeatherUser() error {
 
 	// Our way of detecting if wings is running inside of Docker.
 	if sysName == "distroless" {
-		_config.System.Username = system.FirstNotEmpty(os.Getenv("WINGS_USERNAME"), "featherpanel")
+		_config.System.Username = system.FirstNotEmpty(os.Getenv("WINGS_USERNAME"), "aegisone")
 		_config.System.User.Uid = system.MustInt(system.FirstNotEmpty(os.Getenv("WINGS_UID"), "988"))
 		_config.System.User.Gid = system.MustInt(system.FirstNotEmpty(os.Getenv("WINGS_GID"), "988"))
 		return nil
@@ -1123,7 +1123,7 @@ func EnsureFeatherUser() error {
 		return nil
 	}
 
-	log.WithField("username", _config.System.Username).Info("checking for feather system user")
+	log.WithField("username", _config.System.Username).Info("checking for aegisone system user")
 	u, err := user.Lookup(_config.System.Username)
 	// If an error is returned but it isn't the unknown user error just abort
 	// the process entirely. If we did find a user, return it immediately.

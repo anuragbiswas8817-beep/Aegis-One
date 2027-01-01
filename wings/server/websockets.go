@@ -7,8 +7,8 @@ import (
 	"github.com/apex/log"
 	"github.com/google/uuid"
 
-	"github.com/mythicalltd/featherwings/server/collab"
-	"github.com/mythicalltd/featherwings/server/diff"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/collab"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/diff"
 )
 
 // Diff returns the file revision history manager for this server.

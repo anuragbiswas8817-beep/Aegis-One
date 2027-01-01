@@ -1,6 +1,6 @@
-# FeatherPanel observability stack: Prometheus + Loki + Grafana Alloy + Grafana.
+# AegisOne observability stack: Prometheus + Loki + Grafana Alloy + Grafana.
 # See README.md in this folder before starting it.
-name: featherpanel-observability
+name: aegisone-observability
 
 services:
   prometheus:
@@ -14,7 +14,7 @@ services:
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
-      - ./secrets/featherpanel-metrics-token:/etc/prometheus/featherpanel-metrics-token:ro
+      - ./secrets/aegisone-metrics-token:/etc/prometheus/aegisone-metrics-token:ro
       - prometheus_data:/prometheus
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -41,12 +41,12 @@ services:
       - /etc/alloy/config.alloy
     environment:
       LOKI_PUSH_URL: http://loki:3100/loki/api/v1/push
-      FEATHERPANEL_INSTANCE: ${FEATHERPANEL_INSTANCE:-featherpanel}
+      AEGISONE_INSTANCE: ${AEGISONE_INSTANCE:-aegisone}
     volumes:
       - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
-      # FeatherPanel's storage/logs volume (holds featherpanel.json.log).
-      - featherpanel_logs:/featherpanel/logs:ro
-      # Container stdout/stderr, for FEATHERPANEL_LOG_JSON_TARGET=stderr setups.
+      # AegisOne's storage/logs volume (holds aegisone.json.log).
+      - aegisone_logs:/aegisone/logs:ro
+      # Container stdout/stderr, for AEGISONE_LOG_JSON_TARGET=stderr setups.
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - alloy_data:/var/lib/alloy/data
     depends_on:
@@ -64,7 +64,7 @@ services:
     environment:
       GF_USERS_ALLOW_SIGN_UP: "false"
       GF_ANALYTICS_REPORTING_ENABLED: "false"
-      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/featherpanel-overview.json
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/aegisone-overview.json
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
       - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
@@ -80,8 +80,8 @@ volumes:
   loki_data:
   alloy_data:
   grafana_data:
-  featherpanel_logs:
-    # The volume created by FeatherPanel's own docker-compose.yml. The default
-    # name assumes the panel compose project is called "featherpanel".
+  aegisone_logs:
+    # The volume created by AegisOne's own docker-compose.yml. The default
+    # name assumes the panel compose project is called "aegisone".
     external: true
-    name: ${FEATHERPANEL_LOGS_VOLUME:-featherpanel_featherpanel_logs}
+    name: ${AEGISONE_LOGS_VOLUME:-aegisone_aegisone_logs}

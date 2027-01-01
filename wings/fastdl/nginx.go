@@ -10,8 +10,8 @@ import (
 	"emperror.dev/errors"
 	"github.com/apex/log"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
 )
 
 // GenerateNginxConfig generates an nginx configuration file for FastDL based on enabled servers.
@@ -34,7 +34,7 @@ func GenerateNginxConfig(manager *server.Manager) error {
 		return errors.Errorf("fastdl: configured port (%d) conflicts with Wings API port — please use a different port", fastdlCfg.Port)
 	}
 
-	// nginx (www-data) must traverse featherpanel-owned volume parents.
+	// nginx (www-data) must traverse aegisone-owned volume parents.
 	membershipChanged, err := EnsureNginxAccess()
 	if err != nil {
 		log.WithError(err).Warn("fastdl: failed to ensure nginx filesystem access")
@@ -57,7 +57,7 @@ func GenerateNginxConfig(manager *server.Manager) error {
 		// Still restart nginx if group membership changed so future FastDL works.
 		if membershipChanged {
 			if err := RestartNginx(); err != nil {
-				log.WithError(err).Warn("fastdl: nginx group updated but restart failed — restart nginx so www-data picks up the featherpanel group")
+				log.WithError(err).Warn("fastdl: nginx group updated but restart failed — restart nginx so www-data picks up the aegisone group")
 			}
 		}
 		return nil
@@ -69,7 +69,7 @@ func GenerateNginxConfig(manager *server.Manager) error {
 	// Write config file
 	configPath := fastdlCfg.NginxConfigPath
 	if configPath == "" {
-		configPath = "/etc/nginx/sites-available/featherwings-fastdl"
+		configPath = "/etc/nginx/sites-available/aegisonewings-fastdl"
 	}
 
 	// Ensure directory exists
@@ -84,7 +84,7 @@ func GenerateNginxConfig(manager *server.Manager) error {
 	log.WithField("path", configPath).Info("fastdl: nginx configuration generated")
 
 	// Create symlink to sites-enabled if it doesn't exist
-	sitesEnabled := "/etc/nginx/sites-enabled/featherwings-fastdl"
+	sitesEnabled := "/etc/nginx/sites-enabled/aegisonewings-fastdl"
 	if _, err := os.Lstat(sitesEnabled); err != nil {
 		if os.IsNotExist(err) {
 			if err := os.Symlink(configPath, sitesEnabled); err != nil {
@@ -98,7 +98,7 @@ func GenerateNginxConfig(manager *server.Manager) error {
 	// New group membership requires a full restart; otherwise a reload is enough.
 	if membershipChanged {
 		if err := RestartNginx(); err != nil {
-			log.WithError(err).Warn("fastdl: nginx config written but restart failed — restart nginx so www-data picks up the featherpanel group")
+			log.WithError(err).Warn("fastdl: nginx config written but restart failed — restart nginx so www-data picks up the aegisone group")
 		}
 	} else if err := ReloadNginx(); err != nil {
 		log.WithError(err).Warn("fastdl: nginx config written but reload failed — please reload nginx manually")

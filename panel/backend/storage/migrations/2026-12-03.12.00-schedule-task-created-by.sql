@@ -3,11 +3,11 @@
 SET @cnt := (
     SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
     WHERE TABLE_SCHEMA = DATABASE()
-      AND TABLE_NAME = 'featherpanel_server_schedules_tasks'
+      AND TABLE_NAME = 'aegisone_server_schedules_tasks'
       AND COLUMN_NAME = 'created_by'
 );
 SET @sql := IF(@cnt = 0,
-    'ALTER TABLE `featherpanel_server_schedules_tasks`
+    'ALTER TABLE `aegisone_server_schedules_tasks`
         ADD COLUMN `created_by` INT(11) NULL DEFAULT NULL AFTER `continue_on_failure`',
     'DO 0');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;

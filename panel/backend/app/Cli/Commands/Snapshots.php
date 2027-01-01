@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -36,12 +36,12 @@ class Snapshots extends App implements CommandBuilder
      * Tables to exclude from backups and restore operations.
      */
     private const EXCLUDED_TABLES = [
-        'featherpanel_server_activities',
-        'featherpanel_featherzerotrust_scan_logs',
-        'featherpanel_featherzerotrust_cron_logs',
-        'featherpanel_chatbot_messages',
-        'featherpanel_chatbot_conversations',
-        'featherpanel_activity',
+        'aegisone_server_activities',
+        'aegisone_aegisonezerotrust_scan_logs',
+        'aegisone_aegisonezerotrust_cron_logs',
+        'aegisone_chatbot_messages',
+        'aegisone_chatbot_conversations',
+        'aegisone_activity',
     ];
 
     public static function execute(array $args): void

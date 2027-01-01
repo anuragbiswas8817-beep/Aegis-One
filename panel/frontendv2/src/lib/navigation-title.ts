@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,10 +17,10 @@ import type { NavigationItem } from '@/types/navigation';
 
 /** Pages that are not in the sidebar but belong to a sidebar entry, so the top bar shows that entry's title. */
 const ROUTE_ALIASES: readonly [string, string][] = [
-    ['/admin/feathercloud/products', '/admin/feathercloud/marketplace'],
-    ['/admin/feathercloud/plugins', '/admin/feathercloud/marketplace'],
-    ['/admin/feathercloud/spells', '/admin/feathercloud/marketplace'],
-    ['/admin/feathercloud/translations', '/admin/feathercloud/marketplace'],
+    ['/admin/aegisonecloud/products', '/admin/aegisonecloud/marketplace'],
+    ['/admin/aegisonecloud/plugins', '/admin/aegisonecloud/marketplace'],
+    ['/admin/aegisonecloud/spells', '/admin/aegisonecloud/marketplace'],
+    ['/admin/aegisonecloud/translations', '/admin/aegisonecloud/marketplace'],
     ['/admin/knowledgebase/articles', '/admin/knowledgebase/categories'],
 ];
 

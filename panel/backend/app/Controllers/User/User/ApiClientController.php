@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -1372,7 +1372,7 @@ class ApiClientController
             : gmdate('c');
 
         return ApiResponse::success([
-            'token_type' => 'featherpanel_api_key',
+            'token_type' => 'aegisone_api_key',
             'public_key' => $apiClient['public_key'],
             'private_key' => $apiClient['private_key'],
             'authorization_code' => $authorization['auth_code'] ?: null,
@@ -1660,7 +1660,7 @@ class ApiClientController
         }
 
         // Daemon clients approved through the OAuth2 device flow (e.g. the
-        // FeatherWings setup wizard) sign in with the public key as Bearer
+        // AegisOneWings setup wizard) sign in with the public key as Bearer
         // token, so mark the freshly minted key as public-key capable.
         if (ApiClient::updateApiClient($clientId, ['public_key_auth' => 1]) === false) {
             return ApiResponse::error('Failed to configure API credentials', 'API_CLIENT_CONFIG_FAILED', 500);
@@ -1798,7 +1798,7 @@ class ApiClientController
         ]);
 
         return ApiResponse::success([
-            'token_type' => 'featherpanel_api_key',
+            'token_type' => 'aegisone_api_key',
             'public_key' => $apiClient['public_key'],
             'private_key' => $apiClient['private_key'],
         ], 'Authorization code exchanged', 200);
@@ -2120,7 +2120,7 @@ class ApiClientController
         if ($mode === 'server') {
             $callbackDelivery = $this->deliverServerModeCallback((string) $authorization['callback_url'], [
                 'success' => true,
-                'token_type' => 'featherpanel_api_key',
+                'token_type' => 'aegisone_api_key',
                 'public_key' => $publicKey,
                 'private_key' => $privateKey,
                 'authorization_code' => $code,
@@ -2152,7 +2152,7 @@ class ApiClientController
             return ApiResponse::success([
                 'mode' => 'device',
                 'authorized' => true,
-                'token_type' => 'featherpanel_api_key',
+                'token_type' => 'aegisone_api_key',
                 'public_key' => $publicKey,
                 'private_key' => $privateKey,
                 'authorization_code' => $code,
@@ -2163,7 +2163,7 @@ class ApiClientController
         $redirectUrl = $this->buildCallbackFragmentRedirect((string) $authorization['callback_url'], [
             'public_key' => $publicKey,
             'private_key' => $privateKey,
-            'token_type' => 'featherpanel_api_key',
+            'token_type' => 'aegisone_api_key',
             'issued_at' => $issuedAt,
             'authorization_code' => $code,
         ]);
@@ -2297,7 +2297,7 @@ class ApiClientController
      */
     private function generateApiKey(): string
     {
-        return 'fp_' . bin2hex(random_bytes(32));
+        return 'aegisone_' . bin2hex(random_bytes(32));
     }
 
     /**

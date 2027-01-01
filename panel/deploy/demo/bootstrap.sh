@@ -77,10 +77,10 @@ ensure_users() {
 
 	ensure_user \
 		"${DEMO_ADMIN_USERNAME:-admin}" \
-		"${DEMO_ADMIN_EMAIL:-admin@featherpanel.com}" \
-		"Feather" \
+		"${DEMO_ADMIN_EMAIL:-admin@aegisone.com}" \
+		"AegisOne" \
 		"Admin" \
-		"${DEMO_ADMIN_PASSWORD:-admin@featherpanel.com}" \
+		"${DEMO_ADMIN_PASSWORD:-admin@aegisone.com}" \
 		"4"
 
 	# Extra role accounts for UI testing (same password as Account 1)
@@ -104,7 +104,7 @@ ensure_users() {
 seed_demo_infrastructure() {
 	log "Installing free example plugins..."
 	/bin/bash /demo/install-example-plugins.sh || log "WARNING: example plugins install failed (continuing)."
-	log "Seeding locations, Wings, servers, FeatherQuill webspaces, fake Proxmox VMs..."
+	log "Seeding locations, Wings, servers, AegisOneQuill webspaces, fake Proxmox VMs..."
 	php /demo/seed-infrastructure.php
 	log "Seeding banned users, suspended servers, tickets, KPI clutter..."
 	php /demo/seed-junk.php || log "WARNING: junk seed failed (continuing)."
@@ -113,12 +113,12 @@ seed_demo_infrastructure() {
 }
 
 write_daemon_configs() {
-	log "Writing FeatherWings config..."
-	DEMO_WINGS_CONFIG_PATH=/etc/featherpanel/config.yml php /demo/write-wings-config.php
+	log "Writing AegisOneWings config..."
+	DEMO_WINGS_CONFIG_PATH=/etc/aegisone/config.yml php /demo/write-wings-config.php
 
-	log "Writing FeatherQuilld config..."
-	DEMO_QUILL_CONFIG_PATH=/etc/featherquilld/config.yml php /demo/write-quilld-config.php || \
-		log "WARNING: FeatherQuilld config write failed (web node may be missing)."
+	log "Writing AegisOneQuilld config..."
+	DEMO_QUILL_CONFIG_PATH=/etc/aegisonequilld/config.yml php /demo/write-quilld-config.php || \
+		log "WARNING: AegisOneQuilld config write failed (web node may be missing)."
 
 	/bin/bash /demo/restart-wings.sh || true
 	/bin/bash /demo/restart-quilld.sh || true
@@ -163,9 +163,9 @@ print_credentials() {
 	cat <<EOF
 
 ========================================
-  FeatherPanel Demo ready
+  AegisOne Demo ready
 ========================================
-  Panel:  ${FEATHERPANEL_APP_URL:-http://localhost:8088}
+  Panel:  ${AEGISONE_APP_URL:-http://localhost:8088}
   Wings:  http://${DEMO_WINGS_FQDN:-localhost}:${DEMO_WINGS_DAEMON_PORT:-8081}
 
   Account 1 (Admin):
@@ -173,10 +173,10 @@ print_credentials() {
     Password: ${DEMO_USER_PASSWORD:-demoPassword}
 
   Account 2 (Admin):
-    Email:    ${DEMO_ADMIN_EMAIL:-admin@featherpanel.com}
-    Password: ${DEMO_ADMIN_PASSWORD:-admin@featherpanel.com}
+    Email:    ${DEMO_ADMIN_EMAIL:-admin@aegisone.com}
+    Password: ${DEMO_ADMIN_PASSWORD:-admin@aegisone.com}
 
-  Seeded: Wings + FeatherQuilld + fake Proxmox + banned users,
+  Seeded: Wings + AegisOneQuilld + fake Proxmox + banned users,
           suspended servers, tickets, knowledgebase, announcements,
           real MariaDB DBs, backup ghosts, schedules, subusers,
           custom env vars, import logs, Ghost + more webspaces, mailboxes,
@@ -191,7 +191,7 @@ EOF
 }
 
 main() {
-	mkdir -p "$BACKUPS_DIR" /etc/featherpanel /etc/featherquilld
+	mkdir -p "$BACKUPS_DIR" /etc/aegisone /etc/aegisonequilld
 
 	local needs_full_seed=1
 	if [ -f "$MARKER" ] && [ -f "$GOLDEN_PATH" ] && [ -f "$VERSION_MARKER" ] \
@@ -203,7 +203,7 @@ main() {
 	wait_for_panel
 
 	if [ "$needs_full_seed" -eq 0 ]; then
-		if [ ! -f /etc/featherpanel/config.yml ]; then
+		if [ ! -f /etc/aegisone/config.yml ]; then
 			write_daemon_configs
 		fi
 		log "Demo already bootstrapped (seed v${SEED_VERSION})."

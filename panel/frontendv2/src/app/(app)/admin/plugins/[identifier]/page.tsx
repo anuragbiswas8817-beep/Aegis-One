@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -40,16 +40,16 @@ import {
 import { useTranslation } from '@/contexts/TranslationContext';
 import { invalidatePluginRoutesCache } from '@/hooks/usePluginRoutes';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { cn } from '@/lib/utils';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 
 interface ConfigField {
@@ -152,7 +152,7 @@ function updateVisibilityEntry(
     };
 }
 
-const surfaceClass = 'fp-surface border';
+const surfaceClass = 'aegisone-surface border';
 const softPanelClass = 'border-border/35 bg-background/35';
 const mutedPanelClass = 'border-border/30 bg-muted/20';
 
@@ -661,7 +661,7 @@ export default function PluginDetailPage({ params }: { params: Promise<{ identif
                     <PageCard
                         title={t('admin.plugins.detail.tabs.overview')}
                         icon={ShieldCheck}
-                        className='fp-surface rounded-lg border p-6'
+                        className='aegisone-surface rounded-lg border p-6'
                     >
                         <div className='grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]'>
                             <div className='space-y-4'>
@@ -702,7 +702,7 @@ export default function PluginDetailPage({ params }: { params: Promise<{ identif
                             </div>
                         </div>
                         {hasIssues ? (
-                            <div className='fp-surface-inset mt-6 rounded-lg border p-4'>
+                            <div className='aegisone-surface-inset mt-6 rounded-lg border p-4'>
                                 <p className='text-foreground text-sm font-medium'>
                                     {t('admin.plugins.detail.attention')}
                                 </p>
@@ -728,14 +728,14 @@ export default function PluginDetailPage({ params }: { params: Promise<{ identif
                         title={t('admin.plugins.drawers.config.settings_title')}
                         description={t('admin.plugins.detail.settings_description')}
                         icon={Settings}
-                        className='fp-surface rounded-lg border p-6'
+                        className='aegisone-surface rounded-lg border p-6'
                         action={
                             configFields.length > 0 ? (
                                 <Button
                                     size='sm'
                                     onClick={saveAllSettings}
                                     disabled={savingSettings}
-                                    data-fp-save-shortcut
+                                    data-aegisone-save-shortcut
                                 >
                                     {savingSettings ? (
                                         <Loader2 className='mr-2 h-4 w-4 animate-spin' />
@@ -748,7 +748,7 @@ export default function PluginDetailPage({ params }: { params: Promise<{ identif
                         }
                     >
                         {missingConfigs.length > 0 ? (
-                            <div role='alert' className='fp-surface-inset mb-5 rounded-lg border p-4'>
+                            <div role='alert' className='aegisone-surface-inset mb-5 rounded-lg border p-4'>
                                 <p className='text-foreground text-sm font-medium'>
                                     {t('admin.plugins.detail.not_configured_title')}
                                 </p>
@@ -813,7 +813,7 @@ export default function PluginDetailPage({ params }: { params: Promise<{ identif
                                             </label>
                                         ) : field.type === 'select' ? (
                                             <select
-                                                className='fp-field w-full'
+                                                className='aegisone-field w-full'
                                                 value={config.settings[field.name] || ''}
                                                 required={isFieldRequired(field)}
                                                 data-testid={`plugin-setting-select-${field.name}`}
@@ -917,7 +917,7 @@ export default function PluginDetailPage({ params }: { params: Promise<{ identif
                         title={t('admin.plugins.drawers.config.visibility.title')}
                         description={t('admin.plugins.drawers.config.visibility.description')}
                         icon={EyeOff}
-                        className='fp-surface rounded-lg border p-6'
+                        className='aegisone-surface rounded-lg border p-6'
                     >
                         {visibilityEntryCount === 0 ? (
                             <div className='border-border/30 bg-muted/15 text-muted-foreground rounded-lg border border-dashed py-12 text-center text-sm'>
@@ -963,13 +963,13 @@ export default function PluginDetailPage({ params }: { params: Promise<{ identif
                         title={t('admin.plugins.drawers.config.spell_restrictions.title')}
                         description={t('admin.plugins.drawers.config.spell_restrictions.description')}
                         icon={SlidersHorizontal}
-                        className='fp-surface rounded-lg border p-6'
+                        className='aegisone-surface rounded-lg border p-6'
                         action={
                             <Button
                                 size='sm'
                                 onClick={saveSpellRestrictions}
                                 disabled={savingSpellRestrictions}
-                                data-fp-save-shortcut
+                                data-aegisone-save-shortcut
                             >
                                 {savingSpellRestrictions ? (
                                     <Loader2 className='mr-2 h-4 w-4 animate-spin' />
@@ -1079,7 +1079,7 @@ export default function PluginDetailPage({ params }: { params: Promise<{ identif
                     <PageCard
                         title={t('admin.plugins.detail.tabs.actions')}
                         icon={Package}
-                        className='fp-surface rounded-lg border p-6'
+                        className='aegisone-surface rounded-lg border p-6'
                     >
                         <div className='grid gap-3 sm:grid-cols-2 xl:grid-cols-3'>
                             <Button variant='outline' onClick={() => void loadPlugin()}>
@@ -1106,7 +1106,7 @@ export default function PluginDetailPage({ params }: { params: Promise<{ identif
                     <PageCard
                         title={t('admin.plugins.detail.health_title')}
                         icon={Activity}
-                        className='fp-surface rounded-lg border p-6'
+                        className='aegisone-surface rounded-lg border p-6'
                     >
                         <div className='space-y-4' data-testid='plugin-health-panel'>
                             <div className='flex flex-wrap items-center justify-between gap-3'>
@@ -1156,7 +1156,7 @@ export default function PluginDetailPage({ params }: { params: Promise<{ identif
                             </div>
                             {diagnostics?.autoDisabled ? (
                                 <div
-                                    className='fp-surface-inset rounded-lg border p-3 text-sm'
+                                    className='aegisone-surface-inset rounded-lg border p-3 text-sm'
                                     data-testid='plugin-auto-disabled-reason'
                                 >
                                     <p className='text-foreground font-medium'>
@@ -1173,7 +1173,7 @@ export default function PluginDetailPage({ params }: { params: Promise<{ identif
                             ) : null}
                             {diagnostics?.lastError?.message ? (
                                 <pre
-                                    className='fp-surface-inset overflow-x-auto rounded-lg border p-3 text-xs leading-5'
+                                    className='aegisone-surface-inset overflow-x-auto rounded-lg border p-3 text-xs leading-5'
                                     data-testid='plugin-last-error'
                                 >
                                     {[
@@ -1198,7 +1198,7 @@ export default function PluginDetailPage({ params }: { params: Promise<{ identif
                             <div>
                                 <p className='mb-2 text-sm font-medium'>{t('admin.plugins.detail.logs_title')}</p>
                                 {diagnostics?.logTail && diagnostics.logTail.length > 0 ? (
-                                    <pre className='fp-surface-inset max-h-80 overflow-auto rounded-lg border p-3 text-xs leading-5'>
+                                    <pre className='aegisone-surface-inset max-h-80 overflow-auto rounded-lg border p-3 text-xs leading-5'>
                                         {diagnostics.logTail.join('\n')}
                                     </pre>
                                 ) : (

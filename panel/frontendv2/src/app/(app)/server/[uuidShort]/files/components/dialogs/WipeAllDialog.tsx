@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -57,7 +57,7 @@ export function WipeAllDialog({ open, onOpenChange, uuid, onSuccess }: WipeAllDi
             dangerFrame
             title={
                 <span className='flex items-center gap-3'>
-                    <span className='fp-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border text-red-700 dark:text-red-400'>
+                    <span className='aegisone-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border text-red-700 dark:text-red-400'>
                         <AlertTriangle className='h-5 w-5' />
                     </span>
                     <span className='text-xl font-semibold text-red-500'>{t('files.dialogs.wipe.title')}</span>

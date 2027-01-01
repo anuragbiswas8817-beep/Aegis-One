@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Working FeatherPanel backend (`backend/`)
+- Working AegisOne backend (`backend/`)
 - PHP 8.5+ recommended (`php=` dependency)
 - `APP_DEVELOPER_MODE=true` for UI scaffolding / export
 - Optional Node/Vite for `Frontend/App` SPAs
@@ -99,4 +99,4 @@ php cli makemigration
 | Identifier | Folder name + settings namespace |
 | Entry class | Root `AppPlugin` implementation |
 | Spell / Realm | Use these (not egg/nest) |
-| `.fpa` | Packaged zip for install |
+| `.aegisone` | Packaged zip for install |

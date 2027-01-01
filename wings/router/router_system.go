@@ -14,15 +14,15 @@ import (
 	"github.com/apex/log"
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/firewall/allocfw"
-	"github.com/mythicalltd/featherwings/internal/diagnostics"
-	"github.com/mythicalltd/featherwings/internal/selfupdate"
-	"github.com/mythicalltd/featherwings/router/middleware"
-	"github.com/mythicalltd/featherwings/router/tokens"
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/server/installer"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/firewall/allocfw"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/diagnostics"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/selfupdate"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/middleware"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/tokens"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/installer"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 const restartCommandTimeout = 30 * time.Second
@@ -622,7 +622,7 @@ func postSystemSelfUpdate(c *gin.Context) {
 		repoOwner = cfg.System.Updates.RepoOwner
 	}
 	if repoOwner == "" {
-		repoOwner = "mythicalltd"
+		repoOwner = "anuragbiswas8817-beep"
 	}
 
 	repoName := strings.TrimSpace(req.RepoName)
@@ -630,7 +630,7 @@ func postSystemSelfUpdate(c *gin.Context) {
 		repoName = cfg.System.Updates.RepoName
 	}
 	if repoName == "" {
-		repoName = "featherwings"
+		repoName = "Aegis-One"
 	}
 
 	targetVersion := strings.TrimSpace(req.Version)

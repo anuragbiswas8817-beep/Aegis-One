@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Copy } from 'lucide-react';
 
 interface SupportCommandBlockProps {
@@ -26,13 +26,13 @@ interface SupportCommandBlockProps {
 
 export function SupportCommandBlock({ command, copyLabel, onCopy }: SupportCommandBlockProps) {
     return (
-        <div className='overflow-hidden rounded-lg border border-[var(--fp-surface-border)] bg-zinc-950'>
-            <div className='flex justify-end border-b border-[var(--fp-surface-border)] bg-zinc-900 px-3 py-2'>
+        <div className='overflow-hidden rounded-lg border border-[var(--aegisone-surface-border)] bg-zinc-950'>
+            <div className='flex justify-end border-b border-[var(--aegisone-surface-border)] bg-zinc-900 px-3 py-2'>
                 <Button
                     type='button'
                     variant='plain'
                     size='sm'
-                    className='border border-[var(--fp-surface-border)] bg-zinc-800 text-zinc-100 hover:border-[var(--fp-surface-border)] hover:bg-zinc-700 hover:text-white'
+                    className='border border-[var(--aegisone-surface-border)] bg-zinc-800 text-zinc-100 hover:border-[var(--aegisone-surface-border)] hover:bg-zinc-700 hover:text-white'
                     onClick={onCopy}
                 >
                     <Copy className='mr-2 h-4 w-4 shrink-0' />

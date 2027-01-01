@@ -6,11 +6,11 @@
 SET @cnt := (
     SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
     WHERE TABLE_SCHEMA = DATABASE()
-      AND TABLE_NAME = 'featherpanel_server_schedules'
+      AND TABLE_NAME = 'aegisone_server_schedules'
       AND COLUMN_NAME = 'chain_next_at'
 );
 SET @sql := IF(@cnt = 0,
-    'ALTER TABLE `featherpanel_server_schedules`
+    'ALTER TABLE `aegisone_server_schedules`
         ADD COLUMN `chain_next_at` TIMESTAMP NULL DEFAULT NULL AFTER `next_run_at`,
         ADD COLUMN `chain_done_tasks` TEXT NULL DEFAULT NULL AFTER `chain_next_at`,
         ADD COLUMN `chain_executed` INT(11) UNSIGNED NOT NULL DEFAULT 0 AFTER `chain_done_tasks`,

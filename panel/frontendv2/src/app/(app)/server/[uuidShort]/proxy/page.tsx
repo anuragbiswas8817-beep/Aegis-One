@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ import axios, { AxiosError } from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { ArrowRightLeft, CheckCircle, Plus, Trash2, RefreshCw, Network, Globe, Info, Loader2 } from 'lucide-react';
 
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
@@ -31,11 +31,11 @@ import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { cn, isEnabled } from '@/lib/utils';
 import type { Proxy, ProxiesResponse } from '@/types/server';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
 import { safeBack } from '@/lib/safe-back';
 import { supportsDaemonFeature } from '@/lib/daemonCapabilities';
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { Sensitive } from '@/components/common/Sensitive';
 

@@ -1,4 +1,4 @@
 INSERT INTO
-	`featherpanel_permissions` (`role_id`, `permission`)
+	`aegisone_permissions` (`role_id`, `permission`)
 VALUES
 	('4', 'admin.root');

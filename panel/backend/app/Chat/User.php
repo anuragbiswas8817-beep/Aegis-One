@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,7 @@ use App\Helpers\Impersonation;
 use App\Config\ConfigInterface;
 
 /**
- * User service/model for CRUD operations on the featherpanel_users table.
+ * User service/model for CRUD operations on the aegisone_users table.
  */
 class User
 {
@@ -45,7 +45,7 @@ class User
     /**
      * @var string The users table name
      */
-    private static string $table = 'featherpanel_users';
+    private static string $table = 'aegisone_users';
 
     private static ?array $columnsCache = null;
 
@@ -475,7 +475,7 @@ class User
         $stmt = $pdo->prepare($sql);
         $success = $stmt->execute(['id' => $id]);
         if ($success && is_string($uuid) && $uuid !== '') {
-            $policyDelete = $pdo->prepare("DELETE FROM featherpanel_node_visibility_policies WHERE subject_type = 'user' AND subject_id = :subject_id");
+            $policyDelete = $pdo->prepare("DELETE FROM aegisone_node_visibility_policies WHERE subject_type = 'user' AND subject_id = :subject_id");
             $policyDelete->execute(['subject_id' => $uuid]);
         }
 
@@ -703,7 +703,7 @@ class User
      */
     public static function generateAccountToken(): string
     {
-        $appName = App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_NAME, 'featherpanel');
+        $appName = App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_NAME, 'aegisone');
         $tokenID = strtolower($appName) . '_authtoken_' . bin2hex(random_bytes(16));
 
         return $tokenID;
@@ -761,14 +761,14 @@ class User
         // skip what was stored during an impersonation. The extra 15 minutes cover the
         // console token, which outlives the impersonation, and the Wings reporting delay.
         $ownServerActivity = ' AND NOT EXISTS (
-                               SELECT 1 FROM featherpanel_activity i
+                               SELECT 1 FROM aegisone_activity i
                                WHERE i.user_uuid = u.uuid AND i.name = \'impersonation_start\' AND i.actor_uuid != i.user_uuid
                                  AND sa.created_at BETWEEN i.created_at AND i.created_at + INTERVAL ' . (Impersonation::TTL + 900) . ' SECOND)';
         $pdo = Database::getPdoConnection();
-        $stmtIps = $pdo->prepare('SELECT DISTINCT a.ip_address FROM featherpanel_activity a WHERE a.user_uuid = ? AND a.ip_address IS NOT NULL AND a.ip_address != \'\' AND a.created_at > ?' . $ownPanelActivity);
+        $stmtIps = $pdo->prepare('SELECT DISTINCT a.ip_address FROM aegisone_activity a WHERE a.user_uuid = ? AND a.ip_address IS NOT NULL AND a.ip_address != \'\' AND a.created_at > ?' . $ownPanelActivity);
         $stmtIps->execute([$userUuid, $since]);
         $sourceIps = array_column($stmtIps->fetchAll(\PDO::FETCH_ASSOC), 'ip_address');
-        $stmtIps = $pdo->prepare('SELECT DISTINCT sa.ip FROM featherpanel_server_activities sa INNER JOIN ' . self::$table . ' u ON u.id = sa.user_id WHERE sa.user_id = ? AND sa.ip IS NOT NULL AND sa.ip != \'\' AND sa.`timestamp` > ?' . $ownServerActivity);
+        $stmtIps = $pdo->prepare('SELECT DISTINCT sa.ip FROM aegisone_server_activities sa INNER JOIN ' . self::$table . ' u ON u.id = sa.user_id WHERE sa.user_id = ? AND sa.ip IS NOT NULL AND sa.ip != \'\' AND sa.`timestamp` > ?' . $ownServerActivity);
         $stmtIps->execute([(int) $user['id'], $since]);
         $sourceIps = array_merge($sourceIps, array_column($stmtIps->fetchAll(\PDO::FETCH_ASSOC), 'ip'));
 
@@ -807,7 +807,7 @@ class User
 
             $sql = 'SELECT u.uuid, u.username, u.email, u.avatar, u.banned, u.first_ip, u.last_ip, u.last_seen, u.role_id,
                            a.ip_address AS shared_ip, \'panel_activity\' AS match_source
-                    FROM featherpanel_activity a
+                    FROM aegisone_activity a
                     INNER JOIN ' . self::$table . ' u ON u.uuid = a.user_uuid' . $resetJoin . '
                     WHERE a.ip_address IN (' . $placeholders . ') AND u.uuid != ? AND a.created_at > ' . $after . $ownPanelActivity;
             $params = array_merge($sourceIps, [$userUuid, $since, AltDetectionReset::EPOCH]);
@@ -817,7 +817,7 @@ class User
 
             $sqlServer = 'SELECT u.uuid, u.username, u.email, u.avatar, u.banned, u.first_ip, u.last_ip, u.last_seen, u.role_id,
                                   sa.ip AS shared_ip, \'server_activity\' AS match_source
-                           FROM featherpanel_server_activities sa
+                           FROM aegisone_server_activities sa
                            INNER JOIN ' . self::$table . ' u ON u.id = sa.user_id' . $resetJoin . '
                            WHERE sa.ip IN (' . $placeholders . ') AND u.uuid != ? AND sa.`timestamp` > ' . $after . $ownServerActivity;
             $stmtServer = $pdo->prepare($sqlServer);

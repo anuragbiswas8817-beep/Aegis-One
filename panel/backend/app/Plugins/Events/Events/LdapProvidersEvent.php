@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class LdapProvidersEvent implements PluginEvent
      */
     public static function onLdapProviderCreated(): string
     {
-        return 'featherpanel:ldap:provider:create';
+        return 'aegisone:ldap:provider:create';
     }
 
     /**
@@ -34,7 +34,7 @@ class LdapProvidersEvent implements PluginEvent
      */
     public static function onLdapProviderUpdated(): string
     {
-        return 'featherpanel:ldap:provider:update';
+        return 'aegisone:ldap:provider:update';
     }
 
     /**
@@ -42,6 +42,6 @@ class LdapProvidersEvent implements PluginEvent
      */
     public static function onLdapProviderDeleted(): string
     {
-        return 'featherpanel:ldap:provider:delete';
+        return 'aegisone:ldap:provider:delete';
     }
 }

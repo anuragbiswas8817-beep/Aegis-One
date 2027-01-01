@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,14 +20,14 @@ namespace App\Chat;
 use App\App;
 
 /**
- * ApiClient service/model for CRUD operations on the featherpanel_apikeys_client table.
+ * ApiClient service/model for CRUD operations on the aegisone_apikeys_client table.
  */
 class ApiClient
 {
     /**
      * Explicit versioned marker stored ahead of ciphertext in private_key.
      * decryptValue() heuristically treats any base64 blob whose decoded length is
-     * at least a 24-byte nonce as ciphertext - including normal fp_ keys and
+     * at least a 24-byte nonce as ciphertext - including normal aegisone_ keys and
      * other base64-shaped legacy plaintext - so unmarked rows must never be
      * passed through decryptValue().
      */
@@ -36,7 +36,7 @@ class ApiClient
     /**
      * @var string The API client table name
      */
-    private static string $table = 'featherpanel_apikeys_client';
+    private static string $table = 'aegisone_apikeys_client';
 
     /**
      * Create a new API client.

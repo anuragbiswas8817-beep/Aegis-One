@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/charmbracelet/huh"
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 const configureOAuthTimeout = 10 * time.Minute
@@ -29,7 +29,7 @@ func resolveJoinDataViaOAuth() (string, error) {
 	}
 
 	fmt.Println()
-	fmt.Println(lipConfigureMuted().Render("Authorize FeatherWings in your browser to continue."))
+	fmt.Println(lipConfigureMuted().Render("Authorize AegisOneWings in your browser to continue."))
 	fmt.Println()
 
 	credentials, callbackHost, err := runConfigureOAuth(panelURL)
@@ -104,7 +104,7 @@ func runConfigureOAuth(panelURL string) (configureOAuthCredentials, oauthCallbac
 	fmt.Println(lipConfigureInk().Render(device.VerificationURIComplete))
 	fmt.Println()
 	fmt.Printf("%s Code: %s\n", lipConfigureMuted().Render("Device authorization"), lipConfigureInk().Bold(true).Render(device.UserCode))
-	fmt.Println(lipConfigureMuted().Render("No inbound callback port is required; this CLI will poll FeatherPanel for approval."))
+	fmt.Println(lipConfigureMuted().Render("No inbound callback port is required; this CLI will poll AegisOne for approval."))
 	fmt.Println()
 
 	if err := openConfigureBrowser(device.VerificationURIComplete); err == nil {
@@ -122,7 +122,7 @@ func runConfigureOAuth(panelURL string) (configureOAuthCredentials, oauthCallbac
 
 	for {
 		if time.Now().After(deadline) {
-			return configureOAuthCredentials{}, oauthCallbackHostSelection{}, fmt.Errorf("timed out waiting for FeatherPanel authorization")
+			return configureOAuthCredentials{}, oauthCallbackHostSelection{}, fmt.Errorf("timed out waiting for AegisOne authorization")
 		}
 
 		timer := time.NewTimer(pollEvery)
@@ -173,7 +173,7 @@ func resolveConfigureNodeIP(ctx context.Context) (oauthCallbackHostSelection, er
 		}
 		return oauthCallbackHostSelection{Host: normalized, Source: "manual"}, nil
 	}
-	if host := strings.TrimSpace(os.Getenv("FEATHERWINGS_CALLBACK_HOST")); host != "" {
+	if host := strings.TrimSpace(os.Getenv("AEGISONEWINGS_CALLBACK_HOST")); host != "" {
 		normalized, err := normalizeOAuthCallbackHost(host)
 		if err != nil {
 			return oauthCallbackHostSelection{}, err
@@ -200,9 +200,9 @@ func buildConfigureOAuthDevicePayload() map[string]string {
 	}
 
 	return map[string]string{
-		"name":        fmt.Sprintf("FeatherWings on %s", hostname),
-		"appName":     "FeatherWings",
-		"description": "Authorize FeatherWings CLI to register this machine as a game server node",
+		"name":        fmt.Sprintf("AegisOneWings on %s", hostname),
+		"appName":     "AegisOneWings",
+		"description": "Authorize AegisOneWings CLI to register this machine as a game server node",
 	}
 }
 
@@ -213,11 +213,11 @@ func buildConfigureOAuthConsentURL(panelURL, callbackURL string) (string, error)
 	}
 
 	values := url.Values{}
-	values.Set("name", fmt.Sprintf("FeatherWings on %s", hostname))
+	values.Set("name", fmt.Sprintf("AegisOneWings on %s", hostname))
 	values.Set("callbackurl", callbackURL)
 	values.Set("mode", "server")
-	values.Set("appName", "FeatherWings")
-	values.Set("description", "Authorize FeatherWings CLI to register this machine as a game server node")
+	values.Set("appName", "AegisOneWings")
+	values.Set("description", "Authorize AegisOneWings CLI to register this machine as a game server node")
 
 	consentPath := "/dashboard/account/oauth2/api/new?" + values.Encode()
 	return config.NormalizePanelURL(panelURL) + consentPath, nil

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -47,7 +47,7 @@ export function ChangelogSection({ title, items, color, icon }: ChangelogSection
             <div className='flex items-center gap-2'>
                 <div
                     className={cn(
-                        'fp-icon-tile flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-[11px] font-medium md:h-6 md:w-6 md:text-xs',
+                        'aegisone-icon-tile flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-[11px] font-medium md:h-6 md:w-6 md:text-xs',
                         colorClasses[color],
                     )}
                 >

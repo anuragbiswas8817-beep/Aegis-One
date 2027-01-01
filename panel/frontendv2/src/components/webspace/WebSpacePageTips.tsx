@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -34,7 +34,7 @@ import {
     Upload,
     Users,
 } from 'lucide-react';
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
 
@@ -85,7 +85,7 @@ export type WebSpaceTipsPage = keyof typeof PAGE_TIPS;
 export function WebSpacePageTips({ page, className }: { page: WebSpaceTipsPage; className?: string }) {
     const { t } = useTranslation();
     const tips = PAGE_TIPS[page];
-    const storageKey = `featherpanel.webspace-page-tips.${page}`;
+    const storageKey = `aegisone.webspace-page-tips.${page}`;
     const [hidden, setHidden] = useState(false);
 
     useEffect(() => {

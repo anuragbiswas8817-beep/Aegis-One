@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -412,7 +412,7 @@ class SettingsController
         ],
         'telemetry' => [
             'name' => 'Telemetry',
-            'description' => 'Enable or disable installation reports, browser analytics, heatmaps, and session recordings to FeatherPanel.',
+            'description' => 'Enable or disable installation reports, browser analytics, heatmaps, and session recordings to AegisOne.',
             'icon' => 'activity',
             'settings' => [ConfigInterface::TELEMETRY],
         ],
@@ -992,7 +992,7 @@ class SettingsController
             ConfigInterface::SERVER_BANDWIDTH_ENABLED => [
                 'name' => ConfigInterface::SERVER_BANDWIDTH_ENABLED,
                 'value' => $this->app->getConfig()->getSetting(ConfigInterface::SERVER_BANDWIDTH_ENABLED, 'true'),
-                'description' => 'Collect the daily network traffic of game servers from FeatherWings (every 15 minutes) and show it to admins and server owners. Quotas and speed limits below are sent to Wings either way; nodes need a FeatherWings version with bandwidth support.',
+                'description' => 'Collect the daily network traffic of game servers from AegisOneWings (every 15 minutes) and show it to admins and server owners. Quotas and speed limits below are sent to Wings either way; nodes need a AegisOneWings version with bandwidth support.',
                 'type' => 'select',
                 'required' => true,
                 'placeholder' => 'true',
@@ -1493,11 +1493,11 @@ class SettingsController
                 'name' => ConfigInterface::APP_NAME,
                 'value' => $this->app
                     ->getConfig()
-                    ->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
+                    ->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
                 'description' => 'The name of the application (shown in the sidebar and browser title)',
                 'type' => 'text',
                 'required' => true,
-                'placeholder' => 'FeatherPanel',
+                'placeholder' => 'AegisOne',
                 'validation' => 'required|string|max:255',
                 'options' => [],
                 'category' => 'app',
@@ -1533,10 +1533,10 @@ class SettingsController
                 'value' => $this->app
                     ->getConfig()
                     ->getSetting(ConfigInterface::APP_SOURCE_CODE_URL, ''),
-                'description' => 'Public URL of the source code this panel runs. FeatherPanel is AGPL-3.0: if you changed the code, link your own repository here so users can get your modified source. Leave empty to link the upstream FeatherPanel repository.',
+                'description' => 'Public URL of the source code this panel runs. AegisOne is AGPL-3.0: if you changed the code, link your own repository here so users can get your modified source. Leave empty to link the upstream AegisOne repository.',
                 'type' => 'text',
                 'required' => false,
-                'placeholder' => 'https://github.com/MythicalLTD/FeatherPanel',
+                'placeholder' => 'https://github.com/anuragbiswas8817-beep/Aegis-One',
                 'validation' => 'string|max:2048',
                 'options' => [],
                 'category' => 'app',
@@ -1599,12 +1599,12 @@ class SettingsController
                     ->getConfig()
                     ->getSetting(
                         ConfigInterface::APP_LOGO_WHITE,
-                        'https://github.com/mythicalltd.png',
+                        'https://github.com/anuragbiswas8817-beep.png',
                     ),
                 'description' => 'The logo of the application (sidebar & UI, light mode)',
                 'type' => 'image',
                 'required' => true,
-                'placeholder' => 'https://github.com/mythicalltd.png',
+                'placeholder' => 'https://github.com/anuragbiswas8817-beep.png',
                 'validation' => 'required|string|max:2048',
                 'options' => [],
                 'category' => 'app',
@@ -1628,12 +1628,12 @@ class SettingsController
                     ->getConfig()
                     ->getSetting(
                         ConfigInterface::APP_LOGO_DARK,
-                        'https://github.com/featherpanel-com.png',
+                        'https://github.com/aegisone-com.png',
                     ),
                 'description' => 'The logo of the application (sidebar & UI, dark mode)',
                 'type' => 'image',
                 'required' => true,
-                'placeholder' => 'https://github.com/featherpanel-com.png',
+                'placeholder' => 'https://github.com/aegisone-com.png',
                 'validation' => 'required|string|max:2048',
                 'options' => [],
                 'category' => 'app',
@@ -1644,12 +1644,12 @@ class SettingsController
                     ->getConfig()
                     ->getSetting(
                         ConfigInterface::APP_URL,
-                        'https://featherpanel.mythical.systems',
+                        'https://aegisone.mythical.systems',
                     ),
                 'description' => 'The URL of the application',
                 'type' => 'text',
                 'required' => true,
-                'placeholder' => 'https://featherpanel.mythical.systems',
+                'placeholder' => 'https://aegisone.mythical.systems',
                 'validation' => 'required|string|max:255',
                 'options' => [],
                 'category' => 'app',
@@ -2273,12 +2273,12 @@ class SettingsController
                     ->getConfig()
                     ->getSetting(
                         ConfigInterface::SMTP_FROM,
-                        'noreply@featherpanel.com',
+                        'noreply@aegisone.com',
                     ),
                 'description' => 'From address for all outbound panel mail (must be verified with your provider)',
                 'type' => 'text',
                 'required' => true,
-                'placeholder' => 'noreply@featherpanel.com',
+                'placeholder' => 'noreply@aegisone.com',
                 'validation' => 'required|string|max:255',
                 'options' => [],
                 'category' => 'email',
@@ -3359,7 +3359,7 @@ class SettingsController
                         ->getConfig()
                         ->getSetting(
                             ConfigInterface::APP_URL,
-                            'https://featherpanel.mythical.systems',
+                            'https://aegisone.mythical.systems',
                         ) .
                     '/api/user/auth/discord/callback',
                 'type' => 'select',
@@ -3398,7 +3398,7 @@ class SettingsController
             ConfigInterface::SSO_GOOGLE_ENABLED => [
                 'name' => ConfigInterface::SSO_GOOGLE_ENABLED,
                 'value' => $this->app->getConfig()->getSetting(ConfigInterface::SSO_GOOGLE_ENABLED, 'false'),
-                'description' => 'Enable sign in with Google. Callback URL: ' . $this->app->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems') . '/api/user/auth/sso/google/callback',
+                'description' => 'Enable sign in with Google. Callback URL: ' . $this->app->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems') . '/api/user/auth/sso/google/callback',
                 'type' => 'select',
                 'required' => true,
                 'placeholder' => 'false',
@@ -3430,7 +3430,7 @@ class SettingsController
             ConfigInterface::SSO_GITHUB_ENABLED => [
                 'name' => ConfigInterface::SSO_GITHUB_ENABLED,
                 'value' => $this->app->getConfig()->getSetting(ConfigInterface::SSO_GITHUB_ENABLED, 'false'),
-                'description' => 'Enable sign in with GitHub. Callback URL: ' . $this->app->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems') . '/api/user/auth/sso/github/callback',
+                'description' => 'Enable sign in with GitHub. Callback URL: ' . $this->app->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems') . '/api/user/auth/sso/github/callback',
                 'type' => 'select',
                 'required' => true,
                 'placeholder' => 'false',
@@ -3855,7 +3855,7 @@ class SettingsController
                         ConfigInterface::SERVER_UPLOAD_CHUNK_SIZE_MB,
                         '50',
                     ),
-                'description' => 'Part size in MB for chunked file uploads to FeatherWings nodes. Keep it below your proxy\'s request limit (Cloudflare allows 100 MB). Files larger than this are sent in parts and can resume after a reload.',
+                'description' => 'Part size in MB for chunked file uploads to AegisOneWings nodes. Keep it below your proxy\'s request limit (Cloudflare allows 100 MB). Files larger than this are sent in parts and can resume after a reload.',
                 'type' => 'number',
                 'required' => true,
                 'placeholder' => '50',
@@ -4214,12 +4214,12 @@ class SettingsController
                     ->getConfig()
                     ->getSetting(
                         ConfigInterface::APP_SEO_TITLE,
-                        'FeatherPanel',
+                        'AegisOne',
                     ),
                 'description' => 'The default title for the application pages',
                 'type' => 'text',
                 'required' => true,
-                'placeholder' => 'FeatherPanel',
+                'placeholder' => 'AegisOne',
                 'validation' => 'required|string|max:255',
                 'options' => [],
                 'category' => 'seo',
@@ -4602,7 +4602,7 @@ class SettingsController
                 'description' => 'System prompt to prepend to all messages (optional)',
                 'type' => 'textarea',
                 'required' => false,
-                'placeholder' => 'You are a helpful assistant for FeatherPanel...',
+                'placeholder' => 'You are a helpful assistant for AegisOne...',
                 'validation' => 'string|max:1000',
                 'max_length' => 1000,
                 'options' => [],
@@ -4870,7 +4870,7 @@ class SettingsController
             ConfigInterface::STATUS_PAGE_SHOW_WEB_NODES => [
                 'name' => ConfigInterface::STATUS_PAGE_SHOW_WEB_NODES,
                 'value' => $this->app->getConfig()->getSetting(ConfigInterface::STATUS_PAGE_SHOW_WEB_NODES, 'true'),
-                'description' => 'Show web hosting (FeatherQuilld) node health on the public status page',
+                'description' => 'Show web hosting (AegisOneQuilld) node health on the public status page',
                 'type' => 'select',
                 'required' => true,
                 'placeholder' => 'true',
@@ -5675,11 +5675,11 @@ class SettingsController
                 $redis = $app->getRedisConnection();
                 if ($redis !== null) {
                     $redis->publish(
-                        'featherpanel:settings:reload',
+                        'aegisone:settings:reload',
                         json_encode(['reason' => 'settings_updated']),
                     );
                     $app->getLogger()->debug(
-                        'Published settings reload notification to Redis channel featherpanel:settings:reload',
+                        'Published settings reload notification to Redis channel aegisone:settings:reload',
                     );
                 }
             } catch (\Throwable $e) {
@@ -5837,7 +5837,7 @@ class SettingsController
 
         $baseUrl = $this->app->getConfig()->getSetting(
             ConfigInterface::APP_URL,
-            'https://featherpanel.mythical.systems'
+            'https://aegisone.mythical.systems'
         );
         $url = rtrim((string) $baseUrl, '/') . '/attachments/settings/' . $filename;
 
@@ -5923,12 +5923,12 @@ class SettingsController
 
         $appName = $this->app
             ->getConfig()
-            ->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
+            ->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
         $appUrl = $this->app
             ->getConfig()
             ->getSetting(
                 ConfigInterface::APP_URL,
-                'https://featherpanel.mythical.systems',
+                'https://aegisone.mythical.systems',
             );
 
         // Create test email content
@@ -6132,7 +6132,7 @@ class SettingsController
             $payload['backup'] = (bool) $input['backup'];
         }
 
-        // The FeatherCLI updater answers right away (202) and runs the update in the background.
+        // The AegisOneCLI updater answers right away (202) and runs the update in the background.
         // The legacy socat updater answers only when done, so keep a long timeout for it.
         [$statusCode, $decodedResponse, $error] = $this->callDockerUpdater('POST', '/update', $payload, 600);
         if ($error !== null) {
@@ -6225,7 +6225,7 @@ class SettingsController
         // The socat updater from older installers only knows POST /update.
         if ($statusCode === 404 && !is_array($decoded['data'] ?? null) && ($decoded['message'] ?? '') === 'Not found') {
             return ApiResponse::error(
-                'The host updater is too old for this. Run "feathercli install updater setup" on the server.',
+                'The host updater is too old for this. Run "aegisonecli install updater setup" on the server.',
                 'DOCKER_UPDATER_OUTDATED',
                 501,
             );
@@ -6262,7 +6262,7 @@ class SettingsController
             'method' => $method,
             'header' => implode("\r\n", array_filter([
                 $content !== null ? 'Content-Type: application/json' : null,
-                'X-Featherpanel-Update-Token: ' . $updaterToken,
+                'X-AegisOne-Update-Token: ' . $updaterToken,
             ])),
             'timeout' => $timeout,
             'ignore_errors' => true,
@@ -6280,7 +6280,7 @@ class SettingsController
             $this->app->getLogger()->error('Docker updater request failed: ' . $method . ' ' . $path);
 
             return [0, null, ApiResponse::error(
-                'The host updater is not reachable. Check "systemctl status featherpanel-docker-updater" on the server.',
+                'The host updater is not reachable. Check "systemctl status aegisone-docker-updater" on the server.',
                 'DOCKER_UPDATER_REQUEST_FAILED',
                 502,
             )];

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,9 +19,9 @@ import { useCallback, useEffect, useState } from 'react';
 import axios, { isAxiosError } from 'axios';
 import { toast } from 'sonner';
 import { AlertTriangle, Copy, RefreshCw, Terminal, Trash2, Wifi, WifiOff, Zap } from 'lucide-react';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Sensitive } from '@/components/common/Sensitive';
@@ -57,7 +57,7 @@ interface SetupCommandData {
     notes?: string[];
     daemon_display_name?: string;
     systemd_unit?: string;
-    feathertail_url?: string;
+    aegisonetail_url?: string;
 }
 
 interface CommandBlockProps {
@@ -72,14 +72,14 @@ interface CommandBlockProps {
 function CommandBlock({ displayCommand, copyCommand, copyLabel, tokenHiddenHint }: CommandBlockProps) {
     const { t } = useTranslation();
     return (
-        <div className='overflow-hidden rounded-lg border border-[var(--fp-surface-border)] bg-zinc-950'>
-            <div className='flex flex-wrap items-center justify-between gap-2 border-b border-[var(--fp-surface-border)] bg-zinc-900 px-3 py-2'>
+        <div className='overflow-hidden rounded-lg border border-[var(--aegisone-surface-border)] bg-zinc-950'>
+            <div className='flex flex-wrap items-center justify-between gap-2 border-b border-[var(--aegisone-surface-border)] bg-zinc-900 px-3 py-2'>
                 <p className='text-xs text-zinc-400'>{tokenHiddenHint}</p>
                 <Button
                     type='button'
                     variant='plain'
                     size='sm'
-                    className='border border-[var(--fp-surface-border)] bg-zinc-800 text-zinc-100 hover:border-[var(--fp-surface-border)] hover:bg-zinc-700 hover:text-white'
+                    className='border border-[var(--aegisone-surface-border)] bg-zinc-800 text-zinc-100 hover:border-[var(--aegisone-surface-border)] hover:bg-zinc-700 hover:text-white'
                     onClick={() => copyToClipboard(copyCommand, t)}
                 >
                     <Copy className='mr-2 h-4 w-4 shrink-0' />
@@ -109,9 +109,9 @@ export function DhcpAgentTab({ nodeId, form, setForm, configRefreshKey = 0 }: Dh
             const { data } = await axios.get(`/api/admin/vm-nodes/${nodeId}/setup-command`);
             if (data?.data?.install_command != null || data?.data?.setup_command) {
                 setSetupData(data.data);
-                const urlFromApi = typeof data.data.feathertail_url === 'string' ? data.data.feathertail_url : '';
+                const urlFromApi = typeof data.data.aegisonetail_url === 'string' ? data.data.aegisonetail_url : '';
                 if (urlFromApi) {
-                    setForm((prev) => (prev.feathertail_url.trim() ? prev : { ...prev, feathertail_url: urlFromApi }));
+                    setForm((prev) => (prev.aegisonetail_url.trim() ? prev : { ...prev, aegisonetail_url: urlFromApi }));
                 }
             } else {
                 setSetupData(null);
@@ -131,11 +131,11 @@ export function DhcpAgentTab({ nodeId, form, setForm, configRefreshKey = 0 }: Dh
         if (!nodeId) return;
         setLeasesLoading(true);
         try {
-            const { data } = await axios.get(`/api/admin/vm-nodes/${nodeId}/feathertail/leases`);
+            const { data } = await axios.get(`/api/admin/vm-nodes/${nodeId}/aegisonetail/leases`);
             setLeases(Array.isArray(data?.data?.leases) ? data.data.leases : []);
         } catch (error) {
             setLeases([]);
-            toast.error(getApiErrorMessage(error, t, 'admin.vdsNodes.feathertail.leases_fetch_failed'));
+            toast.error(getApiErrorMessage(error, t, 'admin.vdsNodes.aegisonetail.leases_fetch_failed'));
         } finally {
             setLeasesLoading(false);
         }
@@ -148,11 +148,11 @@ export function DhcpAgentTab({ nodeId, form, setForm, configRefreshKey = 0 }: Dh
     const handleDeleteLease = async (vmid: number) => {
         setDeletingVmid(vmid);
         try {
-            await axios.delete(`/api/admin/vm-nodes/${nodeId}/feathertail/leases/vm/${vmid}`);
-            toast.success(t('admin.vdsNodes.feathertail.leases_delete_success'));
+            await axios.delete(`/api/admin/vm-nodes/${nodeId}/aegisonetail/leases/vm/${vmid}`);
+            toast.success(t('admin.vdsNodes.aegisonetail.leases_delete_success'));
             await fetchLeases();
         } catch (error) {
-            toast.error(getApiErrorMessage(error, t, 'admin.vdsNodes.feathertail.leases_delete_failed'));
+            toast.error(getApiErrorMessage(error, t, 'admin.vdsNodes.aegisonetail.leases_delete_failed'));
         } finally {
             setDeletingVmid(null);
         }
@@ -161,11 +161,11 @@ export function DhcpAgentTab({ nodeId, form, setForm, configRefreshKey = 0 }: Dh
     const handleResetToken = async () => {
         setResetting(true);
         try {
-            await axios.post(`/api/admin/vm-nodes/${nodeId}/feathertail/reset-token`);
-            toast.success(t('admin.vdsNodes.feathertail.reset_success'));
+            await axios.post(`/api/admin/vm-nodes/${nodeId}/aegisonetail/reset-token`);
+            toast.success(t('admin.vdsNodes.aegisonetail.reset_success'));
             await fetchSetupCommand();
         } catch (error) {
-            toast.error(getApiErrorMessage(error, t, 'admin.vdsNodes.feathertail.reset_failed'));
+            toast.error(getApiErrorMessage(error, t, 'admin.vdsNodes.aegisonetail.reset_failed'));
         } finally {
             setResetting(false);
         }
@@ -175,17 +175,17 @@ export function DhcpAgentTab({ nodeId, form, setForm, configRefreshKey = 0 }: Dh
         setTesting(true);
         setTestResult(null);
         try {
-            const { data } = await axios.post(`/api/admin/vm-nodes/${nodeId}/feathertail/test`);
+            const { data } = await axios.post(`/api/admin/vm-nodes/${nodeId}/aegisonetail/test`);
             const healthy = Boolean(data?.data?.healthy);
             const err = typeof data?.data?.error === 'string' ? data.data.error : '';
             setTestResult({
                 ok: healthy,
                 message: healthy
-                    ? t('admin.vdsNodes.feathertail.test_success')
-                    : err || t('admin.vdsNodes.feathertail.test_failed'),
+                    ? t('admin.vdsNodes.aegisonetail.test_success')
+                    : err || t('admin.vdsNodes.aegisonetail.test_failed'),
             });
         } catch (error) {
-            const fallback = t('admin.vdsNodes.feathertail.test_failed');
+            const fallback = t('admin.vdsNodes.aegisonetail.test_failed');
             let message = getApiErrorMessage(error, t, fallback);
             if (isAxiosError(error) && typeof error.response?.data?.data?.error === 'string') {
                 message = error.response.data.data.error || message;
@@ -198,25 +198,25 @@ export function DhcpAgentTab({ nodeId, form, setForm, configRefreshKey = 0 }: Dh
 
     return (
         <div className='space-y-6'>
-            <PageCard title={t('admin.vdsNodes.feathertail.setup_title')} icon={Terminal}>
+            <PageCard title={t('admin.vdsNodes.aegisonetail.setup_title')} icon={Terminal}>
                 <div className='space-y-4'>
-                    <p className='text-muted-foreground text-sm'>{t('admin.vdsNodes.feathertail.setup_help')}</p>
+                    <p className='text-muted-foreground text-sm'>{t('admin.vdsNodes.aegisonetail.setup_help')}</p>
 
-                    <div className='text-foreground fp-surface-inset flex gap-3 rounded-lg border px-4 py-3 text-sm'>
+                    <div className='text-foreground aegisone-surface-inset flex gap-3 rounded-lg border px-4 py-3 text-sm'>
                         <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400' />
                         <div className='space-y-1'>
-                            <p className='font-semibold'>{t('admin.vdsNodes.feathertail.exposure_title')}</p>
+                            <p className='font-semibold'>{t('admin.vdsNodes.aegisonetail.exposure_title')}</p>
                             <p className='text-xs leading-relaxed opacity-90'>
-                                {t('admin.vdsNodes.feathertail.exposure_body')}
+                                {t('admin.vdsNodes.aegisonetail.exposure_body')}
                             </p>
                         </div>
                     </div>
 
                     <ol className='text-muted-foreground list-decimal space-y-1 pl-5 text-xs'>
-                        <li>{t('admin.vdsNodes.feathertail.checklist_install')}</li>
-                        <li>{t('admin.vdsNodes.feathertail.checklist_firewall')}</li>
-                        <li>{t('admin.vdsNodes.feathertail.checklist_test')}</li>
-                        <li>{t('admin.vdsNodes.feathertail.checklist_dhcp')}</li>
+                        <li>{t('admin.vdsNodes.aegisonetail.checklist_install')}</li>
+                        <li>{t('admin.vdsNodes.aegisonetail.checklist_firewall')}</li>
+                        <li>{t('admin.vdsNodes.aegisonetail.checklist_test')}</li>
+                        <li>{t('admin.vdsNodes.aegisonetail.checklist_dhcp')}</li>
                     </ol>
                     {setupData?.daemon_display_name ? (
                         <p className='text-foreground text-sm font-medium'>
@@ -226,32 +226,32 @@ export function DhcpAgentTab({ nodeId, form, setForm, configRefreshKey = 0 }: Dh
                         </p>
                     ) : null}
                     {setupLoading ? (
-                        <div className='text-muted-foreground rounded-lg border border-[var(--fp-surface-border)] bg-zinc-950/50 p-4 text-sm'>
+                        <div className='text-muted-foreground rounded-lg border border-[var(--aegisone-surface-border)] bg-zinc-950/50 p-4 text-sm'>
                             {t('common.loading')}...
                         </div>
                     ) : setupData ? (
                         <>
                             <div className='space-y-2'>
                                 <p className='text-foreground text-xs font-semibold'>
-                                    {t('admin.vdsNodes.feathertail.setup_step_1')}
+                                    {t('admin.vdsNodes.aegisonetail.setup_step_1')}
                                 </p>
                                 <CommandBlock
                                     displayCommand={setupData.install_command_display || setupData.install_command}
                                     copyCommand={setupData.install_command}
-                                    copyLabel={t('admin.vdsNodes.feathertail.copy_install')}
-                                    tokenHiddenHint={t('admin.vdsNodes.feathertail.token_hidden_hint')}
+                                    copyLabel={t('admin.vdsNodes.aegisonetail.copy_install')}
+                                    tokenHiddenHint={t('admin.vdsNodes.aegisonetail.token_hidden_hint')}
                                 />
                             </div>
                             {setupData.setup_command ? (
                                 <div className='space-y-2'>
                                     <p className='text-foreground text-xs font-semibold'>
-                                        {t('admin.vdsNodes.feathertail.setup_step_2')}
+                                        {t('admin.vdsNodes.aegisonetail.setup_step_2')}
                                     </p>
                                     <CommandBlock
                                         displayCommand={setupData.setup_command_display || setupData.setup_command}
                                         copyCommand={setupData.setup_command}
-                                        copyLabel={t('admin.vdsNodes.feathertail.copy_setup')}
-                                        tokenHiddenHint={t('admin.vdsNodes.feathertail.token_hidden_hint')}
+                                        copyLabel={t('admin.vdsNodes.aegisonetail.copy_setup')}
+                                        tokenHiddenHint={t('admin.vdsNodes.aegisonetail.token_hidden_hint')}
                                     />
                                 </div>
                             ) : null}
@@ -265,55 +265,55 @@ export function DhcpAgentTab({ nodeId, form, setForm, configRefreshKey = 0 }: Dh
                         </>
                     ) : (
                         <p className='text-muted-foreground text-sm'>
-                            {t('admin.vdsNodes.feathertail.setup_unavailable')}
+                            {t('admin.vdsNodes.aegisonetail.setup_unavailable')}
                         </p>
                     )}
                 </div>
             </PageCard>
 
-            <PageCard title={t('admin.vdsNodes.feathertail.settings_title')} icon={Zap}>
+            <PageCard title={t('admin.vdsNodes.aegisonetail.settings_title')} icon={Zap}>
                 <div className='space-y-6'>
                     <div className='flex items-center justify-between gap-4'>
                         <div>
-                            <Label className='text-sm font-medium'>{t('admin.vdsNodes.feathertail.enabled')}</Label>
+                            <Label className='text-sm font-medium'>{t('admin.vdsNodes.aegisonetail.enabled')}</Label>
                             <p className='text-muted-foreground mt-1 text-xs'>
-                                {t('admin.vdsNodes.feathertail.enabled_help')}
+                                {t('admin.vdsNodes.aegisonetail.enabled_help')}
                             </p>
                         </div>
                         <Switch
-                            checked={form.feathertail_enabled}
+                            checked={form.aegisonetail_enabled}
                             onCheckedChange={(checked) =>
-                                setForm((prev) => ({ ...prev, feathertail_enabled: Boolean(checked) }))
+                                setForm((prev) => ({ ...prev, aegisonetail_enabled: Boolean(checked) }))
                             }
                         />
                     </div>
 
                     <div className='space-y-2'>
-                        <Label className='text-sm font-medium'>{t('admin.vdsNodes.feathertail.url')}</Label>
+                        <Label className='text-sm font-medium'>{t('admin.vdsNodes.aegisonetail.url')}</Label>
                         <Input
                             placeholder='http://node.example.com:8686'
-                            value={form.feathertail_url}
-                            onChange={(e) => setForm((prev) => ({ ...prev, feathertail_url: e.target.value }))}
+                            value={form.aegisonetail_url}
+                            onChange={(e) => setForm((prev) => ({ ...prev, aegisonetail_url: e.target.value }))}
                         />
-                        <p className='text-muted-foreground text-xs'>{t('admin.vdsNodes.feathertail.url_help')}</p>
+                        <p className='text-muted-foreground text-xs'>{t('admin.vdsNodes.aegisonetail.url_help')}</p>
                         <p className='text-muted-foreground text-xs'>
-                            {t('admin.vdsNodes.feathertail.url_privacy_hint')}
+                            {t('admin.vdsNodes.aegisonetail.url_privacy_hint')}
                         </p>
                     </div>
 
                     <div className='flex items-center justify-between gap-4'>
                         <div>
                             <Label className='text-sm font-medium'>
-                                {t('admin.vdsNodes.feathertail.tls_no_verify')}
+                                {t('admin.vdsNodes.aegisonetail.tls_no_verify')}
                             </Label>
                             <p className='text-muted-foreground mt-1 text-xs'>
-                                {t('admin.vdsNodes.feathertail.tls_no_verify_help')}
+                                {t('admin.vdsNodes.aegisonetail.tls_no_verify_help')}
                             </p>
                         </div>
                         <Switch
-                            checked={form.feathertail_tls_no_verify}
+                            checked={form.aegisonetail_tls_no_verify}
                             onCheckedChange={(checked) =>
-                                setForm((prev) => ({ ...prev, feathertail_tls_no_verify: Boolean(checked) }))
+                                setForm((prev) => ({ ...prev, aegisonetail_tls_no_verify: Boolean(checked) }))
                             }
                         />
                     </div>
@@ -335,22 +335,22 @@ export function DhcpAgentTab({ nodeId, form, setForm, configRefreshKey = 0 }: Dh
                         </div>
                     ) : null}
 
-                    <div className='flex flex-wrap gap-3 border-t border-[var(--fp-surface-border)] pt-6'>
+                    <div className='flex flex-wrap gap-3 border-t border-[var(--aegisone-surface-border)] pt-6'>
                         <Button type='button' variant='outline' onClick={handleTest} loading={testing}>
                             <Wifi className='mr-2 h-4 w-4' />
-                            {t('admin.vdsNodes.feathertail.test_button')}
+                            {t('admin.vdsNodes.aegisonetail.test_button')}
                         </Button>
                         <Button type='button' variant='destructive' onClick={handleResetToken} loading={resetting}>
                             <RefreshCw className='mr-2 h-4 w-4' />
-                            {t('admin.vdsNodes.feathertail.reset_token')}
+                            {t('admin.vdsNodes.aegisonetail.reset_token')}
                         </Button>
                     </div>
-                    <p className='text-muted-foreground text-xs'>{t('admin.vdsNodes.feathertail.reset_help')}</p>
+                    <p className='text-muted-foreground text-xs'>{t('admin.vdsNodes.aegisonetail.reset_help')}</p>
                 </div>
             </PageCard>
 
             <PageCard
-                title={t('admin.vdsNodes.feathertail.leases_title')}
+                title={t('admin.vdsNodes.aegisonetail.leases_title')}
                 icon={Zap}
                 action={
                     <Button
@@ -366,27 +366,27 @@ export function DhcpAgentTab({ nodeId, form, setForm, configRefreshKey = 0 }: Dh
                 }
             >
                 <div className='space-y-4'>
-                    <p className='text-muted-foreground text-sm'>{t('admin.vdsNodes.feathertail.leases_help')}</p>
+                    <p className='text-muted-foreground text-sm'>{t('admin.vdsNodes.aegisonetail.leases_help')}</p>
                     {leasesLoading ? (
                         <p className='text-muted-foreground text-sm'>{t('common.loading')}...</p>
                     ) : leases.length === 0 ? (
-                        <p className='text-muted-foreground text-sm'>{t('admin.vdsNodes.feathertail.leases_empty')}</p>
+                        <p className='text-muted-foreground text-sm'>{t('admin.vdsNodes.aegisonetail.leases_empty')}</p>
                     ) : (
                         <TabTableShell>
                             <table className='w-full text-sm'>
                                 <thead className='bg-muted/20 border-border/50 border-b'>
                                     <tr>
                                         <th className='text-muted-foreground px-4 py-3 text-left font-medium'>
-                                            {t('admin.vdsNodes.feathertail.leases_col_vmid')}
+                                            {t('admin.vdsNodes.aegisonetail.leases_col_vmid')}
                                         </th>
                                         <th className='text-muted-foreground px-4 py-3 text-left font-medium'>
-                                            {t('admin.vdsNodes.feathertail.leases_col_ip')}
+                                            {t('admin.vdsNodes.aegisonetail.leases_col_ip')}
                                         </th>
                                         <th className='text-muted-foreground px-4 py-3 text-left font-medium'>
-                                            {t('admin.vdsNodes.feathertail.leases_col_mac')}
+                                            {t('admin.vdsNodes.aegisonetail.leases_col_mac')}
                                         </th>
                                         <th className='text-muted-foreground px-4 py-3 text-left font-medium'>
-                                            {t('admin.vdsNodes.feathertail.leases_col_state')}
+                                            {t('admin.vdsNodes.aegisonetail.leases_col_state')}
                                         </th>
                                         <th className='text-muted-foreground px-4 py-3 text-right font-medium'>
                                             {t('common.actions')}

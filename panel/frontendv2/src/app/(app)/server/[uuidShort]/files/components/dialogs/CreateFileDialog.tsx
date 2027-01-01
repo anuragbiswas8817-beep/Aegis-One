@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -14,8 +14,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
 import { useState } from 'react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import {
     Dialog,
     DialogContent,
@@ -27,7 +27,7 @@ import {
 import { toast } from 'sonner';
 import { useFileManagerApi } from '@/contexts/FileManagerApiContext';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { FILE_TEMPLATES } from '@/lib/file-templates';
 import { FileText } from 'lucide-react';
@@ -75,7 +75,7 @@ export function CreateFileDialog({ open, onOpenChange, uuid, root, onSuccess }: 
                     <DialogTitle>{t('files.dialogs.create_file.title')}</DialogTitle>
                     <DialogDescription>{t('files.dialogs.create_file.description', { root: root })}</DialogDescription>
                 </DialogHeader>
-                <form onSubmit={handleSubmit} className='space-y-4' data-fp-save-shortcut>
+                <form onSubmit={handleSubmit} className='space-y-4' data-aegisone-save-shortcut>
                     <div className='space-y-2'>
                         <p className='text-muted-foreground text-xs font-medium'>
                             {t('files.dialogs.create_file.templates')}
@@ -89,7 +89,7 @@ export function CreateFileDialog({ open, onOpenChange, uuid, root, onSuccess }: 
                                         setName(tpl.fileName);
                                         setContent(tpl.content);
                                     }}
-                                    className='fp-surface-inset hover:border-primary/40 text-muted-foreground hover:text-foreground inline-flex min-h-8 items-center gap-1.5 rounded-lg border px-2.5 font-mono text-xs transition-colors'
+                                    className='aegisone-surface-inset hover:border-primary/40 text-muted-foreground hover:text-foreground inline-flex min-h-8 items-center gap-1.5 rounded-lg border px-2.5 font-mono text-xs transition-colors'
                                 >
                                     <FileText className='h-3.5 w-3.5' />
                                     {tpl.fileName}

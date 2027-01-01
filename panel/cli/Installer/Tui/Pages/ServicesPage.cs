@@ -1,11 +1,11 @@
-using FeatherCli.Installer.Platform;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Platform;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherCli.Installer.Tui.Pages;
+namespace AegisOneCli.Installer.Tui.Pages;
 
-/// <summary>Every panel container and FeatherPanel-related systemd unit in one list, with live CPU and memory.</summary>
+/// <summary>Every panel container and AegisOne-related systemd unit in one list, with live CPU and memory.</summary>
 public sealed class ServicesPage(AppState app) : TuiPage(app)
 {
     public override string Title => "Services";
@@ -65,7 +65,7 @@ public sealed class ServicesPage(AppState app) : TuiPage(app)
     public override IRenderable Render(RenderContext ctx)
     {
         if (_rows.Count == 0)
-            return new Markup("[grey]No panel containers or FeatherPanel services on this machine yet. Install the panel or a daemon and they show up here.[/]");
+            return new Markup("[grey]No panel containers or AegisOne services on this machine yet. Install the panel or a daemon and they show up here.[/]");
 
         var wide = ctx.Width >= 80;
         var accent = Theme.Hex(Theme.Accent);

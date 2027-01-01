@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -14,7 +14,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { ChevronRight, ExternalLink, Mail, RefreshCw, Server, ShieldCheck, ShieldOff, User } from 'lucide-react';
 import Link from 'next/link';
@@ -52,7 +52,7 @@ interface TicketSidebarProps {
 
 function Panel({ title, count, children }: { title: string; count?: number; children: React.ReactNode }) {
     return (
-        <section className='fp-surface overflow-hidden rounded-lg border'>
+        <section className='aegisone-surface overflow-hidden rounded-lg border'>
             <h2 className='border-border/60 flex items-center justify-between border-b px-4 py-3 text-sm font-medium'>
                 {title}
                 {typeof count === 'number' && <span className='text-muted-foreground text-xs'>{count}</span>}
@@ -163,7 +163,7 @@ export function TicketSidebar({
             </Panel>
 
             {loadingSidebar ? (
-                <div className='fp-surface flex justify-center rounded-lg border p-8'>
+                <div className='aegisone-surface flex justify-center rounded-lg border p-8'>
                     <RefreshCw className='text-muted-foreground h-5 w-5 animate-spin' />
                 </div>
             ) : userDetails ? (
@@ -342,7 +342,7 @@ export function TicketSidebar({
                     </Panel>
                 </>
             ) : (
-                <div className='fp-surface text-muted-foreground rounded-lg border p-6 text-center'>
+                <div className='aegisone-surface text-muted-foreground rounded-lg border p-6 text-center'>
                     <User className='mx-auto mb-2 h-5 w-5' />
                     <p className='text-sm'>{t('admin.tickets.sidebar.user_info_unavailable')}</p>
                 </div>

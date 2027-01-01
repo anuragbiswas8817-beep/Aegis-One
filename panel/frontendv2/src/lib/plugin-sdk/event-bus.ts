@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ type HandlerEntry = {
 };
 
 /**
- * Tiny pub/sub used by window.FeatherPanel.events.
+ * Tiny pub/sub used by window.AegisOne.events.
  * Singleton - shared across remotes and injected plugin JS.
  */
 export class PluginEventBus {
@@ -57,7 +57,7 @@ export class PluginEventBus {
                 entry.handler(payload);
             } catch (err) {
                 console.error(
-                    `[FeatherPanel] event handler error for ${event}`,
+                    `[AegisOne] event handler error for ${event}`,
                     err instanceof Error ? err.message : err,
                 );
             }

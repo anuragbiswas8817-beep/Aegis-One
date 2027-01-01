@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,11 +22,11 @@ use App\Chat\TeamActivity;
 use App\Chat\PrivateNetwork;
 use App\Helpers\ApiResponse;
 use OpenApi\Attributes as OA;
-use App\Services\FeatherProxy\Ipam;
-use App\Services\FeatherProxy\NetworkAccess;
+use App\Services\AegisOneProxy\Ipam;
+use App\Services\AegisOneProxy\NetworkAccess;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Services\FeatherProxy\FeatherProxyService;
+use App\Services\AegisOneProxy\AegisOneProxyService;
 
 /**
  * A user's own private networks and the networks of the teams where they may manage networks.
@@ -157,7 +157,7 @@ class PrivateNetworkController
         if (!PrivateNetwork::update($network['id'], $fields)) {
             return ApiResponse::error('Failed to update private network', 'PRIVATE_NETWORK_UPDATE_FAILED', 500);
         }
-        FeatherProxyService::pushQuietly();
+        AegisOneProxyService::pushQuietly();
         $updated = PrivateNetwork::getById($network['id']) ?? $network;
 
         return ApiResponse::success(['network' => self::publicFields($updated)], 'Private network updated', 200);
@@ -176,7 +176,7 @@ class PrivateNetworkController
         if ($network['team_id'] !== null) {
             TeamActivity::log($network['team_id'], self::userId($request), 'team.network.delete', ['name' => $network['name']]);
         }
-        FeatherProxyService::pushQuietly();
+        AegisOneProxyService::pushQuietly();
 
         return ApiResponse::success([], 'Private network deleted', 200);
     }

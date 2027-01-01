@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -43,7 +43,7 @@ class BWebhookDeliveryProcessor implements TimeTask
             (new Cron('webhook-deliveries-prune', '1D'))->runIfDue(function () {
                 $removed = WebhookStore::prune(30);
                 MinecraftColorCodeSupport::sendOutputWithNewLine('&aWebhooks: pruned ' . $removed . ' old deliveries');
-            }, getenv('FP_CRON_FORCE') === '1');
+            }, getenv('AEGISONE_CRON_FORCE') === '1');
         } catch (\Throwable $e) {
             App::getInstance(false, true)->getLogger()->error('Failed to prune webhook deliveries: ' . $e->getMessage());
         }

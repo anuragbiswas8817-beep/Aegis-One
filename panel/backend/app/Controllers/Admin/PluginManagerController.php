@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -42,7 +42,7 @@ use App\Plugins\Events\Events\PluginManagerEvent;
         new OA\Property(property: 'identifier', type: 'string', description: 'Plugin identifier'),
         new OA\Property(property: 'description', type: 'string', description: 'Plugin description'),
         new OA\Property(property: 'version', type: 'string', description: 'Plugin version'),
-        new OA\Property(property: 'target', type: 'string', description: 'Target FeatherPanel version'),
+        new OA\Property(property: 'target', type: 'string', description: 'Target AegisOne version'),
         new OA\Property(property: 'author', type: 'array', items: new OA\Items(type: 'string'), description: 'Plugin authors'),
         new OA\Property(property: 'icon', type: 'string', description: 'Plugin icon URL'),
         new OA\Property(property: 'flags', type: 'array', items: new OA\Items(type: 'string'), description: 'Plugin flags'),
@@ -78,7 +78,7 @@ use App\Plugins\Events\Events\PluginManagerEvent;
         new OA\Property(property: 'name', type: 'string', description: 'Plugin name'),
         new OA\Property(property: 'description', type: 'string', description: 'Plugin description'),
         new OA\Property(property: 'version', type: 'string', description: 'Plugin version'),
-        new OA\Property(property: 'target', type: 'string', description: 'Target FeatherPanel version'),
+        new OA\Property(property: 'target', type: 'string', description: 'Target AegisOne version'),
         new OA\Property(property: 'author', type: 'array', items: new OA\Items(type: 'string'), description: 'Plugin authors'),
         new OA\Property(property: 'flags', type: 'array', items: new OA\Items(type: 'string'), description: 'Plugin flags'),
         new OA\Property(property: 'dependencies', type: 'array', items: new OA\Items(type: 'string'), description: 'Plugin dependencies'),
@@ -331,7 +331,7 @@ class PluginManagerController
                     'version' => $version,
                     'target' => 'v2',
                     'author' => is_array($author) ? $author : [$author],
-                    'icon' => 'https://github.com/featherpanel-com.png',
+                    'icon' => 'https://github.com/aegisone-com.png',
                     'requiredConfigs' => $requiredConfigs,
                     'dependencies' => $dependencies,
                 ],
@@ -1670,7 +1670,7 @@ class {$className} implements AppPlugin
 -- This migration creates a harmless table that doesn't affect the main system
 
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_{$identifier}_logs` (
+	IF NOT EXISTS `aegisone_{$identifier}_logs` (
 		`id` INT NOT NULL AUTO_INCREMENT,
 		`message` TEXT NOT NULL,
 		`level` VARCHAR(20) DEFAULT 'info',
@@ -1679,7 +1679,7 @@ CREATE TABLE
 	) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;
 
 -- Insert a harmless example record
-INSERT IGNORE INTO `featherpanel_{$identifier}_logs` (`message`, `level`) 
+INSERT IGNORE INTO `aegisone_{$identifier}_logs` (`message`, `level`) 
 VALUES ('Plugin {$identifier} initialized successfully', 'info');";
 
         // Create simple cron job example
@@ -1760,15 +1760,15 @@ class {$className}CronExample implements TimeTask
 
 console.log('🚀 {$className} Plugin Loading...');
 
-// Wait for FeatherPanel API to be available
+// Wait for AegisOne API to be available
 function waitForAPI() {
 	return new Promise((resolve) => {
-		if (window.FeatherPanel && window.FeatherPanel.api) {
+		if (window.AegisOne && window.AegisOne.api) {
 			resolve();
 		} else {
 			// Check every 100ms until API is available
 			const check = setInterval(() => {
-				if (window.FeatherPanel && window.FeatherPanel.api) {
+				if (window.AegisOne && window.AegisOne.api) {
 					clearInterval(check);
 					resolve();
 				}
@@ -2201,7 +2201,7 @@ class {$className}Plugin {
 async function init{$className}Plugin() {
 	await waitForAPI();
 
-	const api = window.FeatherPanel.api;
+	const api = window.AegisOne.api;
 	const {$className}PluginInstance = new {$className}Plugin();
 	await {$className}PluginInstance.init(api);
 
@@ -2291,13 +2291,13 @@ class {$className}Command implements CommandBuilder
         // Create comprehensive README
         $readmeContent = "# {$className} Plugin
 
-A comprehensive example plugin created with FeatherPanel Plugin Manager that demonstrates all plugin capabilities.
+A comprehensive example plugin created with AegisOne Plugin Manager that demonstrates all plugin capabilities.
 
 ## What it demonstrates
 - **Dashboard Integration**: Shows how plugins can add pages to the user dashboard
 - **Admin Integration**: Demonstrates admin panel integration with permissions
 - **Server Integration**: Shows server-side functionality and monitoring
-- **Plugin Widgets**: Embeds custom HTML content into existing FeatherPanel pages
+- **Plugin Widgets**: Embeds custom HTML content into existing AegisOne pages
 - **Database Migrations**: Creates plugin-specific tables with proper naming
 - **Cron Jobs**: Runs scheduled tasks every hour
 - **CLI Commands**: Provides command-line interface
@@ -2365,7 +2365,7 @@ A comprehensive example plugin created with FeatherPanel Plugin Manager that dem
 ## Migration Naming
 Migrations use timestamp format `YYYY-MM-DD-HH.MM-description.sql` to avoid conflicts with other plugins and the main system.
 
-This is a safe, comprehensive example that demonstrates all FeatherPanel plugin capabilities!";
+This is a safe, comprehensive example that demonstrates all AegisOne plugin capabilities!";
 
         $publicFileTemplate = "Hi, 
 i am a public file :D 
@@ -2376,7 +2376,7 @@ not the plugin manager hence that won't add the symlinks!";
         $routeExample = "<?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * MIT License
  *
@@ -2425,7 +2425,7 @@ return function (RouteCollection \$routes): void {
         $controllerExample = "<?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * MIT License
  *
@@ -2485,7 +2485,7 @@ class ExampleController
         $chatExample = "<?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * MIT License
  *
@@ -2518,7 +2518,7 @@ use App\App;
 
 class ExampleLog
 {
-    private static string \$table = 'featherpanel_{$identifier}_logs';
+    private static string \$table = 'aegisone_{$identifier}_logs';
 
     /**
      * Get all logs.
@@ -2707,7 +2707,7 @@ HTML;
 
         <script>
             // Widgets automatically receive context
-            const context = window.FeatherPanel?.widgetContext || {};
+            const context = window.AegisOne?.widgetContext || {};
             const serverUuid = context.serverUuid;
             const userUuid = context.userUuid;
 
@@ -2727,7 +2727,7 @@ HTML;
         $eventExample = "<?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * MIT License
  *
@@ -2919,7 +2919,7 @@ class AppReadyEvent
         file_put_contents(
             $frontendDir . '/theme.css',
             "/* Active only while this theme pack is selected */\n"
-            . ".fp-plugin-slot[data-fp-slot=\"shell.navbar\"] {\n"
+            . ".aegisone-plugin-slot[data-aegisone-slot=\"shell.navbar\"] {\n"
             . "  /* Example: subtle accent underline on the navbar slot */\n"
             . "}\n"
         );
@@ -2927,7 +2927,7 @@ class AppReadyEvent
         file_put_contents(
             $pluginPath . '/README.md',
             "# {$name} Theme Pack\n\n"
-            . "Selectable FeatherPanel theme pack.\n\n"
+            . "Selectable AegisOne theme pack.\n\n"
             . "## Files\n\n"
             . "- `Frontend/theme.json` - light/dark design tokens\n"
             . "- `Frontend/theme.css` - CSS applied only while this pack is active\n\n"
@@ -2986,28 +2986,28 @@ class AppReadyEvent
             "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
             . "  <meta charset=\"utf-8\" />\n"
             . "  <title>{$name}</title>\n"
-            . "  <style>body{font-family:system-ui;margin:1rem;color:var(--fp-fg,#e5e7eb)}</style>\n"
+            . "  <style>body{font-family:system-ui;margin:1rem;color:var(--aegisone-fg,#e5e7eb)}</style>\n"
             . "</head>\n<body>\n"
             . "  <h1>{$name}</h1>\n"
-            . "  <p>UI pack action panel. Use <code>window.parent.postMessage</code> or listen for <code>featherpanel-theme</code>.</p>\n"
-            . "  <script>window.parent.postMessage({type:'featherpanel-ready'}, window.location.origin);</script>\n"
+            . "  <p>UI pack action panel. Use <code>window.parent.postMessage</code> or listen for <code>aegisone-theme</code>.</p>\n"
+            . "  <script>window.parent.postMessage({type:'aegisone-ready'}, window.location.origin);</script>\n"
             . "</body>\n</html>\n"
         );
 
         $powerSdkJs = <<<'JS'
 (function () {
   function boot() {
-    var FP = window.FeatherPanel;
-    if (!FP || !FP.events) {
+    var AEGISONE = window.AegisOne;
+    if (!AEGISONE || !AEGISONE.events) {
       setTimeout(boot, 50);
       return;
     }
 
-    FP.events.on('fp:host:ready', function () {
-      console.log('[UI Pack] FeatherPanel Power SDK ready', FP.version);
+    AEGISONE.events.on('aegisone:host:ready', function () {
+      console.log('[UI Pack] AegisOne Power SDK ready', AEGISONE.version);
     });
 
-    FP.actions.register('fp:server:power', {
+    AEGISONE.actions.register('aegisone:server:power', {
       id: 'uipack.confirm-kill',
       priority: 100,
       handler: async function (ctx, next) {
@@ -3022,7 +3022,7 @@ class AppReadyEvent
       },
     });
 
-    FP.search.contribute({
+    AEGISONE.search.contribute({
       id: 'uipack-demo',
       search: function (query) {
         if (!query || query.toLowerCase().indexOf('pack') === -1) return [];
@@ -3030,12 +3030,12 @@ class AppReadyEvent
       },
     });
 
-    FP.shortcuts.register({
+    AEGISONE.shortcuts.register({
       id: 'uipack-toast',
       combo: 'ctrl+shift+u',
       description: 'UI pack toast',
       handler: function () {
-        FP.toast.info('UI pack shortcut fired');
+        AEGISONE.toast.info('UI pack shortcut fired');
       },
     });
   }
@@ -3047,14 +3047,14 @@ JS;
         file_put_contents(
             $pluginPath . '/README.md',
             "# {$name} UI Pack\n\n"
-            . "FeatherPanel layout takeover pack + Power SDK examples.\n\n"
+            . "AegisOne layout takeover pack + Power SDK examples.\n\n"
             . "## Files\n\n"
             . "- `Frontend/ui.json` - shell/page replace, hide, actions\n"
             . "- `Frontend/overrides.json` - surgical hide/replace/actions\n"
             . "- `Frontend/index.js` - Power SDK: events, actions, search, shortcuts\n"
             . "- `Frontend/Components/` - HTML for iframe slots\n\n"
             . "## Power SDK\n\n"
-            . "See `/icanhasfeatherpanel/plugin-power.html`\n"
+            . "See `/icanhasaegisone/plugin-power.html`\n"
         );
     }
 
@@ -3066,7 +3066,7 @@ JS;
         // Create a simple README
         $readmeContent = "# {$className} Plugin
 
-A fresh plugin template for FeatherPanel.
+A fresh plugin template for AegisOne.
 
 ## Structure
 
@@ -3183,7 +3183,7 @@ This plugin includes:
             $pdo = $db->getPdo();
 
             // Ensure migrations table exists
-            $migrationsSql = "CREATE TABLE IF NOT EXISTS `featherpanel_migrations` (
+            $migrationsSql = "CREATE TABLE IF NOT EXISTS `aegisone_migrations` (
 				`id` INT NOT NULL AUTO_INCREMENT COMMENT 'The id of the migration!',
 				`script` TEXT NOT NULL COMMENT 'The script to be migrated!',
 				`migrated` ENUM('true','false') NOT NULL DEFAULT 'true' COMMENT 'Did we migrate this already?',
@@ -3206,7 +3206,7 @@ This plugin includes:
                     ++$skipped;
                     continue;
                 }
-                $stmt = $pdo->prepare("SELECT COUNT(*) FROM featherpanel_migrations WHERE script = :script AND migrated = 'true'");
+                $stmt = $pdo->prepare("SELECT COUNT(*) FROM aegisone_migrations WHERE script = :script AND migrated = 'true'");
                 $stmt->execute(['script' => $scriptKey]);
                 if ((int) $stmt->fetchColumn() > 0) {
                     $lines[] = '⏭️  Skipped (already executed): ' . $file;
@@ -3215,7 +3215,7 @@ This plugin includes:
                 }
                 try {
                     $pdo->exec($sql);
-                    $ins = $pdo->prepare('INSERT INTO featherpanel_migrations (script, migrated) VALUES (:script, :migrated)');
+                    $ins = $pdo->prepare('INSERT INTO aegisone_migrations (script, migrated) VALUES (:script, :migrated)');
                     $ins->execute(['script' => $scriptKey, 'migrated' => 'true']);
                     $lines[] = '✅ Executed: ' . $file;
                     ++$executed;
@@ -3260,7 +3260,7 @@ This plugin includes:
         }
         $template .= '-- Created: ' . date('Y-m-d H:i:s') . "\n\n";
         $template .= "-- Plugin-specific migration for {$pluginId}\n";
-        $template .= "CREATE TABLE IF NOT EXISTS `featherpanel_{$pluginId}_{$name}` (\n";
+        $template .= "CREATE TABLE IF NOT EXISTS `aegisone_{$pluginId}_{$name}` (\n";
         $template .= "    `id` INT NOT NULL AUTO_INCREMENT,\n";
         $template .= "    `data` TEXT,\n";
         $template .= "    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,\n";
@@ -3567,11 +3567,11 @@ This plugin includes:
 
         <script>
             // Widgets automatically receive context
-            // Access via window.FeatherPanel.widgetContext
+            // Access via window.AegisOne.widgetContext
 
             async function loadWidgetData() {
-                // Get context (automatically provided by FeatherPanel)
-                const context = window.FeatherPanel?.widgetContext || {};
+                // Get context (automatically provided by AegisOne)
+                const context = window.AegisOne?.widgetContext || {};
                 const serverUuid = context.serverUuid;
                 const userUuid = context.userUuid;
 

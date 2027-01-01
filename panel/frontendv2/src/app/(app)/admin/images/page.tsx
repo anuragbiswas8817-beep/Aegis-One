@@ -1,9 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
@@ -36,18 +36,18 @@ import {
 import axios from 'axios';
 import { toast } from 'sonner';
 import { copyToClipboard } from '@/lib/utils';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Input } from '@/components/featherui/Input';
-import { Button } from '@/components/featherui/Button';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Input } from '@/components/aegisoneui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Sheet, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Label } from '@/components/ui/label';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { usePersistedListFilters } from '@/hooks/usePersistedListFilters';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 interface Image {
     id: number;
@@ -67,7 +67,7 @@ interface Pagination {
     to: number;
 }
 
-const IMAGES_LIST_FILTERS_KEY = 'featherpanel_admin_images_filters_v1';
+const IMAGES_LIST_FILTERS_KEY = 'aegisone_admin_images_filters_v1';
 const IMAGES_LIST_FILTERS_DEFAULTS = {
     searchQuery: '',
     page: 1,
@@ -437,7 +437,7 @@ export default function ImagesPage() {
                         <SheetTitle>{t('admin.images.form.create_title')}</SheetTitle>
                         <SheetDescription>{t('admin.images.form.create_description')}</SheetDescription>
                     </SheetHeader>
-                    <form onSubmit={handleUpload} className='space-y-6' data-fp-save-shortcut>
+                    <form onSubmit={handleUpload} className='space-y-6' data-aegisone-save-shortcut>
                         <div className='space-y-4'>
                             <div className='space-y-2'>
                                 <Label>{t('admin.images.form.name')}</Label>
@@ -455,7 +455,7 @@ export default function ImagesPage() {
                             {filePreview && (
                                 <div className='space-y-2'>
                                     <Label>{t('admin.images.form.preview')}</Label>
-                                    <div className='fp-surface h-48 w-full overflow-hidden rounded-lg border'>
+                                    <div className='aegisone-surface h-48 w-full overflow-hidden rounded-lg border'>
                                         <img
                                             src={filePreview}
                                             alt={t('common.preview')}
@@ -482,7 +482,7 @@ export default function ImagesPage() {
                             {t('admin.images.form.edit_description', { name: selectedImage?.name || '' })}
                         </SheetDescription>
                     </SheetHeader>
-                    <form onSubmit={handleUpdate} className='space-y-6' data-fp-save-shortcut>
+                    <form onSubmit={handleUpdate} className='space-y-6' data-aegisone-save-shortcut>
                         <div className='space-y-4'>
                             <div className='space-y-2'>
                                 <Label>{t('admin.images.form.name')}</Label>
@@ -543,7 +543,7 @@ export default function ImagesPage() {
                             <div className='col-span-full space-y-1.5'>
                                 <Label className='text-xs font-medium opacity-50'>{t('admin.images.form.url')}</Label>
                                 <div className='flex items-center gap-2'>
-                                    <div className='fp-surface flex-1 truncate rounded-lg border border-[var(--fp-surface-border)] p-3 font-mono text-sm'>
+                                    <div className='aegisone-surface flex-1 truncate rounded-lg border border-[var(--aegisone-surface-border)] p-3 font-mono text-sm'>
                                         {selectedImage?.url}
                                     </div>
                                     <Button

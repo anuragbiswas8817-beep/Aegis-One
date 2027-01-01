@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ import { toast } from 'sonner';
 import { AlertCircle, CheckCircle2, Download, Loader2, Pause, Play, Upload, X } from 'lucide-react';
 import { WebSpacePageHeader as PageHeader } from '@/components/webspace/WebSpacePageHeader';
 import { WebSpacePageTips } from '@/components/webspace/WebSpacePageTips';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { FileManagerApiProvider, useFileManagerApi } from '@/contexts/FileManagerApiContext';
 import { useFileManager } from '@/hooks/useFileManager';
@@ -42,11 +42,11 @@ import { isBinaryLikeFileName } from '@/lib/binary-like-file-names';
 import {
     filterSelectableFiles,
     createTrashFolderEntry,
-    FEATHER_TRASH_DIR,
+    AEGISONE_TRASH_DIR,
     isTrashShortcut,
     trashStatsFromList,
     type TrashFolderStats,
-} from '@/lib/feather-trash';
+} from '@/lib/aegisone-trash';
 import { ARCHIVE_EXTRACT_DRAG_MIME } from '@/lib/files-api';
 import { useSettings } from '@/contexts/SettingsContext';
 import { isEnabled } from '@/lib/utils';
@@ -94,7 +94,7 @@ type UploadQueueItem = {
     batchId?: string;
 };
 
-const DRAG_MIME = 'application/x-featherpanel-files';
+const DRAG_MIME = 'application/x-aegisone-files';
 
 function normalizePath(p: string): string {
     const withLeading = p.startsWith('/') ? p : `/${p}`;
@@ -826,7 +826,7 @@ function WebSpaceFilesPageInner({ uuidShort }: { uuidShort: string }) {
     };
 
     const handleNavigate = (name: string) => {
-        if (name === FEATHER_TRASH_DIR) {
+        if (name === AEGISONE_TRASH_DIR) {
             router.push(`${filesBasePath}/trash`);
             return;
         }
@@ -946,7 +946,7 @@ function WebSpaceFilesPageInner({ uuidShort }: { uuidShort: string }) {
 
             <div className='flex flex-col gap-4'>
                 <div className='sticky top-0 z-20'>
-                    <div className='fp-surface rounded-lg border p-1.5'>
+                    <div className='aegisone-surface rounded-lg border p-1.5'>
                         <FileBreadcrumbs
                             currentDirectory={currentDirectory || '/'}
                             onNavigate={navigate}
@@ -1025,7 +1025,7 @@ function WebSpaceFilesPageInner({ uuidShort }: { uuidShort: string }) {
                     <div className='mb-2 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3'>
                         {uploadBatches.flatMap(({ items }) =>
                             items.map((item) => (
-                                <div key={item.id} className='fp-surface rounded-lg border p-4'>
+                                <div key={item.id} className='aegisone-surface rounded-lg border p-4'>
                                     <div className='mb-2 flex items-center justify-between gap-2'>
                                         <div className='flex min-w-0 items-center gap-2'>
                                             {item.status === 'done' && (
@@ -1144,7 +1144,7 @@ function WebSpaceFilesPageInner({ uuidShort }: { uuidShort: string }) {
                 {pullProgressEnabled && activePulls.length > 0 && (
                     <div className='mb-2 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3'>
                         {activePulls.map((pull) => (
-                            <div key={pull.Identifier} className='fp-surface rounded-lg border p-4'>
+                            <div key={pull.Identifier} className='aegisone-surface rounded-lg border p-4'>
                                 <div className='mb-2 flex items-center justify-between gap-2'>
                                     <span className='truncate text-sm font-medium'>
                                         {t('files.messages.task_id', { id: pull.Identifier.slice(0, 8) })}...
@@ -1411,7 +1411,7 @@ function WebSpaceFilesPageInner({ uuidShort }: { uuidShort: string }) {
                 directory={currentDirectory || '/'}
                 files={filesToCompress}
                 capabilities={compressCapabilities}
-                daemonType='featherquilld'
+                daemonType='aegisonequilld'
                 onSuccess={() => {
                     void refresh();
                     setSelectedFiles([]);

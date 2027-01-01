@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class RedirectLinksEvent implements PluginEvent
      */
     public static function onRedirectLinksRetrieved(): string
     {
-        return 'featherpanel:admin:redirect_links:retrieved';
+        return 'aegisone:admin:redirect_links:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class RedirectLinksEvent implements PluginEvent
      */
     public static function onRedirectLinkRetrieved(): string
     {
-        return 'featherpanel:admin:redirect_links:link:retrieved';
+        return 'aegisone:admin:redirect_links:link:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class RedirectLinksEvent implements PluginEvent
      */
     public static function onRedirectLinkCreated(): string
     {
-        return 'featherpanel:admin:redirect_links:link:created';
+        return 'aegisone:admin:redirect_links:link:created';
     }
 
     /**
@@ -51,7 +51,7 @@ class RedirectLinksEvent implements PluginEvent
      */
     public static function onRedirectLinkUpdated(): string
     {
-        return 'featherpanel:admin:redirect_links:link:updated';
+        return 'aegisone:admin:redirect_links:link:updated';
     }
 
     /**
@@ -59,7 +59,7 @@ class RedirectLinksEvent implements PluginEvent
      */
     public static function onRedirectLinkDeleted(): string
     {
-        return 'featherpanel:admin:redirect_links:link:deleted';
+        return 'aegisone:admin:redirect_links:link:deleted';
     }
 
     // Redirect Links Error Events
@@ -68,7 +68,7 @@ class RedirectLinksEvent implements PluginEvent
      */
     public static function onRedirectLinksError(): string
     {
-        return 'featherpanel:admin:redirect_links:error';
+        return 'aegisone:admin:redirect_links:error';
     }
 
     /**
@@ -76,6 +76,6 @@ class RedirectLinksEvent implements PluginEvent
      */
     public static function onRedirectLinkNotFound(): string
     {
-        return 'featherpanel:admin:redirect_links:link:not:found';
+        return 'aegisone:admin:redirect_links:link:not:found';
     }
 }

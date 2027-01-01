@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -192,9 +192,9 @@ export default function BackgroundWrapper({
     useEffect(() => {
         if (!mounted) return;
         const root = document.documentElement;
-        if (plainBackground) root.removeAttribute('data-fp-glass');
-        else root.setAttribute('data-fp-glass', '');
-        return () => root.removeAttribute('data-fp-glass');
+        if (plainBackground) root.removeAttribute('data-aegisone-glass');
+        else root.setAttribute('data-aegisone-glass', '');
+        return () => root.removeAttribute('data-aegisone-glass');
     }, [mounted, plainBackground]);
 
     // Darken veil breaks light-mode contrast; keep blur only when useful.
@@ -218,7 +218,7 @@ export default function BackgroundWrapper({
                 // which pushed the top bar out of view on mobile.
                 fillViewport ? 'flex h-svh max-h-svh flex-col overflow-clip' : 'min-h-svh',
             )}
-            data-fp-bg={plainBackground ? 'plain' : undefined}
+            data-aegisone-bg={plainBackground ? 'plain' : undefined}
         >
             {/* Background layer: Aurora or gradient/solid/pattern/image (or spell replace on server pages).
                 Painted only after mount (theme prefs live in localStorage), but the wrapper and the

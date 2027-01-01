@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,15 +18,15 @@
 namespace App\Chat;
 
 use App\App;
-use App\Services\FeatherProxy\Ipam;
+use App\Services\AegisOneProxy\Ipam;
 
 /**
- * FeatherProxy settings of a node: whether it takes part in the mesh, its WireGuard key and how
+ * AegisOneProxy settings of a node: whether it takes part in the mesh, its WireGuard key and how
  * other nodes reach it.
  */
 class NodeMeshKey
 {
-    private static string $table = 'featherpanel_node_mesh_keys';
+    private static string $table = 'aegisone_node_mesh_keys';
 
     public static function getTableName(): string
     {
@@ -48,12 +48,12 @@ class NodeMeshKey
         }
     }
 
-    /** @return list<array<string, mixed>> every node that has FeatherProxy settings, keyed in node order */
+    /** @return list<array<string, mixed>> every node that has AegisOneProxy settings, keyed in node order */
     public static function all(): array
     {
         try {
             $stmt = Database::getPdoConnection()->query('SELECT k.*, n.uuid AS node_uuid, n.name AS node_name, n.fqdn AS node_fqdn
-                FROM ' . self::$table . ' k INNER JOIN featherpanel_nodes n ON n.id = k.node_id ORDER BY k.node_id ASC');
+                FROM ' . self::$table . ' k INNER JOIN aegisone_nodes n ON n.id = k.node_id ORDER BY k.node_id ASC');
 
             return array_map([self::class, 'format'], $stmt ? $stmt->fetchAll(\PDO::FETCH_ASSOC) : []);
         } catch (\PDOException $e) {

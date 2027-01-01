@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { DataTable, RowActionsMenu } from '@/components/featherui/DataTable';
+import { DataTable, RowActionsMenu } from '@/components/aegisoneui/DataTable';
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
@@ -46,7 +46,7 @@ import { toast } from 'sonner';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
 import { formatDateTimeInTz, formatRelativeTime } from '@/lib/dateUtils';
-import { StatBand, type StatBandItem } from '@/components/featherui/StatBand';
+import { StatBand, type StatBandItem } from '@/components/aegisoneui/StatBand';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
@@ -59,21 +59,21 @@ import { StatusBadge } from '@/components/servers/StatusBadge';
 import { triggerSignedUrlDownload } from '@/lib/trigger-signed-download';
 import { isBackupLimitDisabled } from '@/lib/server-utils';
 
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
 import { ServerPageTips } from '@/components/server/ServerPageTips';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import { Checkbox } from '@/components/ui/checkbox';
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogTitle, DialogDescription, DialogHeader, DialogFooter } from '@/components/ui/dialog';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 import { BackupItem, BackupsResponse, BackupLimitUsage, Server } from '@/types/server';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { useQueryDialog } from '@/hooks/useQueryDialog';
 import type { BackupKind } from '@/components/server/backup/backup-payload';
 import { BackupCreateDialog } from './BackupCreateDialog';
@@ -604,7 +604,7 @@ export default function ServerBackupsPage() {
                     )}
 
                     {backupsDisabled && (
-                        <div className='fp-surface-inset rounded-lg border px-3.5 py-3 text-sm'>
+                        <div className='aegisone-surface-inset rounded-lg border px-3.5 py-3 text-sm'>
                             <div className='flex items-start gap-3'>
                                 <div className='mt-0.5 shrink-0'>
                                     <AlertTriangle className='h-4 w-4 text-amber-500' />
@@ -618,7 +618,7 @@ export default function ServerBackupsPage() {
                     )}
 
                     {atBackupCapacity && (
-                        <div className='fp-surface-inset rounded-lg border px-3.5 py-3 text-sm'>
+                        <div className='aegisone-surface-inset rounded-lg border px-3.5 py-3 text-sm'>
                             <div className='flex items-start gap-3'>
                                 <div className='mt-0.5 shrink-0'>
                                     <AlertTriangle className='h-4 w-4 text-amber-500' />
@@ -740,7 +740,7 @@ export default function ServerBackupsPage() {
                                     header: t('serverBackups.name'),
                                     cell: (backup) => (
                                         <div className='flex min-w-0 items-center gap-3'>
-                                            <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                                            <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                                                 <Archive className='h-4 w-4' />
                                             </span>
                                             <div className='min-w-0'>
@@ -900,7 +900,7 @@ export default function ServerBackupsPage() {
                                 >
                                     <ChevronLeft className='h-5 w-5' />
                                 </Button>
-                                <span className='fp-icon-tile flex h-9 min-w-12 items-center justify-center rounded-lg border px-4 text-sm font-semibold'>
+                                <span className='aegisone-icon-tile flex h-9 min-w-12 items-center justify-center rounded-lg border px-4 text-sm font-semibold'>
                                     {pagination.current_page} / {pagination.last_page}
                                 </span>
                                 <Button
@@ -954,7 +954,7 @@ export default function ServerBackupsPage() {
                 <div className='space-y-6 p-2'>
                     <DialogHeader>
                         <div className='flex items-center gap-4'>
-                            <div className='fp-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
+                            <div className='aegisone-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
                                 <RotateCcw className='h-5 w-5 text-amber-500' />
                             </div>
                             <div className='space-y-0.5'>
@@ -964,7 +964,7 @@ export default function ServerBackupsPage() {
                         </div>
                     </DialogHeader>
 
-                    <div className='fp-surface-inset mx-1 space-y-3 rounded-lg border p-5'>
+                    <div className='aegisone-surface-inset mx-1 space-y-3 rounded-lg border p-5'>
                         <div className='text-muted-foreground flex items-center gap-3'>
                             <AlertTriangle className='h-5 w-5' />
                             <h4 className='text-xs leading-none font-semibold'>{t('serverBackups.caution')}</h4>
@@ -974,9 +974,9 @@ export default function ServerBackupsPage() {
                         </p>
                     </div>
 
-                    <form onSubmit={handleRestoreBackup} className='space-y-6' data-fp-save-shortcut>
+                    <form onSubmit={handleRestoreBackup} className='space-y-6' data-aegisone-save-shortcut>
                         <div
-                            className='fp-surface fp-surface-interactive group mx-1 flex cursor-pointer items-center gap-4 rounded-lg border p-5'
+                            className='aegisone-surface aegisone-surface-interactive group mx-1 flex cursor-pointer items-center gap-4 rounded-lg border p-5'
                             onClick={() => setTruncateDirectory(!truncateDirectory)}
                         >
                             <Checkbox

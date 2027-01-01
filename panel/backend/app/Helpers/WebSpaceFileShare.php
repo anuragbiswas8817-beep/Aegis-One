@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@
 namespace App\Helpers;
 
 /**
- * Panel-side temporary file sharing for WebSpaces (streams from FeatherQuilld to disk).
+ * Panel-side temporary file sharing for WebSpaces (streams from AegisOneQuilld to disk).
  */
 final class WebSpaceFileShare
 {
@@ -42,7 +42,7 @@ final class WebSpaceFileShare
         }
 
         $binPath = $dir . '/' . $publicId . '.bin';
-        $stream = FeatherQuilldClient::streamWebSpaceFileToPath(
+        $stream = AegisOneQuilldClient::streamWebSpaceFileToPath(
             $webNode,
             $uuid,
             $filePath,

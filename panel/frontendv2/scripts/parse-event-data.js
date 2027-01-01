@@ -1,9 +1,9 @@
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -60,12 +60,12 @@ function parseEventEmissions(filePath) {
             dataKeys.push(keyMatch[1]);
         }
         
-        // Build event name from method (e.g., onServerAllocationDeleted -> featherpanel:server:allocation:delete)
+        // Build event name from method (e.g., onServerAllocationDeleted -> aegisone:server:allocation:delete)
         const eventName = method
             .replace(/^on/, '')
             .replace(/([A-Z])/g, ':$1')
             .toLowerCase()
-            .replace(/^:/, 'featherpanel:');
+            .replace(/^:/, 'aegisone:');
         
         events.push({
             category,

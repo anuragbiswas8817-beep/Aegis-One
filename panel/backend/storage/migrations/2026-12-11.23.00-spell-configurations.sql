@@ -1,7 +1,7 @@
 -- Spell configurations: admin-defined overrides that apply on top of a spell for the servers
 -- they match (by realm, spell, location and node). Nothing changes for any server until a
 -- configuration is created, so existing spells and servers behave exactly as before.
-CREATE TABLE IF NOT EXISTS `featherpanel_spell_configurations` (
+CREATE TABLE IF NOT EXISTS `aegisone_spell_configurations` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
     `uuid` CHAR(36) NOT NULL,
     `name` VARCHAR(191) NOT NULL,

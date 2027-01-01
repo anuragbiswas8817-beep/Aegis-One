@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,20 +16,20 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { StatusBadge } from '@/components/servers/StatusBadge';
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useLiveRefresh } from '@/hooks/useLiveRefresh';
 import { realtimeTopics } from '@/lib/realtime';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { usePersistedListFilters } from '@/hooks/usePersistedListFilters';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
@@ -71,7 +71,7 @@ import {
 import { Dialog, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Sensitive } from '@/components/common/Sensitive';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 interface WebSpace {
     uuid: string;
@@ -118,7 +118,7 @@ interface User {
     email: string;
 }
 
-const WEBSPACES_LIST_FILTERS_KEY = 'featherpanel_admin_webspaces_filters_v2';
+const WEBSPACES_LIST_FILTERS_KEY = 'aegisone_admin_webspaces_filters_v2';
 const WEBSPACES_LIST_FILTERS_DEFAULTS = {
     searchQuery: '',
     ownerFilter: '',
@@ -777,7 +777,7 @@ export default function WebSpacesPage() {
                             </SheetHeader>
 
                             <div className='mt-8 space-y-6'>
-                                <div className='fp-surface-inset rounded-lg border p-5'>
+                                <div className='aegisone-surface-inset rounded-lg border p-5'>
                                     <h4 className='text-muted-foreground mb-4 text-xs font-medium'>
                                         {t('admin.webSpaces.detail.details')}
                                     </h4>

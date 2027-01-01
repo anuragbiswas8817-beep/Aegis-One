@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -48,12 +48,12 @@ class VmSubuserRemovalDatabaseTest extends TestCase
     {
         $this->pdo->exec('SET FOREIGN_KEY_CHECKS=0');
         foreach ($this->vmIds as $id) {
-            $this->pdo->prepare('DELETE FROM featherpanel_vm_subusers WHERE vm_instance_id = :id')->execute(['id' => $id]);
-            $this->pdo->prepare('DELETE FROM featherpanel_vm_instance_activities WHERE vm_instance_id = :id')->execute(['id' => $id]);
-            $this->pdo->prepare('DELETE FROM featherpanel_vm_instances WHERE id = :id')->execute(['id' => $id]);
+            $this->pdo->prepare('DELETE FROM aegisone_vm_subusers WHERE vm_instance_id = :id')->execute(['id' => $id]);
+            $this->pdo->prepare('DELETE FROM aegisone_vm_instance_activities WHERE vm_instance_id = :id')->execute(['id' => $id]);
+            $this->pdo->prepare('DELETE FROM aegisone_vm_instances WHERE id = :id')->execute(['id' => $id]);
         }
         foreach ($this->userIds as $id) {
-            $this->pdo->prepare('DELETE FROM featherpanel_users WHERE id = :id')->execute(['id' => $id]);
+            $this->pdo->prepare('DELETE FROM aegisone_users WHERE id = :id')->execute(['id' => $id]);
         }
         $this->pdo->exec('SET FOREIGN_KEY_CHECKS=1');
     }
@@ -101,7 +101,7 @@ class VmSubuserRemovalDatabaseTest extends TestCase
             'email' => $username . '@example.com',
             'password' => password_hash('Passw0rd!x', PASSWORD_BCRYPT),
             'role_id' => 1,
-            'avatar' => 'https://cdn.mythical.systems/featherpanel/logo.png',
+            'avatar' => 'https://cdn.mythical.systems/aegisone/logo.png',
             'remember_token' => bin2hex(random_bytes(16)),
         ]);
         $user = User::getUserByUsername($username);
@@ -114,7 +114,7 @@ class VmSubuserRemovalDatabaseTest extends TestCase
     private function vm(array $owner): array
     {
         $row = ['user_uuid' => $owner['uuid'], 'vmid' => random_int(100000, 999999)];
-        foreach ($this->pdo->query('SHOW COLUMNS FROM featherpanel_vm_instances')->fetchAll(\PDO::FETCH_ASSOC) as $col) {
+        foreach ($this->pdo->query('SHOW COLUMNS FROM aegisone_vm_instances')->fetchAll(\PDO::FETCH_ASSOC) as $col) {
             if (isset($row[$col['Field']]) || $col['Null'] === 'YES' || $col['Default'] !== null || str_contains((string) $col['Extra'], 'auto')) {
                 continue;
             }
@@ -128,12 +128,12 @@ class VmSubuserRemovalDatabaseTest extends TestCase
         }
         $this->pdo->exec('SET FOREIGN_KEY_CHECKS=0');
         $columns = implode(',', array_map(static fn (string $c): string => '`' . $c . '`', array_keys($row)));
-        $this->pdo->prepare('INSERT INTO featherpanel_vm_instances (' . $columns . ') VALUES (' . implode(',', array_fill(0, count($row), '?')) . ')')->execute(array_values($row));
+        $this->pdo->prepare('INSERT INTO aegisone_vm_instances (' . $columns . ') VALUES (' . implode(',', array_fill(0, count($row), '?')) . ')')->execute(array_values($row));
         $id = (int) $this->pdo->lastInsertId();
         $this->pdo->exec('SET FOREIGN_KEY_CHECKS=1');
         $this->vmIds[] = $id;
 
-        $vm = $this->pdo->query('SELECT * FROM featherpanel_vm_instances WHERE id = ' . $id)->fetch(\PDO::FETCH_ASSOC);
+        $vm = $this->pdo->query('SELECT * FROM aegisone_vm_instances WHERE id = ' . $id)->fetch(\PDO::FETCH_ASSOC);
         $this->assertIsArray($vm);
 
         return $vm;

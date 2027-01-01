@@ -5,7 +5,7 @@
  * still enforced by AdminMiddleware + the route's permission node.
  */
 
-import { FeatherPanelClient } from "../client.js";
+import { AegisOneClient } from "../client.js";
 
 export type AdminAccess = {
   enabled: boolean;
@@ -36,7 +36,7 @@ export function permissionsGrantAdmin(permissions: string[]): boolean {
 }
 
 export async function resolveAdminAccess(
-  client: FeatherPanelClient,
+  client: AegisOneClient,
 ): Promise<AdminAccess> {
   try {
     const data = await client.get<SessionPayload>("/api/user/session");
@@ -51,7 +51,7 @@ export async function resolveAdminAccess(
     };
   } catch (error) {
     console.error(
-      "FeatherPanel MCP: failed to resolve admin access; admin tools disabled:",
+      "AegisOne MCP: failed to resolve admin access; admin tools disabled:",
       error instanceof Error ? error.message : error,
     );
     return { enabled: false, permissions: [], hasRoot: false };

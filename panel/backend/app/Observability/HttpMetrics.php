@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,10 +31,10 @@ final class HttpMetrics
     /** Latency bucket upper bounds in seconds. */
     public const BUCKETS = [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0];
 
-    public const KEY_REQUESTS = 'featherpanel:obs:http:requests';
-    public const KEY_BUCKETS = 'featherpanel:obs:http:buckets';
-    public const KEY_SUMS = 'featherpanel:obs:http:sums';
-    public const KEY_STARTED = 'featherpanel:obs:http:started_at';
+    public const KEY_REQUESTS = 'aegisone:obs:http:requests';
+    public const KEY_BUCKETS = 'aegisone:obs:http:buckets';
+    public const KEY_SUMS = 'aegisone:obs:http:sums';
+    public const KEY_STARTED = 'aegisone:obs:http:started_at';
 
     /** Safety net against unbounded label growth (e.g. a plugin with dynamic route names). */
     private const MAX_SERIES = 20000;
@@ -117,7 +117,7 @@ final class HttpMetrics
             if (count($parts) !== 3) {
                 continue;
             }
-            $out->counter('featherpanel_http_requests_total', 'HTTP requests handled by the panel API, by method, route template and status code.', (int) $count, [
+            $out->counter('aegisone_http_requests_total', 'HTTP requests handled by the panel API, by method, route template and status code.', (int) $count, [
                 'method' => $parts[0],
                 'route' => $parts[1],
                 'status' => $parts[2],
@@ -137,7 +137,7 @@ final class HttpMetrics
         foreach ($series as $key => $counts) {
             [$method, $route] = explode("\t", $key, 2);
             $out->histogram(
-                'featherpanel_http_request_duration_seconds',
+                'aegisone_http_request_duration_seconds',
                 'Time spent handling panel API requests, by method and route template.',
                 self::BUCKETS,
                 $counts,
@@ -148,7 +148,7 @@ final class HttpMetrics
 
         $started = $redis->hGet(self::KEY_STARTED, 'ts');
         if (is_numeric($started)) {
-            $out->gauge('featherpanel_http_metrics_started_timestamp_seconds', 'When the shared HTTP counters were started (counters reset when this changes).', (int) $started);
+            $out->gauge('aegisone_http_metrics_started_timestamp_seconds', 'When the shared HTTP counters were started (counters reset when this changes).', (int) $started);
         }
     }
 }

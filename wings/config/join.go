@@ -12,10 +12,10 @@ import (
 	"emperror.dev/errors"
 	"gopkg.in/yaml.v2"
 
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
-// JoinBootstrap is the minimal YAML embedded in panel join-data. FeatherWings uses
+// JoinBootstrap is the minimal YAML embedded in panel join-data. AegisOneWings uses
 // it to authenticate against GET /api/remote/config and write the runtime config.
 type JoinBootstrap struct {
 	UUID    string `yaml:"uuid"`
@@ -95,7 +95,7 @@ func VerifyJoinCredentials(ctx context.Context, bootstrap *JoinBootstrap, allowI
 		return errors.Wrap(err, "join-data: failed to create health request")
 	}
 
-	req.Header.Set("User-Agent", fmt.Sprintf("FeatherPanel Wings/v%s (id:%s)", system.Version, bootstrap.TokenID))
+	req.Header.Set("User-Agent", fmt.Sprintf("AegisOne Wings/v%s (id:%s)", system.Version, bootstrap.TokenID))
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("Authorization", fmt.Sprintf("Bearer %s.%s", bootstrap.TokenID, bootstrap.Token))
 	for key, value := range bootstrap.RemoteQuery.CustomHeaders {
@@ -117,7 +117,7 @@ func VerifyJoinCredentials(ctx context.Context, bootstrap *JoinBootstrap, allowI
 	case http.StatusOK:
 		return nil
 	case http.StatusUnauthorized, http.StatusForbidden:
-		return errors.New("panel rejected the node token — regenerate the daemon key in FeatherPanel")
+		return errors.New("panel rejected the node token — regenerate the daemon key in AegisOne")
 	default:
 		return errors.Errorf("panel health check returned HTTP %d: %s", res.StatusCode, strings.TrimSpace(string(body)))
 	}
@@ -153,7 +153,7 @@ func FetchRuntimeConfigYAML(ctx context.Context, bootstrap *JoinBootstrap, allow
 		return nil, errors.Wrap(err, "join-data: failed to create config request")
 	}
 
-	req.Header.Set("User-Agent", fmt.Sprintf("FeatherPanel Wings/v%s (id:%s)", system.Version, bootstrap.TokenID))
+	req.Header.Set("User-Agent", fmt.Sprintf("AegisOne Wings/v%s (id:%s)", system.Version, bootstrap.TokenID))
 	req.Header.Set("Accept", "application/x-yaml, application/yaml, text/yaml, */*")
 	req.Header.Set("Authorization", fmt.Sprintf("Bearer %s.%s", bootstrap.TokenID, bootstrap.Token))
 	for key, value := range bootstrap.RemoteQuery.CustomHeaders {

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class ServerFilesEvent implements PluginEvent
      */
     public static function onServerFilesDeleted(): string
     {
-        return 'featherpanel:user:server:files:deleted';
+        return 'aegisone:user:server:files:deleted';
     }
 
     /**
@@ -35,7 +35,7 @@ class ServerFilesEvent implements PluginEvent
      */
     public static function onServerDirectoryCreated(): string
     {
-        return 'featherpanel:user:server:directory:created';
+        return 'aegisone:user:server:directory:created';
     }
 
     /**
@@ -43,7 +43,7 @@ class ServerFilesEvent implements PluginEvent
      */
     public static function onServerFileSaved(): string
     {
-        return 'featherpanel:user:server:file:saved';
+        return 'aegisone:user:server:file:saved';
     }
 
     /**
@@ -51,7 +51,7 @@ class ServerFilesEvent implements PluginEvent
      */
     public static function onServerFileRenamed(): string
     {
-        return 'featherpanel:user:server:file:renamed';
+        return 'aegisone:user:server:file:renamed';
     }
 
     /**
@@ -59,7 +59,7 @@ class ServerFilesEvent implements PluginEvent
      */
     public static function onServerFileUploaded(): string
     {
-        return 'featherpanel:user:server:file:uploaded';
+        return 'aegisone:user:server:file:uploaded';
     }
 
     /**
@@ -67,7 +67,7 @@ class ServerFilesEvent implements PluginEvent
      */
     public static function onServerPullProcessDeleted(): string
     {
-        return 'featherpanel:user:server:pull:deleted';
+        return 'aegisone:user:server:pull:deleted';
     }
 
     // Error Events
@@ -76,6 +76,6 @@ class ServerFilesEvent implements PluginEvent
      */
     public static function onServerFilesError(): string
     {
-        return 'featherpanel:user:server:files:error';
+        return 'aegisone:user:server:files:error';
     }
 }

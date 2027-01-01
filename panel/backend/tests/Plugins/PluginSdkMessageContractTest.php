@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class PluginSdkMessageContractTest extends TestCase
 
     protected function setUp(): void
     {
-        $path = dirname(__DIR__, 2) . '/app/Plugins/Sdk/featherpanel-plugin.js';
+        $path = dirname(__DIR__, 2) . '/app/Plugins/Sdk/aegisone-plugin.js';
         $this->js = (string) file_get_contents($path);
         $this->assertNotSame('', $this->js);
     }
@@ -34,12 +34,12 @@ class PluginSdkMessageContractTest extends TestCase
     public function testOutboundMessageTypesArePresent(): void
     {
         foreach ([
-            'featherpanel-resize',
-            'featherpanel-toast',
-            'featherpanel-navigate',
-            'featherpanel-bus',
-            'featherpanel-confirm',
-            'featherpanel-ready',
+            'aegisone-resize',
+            'aegisone-toast',
+            'aegisone-navigate',
+            'aegisone-bus',
+            'aegisone-confirm',
+            'aegisone-ready',
         ] as $type) {
             $this->assertStringContainsString("type: '{$type}'", $this->js, $type);
         }
@@ -47,8 +47,8 @@ class PluginSdkMessageContractTest extends TestCase
 
     public function testInboundMessageTypesAreHandled(): void
     {
-        $this->assertStringContainsString("data.type === 'featherpanel-theme'", $this->js);
-        $this->assertStringContainsString("data.type === 'featherpanel-confirm-result'", $this->js);
+        $this->assertStringContainsString("data.type === 'aegisone-theme'", $this->js);
+        $this->assertStringContainsString("data.type === 'aegisone-confirm-result'", $this->js);
     }
 
     public function testToastLevelsAndBusModalAction(): void
@@ -60,20 +60,20 @@ class PluginSdkMessageContractTest extends TestCase
             );
         }
         $this->assertStringContainsString("op: 'runAction'", $this->js);
-        $this->assertStringContainsString("actionId: 'fp:ui:modal'", $this->js);
+        $this->assertStringContainsString("actionId: 'aegisone:ui:modal'", $this->js);
     }
 
     public function testVersionConstantMatchesTypings(): void
     {
         $this->assertMatchesRegularExpression('/var VERSION = 1;/', $this->js);
-        $dts = (string) file_get_contents(dirname(__DIR__, 2) . '/app/Plugins/Sdk/featherpanel-plugin.d.ts');
+        $dts = (string) file_get_contents(dirname(__DIR__, 2) . '/app/Plugins/Sdk/aegisone-plugin.d.ts');
         $this->assertStringContainsString('version: number', $dts);
         $this->assertStringContainsString('__fpSdk', $this->js);
     }
 
     public function testContextReadsHostQueryParams(): void
     {
-        foreach (['serverUuid', 'vdsId', 'webspaceUuid', 'userUuid', 'userId', 'username', '__theme', '_fp_wid', 'area', 'route'] as $param) {
+        foreach (['serverUuid', 'vdsId', 'webspaceUuid', 'userUuid', 'userId', 'username', '__theme', '_aegisone_wid', 'area', 'route'] as $param) {
             $this->assertStringContainsString($param, $this->js);
         }
     }

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -56,7 +56,7 @@ class BackupSchedulesController
         $plannedFrom = $from > $nowUtc ? $from : $nowUtc;
 
         $pdo = Database::getPdoConnection();
-        $policies = $pdo->query('SELECT * FROM featherpanel_backup_policies WHERE is_active = 1 ORDER BY id ASC LIMIT 50')->fetchAll(\PDO::FETCH_ASSOC) ?: [];
+        $policies = $pdo->query('SELECT * FROM aegisone_backup_policies WHERE is_active = 1 ORDER BY id ASC LIMIT 50')->fetchAll(\PDO::FETCH_ASSOC) ?: [];
 
         $planned = [];
         foreach ($policies as $policy) {
@@ -80,8 +80,8 @@ class BackupSchedulesController
             }
         }
 
-        $stmt = $pdo->prepare('SELECT r.id, r.policy_id, r.status, r.started_at, r.servers_total, p.name FROM featherpanel_backup_policy_runs r'
-            . ' LEFT JOIN featherpanel_backup_policies p ON p.id = r.policy_id'
+        $stmt = $pdo->prepare('SELECT r.id, r.policy_id, r.status, r.started_at, r.servers_total, p.name FROM aegisone_backup_policy_runs r'
+            . ' LEFT JOIN aegisone_backup_policies p ON p.id = r.policy_id'
             . ' WHERE r.started_at >= :from AND r.started_at < :to ORDER BY r.started_at ASC LIMIT 500');
         $stmt->execute(['from' => $from->format('Y-m-d H:i:s'), 'to' => $to->format('Y-m-d H:i:s')]);
         $runs = array_map(static fn (array $r): array => [

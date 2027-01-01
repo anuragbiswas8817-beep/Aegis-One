@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -36,20 +36,20 @@ import {
     MailTemplateMeta,
     MailTemplateRow,
 } from '@/lib/mail-templates';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { TipCard } from '@/components/featherui/TipCard';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { TipCard } from '@/components/aegisoneui/TipCard';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Sheet, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import MailHtmlFrame from '@/components/common/MailHtmlFrame';
-import { FeatherIDE } from '@/components/featherui/FeatherIDE';
+import { AegisOneIDE } from '@/components/aegisoneui/AegisOneIDE';
 import { EditorMode, fetchMailPreview, MailTemplateEditor } from '@/components/admin/mail-templates/MailTemplateEditor';
 import { MailComponentsPanel } from '@/components/admin/mail-templates/MailComponentsPanel';
 import { MailDeliveryPanel } from '@/components/admin/mail-templates/MailDeliveryPanel';
@@ -67,7 +67,7 @@ interface Pagination {
     to: number;
 }
 
-const FILTERS_KEY = 'featherpanel_admin_mail_templates_filters_v2';
+const FILTERS_KEY = 'aegisone_admin_mail_templates_filters_v2';
 const FILTERS_DEFAULTS = {
     searchQuery: '',
     category: '',
@@ -849,7 +849,7 @@ export default function MailTemplatesPage() {
                                 required
                             />
                         </div>
-                        <FeatherIDE
+                        <AegisOneIDE
                             height='360px'
                             defaultLanguage='html'
                             value={massEmailData.body}
@@ -898,7 +898,7 @@ export default function MailTemplatesPage() {
                                         required
                                     />
                                 </div>
-                                <FeatherIDE
+                                <AegisOneIDE
                                     height='280px'
                                     defaultLanguage='html'
                                     value={testEmailData.body}

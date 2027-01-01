@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,11 +20,11 @@ namespace App\Chat;
 use App\App;
 
 /**
- * WebSpace mailbox records (featherpanel_webspace_mailboxes).
+ * WebSpace mailbox records (aegisone_webspace_mailboxes).
  */
 class WebSpaceMailbox
 {
-    private static string $table = 'featherpanel_webspace_mailboxes';
+    private static string $table = 'aegisone_webspace_mailboxes';
 
     /**
      * @param array<string, mixed> $data
@@ -100,7 +100,7 @@ class WebSpaceMailbox
                        h.smtp_host, h.smtp_port, h.smtp_encryption, h.pop_host, h.pop_port,
                        h.mx_host, h.spf_record, h.dkim_selector
                 FROM ' . self::$table . ' m
-                LEFT JOIN featherpanel_mail_hosts h ON m.mail_host_id = h.id
+                LEFT JOIN aegisone_mail_hosts h ON m.mail_host_id = h.id
                 WHERE m.webspace_id = :webspace_id
                 ORDER BY m.created_at DESC';
         $stmt = $pdo->prepare($sql);

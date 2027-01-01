@@ -10,8 +10,8 @@ import (
 
 	"github.com/docker/docker/client"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
 )
 
 // A panic during the installation is returned as an error instead of crashing

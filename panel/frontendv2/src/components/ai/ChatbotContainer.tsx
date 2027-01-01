@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import { usePathname, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Send, Loader2, X, Bot, MessageSquare, Clock, Trash2, Plus, AlertTriangle, Menu } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { toast } from 'sonner';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -169,7 +169,7 @@ export default function ChatbotContainer({
     const [loadingConversations, setLoadingConversations] = useState(false);
     const [showSidebar, setShowSidebar] = useState(false);
     const [expandedActivityMessages, setExpandedActivityMessages] = useState<string[]>([]);
-    const [chatModelName, setChatModelName] = useState('FeatherPanel AI');
+    const [chatModelName, setChatModelName] = useState('AegisOne AI');
     const [pendingActions, setPendingActions] = useState<PendingAction[]>([]);
     const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogState>({
         open: false,
@@ -191,7 +191,7 @@ export default function ChatbotContainer({
     const { user, isLoading: sessionLoading, isSessionChecked } = useSession();
     const { settings } = useSettings();
     const { theme } = useTheme();
-    const lastConversationStorageKey = `featherpanel_chatbot_last_conversation_${mode}`;
+    const lastConversationStorageKey = `aegisone_chatbot_last_conversation_${mode}`;
     const customAvatar = settings?.chatbot_avatar_url?.trim();
     const logoUrl =
         customAvatar ||
@@ -400,7 +400,7 @@ export default function ChatbotContainer({
             if (data.messages.length > 0) {
                 const lastMessage = data.messages[data.messages.length - 1];
                 if (lastMessage?.model) {
-                    setChatModelName(lastMessage.model || 'FeatherPanel AI');
+                    setChatModelName(lastMessage.model || 'AegisOne AI');
                 }
             }
             setShowSidebar(false);
@@ -1172,7 +1172,7 @@ export default function ChatbotContainer({
                         leaveFrom='opacity-100'
                         leaveTo='opacity-0'
                     >
-                        <div className='fp-scrim fixed inset-0' />
+                        <div className='aegisone-scrim fixed inset-0' />
                     </Transition.Child>
 
                     <div className='fixed inset-0 overflow-hidden'>
@@ -1244,7 +1244,7 @@ export default function ChatbotContainer({
                                                 {showSidebar && (
                                                     <>
                                                         <div
-                                                            className='fp-scrim fixed inset-0 z-40 md:hidden'
+                                                            className='aegisone-scrim fixed inset-0 z-40 md:hidden'
                                                             onClick={() => setShowSidebar(false)}
                                                         />
 
@@ -1577,7 +1577,7 @@ export default function ChatbotContainer({
                                                                                                     ) => (
                                                                                                         <div
                                                                                                             key={`${activity.tool}-${activity.iteration}-${index}`}
-                                                                                                            className='fp-surface-inset rounded-lg border px-3 py-2 text-xs'
+                                                                                                            className='aegisone-surface-inset rounded-lg border px-3 py-2 text-xs'
                                                                                                         >
                                                                                                             <div className='flex items-center justify-between gap-2'>
                                                                                                                 <span className='font-medium'>
@@ -1757,7 +1757,7 @@ export default function ChatbotContainer({
                                                         <div ref={messagesEndRef} />
                                                     </div>
 
-                                                    <div className='border-border/70 bg-card border-t p-4 shadow-[0_-8px_24px_-20px_hsl(var(--fp-shadow)/0.35)]'>
+                                                    <div className='border-border/70 bg-card border-t p-4 shadow-[0_-8px_24px_-20px_hsl(var(--aegisone-shadow)/0.35)]'>
                                                         {inputMessage.startsWith('/') && (
                                                             <div className='border-border/70 bg-popover ring-primary/10 mx-auto mb-3 max-w-4xl overflow-hidden rounded-lg border shadow-sm ring-1'>
                                                                 <div className='border-border/70 bg-muted/40 flex items-center justify-between border-b px-3 py-2'>
@@ -1878,7 +1878,7 @@ export default function ChatbotContainer({
                         leaveFrom='opacity-100'
                         leaveTo='opacity-0'
                     >
-                        <div className='fp-scrim fixed inset-0' />
+                        <div className='aegisone-scrim fixed inset-0' />
                     </Transition.Child>
 
                     <div className='fixed inset-0 overflow-y-auto'>

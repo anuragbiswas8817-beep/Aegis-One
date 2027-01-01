@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -29,13 +29,13 @@ use App\Chat\DatabaseInstance;
 use App\Helpers\ServerGateway;
 use App\Helpers\RemoteDatabaseProvisioner;
 use App\Helpers\Validation\RequestValidator;
-use App\Services\FeatherNest\FeatherNestHost;
+use App\Services\AegisOneNest\AegisOneNestHost;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Services\FeatherNest\FeatherNestClient;
+use App\Services\AegisOneNest\AegisOneNestClient;
 use App\Plugins\Events\Events\ServerDatabaseEvent;
-use App\Services\FeatherNest\FeatherNestException;
-use App\Services\FeatherNest\FeatherNestInstances;
+use App\Services\AegisOneNest\AegisOneNestException;
+use App\Services\AegisOneNest\AegisOneNestInstances;
 
 #[OA\Schema(
     schema: 'ServerDatabase',
@@ -437,8 +437,8 @@ class ServerDatabaseController
             );
         }
 
-        if (FeatherNestHost::isFeatherNest($databaseHost)) {
-            return $this->createFeatherNestInstance($request, $server, $databaseHost, $body);
+        if (AegisOneNestHost::isAegisOneNest($databaseHost)) {
+            return $this->createAegisOneNestInstance($request, $server, $databaseHost, $body);
         }
 
         // Check if database type is supported
@@ -745,7 +745,7 @@ class ServerDatabaseController
         }
 
         try {
-            // Delete database and user from the database host (or the instance from its FeatherNest node)
+            // Delete database and user from the database host (or the instance from its AegisOneNest node)
             $this->removeFromHost($databaseHost, $database);
 
             // Delete server database record
@@ -1025,8 +1025,8 @@ class ServerDatabaseController
         // Hosts available for this server: global (all nodes) + hosts for this server's node
         $databaseHosts = DatabaseInstance::getDatabasesForServerNode((int) $server['node_id']);
 
-        // Host credentials (and FeatherNest node tokens) are for the panel only.
-        return ApiResponse::success(array_map([FeatherNestHost::class, 'publicHostView'], $databaseHosts));
+        // Host credentials (and AegisOneNest node tokens) are for the panel only.
+        return ApiResponse::success(array_map([AegisOneNestHost::class, 'publicHostView'], $databaseHosts));
     }
 
     /**
@@ -1184,7 +1184,7 @@ class ServerDatabaseController
         try {
             $token = \App\Helpers\DatabaseSignonToken::mint([
                 'db' => $database['database'],
-                'host' => FeatherNestInstances::isNestRow($database)
+                'host' => AegisOneNestInstances::isNestRow($database)
                     ? (string) $database['database_host']
                     : \App\Helpers\DatabaseSignonToken::backendHost($databaseHost),
                 'port' => (int) ($database['database_port'] ?? $databaseHost['database_port'] ?? 3306),
@@ -1839,30 +1839,30 @@ class ServerDatabaseController
      * @return array Connection test result
      */
     /**
-     * Create a dedicated instance on a FeatherNest node.
+     * Create a dedicated instance on a AegisOneNest node.
      *
      * @param array<string, mixed> $server
      * @param array<string, mixed> $databaseHost
      * @param array<string, mixed> $body
      */
-    private function createFeatherNestInstance(Request $request, array $server, array $databaseHost, array $body): Response
+    private function createAegisOneNestInstance(Request $request, array $server, array $databaseHost, array $body): Response
     {
-        $settings = FeatherNestHost::settings($databaseHost);
+        $settings = AegisOneNestHost::settings($databaseHost);
         $engine = isset($body['engine']) && is_string($body['engine']) ? $body['engine'] : ($settings['engines'][0] ?? '');
-        if (!in_array($engine, FeatherNestHost::ENGINES, true)) {
+        if (!in_array($engine, AegisOneNestHost::ENGINES, true)) {
             return ApiResponse::error('Engine must be one of ' . implode(', ', $settings['engines']), 'INVALID_ENGINE', 400);
         }
 
         try {
-            $database = FeatherNestInstances::provision($server, $databaseHost, $engine, trim((string) $body['database_name']));
+            $database = AegisOneNestInstances::provision($server, $databaseHost, $engine, trim((string) $body['database_name']));
         } catch (\InvalidArgumentException $e) {
             return ApiResponse::error($e->getMessage(), 'INVALID_DATABASE_REQUEST', 400);
-        } catch (FeatherNestException $e) {
-            App::getInstance(true)->getLogger()->error('FeatherNest create failed: ' . $e->getMessage());
+        } catch (AegisOneNestException $e) {
+            App::getInstance(true)->getLogger()->error('AegisOneNest create failed: ' . $e->getMessage());
 
             return ApiResponse::error('Failed to create database: ' . $e->getMessage(), 'CREATION_FAILED', $e->httpStatus());
         } catch (\Throwable $e) {
-            App::getInstance(true)->getLogger()->error('FeatherNest create failed: ' . $e->getMessage());
+            App::getInstance(true)->getLogger()->error('AegisOneNest create failed: ' . $e->getMessage());
 
             return ApiResponse::error('Failed to create database: ' . $e->getMessage(), 'CREATION_FAILED', 500);
         }
@@ -1896,21 +1896,21 @@ class ServerDatabaseController
             'database_name' => $database['database'],
             'username' => $database['username'],
             'password' => $database['password'],
-            'feathernest' => FeatherNestInstances::view($database, $databaseHost, true),
+            'aegisonenest' => AegisOneNestInstances::view($database, $databaseHost, true),
             'message' => 'Database created successfully',
         ]);
     }
 
     /**
-     * Drop the database from a shared host, or remove the instance from its FeatherNest node.
+     * Drop the database from a shared host, or remove the instance from its AegisOneNest node.
      *
      * @param array<string, mixed> $databaseHost
      * @param array<string, mixed> $database
      */
     private function removeFromHost(array $databaseHost, array $database): void
     {
-        if (FeatherNestInstances::isNestRow($database)) {
-            FeatherNestInstances::destroy($database, $databaseHost);
+        if (AegisOneNestInstances::isNestRow($database)) {
+            AegisOneNestInstances::destroy($database, $databaseHost);
 
             return;
         }
@@ -1918,7 +1918,7 @@ class ServerDatabaseController
     }
 
     /**
-     * Set the hostname users connect to and, for FeatherNest instances, add the instance view.
+     * Set the hostname users connect to and, for AegisOneNest instances, add the instance view.
      *
      * @param array<string, mixed> $database
      * @param array<string, mixed>|null $databaseHost
@@ -1928,21 +1928,21 @@ class ServerDatabaseController
         if (!$databaseHost) {
             return;
         }
-        if (!FeatherNestInstances::isNestRow($database)) {
+        if (!AegisOneNestInstances::isNestRow($database)) {
             $database['database_host'] = DatabaseInstance::getDatabaseHostname($databaseHost);
 
             return;
         }
-        $database['database_host'] = FeatherNestHost::connectionHost($database, $databaseHost);
+        $database['database_host'] = AegisOneNestHost::connectionHost($database, $databaseHost);
         $liveData = null;
         if ($live) {
             try {
-                $liveData = FeatherNestClient::forHost($databaseHost, 10)->getInstance((string) $database['nest_instance_id']);
-            } catch (FeatherNestException $e) {
+                $liveData = AegisOneNestClient::forHost($databaseHost, 10)->getInstance((string) $database['nest_instance_id']);
+            } catch (AegisOneNestException $e) {
                 $liveData = ['state' => 'unknown', 'state_reason' => $e->getMessage()];
             }
         }
-        $database['feathernest'] = FeatherNestInstances::view($database, $databaseHost, $showPassword, $liveData);
+        $database['aegisonenest'] = AegisOneNestInstances::view($database, $databaseHost, $showPassword, $liveData);
     }
 
     private function testDatabaseConnection(array $databaseHost): array
@@ -1951,12 +1951,12 @@ class ServerDatabaseController
 
         try {
             switch ($databaseHost['database_type']) {
-                case FeatherNestHost::TYPE:
-                    FeatherNestClient::forHost($databaseHost, 10)->system();
+                case AegisOneNestHost::TYPE:
+                    AegisOneNestClient::forHost($databaseHost, 10)->system();
 
                     return [
                         'success' => true,
-                        'message' => 'FeatherNest node is reachable',
+                        'message' => 'AegisOneNest node is reachable',
                         'response_time' => round((microtime(true) - $startTime) * 1000, 2),
                     ];
 

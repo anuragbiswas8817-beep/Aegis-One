@@ -52,7 +52,7 @@ debug
 *.pprof
 *.pdf
 pprof.*
-featherwings
+aegisonewings
 
 # Ingore Thread Inteligence Server
 tis/
@@ -64,4 +64,4 @@ package.sh
 
 # Generated at package build time
 packaging/changelog.yaml
-packaging/featherwings.metainfo.xml
+packaging/aegisonewings.metainfo.xml

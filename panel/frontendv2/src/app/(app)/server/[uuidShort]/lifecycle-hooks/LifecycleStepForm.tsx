@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,9 +18,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import * as React from 'react';
 
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Label } from '@/components/ui/label';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import type { Database, LifecycleTaskType } from '@/types/server';
@@ -77,7 +77,7 @@ export function LifecycleStepForm({
     }, [t, containerShellEnabled, allowContainerTasks, form.task_type]);
 
     return (
-        <form onSubmit={onSubmit} className='space-y-6' data-fp-save-shortcut>
+        <form onSubmit={onSubmit} className='space-y-6' data-aegisone-save-shortcut>
             <div className='space-y-2'>
                 <Label>{t('lifecycleHooks.form.taskType')}</Label>
                 <HeadlessSelect

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -585,7 +585,7 @@ export function useWingsWebSocket({
                             return;
                         }
 
-                        // Wings/FeatherWings: Docker/power failures and other inbound handler errors (SendErrorJson)
+                        // Wings/AegisOneWings: Docker/power failures and other inbound handler errors (SendErrorJson)
                         if (data.event === 'daemon error' && onConsoleOutputRef.current) {
                             const raw =
                                 (data.args?.[0] as string) || 'An error occurred while handling a daemon request.';
@@ -601,7 +601,7 @@ export function useWingsWebSocket({
 
                         if (data.event === 'throttled' && onConsoleOutputRef.current) {
                             enqueueConsoleOutput(
-                                '\u001b[33m[FeatherPanel] Console output is being rate-limited by the node.\u001b[0m',
+                                '\u001b[33m[AegisOne] Console output is being rate-limited by the node.\u001b[0m',
                             );
                             return;
                         }

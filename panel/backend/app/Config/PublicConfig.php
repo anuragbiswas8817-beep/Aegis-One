@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -47,12 +47,12 @@ class PublicConfig extends ConfigFactory
         // Define settings configuration with defaults
         return [
             // App settings
-            ConfigInterface::APP_NAME => 'FeatherPanel',
-            ConfigInterface::APP_URL => 'https://featherpanel.mythical.systems',
+            ConfigInterface::APP_NAME => 'AegisOne',
+            ConfigInterface::APP_URL => 'https://aegisone.mythical.systems',
             ConfigInterface::APP_DEVELOPER_MODE => 'false',
             ConfigInterface::APP_TIMEZONE => 'UTC',
-            ConfigInterface::APP_LOGO_WHITE => 'https://github.com/featherpanel-com.png',
-            ConfigInterface::APP_LOGO_DARK => 'https://github.com/featherpanel-com.png',
+            ConfigInterface::APP_LOGO_WHITE => 'https://github.com/aegisone-com.png',
+            ConfigInterface::APP_LOGO_DARK => 'https://github.com/aegisone-com.png',
             ConfigInterface::APP_SSO_REDIRECT_PATH => '/',
             ConfigInterface::APP_SSO_TOKEN_LIFETIME_MINUTES => '5',
             // Appearance defaults (safe, non-sensitive)
@@ -96,10 +96,10 @@ class PublicConfig extends ConfigFactory
             ConfigInterface::APP_BACKGROUND_IMAGE_FIT_DEFAULT => 'cover',
             ConfigInterface::APP_BACKGROUND_IMAGE_FIT_LOCK => 'false',
 
-            ConfigInterface::APP_SUPPORT_URL => 'https://discord.mythical.systems',
+            ConfigInterface::APP_SUPPORT_URL => 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues',
 
             // SEO Settings
-            ConfigInterface::APP_SEO_TITLE => 'FeatherPanel',
+            ConfigInterface::APP_SEO_TITLE => 'AegisOne',
             ConfigInterface::APP_SEO_DESCRIPTION => 'A powerful game server management panel.',
             ConfigInterface::APP_SEO_KEYWORDS => 'game, server, management, panel, hosting',
             // By default, do NOT allow search engine indexing.

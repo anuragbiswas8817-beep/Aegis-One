@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,19 +30,19 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RouteCollection;
 
 return static function (RouteCollection $routes): void {
-    $routes->add('feathercloud-handshake', new Route(
+    $routes->add('aegisonecloud-handshake', new Route(
         '/api/cloud/v1/handshake',
         [
             '_controller' => static function (Request $request) {
                 $config = App::getInstance(true)->getConfig();
 
-                $panelPublic = $config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, '');
-                $panelPrivate = $config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, '');
-                $panelRotated = $config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_LAST_ROTATED, null);
+                $panelPublic = $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, '');
+                $panelPrivate = $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, '');
+                $panelRotated = $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_LAST_ROTATED, null);
 
-                $cloudPublic = $config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PUBLIC_KEY, '');
-                $cloudPrivate = $config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PRIVATE_KEY, '');
-                $cloudRotated = $config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_LAST_ROTATED, null);
+                $cloudPublic = $config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, '');
+                $cloudPrivate = $config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, '');
+                $cloudRotated = $config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_LAST_ROTATED, null);
 
                 return ApiResponse::success([
                     'message' => 'Mythic Cloud handshake successful',
@@ -71,7 +71,7 @@ return static function (RouteCollection $routes): void {
     // Mythic → Panel: persist FCPUB/FCPRIV identity keys from query (or body/headers).
     // Optional X-Panel-Public-Key / X-Panel-Private-Key headers may carry Mythic-stored
     // cloud_api_key / cloud_api_secret when the panel already has ACCESS credentials.
-    $routes->add('feathercloud-panel-handshake', new Route(
+    $routes->add('aegisonecloud-panel-handshake', new Route(
         '/api/cloud/v1/panel-handshake',
         [
             '_controller' => static function (Request $request) {
@@ -84,8 +84,8 @@ return static function (RouteCollection $routes): void {
                 $logger = $app->getLogger();
 
                 try {
-                    $storedAccessPublic = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PUBLIC_KEY, '') ?? ''));
-                    $storedAccessPrivate = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PRIVATE_KEY, '') ?? ''));
+                    $storedAccessPublic = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, '') ?? ''));
+                    $storedAccessPrivate = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, '') ?? ''));
 
                     $incomingAccessPublic = trim((string) (
                         $request->headers->get('X-Panel-Public-Key')
@@ -156,8 +156,8 @@ return static function (RouteCollection $routes): void {
                     }
 
                     $timestamp = gmdate('c');
-                    $storedPanelPublic = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, '') ?? ''));
-                    $storedPanelPrivate = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, '') ?? ''));
+                    $storedPanelPublic = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, '') ?? ''));
+                    $storedPanelPrivate = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, '') ?? ''));
                     $hasStoredIdentityPair = $storedPanelPublic !== '' && $storedPanelPrivate !== '';
 
                     if ($hasStoredIdentityPair) {
@@ -177,10 +177,10 @@ return static function (RouteCollection $routes): void {
                         // Accepting a brand-new pair here is only allowed when the
                         // operator has configured a link token and the caller presents it;
                         // otherwise anyone could bind an unlinked panel to their own keys.
-                        $linkToken = trim((string) ($config->getSetting('feathercloud_link_token', '') ?? ''));
+                        $linkToken = trim((string) ($config->getSetting('aegisonecloud_link_token', '') ?? ''));
                         $provided = trim((string) (
                             $request->headers->get('X-Panel-Link-Token')
-                            ?? $request->headers->get('x-feathercloud-link-token')
+                            ?? $request->headers->get('x-aegisonecloud-link-token')
                             ?? $request->query->get('panel_link_token')
                             ?? ''
                         ));
@@ -202,20 +202,20 @@ return static function (RouteCollection $routes): void {
                         }
 
                         // A link token is single use.
-                        $config->setSetting('feathercloud_link_token', null);
+                        $config->setSetting('aegisonecloud_link_token', null);
 
-                        $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, $panelPublic);
-                        $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, $panelPrivate);
-                        $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_LAST_ROTATED, $timestamp);
-                        $config->setSetting('feathercloud_link_source_ip', CloudFlareRealIP::getRealIP());
+                        $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, $panelPublic);
+                        $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, $panelPrivate);
+                        $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_LAST_ROTATED, $timestamp);
+                        $config->setSetting('aegisonecloud_link_source_ip', CloudFlareRealIP::getRealIP());
 
                         $logger->warning('Mythic panel-handshake: panel identity keys stored for the first time (remote: '
                             . CloudFlareRealIP::getRealIP() . ')');
                     }
 
-                    $config->setSetting(ConfigInterface::FEATHERCLOUD_LAST_SYNCED_AT, $timestamp);
-                    if (!$config->getSetting(ConfigInterface::FEATHERCLOUD_LINKED_AT, null)) {
-                        $config->setSetting(ConfigInterface::FEATHERCLOUD_LINKED_AT, $timestamp);
+                    $config->setSetting(ConfigInterface::AEGISONECLOUD_LAST_SYNCED_AT, $timestamp);
+                    if (!$config->getSetting(ConfigInterface::AEGISONECLOUD_LINKED_AT, null)) {
+                        $config->setSetting(ConfigInterface::AEGISONECLOUD_LINKED_AT, $timestamp);
                     }
 
                     $logger->info($hasStoredIdentityPair
@@ -246,7 +246,7 @@ return static function (RouteCollection $routes): void {
         ['POST']
     ));
 
-    $routes->add('feathercloud-status', new Route(
+    $routes->add('aegisonecloud-status', new Route(
         '/api/cloud/v1/status',
         [
             '_controller' => static function (Request $request) {
@@ -261,7 +261,7 @@ return static function (RouteCollection $routes): void {
         ['GET']
     ));
 
-    $routes->add('feathercloud-sync', new Route(
+    $routes->add('aegisonecloud-sync', new Route(
         '/api/cloud/v1/sync',
         [
             '_controller' => static function (Request $request) {
@@ -277,7 +277,7 @@ return static function (RouteCollection $routes): void {
     ));
 
     // OAuth2 callback endpoint - Mythic may POST credentials here after OAuth completes.
-    $routes->add('feathercloud-oauth2-callback', new Route(
+    $routes->add('aegisonecloud-oauth2-callback', new Route(
         '/api/cloud/v1/oauth2/callback',
         [
             '_controller' => static function (Request $request) {
@@ -326,8 +326,8 @@ return static function (RouteCollection $routes): void {
                         );
                     }
 
-                    $storedPanelPublic = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, '') ?? ''));
-                    $storedPanelPrivate = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, '') ?? ''));
+                    $storedPanelPublic = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, '') ?? ''));
+                    $storedPanelPrivate = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, '') ?? ''));
 
                     if ($storedPanelPublic === '' || $storedPanelPrivate === '') {
                         $logger->warning('Mythic OAuth2 callback: Panel identity keys not configured');
@@ -349,10 +349,10 @@ return static function (RouteCollection $routes): void {
                     }
 
                     $timestamp = gmdate('c');
-                    $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PUBLIC_KEY, $cloudApiKey);
-                    $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PRIVATE_KEY, $cloudApiSecret);
-                    $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_LAST_ROTATED, $timestamp);
-                    $config->setSetting(ConfigInterface::FEATHERCLOUD_LAST_SYNCED_AT, $timestamp);
+                    $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, $cloudApiKey);
+                    $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, $cloudApiSecret);
+                    $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_LAST_ROTATED, $timestamp);
+                    $config->setSetting(ConfigInterface::AEGISONECLOUD_LAST_SYNCED_AT, $timestamp);
 
                     $logger->info('Mythic OAuth2 callback received - cloud credentials stored successfully');
 

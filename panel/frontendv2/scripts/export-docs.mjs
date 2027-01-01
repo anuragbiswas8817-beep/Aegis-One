@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -14,7 +14,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
 /**
- * Single entrypoint: build the full public/icanhasfeatherpanel tree.
+ * Single entrypoint: build the full public/icanhasaegisone tree.
  *
  * 1. Wipe + seed hand-authored sources from icanhas/
  * 2. Generate widgets, pages, permissions, events, API, CLI, settings, installer
@@ -44,7 +44,7 @@ const __dirname = path.dirname(__filename);
 const FRONTEND_DIR = path.join(__dirname, '..');
 const REPO_ROOT = path.join(FRONTEND_DIR, '..');
 const SOURCE_DIR = path.join(FRONTEND_DIR, 'icanhas');
-const PUBLIC_DIR = path.join(FRONTEND_DIR, 'public/icanhasfeatherpanel');
+const PUBLIC_DIR = path.join(FRONTEND_DIR, 'public/icanhasaegisone');
 const OPENAPI_SOURCE = process.env.OPENAPI_JSON || path.join(REPO_ROOT, 'backend/openapi.json');
 
 const GENERATORS = [
@@ -173,19 +173,19 @@ function buildMarkdownSection({
     const start = docs.filter((d) => startIds.has(d.id));
     const reference = docs.filter((d) => !startIds.has(d.id) && d.id !== 'README');
 
-    const card = (d) => `<a class="fp-card-link" href="${DOCS_BASE}/view.html?doc=${dirName}/${escapeHtml(d.file)}">
-  <div class="fp-card">
+    const card = (d) => `<a class="aegisone-card-link" href="${DOCS_BASE}/view.html?doc=${dirName}/${escapeHtml(d.file)}">
+  <div class="aegisone-card">
     <h2>${escapeHtml(d.title)}</h2>
     <p>${escapeHtml(d.blurb || d.file)}</p>
-    <div class="fp-formats"><a href="${DOCS_BASE}/${dirName}/${escapeHtml(d.file)}">Markdown</a></div>
+    <div class="aegisone-formats"><a href="${DOCS_BASE}/${dirName}/${escapeHtml(d.file)}">Markdown</a></div>
   </div>
 </a>`;
 
     const startSection =
         start.length > 0
-            ? `<section class="fp-section">
+            ? `<section class="aegisone-section">
   <h2>Start</h2>
-  <div class="fp-grid">${start.map(card).join('\n')}</div>
+  <div class="aegisone-grid">${start.map(card).join('\n')}</div>
 </section>`
             : '';
 
@@ -196,9 +196,9 @@ function buildMarkdownSection({
         formats,
     })}
 ${startSection}
-<section class="fp-section">
+<section class="aegisone-section">
   <h2>${start.length ? 'Reference' : 'Guides'}</h2>
-  <div class="fp-grid">${(start.length ? reference : docs.filter((d) => d.id !== 'README')).map(card).join('\n')}</div>
+  <div class="aegisone-grid">${(start.length ? reference : docs.filter((d) => d.id !== 'README')).map(card).join('\n')}</div>
 </section>
 ${extraSectionsHtml}`;
 
@@ -219,7 +219,7 @@ ${extraSectionsHtml}`;
     });
 
     const llms = [
-        `# FeatherPanel ${title}`,
+        `# AegisOne ${title}`,
         '',
         '> Prefer Markdown for RAG.',
         '',
@@ -235,8 +235,8 @@ function buildPluginsSection() {
     buildMarkdownSection({
         dirName: 'plugins',
         title: 'Plugins',
-        subtitle: 'How to build FeatherPanel addons. Raw .md files are the best source for indexing.',
-        description: 'FeatherPanel plugin developer docs for humans and LLMs.',
+        subtitle: 'How to build AegisOne addons. Raw .md files are the best source for indexing.',
+        description: 'AegisOne plugin developer docs for humans and LLMs.',
         active: 'plugins',
         order: [
             'ai-guide.md',
@@ -249,7 +249,7 @@ function buildPluginsSection() {
             'power-sdk.md',
         ],
         startIds: new Set(['ai-guide', 'getting-started', 'examples', 'recipes']),
-        indexType: 'featherpanel.plugins.index',
+        indexType: 'aegisone.plugins.index',
         formats: [
             { href: `${DOCS_BASE}/plugins/ai-guide.md`, label: 'ai-guide.md' },
             { href: `${DOCS_BASE}/plugins/themes.md`, label: 'themes.md' },
@@ -257,11 +257,11 @@ function buildPluginsSection() {
             { href: `${DOCS_BASE}/plugins/llms.txt`, label: 'llms.txt' },
             { href: `${DOCS_BASE}/plugins/index.json`, label: 'index.json' },
         ],
-        extraSectionsHtml: `<section class="fp-section">
+        extraSectionsHtml: `<section class="aegisone-section">
   <h2>Appearance portals</h2>
-  <div class="fp-grid">
-    <a class="fp-card-link" href="${DOCS_BASE}/plugin-themes.html"><div class="fp-card"><h2>Themes &amp; UI packs</h2><p>Human HTML overview - how to make theme.json / ui.json packs.</p></div></a>
-    <a class="fp-card-link" href="${DOCS_BASE}/plugin-power.html"><div class="fp-card"><h2>Power SDK</h2><p>window.FeatherPanel events, actions, modals, search, shortcuts.</p></div></a>
+  <div class="aegisone-grid">
+    <a class="aegisone-card-link" href="${DOCS_BASE}/plugin-themes.html"><div class="aegisone-card"><h2>Themes &amp; UI packs</h2><p>Human HTML overview - how to make theme.json / ui.json packs.</p></div></a>
+    <a class="aegisone-card-link" href="${DOCS_BASE}/plugin-power.html"><div class="aegisone-card"><h2>Power SDK</h2><p>window.AegisOne events, actions, modals, search, shortcuts.</p></div></a>
   </div>
 </section>`,
     });
@@ -276,22 +276,22 @@ function buildAuthSection() {
         dirName: 'auth',
         title: 'Auth & identity',
         subtitle: 'OIDC login, passkeys, and API-key OAuth2 (callback vs device).',
-        description: 'FeatherPanel authentication and API consent docs for operators and LLMs.',
+        description: 'AegisOne authentication and API consent docs for operators and LLMs.',
         active: 'auth',
         order: ['README.md', 'oidc-sso.md', 'passkeys.md'],
         startIds: new Set(['oidc-sso', 'passkeys']),
-        indexType: 'featherpanel.auth.index',
+        indexType: 'aegisone.auth.index',
         formats: [
             { href: `${DOCS_BASE}/auth/README.md`, label: 'README.md' },
             { href: `${DOCS_BASE}/api/oauth2.md`, label: 'oauth2.md' },
             { href: `${DOCS_BASE}/api/oauth2-playground.html`, label: 'OAuth2 playground' },
             { href: `${DOCS_BASE}/auth/llms.txt`, label: 'llms.txt' },
         ],
-        extraSectionsHtml: `<section class="fp-section">
+        extraSectionsHtml: `<section class="aegisone-section">
   <h2>API key consent (not login)</h2>
-  <div class="fp-grid">
-    <a class="fp-card-link" href="${DOCS_BASE}/view.html?doc=api/oauth2.md"><div class="fp-card"><h2>OAuth2 guide</h2><p>Callback mode=user|server and device flow for fp_ API keys.</p></div></a>
-    <a class="fp-card-link" href="${DOCS_BASE}/api/oauth2-playground.html"><div class="fp-card"><h2>Playground</h2><p>Build callback URLs and try the device poll flow against a live panel.</p></div></a>
+  <div class="aegisone-grid">
+    <a class="aegisone-card-link" href="${DOCS_BASE}/view.html?doc=api/oauth2.md"><div class="aegisone-card"><h2>OAuth2 guide</h2><p>Callback mode=user|server and device flow for aegisone_ API keys.</p></div></a>
+    <a class="aegisone-card-link" href="${DOCS_BASE}/api/oauth2-playground.html"><div class="aegisone-card"><h2>Playground</h2><p>Build callback URLs and try the device poll flow against a live panel.</p></div></a>
   </div>
 </section>`,
     });
@@ -348,7 +348,7 @@ function assertOutputs() {
 }
 
 function main() {
-    console.log('Building full icanhasfeatherpanel docs…\n');
+    console.log('Building full icanhasaegisone docs…\n');
     seedPublicTree();
 
     for (const gen of GENERATORS) {
@@ -361,7 +361,7 @@ function main() {
     runCatalog();
     assertOutputs();
 
-    console.log('\n✅ Full docs build complete → public/icanhasfeatherpanel/');
+    console.log('\n✅ Full docs build complete → public/icanhasaegisone/');
     console.log('   Includes: plugins, auth, pages, widgets, CLI, settings, installer, events, permissions, API, RAG');
 }
 

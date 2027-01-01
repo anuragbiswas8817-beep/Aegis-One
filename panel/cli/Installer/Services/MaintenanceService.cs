@@ -1,23 +1,23 @@
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 public enum Schedule { Off, Daily, Weekly }
 
 /// <summary>
 /// Scheduled panel updates and backups as systemd timers. install.bash stores AUTO_UPDATE in
-/// .featherpanel.conf but never acts on it; these timers make the setting real.
+/// .aegisone.conf but never acts on it; these timers make the setting real.
 /// </summary>
 public static class MaintenanceService
 {
-    public const string UpdateUnit = "featherpanel-auto-update";
-    public const string BackupUnit = "featherpanel-auto-backup";
+    public const string UpdateUnit = "aegisone-auto-update";
+    public const string BackupUnit = "aegisone-auto-backup";
     public const int DefaultKeep = 7;
 
     public sealed record Job(string Unit, string ConfigKey, string Description, string Args, string Time);
 
-    public static readonly Job Update = new(UpdateUnit, "AUTO_UPDATE", "FeatherPanel automatic update", "install update --unattended", "04:00");
-    public static readonly Job Backup = new(BackupUnit, "AUTO_BACKUP", "FeatherPanel scheduled backup", "install backup --unattended", "03:00");
+    public static readonly Job Update = new(UpdateUnit, "AUTO_UPDATE", "AegisOne automatic update", "install update --unattended", "04:00");
+    public static readonly Job Backup = new(BackupUnit, "AUTO_BACKUP", "AegisOne scheduled backup", "install backup --unattended", "03:00");
 
     public static Schedule Current(InstallerConfig config, Job job)
     {
@@ -52,9 +52,9 @@ public static class MaintenanceService
             return;
         }
 
-        // Running through `dotnet FeatherCli.dll` (development) would point the timer at dotnet itself.
+        // Running through `dotnet AegisOneCli.dll` (development) would point the timer at dotnet itself.
         var exe = Environment.ProcessPath is { } p && !Path.GetFileNameWithoutExtension(p).Equals("dotnet", StringComparison.OrdinalIgnoreCase)
-            ? p : "/usr/local/bin/feathercli";
+            ? p : "/usr/local/bin/aegisonecli";
         await File.WriteAllTextAsync(service, $"""
             [Unit]
             Description={job.Description}
@@ -63,7 +63,7 @@ public static class MaintenanceService
 
             [Service]
             Type=oneshot
-            Environment=FEATHERCLI_NO_ANIMATION=1
+            Environment=AEGISONECLI_NO_ANIMATION=1
             ExecStart={exe} {job.Args}
             Nice=10
 

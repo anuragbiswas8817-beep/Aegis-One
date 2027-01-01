@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -482,7 +482,7 @@ class WebSpaceChatbotController
 
         return [
             'response' => $result['response'],
-            'model' => $result['model'] ?? 'FeatherPanel WebSpace AI',
+            'model' => $result['model'] ?? 'AegisOne WebSpace AI',
             'conversation_id' => $conversation['id'],
             'user_message_id' => $userMessageId,
             'assistant_message_id' => $assistantMessageId,

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ import { RoleEditor } from '@/components/admin/RoleEditor';
 import { useRoleEditor } from '@/hooks/useRoleEditor';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 
 export default function CreateRolePage() {
     const { t } = useTranslation();

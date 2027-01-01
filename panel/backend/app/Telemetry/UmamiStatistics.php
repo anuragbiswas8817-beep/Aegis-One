@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,11 +26,11 @@ final class UmamiStatistics
 
     /** Fixed SQL aggregates only: no rows, dynamic event labels, names or IDs leave SQL. */
     private const FEATURE_GROUPS = [
-        'featherpanel_users' => [
+        'aegisone_users' => [
             'users_with_2fa' => "SUM(CASE WHEN two_fa_enabled = 'true' AND deleted = 'false' THEN 1 ELSE 0 END)",
             'users_created_30d' => "SUM(CASE WHEN first_seen >= :recent AND deleted = 'false' THEN 1 ELSE 0 END)",
         ],
-        'featherpanel_server_backups' => [
+        'aegisone_server_backups' => [
             'servers_with_backups' => 'COUNT(DISTINCT CASE WHEN deleted_at IS NULL THEN server_id END)',
             'backups_successful' => 'SUM(CASE WHEN deleted_at IS NULL AND is_successful = 1 THEN 1 ELSE 0 END)',
             'backups_failed' => 'SUM(CASE WHEN deleted_at IS NULL AND is_successful = 0 AND completed_at IS NOT NULL THEN 1 ELSE 0 END)',
@@ -39,66 +39,66 @@ final class UmamiStatistics
             'backups_created_30d' => 'SUM(CASE WHEN created_at >= :recent THEN 1 ELSE 0 END)',
             'backups_failed_30d' => 'SUM(CASE WHEN completed_at >= :recent AND is_successful = 0 THEN 1 ELSE 0 END)',
         ],
-        'featherpanel_server_schedules' => [
+        'aegisone_server_schedules' => [
             'schedules' => 'COUNT(*)',
             'schedules_active' => 'SUM(CASE WHEN is_active = 1 THEN 1 ELSE 0 END)',
             'servers_with_schedules' => 'COUNT(DISTINCT server_id)',
             'schedules_used_30d' => 'SUM(CASE WHEN last_run_at >= :recent THEN 1 ELSE 0 END)',
         ],
-        'featherpanel_server_schedules_tasks' => [
+        'aegisone_server_schedules_tasks' => [
             'schedule_tasks' => 'COUNT(*)',
             'schedule_backup_tasks' => "SUM(CASE WHEN action = 'backup' THEN 1 ELSE 0 END)",
             'schedule_power_tasks' => "SUM(CASE WHEN action = 'power' THEN 1 ELSE 0 END)",
             'schedule_command_tasks' => "SUM(CASE WHEN action = 'command' THEN 1 ELSE 0 END)",
         ],
-        'featherpanel_server_databases' => [
+        'aegisone_server_databases' => [
             'server_databases' => 'COUNT(*)',
             'servers_with_databases' => 'COUNT(DISTINCT server_id)',
         ],
-        'featherpanel_apikeys_client' => [
+        'aegisone_apikeys_client' => [
             'client_api_keys' => 'COUNT(*)',
             'users_with_api_keys' => 'COUNT(DISTINCT user_uuid)',
         ],
-        'featherpanel_user_ssh_keys' => [
+        'aegisone_user_ssh_keys' => [
             'ssh_keys' => 'SUM(CASE WHEN deleted_at IS NULL THEN 1 ELSE 0 END)',
         ],
-        'featherpanel_server_subusers' => [
+        'aegisone_server_subusers' => [
             'server_subusers' => 'COUNT(*)',
             'servers_with_subusers' => 'COUNT(DISTINCT server_id)',
         ],
-        'featherpanel_vm_subusers' => ['vm_subusers' => 'COUNT(*)'],
-        'featherpanel_webspace_subusers' => ['webspace_subusers' => 'COUNT(*)'],
-        'featherpanel_mounts' => ['mounts' => 'COUNT(*)'],
-        'featherpanel_tickets' => [
+        'aegisone_vm_subusers' => ['vm_subusers' => 'COUNT(*)'],
+        'aegisone_webspace_subusers' => ['webspace_subusers' => 'COUNT(*)'],
+        'aegisone_mounts' => ['mounts' => 'COUNT(*)'],
+        'aegisone_tickets' => [
             'tickets' => 'COUNT(*)',
             'tickets_created_30d' => 'SUM(CASE WHEN created_at >= :recent THEN 1 ELSE 0 END)',
         ],
-        'featherpanel_vm_instance_backups' => [
+        'aegisone_vm_instance_backups' => [
             'vm_backups' => 'COUNT(*)',
             'vm_backups_completed' => "SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END)",
             'vm_backups_failed' => "SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END)",
         ],
-        'featherpanel_vm_tasks' => [
+        'aegisone_vm_tasks' => [
             'vm_backup_tasks_30d' => "SUM(CASE WHEN task_type = 'backup' AND created_at >= :recent THEN 1 ELSE 0 END)",
             'vm_restore_tasks_30d' => "SUM(CASE WHEN task_type = 'restore' AND created_at >= :recent THEN 1 ELSE 0 END)",
             'vm_failed_tasks_30d' => "SUM(CASE WHEN status = 'failed' AND created_at >= :recent THEN 1 ELSE 0 END)",
         ],
-        'featherpanel_webspace_backups' => [
+        'aegisone_webspace_backups' => [
             'webspace_backups' => 'COUNT(*)',
             'webspace_backups_completed' => "SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END)",
             'webspace_backups_failed' => "SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END)",
         ],
-        'featherpanel_webspace_databases' => ['webspace_databases' => 'COUNT(*)'],
-        'featherpanel_webspace_mailboxes' => [
+        'aegisone_webspace_databases' => ['webspace_databases' => 'COUNT(*)'],
+        'aegisone_webspace_mailboxes' => [
             'mailboxes' => 'COUNT(*)',
             'webspaces_with_mailboxes' => 'COUNT(DISTINCT webspace_id)',
         ],
-        'featherpanel_webspace_schedules' => [
+        'aegisone_webspace_schedules' => [
             'webspace_schedules' => 'COUNT(*)',
             'webspace_schedules_active' => 'SUM(CASE WHEN is_active = 1 THEN 1 ELSE 0 END)',
             'webspace_schedules_used_30d' => 'SUM(CASE WHEN last_run_at >= :recent THEN 1 ELSE 0 END)',
         ],
-        'featherpanel_server_activities' => [
+        'aegisone_server_activities' => [
             'file_operations_30d' => "SUM(CASE WHEN event IN ('file_written', 'file_renamed', 'files_deleted', 'files_trashed', 'files_wiped', 'files_compressed', 'archive_decompressed', 'archive_selection_extracted', 'file_uploaded', 'file_downloaded', 'directory_downloaded', 'file_permissions_changed', 'file_pulled', 'directory_created') AND timestamp >= :recent THEN 1 ELSE 0 END)",
             'schedule_runs_30d' => "SUM(CASE WHEN event = 'schedule_executed' AND timestamp >= :recent THEN 1 ELSE 0 END)",
         ],
@@ -131,15 +131,15 @@ final class UmamiStatistics
         $counts = [];
         foreach (
             [
-                'users' => 'featherpanel_users',
-                'servers' => 'featherpanel_servers',
-                'backups' => 'featherpanel_server_backups',
-                'nodes' => 'featherpanel_nodes',
-                'database_agents' => 'featherpanel_databases',
-                'web_nodes' => 'featherpanel_web_nodes',
-                'webspaces' => 'featherpanel_webspaces',
-                'vm_nodes' => 'featherpanel_vm_nodes',
-                'vm_instances' => 'featherpanel_vm_instances',
+                'users' => 'aegisone_users',
+                'servers' => 'aegisone_servers',
+                'backups' => 'aegisone_server_backups',
+                'nodes' => 'aegisone_nodes',
+                'database_agents' => 'aegisone_databases',
+                'web_nodes' => 'aegisone_web_nodes',
+                'webspaces' => 'aegisone_webspaces',
+                'vm_nodes' => 'aegisone_vm_nodes',
+                'vm_instances' => 'aegisone_vm_instances',
             ] as $metric => $table
         ) {
             try {
@@ -175,8 +175,8 @@ final class UmamiStatistics
             }
             try {
                 $where = '';
-                if ($table === 'featherpanel_server_activities' || $table === 'featherpanel_vm_tasks') {
-                    $column = $table === 'featherpanel_server_activities' ? 'timestamp' : 'created_at';
+                if ($table === 'aegisone_server_activities' || $table === 'aegisone_vm_tasks') {
+                    $column = $table === 'aegisone_server_activities' ? 'timestamp' : 'created_at';
                     $where = ' WHERE ' . $column . ' >= :window_start';
                     $parameters['window_start'] = $recent;
                 }

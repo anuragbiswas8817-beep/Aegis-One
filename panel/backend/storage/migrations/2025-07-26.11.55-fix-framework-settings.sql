@@ -1,1 +1,1 @@
-ALTER TABLE `featherpanel_settings` ADD UNIQUE (`name`);
+ALTER TABLE `aegisone_settings` ADD UNIQUE (`name`);

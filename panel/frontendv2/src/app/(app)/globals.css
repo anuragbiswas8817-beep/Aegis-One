@@ -3,7 +3,7 @@
 
 /* Class-based dark mode (matches ThemeContext / html.dark). Without this, Tailwind v4
    keys `dark:` off prefers-color-scheme - so OS light + panel dark = white text on light panels. */
-/* A light FeatherOS shell (data-fos-theme='light') opts its subtree out of html.dark. */
+/* A light AegisOneOS shell (data-fos-theme='light') opts its subtree out of html.dark. */
 @custom-variant dark (&:where(.dark, .dark *):not(:where([data-fos-theme='light'], [data-fos-theme='light'] *)));
 
 /*
@@ -16,13 +16,13 @@
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--fp-surface-border, hsl(var(--border)));
+        border-color: var(--aegisone-surface-border, hsl(var(--border)));
     }
 }
 
 :root,
 .light,
-[data-fp-theme='light'],
+[data-aegisone-theme='light'],
 [data-fos-theme='light'] {
     /* Off-white page, white cards: surfaces separate by a hairline, not by shadow or blur. */
     /* Every grey carries the same faint cool hue (240) as the dark theme, so neutrals, borders and
@@ -46,22 +46,22 @@
     --destructive-foreground: 0 0% 98%;
     --border: 240 6% 90%;
     /* Surfaces are flat by default: opaque card, hairline edge, no blur. The glass variables are
-       switched on by html[data-fp-glass] when the user picks an image or animated background. */
-    --fp-surface-alpha: 1;
-    --fp-surface-highlight: 0 0% 100% / 0;
-    --fp-surface-tint: var(--card);
-    --fp-surface-border: hsl(var(--border));
-    --fp-surface-saturate: 1;
-    --fp-surface-shadow: 0 1px 2px 0 hsl(var(--fp-shadow) / 0.04);
-    --fp-surface-backdrop: none;
-    --fp-chrome-alpha: 1;
-    --fp-chrome-backdrop: none;
+       switched on by html[data-aegisone-glass] when the user picks an image or animated background. */
+    --aegisone-surface-alpha: 1;
+    --aegisone-surface-highlight: 0 0% 100% / 0;
+    --aegisone-surface-tint: var(--card);
+    --aegisone-surface-border: hsl(var(--border));
+    --aegisone-surface-saturate: 1;
+    --aegisone-surface-shadow: 0 1px 2px 0 hsl(var(--aegisone-shadow) / 0.04);
+    --aegisone-surface-backdrop: none;
+    --aegisone-chrome-alpha: 1;
+    --aegisone-chrome-backdrop: none;
     --input: 240 6% 88%;
     --ring: var(--primary);
     --radius: 0.5rem;
     /* Every shadow in the panel uses this one hue (a cool near-black), so elevation reads as one
        light source instead of a mix of grey, black and foreground-tinted shadows. */
-    --fp-shadow: 240 14% 8%;
+    --aegisone-shadow: 240 14% 8%;
     /* Default UI font (can be overridden via theme). --font-inter comes from next/font/local. */
     --app-font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
@@ -92,22 +92,22 @@
     --radius-3xl: 1rem;
     /* Tailwind's shadow scale on the panel's single shadow hue (coloured shadow-* utilities still
        override the colour, which is how buttons get a shadow tinted with their own fill). */
-    --shadow-2xs: 0 1px hsl(var(--fp-shadow) / 0.05);
-    --shadow-xs: 0 1px 2px 0 hsl(var(--fp-shadow) / 0.06);
-    --shadow-sm: 0 1px 3px 0 hsl(var(--fp-shadow) / 0.08), 0 1px 2px -1px hsl(var(--fp-shadow) / 0.08);
-    --shadow-md: 0 4px 6px -1px hsl(var(--fp-shadow) / 0.1), 0 2px 4px -2px hsl(var(--fp-shadow) / 0.1);
-    --shadow-lg: 0 10px 15px -3px hsl(var(--fp-shadow) / 0.12), 0 4px 6px -4px hsl(var(--fp-shadow) / 0.1);
-    --shadow-xl: 0 20px 25px -5px hsl(var(--fp-shadow) / 0.14), 0 8px 10px -6px hsl(var(--fp-shadow) / 0.1);
-    --shadow-2xl: 0 25px 50px -12px hsl(var(--fp-shadow) / 0.3);
+    --shadow-2xs: 0 1px hsl(var(--aegisone-shadow) / 0.05);
+    --shadow-xs: 0 1px 2px 0 hsl(var(--aegisone-shadow) / 0.06);
+    --shadow-sm: 0 1px 3px 0 hsl(var(--aegisone-shadow) / 0.08), 0 1px 2px -1px hsl(var(--aegisone-shadow) / 0.08);
+    --shadow-md: 0 4px 6px -1px hsl(var(--aegisone-shadow) / 0.1), 0 2px 4px -2px hsl(var(--aegisone-shadow) / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(var(--aegisone-shadow) / 0.12), 0 4px 6px -4px hsl(var(--aegisone-shadow) / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(var(--aegisone-shadow) / 0.14), 0 8px 10px -6px hsl(var(--aegisone-shadow) / 0.1);
+    --shadow-2xl: 0 25px 50px -12px hsl(var(--aegisone-shadow) / 0.3);
     /* Tie Tailwind's font-sans to the app font variable. */
     --font-sans: var(--app-font-family);
-    /* "FP Mono" = JetBrains Mono with the slashed zero baked in (see @font-face below). */
+    /* "AegisOne Mono" = JetBrains Mono with the slashed zero baked in (see @font-face below). */
     --font-mono:
-        'FP Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+        'AegisOne Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 }
 
 .dark,
-[data-fp-theme='dark'] {
+[data-aegisone-theme='dark'] {
     /* Neutral near-black with a faint cool cast; cards sit one step above the page. */
     --background: 240 6% 4%;
     --foreground: 240 5% 96%;
@@ -127,48 +127,48 @@
     --destructive-foreground: 0 0% 98%;
     /* Visible but quiet: cards and inputs need an edge against --card (9%) to read as surfaces. */
     --border: 240 4% 14%;
-    /* Flat by default (see the light block); html[data-fp-glass] brings the glass back. */
-    --fp-surface-alpha: 1;
-    --fp-surface-highlight: 0 0% 100% / 0;
-    --fp-surface-tint: var(--card);
-    --fp-surface-border: hsl(var(--border));
-    --fp-surface-saturate: 1;
-    --fp-surface-shadow: none;
-    --fp-surface-backdrop: none;
-    --fp-chrome-alpha: 1;
-    --fp-chrome-backdrop: none;
+    /* Flat by default (see the light block); html[data-aegisone-glass] brings the glass back. */
+    --aegisone-surface-alpha: 1;
+    --aegisone-surface-highlight: 0 0% 100% / 0;
+    --aegisone-surface-tint: var(--card);
+    --aegisone-surface-border: hsl(var(--border));
+    --aegisone-surface-saturate: 1;
+    --aegisone-surface-shadow: none;
+    --aegisone-surface-backdrop: none;
+    --aegisone-chrome-alpha: 1;
+    --aegisone-chrome-backdrop: none;
     /* Panels nested in a card: a slightly lighter wash, not a grey slab. */
-    --fp-inset-bg: rgb(255 255 255 / 0.025);
-    --fp-inset-border: hsl(0 0% 100% / 0.06);
+    --aegisone-inset-bg: rgb(255 255 255 / 0.025);
+    --aegisone-inset-border: hsl(0 0% 100% / 0.06);
     --input: 240 4% 16%;
     --ring: var(--primary);
-    --fp-shadow: 240 30% 1%;
+    --aegisone-shadow: 240 30% 1%;
 }
 
 /* Glass: only when the page background is an image, animation or gradient (BackgroundWrapper sets
-   data-fp-glass on <html>). Over a uniform colour, translucency and blur look identical to a flat
+   data-aegisone-glass on <html>). Over a uniform colour, translucency and blur look identical to a flat
    card while costing a compositing pass per surface, so the flat look is the default. */
-html[data-fp-glass] {
-    --fp-surface-alpha: 0.72;
-    --fp-surface-highlight: 0 0% 100% / 0.6;
-    --fp-surface-tint: var(--card);
-    --fp-surface-border: hsl(var(--border) / 0.8);
-    --fp-surface-saturate: 1.35;
-    --fp-surface-shadow: 0 1px 2px 0 hsl(var(--fp-shadow) / 0.06), 0 8px 24px -12px hsl(var(--fp-shadow) / 0.25);
-    --fp-surface-backdrop: blur(14px) saturate(var(--fp-surface-saturate));
-    --fp-chrome-alpha: 0.62;
-    --fp-solid-alpha: 0.92;
-    --fp-chrome-backdrop: blur(24px) saturate(var(--fp-surface-saturate));
+html[data-aegisone-glass] {
+    --aegisone-surface-alpha: 0.72;
+    --aegisone-surface-highlight: 0 0% 100% / 0.6;
+    --aegisone-surface-tint: var(--card);
+    --aegisone-surface-border: hsl(var(--border) / 0.8);
+    --aegisone-surface-saturate: 1.35;
+    --aegisone-surface-shadow: 0 1px 2px 0 hsl(var(--aegisone-shadow) / 0.06), 0 8px 24px -12px hsl(var(--aegisone-shadow) / 0.25);
+    --aegisone-surface-backdrop: blur(14px) saturate(var(--aegisone-surface-saturate));
+    --aegisone-chrome-alpha: 0.62;
+    --aegisone-solid-alpha: 0.92;
+    --aegisone-chrome-backdrop: blur(24px) saturate(var(--aegisone-surface-saturate));
 }
-html.dark[data-fp-glass],
-html[data-fp-theme='dark'][data-fp-glass] {
-    --fp-surface-alpha: 0.74;
-    --fp-surface-highlight: 0 0% 100% / 0.04;
-    --fp-surface-tint: 0 0% 3%;
+html.dark[data-aegisone-glass],
+html[data-aegisone-theme='dark'][data-aegisone-glass] {
+    --aegisone-surface-alpha: 0.74;
+    --aegisone-surface-highlight: 0 0% 100% / 0.04;
+    --aegisone-surface-tint: 0 0% 3%;
     /* Solid, not translucent: a see-through edge lets bright backdrops shine through as a light outline. */
-    --fp-surface-border: hsl(0 0% 13%);
-    --fp-surface-saturate: 1;
-    --fp-chrome-alpha: 0.76;
+    --aegisone-surface-border: hsl(0 0% 13%);
+    --aegisone-surface-saturate: 1;
+    --aegisone-chrome-alpha: 0.76;
 }
 
 body {
@@ -181,14 +181,14 @@ body {
 }
 
 /* Dashboard shell: one scroll container (main), not the document */
-html:has([data-fp-dashboard-shell]),
-body:has([data-fp-dashboard-shell]) {
+html:has([data-aegisone-dashboard-shell]),
+body:has([data-aegisone-dashboard-shell]) {
     height: 100%;
     overflow: hidden;
 }
 
 /* viewport-fit=cover: keep the shell clear of the notch, rounded corners and home bar (all 0 on desktop). */
-[data-fp-dashboard-shell] {
+[data-aegisone-dashboard-shell] {
     padding-top: env(safe-area-inset-top, 0px);
     padding-left: env(safe-area-inset-left, 0px);
     padding-right: env(safe-area-inset-right, 0px);
@@ -231,28 +231,28 @@ body:has([data-fp-dashboard-shell]) {
 
 /* Full-bleed plugin routes: body bg stacks under the fixed theme layer (pattern holes etc.),
    which reads as an extra slab in dark mode. Let BackgroundWrapper own the canvas.
-   html[data-fp-plugin-fullbleed] mirrors body.fp-fullwidth-plugin for specificity vs late-loaded plugin-css. */
-body.fp-fullwidth-plugin,
-html[data-fp-plugin-fullbleed='1'] body {
+   html[data-aegisone-plugin-fullbleed] mirrors body.aegisone-fullwidth-plugin for specificity vs late-loaded plugin-css. */
+body.aegisone-fullwidth-plugin,
+html[data-aegisone-plugin-fullbleed='1'] body {
     background: transparent !important;
     background-color: transparent !important;
 }
 
 /* Full-bleed plugin: blur samples the transparent body and reads as a muddy extra layer in dark mode. */
-body.fp-fullwidth-plugin [data-fp-backdrop-overlay],
-html[data-fp-plugin-fullbleed='1'] body [data-fp-backdrop-overlay] {
+body.aegisone-fullwidth-plugin [data-aegisone-backdrop-overlay],
+html[data-aegisone-plugin-fullbleed='1'] body [data-aegisone-backdrop-overlay] {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
 
-body.fp-fullwidth-plugin [data-fp-plugin-fullbleed-shell],
-body.fp-fullwidth-plugin [data-fp-plugin-content-column],
-body.fp-fullwidth-plugin [data-fp-plugin-main-area],
-body.fp-fullwidth-plugin [data-fp-plugin-main-inner],
-html[data-fp-plugin-fullbleed='1'] body [data-fp-plugin-fullbleed-shell],
-html[data-fp-plugin-fullbleed='1'] body [data-fp-plugin-content-column],
-html[data-fp-plugin-fullbleed='1'] body [data-fp-plugin-main-area],
-html[data-fp-plugin-fullbleed='1'] body [data-fp-plugin-main-inner] {
+body.aegisone-fullwidth-plugin [data-aegisone-plugin-fullbleed-shell],
+body.aegisone-fullwidth-plugin [data-aegisone-plugin-content-column],
+body.aegisone-fullwidth-plugin [data-aegisone-plugin-main-area],
+body.aegisone-fullwidth-plugin [data-aegisone-plugin-main-inner],
+html[data-aegisone-plugin-fullbleed='1'] body [data-aegisone-plugin-fullbleed-shell],
+html[data-aegisone-plugin-fullbleed='1'] body [data-aegisone-plugin-content-column],
+html[data-aegisone-plugin-fullbleed='1'] body [data-aegisone-plugin-main-area],
+html[data-aegisone-plugin-fullbleed='1'] body [data-aegisone-plugin-main-inner] {
     background: transparent !important;
     background-color: transparent !important;
 }
@@ -670,136 +670,136 @@ html[data-fp-plugin-fullbleed='1'] body [data-fp-plugin-main-inner] {
 }
 
 /* Portaled sidebar + shell chrome: respect the same motion preference as .motion-content */
-[data-motion='none'] .fp-desktop-sidebar,
-[data-motion='none'] .fp-desktop-sidebar *,
-[data-motion='none'] .fp-chrome-motion,
-[data-motion='none'] .fp-chrome-motion * {
+[data-motion='none'] .aegisone-desktop-sidebar,
+[data-motion='none'] .aegisone-desktop-sidebar *,
+[data-motion='none'] .aegisone-chrome-motion,
+[data-motion='none'] .aegisone-chrome-motion * {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
     transition-duration: 0s !important;
     transition-delay: 0s !important;
 }
 
-[data-motion='reduced'] .fp-desktop-sidebar,
-[data-motion='reduced'] .fp-desktop-sidebar *,
-[data-motion='reduced'] .fp-chrome-motion,
-[data-motion='reduced'] .fp-chrome-motion * {
+[data-motion='reduced'] .aegisone-desktop-sidebar,
+[data-motion='reduced'] .aegisone-desktop-sidebar *,
+[data-motion='reduced'] .aegisone-chrome-motion,
+[data-motion='reduced'] .aegisone-chrome-motion * {
     animation-duration: 0.15s !important;
     transition-duration: 0.15s !important;
 }
 
 /* Chrome elevation - border only, no accent bloom */
-.fp-chrome-glow {
+.aegisone-chrome-glow {
     box-shadow: 0 0 0 1px hsl(var(--border) / 0.8);
 }
 
-.fp-chrome-glow-subtle {
+.aegisone-chrome-glow-subtle {
     box-shadow: 0 0 0 1px hsl(var(--border) / 0.55);
 }
 
-.auth-shell[data-auth-preset='glass'] .fp-surface {
+.auth-shell[data-auth-preset='glass'] .aegisone-surface {
     background-color: hsl(var(--card) / 0.62);
     backdrop-filter: blur(22px);
 }
 
-.auth-shell[data-auth-preset='minimal'] .fp-surface {
+.auth-shell[data-auth-preset='minimal'] .aegisone-surface {
     background-color: transparent;
     border-color: hsl(var(--border) / 0.72);
     box-shadow: none;
 }
 
-.auth-shell[data-auth-preset='contrast'] .fp-surface {
+.auth-shell[data-auth-preset='contrast'] .aegisone-surface {
     background-color: hsl(var(--card) / 0.94);
     border-color: hsl(var(--foreground) / 0.16);
-    box-shadow: 0 18px 50px -28px hsl(var(--fp-shadow) / 0.55);
+    box-shadow: 0 18px 50px -28px hsl(var(--aegisone-shadow) / 0.55);
 }
 
 /* Toasts: opaque, hairline edge and one soft shadow so they lift off the page without glow. */
-[data-sonner-toast].fp-toast {
+[data-sonner-toast].aegisone-toast {
     border-radius: 10px;
-    box-shadow: 0 12px 32px -16px hsl(var(--fp-shadow) / 0.45);
+    box-shadow: 0 12px 32px -16px hsl(var(--aegisone-shadow) / 0.45);
     /* Same surface as menus in both modes; only the icon carries the status colour. */
     background: hsl(var(--popover)) !important;
     color: hsl(var(--popover-foreground)) !important;
     border: 1px solid hsl(var(--border)) !important;
 }
-[data-sonner-toast].fp-toast [data-description] {
+[data-sonner-toast].aegisone-toast [data-description] {
     color: hsl(var(--muted-foreground)) !important;
 }
-[data-sonner-toast].fp-toast[data-type='success'] [data-icon] {
+[data-sonner-toast].aegisone-toast[data-type='success'] [data-icon] {
     color: rgb(16 185 129);
 }
-[data-sonner-toast].fp-toast[data-type='error'] [data-icon] {
+[data-sonner-toast].aegisone-toast[data-type='error'] [data-icon] {
     color: rgb(239 68 68);
 }
-[data-sonner-toast].fp-toast[data-type='warning'] [data-icon] {
+[data-sonner-toast].aegisone-toast[data-type='warning'] [data-icon] {
     color: rgb(245 158 11);
 }
-[data-sonner-toast].fp-toast[data-type='info'] [data-icon] {
+[data-sonner-toast].aegisone-toast[data-type='info'] [data-icon] {
     color: rgb(56 189 248);
 }
 
 /* Menus: fade and scale from the anchor; Headless UI sets data-closed/enter/leave while animating. */
-.fp-menu-anim {
+.aegisone-menu-anim {
     transform-origin: top;
     transition:
-        opacity 140ms var(--fp-ease-out, ease-out),
-        scale 140ms var(--fp-ease-out, ease-out);
+        opacity 140ms var(--aegisone-ease-out, ease-out),
+        scale 140ms var(--aegisone-ease-out, ease-out);
 }
-.fp-menu-anim[data-closed] {
+.aegisone-menu-anim[data-closed] {
     opacity: 0;
     scale: 0.96;
 }
-.fp-menu-anim[data-leave] {
+.aegisone-menu-anim[data-leave] {
     transition-duration: 90ms;
 }
 
 /* Light page transition: pages fade in on navigation. Opacity only, so fixed children keep the viewport. */
 @media (prefers-reduced-motion: no-preference) {
-    .fp-shell-main > :first-child {
-        animation: fp-page-in 180ms ease-out both;
+    .aegisone-shell-main > :first-child {
+        animation: aegisone-page-in 180ms ease-out both;
     }
 }
-@keyframes fp-page-in {
+@keyframes aegisone-page-in {
     from {
         opacity: 0;
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    .fp-menu-anim {
+    .aegisone-menu-anim {
         transition: none;
     }
 }
 
 /* Server console on phones: power actions dock to the bottom of the screen, above the safe area. */
 @media (max-width: 639px) {
-    .fp-mobile-actionbar:not(:empty) {
+    .aegisone-mobile-actionbar:not(:empty) {
         position: fixed;
         inset-inline: 0.75rem;
         bottom: calc(0.75rem + env(safe-area-inset-bottom));
         z-index: 30;
         padding: 0.5rem;
-        border: 1px solid var(--fp-surface-border);
+        border: 1px solid var(--aegisone-surface-border);
         border-radius: 1rem;
         background-color: hsl(var(--popover) / 0.92);
-        box-shadow: var(--fp-shadow-3);
+        box-shadow: var(--aegisone-shadow-3);
         -webkit-backdrop-filter: blur(14px);
         backdrop-filter: blur(14px);
     }
-    .fp-mobile-actionbar:not(:empty) > * {
+    .aegisone-mobile-actionbar:not(:empty) > * {
         min-height: 2.75rem;
     }
-    body:has(.fp-mobile-actionbar:not(:empty)) .fp-shell-main {
+    body:has(.aegisone-mobile-actionbar:not(:empty)) .aegisone-shell-main {
         padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
     }
 }
 
 /* Hover-reveal top bar handle (shown while the floating bar is tucked away). */
-.fp-navbar-handle {
+.aegisone-navbar-handle {
     background: hsl(var(--foreground) / 0.28);
     box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.06);
 }
-[data-fp-dashboard-shell] .fp-chrome-motion:hover > div > .fp-navbar-handle {
+[data-aegisone-dashboard-shell] .aegisone-chrome-motion:hover > div > .aegisone-navbar-handle {
     background: hsl(var(--primary) / 0.75);
 }
 
@@ -840,16 +840,16 @@ html[data-fp-plugin-fullbleed='1'] body [data-fp-plugin-main-inner] {
 }
 
 /* Bottom dock */
-.fp-mac-dock-shell {
+.aegisone-mac-dock-shell {
     overflow: visible;
 }
 
-.fp-mac-dock-provider {
+.aegisone-mac-dock-provider {
     overflow: visible;
 }
 
-.fp-mac-dock-track::before,
-.fp-mac-dock-track::after {
+.aegisone-mac-dock-track::before,
+.aegisone-mac-dock-track::after {
     content: '';
     pointer-events: none;
     position: absolute;
@@ -859,7 +859,7 @@ html[data-fp-plugin-fullbleed='1'] body [data-fp-plugin-main-inner] {
     z-index: 2;
 }
 
-.fp-mac-dock-track::before {
+.aegisone-mac-dock-track::before {
     left: 0;
     background: linear-gradient(
         to right,
@@ -879,7 +879,7 @@ html[data-fp-plugin-fullbleed='1'] body [data-fp-plugin-main-inner] {
     );
 }
 
-.fp-mac-dock-track::after {
+.aegisone-mac-dock-track::after {
     right: 0;
     background: linear-gradient(
         to left,
@@ -899,7 +899,7 @@ html[data-fp-plugin-fullbleed='1'] body [data-fp-plugin-main-inner] {
     );
 }
 
-.fp-mac-dock-tooltip {
+.aegisone-mac-dock-tooltip {
     padding: 0.4rem 0.7rem;
     font-size: 0.75rem;
     font-weight: 600;
@@ -908,14 +908,14 @@ html[data-fp-plugin-fullbleed='1'] body [data-fp-plugin-main-inner] {
     background: hsl(var(--popover));
     border: 1px solid hsl(var(--border));
     border-radius: 0.5rem;
-    box-shadow: 0 8px 24px -12px hsl(var(--fp-shadow) / 0.45);
+    box-shadow: 0 8px 24px -12px hsl(var(--aegisone-shadow) / 0.45);
     white-space: nowrap;
     max-width: min(18rem, 90vw);
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-.fp-mac-dock-tooltip::after {
+.aegisone-mac-dock-tooltip::after {
     content: '';
     position: absolute;
     top: 100%;
@@ -925,15 +925,15 @@ html[data-fp-plugin-fullbleed='1'] body [data-fp-plugin-main-inner] {
     border-top-color: hsl(var(--popover));
 }
 
-.fp-dock-item-glow-accent {
+.aegisone-dock-item-glow-accent {
     box-shadow: 0 0 0 1px hsl(var(--border));
 }
 
-.fp-dock-item-glow-subtle {
+.aegisone-dock-item-glow-subtle {
     box-shadow: 0 0 0 1px hsl(var(--border) / 0.7);
 }
 
-.fp-overflow-text {
+.aegisone-overflow-text {
     display: block;
     min-width: 0;
     max-width: 100%;
@@ -942,41 +942,41 @@ html[data-fp-plugin-fullbleed='1'] body [data-fp-plugin-main-inner] {
     white-space: nowrap;
 }
 
-.fp-overflow-text-content {
+.aegisone-overflow-text-content {
     display: inline;
 }
 
 @media (max-width: 767px) {
-    .fp-overflow-text[data-overflow='true'] {
+    .aegisone-overflow-text[data-overflow='true'] {
         overflow-x: auto;
         text-overflow: clip;
         scrollbar-width: none;
     }
 
-    .fp-overflow-text[data-overflow='true']::-webkit-scrollbar {
+    .aegisone-overflow-text[data-overflow='true']::-webkit-scrollbar {
         display: none;
     }
 
-    .fp-overflow-text-content {
+    .aegisone-overflow-text-content {
         display: block;
         width: max-content;
     }
 }
 
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
-    .fp-overflow-text {
+    .aegisone-overflow-text {
         overflow: visible;
         white-space: normal;
         overflow-wrap: anywhere;
     }
 
-    .fp-overflow-text-content {
+    .aegisone-overflow-text-content {
         display: inline;
         width: auto;
     }
 }
 
-.fp-sidebar-rail-tooltip {
+.aegisone-sidebar-rail-tooltip {
     padding: 0.4rem 0.7rem;
     font-size: 0.8125rem;
     font-weight: 600;
@@ -985,7 +985,7 @@ html[data-fp-plugin-fullbleed='1'] body [data-fp-plugin-main-inner] {
     background: hsl(var(--popover));
     border: 1px solid hsl(var(--border));
     border-radius: 0.5rem;
-    box-shadow: 0 8px 24px -12px hsl(var(--fp-shadow) / 0.45);
+    box-shadow: 0 8px 24px -12px hsl(var(--aegisone-shadow) / 0.45);
     white-space: nowrap;
     max-width: min(18rem, 90vw);
     overflow: hidden;
@@ -1020,17 +1020,17 @@ html[data-ui-scale='xl'] {
 
 /* Page header actions on phones: one compact row that wraps, buttons keep their natural width. */
 @media (max-width: 639.98px) {
-    .fp-page-header-actions {
+    .aegisone-page-header-actions {
         width: 100%;
     }
 
-    .fp-page-header-actions :is(button, a):not([role='menuitem']) {
+    .aegisone-page-header-actions :is(button, a):not([role='menuitem']) {
         min-height: 2.5rem;
     }
 }
 
 /* Horizontally scrollable strips (tabs, chips): fade the edges so it is obvious there is more. */
-.fp-scroll-fade-x {
+.aegisone-scroll-fade-x {
     scrollbar-width: none;
     -webkit-mask-image: linear-gradient(
         to right,
@@ -1066,7 +1066,7 @@ html[data-ui-scale='xl'] {
     );
 }
 
-.fp-scroll-fade-x::-webkit-scrollbar {
+.aegisone-scroll-fade-x::-webkit-scrollbar {
     display: none;
 }
 
@@ -1074,17 +1074,17 @@ html[data-ui-scale='xl'] {
  * Dashboard blocks whose content rendered nothing (e.g. no announcements) should not leave a gap.
  * Structure is block > chrome > content wrapper > content, so "no element 3 levels down" = empty.
  */
-.fp-collapse-empty-block:not(:has(* * *)) {
+.aegisone-collapse-empty-block:not(:has(* * *)) {
     display: none;
 }
 
 /* Privacy mode: inputs that hold sensitive values (emails, hosts, keys) are
    masked while the field is not focused. The value stays intact for editing. */
-html.fp-privacy [data-fp-sensitive]:not(:focus) {
+html.aegisone-privacy [data-aegisone-sensitive]:not(:focus) {
     -webkit-text-security: disc;
 }
 @supports not (-webkit-text-security: disc) {
-    html.fp-privacy [data-fp-sensitive]:not(:focus) {
+    html.aegisone-privacy [data-aegisone-sensitive]:not(:focus) {
         filter: blur(5px);
     }
 }
@@ -1092,61 +1092,61 @@ html.fp-privacy [data-fp-sensitive]:not(:focus) {
 /* Card surfaces. One definition for every shared building block (PageCard, ResourceCard,
    FormSection, EmptyState, ui/card...), so the panel reads as a single material: translucent
    glass that lets the theme background through, a hairline edge and a faint top highlight.
-   fp-surface-inset is for panels nested inside a surface (no second blur layer). */
-@utility fp-surface {
-    background-color: hsl(var(--fp-surface-tint) / var(--fp-surface-alpha));
-    border-color: var(--fp-surface-border);
+   aegisone-surface-inset is for panels nested inside a surface (no second blur layer). */
+@utility aegisone-surface {
+    background-color: hsl(var(--aegisone-surface-tint) / var(--aegisone-surface-alpha));
+    border-color: var(--aegisone-surface-border);
     box-shadow:
-        inset 0 1px 0 0 hsl(var(--fp-surface-highlight)),
-        var(--fp-surface-shadow);
-    -webkit-backdrop-filter: var(--fp-surface-backdrop);
-    backdrop-filter: var(--fp-surface-backdrop);
+        inset 0 1px 0 0 hsl(var(--aegisone-surface-highlight)),
+        var(--aegisone-surface-shadow);
+    -webkit-backdrop-filter: var(--aegisone-surface-backdrop);
+    backdrop-filter: var(--aegisone-surface-backdrop);
 }
 
-/* Same chrome as fp-surface, but opaque - sibling cards/bars match regardless of backdrop. */
-@utility fp-surface-solid {
-    background-color: hsl(var(--fp-surface-tint) / var(--fp-solid-alpha, 1));
-    border-color: var(--fp-surface-border);
+/* Same chrome as aegisone-surface, but opaque - sibling cards/bars match regardless of backdrop. */
+@utility aegisone-surface-solid {
+    background-color: hsl(var(--aegisone-surface-tint) / var(--aegisone-solid-alpha, 1));
+    border-color: var(--aegisone-surface-border);
     box-shadow:
-        inset 0 1px 0 0 hsl(var(--fp-surface-highlight)),
-        var(--fp-surface-shadow);
+        inset 0 1px 0 0 hsl(var(--aegisone-surface-highlight)),
+        var(--aegisone-surface-shadow);
 }
 
-@utility fp-surface-inset {
-    background-color: var(--fp-inset-bg, hsl(var(--muted) / 0.35));
-    border-color: var(--fp-inset-border, hsl(var(--border) / 0.65));
+@utility aegisone-surface-inset {
+    background-color: var(--aegisone-inset-bg, hsl(var(--muted) / 0.35));
+    border-color: var(--aegisone-inset-border, hsl(var(--border) / 0.65));
 }
 
 /* Form field that sits directly on the page (list search bars): opaque card fill so it matches
-   fp-surface-solid cards instead of blending into the page background. */
+   aegisone-surface-solid cards instead of blending into the page background. */
 /* Fill of outline buttons: opaque on the page, a light overlay inside cards (see the nested rule). */
-@utility fp-control {
-    background-color: hsl(var(--fp-surface-tint) / var(--fp-solid-alpha, 1));
+@utility aegisone-control {
+    background-color: hsl(var(--aegisone-surface-tint) / var(--aegisone-solid-alpha, 1));
 }
 
-@utility fp-surface-field {
-    background-color: hsl(var(--fp-surface-tint) / var(--fp-solid-alpha, 1));
-    border-color: var(--fp-surface-border);
+@utility aegisone-surface-field {
+    background-color: hsl(var(--aegisone-surface-tint) / var(--aegisone-solid-alpha, 1));
+    border-color: var(--aegisone-surface-border);
     &:hover {
         border-color: hsl(var(--border));
     }
 }
 
 /* Glass for the sidebar and floating top bar: same tint as cards, a little denser. */
-@utility fp-chrome-surface {
-    background-color: hsl(var(--fp-surface-tint) / var(--fp-chrome-alpha));
-    border-color: var(--fp-surface-border);
-    -webkit-backdrop-filter: var(--fp-chrome-backdrop);
-    backdrop-filter: var(--fp-chrome-backdrop);
+@utility aegisone-chrome-surface {
+    background-color: hsl(var(--aegisone-surface-tint) / var(--aegisone-chrome-alpha));
+    border-color: var(--aegisone-surface-border);
+    -webkit-backdrop-filter: var(--aegisone-chrome-backdrop);
+    backdrop-filter: var(--aegisone-chrome-backdrop);
 }
 
-@utility fp-surface-interactive {
+@utility aegisone-surface-interactive {
     transition:
         border-color 150ms ease,
         background-color 150ms ease;
     &:hover {
         border-color: hsl(var(--foreground) / 0.2);
-        background-color: color-mix(in oklab, hsl(var(--fp-surface-tint)) 96%, hsl(var(--foreground)));
+        background-color: color-mix(in oklab, hsl(var(--aegisone-surface-tint)) 96%, hsl(var(--foreground)));
     }
     &:focus-visible {
         outline: 2px solid hsl(var(--ring));
@@ -1156,7 +1156,7 @@ html.fp-privacy [data-fp-sensitive]:not(:focus) {
 
 /* Icon tile used in card and page headers: a quiet neutral square. Colour is kept for state
    (status, danger) and the primary action, not for decoration. */
-@utility fp-icon-tile {
+@utility aegisone-icon-tile {
     background-color: hsl(var(--muted) / 0.7);
     box-shadow: inset 0 0 0 1px hsl(var(--border));
     color: hsl(var(--foreground) / 0.8);
@@ -1164,8 +1164,8 @@ html.fp-privacy [data-fp-sensitive]:not(:focus) {
 
 /* A surface inside another surface already sits on blurred glass: a second backdrop blur costs a
    full compositing pass per card and is invisible, so only the outermost layer blurs. */
-.fp-surface :is(.fp-surface, .fp-chrome-surface),
-.fp-chrome-surface .fp-surface {
+.aegisone-surface :is(.aegisone-surface, .aegisone-chrome-surface),
+.aegisone-chrome-surface .aegisone-surface {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
@@ -1174,99 +1174,99 @@ html.fp-privacy [data-fp-sensitive]:not(:focus) {
    the page background stay readable. Inside a card the background is already covered, and an
    opaque near-black fill on top of translucent glass reads as a black hole. There they become a
    faint overlay of the card instead. Unlayered on purpose: it must beat the utilities' own fill. */
-:is(.fp-surface, .fp-surface-solid, .fp-surface-inset, [role='dialog']) :is(.fp-surface-solid, .fp-surface-field) {
+:is(.aegisone-surface, .aegisone-surface-solid, .aegisone-surface-inset, [role='dialog']) :is(.aegisone-surface-solid, .aegisone-surface-field) {
     background-color: hsl(var(--foreground) / 0.02);
     box-shadow: none;
 }
-:is(.fp-surface, .fp-surface-solid, .fp-surface-inset, [role='dialog'])
-    :is(.fp-surface-solid, .fp-surface-field).fp-surface-interactive:hover {
+:is(.aegisone-surface, .aegisone-surface-solid, .aegisone-surface-inset, [role='dialog'])
+    :is(.aegisone-surface-solid, .aegisone-surface-field).aegisone-surface-interactive:hover {
     background-color: hsl(var(--foreground) / 0.05);
 }
-:is(.fp-surface, .fp-surface-solid, .fp-surface-inset, [role='dialog']) .fp-control {
+:is(.aegisone-surface, .aegisone-surface-solid, .aegisone-surface-inset, [role='dialog']) .aegisone-control {
     background-color: hsl(var(--foreground) / 0.03);
 }
-:is(.fp-surface, .fp-surface-solid, .fp-surface-inset, [role='dialog']) .fp-control:hover:not(:disabled) {
+:is(.aegisone-surface, .aegisone-surface-solid, .aegisone-surface-inset, [role='dialog']) .aegisone-control:hover:not(:disabled) {
     background-color: hsl(var(--foreground) / 0.07);
 }
 
 /* A card that holds whole sections (account tabs): cards inside it are panels, not a second layer
    of glass, so they stay the same shade instead of stacking translucency over the background. */
-.fp-surface-group .fp-surface {
-    background-color: var(--fp-inset-bg, hsl(var(--muted) / 0.35));
-    border-color: var(--fp-inset-border, hsl(var(--border) / 0.65));
+.aegisone-surface-group .aegisone-surface {
+    background-color: var(--aegisone-inset-bg, hsl(var(--muted) / 0.35));
+    border-color: var(--aegisone-inset-border, hsl(var(--border) / 0.65));
     box-shadow: none;
 }
 
 /* Plain (uniform) page background: blurring it is invisible, so in-flow cards skip the backdrop
    pass. Sticky / fixed surfaces keep it because page content scrolls underneath them. */
-[data-fp-bg='plain'] .fp-surface:not(.sticky, .fixed, .sticky *, .fixed *) {
+[data-aegisone-bg='plain'] .aegisone-surface:not(.sticky, .fixed, .sticky *, .fixed *) {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
 
 @media (prefers-reduced-transparency: reduce) {
-    html[data-fp-glass] {
-        --fp-surface-alpha: 0.97;
+    html[data-aegisone-glass] {
+        --aegisone-surface-alpha: 0.97;
     }
-    .fp-surface {
+    .aegisone-surface {
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
     }
 }
 
 /* Dashboard packed grid: each card fills the space it was given (DashboardPackedGrid measures
-   natural heights with .fp-pack-measuring on, then places and stretches the cards). */
-.fp-pack-grid [data-pack-id] > .fp-pack-cell {
+   natural heights with .aegisone-pack-measuring on, then places and stretches the cards). */
+.aegisone-pack-grid [data-pack-id] > .aegisone-pack-cell {
     display: flex;
     height: 100%;
     flex-direction: column;
 }
-.fp-pack-grid [data-pack-id] > .fp-pack-cell > * {
+.aegisone-pack-grid [data-pack-id] > .aegisone-pack-cell > * {
     min-height: 0;
     flex: 1 1 auto;
 }
-.fp-pack-grid.fp-pack-measuring [data-pack-id] > .fp-pack-cell {
+.aegisone-pack-grid.aegisone-pack-measuring [data-pack-id] > .aegisone-pack-cell {
     height: auto;
 }
-.fp-pack-grid.fp-pack-measuring [data-pack-id] > .fp-pack-cell > * {
+.aegisone-pack-grid.aegisone-pack-measuring [data-pack-id] > .aegisone-pack-cell > * {
     flex: none;
 }
-.fp-pack-grid [data-pack-id] > .fp-pack-cell:not(:has(* * *)) {
+.aegisone-pack-grid [data-pack-id] > .aegisone-pack-cell:not(:has(* * *)) {
     display: none;
 }
 
 /* Popovers and menus: the card glass, denser so menu text stays readable over busy backgrounds. */
-@utility fp-menu-surface {
+@utility aegisone-menu-surface {
     /* Menus must be opaque: translucent popovers make option text and controls underneath overlap. */
     background-color: hsl(var(--popover));
-    border-color: var(--fp-surface-border);
+    border-color: var(--aegisone-surface-border);
     box-shadow:
-        inset 0 1px 0 0 hsl(var(--fp-surface-highlight)),
-        var(--fp-shadow-3);
+        inset 0 1px 0 0 hsl(var(--aegisone-surface-highlight)),
+        var(--aegisone-shadow-3);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
 
 /* Design scale tokens: one place for radii, elevation and the type ramp. */
 :root {
-    --fp-radius-sm: 0.5rem;
-    --fp-radius-md: 0.75rem;
-    --fp-radius-lg: 1rem;
-    --fp-radius-xl: 1.5rem;
-    --fp-shadow-1: 0 1px 2px hsl(var(--fp-shadow) / 0.06), 0 1px 1px hsl(var(--fp-shadow) / 0.04);
-    --fp-shadow-2: 0 8px 24px -12px hsl(var(--fp-shadow) / 0.28);
-    --fp-shadow-3: 0 16px 40px -12px hsl(var(--fp-shadow) / 0.5);
-    --fp-text-xs: 0.75rem;
-    --fp-text-sm: 0.875rem;
-    --fp-text-base: 1rem;
-    --fp-text-lg: 1.125rem;
-    --fp-text-xl: 1.25rem;
-    --fp-text-2xl: 1.5rem;
-    --fp-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --aegisone-radius-sm: 0.5rem;
+    --aegisone-radius-md: 0.75rem;
+    --aegisone-radius-lg: 1rem;
+    --aegisone-radius-xl: 1.5rem;
+    --aegisone-shadow-1: 0 1px 2px hsl(var(--aegisone-shadow) / 0.06), 0 1px 1px hsl(var(--aegisone-shadow) / 0.04);
+    --aegisone-shadow-2: 0 8px 24px -12px hsl(var(--aegisone-shadow) / 0.28);
+    --aegisone-shadow-3: 0 16px 40px -12px hsl(var(--aegisone-shadow) / 0.5);
+    --aegisone-text-xs: 0.75rem;
+    --aegisone-text-sm: 0.875rem;
+    --aegisone-text-base: 1rem;
+    --aegisone-text-lg: 1.125rem;
+    --aegisone-text-xl: 1.25rem;
+    --aegisone-text-2xl: 1.5rem;
+    --aegisone-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* Menu items: a quick tinted hover so options feel responsive. */
-.fp-menu-surface [role='menuitem'] {
+.aegisone-menu-surface [role='menuitem'] {
     transition:
         background-color 120ms ease,
         color 120ms ease;
@@ -1274,13 +1274,13 @@ html.fp-privacy [data-fp-sensitive]:not(:focus) {
 
 /* Bottom nav: slides up once on load. */
 @media (prefers-reduced-motion: no-preference) {
-    .fp-bottom-nav {
-        animation: fadeInUp 0.35s var(--fp-ease-out) both;
+    .aegisone-bottom-nav {
+        animation: fadeInUp 0.35s var(--aegisone-ease-out) both;
     }
 }
 
 /* Admin settings: section headings and a marker on fields changed since the last save. */
-.fp-settings-section-title {
+.aegisone-settings-section-title {
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -1290,17 +1290,17 @@ html.fp-privacy [data-fp-sensitive]:not(:focus) {
     text-transform: uppercase;
     color: hsl(var(--muted-foreground));
 }
-.fp-settings-section-title::after {
+.aegisone-settings-section-title::after {
     content: '';
     flex: 1;
     height: 1px;
     background: hsl(var(--border));
 }
-.fp-setting-row {
+.aegisone-setting-row {
     position: relative;
     border-radius: 0.75rem;
 }
-.fp-setting-dirty::before {
+.aegisone-setting-dirty::before {
     content: '';
     position: absolute;
     inset: 0.5rem auto 0.5rem -0.625rem;
@@ -1310,7 +1310,7 @@ html.fp-privacy [data-fp-sensitive]:not(:focus) {
 }
 
 /* Auth background: faint dot grid that fades out towards the edges. */
-.fp-auth-grid {
+.aegisone-auth-grid {
     background-image: radial-gradient(hsl(var(--foreground) / 0.09) 1px, transparent 1px);
     background-size: 22px 22px;
     mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 75%);
@@ -1325,7 +1325,7 @@ html.fp-privacy [data-fp-sensitive]:not(:focus) {
 }
 
 /* Skeleton shimmer: every muted pulse block gets a soft light sweep instead of a flat blink. */
-@keyframes fp-shimmer {
+@keyframes aegisone-shimmer {
     0% {
         background-position: -150% 0;
     }
@@ -1358,12 +1358,12 @@ html.fp-privacy [data-fp-sensitive]:not(:focus) {
         );
         background-size: 60% 100%;
         background-repeat: no-repeat;
-        animation: fp-shimmer 1.6s ease-in-out infinite;
+        animation: aegisone-shimmer 1.6s ease-in-out infinite;
     }
 }
 
 /* Interactive cards: gentle lift and theme-tinted shadow on hover, press feedback on tap. */
-.fp-lift {
+.aegisone-lift {
     transition:
         transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
         box-shadow 200ms ease,
@@ -1371,20 +1371,20 @@ html.fp-privacy [data-fp-sensitive]:not(:focus) {
 }
 /* Hover shows through the border, not by moving the card. */
 @media (hover: hover) {
-    .fp-lift:hover {
+    .aegisone-lift:hover {
         border-color: hsl(var(--foreground) / 0.18);
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    .fp-lift,
-    .fp-lift:hover,
-    .fp-lift:active {
+    .aegisone-lift,
+    .aegisone-lift:hover,
+    .aegisone-lift:active {
         transform: none;
     }
 }
 
 /* Live status dot: a soft expanding ring instead of a blink. */
-@keyframes fp-ping-soft {
+@keyframes aegisone-ping-soft {
     0% {
         box-shadow: 0 0 0 0 currentColor;
         opacity: 1;
@@ -1394,13 +1394,13 @@ html.fp-privacy [data-fp-sensitive]:not(:focus) {
         box-shadow: 0 0 0 5px transparent;
     }
 }
-.fp-live-dot {
+.aegisone-live-dot {
     color: rgb(34 197 94 / 0.55);
 }
 /* Static: a status dot does not need to breathe to be read as "live". */
 
 /* Numbers that update live (stats, timers) don't jitter as digits change. */
-.fp-num {
+.aegisone-num {
     font-variant-numeric: tabular-nums;
 }
 
@@ -1408,74 +1408,74 @@ html.fp-privacy [data-fp-sensitive]:not(:focus) {
 
 /* Empty states: content rises in, the icon tile floats gently. */
 @media (prefers-reduced-motion: no-preference) {
-    .fp-empty > * {
+    .aegisone-empty > * {
         animation: fadeInUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
-    .fp-empty > *:nth-child(2) {
+    .aegisone-empty > *:nth-child(2) {
         animation-delay: 60ms;
     }
-    .fp-empty > *:nth-child(3) {
+    .aegisone-empty > *:nth-child(3) {
         animation-delay: 120ms;
     }
 }
 
 /* Plugin Builder logic graph */
-.fp-logic-flow .fp-exec-handle {
+.aegisone-logic-flow .aegisone-exec-handle {
     width: 8px;
     height: 8px;
     border-radius: 2px;
     background: hsl(var(--foreground) / 0.7);
     border: 1px solid hsl(var(--border));
 }
-.fp-logic-flow .fp-data-handle {
+.aegisone-logic-flow .aegisone-data-handle {
     width: 8px;
     height: 8px;
     border-radius: 999px;
     background: hsl(var(--muted-foreground) / 0.8);
     border: 1px solid hsl(var(--border));
 }
-.fp-logic-flow .fp-exec-edge .react-flow__edge-path {
+.aegisone-logic-flow .aegisone-exec-edge .react-flow__edge-path {
     stroke: hsl(var(--foreground) / 0.55);
     stroke-width: 1.75;
 }
-.fp-logic-flow .fp-data-edge .react-flow__edge-path {
+.aegisone-logic-flow .aegisone-data-edge .react-flow__edge-path {
     stroke: hsl(var(--muted-foreground) / 0.7);
     stroke-width: 1.25;
 }
-.fp-logic-flow .react-flow__attribution {
+.aegisone-logic-flow .react-flow__attribution {
     display: none;
 }
 
 /* ---- Minimal redesign: list toolbars ----
    Filter rows sit directly on the page. Pages still pass their old tall control sizes (h-11/h-12,
    rounded-xl), so the toolbar evens them out to the 36px field height used everywhere else. */
-.fp-list-toolbar :where(input:not([type='checkbox'], [type='radio']), select, button[id^='headlessui-listbox-button']) {
+.aegisone-list-toolbar :where(input:not([type='checkbox'], [type='radio']), select, button[id^='headlessui-listbox-button']) {
     height: 2.25rem;
     border-radius: calc(var(--radius) - 2px);
     font-weight: 400;
 }
-.fp-list-toolbar :where(button[id^='headlessui-listbox-button']) {
+.aegisone-list-toolbar :where(button[id^='headlessui-listbox-button']) {
     padding-top: 0.375rem;
     padding-bottom: 0.375rem;
 }
-.fp-list-toolbar :where(button[id^='headlessui-listbox-button']) span {
+.aegisone-list-toolbar :where(button[id^='headlessui-listbox-button']) span {
     font-weight: 400;
 }
 
 /* Auth forms sit straight on the page in the flat look; over glass or image backgrounds they get a card back for contrast. */
-.fp-auth-card {
+.aegisone-auth-card {
     width: 100%;
 }
-html[data-fp-glass] .fp-auth-card {
-    border: 1px solid var(--fp-surface-border);
+html[data-aegisone-glass] .aegisone-auth-card {
+    border: 1px solid var(--aegisone-surface-border);
     border-radius: var(--radius);
     padding: 1.75rem;
-    background-color: hsl(var(--fp-surface-tint) / var(--fp-surface-alpha));
+    background-color: hsl(var(--aegisone-surface-tint) / var(--aegisone-surface-alpha));
     box-shadow:
-        inset 0 1px 0 0 hsl(var(--fp-surface-highlight)),
-        var(--fp-surface-shadow);
-    -webkit-backdrop-filter: var(--fp-surface-backdrop);
-    backdrop-filter: var(--fp-surface-backdrop);
+        inset 0 1px 0 0 hsl(var(--aegisone-surface-highlight)),
+        var(--aegisone-surface-shadow);
+    -webkit-backdrop-filter: var(--aegisone-surface-backdrop);
+    backdrop-filter: var(--aegisone-surface-backdrop);
 }
 
 /* ---- Design round 4: global rules ---- */
@@ -1483,7 +1483,7 @@ html[data-fp-glass] .fp-auth-card {
 /* Code font: JetBrains Mono with the slashed zero baked into the default glyph, so it also shows
    in canvas renderers (xterm) that ignore OpenType features. */
 @font-face {
-    font-family: 'FP Mono';
+    font-family: 'AegisOne Mono';
     src: url('../../fonts/JetBrainsMono-Slashed.woff2') format('woff2');
     font-weight: 100 800;
     font-style: normal;
@@ -1522,11 +1522,11 @@ html[data-fp-glass] .fp-auth-card {
 }
 
 /* Overlays share one scrim and one timing, so dialogs, sheets and menus fade the same way. */
-.fp-scrim {
-    background-color: hsl(var(--fp-shadow) / 0.6);
+.aegisone-scrim {
+    background-color: hsl(var(--aegisone-shadow) / 0.6);
 }
-html.dark .fp-scrim {
-    background-color: hsl(var(--fp-shadow) / 0.7);
+html.dark .aegisone-scrim {
+    background-color: hsl(var(--aegisone-shadow) / 0.7);
 }
 
 /* Hanging quote marks: the opening quote sits in the margin so the text edge stays straight. */
@@ -1537,13 +1537,13 @@ html.dark .fp-scrim {
 }
 @supports not (hanging-punctuation: first) {
     .prose :where(blockquote) > p:first-of-type,
-    .fp-hang-quote {
+    .aegisone-hang-quote {
         text-indent: -0.42em;
     }
 }
 
 /* Fullscreen consoles: the native fullscreen element and the iPhone fallback get the same frame. */
-.fp-pseudo-fullscreen {
+.aegisone-pseudo-fullscreen {
     position: fixed !important;
     inset: 0 !important;
     z-index: 9000 !important;
@@ -1554,134 +1554,134 @@ html.dark .fp-scrim {
         max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
     background: hsl(var(--background));
 }
-html.fp-has-pseudo-fullscreen,
-html.fp-has-pseudo-fullscreen body {
+html.aegisone-has-pseudo-fullscreen,
+html.aegisone-has-pseudo-fullscreen body {
     overflow: hidden;
 }
 /* Ancestors with their own z-index (the shell's content column) would trap the frame below the top
    bar; while it is pinned they stop forming a stacking context. */
-html.fp-has-pseudo-fullscreen :has(.fp-pseudo-fullscreen) {
+html.aegisone-has-pseudo-fullscreen :has(.aegisone-pseudo-fullscreen) {
     z-index: auto !important;
 }
 /* The shell's sticky top bar and the phone action/nav bars stay out of the way while pinned. */
-html.fp-has-pseudo-fullscreen :is([data-fp-dashboard-shell] header.sticky, .fp-mobile-actionbar, .fp-bottom-nav) {
+html.aegisone-has-pseudo-fullscreen :is([data-aegisone-dashboard-shell] header.sticky, .aegisone-mobile-actionbar, .aegisone-bottom-nav) {
     visibility: hidden;
 }
 /* Menus and dialogs opened from inside the pinned console render in portals: keep them above it. */
-html.fp-has-pseudo-fullscreen #headlessui-portal-root {
+html.aegisone-has-pseudo-fullscreen #headlessui-portal-root {
     position: relative;
     z-index: 9001;
 }
-html.fp-has-pseudo-fullscreen [data-radix-popper-content-wrapper] {
+html.aegisone-has-pseudo-fullscreen [data-radix-popper-content-wrapper] {
     z-index: 9001 !important;
 }
-:fullscreen.fp-fullscreen-frame {
+:fullscreen.aegisone-fullscreen-frame {
     padding: 0.5rem;
     background: hsl(var(--background));
 }
-.fp-fullscreen-frame:is(:fullscreen, .fp-pseudo-fullscreen) .fp-fullscreen-fill {
+.aegisone-fullscreen-frame:is(:fullscreen, .aegisone-pseudo-fullscreen) .aegisone-fullscreen-fill {
     flex: 1 1 0%;
     min-height: 0;
     height: auto !important;
 }
-.fp-fullscreen-frame:is(:fullscreen, .fp-pseudo-fullscreen) [data-fullscreen-grow] {
+.aegisone-fullscreen-frame:is(:fullscreen, .aegisone-pseudo-fullscreen) [data-fullscreen-grow] {
     height: 100% !important;
 }
 
 /* Eased fades over images (banners, previews): a 16-stop ease curve instead of a two-stop linear
    ramp, which shows a visible edge where the gradient stops. Colour and strength are variables:
-   --fp-fade (an HSL triple, default the card), --fp-fade-from / --fp-fade-to (alpha at each end). */
+   --aegisone-fade (an HSL triple, default the card), --aegisone-fade-from / --aegisone-fade-to (alpha at each end). */
 :root {
-    --fp-fade: var(--card);
+    --aegisone-fade: var(--card);
 }
-.fp-fade-t {
+.aegisone-fade-t {
     background-image: linear-gradient(
         to top,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 1)) 0%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.987)) 8.1%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.951)) 15.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.896)) 22.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.825)) 29%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.741)) 35.3%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.648)) 41.2%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.55)) 47.1%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.45)) 52.9%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.352)) 58.8%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.259)) 64.7%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.175)) 71%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.104)) 77.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.049)) 84.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.013)) 91.9%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0)) 100%
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 1)) 0%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.987)) 8.1%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.951)) 15.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.896)) 22.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.825)) 29%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.741)) 35.3%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.648)) 41.2%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.55)) 47.1%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.45)) 52.9%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.352)) 58.8%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.259)) 64.7%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.175)) 71%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.104)) 77.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.049)) 84.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.013)) 91.9%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0)) 100%
     );
 }
-.fp-fade-r {
+.aegisone-fade-r {
     background-image: linear-gradient(
         to right,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 1)) 0%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.987)) 8.1%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.951)) 15.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.896)) 22.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.825)) 29%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.741)) 35.3%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.648)) 41.2%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.55)) 47.1%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.45)) 52.9%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.352)) 58.8%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.259)) 64.7%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.175)) 71%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.104)) 77.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.049)) 84.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.013)) 91.9%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0)) 100%
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 1)) 0%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.987)) 8.1%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.951)) 15.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.896)) 22.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.825)) 29%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.741)) 35.3%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.648)) 41.2%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.55)) 47.1%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.45)) 52.9%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.352)) 58.8%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.259)) 64.7%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.175)) 71%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.104)) 77.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.049)) 84.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.013)) 91.9%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0)) 100%
     );
 }
-.fp-fade-b {
+.aegisone-fade-b {
     background-image: linear-gradient(
         to bottom,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 1)) 0%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.987)) 8.1%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.951)) 15.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.896)) 22.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.825)) 29%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.741)) 35.3%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.648)) 41.2%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.55)) 47.1%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.45)) 52.9%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.352)) 58.8%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.259)) 64.7%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.175)) 71%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.104)) 77.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.049)) 84.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.013)) 91.9%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0)) 100%
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 1)) 0%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.987)) 8.1%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.951)) 15.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.896)) 22.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.825)) 29%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.741)) 35.3%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.648)) 41.2%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.55)) 47.1%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.45)) 52.9%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.352)) 58.8%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.259)) 64.7%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.175)) 71%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.104)) 77.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.049)) 84.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.013)) 91.9%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0)) 100%
     );
 }
-.fp-fade-l {
+.aegisone-fade-l {
     background-image: linear-gradient(
         to left,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 1)) 0%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.987)) 8.1%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.951)) 15.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.896)) 22.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.825)) 29%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.741)) 35.3%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.648)) 41.2%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.55)) 47.1%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.45)) 52.9%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.352)) 58.8%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.259)) 64.7%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.175)) 71%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.104)) 77.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.049)) 84.5%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0.013)) 91.9%,
-        hsl(var(--fp-fade) / calc(var(--fp-fade-to, 0) + (var(--fp-fade-from, 1) - var(--fp-fade-to, 0)) * 0)) 100%
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 1)) 0%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.987)) 8.1%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.951)) 15.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.896)) 22.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.825)) 29%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.741)) 35.3%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.648)) 41.2%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.55)) 47.1%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.45)) 52.9%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.352)) 58.8%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.259)) 64.7%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.175)) 71%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.104)) 77.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.049)) 84.5%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0.013)) 91.9%,
+        hsl(var(--aegisone-fade) / calc(var(--aegisone-fade-to, 0) + (var(--aegisone-fade-from, 1) - var(--aegisone-fade-to, 0)) * 0)) 100%
     );
 }
 
 /* Native <select>/<input> elements that don't go through the field primitives get the same look. */
 /* Same fill and edge as the Input component, so a select or textarea next to an input matches it. */
-@utility fp-field {
+@utility aegisone-field {
     height: 2.25rem;
     border-radius: calc(var(--radius) - 2px);
     border: 1px solid hsl(var(--border));

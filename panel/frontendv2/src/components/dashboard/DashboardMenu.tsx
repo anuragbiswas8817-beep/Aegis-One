@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -41,7 +41,7 @@ export function DashboardMenu({
             <DropdownMenuTrigger
                 aria-label={label}
                 title={label}
-                className='fp-surface-inset text-foreground hover:border-border inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors'
+                className='aegisone-surface-inset text-foreground hover:border-border inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors'
             >
                 {trigger}
                 <ChevronDown className='text-muted-foreground h-3.5 w-3.5' aria-hidden />

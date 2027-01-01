@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,21 +16,21 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { AdminListToolbar } from '@/components/admin/AdminListToolbar';
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { Activity, Plus, Pencil, Trash2, GitBranch, Eye, Settings2, ChevronUp, ChevronDown } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { TicketSettingsTabs } from '@/components/admin/TicketSettingsTabs';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
 import { TicketStatusPill } from '@/components/tickets/TicketBits';
 import { cn } from '@/lib/utils';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from '@/components/ui/sheet';
 import { toast } from 'sonner';
 import { Label } from '@/components/ui/label';
@@ -253,7 +253,7 @@ export default function TicketStatusesPage() {
                 </div>
             </div>
 
-            <div className='fp-surface-inset flex items-start gap-3 rounded-lg border p-4'>
+            <div className='aegisone-surface-inset flex items-start gap-3 rounded-lg border p-4'>
                 <Checkbox
                     id={`${idPrefix}-is-default`}
                     checked={form.is_default}
@@ -400,7 +400,7 @@ export default function TicketStatusesPage() {
                             <SheetTitle>{t('admin.tickets.statuses.create')}</SheetTitle>
                             <SheetDescription>{t('admin.tickets.statuses.subtitle')}</SheetDescription>
                         </SheetHeader>
-                        <form onSubmit={handleCreate} className='space-y-4' data-fp-save-shortcut>
+                        <form onSubmit={handleCreate} className='space-y-4' data-aegisone-save-shortcut>
                             {renderStatusFormFields('create')}
 
                             <SheetFooter>
@@ -419,7 +419,7 @@ export default function TicketStatusesPage() {
                             <SheetDescription>{t('admin.tickets.statuses.subtitle')}</SheetDescription>
                         </SheetHeader>
                         {editingStatus && (
-                            <form onSubmit={handleUpdate} className='space-y-4' data-fp-save-shortcut>
+                            <form onSubmit={handleUpdate} className='space-y-4' data-aegisone-save-shortcut>
                                 {renderStatusFormFields('edit')}
 
                                 <SheetFooter>

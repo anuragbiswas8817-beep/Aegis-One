@@ -4,13 +4,13 @@
 
 | Need                                                                                  | Import from                       |
 | ------------------------------------------------------------------------------------- | --------------------------------- |
-| Button, Input, Textarea, PageHeader, PageCard, ResourceCard, EmptyState, FormSection  | `@/components/featherui/*`        |
+| Button, Input, Textarea, PageHeader, PageCard, ResourceCard, EmptyState, FormSection  | `@/components/aegisoneui/*`        |
 | Dialog, AlertDialog, ConfirmDialog, Sheet, Checkbox, Tabs, Switch, Table, PickerSheet | `@/components/ui/*`               |
 | Select (native)                                                                       | `@/components/ui/select-native`   |
 | Headless select                                                                       | `@/components/ui/headless-select` |
 
 Do **not** import `@/components/ui/button` or `@/components/ui/textarea` in new code.
-Those modules re-export featherui for backward compatibility only.
+Those modules re-export aegisoneui for backward compatibility only.
 
 Do **not** use raw `@headlessui/react` Dialog for new modals - use `Dialog` / `AlertDialog` / `ConfirmDialog` / `Sheet`.
 

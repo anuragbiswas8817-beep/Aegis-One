@@ -1,10 +1,10 @@
 using System.CommandLine;
 using Microsoft.Extensions.DependencyInjection;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
 using Spectre.Console;
 
-namespace FeatherCli.Commands.Server.Commands;
+namespace AegisOneCli.Commands.Server.Commands;
 
 public class ServerBackupCommands : BaseServerCommand
 {
@@ -29,7 +29,7 @@ public class ServerBackupCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 
@@ -86,7 +86,7 @@ public class ServerBackupCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid, string? name) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 
@@ -123,7 +123,7 @@ public class ServerBackupCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid, string backup, bool force) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 
@@ -163,7 +163,7 @@ public class ServerBackupCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid, string backup, bool truncate, bool force) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 
@@ -199,7 +199,7 @@ public class ServerBackupCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid, string backup) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 
@@ -234,7 +234,7 @@ public class ServerBackupCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid, string backup) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 
@@ -265,7 +265,7 @@ public class ServerBackupCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid, string backup) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 

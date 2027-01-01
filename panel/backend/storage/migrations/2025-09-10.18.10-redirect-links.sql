@@ -1,5 +1,5 @@
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_redirect_links` (
+	IF NOT EXISTS `aegisone_redirect_links` (
 		`id` int (11) NOT NULL AUTO_INCREMENT,
 		`name` varchar(191) NOT NULL,
 		`slug` varchar(191) NOT NULL,

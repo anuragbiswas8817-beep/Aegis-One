@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class ImagesEvent implements PluginEvent
      */
     public static function onImagesRetrieved(): string
     {
-        return 'featherpanel:admin:images:retrieved';
+        return 'aegisone:admin:images:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class ImagesEvent implements PluginEvent
      */
     public static function onImageRetrieved(): string
     {
-        return 'featherpanel:admin:images:image:retrieved';
+        return 'aegisone:admin:images:image:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class ImagesEvent implements PluginEvent
      */
     public static function onImageCreated(): string
     {
-        return 'featherpanel:admin:images:image:created';
+        return 'aegisone:admin:images:image:created';
     }
 
     /**
@@ -51,7 +51,7 @@ class ImagesEvent implements PluginEvent
      */
     public static function onImageUpdated(): string
     {
-        return 'featherpanel:admin:images:image:updated';
+        return 'aegisone:admin:images:image:updated';
     }
 
     /**
@@ -59,7 +59,7 @@ class ImagesEvent implements PluginEvent
      */
     public static function onImageDeleted(): string
     {
-        return 'featherpanel:admin:images:image:deleted';
+        return 'aegisone:admin:images:image:deleted';
     }
 
     // Images Error Events
@@ -68,7 +68,7 @@ class ImagesEvent implements PluginEvent
      */
     public static function onImagesError(): string
     {
-        return 'featherpanel:admin:images:error';
+        return 'aegisone:admin:images:error';
     }
 
     /**
@@ -76,6 +76,6 @@ class ImagesEvent implements PluginEvent
      */
     public static function onImageNotFound(): string
     {
-        return 'featherpanel:admin:images:image:not:found';
+        return 'aegisone:admin:images:image:not:found';
     }
 }

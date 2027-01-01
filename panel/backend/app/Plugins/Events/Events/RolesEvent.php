@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class RolesEvent implements PluginEvent
      */
     public static function onRolesRetrieved(): string
     {
-        return 'featherpanel:admin:roles:retrieved';
+        return 'aegisone:admin:roles:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class RolesEvent implements PluginEvent
      */
     public static function onRoleRetrieved(): string
     {
-        return 'featherpanel:admin:roles:role:retrieved';
+        return 'aegisone:admin:roles:role:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class RolesEvent implements PluginEvent
      */
     public static function onRoleCreated(): string
     {
-        return 'featherpanel:admin:roles:role:created';
+        return 'aegisone:admin:roles:role:created';
     }
 
     /**
@@ -51,7 +51,7 @@ class RolesEvent implements PluginEvent
      */
     public static function onRoleUpdated(): string
     {
-        return 'featherpanel:admin:roles:role:updated';
+        return 'aegisone:admin:roles:role:updated';
     }
 
     /**
@@ -59,7 +59,7 @@ class RolesEvent implements PluginEvent
      */
     public static function onRoleDeleted(): string
     {
-        return 'featherpanel:admin:roles:role:deleted';
+        return 'aegisone:admin:roles:role:deleted';
     }
 
     // Roles Error Events
@@ -68,7 +68,7 @@ class RolesEvent implements PluginEvent
      */
     public static function onRolesError(): string
     {
-        return 'featherpanel:admin:roles:error';
+        return 'aegisone:admin:roles:error';
     }
 
     /**
@@ -76,6 +76,6 @@ class RolesEvent implements PluginEvent
      */
     public static function onRoleNotFound(): string
     {
-        return 'featherpanel:admin:roles:role:not:found';
+        return 'aegisone:admin:roles:role:not:found';
     }
 }

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -39,7 +39,7 @@ use App\Helpers\FeatureFlags;
 use App\Helpers\WebSpaceGateway;
 use App\Helpers\PermissionHelper;
 use App\CloudFlare\CloudFlareRealIP;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\SubuserPermissionChecker;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -1005,7 +1005,7 @@ class TeamController
      */
     private static function ownedVds(string $userUuid): array
     {
-        $stmt = \App\Chat\Database::getPdoConnection()->prepare('SELECT id, hostname, ip_address, status FROM featherpanel_vm_instances WHERE user_uuid = :uuid AND is_system = 0');
+        $stmt = \App\Chat\Database::getPdoConnection()->prepare('SELECT id, hostname, ip_address, status FROM aegisone_vm_instances WHERE user_uuid = :uuid AND is_system = 0');
         $stmt->execute(['uuid' => $userUuid]);
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
@@ -1583,11 +1583,11 @@ class TeamController
                 if (!WebSpaceGateway::canUserAccessWebSpace($userUuid, (string) $space['uuidShort'])) {
                     $lost[$nodeId][] = (string) $space['uuid'];
                 } else {
-                    FeatherQuilldClient::pushWebSpaceWsPermissions($nodes[$nodeId], (string) $space['uuid'], $userUuid, $permissions);
+                    AegisOneQuilldClient::pushWebSpaceWsPermissions($nodes[$nodeId], (string) $space['uuid'], $userUuid, $permissions);
                 }
             }
             foreach ($lost as $nodeId => $uuids) {
-                FeatherQuilldClient::deauthorizeUser($nodes[$nodeId], $userUuid, $uuids);
+                AegisOneQuilldClient::deauthorizeUser($nodes[$nodeId], $userUuid, $uuids);
             }
         } catch (\Throwable) {
             // Best effort: panel checks already apply the new access, open sessions end on their own.

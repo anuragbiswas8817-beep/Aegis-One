@@ -1,10 +1,10 @@
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherCli.Installer.Tui;
+namespace AegisOneCli.Installer.Tui;
 
 public enum Badge { None, Good, Warn, Bad, Busy }
 
@@ -113,7 +113,7 @@ public static class ActivityLog
 {
     private static readonly List<ActivityEntry> Entries = new();
     private static bool _loaded;
-    private static string FilePath => Path.Combine(InstallerPaths.PanelRoot, ".feathercli-activity");
+    private static string FilePath => Path.Combine(InstallerPaths.PanelRoot, ".aegisonecli-activity");
 
     public static IReadOnlyList<ActivityEntry> Recent(int count)
     {

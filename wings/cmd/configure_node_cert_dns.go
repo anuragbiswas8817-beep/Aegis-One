@@ -377,7 +377,7 @@ func readACMEChallengeFile(path string) (acmeDNSChallenge, error) {
 
 const certbotManualAuthHook = `#!/bin/sh
 set -e
-WORK_DIR="$FEATHERWINGS_CERTBOT_WORK"
+WORK_DIR="$AEGISONEWINGS_CERTBOT_WORK"
 NAME="_acme-challenge.${CERTBOT_DOMAIN}"
 printf '{"name":"%s","value":"%s"}\n' "$NAME" "${CERTBOT_VALIDATION}" > "$WORK_DIR/challenge.json"
 ELAPSED=0
@@ -427,7 +427,7 @@ func promptDNSTXTRecordSetup(challenge acmeDNSChallenge) error {
 			huh.NewGroup(
 				huh.NewConfirm().
 					Title("I've added the DNS TXT record").
-					Description("FeatherWings will check public DNS before continuing with Let's Encrypt.").
+					Description("AegisOneWings will check public DNS before continuing with Let's Encrypt.").
 					Value(&ready),
 			),
 		).Run()
@@ -455,7 +455,7 @@ func requestLetsEncryptCertificateDNS(ctx context.Context, domain, email string,
 		return fmt.Errorf("an email address is required for Let's Encrypt")
 	}
 
-	workDir, err := os.MkdirTemp("", "featherwings-certbot-")
+	workDir, err := os.MkdirTemp("", "aegisonewings-certbot-")
 	if err != nil {
 		return err
 	}
@@ -485,7 +485,7 @@ func requestLetsEncryptCertificateDNS(ctx context.Context, domain, email string,
 
 	errCh := make(chan error, 1)
 	go func() {
-		output, runErr := runCertbotCommandWithEnv(ctx, []string{"FEATHERWINGS_CERTBOT_WORK=" + workDir},
+		output, runErr := runCertbotCommandWithEnv(ctx, []string{"AEGISONEWINGS_CERTBOT_WORK=" + workDir},
 			"certonly",
 			"--manual",
 			"--preferred-challenges", "dns",

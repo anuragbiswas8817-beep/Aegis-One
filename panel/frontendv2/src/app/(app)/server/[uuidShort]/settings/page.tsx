@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { BlockedState } from '@/components/featherui/BlockedState';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
 import * as React from 'react';
 import { useParams, useRouter, usePathname } from 'next/navigation';
 import axios from 'axios';
@@ -23,7 +23,7 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { formatBackupLimitLabel } from '@/lib/server-utils';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
 import { ServerPageTips } from '@/components/server/ServerPageTips';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { CrashAutoRestartSetting } from '@/components/server/ServerCrashCard';
 import { ServerDevicesCard } from '@/components/server/ServerDevicesCard';
 import { ServerPrivateNetworksCard } from '@/components/server/ServerPrivateNetworksCard';
@@ -49,8 +49,8 @@ import {
     Power,
 } from 'lucide-react';
 import { copyToClipboard } from '@/lib/utils';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Checkbox, CheckboxField } from '@/components/ui/checkbox';
 import { KeepBackupsNotice, nothingToKeep, useKeepBackupsInfo } from '@/components/server/backup/KeepBackupsNotice';
 import { Label } from '@/components/ui/label';
@@ -72,8 +72,8 @@ import type { Server } from '@/types/server';
 import { isEnabled } from '@/lib/utils';
 import { supportsDaemonFeature } from '@/lib/daemonCapabilities';
 import { filesApi } from '@/lib/files-api';
-import { PageLoading } from '@/components/featherui/PageLoading';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { Sensitive } from '@/components/common/Sensitive';
 import { ServiceExpiryChip } from '@/components/common/ServiceExpiryChip';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
@@ -426,7 +426,7 @@ export default function ServerSettingsPage() {
                             {server?.expires_at ? (
                                 <div className='space-y-2'>
                                     <Label className='text-sm font-medium'>{t('service_expiry.label')}</Label>
-                                    <div className='fp-surface-inset flex min-h-12 flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-2'>
+                                    <div className='aegisone-surface-inset flex min-h-12 flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-2'>
                                         <span className='text-sm font-medium tabular-nums'>
                                             {formatExpiryAbsolute(server.expires_at, dateOpts)}
                                         </span>
@@ -445,7 +445,7 @@ export default function ServerSettingsPage() {
                                         disabled={saving || !hasChanges}
                                         variant='default'
                                         size='sm'
-                                        data-fp-save-shortcut
+                                        data-aegisone-save-shortcut
                                     >
                                         {saving ? (
                                             <Loader2 className='mr-2 h-4 w-4 animate-spin' />
@@ -482,7 +482,7 @@ export default function ServerSettingsPage() {
                                     <Label className='text-sm font-medium'>
                                         {t('serverSettings.backupLimitReadOnlyLabel')}
                                     </Label>
-                                    <div className='fp-surface-inset flex h-9 items-center rounded-md border px-4 text-sm font-medium'>
+                                    <div className='aegisone-surface-inset flex h-9 items-center rounded-md border px-4 text-sm font-medium'>
                                         {server?.backup_limit != null
                                             ? formatBackupLimitLabel(server.backup_limit, t('common.disabled'))
                                             : '—'}
@@ -496,7 +496,7 @@ export default function ServerSettingsPage() {
                                         {t('admin.servers.form.backup_retention_mode')}
                                     </Label>
                                     <select
-                                        className='fp-field w-full'
+                                        className='aegisone-field w-full'
                                         value={backupRetentionMode}
                                         onChange={(e) =>
                                             setBackupRetentionMode(
@@ -535,7 +535,7 @@ export default function ServerSettingsPage() {
                                     onClick={handleSaveBackupPolicy}
                                     disabled={savingBackupPolicy || !hasBackupPolicyChanges}
                                     size='sm'
-                                    data-fp-save-shortcut
+                                    data-aegisone-save-shortcut
                                 >
                                     {savingBackupPolicy ? (
                                         <Loader2 className='mr-2 h-4 w-4 animate-spin' />
@@ -555,7 +555,7 @@ export default function ServerSettingsPage() {
                             icon={Power}
                         >
                             <div className='space-y-6'>
-                                <div className='fp-surface-inset flex items-center justify-between rounded-lg border p-4'>
+                                <div className='aegisone-surface-inset flex items-center justify-between rounded-lg border p-4'>
                                     <div className='space-y-0.5 pr-4'>
                                         <Label>{t('serverSettings.autoStartLabel')}</Label>
                                     </div>
@@ -591,7 +591,7 @@ export default function ServerSettingsPage() {
                                         onClick={handleSaveAutoStart}
                                         disabled={savingAutoStart || !hasAutoStartChanges}
                                         size='sm'
-                                        data-fp-save-shortcut
+                                        data-aegisone-save-shortcut
                                     >
                                         {savingAutoStart ? (
                                             <Loader2 className='mr-2 h-4 w-4 animate-spin' />
@@ -853,7 +853,7 @@ export default function ServerSettingsPage() {
                                 {t('serverSettings.typeReinstallToConfirm')}
                             </p>
                         </div>
-                        <div className='fp-surface-inset flex items-center gap-2 rounded-lg border p-4'>
+                        <div className='aegisone-surface-inset flex items-center gap-2 rounded-lg border p-4'>
                             <Checkbox
                                 id='wipeFiles'
                                 checked={wipeFilesOnReinstall}
@@ -955,7 +955,7 @@ export default function ServerSettingsPage() {
                                     />
                                 </div>
                                 <CheckboxField
-                                    className='fp-surface-inset rounded-lg border p-3'
+                                    className='aegisone-surface-inset rounded-lg border p-3'
                                     checked={keepBackupsOnDelete && !nothingToKeep(keepInfo)}
                                     onCheckedChange={setKeepBackupsOnDelete}
                                     disabled={nothingToKeep(keepInfo)}

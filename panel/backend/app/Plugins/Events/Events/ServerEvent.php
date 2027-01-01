@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerAllocationCreated(): string
     {
-        return 'featherpanel:server:allocation:create';
+        return 'aegisone:server:allocation:create';
     }
 
     /**
@@ -34,7 +34,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerAllocationUpdated(): string
     {
-        return 'featherpanel:server:allocation:update';
+        return 'aegisone:server:allocation:update';
     }
 
     /**
@@ -42,7 +42,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerAllocationDeleted(): string
     {
-        return 'featherpanel:user:server:allocation:deleted';
+        return 'aegisone:user:server:allocation:deleted';
     }
 
     /**
@@ -50,7 +50,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerDatabaseCreated(): string
     {
-        return 'featherpanel:user:server:database:created';
+        return 'aegisone:user:server:database:created';
     }
 
     /**
@@ -58,7 +58,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerDatabaseUpdated(): string
     {
-        return 'featherpanel:user:server:database:updated';
+        return 'aegisone:user:server:database:updated';
     }
 
     /**
@@ -66,7 +66,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerDatabaseDeleted(): string
     {
-        return 'featherpanel:user:server:database:deleted';
+        return 'aegisone:user:server:database:deleted';
     }
 
     /**
@@ -74,7 +74,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerBackupCreated(): string
     {
-        return 'featherpanel:user:server:backup:created';
+        return 'aegisone:user:server:backup:created';
     }
 
     /**
@@ -82,7 +82,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerBackupRestored(): string
     {
-        return 'featherpanel:user:server:backup:restored';
+        return 'aegisone:user:server:backup:restored';
     }
 
     /**
@@ -90,7 +90,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerBackupLocked(): string
     {
-        return 'featherpanel:server:backup:lock';
+        return 'aegisone:server:backup:lock';
     }
 
     /**
@@ -98,7 +98,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerBackupUnlocked(): string
     {
-        return 'featherpanel:server:backup:unlock';
+        return 'aegisone:server:backup:unlock';
     }
 
     /**
@@ -106,7 +106,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerBackupDeleted(): string
     {
-        return 'featherpanel:user:server:backup:deleted';
+        return 'aegisone:user:server:backup:deleted';
     }
 
     /**
@@ -114,7 +114,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerScheduleCreated(): string
     {
-        return 'featherpanel:user:server:schedule:created';
+        return 'aegisone:user:server:schedule:created';
     }
 
     /**
@@ -122,7 +122,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerScheduleUpdated(): string
     {
-        return 'featherpanel:user:server:schedule:updated';
+        return 'aegisone:user:server:schedule:updated';
     }
 
     /**
@@ -130,7 +130,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerScheduleStatusToggled(): string
     {
-        return 'featherpanel:server:schedule:status:toggle';
+        return 'aegisone:server:schedule:status:toggle';
     }
 
     /**
@@ -138,7 +138,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerScheduleDeleted(): string
     {
-        return 'featherpanel:user:server:schedule:deleted';
+        return 'aegisone:user:server:schedule:deleted';
     }
 
     /**
@@ -146,7 +146,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerUpdated(): string
     {
-        return 'featherpanel:server:update';
+        return 'aegisone:server:update';
     }
 
     /**
@@ -154,7 +154,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerReinstalled(): string
     {
-        return 'featherpanel:server:reinstall';
+        return 'aegisone:server:reinstall';
     }
 
     /**
@@ -162,7 +162,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerDeleted(): string
     {
-        return 'featherpanel:server:delete';
+        return 'aegisone:server:delete';
     }
 
     /**
@@ -170,7 +170,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerTaskCreated(): string
     {
-        return 'featherpanel:user:server:task:created';
+        return 'aegisone:user:server:task:created';
     }
 
     /**
@@ -178,7 +178,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerTaskUpdated(): string
     {
-        return 'featherpanel:user:server:task:updated';
+        return 'aegisone:user:server:task:updated';
     }
 
     /**
@@ -186,7 +186,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerTaskSequenceUpdated(): string
     {
-        return 'featherpanel:user:server:task:sequence:updated';
+        return 'aegisone:user:server:task:sequence:updated';
     }
 
     /**
@@ -194,7 +194,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerTaskStatusToggled(): string
     {
-        return 'featherpanel:server:task:status:toggle';
+        return 'aegisone:server:task:status:toggle';
     }
 
     /**
@@ -202,7 +202,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerTaskDeleted(): string
     {
-        return 'featherpanel:user:server:task:deleted';
+        return 'aegisone:user:server:task:deleted';
     }
 
     /**
@@ -210,7 +210,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerSubuserCreated(): string
     {
-        return 'featherpanel:user:server:subuser:created';
+        return 'aegisone:user:server:subuser:created';
     }
 
     /**
@@ -218,7 +218,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerSubuserUpdated(): string
     {
-        return 'featherpanel:user:server:subuser:updated';
+        return 'aegisone:user:server:subuser:updated';
     }
 
     /**
@@ -226,7 +226,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerSubuserDeleted(): string
     {
-        return 'featherpanel:user:server:subuser:deleted';
+        return 'aegisone:user:server:subuser:deleted';
     }
 
     /**
@@ -234,7 +234,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerPowerAction(): string
     {
-        return 'featherpanel:server:power:action';
+        return 'aegisone:server:power:action';
     }
 
     /**
@@ -242,7 +242,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerLifecycleHookStarted(): string
     {
-        return 'featherpanel:server:lifecycle-hook:started';
+        return 'aegisone:server:lifecycle-hook:started';
     }
 
     /**
@@ -250,7 +250,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerLifecycleHookCompleted(): string
     {
-        return 'featherpanel:server:lifecycle-hook:completed';
+        return 'aegisone:server:lifecycle-hook:completed';
     }
 
     /**
@@ -258,7 +258,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerLifecycleHookFailed(): string
     {
-        return 'featherpanel:server:lifecycle-hook:failed';
+        return 'aegisone:server:lifecycle-hook:failed';
     }
 
     /**
@@ -266,7 +266,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerLifecycleHookStepStarted(): string
     {
-        return 'featherpanel:server:lifecycle-hook:step:started';
+        return 'aegisone:server:lifecycle-hook:step:started';
     }
 
     /**
@@ -274,7 +274,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerLifecycleHookStepCompleted(): string
     {
-        return 'featherpanel:server:lifecycle-hook:step:completed';
+        return 'aegisone:server:lifecycle-hook:step:completed';
     }
 
     /**
@@ -282,7 +282,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerLifecycleHookStepFailed(): string
     {
-        return 'featherpanel:server:lifecycle-hook:step:failed';
+        return 'aegisone:server:lifecycle-hook:step:failed';
     }
 
     /**
@@ -290,7 +290,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerFilesDeleted(): string
     {
-        return 'featherpanel:user:server:files:deleted';
+        return 'aegisone:user:server:files:deleted';
     }
 
     /**
@@ -298,7 +298,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerDirectoryCreated(): string
     {
-        return 'featherpanel:user:server:directory:created';
+        return 'aegisone:user:server:directory:created';
     }
 
     /**
@@ -306,7 +306,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerPullProcessDeleted(): string
     {
-        return 'featherpanel:user:server:pull:deleted';
+        return 'aegisone:user:server:pull:deleted';
     }
 
     /**
@@ -314,7 +314,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerFileWritten(): string
     {
-        return 'featherpanel:user:server:file:saved';
+        return 'aegisone:user:server:file:saved';
     }
 
     /**
@@ -322,7 +322,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerFileRenamed(): string
     {
-        return 'featherpanel:user:server:file:renamed';
+        return 'aegisone:user:server:file:renamed';
     }
 
     /**
@@ -330,7 +330,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerFilesCopied(): string
     {
-        return 'featherpanel:server:files:copy';
+        return 'aegisone:server:files:copy';
     }
 
     /**
@@ -338,7 +338,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerFileCompressed(): string
     {
-        return 'featherpanel:server:file:compress';
+        return 'aegisone:server:file:compress';
     }
 
     /**
@@ -346,7 +346,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerFileDecompressed(): string
     {
-        return 'featherpanel:server:file:decompress';
+        return 'aegisone:server:file:decompress';
     }
 
     /**
@@ -354,7 +354,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerFilePermissionsChanged(): string
     {
-        return 'featherpanel:server:file:permissions';
+        return 'aegisone:server:file:permissions';
     }
 
     /**
@@ -362,7 +362,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerFileUploaded(): string
     {
-        return 'featherpanel:user:server:file:uploaded';
+        return 'aegisone:user:server:file:uploaded';
     }
 
     /**
@@ -370,7 +370,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerCreated(): string
     {
-        return 'featherpanel:server:created';
+        return 'aegisone:server:created';
     }
 
     /**
@@ -378,7 +378,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerSuspended(): string
     {
-        return 'featherpanel:server:suspended';
+        return 'aegisone:server:suspended';
     }
 
     /**
@@ -386,7 +386,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerUnsuspended(): string
     {
-        return 'featherpanel:server:unsuspended';
+        return 'aegisone:server:unsuspended';
     }
 
     /**
@@ -394,7 +394,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerTransferred(): string
     {
-        return 'featherpanel:server:transferred';
+        return 'aegisone:server:transferred';
     }
 
     /**
@@ -402,7 +402,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerTransferCompleted(): string
     {
-        return 'featherpanel:server:transfer:completed';
+        return 'aegisone:server:transfer:completed';
     }
 
     /**
@@ -410,7 +410,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerTransferFailed(): string
     {
-        return 'featherpanel:server:transfer:failed';
+        return 'aegisone:server:transfer:failed';
     }
 
     /**
@@ -418,7 +418,7 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerTransferInitiated(): string
     {
-        return 'featherpanel:server:transfer:initiated';
+        return 'aegisone:server:transfer:initiated';
     }
 
     /**
@@ -426,6 +426,6 @@ class ServerEvent implements PluginEvent
      */
     public static function onServerTransferCancelled(): string
     {
-        return 'featherpanel:server:transfer:cancelled';
+        return 'aegisone:server:transfer:cancelled';
     }
 }

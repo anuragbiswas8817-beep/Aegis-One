@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ import { ArrowLeft, AlertCircle, Lock, Plus, Server as ServerIcon } from 'lucide
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSession } from '@/contexts/SessionContext';
 import { RoleBadge, type RoleBadgeRole } from '@/components/RoleBadge';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { toast } from 'sonner';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
@@ -205,7 +205,7 @@ export default function TicketViewPage() {
             setFiles([]);
             if (typeof window !== 'undefined') {
                 window.dispatchEvent(
-                    new CustomEvent('featherpanel:ticket-replied', {
+                    new CustomEvent('aegisone:ticket-replied', {
                         detail: { ticketUuid: String(uuid) },
                     }),
                 );
@@ -357,14 +357,14 @@ export default function TicketViewPage() {
             <WidgetRenderer widgets={getWidgets('dashboard-tickets-view', 'after-header')} />
 
             <div className='grid gap-4 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(0,1fr)_18rem]'>
-                <section className='fp-surface flex h-[75dvh] min-h-[28rem] flex-col overflow-hidden rounded-lg border xl:h-full xl:min-h-0'>
+                <section className='aegisone-surface flex h-[75dvh] min-h-[28rem] flex-col overflow-hidden rounded-lg border xl:h-full xl:min-h-0'>
                     <div ref={scrollRef} className='custom-scrollbar flex-1 overflow-y-auto px-4 py-5 sm:px-6'>
                         <TicketThread entries={entries} />
                     </div>
 
                     <div className='border-border/60 shrink-0 border-t p-3 sm:p-4'>
                         {ticket.closed_at ? (
-                            <div className='fp-surface-inset flex flex-col gap-3 rounded-xl border px-4 py-3 sm:flex-row sm:items-center'>
+                            <div className='aegisone-surface-inset flex flex-col gap-3 rounded-xl border px-4 py-3 sm:flex-row sm:items-center'>
                                 <div className='flex min-w-0 flex-1 items-center gap-3'>
                                     <Lock className='text-muted-foreground h-4 w-4 shrink-0' />
                                     <div className='min-w-0'>
@@ -401,7 +401,7 @@ export default function TicketViewPage() {
                 <aside className='custom-scrollbar space-y-4 xl:min-h-0 xl:overflow-y-auto'>
                     <WidgetRenderer widgets={getWidgets('dashboard-tickets-view', 'sidebar-top')} />
 
-                    <div className='fp-surface rounded-lg border'>
+                    <div className='aegisone-surface rounded-lg border'>
                         <h2 className='border-border/60 border-b px-4 py-3 text-sm font-medium'>
                             {t('tickets.details')}
                         </h2>
@@ -485,7 +485,7 @@ export default function TicketViewPage() {
                     </div>
 
                     {participants.length > 0 && (
-                        <div className='fp-surface rounded-lg border'>
+                        <div className='aegisone-surface rounded-lg border'>
                             <h2 className='border-border/60 border-b px-4 py-3 text-sm font-medium'>
                                 {t('tickets.detail.people')}
                             </h2>

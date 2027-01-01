@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class DatabaseSnapshotsEvent implements PluginEvent
      */
     public static function onSnapshotCreated(): string
     {
-        return 'featherpanel:database:snapshot:created';
+        return 'aegisone:database:snapshot:created';
     }
 
     /**
@@ -34,7 +34,7 @@ class DatabaseSnapshotsEvent implements PluginEvent
      */
     public static function onSnapshotRestored(): string
     {
-        return 'featherpanel:database:snapshot:restored';
+        return 'aegisone:database:snapshot:restored';
     }
 
     /**
@@ -42,7 +42,7 @@ class DatabaseSnapshotsEvent implements PluginEvent
      */
     public static function onSnapshotDeleted(): string
     {
-        return 'featherpanel:database:snapshot:deleted';
+        return 'aegisone:database:snapshot:deleted';
     }
 
     /**
@@ -50,6 +50,6 @@ class DatabaseSnapshotsEvent implements PluginEvent
      */
     public static function onSnapshotDownloaded(): string
     {
-        return 'featherpanel:database:snapshot:downloaded';
+        return 'aegisone:database:snapshot:downloaded';
     }
 }

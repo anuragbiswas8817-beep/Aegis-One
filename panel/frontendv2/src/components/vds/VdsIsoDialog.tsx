@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -29,7 +29,7 @@ import {
     Wrench,
     type LucideIcon,
 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Dialog, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
@@ -50,7 +50,7 @@ const CATEGORY_ICONS: Record<IsoCategory, LucideIcon> = {
 export function IsoCategoryIcon({ category, className }: { category: string; className?: string }) {
     const Icon = CATEGORY_ICONS[category as IsoCategory] ?? Disc3;
     return (
-        <span className={cn('fp-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-lg', className)}>
+        <span className={cn('aegisone-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-lg', className)}>
             <Icon className='h-4 w-4' />
         </span>
     );

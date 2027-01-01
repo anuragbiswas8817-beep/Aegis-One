@@ -2,12 +2,12 @@ package router
 
 import (
 	"github.com/docker/docker/api/types/image"
-	"github.com/mythicalltd/featherwings/router/downloader"
-	"github.com/mythicalltd/featherwings/router/sharer"
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/server/backup"
-	"github.com/mythicalltd/featherwings/server/filesystem"
-	"github.com/mythicalltd/featherwings/server/installer"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/downloader"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/sharer"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/backup"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/installer"
 )
 
 // ErrorResponse represents the common error payload returned by the API.

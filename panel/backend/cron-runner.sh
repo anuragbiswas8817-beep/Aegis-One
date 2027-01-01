@@ -21,7 +21,7 @@ run_php_cron() {
     else
         _runner=()
     fi
-    flock -n /tmp/featherpanel-cron.lock timeout "${CRON_TIMEOUT:-900}" "${_runner[@]}" php storage/cron/runner.php >> /var/log/cron.log 2>&1
+    flock -n /tmp/aegisone-cron.lock timeout "${CRON_TIMEOUT:-900}" "${_runner[@]}" php storage/cron/runner.php >> /var/log/cron.log 2>&1
     echo "$(date): PHP cron job finished (exit $?)"
 }
 

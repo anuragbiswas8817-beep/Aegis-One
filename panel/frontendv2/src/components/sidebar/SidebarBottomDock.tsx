@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -223,7 +223,7 @@ export function SidebarBottomDock({
             compact={collapsed}
             showItemLabels={showItemLabels}
             sidebarGlow={sidebarGlow}
-            className='fp-mac-dock-shell max-w-full gap-1 px-1.5 py-0.5'
+            className='aegisone-mac-dock-shell max-w-full gap-1 px-1.5 py-0.5'
         >
             <MacDockItem label={appName}>
                 <Link

@@ -9,7 +9,7 @@ use App\Plugins\PluginEvents;
 use App\Plugins\PluginSettings;
 
 /**
- * Demo showcase addon for the public FeatherPanel demo.
+ * Demo showcase addon for the public AegisOne demo.
  *
  * Shows widgets on dashboard / admin / server pages, admin + server sidebar
  * pages, and uses PluginSettings for hide toggles + spell allow-lists.

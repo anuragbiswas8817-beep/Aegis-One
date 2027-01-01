@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${ROOT}"
 
-SRC_PATH="${SRC_PATH:-github.com/mythicalltd/featherwings}"
+SRC_PATH="${SRC_PATH:-github.com/anuragbiswas8817-beep/Aegis-One/wings}"
 OUT_DIR="${OUT_DIR:-dist}"
 ARCHES="${ARCHES:-amd64 arm64}"
 PACKAGE_CHANNEL="${PACKAGE_CHANNEL:-prod}"
@@ -34,12 +34,12 @@ VERSION="${VERSION#v}"
 
 case "${PACKAGE_CHANNEL}" in
   dev)
-    NFPM_NAME="featherwings-dev"
-    NFPM_CONFLICT="featherwings"
+    NFPM_NAME="aegisonewings-dev"
+    NFPM_CONFLICT="aegisonewings"
     ;;
   prod|*)
-    NFPM_NAME="featherwings"
-    NFPM_CONFLICT="featherwings-dev"
+    NFPM_NAME="aegisonewings"
+    NFPM_CONFLICT="aegisonewings-dev"
     ;;
 esac
 
@@ -64,7 +64,7 @@ ensure_nfpm
 
 VERSION="${VERSION}" ./scripts/generate-deb-metadata.sh
 
-echo "Building FeatherWings ${VERSION} (${NFPM_NAME}) for: ${ARCHES}"
+echo "Building AegisOneWings ${VERSION} (${NFPM_NAME}) for: ${ARCHES}"
 
 : > "${OUT_DIR}/.deb-manifest"
 
@@ -73,13 +73,13 @@ for arch in ${ARCHES}; do
   echo "==> ${arch}"
 
   GOOS=linux GOARCH="${arch}" CGO_ENABLED=0 go build \
-    -o "${OUT_DIR}/featherwings" \
+    -o "${OUT_DIR}/aegisonewings" \
     -v -trimpath \
     -ldflags="-s -w -X ${SRC_PATH}/system.Version=${VERSION}" \
     "${SRC_PATH}"
-  chmod 755 "${OUT_DIR}/featherwings"
+  chmod 755 "${OUT_DIR}/aegisonewings"
 
-  cp "${OUT_DIR}/featherwings" "${OUT_DIR}/wings_linux_${arch}"
+  cp "${OUT_DIR}/aegisonewings" "${OUT_DIR}/wings_linux_${arch}"
   chmod 755 "${OUT_DIR}/wings_linux_${arch}"
 
   NFPM_NAME="${NFPM_NAME}" \

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,12 +19,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import axios, { isAxiosError } from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { SizeInput } from '@/components/featherui/SizeInput';
-import { Textarea } from '@/components/featherui/Textarea';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { SizeInput } from '@/components/aegisoneui/SizeInput';
+import { Textarea } from '@/components/aegisoneui/Textarea';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { Label } from '@/components/ui/label';
 import { SettingToggleCard } from '@/components/admin/SettingToggleCard';
 import { StepIndicator } from '@/components/ui/step-indicator';
@@ -541,7 +541,7 @@ export default function CreateWebSpacePage() {
                 </div>
             )}
 
-            <div className='fp-surface mt-6 mb-6 rounded-lg border px-4 py-3.5'>
+            <div className='aegisone-surface mt-6 mb-6 rounded-lg border px-4 py-3.5'>
                 <StepIndicator steps={wizardSteps} currentStep={currentStep} onStepClick={setCurrentStep} />
                 {loadingOptions && (
                     <p className='text-muted-foreground mt-4 flex items-center gap-2 text-sm'>
@@ -591,7 +591,7 @@ export default function CreateWebSpacePage() {
                                         {t('admin.webSpaces.webplate_help')}
                                     </p>
                                     {plates.length === 0 && !loadingOptions && (
-                                        <div className='fp-surface-inset flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3'>
+                                        <div className='aegisone-surface-inset flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3'>
                                             <p className='text-muted-foreground text-sm'>
                                                 {t('admin.webSpaces.create_webplate_first')}
                                             </p>
@@ -900,7 +900,7 @@ export default function CreateWebSpacePage() {
                 )}
             </div>
 
-            <div className='fp-surface mt-8 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4 sm:p-6'>
+            <div className='aegisone-surface mt-8 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4 sm:p-6'>
                 <Button
                     type='button'
                     variant='outline'
@@ -936,7 +936,7 @@ export default function CreateWebSpacePage() {
                         disabled={!canCreate || saving}
                         loading={saving}
                         className='gap-2'
-                        data-fp-save-shortcut
+                        data-aegisone-save-shortcut
                     >
                         <Plus className='h-4 w-4' />
                         {t('admin.webSpaces.form.submit_create')}

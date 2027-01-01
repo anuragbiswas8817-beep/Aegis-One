@@ -4,7 +4,7 @@ import (
 	"encoding/base64"
 	"testing"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 func TestDecodeJoinData(t *testing.T) {
@@ -30,7 +30,7 @@ func TestIsFullWingsConfig(t *testing.T) {
 		t.Fatal("minimal bootstrap should not be treated as full config")
 	}
 
-	full := []byte("uuid: x\ntoken_id: a\ntoken: b\nremote: https://panel.example.com\nsystem:\n  data: /var/lib/featherpanel/volumes\n")
+	full := []byte("uuid: x\ntoken_id: a\ntoken: b\nremote: https://panel.example.com\nsystem:\n  data: /var/lib/aegisone/volumes\n")
 	if !config.IsFullWingsConfig(full) {
 		t.Fatal("expected full config detection")
 	}

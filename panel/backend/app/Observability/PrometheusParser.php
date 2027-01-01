@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -159,7 +159,7 @@ final class PrometheusParser
     }
 
     /**
-     * Whether any series starts with the given prefix (e.g. "featherwings_").
+     * Whether any series starts with the given prefix (e.g. "aegisonewings_").
      */
     public function hasPrefix(string $prefix): bool
     {

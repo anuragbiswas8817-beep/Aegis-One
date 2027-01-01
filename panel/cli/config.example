@@ -1,11 +1,11 @@
-# FeatherCli Configuration Example
-# Copy this file to /etc/feathercli/.env and update with your values
+# AegisOneCli Configuration Example
+# Copy this file to /etc/aegisonecli/.env and update with your values
 
-# FeatherPanel API URL (required)
+# AegisOne API URL (required)
 API_URL=https://your-panel.example.com
 
-# FeatherPanel API Key (required)
-# Get this from your FeatherPanel account settings
+# AegisOne API Key (required)
+# Get this from your AegisOne account settings
 API_KEY=your-api-key-here
 
 # Optional: Custom timeout in seconds (default: 30)

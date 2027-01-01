@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_mounts` (
+CREATE TABLE IF NOT EXISTS `aegisone_mounts` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`uuid` CHAR(36) NOT NULL,
 	`name` VARCHAR(191) NOT NULL,
@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS `featherpanel_mounts` (
 	KEY `mounts_read_only_index` (`read_only`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-CREATE TABLE IF NOT EXISTS `featherpanel_mountables` (
+CREATE TABLE IF NOT EXISTS `aegisone_mountables` (
 	`mount_id` INT(11) NOT NULL,
 	`mountable_type` VARCHAR(32) NOT NULL,
 	`mountable_id` INT(11) NOT NULL,
@@ -23,6 +23,6 @@ CREATE TABLE IF NOT EXISTS `featherpanel_mountables` (
 	KEY `mountables_lookup_index` (`mountable_type`, `mountable_id`),
 	CONSTRAINT `mountables_mount_id_foreign`
 		FOREIGN KEY (`mount_id`)
-		REFERENCES `featherpanel_mounts` (`id`)
+		REFERENCES `aegisone_mounts` (`id`)
 		ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

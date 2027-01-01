@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,11 +23,11 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
   }
 
   ready(function () {
-    var input = document.querySelector('[data-fp-search]');
+    var input = document.querySelector('[data-aegisone-search]');
     if (!input) return;
 
-    var items = Array.prototype.slice.call(document.querySelectorAll('[data-fp-search-item]'));
-    var empty = document.querySelector('[data-fp-search-empty]');
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-aegisone-search-item]'));
+    var empty = document.querySelector('[data-aegisone-search-empty]');
 
     function normalize(value) {
       return String(value || '')
@@ -41,14 +41,14 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
       var visible = 0;
 
       items.forEach(function (item) {
-        var haystack = normalize(item.getAttribute('data-fp-search-text') || item.textContent);
+        var haystack = normalize(item.getAttribute('data-aegisone-search-text') || item.textContent);
         var match = !query || haystack.indexOf(query) !== -1;
-        item.classList.toggle('fp-hidden', !match);
+        item.classList.toggle('aegisone-hidden', !match);
         if (match) visible += 1;
       });
 
       if (empty) {
-        empty.classList.toggle('fp-hidden', visible !== 0);
+        empty.classList.toggle('aegisone-hidden', visible !== 0);
       }
     }
 

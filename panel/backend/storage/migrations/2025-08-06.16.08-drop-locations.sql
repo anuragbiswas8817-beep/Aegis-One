@@ -1,3 +1,3 @@
-ALTER TABLE `featherpanel_locations`
+ALTER TABLE `aegisone_locations`
 DROP `ip_address`,
 DROP `country`;

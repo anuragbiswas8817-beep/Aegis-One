@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -100,7 +100,7 @@ const nextConfig: NextConfig = {
     },
 
     images: {
-        unoptimized: process.env.FEATHERPANEL_UNOPTIMIZED_IMAGES === '1',
+        unoptimized: process.env.AEGISONE_UNOPTIMIZED_IMAGES === '1',
         remotePatterns: [
             {
                 protocol: 'https',

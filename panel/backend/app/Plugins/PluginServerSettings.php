@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ use App\Chat\Database;
  */
 class PluginServerSettings
 {
-    public const TABLE = 'featherpanel_addons_server_settings';
+    public const TABLE = 'aegisone_addons_server_settings';
 
     /**
      * @return array<string, string>

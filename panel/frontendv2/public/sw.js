@@ -1,9 +1,9 @@
-/* FeatherPanel PWA service worker: keep minimal; required for installability. */
+/* AegisOne PWA service worker: keep minimal; required for installability. */
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -14,7 +14,7 @@ by the Free Software Foundation, either version 3 of the License, or
 See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
-const CACHE = 'fp-pwa-v4';
+const CACHE = 'aegisone-pwa-v4';
 const PRECACHE = ['/offline.html'];
 
 self.addEventListener('install', (event) => {
@@ -89,7 +89,7 @@ self.addEventListener('fetch', (event) => {
 });
 
 self.addEventListener('push', (event) => {
-    let data = { title: 'FeatherPanel', body: '', url: '/dashboard', tag: 'fp-push' };
+    let data = { title: 'AegisOne', body: '', url: '/dashboard', tag: 'aegisone-push' };
     try {
         if (event.data) {
             const parsed = event.data.json();
@@ -106,10 +106,10 @@ self.addEventListener('push', (event) => {
         }
     }
 
-    const title = typeof data.title === 'string' && data.title ? data.title : 'FeatherPanel';
+    const title = typeof data.title === 'string' && data.title ? data.title : 'AegisOne';
     const options = {
         body: typeof data.body === 'string' ? data.body : '',
-        tag: typeof data.tag === 'string' && data.tag ? data.tag : 'fp-push',
+        tag: typeof data.tag === 'string' && data.tag ? data.tag : 'aegisone-push',
         renotify: true,
         data: { url: typeof data.url === 'string' && data.url ? data.url : '/dashboard' },
         icon: '/assets/logo.png',

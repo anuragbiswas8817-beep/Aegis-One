@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -62,7 +62,7 @@ final class ProviderHelpersTest extends TestCase
         $this->assertSame('dropbox', $d->key());
         $this->assertSame('Dropbox', $d->label());
         $this->assertTrue($d->isOAuth());
-        $this->assertSame('/FeatherPanel Backups', DropboxProvider::ROOT);
+        $this->assertSame('/AegisOne Backups', DropboxProvider::ROOT);
         $this->assertSame(67108864, DropboxProvider::CHUNK);
 
         $o = new OneDriveProvider();

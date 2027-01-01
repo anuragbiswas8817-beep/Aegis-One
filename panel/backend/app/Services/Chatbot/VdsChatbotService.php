@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -60,7 +60,7 @@ class VdsChatbotService
         if ($enabled !== 'true') {
             return [
                 'response' => 'The AI chatbot is currently disabled by the administrator.',
-                'model'    => 'FeatherPanel VDS AI (Disabled)',
+                'model'    => 'AegisOne VDS AI (Disabled)',
             ];
         }
 
@@ -140,7 +140,7 @@ class VdsChatbotService
 
             return [
                 'response' => $errorMessage,
-                'model'    => 'FeatherPanel VDS AI (Error)',
+                'model'    => 'AegisOne VDS AI (Error)',
             ];
         }
 
@@ -160,7 +160,7 @@ class VdsChatbotService
         $toolExecutions = []; // Store tool execution results for frontend
         $toolActivity = [];
         $usageItems = [];
-        $result = ['response' => '', 'model' => 'FeatherPanel VDS AI'];
+        $result = ['response' => '', 'model' => 'AegisOne VDS AI'];
         $allowedSingleExecutionTools = $this->detectAllowedSingleExecutionTools($message, $history);
         $lastToolResultsText = '';
         $toolOutcomeFallbacks = [];
@@ -319,7 +319,7 @@ class VdsChatbotService
 
         return [
             'response'        => trim($finalResponse),
-            'model'           => $result['model'] ?? 'FeatherPanel VDS AI',
+            'model'           => $result['model'] ?? 'AegisOne VDS AI',
             'tool_executions' => $toolExecutions,
             'tool_activity'   => $toolActivity,
             'usage'           => TokenUsage::aggregate($usageItems),

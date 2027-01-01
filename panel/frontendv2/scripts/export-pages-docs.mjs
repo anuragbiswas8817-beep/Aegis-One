@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -34,7 +34,7 @@ const __dirname = path.dirname(__filename);
 const APP_ROOT = path.join(__dirname, '../src/app/(app)');
 const LOCALES_EN = path.join(__dirname, '../public/locales/en.json');
 const NAV_CONFIG = path.join(__dirname, '../src/config/navigation.tsx');
-const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasfeatherpanel');
+const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasaegisone');
 const PAGES_DOCS_DIR = path.join(PUBLIC_DOCS_DIR, 'pages');
 
 const WIDGET_SLUG_REGEX = /usePluginWidgets\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
@@ -438,8 +438,8 @@ function enrichDescription(page, headerDescription) {
     if (
         headerDescription &&
         headerDescription !== 'Description' &&
-        !/^FeatherPanel .+ page at /.test(headerDescription) &&
-        !/^FeatherPanel .+ page\. Route:/.test(headerDescription)
+        !/^AegisOne .+ page at /.test(headerDescription) &&
+        !/^AegisOne .+ page\. Route:/.test(headerDescription)
     ) {
         // Clean i18n placeholders for RAG readability
         return headerDescription
@@ -477,17 +477,17 @@ function enrichDescription(page, headerDescription) {
     if (page.route === '/admin/dev/logs') {
         return 'Developer tools: view and stream panel application logs.';
     }
-    if (page.route === '/admin/feathercloud/plugins') {
-        return 'Mythic / FeatherCloud plugin catalog - browse and install store plugins.';
+    if (page.route === '/admin/aegisonecloud/plugins') {
+        return 'Mythic / AegisOneCloud plugin catalog - browse and install store plugins.';
     }
-    if (page.route.startsWith('/admin/feathercloud/products/')) {
-        return 'FeatherCloud product detail page for a store listing (slug param).';
+    if (page.route.startsWith('/admin/aegisonecloud/products/')) {
+        return 'AegisOneCloud product detail page for a store listing (slug param).';
     }
     if (page.route === '/admin/tickets/[uuid]') {
         return 'Admin view of a single support ticket thread.';
     }
     if (page.route === '/admin/dev/plugins/create') {
-        return 'Developer tools: scaffold / create a new FeatherPanel plugin.';
+        return 'Developer tools: scaffold / create a new AegisOne plugin.';
     }
 
     const leaf = page.route.split('/').filter(Boolean).pop() || '';
@@ -514,10 +514,10 @@ function enrichDescription(page, headerDescription) {
     }
 
     if (page.nav?.title) {
-        return `${page.nav.title} screen in FeatherPanel (${page.area} area). Use this page to manage ${page.nav.title.toLowerCase()}.`;
+        return `${page.nav.title} screen in AegisOne (${page.area} area). Use this page to manage ${page.nav.title.toLowerCase()}.`;
     }
 
-    return `FeatherPanel ${page.area} UI page at \`${page.route}\`.`;
+    return `AegisOne ${page.area} UI page at \`${page.route}\`.`;
 }
 
 function buildSummary(page) {
@@ -688,7 +688,7 @@ function pagesIndexMarkdown(pages) {
         })
         .join('\n\n');
 
-    return `# FeatherPanel frontend pages
+    return `# AegisOne frontend pages
 
 Every Next.js UI route with **title**, **description**, audience, permissions, and AI guidance.
 
@@ -774,21 +774,21 @@ function generateListPage(pages) {
             const widgets = page.widget_slugs.length
                 ? page.widget_slugs
                       .slice(0, 3)
-                      .map((s) => `<span class="fp-badge">${escapeHtml(s)}</span>`)
+                      .map((s) => `<span class="aegisone-badge">${escapeHtml(s)}</span>`)
                       .join(' ')
                 : '';
-            return `<li class="fp-item" data-fp-search-item data-fp-search-text="${escapeHtml(
+            return `<li class="aegisone-item" data-aegisone-search-item data-aegisone-search-text="${escapeHtml(
                 `${page.route} ${page.title} ${page.description} ${page.area} ${page.widget_slugs.join(' ')} ${page.nav?.permission || ''}`,
             )}">
   <a href="${DOCS_BASE}/pages/${page.file_slug}.html"><h2>${escapeHtml(page.title)}</h2></a>
   <p><code>${escapeHtml(page.route)}</code></p>
-  <p class="fp-muted">${escapeHtml(page.description)}</p>
-  <div class="fp-meta">
-    <span class="fp-badge">${escapeHtml(page.area)}</span>
-    ${page.nav?.permission ? `<span class="fp-badge">${escapeHtml(page.nav.permission)}</span>` : ''}
+  <p class="aegisone-muted">${escapeHtml(page.description)}</p>
+  <div class="aegisone-meta">
+    <span class="aegisone-badge">${escapeHtml(page.area)}</span>
+    ${page.nav?.permission ? `<span class="aegisone-badge">${escapeHtml(page.nav.permission)}</span>` : ''}
     ${widgets}
   </div>
-  <div class="fp-formats">
+  <div class="aegisone-formats">
     <a href="${DOCS_BASE}/pages/${page.file_slug}.md">Markdown</a>
     <a href="${DOCS_BASE}/pages/${page.file_slug}.json">JSON</a>
   </div>
@@ -807,9 +807,9 @@ function generateListPage(pages) {
             { href: `${DOCS_BASE}/widgets/`, label: 'Widgets' },
         ],
     })}
-<input class="fp-search" type="search" placeholder="Filter by title, route, description, permission…" data-fp-search />
-<p class="fp-muted fp-hidden" data-fp-search-empty>No pages match.</p>
-<ul class="fp-list">
+<input class="aegisone-search" type="search" placeholder="Filter by title, route, description, permission…" data-aegisone-search />
+<p class="aegisone-muted aegisone-hidden" data-aegisone-search-empty>No pages match.</p>
+<ul class="aegisone-list">
 ${items}
 </ul>`;
 
@@ -824,7 +824,7 @@ ${items}
 function generateDetailPage(page) {
     const features = page.features.length
         ? `<ul>${page.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('\n')}</ul>`
-        : '<p class="fp-muted">No action labels extracted.</p>';
+        : '<p class="aegisone-muted">No action labels extracted.</p>';
     const widgets = page.widget_slugs.length
         ? `<ul>${page.widget_slugs
               .map(
@@ -832,9 +832,9 @@ function generateDetailPage(page) {
                       `<li><a href="${DOCS_BASE}/widgets/${escapeHtml(s.replace(/[^a-zA-Z0-9-_]+/g, '-'))}.html"><code>${escapeHtml(s)}</code></a></li>`,
               )
               .join('\n')}</ul>`
-        : '<p class="fp-muted">None detected</p>';
+        : '<p class="aegisone-muted">None detected</p>';
 
-    const body = `<a class="fp-back" href="${DOCS_BASE}/pages/">&larr; All pages</a>
+    const body = `<a class="aegisone-back" href="${DOCS_BASE}/pages/">&larr; All pages</a>
 ${hero({
     title: escapeHtml(page.title),
     subtitle: escapeHtml(page.description),
@@ -844,31 +844,31 @@ ${hero({
         { href: `${DOCS_BASE}/pages/${page.file_slug}.json`, label: 'JSON' },
     ],
 })}
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>Identity</h2>
   <p><code>${escapeHtml(page.route)}</code></p>
-  <p class="fp-muted">Source: <code>${escapeHtml(page.source)}</code>${
+  <p class="aegisone-muted">Source: <code>${escapeHtml(page.source)}</code>${
       page.component ? ` · Component: <code>${escapeHtml(page.component)}</code>` : ''
   }</p>
-  <p class="fp-muted">Audience: ${escapeHtml(page.audience)}</p>
+  <p class="aegisone-muted">Audience: ${escapeHtml(page.audience)}</p>
 </section>
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>How to guide users</h2>
   <pre><code>${escapeHtml(page.how_to_guide_users)}</code></pre>
 </section>
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>Sections</h2>
   ${
       page.sections.length
           ? `<ul>${page.sections.map((s) => `<li>${escapeHtml(s)}</li>`).join('\n')}</ul>`
-          : '<p class="fp-muted">None extracted.</p>'
+          : '<p class="aegisone-muted">None extracted.</p>'
   }
 </section>
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>Notable UI actions</h2>
   ${features}
 </section>
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>Widget slugs</h2>
   ${widgets}
 </section>`;
@@ -897,7 +897,7 @@ const withDescriptionKey = pages.filter((p) => p.description_key).length;
 
 writeText(path.join(PAGES_DOCS_DIR, 'index.html'), generateListPage(pages));
 writeJson(path.join(PAGES_DOCS_DIR, 'index.json'), {
-    type: 'featherpanel.pages.index',
+    type: 'aegisone.pages.index',
     total: pages.length,
     areas: byArea,
     coverage: {
@@ -917,7 +917,7 @@ writeJson(path.join(PAGES_DOCS_DIR, 'index.json'), {
 });
 writeMarkdown(path.join(PAGES_DOCS_DIR, 'index.md'), pagesIndexMarkdown(pages));
 writeJson(path.join(PAGES_DOCS_DIR, 'all.json'), {
-    type: 'featherpanel.pages.all',
+    type: 'aegisone.pages.all',
     generated_at: new Date().toISOString(),
     total: pages.length,
     coverage: {
@@ -931,7 +931,7 @@ writeJson(path.join(PAGES_DOCS_DIR, 'all.json'), {
 pages.forEach((page) => {
     writeText(path.join(PAGES_DOCS_DIR, `${page.file_slug}.html`), generateDetailPage(page));
     writeJson(path.join(PAGES_DOCS_DIR, `${page.file_slug}.json`), {
-        type: 'featherpanel.pages.route',
+        type: 'aegisone.pages.route',
         ...page,
     });
     writeMarkdown(path.join(PAGES_DOCS_DIR, `${page.file_slug}.md`), pageMarkdown(page));

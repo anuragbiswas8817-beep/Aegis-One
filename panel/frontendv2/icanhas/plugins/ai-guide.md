@@ -1,4 +1,4 @@
-# AI / LLM Agent Guide: FeatherPanel Plugins
+# AI / LLM Agent Guide: AegisOne Plugins
 
 Primary contract for generating or modifying plugins. Follow every rule unless the user overrides it.
 
@@ -48,7 +48,7 @@ Produce a valid addon under `backend/storage/addons/{identifier}/` that:
 | Layout takeover | `Frontend/ui.json` (+ `overrides.json`) | [ui-packs.md](./ui-packs.md) |
 | JS host API | `Frontend/index.js` / component scripts | [power-sdk.md](./power-sdk.md) |
 | Reusable PHP mixins | top-level `mixins:` (+ core Custom class) | [mixins.md](./mixins.md) |
-| Package | `.fpa` / export | [packaging.md](./packaging.md) |
+| Package | `.aegisone` / export | [packaging.md](./packaging.md) |
 
 ## Minimal valid plugin
 
@@ -65,7 +65,7 @@ See [recipes.md](./recipes.md) Recipe 1 for full file contents.
 | Plugin | Copy these ideas |
 |--------|------------------|
 | `discordplus` | settings schema, middleware gate, widgets, admin sidebar |
-| `featherimages` | Migrations + Chat + Vite client/admin |
+| `aegisoneimages` | Migrations + Chat + Vite client/admin |
 | `minecraftutils` | `registerServerRoute`, server sidebar `group` |
 | `billinglinks` | `plugin=` dependency + Cron `TimeTask` |
 | `billingplans` | `public.json` + setting visibility |
@@ -76,7 +76,7 @@ Details: [examples.md](./examples.md).
 
 ## Visual Plugin Builder (Studio)
 
-When developer mode is on, **Admin → Dev → Plugins → Plugin Builder** can author full-power addons (Wings file/power nodes, Modrinth helpers, themes, UI packs, middleware, CLI, Power SDK guards, optional React/Vite frontends) and install/export `.fpa` packages. See [builder.md](./builder.md).
+When developer mode is on, **Admin → Dev → Plugins → Plugin Builder** can author full-power addons (Wings file/power nodes, Modrinth helpers, themes, UI packs, middleware, CLI, Power SDK guards, optional React/Vite frontends) and install/export `.aegisone` packages. See [builder.md](./builder.md).
 
 ## Scaffold templates (developer mode)
 

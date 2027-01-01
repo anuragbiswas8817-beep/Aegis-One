@@ -1,8 +1,8 @@
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { test, expect, ok } from './support/fixtures';
 import { mockBuilderStudioProjects, openBlankBuilderEditor } from './support/builder-studio';
 
 function screenshotPath(name: string): string {
-    const preferred = '/workspace/fp-plugin-isolation-shots';
+    const preferred = '/workspace/aegisone-plugin-isolation-shots';
     try {
         mkdirSync(preferred, { recursive: true });
     } catch {
@@ -28,7 +28,7 @@ function screenshotPath(name: string): string {
     if (existsSync(preferred)) {
         return path.join(preferred, name);
     }
-    const fallback = path.join(process.cwd(), 'test-results', 'fp-plugin-isolation-shots');
+    const fallback = path.join(process.cwd(), 'test-results', 'aegisone-plugin-isolation-shots');
     mkdirSync(fallback, { recursive: true });
     return path.join(fallback, name);
 }
@@ -98,7 +98,7 @@ function mockBuilderApis(api: {
     api.get(
         '/api/system/settings',
         ok({
-            settings: { app_developer_mode: 'true', app_name: 'FeatherPanel', app_url: 'https://panel.example.com' },
+            settings: { app_developer_mode: 'true', app_name: 'AegisOne', app_url: 'https://panel.example.com' },
             core: { version: '1.5.6' },
         }),
     );

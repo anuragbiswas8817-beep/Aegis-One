@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { useState, useEffect, useCallback, useRef, use } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -42,12 +42,12 @@ import {
     ArrowUp,
     ArrowDown,
 } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { PageLoading } from '@/components/featherui/PageLoading';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select-native';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -65,7 +65,7 @@ import { copyToClipboard, formatFileSize, isEnabled } from '@/lib/utils';
 import { ArticleMarkdown } from '@/components/knowledgebase/ArticleMarkdown';
 import { safeBack } from '@/lib/safe-back';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 
 interface Category {
@@ -438,7 +438,7 @@ export default function ArticleEditPage({ params }: { params: Promise<{ id: stri
                             <ChevronLeft className='mr-2 h-4 w-4' />
                             {t('common.back')}
                         </Button>
-                        <Button onClick={handleSave} loading={saveLoading} data-fp-save-shortcut>
+                        <Button onClick={handleSave} loading={saveLoading} data-aegisone-save-shortcut>
                             <Save className='mr-2 h-4 w-4' />
                             {t('admin.knowledgebase.edit.form.save')}
                         </Button>
@@ -486,7 +486,7 @@ export default function ArticleEditPage({ params }: { params: Promise<{ id: stri
                         </div>
 
                         <TabsContent value='content' className='m-0 border-none p-0 outline-none'>
-                            <div className='fp-surface space-y-4 rounded-lg border p-6'>
+                            <div className='aegisone-surface space-y-4 rounded-lg border p-6'>
                                 <div className='space-y-2'>
                                     <Label htmlFor='title'>{t('admin.knowledgebase.articles.form.title')}</Label>
                                     <Input
@@ -499,14 +499,14 @@ export default function ArticleEditPage({ params }: { params: Promise<{ id: stri
                                 </div>
 
                                 {previewMode ? (
-                                    <div className='fp-surface-inset min-h-[400px] rounded-lg border p-6'>
+                                    <div className='aegisone-surface-inset min-h-[400px] rounded-lg border p-6'>
                                         <ArticleMarkdown content={form.content} />
                                     </div>
                                 ) : (
                                     <textarea
                                         value={form.content}
                                         onChange={(e) => setForm({ ...form, content: e.target.value })}
-                                        className='fp-surface-inset focus-visible:ring-ring/40 min-h-[400px] w-full resize-y rounded-lg border p-5 font-mono text-sm leading-relaxed focus-visible:ring-2 focus-visible:outline-none'
+                                        className='aegisone-surface-inset focus-visible:ring-ring/40 min-h-[400px] w-full resize-y rounded-lg border p-5 font-mono text-sm leading-relaxed focus-visible:ring-2 focus-visible:outline-none'
                                         placeholder={t('admin.knowledgebase.articles.form.content')}
                                     />
                                 )}
@@ -514,7 +514,7 @@ export default function ArticleEditPage({ params }: { params: Promise<{ id: stri
                         </TabsContent>
 
                         <TabsContent value='attachments' className='m-0 border-none p-0 outline-none'>
-                            <div className='fp-surface space-y-6 rounded-lg border p-6'>
+                            <div className='aegisone-surface space-y-6 rounded-lg border p-6'>
                                 <div className='flex flex-wrap items-start justify-between gap-3'>
                                     <div className='min-w-0'>
                                         <h3 className='text-base font-semibold'>
@@ -615,7 +615,7 @@ export default function ArticleEditPage({ params }: { params: Promise<{ id: stri
                         </TabsContent>
 
                         <TabsContent value='tags' className='m-0 border-none p-0 outline-none'>
-                            <div className='fp-surface space-y-6 rounded-lg border p-6'>
+                            <div className='aegisone-surface space-y-6 rounded-lg border p-6'>
                                 <div className='flex flex-wrap items-start justify-between gap-3'>
                                     <div className='min-w-0'>
                                         <h3 className='text-base font-semibold'>
@@ -678,7 +678,7 @@ export default function ArticleEditPage({ params }: { params: Promise<{ id: stri
                 </div>
 
                 <div className='space-y-6'>
-                    <div className='fp-surface space-y-5 overflow-hidden rounded-lg border p-5'>
+                    <div className='aegisone-surface space-y-5 overflow-hidden rounded-lg border p-5'>
                         <h3 className='text-base font-semibold'>{t('common.details')}</h3>
 
                         <div className='space-y-2'>

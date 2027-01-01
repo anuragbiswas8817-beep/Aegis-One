@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,8 +16,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import React, { useState } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import { LayoutGrid, Trash2, RefreshCw, AlertTriangle, Info } from 'lucide-react';
 import { formatBytes } from '@/lib/format';
 import axios from 'axios';
@@ -124,7 +124,7 @@ export function DockerTab({ nodeId, loading, data, error, onRefresh }: DockerTab
             >
                 <div className='grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'>
                     {stats.map((stat, index) => (
-                        <div key={index} className='fp-surface-inset rounded-lg border p-6'>
+                        <div key={index} className='aegisone-surface-inset rounded-lg border p-6'>
                             <p className='text-muted-foreground mb-2 text-xs font-medium'>{stat.label}</p>
                             <h3 className='mb-1 text-base font-semibold'>{stat.value}</h3>
                             <p className='text-muted-foreground text-xs leading-relaxed'>{stat.description}</p>

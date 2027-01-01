@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Panel health for FeatherWings game daemons - GET /api/remote/health.
+ * Panel health for AegisOneWings game daemons - GET /api/remote/health.
  *
  * Web hosting nodes use /api/quilld-remote/health instead.
  */
@@ -50,10 +50,10 @@ class WingsHealthController
         }
 
         try {
-            $appName = App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
-            $appName = is_string($appName) && trim($appName) !== '' ? trim($appName) : 'FeatherPanel';
+            $appName = App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
+            $appName = is_string($appName) && trim($appName) !== '' ? trim($appName) : 'AegisOne';
         } catch (\Throwable) {
-            $appName = 'FeatherPanel';
+            $appName = 'AegisOne';
         }
 
         global $eventManager;

@@ -8,18 +8,32 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"os"
+	"strings"
 	"time"
 
 	"github.com/goccy/go-json"
 )
 
-// DefaultPasteAPIURL is the MythicalSystems pastes API (mclo.gs-compatible) endpoint used for diagnostics uploads.
-const DefaultPasteAPIURL = "https://pastes.mythicalsystems.org/log"
+// DefaultPasteAPIURL is the diagnostics upload endpoint (mclo.gs-compatible),
+// taken from $AEGISONE_PASTE_URL. Empty (the default) disables uploads.
+var DefaultPasteAPIURL = pasteAPIURLFromEnv()
 
 // DefaultMclogsAPIURL is kept as an alias for backwards compatibility with existing callers and CLI flags.
-const DefaultMclogsAPIURL = DefaultPasteAPIURL
+var DefaultMclogsAPIURL = DefaultPasteAPIURL
 
-const defaultPasteSource = "featherwings"
+func pasteAPIURLFromEnv() string {
+	base := strings.TrimRight(strings.TrimSpace(os.Getenv("AEGISONE_PASTE_URL")), "/")
+	if base == "" {
+		return ""
+	}
+	if strings.HasSuffix(strings.ToLower(base), "/log") {
+		return base
+	}
+	return base + "/log"
+}
+
+const defaultPasteSource = "aegisonewings"
 
 var (
 	ErrMissingUploadAPIURL = errors.New("diagnostics: upload api url is required")

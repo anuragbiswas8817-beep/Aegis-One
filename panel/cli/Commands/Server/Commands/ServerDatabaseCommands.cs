@@ -1,11 +1,11 @@
 using System.CommandLine;
 using Microsoft.Extensions.DependencyInjection;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
-using FeatherCli.Core.Models;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
+using AegisOneCli.Core.Models;
 using Spectre.Console;
 
-namespace FeatherCli.Commands.Server.Commands;
+namespace AegisOneCli.Commands.Server.Commands;
 
 public class ServerDatabaseCommands : BaseServerCommand
 {
@@ -27,7 +27,7 @@ public class ServerDatabaseCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 
@@ -82,7 +82,7 @@ public class ServerDatabaseCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 
@@ -140,7 +140,7 @@ public class ServerDatabaseCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid, int hostId, string name, string? remote) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 
@@ -182,7 +182,7 @@ public class ServerDatabaseCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid, int id, bool force) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,12 +20,12 @@ import axios from 'axios';
 import { toast } from 'sonner';
 import { Check, Disc3, Eye, EyeOff, Loader2, Pencil, Plus, RefreshCw, ScanSearch, Trash2, X } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -95,7 +95,7 @@ const EMPTY_FORM: IsoForm = {
     visible: true,
     sort_order: 0,
 };
-const selectClass = 'fp-surface-inset border-input h-10 w-full rounded-lg border px-3 text-sm';
+const selectClass = 'aegisone-surface-inset border-input h-10 w-full rounded-lg border px-3 text-sm';
 
 export default function AdminVdsIsosPage() {
     const { t } = useTranslation();
@@ -265,7 +265,7 @@ export default function AdminVdsIsosPage() {
                 }
             />
 
-            <div className='fp-surface flex flex-wrap items-center gap-2 rounded-lg border p-2'>
+            <div className='aegisone-surface flex flex-wrap items-center gap-2 rounded-lg border p-2'>
                 {(['provider', 'user'] as const).map((k) => (
                     <button
                         key={k}
@@ -300,7 +300,7 @@ export default function AdminVdsIsosPage() {
             </div>
 
             {tab === 'provider' && (
-                <div className='fp-surface space-y-3 rounded-lg border p-4'>
+                <div className='aegisone-surface space-y-3 rounded-lg border p-4'>
                     <div className='flex flex-wrap items-end gap-3'>
                         <div className='min-w-48 flex-1 space-y-1.5'>
                             <Label>{t('admin.vdsIsos.scan_node')}</Label>
@@ -399,7 +399,7 @@ export default function AdminVdsIsosPage() {
                         <div
                             key={iso.id}
                             className={cn(
-                                'fp-surface flex flex-wrap items-center gap-3 rounded-lg border px-4 py-3',
+                                'aegisone-surface flex flex-wrap items-center gap-3 rounded-lg border px-4 py-3',
                                 iso.kind === 'provider' && !iso.visible && 'opacity-60',
                             )}
                         >

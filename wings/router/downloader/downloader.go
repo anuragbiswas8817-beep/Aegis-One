@@ -19,9 +19,9 @@ import (
 	"github.com/apex/log"
 	"github.com/goccy/go-json"
 	"github.com/google/uuid"
-	"github.com/mythicalltd/featherwings/config"
-	wnet "github.com/mythicalltd/featherwings/internal/network"
-	"github.com/mythicalltd/featherwings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	wnet "github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/network"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
 )
 
 var client *http.Client
@@ -244,7 +244,7 @@ func (dl *Download) Execute() error {
 		// A "browser" UA gets the HTML file page (no Content-Length) and pull fails.
 		// Prefer a curl-compatible UA so hosts that only special-case curl/wget
 		// (e.g. Mythic /f/{id}) return the binary instead of an HTML file page.
-		req.Header.Set("User-Agent", "curl/8.5.0 FeatherWings (+https://featherpanel.com)")
+		req.Header.Set("User-Agent", "curl/8.5.0 AegisOneWings (+https://aegisone.com)")
 		res, err = client.Do(req)
 		if err != nil {
 			return errors.WithStack(fmt.Errorf("%w: %w", ErrDownloadFailed, err))

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * FeatherPanel MCP - Streamable HTTP entry (Docker Compose default).
+ * AegisOne MCP - Streamable HTTP entry (Docker Compose default).
  *
  * Auth:
  * - OAuth 2.1 (DCR + PKCE) for Claude.ai custom connectors
- * - Static API key headers: Authorization: Bearer fp_… / x-api-key / x-auth-token
+ * - Static API key headers: Authorization: Bearer aegisone_… / x-api-key / x-auth-token
  */
 
 import { randomUUID } from "node:crypto";
@@ -16,10 +16,10 @@ import {
   extractApiKeyFromHeaders,
   setSessionApiKey,
 } from "./auth.js";
-import { FeatherPanelClient } from "./client.js";
+import { AegisOneClient } from "./client.js";
 import { resolvePanelFeatures } from "./features.js";
 import { resolveAdminAccess } from "./tools/admin-common.js";
-import { createFeatherPanelMcpServer } from "./server.js";
+import { createAegisOneMcpServer } from "./server.js";
 import { mountOAuthRoutes } from "./oauth/routes.js";
 import { oauthProvider } from "./oauth/provider.js";
 import { mcpResourceUrlFromRequest } from "./oauth/public-url.js";
@@ -28,8 +28,8 @@ const MCP_HOST = process.env.MCP_HOST?.trim() || "0.0.0.0";
 const MCP_PORT = process.env.MCP_PORT
   ? Number.parseInt(process.env.MCP_PORT, 10)
   : 3001;
-const FEATHERPANEL_URL =
-  process.env.FEATHERPANEL_URL?.trim() || "http://backend:80";
+const AEGISONE_URL =
+  process.env.AEGISONE_URL?.trim() || "http://backend:80";
 
 // Local / HTTP installs need insecure issuer URLs for OAuth metadata
 if (process.env.MCP_DANGEROUSLY_ALLOW_INSECURE_ISSUER_URL === undefined) {
@@ -50,8 +50,8 @@ const healthHandler = (
 ) => {
   res.json({
     ok: true,
-    service: "featherpanel-mcp",
-    panel_url: FEATHERPANEL_URL,
+    service: "aegisone-mcp",
+    panel_url: AEGISONE_URL,
     auth: ["oauth2", "bearer_api_key"],
   });
 };
@@ -70,7 +70,7 @@ function sendUnauthorized(
   const origin = resourceUrl.replace(/\/mcp\/?$/, "");
   res.setHeader(
     "WWW-Authenticate",
-    `Bearer realm="FeatherPanel MCP", resource_metadata="${origin}/.well-known/oauth-protected-resource", scope="mcp:tools"`,
+    `Bearer realm="AegisOne MCP", resource_metadata="${origin}/.well-known/oauth-protected-resource", scope="mcp:tools"`,
   );
   res.status(401).json({
     jsonrpc: "2.0",
@@ -94,7 +94,7 @@ async function resolveApiKeyFromRequest(
     return undefined;
   }
 
-  // OAuth access tokens (atk_…) or raw fp_ keys
+  // OAuth access tokens (atk_…) or raw aegisone_ keys
   try {
     const authInfo = await oauthProvider.verifyAccessToken(fromHeaders);
     const mapped = authInfo.extra?.apiKey;
@@ -108,7 +108,7 @@ async function resolveApiKeyFromRequest(
     }
   }
 
-  if (fromHeaders.startsWith("fp_")) {
+  if (fromHeaders.startsWith("aegisone_")) {
     return fromHeaders;
   }
 
@@ -116,7 +116,7 @@ async function resolveApiKeyFromRequest(
 }
 
 async function validateApiKey(apiKey: string): Promise<void> {
-  const client = new FeatherPanelClient(apiKey);
+  const client = new AegisOneClient(apiKey);
   await client.get("/api/user/session");
 }
 
@@ -153,10 +153,10 @@ async function beginMcpSession(
     }
   };
 
-  const client = new FeatherPanelClient(apiKey);
+  const client = new AegisOneClient(apiKey);
   const features = await resolvePanelFeatures(client);
   const admin = await resolveAdminAccess(client);
-  const server = createFeatherPanelMcpServer(features, admin);
+  const server = createAegisOneMcpServer(features, admin);
   await server.connect(transport);
   await transport.handleRequest(req, res, req.body);
 }
@@ -186,7 +186,7 @@ const mcpPostHandler = async (
       if (!apiKey) {
         sendUnauthorized(
           res,
-          "Unauthorized: connect via OAuth or send Authorization: Bearer <featherpanel_api_key>",
+          "Unauthorized: connect via OAuth or send Authorization: Bearer <aegisone_api_key>",
           mcpResourceUrlFromRequest(req),
         );
         return;
@@ -277,13 +277,13 @@ app.delete("/mcp/", mcpDeleteHandler);
 
 app.listen(MCP_PORT, MCP_HOST, (error?: Error) => {
   if (error) {
-    console.error("Failed to start FeatherPanel MCP server:", error);
+    console.error("Failed to start AegisOne MCP server:", error);
     process.exit(1);
   }
   console.log(
-    `FeatherPanel MCP listening on http://${MCP_HOST}:${MCP_PORT}/mcp`,
+    `AegisOne MCP listening on http://${MCP_HOST}:${MCP_PORT}/mcp`,
   );
-  console.log(`Panel API: ${FEATHERPANEL_URL}`);
+  console.log(`Panel API: ${AEGISONE_URL}`);
   console.log("Auth: OAuth2 (DCR+PKCE) + Bearer API keys");
 });
 

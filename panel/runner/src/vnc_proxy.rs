@@ -6,7 +6,7 @@
  *   GET /vnc-proxy/{token}   (Upgrade: websocket, subprotocol: binary)
  *
  * `token` is a short-lived, single-use ticket stored in
- * `featherpanel_vnc_tickets` by the backend's vnc-ticket endpoint. On connect
+ * `aegisone_vnc_tickets` by the backend's vnc-ticket endpoint. On connect
  * we look the ticket up, delete it (single-use) and bridge the client socket
  * to the Proxmox `vncwebsocket` endpoint on the VM's node. Proxmox itself is
  * never exposed to the client.
@@ -121,9 +121,9 @@ async fn load_ticket(pool: &MySqlPool, encryption_key: &str, token: &str) -> Res
                 n.fqdn, n.port AS node_port, n.scheme, n.tls_no_verify,
                 n.addional_headers, n.additional_params,
                 n.user AS pve_user, n.token_id, n.secret
-         FROM featherpanel_vnc_tickets t
-         JOIN featherpanel_vm_instances i ON i.id = t.vm_instance_id
-         JOIN featherpanel_vm_nodes n ON n.id = i.vm_node_id
+         FROM aegisone_vnc_tickets t
+         JOIN aegisone_vm_instances i ON i.id = t.vm_instance_id
+         JOIN aegisone_vm_nodes n ON n.id = i.vm_node_id
          WHERE t.token = ? AND t.expires_at > UNIX_TIMESTAMP()
          FOR UPDATE",
     )
@@ -136,7 +136,7 @@ async fn load_ticket(pool: &MySqlPool, encryption_key: &str, token: &str) -> Res
         return Ok(None);
     };
 
-    sqlx::query("DELETE FROM featherpanel_vnc_tickets WHERE token = ?")
+    sqlx::query("DELETE FROM aegisone_vnc_tickets WHERE token = ?")
         .bind(token)
         .execute(&mut *tx)
         .await?;
@@ -256,7 +256,7 @@ async fn bridge(client: WebSocket, ticket: VncTicket) {
         .insert("Sec-WebSocket-Protocol", HeaderValue::from_static("binary"));
     request.headers_mut().insert(
         HeaderName::from_static("user-agent"),
-        HeaderValue::from_static("FeatherPanel-AsyncRunner/1.5"),
+        HeaderValue::from_static("AegisOne-AsyncRunner/1.5"),
     );
 
     // pveproxy authenticates the websocket with the node API token. The vncticket
@@ -407,7 +407,7 @@ fn to_axum(m: tungstenite::Message) -> Option<AxumMessage> {
 pub async fn cleanup_loop(pool: MySqlPool) {
     loop {
         tokio::time::sleep(Duration::from_secs(300)).await;
-        match sqlx::query("DELETE FROM featherpanel_vnc_tickets WHERE expires_at <= UNIX_TIMESTAMP()")
+        match sqlx::query("DELETE FROM aegisone_vnc_tickets WHERE expires_at <= UNIX_TIMESTAMP()")
             .execute(&pool)
             .await
         {

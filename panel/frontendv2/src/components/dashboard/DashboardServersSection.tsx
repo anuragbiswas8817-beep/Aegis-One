@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -49,7 +49,7 @@ import { formatUptime } from '@/components/dashboard/DashboardWidgets';
 import { BulkServerActions } from '@/components/servers/BulkServerActions';
 import { ResourceTrendStrip } from '@/components/dashboard/ResourceTrends';
 
-const RECENT_SERVERS_KEY = 'featherpanel_recent_servers_v1';
+const RECENT_SERVERS_KEY = 'aegisone_recent_servers_v1';
 
 /** Running first, then the ones that need a look, offline last. */
 const STATUS_RANK: Record<string, number> = {
@@ -552,11 +552,11 @@ export function DashboardServersSection({
             {scope === 'others' && others === null ? (
                 <div className='grid gap-3 sm:grid-cols-2 xl:grid-cols-3' aria-busy='true'>
                     {[0, 1, 2].map((i) => (
-                        <div key={i} className='fp-surface h-64 animate-pulse rounded-lg border' />
+                        <div key={i} className='aegisone-surface h-64 animate-pulse rounded-lg border' />
                     ))}
                 </div>
             ) : shown.length === 0 ? (
-                <div className='fp-surface rounded-lg border px-4 py-8 text-center'>
+                <div className='aegisone-surface rounded-lg border px-4 py-8 text-center'>
                     <p className='text-sm font-medium'>
                         {pool.length === 0
                             ? t('dashboard.servers_section.none_others')
@@ -591,7 +591,7 @@ export function DashboardServersSection({
                                     {g.servers.map(card)}
                                 </div>
                             ) : (
-                                <div className='fp-surface divide-border divide-y overflow-hidden rounded-lg border'>
+                                <div className='aegisone-surface divide-border divide-y overflow-hidden rounded-lg border'>
                                     {g.servers.map(row)}
                                 </div>
                             )}

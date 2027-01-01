@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,7 @@ import { PreferencesProvider } from '@/contexts/PreferencesContext';
 import { NotificationProvider } from '@/contexts/NotificationContext';
 import { PluginUiProvider } from '@/contexts/PluginUiContext';
 import AppContent from '@/components/common/AppContent';
-import { FeatherPanelHost } from '@/components/plugins/FeatherPanelHost';
+import { AegisOneHost } from '@/components/plugins/AegisOneHost';
 import { Toaster } from 'sonner';
 
 import type { Metadata, Viewport } from 'next';
@@ -161,7 +161,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <head>
                 <noscript
                     dangerouslySetInnerHTML={{
-                        __html: `<!-- FEATHERPANEL_HEADER_PLACEHOLDER_START -->\n<!-- FEATHERPANEL_HEADER_PLACEHOLDER_END -->`,
+                        __html: `<!-- AEGISONE_HEADER_PLACEHOLDER_START -->\n<!-- AEGISONE_HEADER_PLACEHOLDER_END -->`,
                     }}
                 />
                 <script
@@ -245,7 +245,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   }
 
                   // Keep SSR icon library cookie aligned so nav icons do not morph after hydrate.
-                  var savedIconLibrary = localStorage.getItem('featherpanel_icon_library');
+                  var savedIconLibrary = localStorage.getItem('aegisone_icon_library');
                   if (savedIconLibrary === 'lucide' || savedIconLibrary === 'tabler' || savedIconLibrary === 'mdi' || savedIconLibrary === 'phosphor') {
                     document.cookie = '${ICON_LIBRARY_COOKIE_NAME}=' + encodeURIComponent(savedIconLibrary) + '; path=/; max-age=' + (365*24*60*60) + '; SameSite=Lax';
                   }
@@ -262,7 +262,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 />
             </head>
             <body className='bg-background text-foreground'>
-                <div dangerouslySetInnerHTML={{ __html: '<!-- FEATHERPANEL_APP_PLACEHOLDER_START -->' }} />
+                <div dangerouslySetInnerHTML={{ __html: '<!-- AEGISONE_APP_PLACEHOLDER_START -->' }} />
                 <SettingsProvider initialSettings={boot.settings} initialCore={boot.core}>
                     <ThemeProvider>
                         <PluginUiProvider>
@@ -274,7 +274,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                                     <PreferencesProvider>
                                         <SidebarPrefsBootstrap iconLibrary={boot.iconLibrary}>
                                             <NotificationProvider>
-                                                <FeatherPanelHost>
+                                                <AegisOneHost>
                                                     <PluginAssets />
                                                     <ChunkLoadErrorHandler />
                                                     <SystemHealthCheck />
@@ -287,9 +287,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                                                         position='top-right'
                                                         offset={{ top: '4.75rem', right: '1.5rem' }}
                                                         mobileOffset={{ top: '4.25rem' }}
-                                                        toastOptions={{ classNames: { toast: 'fp-toast' } }}
+                                                        toastOptions={{ classNames: { toast: 'aegisone-toast' } }}
                                                     />
-                                                </FeatherPanelHost>
+                                                </AegisOneHost>
                                             </NotificationProvider>
                                         </SidebarPrefsBootstrap>
                                     </PreferencesProvider>
@@ -298,10 +298,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                         </PluginUiProvider>
                     </ThemeProvider>
                 </SettingsProvider>
-                <div dangerouslySetInnerHTML={{ __html: '<!-- FEATHERPANEL_APP_PLACEHOLDER_END -->' }} />
+                <div dangerouslySetInnerHTML={{ __html: '<!-- AEGISONE_APP_PLACEHOLDER_END -->' }} />
                 <div
                     dangerouslySetInnerHTML={{
-                        __html: '<!-- FEATHERPANEL_FOOTER_PLACEHOLDER_START -->\n<!-- FEATHERPANEL_FOOTER_PLACEHOLDER_END -->',
+                        __html: '<!-- AEGISONE_FOOTER_PLACEHOLDER_START -->\n<!-- AEGISONE_FOOTER_PLACEHOLDER_END -->',
                     }}
                 />
             </body>

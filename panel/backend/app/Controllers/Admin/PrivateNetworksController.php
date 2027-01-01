@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -29,15 +29,15 @@ use App\Helpers\AppUrlHelper;
 use OpenApi\Attributes as OA;
 use App\Chat\PrivateNetworkProxy;
 use App\Helpers\DaemonFeatureProbe;
-use App\Services\FeatherProxy\Ipam;
+use App\Services\AegisOneProxy\Ipam;
 use App\CloudFlare\CloudFlareRealIP;
 use App\Services\NodeVisibilityService;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Services\FeatherProxy\FeatherProxyService;
+use App\Services\AegisOneProxy\AegisOneProxyService;
 
 /**
- * Private networks (FeatherProxy) in the admin area: the networks, their members, the nodes of
+ * Private networks (AegisOneProxy) in the admin area: the networks, their members, the nodes of
  * the mesh, the L4 proxies and pushing the topology to the nodes.
  */
 class PrivateNetworksController
@@ -53,7 +53,7 @@ class PrivateNetworksController
 
         return ApiResponse::success([
             'networks' => $result['items'],
-            'revision' => FeatherProxyService::revision(),
+            'revision' => AegisOneProxyService::revision(),
             'pagination' => [
                 'current_page' => $page,
                 'per_page' => $limit,
@@ -112,8 +112,8 @@ class PrivateNetworksController
             return ApiResponse::error('Failed to create private network', 'PRIVATE_NETWORK_CREATE_FAILED', 500);
         }
         $network = PrivateNetwork::getById($id) ?? [];
-        $joined = $network !== [] && $network['spell_configuration_ids'] !== [] ? FeatherProxyService::syncAutomaticNetwork($network) : 0;
-        $push = $joined > 0 ? FeatherProxyService::pushQuietly() : [];
+        $joined = $network !== [] && $network['spell_configuration_ids'] !== [] ? AegisOneProxyService::syncAutomaticNetwork($network) : 0;
+        $push = $joined > 0 ? AegisOneProxyService::pushQuietly() : [];
         self::log($request, 'create_private_network', 'Created private network: ' . $fields['name'] . ' (' . $fields['subnet'] . ')');
 
         return ApiResponse::success([
@@ -166,9 +166,9 @@ class PrivateNetworksController
         }
         $joined = 0;
         if (array_key_exists('spell_configuration_ids', $fields) || array_key_exists('auto_alias', $fields)) {
-            $joined = FeatherProxyService::syncAutomaticNetwork($updated);
+            $joined = AegisOneProxyService::syncAutomaticNetwork($updated);
         }
-        $push = FeatherProxyService::pushQuietly();
+        $push = AegisOneProxyService::pushQuietly();
         self::log($request, 'update_private_network', 'Updated private network: ' . $updated['name']);
 
         return ApiResponse::success([
@@ -188,7 +188,7 @@ class PrivateNetworksController
         if (!PrivateNetwork::delete($id)) {
             return ApiResponse::error('Failed to delete private network', 'PRIVATE_NETWORK_DELETE_FAILED', 500);
         }
-        $push = FeatherProxyService::pushQuietly();
+        $push = AegisOneProxyService::pushQuietly();
         self::log($request, 'delete_private_network', 'Deleted private network: ' . $network['name']);
 
         return ApiResponse::success(['push' => array_values($push)], 'Private network deleted successfully', 200);
@@ -219,7 +219,7 @@ class PrivateNetworksController
         if ($membership === null) {
             return ApiResponse::error($err ?? 'Failed to attach server', 'PRIVATE_NETWORK_ATTACH_FAILED', 400);
         }
-        $push = FeatherProxyService::pushQuietly();
+        $push = AegisOneProxyService::pushQuietly();
         self::log($request, 'attach_private_network', 'Attached server ' . $server['name'] . ' to private network ' . $network['name']);
 
         return ApiResponse::success([
@@ -240,7 +240,7 @@ class PrivateNetworksController
             return ApiResponse::error('Server is not in this network', 'NOT_A_MEMBER', 404);
         }
         PrivateNetwork::detach($id, $serverId);
-        $push = FeatherProxyService::pushQuietly();
+        $push = AegisOneProxyService::pushQuietly();
         self::log($request, 'detach_private_network', 'Detached server ' . $serverId . ' from private network ' . $network['name']);
 
         return ApiResponse::success([
@@ -249,7 +249,7 @@ class PrivateNetworksController
         ], 'Server detached successfully', 200);
     }
 
-    #[OA\Get(path: '/api/admin/featherproxy/nodes', summary: 'Nodes of the FeatherProxy mesh', tags: ['Admin - Private Networks'], responses: [new OA\Response(response: 200, description: 'Nodes')])]
+    #[OA\Get(path: '/api/admin/aegisoneproxy/nodes', summary: 'Nodes of the AegisOneProxy mesh', tags: ['Admin - Private Networks'], responses: [new OA\Response(response: 200, description: 'Nodes')])]
     public function nodes(Request $request): Response
     {
         $actor = $request->attributes->get('user');
@@ -274,10 +274,10 @@ class PrivateNetworksController
             ];
         }
 
-        return ApiResponse::success(['nodes' => $nodes, 'revision' => FeatherProxyService::revision(), 'mesh_subnet' => Ipam::MESH_SUBNET], 'Nodes fetched successfully', 200);
+        return ApiResponse::success(['nodes' => $nodes, 'revision' => AegisOneProxyService::revision(), 'mesh_subnet' => Ipam::MESH_SUBNET], 'Nodes fetched successfully', 200);
     }
 
-    #[OA\Patch(path: '/api/admin/featherproxy/nodes/{id}', summary: 'Change the FeatherProxy settings of a node', tags: ['Admin - Private Networks'], parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))], responses: [new OA\Response(response: 200, description: 'Updated')])]
+    #[OA\Patch(path: '/api/admin/aegisoneproxy/nodes/{id}', summary: 'Change the AegisOneProxy settings of a node', tags: ['Admin - Private Networks'], parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))], responses: [new OA\Response(response: 200, description: 'Updated')])]
     public function updateNode(Request $request, int $id): Response
     {
         $node = Node::getNodeById($id);
@@ -329,10 +329,10 @@ class PrivateNetworksController
         $refresh = null;
         $key = NodeMeshKey::getByNodeId($id);
         if ($key !== null && $key['enabled'] && $key['public_key'] === null) {
-            $refresh = FeatherProxyService::refreshNode($node);
+            $refresh = AegisOneProxyService::refreshNode($node);
         }
-        $push = FeatherProxyService::pushQuietly();
-        self::log($request, 'update_featherproxy_node', 'Updated FeatherProxy settings of node ' . $node['name']);
+        $push = AegisOneProxyService::pushQuietly();
+        self::log($request, 'update_aegisoneproxy_node', 'Updated AegisOneProxy settings of node ' . $node['name']);
 
         return ApiResponse::success([
             'mesh' => NodeMeshKey::getByNodeId($id),
@@ -341,18 +341,18 @@ class PrivateNetworksController
         ], 'Node settings saved', 200);
     }
 
-    #[OA\Post(path: '/api/admin/featherproxy/nodes/{id}/refresh', summary: 'Read the key and version of a node\'s agent', tags: ['Admin - Private Networks'], parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))], responses: [new OA\Response(response: 200, description: 'Refreshed')])]
+    #[OA\Post(path: '/api/admin/aegisoneproxy/nodes/{id}/refresh', summary: 'Read the key and version of a node\'s agent', tags: ['Admin - Private Networks'], parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))], responses: [new OA\Response(response: 200, description: 'Refreshed')])]
     public function refreshNode(Request $request, int $id): Response
     {
         $node = Node::getNodeById($id);
         if (!$node || !NodeVisibilityService::canViewNode($request->attributes->get('user'), 'wings', $id)) {
             return ApiResponse::error('Node not found', 'NODE_NOT_FOUND', 404);
         }
-        $result = FeatherProxyService::refreshNode($node);
+        $result = AegisOneProxyService::refreshNode($node);
         if (!$result['ok']) {
-            return ApiResponse::error('Could not reach the FeatherProxy agent: ' . ($result['error'] ?? 'unknown error'), 'FEATHERPROXY_UNREACHABLE', 502);
+            return ApiResponse::error('Could not reach the AegisOneProxy agent: ' . ($result['error'] ?? 'unknown error'), 'AEGISONEPROXY_UNREACHABLE', 502);
         }
-        $push = $result['key_changed'] ? FeatherProxyService::pushQuietly() : [];
+        $push = $result['key_changed'] ? AegisOneProxyService::pushQuietly() : [];
 
         return ApiResponse::success([
             'mesh' => NodeMeshKey::getByNodeId($id),
@@ -361,7 +361,7 @@ class PrivateNetworksController
         ], 'Node refreshed', 200);
     }
 
-    #[OA\Get(path: '/api/admin/featherproxy/nodes/{id}/config', summary: 'Agent configuration for a node', tags: ['Admin - Private Networks'], parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))], responses: [new OA\Response(response: 200, description: 'Configuration')])]
+    #[OA\Get(path: '/api/admin/aegisoneproxy/nodes/{id}/config', summary: 'Agent configuration for a node', tags: ['Admin - Private Networks'], parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))], responses: [new OA\Response(response: 200, description: 'Configuration')])]
     public function nodeConfig(Request $request, int $id): Response
     {
         $node = Node::getNodeById($id);
@@ -370,28 +370,28 @@ class PrivateNetworksController
         }
 
         return ApiResponse::success([
-            'config_yaml' => FeatherProxyService::agentConfig($node, AppUrlHelper::wingsRemoteUrl()),
-            'path' => '/etc/featherproxy/config.yml',
-            'wings_snippet' => "featherproxy:\n  enabled: true\n  url: http://127.0.0.1:8443\n  config_file: /etc/featherproxy/config.yml\n",
+            'config_yaml' => AegisOneProxyService::agentConfig($node, AppUrlHelper::wingsRemoteUrl()),
+            'path' => '/etc/aegisoneproxy/config.yml',
+            'wings_snippet' => "aegisoneproxy:\n  enabled: true\n  url: http://127.0.0.1:8443\n  config_file: /etc/aegisoneproxy/config.yml\n",
         ], 'Configuration generated', 200);
     }
 
-    #[OA\Post(path: '/api/admin/featherproxy/push', summary: 'Push the topology to every node', tags: ['Admin - Private Networks'], responses: [new OA\Response(response: 200, description: 'Pushed')])]
+    #[OA\Post(path: '/api/admin/aegisoneproxy/push', summary: 'Push the topology to every node', tags: ['Admin - Private Networks'], responses: [new OA\Response(response: 200, description: 'Pushed')])]
     public function push(Request $request): Response
     {
-        $results = FeatherProxyService::push();
-        self::log($request, 'push_featherproxy', 'Pushed FeatherProxy topology to ' . count($results) . ' node(s)');
+        $results = AegisOneProxyService::push();
+        self::log($request, 'push_aegisoneproxy', 'Pushed AegisOneProxy topology to ' . count($results) . ' node(s)');
 
-        return ApiResponse::success(['revision' => FeatherProxyService::revision(), 'push' => array_values($results)], 'Topology pushed', 200);
+        return ApiResponse::success(['revision' => AegisOneProxyService::revision(), 'push' => array_values($results)], 'Topology pushed', 200);
     }
 
-    #[OA\Get(path: '/api/admin/featherproxy/topology', summary: 'The topology document as nodes get it', tags: ['Admin - Private Networks'], responses: [new OA\Response(response: 200, description: 'Topology')])]
+    #[OA\Get(path: '/api/admin/aegisoneproxy/topology', summary: 'The topology document as nodes get it', tags: ['Admin - Private Networks'], responses: [new OA\Response(response: 200, description: 'Topology')])]
     public function topology(Request $request): Response
     {
-        return ApiResponse::success(['topology' => FeatherProxyService::topology()], 'Topology built', 200);
+        return ApiResponse::success(['topology' => AegisOneProxyService::topology()], 'Topology built', 200);
     }
 
-    #[OA\Get(path: '/api/admin/featherproxy/proxies', summary: 'List L4 proxies', tags: ['Admin - Private Networks'], responses: [new OA\Response(response: 200, description: 'Proxies')])]
+    #[OA\Get(path: '/api/admin/aegisoneproxy/proxies', summary: 'List L4 proxies', tags: ['Admin - Private Networks'], responses: [new OA\Response(response: 200, description: 'Proxies')])]
     public function proxies(Request $request): Response
     {
         $actor = $request->attributes->get('user');
@@ -402,7 +402,7 @@ class PrivateNetworksController
         ))], 'Proxies fetched successfully', 200);
     }
 
-    #[OA\Put(path: '/api/admin/featherproxy/proxies', summary: 'Create an L4 proxy', tags: ['Admin - Private Networks'], responses: [new OA\Response(response: 201, description: 'Created')])]
+    #[OA\Put(path: '/api/admin/aegisoneproxy/proxies', summary: 'Create an L4 proxy', tags: ['Admin - Private Networks'], responses: [new OA\Response(response: 201, description: 'Created')])]
     public function createProxy(Request $request): Response
     {
         $data = json_decode($request->getContent(), true);
@@ -427,13 +427,13 @@ class PrivateNetworksController
         if (!$id) {
             return ApiResponse::error('Failed to create proxy', 'PROXY_CREATE_FAILED', 500);
         }
-        $push = FeatherProxyService::pushQuietly();
-        self::log($request, 'create_featherproxy_proxy', 'Created L4 proxy on port ' . $fields['listen_port']);
+        $push = AegisOneProxyService::pushQuietly();
+        self::log($request, 'create_aegisoneproxy_proxy', 'Created L4 proxy on port ' . $fields['listen_port']);
 
         return ApiResponse::success(['proxy' => PrivateNetworkProxy::getById($id), 'push' => array_values($push)], 'Proxy created', 201);
     }
 
-    #[OA\Delete(path: '/api/admin/featherproxy/proxies/{id}', summary: 'Delete an L4 proxy', tags: ['Admin - Private Networks'], parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))], responses: [new OA\Response(response: 200, description: 'Deleted')])]
+    #[OA\Delete(path: '/api/admin/aegisoneproxy/proxies/{id}', summary: 'Delete an L4 proxy', tags: ['Admin - Private Networks'], parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))], responses: [new OA\Response(response: 200, description: 'Deleted')])]
     public function deleteProxy(Request $request, int $id): Response
     {
         $proxy = PrivateNetworkProxy::getById($id);
@@ -441,8 +441,8 @@ class PrivateNetworksController
             return ApiResponse::error('Proxy not found', 'PROXY_NOT_FOUND', 404);
         }
         PrivateNetworkProxy::delete($id);
-        $push = FeatherProxyService::pushQuietly();
-        self::log($request, 'delete_featherproxy_proxy', 'Deleted L4 proxy on port ' . $proxy['listen_port']);
+        $push = AegisOneProxyService::pushQuietly();
+        self::log($request, 'delete_aegisoneproxy_proxy', 'Deleted L4 proxy on port ' . $proxy['listen_port']);
 
         return ApiResponse::success(['push' => array_values($push)], 'Proxy deleted', 200);
     }

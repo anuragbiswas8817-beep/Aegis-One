@@ -1,4 +1,4 @@
-ALTER TABLE `featherpanel_web_nodes`
+ALTER TABLE `aegisone_web_nodes`
 	ADD COLUMN `remoteTimeout` INT(10) UNSIGNED NOT NULL DEFAULT 30 AFTER `quilldConfigOverrides`,
 	ADD COLUMN `remoteRetryLimit` INT(10) UNSIGNED NOT NULL DEFAULT 10 AFTER `remoteTimeout`,
 	ADD COLUMN `remoteCustomHeaders` TEXT NULL DEFAULT NULL AFTER `remoteRetryLimit`,

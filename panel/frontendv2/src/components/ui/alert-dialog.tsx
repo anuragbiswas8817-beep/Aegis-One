@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ import {
     TransitionChild,
 } from '@headlessui/react';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 
 const AlertDialogContext = React.createContext<{ close: () => void } | null>(null);
 
@@ -53,7 +53,7 @@ export function AlertDialog({ open, onOpenChange, children }: AlertDialogProps) 
                         leaveFrom='opacity-100'
                         leaveTo='opacity-0'
                     >
-                        <div className='fp-scrim fixed inset-0' aria-hidden='true' />
+                        <div className='aegisone-scrim fixed inset-0' aria-hidden='true' />
                     </TransitionChild>
 
                     <div className='fixed inset-0 overflow-y-auto'>
@@ -83,7 +83,7 @@ export const AlertDialogContent = React.forwardRef<HTMLDivElement, { className?:
             <DialogPanel
                 ref={ref}
                 className={cn(
-                    'fp-surface w-full transform overflow-hidden rounded-lg border p-6 text-left align-middle shadow-xl transition-all',
+                    'aegisone-surface w-full transform overflow-hidden rounded-lg border p-6 text-left align-middle shadow-xl transition-all',
                     !className?.includes('max-w-') && 'max-w-md',
                     className,
                 )}

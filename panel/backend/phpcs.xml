@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
-<ruleset name="FeatherPanel">
+<ruleset name="AegisOne">
 
-	<description>PHP CodeSniffer configuration for FeatherPanel</description>
+	<description>PHP CodeSniffer configuration for AegisOne</description>
 
 	<!-- Include PSR12 standard -->
 	<rule ref="PSR12" />

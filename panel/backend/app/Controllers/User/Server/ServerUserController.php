@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -58,7 +58,7 @@ use Symfony\Component\HttpFoundation\Request;
 use App\Plugins\Events\Events\ServerUserEvent;
 use Symfony\Component\HttpFoundation\Response;
 use App\Helpers\ServerSubdomainRequirementHelper;
-use App\Services\FeatherNest\FeatherNestInstances;
+use App\Services\AegisOneNest\AegisOneNestInstances;
 use App\Services\Subdomain\SubdomainCleanupService;
 
 #[OA\Schema(
@@ -2665,13 +2665,13 @@ class ServerUserController
             if ($owner) {
                 ServerDeleted::send([
                     'email' => $owner['email'],
-                    'subject' => 'Server deleted on ' . $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems'),
+                    'subject' => 'Server deleted on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
                     'first_name' => $owner['first_name'],
                     'last_name' => $owner['last_name'],
                     'username' => $owner['username'],
-                    'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+                    'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
                     'uuid' => $owner['uuid'],
                     'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
                     'server_name' => $server['name'],
@@ -2989,10 +2989,10 @@ class ServerUserController
 
             App::getInstance(true)->getLogger()->info('Cleaning up ' . count($databases) . ' databases for server ID: ' . $serverId);
 
-            // FeatherNest instances are removed on their node (with a sweep per node).
+            // AegisOneNest instances are removed on their node (with a sweep per node).
             $server = Server::getServerById($serverId);
             if ($server) {
-                FeatherNestInstances::cleanupServer($server);
+                AegisOneNestInstances::cleanupServer($server);
             }
 
             foreach ($databases as $database) {
@@ -3005,7 +3005,7 @@ class ServerUserController
                     }
 
                     // Delete database and user from the database host
-                    if (!FeatherNestInstances::isNestRow($database)) {
+                    if (!AegisOneNestInstances::isNestRow($database)) {
                         $this->deleteDatabaseFromHost($databaseHost, $database['database'], $database['username']);
                     }
 

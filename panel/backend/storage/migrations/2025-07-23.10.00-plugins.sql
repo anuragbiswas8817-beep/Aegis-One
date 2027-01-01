@@ -1,4 +1,4 @@
-CREATE TABLE `featherpanel_addons` (
+CREATE TABLE `aegisone_addons` (
   `id` int(11) NOT NULL,
   `name` text NOT NULL,
   `enabled` enum('false','true') NOT NULL DEFAULT 'false',
@@ -7,7 +7,7 @@ CREATE TABLE `featherpanel_addons` (
   `date` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-CREATE TABLE `featherpanel_addons_settings` (
+CREATE TABLE `aegisone_addons_settings` (
   `id` int(11) NOT NULL,
   `identifier` text NOT NULL,
   `key` text NOT NULL,
@@ -17,15 +17,15 @@ CREATE TABLE `featherpanel_addons_settings` (
   `date` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-ALTER TABLE `featherpanel_addons`
+ALTER TABLE `aegisone_addons`
   ADD PRIMARY KEY (`id`);
 
-ALTER TABLE `featherpanel_addons_settings`
+ALTER TABLE `aegisone_addons_settings`
   ADD PRIMARY KEY (`id`);
 
-ALTER TABLE `featherpanel_addons`
+ALTER TABLE `aegisone_addons`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
-ALTER TABLE `featherpanel_addons_settings`
+ALTER TABLE `aegisone_addons_settings`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 COMMIT;

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -53,7 +53,7 @@ export function ServerPowerMenu({ uuidShort, serverName, disabled = false }: Ser
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
-            const saved = localStorage.getItem('featherpanel_skip_kill_confirm');
+            const saved = localStorage.getItem('aegisone_skip_kill_confirm');
             setSkipKillConfirm(saved === 'true');
         }
     }, []);
@@ -85,7 +85,7 @@ export function ServerPowerMenu({ uuidShort, serverName, disabled = false }: Ser
 
     const handleKillConfirm = async () => {
         if (dontAskAgain && typeof window !== 'undefined') {
-            localStorage.setItem('featherpanel_skip_kill_confirm', 'true');
+            localStorage.setItem('aegisone_skip_kill_confirm', 'true');
             setSkipKillConfirm(true);
         }
 

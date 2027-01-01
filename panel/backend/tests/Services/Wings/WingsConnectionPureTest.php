@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -38,18 +38,18 @@ class WingsConnectionPureTest extends TestCase
 
     public function testBehindProxyOmitsPortFromBaseUrl(): void
     {
-        $conn = new WingsConnection('panel.example.com', 443, 'https', 'tok', 5, true, 'featherwings');
+        $conn = new WingsConnection('panel.example.com', 443, 'https', 'tok', 5, true, 'aegisonewings');
 
         $this->assertSame('https://panel.example.com', $conn->getBaseUrl());
         $this->assertFalse($conn->isWingsRs());
-        $this->assertSame('featherwings', $conn->getDaemonType());
+        $this->assertSame('aegisonewings', $conn->getDaemonType());
     }
 
-    public function testInvalidDaemonTypeNormalizesToFeatherWings(): void
+    public function testInvalidDaemonTypeNormalizesToAegisOneWings(): void
     {
         $conn = new WingsConnection('127.0.0.1', 8080, 'http', '', 5, false, 'unknown-daemon');
 
-        $this->assertSame('featherwings', $conn->getDaemonType());
+        $this->assertSame('aegisonewings', $conn->getDaemonType());
         $this->assertFalse($conn->isWingsRs());
         $this->assertSame('http://127.0.0.1:8080', $conn->getBaseUrl());
     }

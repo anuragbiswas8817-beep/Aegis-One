@@ -11,8 +11,8 @@ import (
 	"github.com/goccy/go-json"
 	"github.com/google/uuid"
 
-	"github.com/mythicalltd/featherwings/internal/tempfiles"
-	"github.com/mythicalltd/featherwings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/tempfiles"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
 )
 
 var instance = &tracker{

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -26,13 +26,13 @@ import {
 import type { DockDisplay, DockSize, SidebarGlow, SidebarPosition, SidebarStyle } from '@/hooks/useSidebarPreferences';
 
 export function getChromeGlowClass(glow: SidebarGlow): string {
-    if (glow === 'accent') return 'fp-chrome-glow';
-    if (glow === 'subtle') return 'fp-chrome-glow-subtle';
+    if (glow === 'accent') return 'aegisone-chrome-glow';
+    if (glow === 'subtle') return 'aegisone-chrome-glow-subtle';
     return '';
 }
 
 export function getSidebarSurfaceClass(sidebarStyle: SidebarStyle, sidebarGlow: SidebarGlow): string {
-    const base = sidebarStyle === 'solid' ? 'border-border/50 bg-card' : 'fp-chrome-surface';
+    const base = sidebarStyle === 'solid' ? 'border-border/50 bg-card' : 'aegisone-chrome-surface';
 
     const glowClass = getChromeGlowClass(sidebarGlow);
     if (glowClass) {
@@ -76,16 +76,16 @@ export function getShellContentInset(options: {
 
 export function getDesktopSidebarShellClass(sidebarPosition: SidebarPosition, chromeLayout: ChromeLayout): string {
     if (sidebarPosition === 'bottom') {
-        return 'fp-desktop-sidebar pointer-events-none hidden lg:fixed lg:inset-x-0 lg:bottom-0 lg:z-40 lg:flex lg:justify-center lg:p-3 lg:pt-0';
+        return 'aegisone-desktop-sidebar pointer-events-none hidden lg:fixed lg:inset-x-0 lg:bottom-0 lg:z-40 lg:flex lg:justify-center lg:p-3 lg:pt-0';
     }
     if (sidebarPosition === 'right') {
         return cn(
-            'fp-desktop-sidebar pointer-events-none hidden lg:fixed lg:inset-y-0 lg:right-0 lg:left-auto lg:z-40 lg:flex',
+            'aegisone-desktop-sidebar pointer-events-none hidden lg:fixed lg:inset-y-0 lg:right-0 lg:left-auto lg:z-40 lg:flex',
             chromeLayout === 'modern' ? 'lg:p-3' : 'lg:h-svh lg:max-h-svh',
         );
     }
     return cn(
-        'fp-desktop-sidebar pointer-events-none hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex',
+        'aegisone-desktop-sidebar pointer-events-none hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex',
         chromeLayout === 'modern' ? 'lg:p-3' : 'lg:h-svh lg:max-h-svh',
     );
 }

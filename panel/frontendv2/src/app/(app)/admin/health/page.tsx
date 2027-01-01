@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -34,10 +34,10 @@ import {
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { formatFileSize, cn } from '@/lib/utils';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { PageLoading } from '@/components/featherui/PageLoading';
-import { Button } from '@/components/featherui/Button';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
+import { Button } from '@/components/aegisoneui/Button';
 
 type Status = 'ok' | 'warn' | 'down';
 
@@ -123,7 +123,7 @@ export default function AdminHealthPage() {
         const check = data?.checks[key];
         const Icon = icon;
         return (
-            <section key={key} className='fp-surface rounded-lg border p-5'>
+            <section key={key} className='aegisone-surface rounded-lg border p-5'>
                 <div className='mb-3 flex items-center justify-between gap-3'>
                     <div className='flex items-center gap-2'>
                         <Icon className='text-primary h-4 w-4' />
@@ -276,7 +276,7 @@ export default function AdminHealthPage() {
                             </div>
                         );
                     })}
-                    <section className='fp-surface rounded-lg border p-5'>
+                    <section className='aegisone-surface rounded-lg border p-5'>
                         <div className='mb-3 flex items-center gap-2'>
                             <Info className='text-primary h-4 w-4' />
                             <h2 className='font-semibold'>{t('adminHealth.versions')}</h2>

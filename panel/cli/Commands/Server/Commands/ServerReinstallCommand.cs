@@ -1,12 +1,12 @@
 using System.CommandLine;
 using Microsoft.Extensions.DependencyInjection;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
-using FeatherCli.Core.Models;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
+using AegisOneCli.Core.Models;
 using Spectre.Console;
-using ServerModel = FeatherCli.Core.Models.Server;
+using ServerModel = AegisOneCli.Core.Models.Server;
 
-namespace FeatherCli.Commands.Server.Commands;
+namespace AegisOneCli.Commands.Server.Commands;
 
 public class ServerReinstallCommand : BaseServerCommand
 {
@@ -20,7 +20,7 @@ public class ServerReinstallCommand : BaseServerCommand
         
         reinstallCommand.SetHandler(async (string? uuid, bool force) =>
         {
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
 
             if (!await ValidateConfigurationAsync(configManager, apiClient))

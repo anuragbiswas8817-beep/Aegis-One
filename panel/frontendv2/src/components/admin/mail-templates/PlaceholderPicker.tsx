@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -69,7 +69,7 @@ export function PlaceholderPicker({ placeholders, unknown = [], components = [],
                 <p className='text-muted-foreground text-xs'>{t('admin.mail_templates.placeholders.help')}</p>
             </div>
             {unknown.length > 0 && (
-                <div className='text-foreground fp-surface-inset rounded-lg border px-3 py-2 text-xs'>
+                <div className='text-foreground aegisone-surface-inset rounded-lg border px-3 py-2 text-xs'>
                     {t('admin.mail_templates.placeholders.unknown', {
                         list: unknown.map((key) => `{${key}}`).join(', '),
                     })}

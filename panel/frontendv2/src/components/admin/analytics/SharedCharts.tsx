@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -65,7 +65,7 @@ export function SimplePieChart({ title, description, data, maxSlices = 6 }: Simp
     const total = slices.reduce((sum, d) => sum + d.value, 0);
 
     return (
-        <Card className='fp-surface col-span-1 flex min-w-0 flex-col border'>
+        <Card className='aegisone-surface col-span-1 flex min-w-0 flex-col border'>
             <CardHeader>
                 <CardTitle>{title}</CardTitle>
                 <CardDescription>{description}</CardDescription>
@@ -154,7 +154,7 @@ export function NodeResourceChart({ title, description, data, limit = 12 }: Node
         .slice(0, limit);
     const axisTick = { fontSize: 11, fill: 'hsl(var(--muted-foreground))' } as const;
     return (
-        <Card className='fp-surface col-span-1 min-w-0 border'>
+        <Card className='aegisone-surface col-span-1 min-w-0 border'>
             <CardHeader>
                 <CardTitle>{title}</CardTitle>
                 <CardDescription>{description}</CardDescription>
@@ -220,7 +220,7 @@ const barAxisTick = { fontSize: 11, fill: 'hsl(var(--muted-foreground))' } as co
 
 export function SimpleBarChart({ title, description, data, color = '#3b82f6', className }: SimpleBarChartProps) {
     return (
-        <Card className={cn('fp-surface col-span-1 min-w-0 border', className)}>
+        <Card className={cn('aegisone-surface col-span-1 min-w-0 border', className)}>
             <CardHeader>
                 <CardTitle>{title}</CardTitle>
                 <CardDescription>{description}</CardDescription>
@@ -264,7 +264,7 @@ interface RankedListProps {
 export function RankedList({ title, description, items, empty, className, format }: RankedListProps) {
     const max = Math.max(1, ...items.map((i) => i.value));
     return (
-        <Card className={cn('fp-surface col-span-1 min-w-0 border', className)}>
+        <Card className={cn('aegisone-surface col-span-1 min-w-0 border', className)}>
             <CardHeader>
                 <CardTitle>{title}</CardTitle>
                 {description ? <CardDescription>{description}</CardDescription> : null}

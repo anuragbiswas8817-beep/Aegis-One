@@ -8,7 +8,7 @@ import (
 
 	"github.com/gbrlsnchs/jwt/v3"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 // A token that is not valid yet is refused.

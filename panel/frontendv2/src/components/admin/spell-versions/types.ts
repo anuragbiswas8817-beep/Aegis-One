@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 export interface SpellVersionStatus {
     spell_id: number;
-    source: 'feathercloud' | 'url' | null;
+    source: 'aegisonecloud' | 'url' | null;
     source_identifier: string | null;
     current_version: string | null;
     latest_version: string | null;

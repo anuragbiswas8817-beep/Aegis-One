@@ -2,18 +2,18 @@ using System.CommandLine;
 using System.CommandLine.Invocation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using FeatherCli.Core.Commands;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
-using FeatherCli.Commands.Migrate.Models;
-using FeatherCli.Commands.Migrate.Services;
-using FeatherCli.Commands.Migrate.Validators;
-using FeatherCli.Commands.Migrate.Display;
-using FeatherCli.Commands.Migrate.Utils;
+using AegisOneCli.Core.Commands;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
+using AegisOneCli.Commands.Migrate.Models;
+using AegisOneCli.Commands.Migrate.Services;
+using AegisOneCli.Commands.Migrate.Validators;
+using AegisOneCli.Commands.Migrate.Display;
+using AegisOneCli.Commands.Migrate.Utils;
 using Spectre.Console;
 using System.Text.Json;
 
-namespace FeatherCli.Commands.Migrate;
+namespace AegisOneCli.Commands.Migrate;
 
 public class MigrateCommandModule : ICommandModule
 {
@@ -26,7 +26,7 @@ public class MigrateCommandModule : ICommandModule
     private bool _ownsStagingDatabase;
 
     public string Name => "migrate";
-    public string Description => "Migrate from Pterodactyl to FeatherPanel";
+    public string Description => "Migrate from Pterodactyl to AegisOne";
 
     public Command CreateCommand(IServiceProvider serviceProvider)
     {
@@ -118,7 +118,7 @@ public class MigrateCommandModule : ICommandModule
             var progressLogger = serviceProvider.GetService<ILogger<MigrationProgressService>>();
             var dumpLogger = serviceProvider.GetService<ILogger<SqlDumpImportService>>();
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
 
             await RunMigrationWizardAsync(
                 logger,
@@ -156,7 +156,7 @@ public class MigrateCommandModule : ICommandModule
         {
             var dbLogger = serviceProvider.GetService<ILogger<PterodactylDatabaseService>>();
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
             await RunReadinessCheckAsync(dbLogger, configManager, apiClient, pterodactylDir);
         }, checkPterodactylDirOption);
         
@@ -172,7 +172,7 @@ public class MigrateCommandModule : ICommandModule
         ILogger<MigrationProgressService>? progressLogger = null,
         ILogger<SqlDumpImportService>? dumpLogger = null,
         ConfigManager? configManager = null,
-        FeatherPanelApiClient? apiClient = null,
+        AegisOneApiClient? apiClient = null,
         bool confirmBlueprint = false,
         bool confirmMigrate = false,
         string? pterodactylDir = null,
@@ -218,13 +218,13 @@ public class MigrateCommandModule : ICommandModule
                     AnsiConsole.MarkupLine("[bold green]  ✓ Migration Already Completed[/]");
                     AnsiConsole.MarkupLine("[bold green]═══════════════════════════════════════════════════════════[/]");
                     AnsiConsole.WriteLine();
-                    AnsiConsole.MarkupLine("[green]The migration from Pterodactyl to FeatherPanel has already been performed.[/]");
+                    AnsiConsole.MarkupLine("[green]The migration from Pterodactyl to AegisOne has already been performed.[/]");
                     AnsiConsole.MarkupLine($"[dim]Completed on: {_migrationState.StartedAt:yyyy-MM-dd HH:mm:ss} UTC[/]");
                     AnsiConsole.MarkupLine($"[dim]Last step: {_migrationState.LastCompletedStep}[/]");
                     AnsiConsole.MarkupLine($"[dim]Total steps completed: {_migrationState.CompletedSteps.Count}[/]");
                     AnsiConsole.WriteLine();
                     AnsiConsole.MarkupLine("[yellow]If you want to run the migration again, use the --reset flag:[/]");
-                    AnsiConsole.MarkupLine("[dim]  feathercli migrate --reset[/]");
+                    AnsiConsole.MarkupLine("[dim]  aegisonecli migrate --reset[/]");
                     AnsiConsole.WriteLine();
                     return;
                 }
@@ -280,25 +280,25 @@ public class MigrateCommandModule : ICommandModule
             _progressService.SaveProgress(_migrationState);
         }
 
-        AnsiConsole.MarkupLine("[bold blue]FeatherPanel Migration Wizard[/]");
+        AnsiConsole.MarkupLine("[bold blue]AegisOne Migration Wizard[/]");
         AnsiConsole.MarkupLine("=====================================");
         AnsiConsole.MarkupLine($"[dim]Progress file: {_progressService.GetProgressFilePath()}[/]");
         AnsiConsole.WriteLine();
 
-        // Check FeatherPanel API configuration first
+        // Check AegisOne API configuration first
         if (configManager == null || apiClient == null)
         {
-            AnsiConsole.MarkupLine("[red]✗ FeatherPanel API client not available[/]");
+            AnsiConsole.MarkupLine("[red]✗ AegisOne API client not available[/]");
             return;
         }
 
-        AnsiConsole.MarkupLine("[yellow]Checking FeatherPanel API configuration...[/]");
+        AnsiConsole.MarkupLine("[yellow]Checking AegisOne API configuration...[/]");
         
         var isConfigured = await configManager.IsConfiguredAsync();
         if (!isConfigured)
         {
-            AnsiConsole.MarkupLine("[red]✗ FeatherPanel API is not configured[/]");
-            AnsiConsole.MarkupLine("[yellow]Please run 'feathercli config setup' first to configure the API URL and Key[/]");
+            AnsiConsole.MarkupLine("[red]✗ AegisOne API is not configured[/]");
+            AnsiConsole.MarkupLine("[yellow]Please run 'aegisonecli config setup' first to configure the API URL and Key[/]");
             AnsiConsole.WriteLine();
             
             var setupNow = AnsiConsole.Confirm(
@@ -308,34 +308,34 @@ public class MigrateCommandModule : ICommandModule
 
             if (setupNow)
             {
-                AnsiConsole.MarkupLine("[yellow]Please run 'feathercli config setup' to configure the API[/]");
+                AnsiConsole.MarkupLine("[yellow]Please run 'aegisonecli config setup' to configure the API[/]");
                 return;
             }
             else
             {
-                AnsiConsole.MarkupLine("[yellow]Migration cancelled. Please configure FeatherPanel API first.[/]");
+                AnsiConsole.MarkupLine("[yellow]Migration cancelled. Please configure AegisOne API first.[/]");
                 return;
             }
         }
 
-        // Test FeatherPanel API connection
-        AnsiConsole.MarkupLine("[yellow]Testing FeatherPanel API connection...[/]");
+        // Test AegisOne API connection
+        AnsiConsole.MarkupLine("[yellow]Testing AegisOne API connection...[/]");
         
         try
         {
             var connectionValid = await AnsiConsole.Status()
                 .Spinner(Spinner.Known.Dots)
                 .SpinnerStyle(Style.Parse("yellow"))
-                .StartAsync("Connecting to FeatherPanel...", async ctx =>
+                .StartAsync("Connecting to AegisOne...", async ctx =>
                 {
                     return await apiClient.ValidateConnectionAsync();
                 });
 
             if (!connectionValid)
             {
-                AnsiConsole.MarkupLine("[red]✗ Failed to connect to FeatherPanel API[/]");
+                AnsiConsole.MarkupLine("[red]✗ Failed to connect to AegisOne API[/]");
                 AnsiConsole.MarkupLine("[yellow]Please verify your API URL and Key are correct[/]");
-                AnsiConsole.MarkupLine("[yellow]You can check your configuration with 'feathercli config show'[/]");
+                AnsiConsole.MarkupLine("[yellow]You can check your configuration with 'aegisonecli config show'[/]");
                 return;
             }
 
@@ -343,7 +343,7 @@ public class MigrateCommandModule : ICommandModule
             var session = await apiClient.GetUserSessionAsync();
             if (session?.UserInfo != null)
             {
-                AnsiConsole.MarkupLine($"[green]✓ Connected to FeatherPanel as: [bold]{EscapeMarkup(session.UserInfo.Username)}[/][/]");
+                AnsiConsole.MarkupLine($"[green]✓ Connected to AegisOne as: [bold]{EscapeMarkup(session.UserInfo.Username)}[/][/]");
                 
                 // Verify user has admin.root permission
                 if (session.Permissions == null || !session.Permissions.Contains("admin.root"))
@@ -366,7 +366,7 @@ public class MigrateCommandModule : ICommandModule
         }
         catch (Exception ex)
         {
-            AnsiConsole.MarkupLine($"[red]✗ Error connecting to FeatherPanel API: {EscapeMarkup(ex.Message)}[/]");
+            AnsiConsole.MarkupLine($"[red]✗ Error connecting to AegisOne API: {EscapeMarkup(ex.Message)}[/]");
             AnsiConsole.MarkupLine("[yellow]Please verify your API URL and Key are correct[/]");
             return;
         }
@@ -377,7 +377,7 @@ public class MigrateCommandModule : ICommandModule
         if (!isResuming)
         {
             AnsiConsole.WriteLine();
-            AnsiConsole.MarkupLine("[yellow]Checking if FeatherPanel is ready for migration...[/]");
+            AnsiConsole.MarkupLine("[yellow]Checking if AegisOne is ready for migration...[/]");
             
             try
             {
@@ -412,7 +412,7 @@ public class MigrateCommandModule : ICommandModule
                 
                 // Display prerequisites status
                 AnsiConsole.WriteLine();
-                AnsiConsole.MarkupLine("[bold]FeatherPanel Prerequisites:[/]");
+                AnsiConsole.MarkupLine("[bold]AegisOne Prerequisites:[/]");
                 AnsiConsole.MarkupLine($"  Users: [green]{data.UsersCount}[/] (must be <= 1)");
                 AnsiConsole.MarkupLine($"  Nodes: [green]{data.NodesCount}[/] (must be 0)");
                 AnsiConsole.MarkupLine($"  Locations: [green]{data.LocationsCount}[/] (must be 0)");
@@ -426,7 +426,7 @@ public class MigrateCommandModule : ICommandModule
                 // Check if panel is clean
                 if (!data.PanelClean)
                 {
-                    AnsiConsole.MarkupLine("[red]✗ FeatherPanel is not ready for migration[/]");
+                    AnsiConsole.MarkupLine("[red]✗ AegisOne is not ready for migration[/]");
                     AnsiConsole.MarkupLine("[yellow]The panel must be clean (empty) before importing Pterodactyl data[/]");
                     AnsiConsole.WriteLine();
                     
@@ -462,7 +462,7 @@ public class MigrateCommandModule : ICommandModule
                     return;
                 }
 
-                AnsiConsole.MarkupLine("[green]✓ FeatherPanel is ready for migration[/]");
+                AnsiConsole.MarkupLine("[green]✓ AegisOne is ready for migration[/]");
             }
             catch (Exception ex)
             {
@@ -540,7 +540,7 @@ public class MigrateCommandModule : ICommandModule
             AnsiConsole.MarkupLine("[bold red]⚠  CRITICAL NOTE:[/]");
             AnsiConsole.MarkupLine("[red]You MUST update Wings manually right after this migration script completes.[/]");
             AnsiConsole.MarkupLine("[red]The migration will import all data, but Wings configuration needs to be[/]");
-            AnsiConsole.MarkupLine("[red]updated separately to connect to FeatherPanel.[/]");
+            AnsiConsole.MarkupLine("[red]updated separately to connect to AegisOne.[/]");
             AnsiConsole.WriteLine();
         }
         else
@@ -549,12 +549,12 @@ public class MigrateCommandModule : ICommandModule
             AnsiConsole.MarkupLine("[bold yellow]⚠  IMPORTANT: Final Confirmation Required[/]");
             AnsiConsole.MarkupLine("[yellow]=====================================[/]");
             AnsiConsole.MarkupLine("[yellow]All validation checks have been completed and the system is ready[/]");
-            AnsiConsole.MarkupLine("[yellow]to import data from Pterodactyl to FeatherPanel.[/]");
+            AnsiConsole.MarkupLine("[yellow]to import data from Pterodactyl to AegisOne.[/]");
             AnsiConsole.WriteLine();
             AnsiConsole.MarkupLine("[bold red]⚠  CRITICAL NOTE:[/]");
             AnsiConsole.MarkupLine("[red]You MUST update Wings manually right after this migration script completes.[/]");
             AnsiConsole.MarkupLine("[red]The migration will import all data, but Wings configuration needs to be[/]");
-            AnsiConsole.MarkupLine("[red]updated separately to connect to FeatherPanel.[/]");
+            AnsiConsole.MarkupLine("[red]updated separately to connect to AegisOne.[/]");
             AnsiConsole.WriteLine();
             
             var confirmMigration = AnsiConsole.Confirm(
@@ -1109,7 +1109,7 @@ public class MigrateCommandModule : ICommandModule
     private async Task RunMigrationStepsAsync(
         ILogger<MigrateCommandModule>? logger,
         PterodactylDatabaseService dbService,
-        FeatherPanelApiClient apiClient,
+        AegisOneApiClient apiClient,
         string pterodactylPath)
     {
         var pterodactylConfig = _pterodactylConfig
@@ -1139,7 +1139,7 @@ public class MigrateCommandModule : ICommandModule
             previewDisplay.DisplaySettingsPreview(settingsRequest);
 
             // Countdown with cancellation option
-            AnsiConsole.MarkupLine("[bold yellow]Going to import the settings into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine("[bold yellow]Going to import the settings into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[yellow]You can cancel by pressing Ctrl+C[/]");
             AnsiConsole.WriteLine();
 
@@ -1159,7 +1159,7 @@ public class MigrateCommandModule : ICommandModule
             }
 
             AnsiConsole.WriteLine();
-            AnsiConsole.MarkupLine("[yellow]Updating FeatherPanel settings...[/]");
+            AnsiConsole.MarkupLine("[yellow]Updating AegisOne settings...[/]");
             
             var settingsResponse = await AnsiConsole.Status()
                 .Spinner(Spinner.Known.Dots)
@@ -1220,11 +1220,11 @@ public class MigrateCommandModule : ICommandModule
             var locationsDisplay = new LocationsDisplay();
             locationsDisplay.DisplayLocations(locations);
 
-            AnsiConsole.MarkupLine($"[yellow]Found {locations.Count} location(s) that will be imported to FeatherPanel[/]");
+            AnsiConsole.MarkupLine($"[yellow]Found {locations.Count} location(s) that will be imported to AegisOne[/]");
             AnsiConsole.WriteLine();
 
             // Countdown with cancellation option
-            AnsiConsole.MarkupLine("[bold yellow]Going to import the locations into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine("[bold yellow]Going to import the locations into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[yellow]You can cancel by pressing Ctrl+C[/]");
             AnsiConsole.WriteLine();
 
@@ -1244,7 +1244,7 @@ public class MigrateCommandModule : ICommandModule
             }
 
             AnsiConsole.WriteLine();
-            AnsiConsole.MarkupLine("[yellow]Importing locations to FeatherPanel...[/]");
+            AnsiConsole.MarkupLine("[yellow]Importing locations to AegisOne...[/]");
 
             var importedCount = 0;
             var failedCount = 0;
@@ -1285,7 +1285,7 @@ public class MigrateCommandModule : ICommandModule
                             }
                             else
                             {
-                                AnsiConsole.MarkupLine($"[yellow]⚠  Imported location '{EscapeMarkup(location.Short)}' (Pterodactyl ID: {location.Id} → FeatherPanel ID: {locationId}) - ID changed[/]");
+                                AnsiConsole.MarkupLine($"[yellow]⚠  Imported location '{EscapeMarkup(location.Short)}' (Pterodactyl ID: {location.Id} → AegisOne ID: {locationId}) - ID changed[/]");
                             }
                             importedCount++;
                             importedLocationIds.Add(locationId);
@@ -1372,11 +1372,11 @@ public class MigrateCommandModule : ICommandModule
             var nestsDisplay = new NestsDisplay();
             nestsDisplay.DisplayNests(nests);
 
-            AnsiConsole.MarkupLine($"[yellow]Found {nests.Count} {realmSource} that will be imported to FeatherPanel as realms[/]");
+            AnsiConsole.MarkupLine($"[yellow]Found {nests.Count} {realmSource} that will be imported to AegisOne as realms[/]");
             AnsiConsole.WriteLine();
 
             // Countdown with cancellation option
-            AnsiConsole.MarkupLine($"[bold yellow]Going to import the {realmSource} into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine($"[bold yellow]Going to import the {realmSource} into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[yellow]You can cancel by pressing Ctrl+C[/]");
             AnsiConsole.WriteLine();
 
@@ -1396,7 +1396,7 @@ public class MigrateCommandModule : ICommandModule
             }
 
             AnsiConsole.WriteLine();
-            AnsiConsole.MarkupLine($"[yellow]Importing {realmSource} to FeatherPanel as realms...[/]");
+            AnsiConsole.MarkupLine($"[yellow]Importing {realmSource} to AegisOne as realms...[/]");
 
             var importedCount = 0;
             var failedCount = 0;
@@ -1680,11 +1680,11 @@ public class MigrateCommandModule : ICommandModule
             eggsDisplay.DisplayEggs(eggs);
 
             var totalVariables = eggs.Sum(e => e.Variables.Count);
-            AnsiConsole.MarkupLine($"[yellow]Found {eggs.Count} egg(s) with {totalVariables} total variable(s) that will be imported to FeatherPanel as spells[/]");
+            AnsiConsole.MarkupLine($"[yellow]Found {eggs.Count} egg(s) with {totalVariables} total variable(s) that will be imported to AegisOne as spells[/]");
             AnsiConsole.WriteLine();
 
             // Countdown with cancellation option
-            AnsiConsole.MarkupLine("[bold yellow]Going to import the eggs into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine("[bold yellow]Going to import the eggs into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[yellow]You can cancel by pressing Ctrl+C[/]");
             AnsiConsole.WriteLine();
 
@@ -1708,7 +1708,7 @@ public class MigrateCommandModule : ICommandModule
             var eggToRealmMapping = new Dictionary<string, int>();
 
             AnsiConsole.WriteLine();
-            AnsiConsole.MarkupLine("[yellow]Importing eggs to FeatherPanel as spells...[/]");
+            AnsiConsole.MarkupLine("[yellow]Importing eggs to AegisOne as spells...[/]");
 
             var importedCount = 0;
             var failedCount = 0;
@@ -1981,11 +1981,11 @@ public class MigrateCommandModule : ICommandModule
             var nodesDisplay = new NodesDisplay();
             nodesDisplay.DisplayNodes(nodes);
 
-            AnsiConsole.MarkupLine($"[yellow]Found {nodes.Count} node(s) that will be imported to FeatherPanel[/]");
+            AnsiConsole.MarkupLine($"[yellow]Found {nodes.Count} node(s) that will be imported to AegisOne[/]");
             AnsiConsole.WriteLine();
 
             // Countdown with cancellation option
-            AnsiConsole.MarkupLine("[bold yellow]Going to import the nodes into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine("[bold yellow]Going to import the nodes into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[yellow]You can cancel by pressing Ctrl+C[/]");
             AnsiConsole.WriteLine();
 
@@ -2005,7 +2005,7 @@ public class MigrateCommandModule : ICommandModule
             }
 
             AnsiConsole.WriteLine();
-            AnsiConsole.MarkupLine("[yellow]Importing nodes to FeatherPanel...[/]");
+            AnsiConsole.MarkupLine("[yellow]Importing nodes to AegisOne...[/]");
 
             // Initialize decryptor
             if (string.IsNullOrEmpty(pterodactylConfig.AppKey))
@@ -2247,11 +2247,11 @@ public class MigrateCommandModule : ICommandModule
             var hostsDisplay = new DatabaseHostsDisplay();
             hostsDisplay.DisplayDatabaseHosts(hosts);
 
-            AnsiConsole.MarkupLine($"[yellow]Found {hosts.Count} database host(s) that will be imported to FeatherPanel[/]");
+            AnsiConsole.MarkupLine($"[yellow]Found {hosts.Count} database host(s) that will be imported to AegisOne[/]");
             AnsiConsole.WriteLine();
 
             // Countdown with cancellation option
-            AnsiConsole.MarkupLine("[bold yellow]Going to import the database hosts into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine("[bold yellow]Going to import the database hosts into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[yellow]You can cancel by pressing Ctrl+C[/]");
             AnsiConsole.WriteLine();
 
@@ -2271,7 +2271,7 @@ public class MigrateCommandModule : ICommandModule
             }
 
             AnsiConsole.WriteLine();
-            AnsiConsole.MarkupLine("[yellow]Importing database hosts to FeatherPanel...[/]");
+            AnsiConsole.MarkupLine("[yellow]Importing database hosts to AegisOne...[/]");
 
             // Initialize decryptor
             if (string.IsNullOrEmpty(pterodactylConfig.AppKey))
@@ -2492,11 +2492,11 @@ public class MigrateCommandModule : ICommandModule
             var allocationsDisplay = new AllocationsDisplay();
             allocationsDisplay.DisplayAllocations(allocations);
             
-            AnsiConsole.MarkupLine($"[yellow]Found {allocations.Count} allocation(s) that will be imported to FeatherPanel[/]");
+            AnsiConsole.MarkupLine($"[yellow]Found {allocations.Count} allocation(s) that will be imported to AegisOne[/]");
             AnsiConsole.WriteLine();
             
             // Countdown with cancellation option
-            AnsiConsole.MarkupLine("[bold yellow]Going to import the allocations into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine("[bold yellow]Going to import the allocations into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[yellow]You can cancel by pressing Ctrl+C[/]");
             AnsiConsole.WriteLine();
             
@@ -2516,7 +2516,7 @@ public class MigrateCommandModule : ICommandModule
             }
             
             AnsiConsole.WriteLine();
-            AnsiConsole.MarkupLine("[yellow]Importing allocations to FeatherPanel...[/]");
+            AnsiConsole.MarkupLine("[yellow]Importing allocations to AegisOne...[/]");
             
             var importedCount = 0;
             var failedCount = 0;
@@ -2637,12 +2637,12 @@ public class MigrateCommandModule : ICommandModule
             var usersDisplay = new UsersDisplay();
             usersDisplay.DisplayUsers(users);
 
-            AnsiConsole.MarkupLine($"[yellow]Found {users.Count} user(s) that will be imported to FeatherPanel[/]");
+            AnsiConsole.MarkupLine($"[yellow]Found {users.Count} user(s) that will be imported to AegisOne[/]");
             AnsiConsole.MarkupLine("[dim]Note: User ID 1 is reserved and will be skipped[/]");
             AnsiConsole.WriteLine();
 
             // Countdown with cancellation option
-            AnsiConsole.MarkupLine("[bold yellow]Going to import the users into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine("[bold yellow]Going to import the users into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[yellow]You can cancel by pressing Ctrl+C[/]");
             AnsiConsole.WriteLine();
 
@@ -2662,7 +2662,7 @@ public class MigrateCommandModule : ICommandModule
             }
 
             AnsiConsole.WriteLine();
-            AnsiConsole.MarkupLine("[yellow]Importing users to FeatherPanel...[/]");
+            AnsiConsole.MarkupLine("[yellow]Importing users to AegisOne...[/]");
 
             var importedCount = 0;
             var failedCount = 0;
@@ -2847,11 +2847,11 @@ public class MigrateCommandModule : ICommandModule
             var sshKeysDisplay = new SshKeysDisplay();
             sshKeysDisplay.DisplaySshKeys(sshKeys);
 
-            AnsiConsole.MarkupLine($"[yellow]Found {sshKeys.Count} SSH key(s) that will be imported to FeatherPanel[/]");
+            AnsiConsole.MarkupLine($"[yellow]Found {sshKeys.Count} SSH key(s) that will be imported to AegisOne[/]");
             AnsiConsole.WriteLine();
 
             // Countdown with cancellation option
-            AnsiConsole.MarkupLine("[bold yellow]Going to import the SSH keys into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine("[bold yellow]Going to import the SSH keys into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[yellow]You can cancel by pressing Ctrl+C[/]");
             AnsiConsole.WriteLine();
 
@@ -2871,7 +2871,7 @@ public class MigrateCommandModule : ICommandModule
             }
 
             AnsiConsole.WriteLine();
-            AnsiConsole.MarkupLine("[yellow]Importing SSH keys to FeatherPanel...[/]");
+            AnsiConsole.MarkupLine("[yellow]Importing SSH keys to AegisOne...[/]");
 
             var importedCount = 0;
             var failedCount = 0;
@@ -3251,11 +3251,11 @@ public class MigrateCommandModule : ICommandModule
             var serversDisplay = new ServersDisplay();
             serversDisplay.DisplayServers(servers);
 
-            AnsiConsole.MarkupLine($"[yellow]Found {servers.Count} server(s) that will be imported to FeatherPanel[/]");
+            AnsiConsole.MarkupLine($"[yellow]Found {servers.Count} server(s) that will be imported to AegisOne[/]");
             AnsiConsole.WriteLine();
 
             // Countdown with cancellation option
-            AnsiConsole.MarkupLine("[bold yellow]Going to import the servers into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine("[bold yellow]Going to import the servers into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[yellow]You can cancel by pressing Ctrl+C[/]");
             AnsiConsole.WriteLine();
 
@@ -3275,7 +3275,7 @@ public class MigrateCommandModule : ICommandModule
             }
 
             AnsiConsole.WriteLine();
-            AnsiConsole.MarkupLine("[yellow]Importing servers to FeatherPanel...[/]");
+            AnsiConsole.MarkupLine("[yellow]Importing servers to AegisOne...[/]");
 
             var importedCount = 0;
             var failedCount = 0;
@@ -3334,7 +3334,7 @@ public class MigrateCommandModule : ICommandModule
                     var mappedAllocationId = allocationToAllocationMapping[server.AllocationId.ToString()];
                     var mappedSpellId = eggToSpellMapping[server.EggId.ToString()];
 
-                    // Note: parent_id is not supported by FeatherPanel, so we set it to null
+                    // Note: parent_id is not supported by AegisOne, so we set it to null
                     // This prevents SQL errors when importing servers
 
                     var serverData = new Models.ServerData
@@ -3488,7 +3488,7 @@ public class MigrateCommandModule : ICommandModule
             AnsiConsole.WriteLine();
 
             // 3-second countdown with cancellation option
-            AnsiConsole.MarkupLine("[yellow]Going to import server databases into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine("[yellow]Going to import server databases into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[dim]Press Ctrl+C to cancel[/]");
             
             for (int i = 3; i > 0; i--)
@@ -3889,7 +3889,7 @@ public class MigrateCommandModule : ICommandModule
             AnsiConsole.WriteLine();
 
             // 3-second countdown with cancellation option
-            AnsiConsole.MarkupLine("[yellow]Going to import backups into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine("[yellow]Going to import backups into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[dim]Press Ctrl+C to cancel[/]");
             
             for (int i = 3; i > 0; i--)
@@ -4140,7 +4140,7 @@ public class MigrateCommandModule : ICommandModule
             AnsiConsole.WriteLine();
 
             // 3-second countdown with cancellation option
-            AnsiConsole.MarkupLine("[yellow]Going to import subusers into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine("[yellow]Going to import subusers into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[dim]Press Ctrl+C to cancel[/]");
             
             for (int i = 3; i > 0; i--)
@@ -4437,7 +4437,7 @@ public class MigrateCommandModule : ICommandModule
             AnsiConsole.WriteLine();
 
             // 3-second countdown with cancellation option
-            AnsiConsole.MarkupLine("[yellow]Going to import schedules into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine("[yellow]Going to import schedules into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[dim]Press Ctrl+C to cancel[/]");
             
             for (int i = 3; i > 0; i--)
@@ -4641,7 +4641,7 @@ public class MigrateCommandModule : ICommandModule
             AnsiConsole.WriteLine();
 
             // 3-second countdown with cancellation option
-            AnsiConsole.MarkupLine("[yellow]Going to import tasks into FeatherPanel in 3 seconds...[/]");
+            AnsiConsole.MarkupLine("[yellow]Going to import tasks into AegisOne in 3 seconds...[/]");
             AnsiConsole.MarkupLine("[dim]Press Ctrl+C to cancel[/]");
             
             for (int i = 3; i > 0; i--)
@@ -4841,7 +4841,7 @@ public class MigrateCommandModule : ICommandModule
         // Migration Complete - Show Summary
         AnsiConsole.WriteLine();
         AnsiConsole.MarkupLine("[bold green]═══════════════════════════════════════════════════════════[/]");
-        AnsiConsole.MarkupLine("[bold green]  ✓ Migration from Pterodactyl to FeatherPanel Complete![/]");
+        AnsiConsole.MarkupLine("[bold green]  ✓ Migration from Pterodactyl to AegisOne Complete![/]");
         AnsiConsole.MarkupLine("[bold green]═══════════════════════════════════════════════════════════[/]");
         AnsiConsole.WriteLine();
 
@@ -4901,31 +4901,31 @@ public class MigrateCommandModule : ICommandModule
         AnsiConsole.MarkupLine("[bold yellow]═══════════════════════════════════════════════════════════[/]");
         AnsiConsole.WriteLine();
 
-        AnsiConsole.MarkupLine("[bold cyan]1. Install FeatherWings on Your Servers[/]");
-        AnsiConsole.MarkupLine("[white]   Run the FeatherWings installation script on each node/server:[/]");
-        AnsiConsole.MarkupLine("[dim]   curl -fsSL https://get.featherpanel.com/beta.sh | bash[/]");
+        AnsiConsole.MarkupLine("[bold cyan]1. Install AegisOneWings on Your Servers[/]");
+        AnsiConsole.MarkupLine("[white]   Run the AegisOneWings installation script on each node/server:[/]");
+        AnsiConsole.MarkupLine("[dim]   curl -fsSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | bash[/]");
         AnsiConsole.WriteLine();
 
         AnsiConsole.MarkupLine("[bold cyan]2. Copy Configuration Files[/]");
-        AnsiConsole.MarkupLine("[white]   Copy the config.yml from FeatherPanel to each node:[/]");
-        AnsiConsole.MarkupLine("[dim]   - Download config.yml from FeatherPanel admin panel[/]");
-        AnsiConsole.MarkupLine("[dim]   - Place it in the FeatherWings configuration directory[/]");
+        AnsiConsole.MarkupLine("[white]   Copy the config.yml from AegisOne to each node:[/]");
+        AnsiConsole.MarkupLine("[dim]   - Download config.yml from AegisOne admin panel[/]");
+        AnsiConsole.MarkupLine("[dim]   - Place it in the AegisOneWings configuration directory[/]");
         AnsiConsole.WriteLine();
 
         AnsiConsole.MarkupLine("[bold cyan]3. Install Pterodactyl Panel API Plugin (Recommended)[/]");
-        AnsiConsole.MarkupLine("[white]   Install the Pterodactyl Panel API plugin on FeatherPanel:[/]");
+        AnsiConsole.MarkupLine("[white]   Install the Pterodactyl Panel API plugin on AegisOne:[/]");
         AnsiConsole.MarkupLine("[dim]   - This provides Pterodactyl API compatibility[/]");
         AnsiConsole.MarkupLine("[dim]   - Allows existing integrations to continue working[/]");
         AnsiConsole.WriteLine();
 
-        AnsiConsole.MarkupLine("[bold cyan]4. Disable Old Wings and Use FeatherWings[/]");
+        AnsiConsole.MarkupLine("[bold cyan]4. Disable Old Wings and Use AegisOneWings[/]");
         AnsiConsole.MarkupLine("[white]   On each node, disable the old Wings service:[/]");
         AnsiConsole.MarkupLine("[dim]   sudo systemctl disable wings[/]");
         AnsiConsole.MarkupLine("[dim]   sudo systemctl stop wings[/]");
         AnsiConsole.WriteLine();
-        AnsiConsole.MarkupLine("[white]   Then start FeatherWings with the config from FeatherPanel:[/]");
-        AnsiConsole.MarkupLine("[dim]   sudo systemctl enable featherwings[/]");
-        AnsiConsole.MarkupLine("[dim]   sudo systemctl start featherwings[/]");
+        AnsiConsole.MarkupLine("[white]   Then start AegisOneWings with the config from AegisOne:[/]");
+        AnsiConsole.MarkupLine("[dim]   sudo systemctl enable aegisonewings[/]");
+        AnsiConsole.MarkupLine("[dim]   sudo systemctl start aegisonewings[/]");
         AnsiConsole.WriteLine();
 
         AnsiConsole.MarkupLine("[bold yellow]═══════════════════════════════════════════════════════════[/]");
@@ -5030,7 +5030,7 @@ public class MigrateCommandModule : ICommandModule
     private async Task RunReadinessCheckAsync(
         ILogger<PterodactylDatabaseService>? dbLogger = null,
         ConfigManager? configManager = null,
-        FeatherPanelApiClient? apiClient = null,
+        AegisOneApiClient? apiClient = null,
         string? pterodactylDir = null)
     {
         AnsiConsole.MarkupLine("[bold blue]═══════════════════════════════════════════════════════════[/]");
@@ -5226,9 +5226,9 @@ public class MigrateCommandModule : ICommandModule
             // Don't fail the check if we can't read the app name
         }
 
-        // Check FeatherPanel API connection (optional but recommended)
+        // Check AegisOne API connection (optional but recommended)
         AnsiConsole.WriteLine();
-        AnsiConsole.MarkupLine("[yellow]6. Checking FeatherPanel API connection...[/]");
+        AnsiConsole.MarkupLine("[yellow]6. Checking AegisOne API connection...[/]");
         
         if (configManager != null && apiClient != null)
         {
@@ -5237,15 +5237,15 @@ public class MigrateCommandModule : ICommandModule
                 var isConfigured = await configManager.IsConfiguredAsync();
                 if (!isConfigured)
                 {
-                    AnsiConsole.MarkupLine("[yellow]⚠  FeatherPanel API not configured[/]");
-                    AnsiConsole.MarkupLine("[dim]  Run 'feathercli config setup' to configure the API connection[/]");
+                    AnsiConsole.MarkupLine("[yellow]⚠  AegisOne API not configured[/]");
+                    AnsiConsole.MarkupLine("[dim]  Run 'aegisonecli config setup' to configure the API connection[/]");
                 }
                 else
                 {
                     var connectionValid = await AnsiConsole.Status()
                         .Spinner(Spinner.Known.Dots)
                         .SpinnerStyle(Style.Parse("yellow"))
-                        .StartAsync("Connecting to FeatherPanel...", async ctx =>
+                        .StartAsync("Connecting to AegisOne...", async ctx =>
                         {
                             return await apiClient.ValidateConnectionAsync();
                         });
@@ -5255,30 +5255,30 @@ public class MigrateCommandModule : ICommandModule
                         var session = await apiClient.GetUserSessionAsync();
                         if (session?.UserInfo != null)
                         {
-                            AnsiConsole.MarkupLine($"[green]✓ Connected to FeatherPanel as: [bold]{EscapeMarkup(session.UserInfo.Username)}[/][/]");
+                            AnsiConsole.MarkupLine($"[green]✓ Connected to AegisOne as: [bold]{EscapeMarkup(session.UserInfo.Username)}[/][/]");
                         }
                         else
                         {
-                            AnsiConsole.MarkupLine("[green]✓ Connected to FeatherPanel API[/]");
+                            AnsiConsole.MarkupLine("[green]✓ Connected to AegisOne API[/]");
                         }
                     }
                     else
                     {
-                        AnsiConsole.MarkupLine("[yellow]⚠  Failed to connect to FeatherPanel API[/]");
+                        AnsiConsole.MarkupLine("[yellow]⚠  Failed to connect to AegisOne API[/]");
                         AnsiConsole.MarkupLine("[dim]  This is optional but recommended for migration[/]");
-                        AnsiConsole.MarkupLine("[dim]  Run 'feathercli config test' to verify your API configuration[/]");
+                        AnsiConsole.MarkupLine("[dim]  Run 'aegisonecli config test' to verify your API configuration[/]");
                     }
                 }
             }
             catch (Exception ex)
             {
-                AnsiConsole.MarkupLine($"[yellow]⚠  Could not check FeatherPanel API: {EscapeMarkup(ex.Message)}[/]");
+                AnsiConsole.MarkupLine($"[yellow]⚠  Could not check AegisOne API: {EscapeMarkup(ex.Message)}[/]");
                 AnsiConsole.MarkupLine("[dim]  This is optional but recommended for migration[/]");
             }
         }
         else
         {
-            AnsiConsole.MarkupLine("[yellow]⚠  FeatherPanel API check skipped (services not available)[/]");
+            AnsiConsole.MarkupLine("[yellow]⚠  AegisOne API check skipped (services not available)[/]");
         }
 
         // Print summary
@@ -5293,7 +5293,7 @@ public class MigrateCommandModule : ICommandModule
         if (allChecksPassed)
         {
             AnsiConsole.MarkupLine("[bold green]✓ All checks passed! Your Pterodactyl installation is ready for migration.[/]");
-            AnsiConsole.MarkupLine("[dim]You can now run 'feathercli migrate' to start the migration process.[/]");
+            AnsiConsole.MarkupLine("[dim]You can now run 'aegisonecli migrate' to start the migration process.[/]");
         }
         else
         {

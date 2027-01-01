@@ -1,7 +1,7 @@
-ALTER TABLE `featherpanel_webspaces`
+ALTER TABLE `aegisone_webspaces`
 	ADD COLUMN `mailbox_limit` INT(10) UNSIGNED NOT NULL DEFAULT 0 AFTER `database_limit`;
 
-CREATE TABLE IF NOT EXISTS `featherpanel_mail_hosts` (
+CREATE TABLE IF NOT EXISTS `aegisone_mail_hosts` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`name` VARCHAR(191) NOT NULL,
 	`web_node_id` INT(11) DEFAULT NULL,
@@ -24,12 +24,12 @@ CREATE TABLE IF NOT EXISTS `featherpanel_mail_hosts` (
 	`created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
 	`updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
-	KEY `featherpanel_mail_hosts_web_node_id` (`web_node_id`),
-	CONSTRAINT `featherpanel_mail_hosts_web_node_id_foreign`
-		FOREIGN KEY (`web_node_id`) REFERENCES `featherpanel_web_nodes` (`id`) ON DELETE SET NULL
+	KEY `aegisone_mail_hosts_web_node_id` (`web_node_id`),
+	CONSTRAINT `aegisone_mail_hosts_web_node_id_foreign`
+		FOREIGN KEY (`web_node_id`) REFERENCES `aegisone_web_nodes` (`id`) ON DELETE SET NULL
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;
 
-CREATE TABLE IF NOT EXISTS `featherpanel_webspace_mailboxes` (
+CREATE TABLE IF NOT EXISTS `aegisone_webspace_mailboxes` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`webspace_id` INT(11) NOT NULL,
 	`mail_host_id` INT(11) NOT NULL,
@@ -41,10 +41,10 @@ CREATE TABLE IF NOT EXISTS `featherpanel_webspace_mailboxes` (
 	`created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
 	`updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
-	UNIQUE KEY `featherpanel_webspace_mailboxes_email_unique` (`webspace_id`, `local_part`, `domain`),
-	KEY `featherpanel_webspace_mailboxes_host_id` (`mail_host_id`),
-	CONSTRAINT `featherpanel_webspace_mailboxes_webspace_id_foreign`
-		FOREIGN KEY (`webspace_id`) REFERENCES `featherpanel_webspaces` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `featherpanel_webspace_mailboxes_host_id_foreign`
-		FOREIGN KEY (`mail_host_id`) REFERENCES `featherpanel_mail_hosts` (`id`) ON DELETE RESTRICT
+	UNIQUE KEY `aegisone_webspace_mailboxes_email_unique` (`webspace_id`, `local_part`, `domain`),
+	KEY `aegisone_webspace_mailboxes_host_id` (`mail_host_id`),
+	CONSTRAINT `aegisone_webspace_mailboxes_webspace_id_foreign`
+		FOREIGN KEY (`webspace_id`) REFERENCES `aegisone_webspaces` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `aegisone_webspace_mailboxes_host_id_foreign`
+		FOREIGN KEY (`mail_host_id`) REFERENCES `aegisone_mail_hosts` (`id`) ON DELETE RESTRICT
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

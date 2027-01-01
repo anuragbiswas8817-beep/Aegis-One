@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useMemo, useState } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { copyToClipboard } from '@/lib/utils';
 import { Cable, Copy, Check, KeyRound, ExternalLink } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -40,7 +40,7 @@ function ConfigBlock({
 }) {
     const { t } = useTranslation();
     return (
-        <div className='fp-surface-inset space-y-3 rounded-lg border p-4'>
+        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-4'>
             <div className='flex items-center justify-between gap-3'>
                 <h4 className='text-foreground text-sm font-semibold'>{title}</h4>
                 <Button type='button' variant='ghost' size='sm' onClick={onCopy} className='gap-1.5'>
@@ -79,7 +79,7 @@ export default function McpTab({}: McpTabProps) {
             JSON.stringify(
                 {
                     mcpServers: {
-                        featherpanel: {
+                        aegisone: {
                             url: mcpUrl,
                             headers: {
                                 Authorization: 'Bearer YOUR_API_KEY',
@@ -98,12 +98,12 @@ export default function McpTab({}: McpTabProps) {
             JSON.stringify(
                 {
                     mcpServers: {
-                        featherpanel: {
+                        aegisone: {
                             command: 'node',
-                            args: ['/path/to/featherpanel/mcp/dist/stdio.js'],
+                            args: ['/path/to/aegisone/mcp/dist/stdio.js'],
                             env: {
-                                FEATHERPANEL_URL: panelOrigin,
-                                FEATHERPANEL_API_KEY: 'YOUR_API_KEY',
+                                AEGISONE_URL: panelOrigin,
+                                AEGISONE_API_KEY: 'YOUR_API_KEY',
                             },
                         },
                     },
@@ -160,7 +160,7 @@ export default function McpTab({}: McpTabProps) {
                 </Button>
             </div>
 
-            <div className='fp-surface-inset space-y-3 rounded-lg border p-5'>
+            <div className='aegisone-surface-inset space-y-3 rounded-lg border p-5'>
                 <p className='text-muted-foreground text-xs font-medium'>{t('account.mcp.endpointLabel')}</p>
                 <div className='flex flex-col gap-3 sm:flex-row sm:items-center'>
                     <code className='bg-muted/60 text-foreground flex-1 overflow-x-auto rounded-lg px-3 py-2 text-sm'>
@@ -190,7 +190,7 @@ export default function McpTab({}: McpTabProps) {
                 </ul>
             </div>
 
-            <div className='fp-surface-inset space-y-3 rounded-lg border p-5'>
+            <div className='aegisone-surface-inset space-y-3 rounded-lg border p-5'>
                 <h4 className='text-foreground text-sm font-semibold'>{t('account.mcp.claudeConnectorTitle')}</h4>
                 <p className='text-muted-foreground text-sm'>{t('account.mcp.claudeConnectorHelp')}</p>
                 <ol className='text-muted-foreground list-decimal space-y-2 pl-5 text-sm'>
@@ -231,10 +231,10 @@ export default function McpTab({}: McpTabProps) {
                 />
             </div>
 
-            <div className='fp-surface-inset text-muted-foreground flex flex-col gap-2 rounded-lg border p-4 text-sm sm:flex-row sm:items-center sm:justify-between'>
+            <div className='aegisone-surface-inset text-muted-foreground flex flex-col gap-2 rounded-lg border p-4 text-sm sm:flex-row sm:items-center sm:justify-between'>
                 <p>{t('account.mcp.securityNote')}</p>
                 <a
-                    href='https://docs.mythical.systems/docs'
+                    href='https://github.com/anuragbiswas8817-beep/Aegis-One/docs'
                     target='_blank'
                     rel='noreferrer'
                     className='text-primary inline-flex items-center gap-1.5 text-sm font-medium hover:underline'

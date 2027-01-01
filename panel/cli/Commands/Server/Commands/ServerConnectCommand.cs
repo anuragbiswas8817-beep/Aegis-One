@@ -1,16 +1,16 @@
 using System.CommandLine;
 using Microsoft.Extensions.DependencyInjection;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
 using Spectre.Console;
-using ServerModel = FeatherCli.Core.Models.Server;
+using ServerModel = AegisOneCli.Core.Models.Server;
 using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
-namespace FeatherCli.Commands.Server.Commands;
+namespace AegisOneCli.Commands.Server.Commands;
 
 public class ServerConnectCommand : BaseServerCommand
 {
@@ -22,7 +22,7 @@ public class ServerConnectCommand : BaseServerCommand
         
         connectCommand.SetHandler(async (string? uuid) =>
         {
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
 
             if (!await ValidateConfigurationAsync(configManager, apiClient))
@@ -51,7 +51,7 @@ public class ServerConnectCommand : BaseServerCommand
         return connectCommand;
     }
 
-    private async Task ConnectToServerConsole(FeatherPanelApiClient apiClient, ConfigManager configManager, ServerModel server)
+    private async Task ConnectToServerConsole(AegisOneApiClient apiClient, ConfigManager configManager, ServerModel server)
     {
         try
         {

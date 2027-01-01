@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -35,7 +35,7 @@ trait GuardsUserIgnoredFiles
     /** Patterns of the requesting user on the server (none for the owner and staff). */
     protected function userIgnoredFiles(Request $request, array $server): UserIgnoredFiles
     {
-        $key = '_fp_ignored_files_' . (int) ($server['id'] ?? 0);
+        $key = '_aegisone_ignored_files_' . (int) ($server['id'] ?? 0);
         $cached = $request->attributes->get($key);
         if ($cached instanceof UserIgnoredFiles) {
             return $cached;

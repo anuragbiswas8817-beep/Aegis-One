@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_push_subscriptions` (
+CREATE TABLE IF NOT EXISTS `aegisone_push_subscriptions` (
 	`id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
 	`user_id` INT(11) NOT NULL,
 	`endpoint` VARCHAR(512) NOT NULL,
@@ -11,5 +11,5 @@ CREATE TABLE IF NOT EXISTS `featherpanel_push_subscriptions` (
 	PRIMARY KEY (`id`),
 	UNIQUE KEY `push_subscriptions_endpoint_unique` (`endpoint`),
 	KEY `push_subscriptions_user_index` (`user_id`),
-	CONSTRAINT `push_subscriptions_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `featherpanel_users` (`id`) ON DELETE CASCADE
+	CONSTRAINT `push_subscriptions_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `aegisone_users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

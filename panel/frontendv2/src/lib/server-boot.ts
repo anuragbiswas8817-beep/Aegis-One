@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -103,7 +103,7 @@ async function loadFrontendLocale(lang: string): Promise<Record<string, unknown>
 }
 
 /**
- * Installed/custom langs from FeatherCloud / admin upload live in
+ * Installed/custom langs from AegisOneCloud / admin upload live in
  * `backend/public/translations/{lang}.json`. Prefer the system API (works in Docker
  * via INTERNAL_API_URL); fall back to sibling filesystem paths for local monorepo.
  */
@@ -112,7 +112,7 @@ async function loadBackendTranslations(lang: string): Promise<Record<string, unk
 
     try {
         const res = await fetch(`${getBaseUrl()}/api/system/translations/${encodeURIComponent(normalized)}`, {
-            // Short cache - admins can install new locales from FeatherCloud at any time.
+            // Short cache - admins can install new locales from AegisOneCloud at any time.
             ...(process.env.NODE_ENV === 'development'
                 ? { cache: 'no-store' as const }
                 : { next: { revalidate: 30, tags: ['translations', `translations:${normalized}`] } }),
@@ -167,7 +167,7 @@ function resolveIconLibrary(cookieValue: string | null | undefined): IconLibrary
  * Mirror client TranslationContext merge order:
  * 1) frontend `/locales/{lang|en}.json` base
  * 2) backend primary (`en`) overlays (custom/admin strings)
- * 3) backend selected locale overlays (installed FeatherCloud / uploaded langs)
+ * 3) backend selected locale overlays (installed AegisOneCloud / uploaded langs)
  */
 export const getServerBootData = cache(
     async (cookieLocale?: string | null, cookieIconLibrary?: string | null): Promise<ServerBootData> => {

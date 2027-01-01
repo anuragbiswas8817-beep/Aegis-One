@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,11 +20,11 @@ import { useRouter, useParams } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Select } from '@/components/ui/select-native';
 import { Tabs, TabsContent, TabsTrigger } from '@/components/ui/tabs';
 import { ScrollableTabsList } from '@/components/ui/scrollable-tabs-list';
@@ -45,7 +45,7 @@ import {
     Terminal,
     Star,
 } from 'lucide-react';
-import { ImageAttachmentField } from '@/components/featherui/ImageAttachmentField';
+import { ImageAttachmentField } from '@/components/aegisoneui/ImageAttachmentField';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { SpellInheritanceField } from '@/components/admin/SpellInheritanceField';
@@ -53,7 +53,7 @@ import { SpellConfigField } from '@/components/admin/SpellConfigField';
 import { SpellVersionsPanel } from '@/components/admin/spell-versions/SpellVersionsPanel';
 import { spellConfigPayload, spellConfigText } from '@/lib/spellConfig';
 import { isEnabled } from '@/lib/utils';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import {
     EMPTY_SPELL_CRASH_POLICY,
     SpellCrashPolicyCard,
@@ -418,7 +418,7 @@ export default function EditSpellPage() {
                             <ArrowLeft className='mr-2 h-4 w-4' />
                             {t('common.back')}
                         </Button>
-                        <Button onClick={handleSave} loading={saving} data-fp-save-shortcut>
+                        <Button onClick={handleSave} loading={saving} data-aegisone-save-shortcut>
                             {t('admin.spells.form.submit_update')}
                         </Button>
                     </div>

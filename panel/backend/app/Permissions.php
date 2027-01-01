@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -17,12 +17,12 @@
 
 /**
  * Permission Nodes Constants
- * Auto-generated from permission_nodes.fpperm.
+ * Auto-generated from permission_nodes.aegisoneperm.
  */
 
 /**
  * ⚠️  WARNING: Do not modify this file manually!
- * This file is auto-generated from permission_nodes.fpperm
+ * This file is auto-generated from permission_nodes.aegisoneperm
  * Use 'php App permissionExport' to regenerate this file
  * Manual modifications will be overwritten on next generation.
  */
@@ -239,15 +239,15 @@ class Permissions
     /** Delete subdomains */
     public const ADMIN_SUBDOMAINS_DELETE = 'admin.subdomains.delete';
 
-    // Admin FeatherZeroTrust Permissions
-    /** View FeatherZeroTrust scanner */
-    public const ADMIN_FEATHERZEROTRUST_VIEW = 'admin.featherzerotrust.view';
-    /** Run scans with FeatherZeroTrust */
-    public const ADMIN_FEATHERZEROTRUST_SCAN = 'admin.featherzerotrust.scan';
-    /** Configure FeatherZeroTrust settings */
-    public const ADMIN_FEATHERZEROTRUST_CONFIGURE = 'admin.featherzerotrust.configure';
-    /** Manage FeatherZeroTrust */
-    public const ADMIN_FEATHERZEROTRUST_MANAGE = 'admin.featherzerotrust.manage';
+    // Admin AegisOneZeroTrust Permissions
+    /** View AegisOneZeroTrust scanner */
+    public const ADMIN_AEGISONEZEROTRUST_VIEW = 'admin.aegisonezerotrust.view';
+    /** Run scans with AegisOneZeroTrust */
+    public const ADMIN_AEGISONEZEROTRUST_SCAN = 'admin.aegisonezerotrust.scan';
+    /** Configure AegisOneZeroTrust settings */
+    public const ADMIN_AEGISONEZEROTRUST_CONFIGURE = 'admin.aegisonezerotrust.configure';
+    /** Manage AegisOneZeroTrust */
+    public const ADMIN_AEGISONEZEROTRUST_MANAGE = 'admin.aegisonezerotrust.manage';
 
     // Admin Notifications Permissions
     /** View notifications */
@@ -964,28 +964,28 @@ class Permissions
                 'description' => 'Delete subdomains',
             ],
             [
-                'constant' => 'ADMIN_FEATHERZEROTRUST_VIEW',
-                'value' => self::ADMIN_FEATHERZEROTRUST_VIEW,
-                'category' => 'Admin FeatherZeroTrust',
-                'description' => 'View FeatherZeroTrust scanner',
+                'constant' => 'ADMIN_AEGISONEZEROTRUST_VIEW',
+                'value' => self::ADMIN_AEGISONEZEROTRUST_VIEW,
+                'category' => 'Admin AegisOneZeroTrust',
+                'description' => 'View AegisOneZeroTrust scanner',
             ],
             [
-                'constant' => 'ADMIN_FEATHERZEROTRUST_SCAN',
-                'value' => self::ADMIN_FEATHERZEROTRUST_SCAN,
-                'category' => 'Admin FeatherZeroTrust',
-                'description' => 'Run scans with FeatherZeroTrust',
+                'constant' => 'ADMIN_AEGISONEZEROTRUST_SCAN',
+                'value' => self::ADMIN_AEGISONEZEROTRUST_SCAN,
+                'category' => 'Admin AegisOneZeroTrust',
+                'description' => 'Run scans with AegisOneZeroTrust',
             ],
             [
-                'constant' => 'ADMIN_FEATHERZEROTRUST_CONFIGURE',
-                'value' => self::ADMIN_FEATHERZEROTRUST_CONFIGURE,
-                'category' => 'Admin FeatherZeroTrust',
-                'description' => 'Configure FeatherZeroTrust settings',
+                'constant' => 'ADMIN_AEGISONEZEROTRUST_CONFIGURE',
+                'value' => self::ADMIN_AEGISONEZEROTRUST_CONFIGURE,
+                'category' => 'Admin AegisOneZeroTrust',
+                'description' => 'Configure AegisOneZeroTrust settings',
             ],
             [
-                'constant' => 'ADMIN_FEATHERZEROTRUST_MANAGE',
-                'value' => self::ADMIN_FEATHERZEROTRUST_MANAGE,
-                'category' => 'Admin FeatherZeroTrust',
-                'description' => 'Manage FeatherZeroTrust',
+                'constant' => 'ADMIN_AEGISONEZEROTRUST_MANAGE',
+                'value' => self::ADMIN_AEGISONEZEROTRUST_MANAGE,
+                'category' => 'Admin AegisOneZeroTrust',
+                'description' => 'Manage AegisOneZeroTrust',
             ],
             [
                 'constant' => 'ADMIN_NOTIFICATIONS_VIEW',

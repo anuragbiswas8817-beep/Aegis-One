@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -14,9 +14,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Input } from '@/components/featherui/Input';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Input } from '@/components/aegisoneui/Input';
+import { Button } from '@/components/aegisoneui/Button';
 import { Settings, Plus, Trash2 } from 'lucide-react';
 import type { KVPair } from './page';
 import { TabHintCard, TabSection } from './TabPrimitives';
@@ -69,7 +69,7 @@ function KeyValueList({
                 }
             >
                 {pairs.length === 0 ? (
-                    <div className='fp-surface rounded-lg border border-dashed px-4 py-8 text-center'>
+                    <div className='aegisone-surface rounded-lg border border-dashed px-4 py-8 text-center'>
                         <p className='text-muted-foreground text-xs'>{emptyLabel}</p>
                     </div>
                 ) : (
@@ -77,7 +77,7 @@ function KeyValueList({
                         {pairs.map((pair, index) => (
                             <div
                                 key={index}
-                                className='fp-surface-inset grid grid-cols-1 gap-3 rounded-lg border p-3 md:grid-cols-[1fr_1fr_auto] md:items-center'
+                                className='aegisone-surface-inset grid grid-cols-1 gap-3 rounded-lg border p-3 md:grid-cols-[1fr_1fr_auto] md:items-center'
                             >
                                 <Input
                                     className='flex-1'
@@ -153,7 +153,7 @@ export function AdvancedTab({
                     }
                 >
                     {params.length === 0 ? (
-                        <div className='fp-surface rounded-lg border border-dashed px-4 py-8 text-center'>
+                        <div className='aegisone-surface rounded-lg border border-dashed px-4 py-8 text-center'>
                             <p className='text-muted-foreground text-xs'>{t('admin.vdsNodes.advanced.no_params')}</p>
                         </div>
                     ) : (
@@ -161,7 +161,7 @@ export function AdvancedTab({
                             {params.map((pair, index) => (
                                 <div
                                     key={index}
-                                    className='fp-surface-inset grid grid-cols-1 gap-3 rounded-lg border p-3 md:grid-cols-[1fr_1fr_auto] md:items-center'
+                                    className='aegisone-surface-inset grid grid-cols-1 gap-3 rounded-lg border p-3 md:grid-cols-[1fr_1fr_auto] md:items-center'
                                 >
                                     <Input
                                         className='flex-1'

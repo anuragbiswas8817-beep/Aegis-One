@@ -1,5 +1,5 @@
 #!/bin/bash
-# FeatherPanel/FeatherWings Docker Installation Script
+# AegisOne/AegisOneWings Docker Installation Script
 # Docker-only installer/uninstaller for Ubuntu/Debian
 
 if [ "$EUID" -ne 0 ]; then
@@ -24,6 +24,9 @@ REFRESH_DOCKER_UPDATER_ONLY=false
 INSTALL_PANEL_COMMAND_ONLY=false
 USE_CLI_INSTALLER=false
 SYSTEM_CLEANUP=false
+LOCAL_DIR_CLI=""
+LOCAL_NODE=false
+WINGS_METHOD_CLI=""
 SCRIPT_VERSION="2.1.17-dev"
 
 while [[ $# -gt 0 ]]; do
@@ -55,6 +58,25 @@ while [[ $# -gt 0 ]]; do
 		SYSTEM_CLEANUP=true
 		shift
 		;;
+	--local-dir)
+		# Install panel/wings files from a local AegisOne checkout (offline/LAN/IPv6-only friendly).
+		LOCAL_DIR_CLI="$2"
+		shift 2
+		;;
+	--local)
+		# Auto-detect a local checkout around this script (panel/installer/install.bash).
+		LOCAL_DIR_CLI="__AUTO__"
+		shift
+		;;
+	--local-node)
+		# After install, create a local Location + Node in the panel and configure/online this Wings.
+		LOCAL_NODE=true
+		shift
+		;;
+	--wings-method)
+		WINGS_METHOD_CLI="$2"
+		shift 2
+		;;
 	--dev)
 		USE_DEV=true
 		shift
@@ -77,49 +99,49 @@ while [[ $# -gt 0 ]]; do
 		REFRESH_DOCKER_UPDATER_ONLY=true
 		shift
 		;;
-	--install-featherpanel-command-only)
-		# Used by `feathercli install` to reuse the wrapper script below.
+	--install-aegisone-command-only)
+		# Used by `aegisonecli install` to reuse the wrapper script below.
 		INSTALL_PANEL_COMMAND_ONLY=true
 		shift
 		;;
 	--cli-installer)
-		# Experimental: install FeatherCLI, then hand over to `feathercli install`.
+		# Experimental: install AegisOneCLI, then hand over to `aegisonecli install`.
 		USE_CLI_INSTALLER=true
 		shift
 		;;
 	--wings-install-only)
-		FP_COMPONENT=wings
-		FP_ACTION=install
-		FP_WINGS_SKIP_CONFIGURE=true
+		AEGISONE_COMPONENT=wings
+		AEGISONE_ACTION=install
+		AEGISONE_WINGS_SKIP_CONFIGURE=true
 		shift
 		;;
 	--quilld-install-only)
-		FP_COMPONENT=featherquilld
-		FP_ACTION=install
-		FP_QUILLD_SKIP_CONFIGURE=true
+		AEGISONE_COMPONENT=aegisonequilld
+		AEGISONE_ACTION=install
+		AEGISONE_QUILLD_SKIP_CONFIGURE=true
 		shift
 		;;
-	--feathertail-install-only | --proxmox-install-only)
-		FP_COMPONENT=feathertail
-		FP_ACTION=install
+	--aegisonetail-install-only | --proxmox-install-only)
+		AEGISONE_COMPONENT=aegisonetail
+		AEGISONE_ACTION=install
 		shift
 		;;
-	featherquilld | quilld)
+	aegisonequilld | quilld)
 		# Positional shorthand for panel-generated / documented quick install (step 1 only).
-		FP_COMPONENT=featherquilld
-		FP_ACTION=install
-		FP_QUILLD_SKIP_CONFIGURE=true
+		AEGISONE_COMPONENT=aegisonequilld
+		AEGISONE_ACTION=install
+		AEGISONE_QUILLD_SKIP_CONFIGURE=true
 		shift
 		;;
-	feathertail | proxmox | tail)
-		FP_COMPONENT=feathertail
-		FP_ACTION=install
+	aegisonetail | proxmox | tail)
+		AEGISONE_COMPONENT=aegisonetail
+		AEGISONE_ACTION=install
 		shift
 		;;
 	--help | -h)
-		echo "FeatherPanel Installer"
+		echo "AegisOne Installer"
 		echo ""
-		echo "Usage: $0 [OPTIONS] [featherquilld|quilld|feathertail|proxmox]"
+		echo "Usage: $0 [OPTIONS] [aegisonequilld|quilld|aegisonetail|proxmox]"
 		echo ""
 		echo "Options:"
 		echo "  --skip-os-check        Skip OS version compatibility checks"
@@ -128,22 +150,27 @@ while [[ $# -gt 0 ]]; do
 		echo "  --skip-virt-check      Skip virtualization compatibility checks"
 		echo "  --skip-system-update   Skip the optional apt update/upgrade prompt and essentials bootstrap"
 		echo "  --system-cleanup       Opt-in apt purge + autoremove after essentials (risky on production hosts)"
-		echo "  --refresh-docker-updater-only  Rewrite /etc/featherpanel host updater scripts only (no full install)"
-		echo "  --install-featherpanel-command-only  Install the global 'featherpanel' command only"
-		echo "  --cli-installer        EXPERIMENTAL: install FeatherCLI and run the new C# installer (feathercli install)"
-		echo "                         Same as FEATHERPANEL_EXPERIMENTAL_INSTALLER=true (e.g. curl ... | FEATHERPANEL_EXPERIMENTAL_INSTALLER=true bash)"
-		echo "  --wings-install-only   Install FeatherWings only (no setup wizard; for panel quick-setup step 1)"
-		echo "  --quilld-install-only  Install FeatherQuilld only (no setup wizard; for panel quick-setup step 1)"
-		echo "  --feathertail-install-only  Install FeatherTail only (APT on Proxmox node)"
-		echo "  featherquilld|quilld   Same as --quilld-install-only"
-		echo "  feathertail|proxmox    Same as --feathertail-install-only"
-		echo "  Env for daemons:       FP_WINGS_METHOD = apt|direct  FP_WINGS_CHANNEL = stable|nightly"
-		echo "                         FP_QUILLD_CHANNEL = stable|nightly  (FeatherQuilld is APT-only)"
-		echo "                         FP_TAIL_CHANNEL = stable|nightly  (FeatherTail is APT-only)"
-		echo "                         FP_CLI_METHOD = apt|direct  FP_CLI_CHANNEL = stable|nightly"
-		echo "                         FP_SYSTEM_UPGRADE = yes|no  (optional full apt upgrade at start; default: ask / no if non-interactive)"
-		echo "                         FP_COMPONENT=featherquilld FP_ACTION=install FP_QUILLD_SKIP_CONFIGURE=true"
-		echo "  --dev                  Use latest dev release images"
+		echo "  --refresh-docker-updater-only  Rewrite /etc/aegisone host updater scripts only (no full install)"
+		echo "  --install-aegisone-command-only  Install the global 'aegisone' command only"
+		echo "  --cli-installer        EXPERIMENTAL: install AegisOneCLI and run the new C# installer (aegisonecli install)"
+		echo "                         Same as AEGISONE_EXPERIMENTAL_INSTALLER=true (e.g. curl ... | AEGISONE_EXPERIMENTAL_INSTALLER=true bash)"
+		echo "  --wings-install-only   Install AegisOneWings only (no setup wizard; for panel quick-setup step 1)"
+		echo "  --quilld-install-only  Install AegisOneQuilld only (no setup wizard; for panel quick-setup step 1)"
+		echo "  --aegisonetail-install-only  Install AegisOneTail only (APT on Proxmox node)"
+		echo "  aegisonequilld|quilld   Same as --quilld-install-only"
+		echo "  aegisonetail|proxmox    Same as --aegisonetail-install-only"
+		echo "  Env for daemons:       AEGISONE_WINGS_METHOD = apt|direct  AEGISONE_WINGS_CHANNEL = stable|nightly"
+		echo "                         AEGISONE_QUILLD_CHANNEL = stable|nightly  (AegisOneQuilld is APT-only)"
+		echo "                         AEGISONE_TAIL_CHANNEL = stable|nightly  (AegisOneTail is APT-only)"
+		echo "                         AEGISONE_CLI_METHOD = apt|direct  AEGISONE_CLI_CHANNEL = stable|nightly"
+		echo "                         AEGISONE_SYSTEM_UPGRADE = yes|no  (optional full apt upgrade at start; default: ask / no if non-interactive)"
+		echo "                         AEGISONE_COMPONENT=aegisonequilld AEGISONE_ACTION=install AEGISONE_QUILLD_SKIP_CONFIGURE=true"
+		echo "  --local-dir DIR        Install panel + Wings files from a local checkout at DIR (no download)"
+	echo "  --local                Auto-detect a local checkout around this script (panel/installer/install.bash)"
+	echo "  --local-node           Also initialize a local node: create Location + Node in the panel," 
+	echo "                         configure this Wings with join-data, start it and wait until it is online"
+	echo "  --wings-method M       Wings install method: github (release binary, default) | source (build) | apt (legacy upstream APT)"
+	echo "  --dev                  Use latest dev release images"
 		echo "  --dev-branch BRANCH    Use dev images for specific branch (e.g., develop, main)"
 		echo "  --dev-sha SHA          Use dev images for specific commit SHA (requires --dev-branch)"
 		echo "  --config, -c           Open configuration manager"
@@ -161,7 +188,7 @@ while [[ $# -gt 0 ]]; do
 		echo ""
 		echo "Support (install failures / tickets):"
 		echo "  Failed installs may upload logs automatically - share those URLs in your ticket."
-		echo "  Remote shell (sshx) is only for when FeatherPanel devs ask for access in an"
+		echo "  Remote shell (sshx) is only for when AegisOne devs ask for access in an"
 		echo "  active support ticket. See Admin → Settings → Support in the panel, or run"
 		echo "  the installer until it fails to see sshx steps in the log output."
 		exit 0
@@ -174,10 +201,50 @@ while [[ $# -gt 0 ]]; do
 	esac
 done
 
+
+# Local checkout detection (before any package-manager work): when this script
+# runs from a file inside an AegisOne checkout, panel/ + wings/ are available
+# locally and the installer can install from them without downloading - which
+# also makes IPv6-only / NATed / offline-LAN hosts work. curl|bash has no
+# script file, so detection only applies to file runs (or --local-dir).
+AEGISONE_LOCAL_DIR="${AEGISONE_LOCAL_DIR:-}"
+if [ -n "$LOCAL_DIR_CLI" ] && [ "$LOCAL_DIR_CLI" != "__AUTO__" ]; then
+	AEGISONE_LOCAL_DIR="$LOCAL_DIR_CLI"
+fi
+_aegisone_script_dir=""
+if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
+	_aegisone_script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || true)"
+fi
+if [ -z "$AEGISONE_LOCAL_DIR" ] && [ -n "$_aegisone_script_dir" ]; then
+	for _aegisone_cand in "$_aegisone_script_dir/../../.." "$_aegisone_script_dir/../.." "$_aegisone_script_dir/.."; do
+		_aegisone_cand="$(cd "$_aegisone_cand" 2>/dev/null && pwd || true)"
+		if [ -n "$_aegisone_cand" ] && [ -f "$_aegisone_cand/panel/docker-compose.yml" ] && [ -f "$_aegisone_cand/wings/go.mod" ] && [ -f "$_aegisone_cand/panel/backend/composer.json" ]; then
+			AEGISONE_LOCAL_DIR="$_aegisone_cand"
+			break
+		fi
+	done
+fi
+if [ "$LOCAL_DIR_CLI" = "__AUTO__" ] && [ -z "$AEGISONE_LOCAL_DIR" ]; then
+	echo "Error: --local given but no AegisOne checkout found around this script." >&2
+	echo "Run it from a clone (panel/installer/install.bash) or pass --local-dir /path/to/Aegis-One." >&2
+	exit 1
+fi
+if [ -n "$AEGISONE_LOCAL_DIR" ] && [ ! -f "$AEGISONE_LOCAL_DIR/panel/docker-compose.yml" ]; then
+	echo "Error: AEGISONE_LOCAL_DIR=$AEGISONE_LOCAL_DIR does not look like an AegisOne checkout (panel/docker-compose.yml missing)." >&2
+	exit 1
+fi
+[ -n "$AEGISONE_LOCAL_DIR" ] && export AEGISONE_LOCAL_DIR
+if [ -n "$WINGS_METHOD_CLI" ]; then
+	export AEGISONE_WINGS_METHOD="$WINGS_METHOD_CLI"
+fi
+case "$(printf '%s' "${AEGISONE_LOCAL_NODE:-}" | tr '[:upper:]' '[:lower:]')" in
+1 | true | yes | on) LOCAL_NODE=true ;;
+esac
+
 # Experimental C# installer, also switchable from the environment so `curl | bash` needs no flags:
-#   curl -sSL https://get.featherpanel.com/installer.sh | FEATHERPANEL_EXPERIMENTAL_INSTALLER=true bash
+#   curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | AEGISONE_EXPERIMENTAL_INSTALLER=true bash
 # (the variable must be on the bash side of the pipe, or exported before).
-case "$(printf '%s' "${FEATHERPANEL_EXPERIMENTAL_INSTALLER:-${FP_CLI_INSTALLER:-}}" | tr '[:upper:]' '[:lower:]')" in
+case "$(printf '%s' "${AEGISONE_EXPERIMENTAL_INSTALLER:-${AEGISONE_CLI_INSTALLER:-}}" | tr '[:upper:]' '[:lower:]')" in
 1 | true | yes | on) USE_CLI_INSTALLER=true ;;
 esac
 
@@ -185,7 +252,7 @@ esac
 # Keep the supported Bash installer as the default and never block automation.
 if [ "$USE_CLI_INSTALLER" = false ] && { [ -t 0 ] || { [ -t 1 ] && { : </dev/tty; } 2>/dev/null; }; }; then
 	echo ""
-	echo "FeatherPanel has a new experimental C# installer."
+	echo "AegisOne has a new experimental C# installer."
 	echo "Would you like to try it? It may be less stable than this Bash installer."
 	printf "Use the experimental C# installer? (y/N): "
 	CLI_INSTALLER_CHOICE=""
@@ -199,7 +266,7 @@ if [ "$USE_CLI_INSTALLER" = false ] && { [ -t 0 ] || { [ -t 1 ] && { : </dev/tty
 	esac
 fi
 
-# Flags `feathercli install` understands, collected before load_config can change any of these variables.
+# Flags `aegisonecli install` understands, collected before load_config can change any of these variables.
 CLI_FORWARD_ARGS=()
 [ "$CLI_SKIP_OS_CHECK_SET" = true ] && CLI_FORWARD_ARGS+=(--skip-os-check)
 [ "$SKIP_INSTALL_CHECK" = true ] && CLI_FORWARD_ARGS+=(--skip-install-check)
@@ -213,22 +280,174 @@ elif [ "$USE_DEV" = true ]; then
 fi
 [ -n "$DEV_SHA" ] && CLI_FORWARD_ARGS+=(--dev-sha "$DEV_SHA")
 CLI_SUBCOMMAND=()
-case "${FP_COMPONENT:-}" in
+case "${AEGISONE_COMPONENT:-}" in
 wings) CLI_SUBCOMMAND=(wings --only) ;;
-featherquilld) CLI_SUBCOMMAND=(quilld --only) ;;
-feathertail) CLI_SUBCOMMAND=(tail) ;;
+aegisonequilld) CLI_SUBCOMMAND=(quilld --only) ;;
+aegisonetail) CLI_SUBCOMMAND=(tail) ;;
 esac
 
-LOG_DIR=/var/www/featherpanel
+LOG_DIR=/var/www/aegisone
 LOG_FILE=$LOG_DIR/install.log
-BACKUP_DIR="/var/www/featherpanel/backups"
-WINGS_BACKUP_DIR="/var/lib/featherpanel/wings_backup"
-WINGS_MIGRATION_DIR="/var/lib/featherpanel/wings_migrations"
-WINGS_CONFIG_FILE="/etc/featherpanel/config.yml"
-WINGS_VOLUMES_DEFAULT="/var/lib/featherpanel/volumes"
-WINGS_BACKUPS_DEFAULT="/var/lib/featherpanel/backups"
-CONFIG_FILE="/var/www/featherpanel/.featherpanel.conf"
+BACKUP_DIR="/var/www/aegisone/backups"
+WINGS_BACKUP_DIR="/var/lib/aegisone/wings_backup"
+WINGS_MIGRATION_DIR="/var/lib/aegisone/wings_migrations"
+WINGS_CONFIG_FILE="/etc/aegisone/config.yml"
+WINGS_VOLUMES_DEFAULT="/var/lib/aegisone/volumes"
+WINGS_BACKUPS_DEFAULT="/var/lib/aegisone/backups"
+CONFIG_FILE="/var/www/aegisone/.aegisone.conf"
 COMPOSE_FILE_PATH="$LOG_DIR/docker-compose.yml"
+
+# --- GitHub / local checkout source ---------------------------------------
+# Canonical upstream for this fork. Override with AEGISONE_GITHUB_OWNER /
+# AEGISONE_GITHUB_REPO / AEGISONE_GITHUB_REF (branch, tag or SHA).
+AEGISONE_GITHUB_OWNER="${AEGISONE_GITHUB_OWNER:-anuragbiswas8817-beep}"
+AEGISONE_GITHUB_REPO="${AEGISONE_GITHUB_REPO:-Aegis-One}"
+export AEGISONE_GITHUB_OWNER AEGISONE_GITHUB_REPO
+
+aegisone_github_url() {
+	echo "https://github.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}"
+}
+
+aegisone_github_raw_url() {
+	# $1 = path suffix after the repo, e.g. refs/heads/main/panel/installer/install.bash
+	echo "https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/$1"
+}
+
+aegisone_github_ref() {
+	if [ -n "${AEGISONE_GITHUB_REF:-}" ]; then
+		echo "$AEGISONE_GITHUB_REF"
+		return 0
+	fi
+	if [ -n "${DEV_SHA:-}" ]; then
+		echo "$DEV_SHA"
+		return 0
+	fi
+	if [ "${USE_DEV:-false}" = "true" ]; then
+		echo "${DEV_BRANCH:-develop}"
+		return 0
+	fi
+	local tag=""
+	if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "${AEGISONE_LOCAL_DIR}/panel/backend/composer.json" ]; then
+		tag="$(grep -m1 '"version"' "${AEGISONE_LOCAL_DIR}/panel/backend/composer.json" | sed -E 's/.*"version"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/' | sed -E 's/^v//' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+' || true)"
+	fi
+	if [ -z "$tag" ]; then
+		tag="$(get_latest_panel_release_tag 2>/dev/null || true)"
+	fi
+	if [ -n "$tag" ]; then
+		echo "v${tag#v}"
+	else
+		echo "main"
+	fi
+}
+
+# Materialize the monorepo (panel/ + wings/) at $1: from the local checkout
+# when AEGISONE_LOCAL_DIR is set, otherwise the GitHub archive tarball.
+aegisone_fetch_repo_tree() {
+	local dest="$1"
+	mkdir -p "$dest"
+	if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "${AEGISONE_LOCAL_DIR}/panel/docker-compose.yml" ]; then
+		log_info "Using local AegisOne checkout: ${AEGISONE_LOCAL_DIR}"
+		if command -v rsync >/dev/null 2>&1; then
+			rsync -a --exclude=.git --exclude=node_modules --exclude=.next --exclude=vendor --exclude=dist "${AEGISONE_LOCAL_DIR}/" "${dest}/" || return 1
+		else
+			(cd "${AEGISONE_LOCAL_DIR}" && tar --exclude=.git --exclude=node_modules --exclude=.next --exclude=vendor --exclude=dist -cf - .) | (cd "$dest" && tar -xf -) || return 1
+		fi
+		return 0
+	fi
+	local ref url tmp extract top
+	ref="$(aegisone_github_ref)"
+	url="https://github.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/archive/${ref}.tar.gz"
+	log_info "Downloading AegisOne sources from GitHub (${ref})..."
+	tmp="$(mktemp)"
+	extract="$(mktemp -d)"
+	if ! curl -fL --retry 3 -o "$tmp" "$url"; then
+		log_error "Failed to download ${url}"
+		rm -rf "$tmp" "$extract"
+		return 1
+	fi
+	if ! tar -xzf "$tmp" -C "$extract"; then
+		log_error "Failed to extract the AegisOne tarball."
+		rm -rf "$tmp" "$extract"
+		return 1
+	fi
+	top="$(ls -A "$extract" | head -n1)"
+	if ! cp -a "${extract}/${top}/." "${dest}/"; then
+		log_error "Failed to stage the AegisOne tarball."
+		rm -rf "$tmp" "$extract"
+		return 1
+	fi
+	rm -rf "$tmp" "$extract"
+	[ -f "${dest}/panel/docker-compose.yml" ]
+}
+
+# Copy the panel/ subtree of a monorepo checkout ($1) into the panel dir
+# ($2), preserving an existing .env, install.log and .install_mode.
+aegisone_copy_panel_tree() {
+	local src="$1/panel" dest="$2" keep_dir
+	if [ ! -f "${src}/docker-compose.yml" ]; then
+		log_error "Panel tree not found under $1 (expected ${src})."
+		return 1
+	fi
+	mkdir -p "$dest"
+	keep_dir="$(mktemp -d)"
+	[ -f "${dest}/backend/storage/config/.env" ] && cp -a "${dest}/backend/storage/config/.env" "${keep_dir}/dotenv.bak" || true
+	[ -f "${dest}/install.log" ] && cp -a "${dest}/install.log" "${keep_dir}/install.log.bak" || true
+	[ -f "${dest}/.install_mode" ] && cp -a "${dest}/.install_mode" "${keep_dir}/install_mode.bak" || true
+	if ! cp -a "${src}/." "${dest}/"; then
+		rm -rf "$keep_dir"
+		return 1
+	fi
+	[ -f "${keep_dir}/dotenv.bak" ] && cp -a "${keep_dir}/dotenv.bak" "${dest}/backend/storage/config/.env" || true
+	[ -f "${keep_dir}/install.log.bak" ] && cp -a "${keep_dir}/install.log.bak" "${dest}/install.log" || true
+	[ -f "${keep_dir}/install_mode.bak" ] && cp -a "${keep_dir}/install_mode.bak" "${dest}/.install_mode" || true
+	rm -rf "$keep_dir"
+}
+
+aegisone_bracket_host() {
+	case "$1" in
+	\[*\]) echo "$1" ;;
+	*:*) echo "[$1]" ;;
+	*) echo "$1" ;;
+	esac
+}
+
+# Print a dotted-path scalar from JSON on stdin: jq, then python3, then php,
+# then a sed fallback for plain string values.
+aegisone_json_str() {
+	local path="$1"
+	if command -v jq >/dev/null 2>&1; then
+		jq -r --arg p "$path" 'reduce($p | split(".")[]; .; .[.] // empty)' 2>/dev/null
+		return 0
+	fi
+	if command -v python3 >/dev/null 2>&1; then
+		python3 -c 'import json,sys; from functools import reduce; d=json.load(sys.stdin); v=reduce(lambda a,k: a[k] if isinstance(a,dict) else None, sys.argv[1].split("."), d); print("" if v is None else v)' "$path" 2>/dev/null
+		return 0
+	fi
+	if command -v php >/dev/null 2>&1; then
+		AEGISONE_JSON_PATH="$path" php -r '$d=json_decode(file_get_contents("php://stdin"),true); $v=$d; foreach(explode(".", getenv("AEGISONE_JSON_PATH")) as $k){ $v=is_array($v)?($v[$k]??null):null; } echo is_scalar($v)?(string)$v:"";' 2>/dev/null
+		return 0
+	fi
+	local last="${path##*.}"
+	sed -n "s/.*\"${last}\"[[:space:]]*:[[:space:]]*\"\([^\"]*\)\".*/\1/p" | head -n1
+}
+
+# Print the id of the first object with .name == $1 in a JSON array on stdin.
+aegisone_json_id_by_name() {
+	local wanted="$1"
+	if command -v jq >/dev/null 2>&1; then
+		jq -r --arg n "$wanted" '[.[] | select(type == "object") | select(.name == $n) | .id][0] // empty' 2>/dev/null
+		return 0
+	fi
+	if command -v python3 >/dev/null 2>&1; then
+		python3 -c 'import json,sys; d=json.load(sys.stdin); print(next((str(x.get("id","")) for x in d if isinstance(x,dict) and x.get("name")==sys.argv[1]), ""), end="")' "$wanted" 2>/dev/null
+		return 0
+	fi
+	if command -v php >/dev/null 2>&1; then
+		AEGISONE_JSON_NAME="$wanted" php -r '$d=json_decode(file_get_contents("php://stdin"),true); foreach((array)$d as $x){ if(is_array($x)&&($x["name"]??null)===getenv("AEGISONE_JSON_NAME")){ echo $x["id"]; break; } }' 2>/dev/null
+		return 0
+	fi
+	grep -o ""id"[[:space:]]*:[[:space:]]*"*[0-9]*"*[^}]*"name"[[:space:]]*:[[:space:]]*"${wanted}"" | head -n1 | grep -o '[0-9][0-9]*' | head -n1
+}
 
 mkdir -p "$LOG_DIR"
 touch "$LOG_FILE" 2>/dev/null || true
@@ -249,7 +468,7 @@ log_init() {
 	{
 		echo "========================================"
 		date '+%Y-%m-%d %H:%M:%S %Z' | sed 's/^/[START] /'
-		echo "Script: FeatherPanel Installer"
+		echo "Script: AegisOne Installer"
 		echo "========================================"
 	} >>"$LOG_FILE" 2>&1
 }
@@ -332,18 +551,18 @@ run_with_spinner() {
 }
 
 support_hint() {
-	echo -e "${YELLOW}Need help?${NC} Join Discord: ${BLUE}https://discord.mythical.systems${NC}  Docs: ${BLUE}https://docs.mythical.systems${NC}"
+	echo -e "${YELLOW}Need help?${NC} Join Discord: ${BLUE}https://github.com/anuragbiswas8817-beep/Aegis-One/issues${NC}  Docs: ${BLUE}https://github.com/anuragbiswas8817-beep/Aegis-One${NC}"
 }
 
-# Remote shell via sshx - only for users actively in a FeatherPanel dev support ticket.
+# Remote shell via sshx - only for users actively in a AegisOne dev support ticket.
 show_sshx_support_hint() {
 	echo ""
 	echo -e "${RED}${BOLD}⚠️  Remote shell (sshx) - ticket-only${NC}"
-	echo -e "${YELLOW}Use this ${BOLD}only${NC}${YELLOW} if you are ${BOLD}actively talking with FeatherPanel developers right now${NC}${YELLOW} in a support ticket${NC}"
+	echo -e "${YELLOW}Use this ${BOLD}only${NC}${YELLOW} if you are ${BOLD}actively talking with AegisOne developers right now${NC}${YELLOW} in a support ticket${NC}"
 	echo -e "${YELLOW}and they explicitly asked you to share shell access.${NC}"
 	echo -e "${RED}An sshx link gives anyone full SSH access to this server. Do not share it outside that ticket.${NC}"
 	echo ""
-	echo -e "${BOLD}If a FeatherPanel dev requested remote access in your open ticket:${NC}"
+	echo -e "${BOLD}If a AegisOne dev requested remote access in your open ticket:${NC}"
 	echo -e "  ${CYAN}1.${NC} Install: ${BOLD}curl -sSf https://sshx.io/get | sh${NC}"
 	echo -e "  ${CYAN}2.${NC} Start:   ${BOLD}sshx${NC}"
 	echo -e "  ${CYAN}3.${NC} Copy the ${BOLD}Link:${NC} URL from the output and paste it only in that ticket."
@@ -355,19 +574,27 @@ show_sshx_support_hint() {
 ERROR_HANDLER_ACTIVE=0
 
 upload_logs_on_fail() {
+	# Log upload is opt-in for this fork: set AEGISONE_PASTE_URL to an
+	# mclo.gs-compatible paste endpoint to enable it. By default logs stay local.
+	if [ -z "${AEGISONE_PASTE_URL:-}" ]; then
+		log_warn "Log upload is disabled (set AEGISONE_PASTE_URL to enable). Full log: $LOG_FILE"
+		support_hint
+		show_sshx_support_hint
+		return 0
+	fi
 	if command -v curl >/dev/null 2>&1; then
-		log_info "Uploading logs to MythicalSystems Paste for diagnostics..."
+		log_info "Uploading logs to ${AEGISONE_PASTE_URL} for diagnostics..."
 		# Build a bounded excerpt from the *end* of the log file:
 		# - Line-based tails (e.g. last 4000 lines) drop the newest output when a few lines are huge
 		#   (docker/build spam), so the failure never appears in the upload.
 		# - Form-encoded POSTs can be truncated by limits; putting newest lines first (tac) keeps the
 		#   actual error at the top of the paste if the body is cut off.
-		# Paste API: https://pastes.mythicalsystems.org/log (mclo.gs-compatible; max ~10 MiB / 25k lines)
+		# Paste API: $AEGISONE_PASTE_URL (mclo.gs-compatible; max ~10 MiB / 25k lines)
 		TAIL_FILE="${LOG_FILE}.tail.tmp"
 		rm -f "$TAIL_FILE" 2>/dev/null || true
 		if [ -f "$LOG_FILE" ] && [ -r "$LOG_FILE" ]; then
 			{
-				echo "===== FeatherPanel installer log excerpt (most recent lines first below header) ====="
+				echo "===== AegisOne installer log excerpt (most recent lines first below header) ====="
 				date '+%Y-%m-%d %H:%M:%S %Z' 2>/dev/null || true
 				echo "Source: $LOG_FILE"
 				echo "====="
@@ -383,7 +610,7 @@ upload_logs_on_fail() {
 			} >"$TAIL_FILE" 2>/dev/null || true
 		else
 			{
-				echo "===== FeatherPanel installer log upload ====="
+				echo "===== AegisOne installer log upload ====="
 				echo "Log file missing or unreadable: $LOG_FILE"
 				date '+%Y-%m-%d %H:%M:%S %Z' 2>/dev/null || true
 			} >"$TAIL_FILE" 2>/dev/null || true
@@ -393,8 +620,8 @@ upload_logs_on_fail() {
 		fi
 		RESPONSE=$(curl -s --max-time 60 -X POST \
 			--data-urlencode "content@${TAIL_FILE}" \
-			--data-urlencode "source=featherpanel-installer" \
-			"https://pastes.mythicalsystems.org/log")
+			--data-urlencode "source=aegisone-installer" \
+			"${AEGISONE_PASTE_URL}")
 		rm -f "$TAIL_FILE" 2>/dev/null || true
 
 		# Parse JSON response
@@ -450,7 +677,7 @@ init_config() {
 	if [ ! -f "$CONFIG_FILE" ]; then
 		mkdir -p "$(dirname "$CONFIG_FILE")"
 		tee "$CONFIG_FILE" >/dev/null <<'EOF'
-# FeatherPanel Configuration
+# AegisOne Configuration
 # This file stores your preferences for the installer and panel
 
 # Auto-update settings
@@ -543,14 +770,14 @@ get_panel_port() {
 sync_panel_port_env() {
 	local panel_port
 	panel_port="$(get_panel_port)"
-	export FEATHERPANEL_PANEL_PORT="$panel_port"
+	export AEGISONE_PANEL_PORT="$panel_port"
 }
 
 ensure_docker_updater_env() {
-	local env_file="/var/www/featherpanel/.env"
+	local env_file="/var/www/aegisone/.env"
 	local updater_token=""
 
-	mkdir -p /var/www/featherpanel
+	mkdir -p /var/www/aegisone
 	if [ ! -f "$env_file" ]; then
 		touch "$env_file"
 		chmod 600 "$env_file"
@@ -567,7 +794,7 @@ ensure_docker_updater_env() {
 		else
 			printf 'DOCKER_UPDATER_TOKEN="%s"\n' "$updater_token" >>"$env_file"
 		fi
-		log_info "Generated DOCKER_UPDATER_TOKEN in /var/www/featherpanel/.env"
+		log_info "Generated DOCKER_UPDATER_TOKEN in /var/www/aegisone/.env"
 	fi
 }
 
@@ -580,7 +807,7 @@ configure_docker_updater_firewall() {
 	# compose networks (re)created later with fresh subnets.
 	if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -q "Status: active"; then
 		if ! ufw status 2>/dev/null | grep -qE "9418/tcp"; then
-			if ufw allow from 172.16.0.0/12 to any port 9418 proto tcp comment 'FeatherPanel updater (docker networks)' >>"$LOG_FILE" 2>&1; then
+			if ufw allow from 172.16.0.0/12 to any port 9418 proto tcp comment 'AegisOne updater (docker networks)' >>"$LOG_FILE" 2>&1; then
 				log_info "ufw: allowed Docker networks (172.16.0.0/12) to reach the panel updater on port 9418."
 			else
 				log_warn "Failed to allow updater port 9418 in ufw; in-panel updates may not reach the host updater."
@@ -599,25 +826,25 @@ configure_docker_updater_firewall() {
 
 setup_host_docker_updater() {
 	# The firewall rule is updater-implementation agnostic (socat fallback and the
-	# FeatherCLI updater both listen on 9418), so configure it before either path.
+	# AegisOneCLI updater both listen on 9418), so configure it before either path.
 	configure_docker_updater_firewall
 
-	# FeatherCLI ships a hardened updater (bound to the Docker gateway, panel containers only,
+	# AegisOneCLI ships a hardened updater (bound to the Docker gateway, panel containers only,
 	# async jobs with progress and branch switching). Prefer it when available.
-	if command -v feathercli >/dev/null 2>&1 && feathercli install updater setup --help >/dev/null 2>&1; then
-		if feathercli install updater setup >>"$LOG_FILE" 2>&1; then
-			log_info "Host updater installed via FeatherCLI (panel containers only, port 9418)."
+	if command -v aegisonecli >/dev/null 2>&1 && aegisonecli install updater setup --help >/dev/null 2>&1; then
+		if aegisonecli install updater setup >>"$LOG_FILE" 2>&1; then
+			log_info "Host updater installed via AegisOneCLI (panel containers only, port 9418)."
 			return 0
 		fi
-		log_warn "FeatherCLI updater setup failed; falling back to the socat updater."
+		log_warn "AegisOneCLI updater setup failed; falling back to the socat updater."
 	fi
 
-	local env_file="/var/www/featherpanel/.env"
+	local env_file="/var/www/aegisone/.env"
 	local updater_token=""
-	local updater_dir="/etc/featherpanel"
+	local updater_dir="/etc/aegisone"
 	local runner_script="${updater_dir}/docker-updater-run.sh"
 	local handler_script="${updater_dir}/docker-updater-handler.sh"
-	local service_file="/etc/systemd/system/featherpanel-docker-updater.service"
+	local service_file="/etc/systemd/system/aegisone-docker-updater.service"
 
 	if [ -f "$env_file" ] && grep -q '^DOCKER_UPDATER_TOKEN=' "$env_file"; then
 		updater_token=$(awk -F= '/^DOCKER_UPDATER_TOKEN=/{print $2; exit}' "$env_file" | tr -d '"' | tr -d "'")
@@ -632,10 +859,10 @@ setup_host_docker_updater() {
 
 	cat <<'EOF' >"$runner_script"
 #!/bin/bash
-# Host-side FeatherPanel stack refresh (invoked by docker-updater-handler over socat).
+# Host-side AegisOne stack refresh (invoked by docker-updater-handler over socat).
 set -uo pipefail
 
-PANEL_ROOT="/var/www/featherpanel"
+PANEL_ROOT="/var/www/aegisone"
 COMPOSE_FILE="${PANEL_ROOT}/docker-compose.yml"
 LOG_FILE="${PANEL_ROOT}/install.log"
 
@@ -644,22 +871,23 @@ log() {
 }
 
 refresh_host_updater_scripts() {
-	local log_file="/var/www/featherpanel/install.log"
-	local installer="/var/www/featherpanel/installer/install.bash"
-	local cache_dir="/var/www/featherpanel/.featherpanel-installer-cache"
+	local log_file="/var/www/aegisone/install.log"
+	local installer="/var/www/aegisone/installer/install.bash"
+	local cache_dir="/var/www/aegisone/.aegisone-installer-cache"
 	local tmp branch="develop"
 
-	mkdir -p /var/www/featherpanel "$cache_dir" || true
+	mkdir -p /var/www/aegisone "$cache_dir" || true
 	touch "$log_file" 2>/dev/null || true
 
-	if grep -q 'featherpanel-backend:dev-' /var/www/featherpanel/docker-compose.yml 2>/dev/null; then
-		branch=$(grep -m1 'featherpanel-backend:dev-' /var/www/featherpanel/docker-compose.yml | sed -n 's/.*featherpanel-backend:dev-\([^-]*\).*/\1/p' || true)
+	if grep -q 'aegisone-backend:dev-' /var/www/aegisone/docker-compose.yml 2>/dev/null; then
+		branch=$(grep -m1 'aegisone-backend:dev-' /var/www/aegisone/docker-compose.yml | sed -n 's/.*aegisone-backend:dev-\([^-]*\).*/\1/p' || true)
 		[ -z "$branch" ] && branch="develop"
 	fi
 
 	tmp="${cache_dir}/install.bash.tmp.$$"
 	# Canonical installer is on GitHub; VMs often have no local installer path.
-	if curl -fsSL -o "$tmp" "https://raw.githubusercontent.com/MythicalLTD/FeatherPanel/refs/heads/${branch}/installer/install.bash"; then
+	local installer_url="https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER:-anuragbiswas8817-beep}/${AEGISONE_GITHUB_REPO:-Aegis-One}/refs/heads/${branch}/panel/installer/install.bash"
+	if curl -fsSL -o "$tmp" "$installer_url"; then
 		bash "$tmp" --refresh-docker-updater-only >>"$log_file" 2>&1 || true
 		rm -f "$tmp"
 		return 0
@@ -676,39 +904,39 @@ refresh_compose_from_upstream() {
 	local upstream_name="docker-compose.yml"
 
 	# Match installer get_compose_file_url: dev stacks use docker-compose.v2.dev.yml from GitHub.
-	if grep -qE 'featherpanel-backend:dev|featherpanel-frontendv2:dev|featherpanel-async-runner:dev' "$COMPOSE_FILE" 2>/dev/null; then
+	if grep -qE 'aegisone-backend:dev|aegisone-frontendv2:dev|aegisone-async-runner:dev' "$COMPOSE_FILE" 2>/dev/null; then
 		upstream_name="docker-compose.v2.dev.yml"
-		if grep -q 'featherpanel-backend:dev-' "$COMPOSE_FILE" 2>/dev/null; then
-			branch=$(grep -m1 'featherpanel-backend:dev-' "$COMPOSE_FILE" | sed -n 's/.*featherpanel-backend:dev-\([^-]*\).*/\1/p' || true)
+		if grep -q 'aegisone-backend:dev-' "$COMPOSE_FILE" 2>/dev/null; then
+			branch=$(grep -m1 'aegisone-backend:dev-' "$COMPOSE_FILE" | sed -n 's/.*aegisone-backend:dev-\([^-]*\).*/\1/p' || true)
 			[ -z "$branch" ] && branch="develop"
 		fi
 	fi
 
-	local url="https://raw.githubusercontent.com/MythicalLTD/FeatherPanel/refs/heads/${branch}/${upstream_name}"
-	log "featherpanel-docker-updater: fetching ${url}"
+	local url="https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER:-anuragbiswas8817-beep}/${AEGISONE_GITHUB_REPO:-Aegis-One}/refs/heads/${branch}/panel/${upstream_name}"
+	log "aegisone-docker-updater: fetching ${url}"
 	if curl -fsSL -o "${COMPOSE_FILE}.new" "$url"; then
 		mv -f "${COMPOSE_FILE}.new" "$COMPOSE_FILE"
-		log "featherpanel-docker-updater: refreshed ${COMPOSE_FILE} from upstream (${upstream_name} @ ${branch})"
+		log "aegisone-docker-updater: refreshed ${COMPOSE_FILE} from upstream (${upstream_name} @ ${branch})"
 	else
 		rm -f "${COMPOSE_FILE}.new"
-		log "featherpanel-docker-updater: warning: could not download compose; keeping existing ${COMPOSE_FILE}"
+		log "aegisone-docker-updater: warning: could not download compose; keeping existing ${COMPOSE_FILE}"
 	fi
 }
 
-log "featherpanel-docker-updater: starting compose cycle"
+log "aegisone-docker-updater: starting compose cycle"
 
 if ! command -v docker >/dev/null 2>&1; then
-	log "featherpanel-docker-updater: ERROR docker not found in PATH"
+	log "aegisone-docker-updater: ERROR docker not found in PATH"
 	exit 1
 fi
 
 cd "$PANEL_ROOT" || {
-	log "featherpanel-docker-updater: ERROR cannot cd to ${PANEL_ROOT}"
+	log "aegisone-docker-updater: ERROR cannot cd to ${PANEL_ROOT}"
 	exit 1
 }
 
 if [ ! -f "$COMPOSE_FILE" ]; then
-	log "featherpanel-docker-updater: ERROR missing ${COMPOSE_FILE}"
+	log "aegisone-docker-updater: ERROR missing ${COMPOSE_FILE}"
 	exit 1
 fi
 
@@ -718,51 +946,51 @@ PMA_BACKUP="${PANEL_ROOT}/.pma-update-backup"
 rm -rf "$PMA_BACKUP"
 DATA_BACKUP="${PANEL_ROOT}/.storage-data-update-backup"
 rm -rf "$DATA_BACKUP"
-if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx featherpanel_backend; then
-	if docker exec featherpanel_backend test -f /var/www/html/public/pma/index.php 2>/dev/null; then
-		log "featherpanel-docker-updater: backing up phpMyAdmin before container recreate"
+if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx aegisone_backend; then
+	if docker exec aegisone_backend test -f /var/www/html/public/pma/index.php 2>/dev/null; then
+		log "aegisone-docker-updater: backing up phpMyAdmin before container recreate"
 		mkdir -p "$PMA_BACKUP"
-		if docker cp featherpanel_backend:/var/www/html/public/pma/. "$PMA_BACKUP/" >>"$LOG_FILE" 2>&1; then
-			docker exec featherpanel_backend sh -c 'mkdir -p /var/www/html/storage/config && printf "%s\n" "preserved" > /var/www/html/storage/config/phpmyadmin.installed' >>"$LOG_FILE" 2>&1 || true
-			log "featherpanel-docker-updater: phpMyAdmin backup ready at ${PMA_BACKUP}"
+		if docker cp aegisone_backend:/var/www/html/public/pma/. "$PMA_BACKUP/" >>"$LOG_FILE" 2>&1; then
+			docker exec aegisone_backend sh -c 'mkdir -p /var/www/html/storage/config && printf "%s\n" "preserved" > /var/www/html/storage/config/phpmyadmin.installed' >>"$LOG_FILE" 2>&1 || true
+			log "aegisone-docker-updater: phpMyAdmin backup ready at ${PMA_BACKUP}"
 		else
-			log "featherpanel-docker-updater: warning: phpMyAdmin backup failed (continuing)"
+			log "aegisone-docker-updater: warning: phpMyAdmin backup failed (continuing)"
 			rm -rf "$PMA_BACKUP"
 		fi
 	fi
-	if docker exec featherpanel_backend test -d /var/www/html/storage/data 2>/dev/null; then
-		log "featherpanel-docker-updater: backing up addon data before container recreate"
+	if docker exec aegisone_backend test -d /var/www/html/storage/data 2>/dev/null; then
+		log "aegisone-docker-updater: backing up addon data before container recreate"
 		mkdir -p "$DATA_BACKUP"
-		if docker cp featherpanel_backend:/var/www/html/storage/data/. "$DATA_BACKUP/" >>"$LOG_FILE" 2>&1; then
-			log "featherpanel-docker-updater: addon data backup ready at ${DATA_BACKUP}"
+		if docker cp aegisone_backend:/var/www/html/storage/data/. "$DATA_BACKUP/" >>"$LOG_FILE" 2>&1; then
+			log "aegisone-docker-updater: addon data backup ready at ${DATA_BACKUP}"
 		else
-			log "featherpanel-docker-updater: warning: addon data backup failed (continuing)"
+			log "aegisone-docker-updater: warning: addon data backup failed (continuing)"
 			rm -rf "$DATA_BACKUP"
 		fi
 	fi
 fi
 
 {
-	log "featherpanel-docker-updater: docker compose down"
+	log "aegisone-docker-updater: docker compose down"
 	docker compose -f "$COMPOSE_FILE" down
-} >>"$LOG_FILE" 2>&1 || log "featherpanel-docker-updater: warning: docker compose down exited non-zero (continuing)"
+} >>"$LOG_FILE" 2>&1 || log "aegisone-docker-updater: warning: docker compose down exited non-zero (continuing)"
 
-log "featherpanel-docker-updater: docker compose up (--pull always)"
+log "aegisone-docker-updater: docker compose up (--pull always)"
 if ! docker compose -f "$COMPOSE_FILE" up -d --pull always --remove-orphans >>"$LOG_FILE" 2>&1; then
-	log "featherpanel-docker-updater: ERROR docker compose up failed (see ${LOG_FILE})"
+	log "aegisone-docker-updater: ERROR docker compose up failed (see ${LOG_FILE})"
 	rm -rf "$PMA_BACKUP"
 	rm -rf "$DATA_BACKUP"
 	exit 1
 fi
 
 if [ -d "$DATA_BACKUP" ]; then
-	log "featherpanel-docker-updater: restoring addon data into persisted volume"
+	log "aegisone-docker-updater: restoring addon data into persisted volume"
 	restored_data=0
 	for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
-		if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx featherpanel_backend; then
-			if docker exec featherpanel_backend mkdir -p /var/www/html/storage/data >>"$LOG_FILE" 2>&1 \
-				&& docker cp "$DATA_BACKUP/." featherpanel_backend:/var/www/html/storage/data/ >>"$LOG_FILE" 2>&1; then
-				log "featherpanel-docker-updater: addon data restored successfully"
+		if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx aegisone_backend; then
+			if docker exec aegisone_backend mkdir -p /var/www/html/storage/data >>"$LOG_FILE" 2>&1 \
+				&& docker cp "$DATA_BACKUP/." aegisone_backend:/var/www/html/storage/data/ >>"$LOG_FILE" 2>&1; then
+				log "aegisone-docker-updater: addon data restored successfully"
 				restored_data=1
 				break
 			fi
@@ -770,26 +998,26 @@ if [ -d "$DATA_BACKUP" ]; then
 		sleep 2
 	done
 	if [ "$restored_data" -ne 1 ]; then
-		log "featherpanel-docker-updater: warning: could not restore addon data backup"
+		log "aegisone-docker-updater: warning: could not restore addon data backup"
 	fi
 	rm -rf "$DATA_BACKUP"
 fi
 
 if [ -d "$PMA_BACKUP" ] && [ -f "$PMA_BACKUP/index.php" ]; then
-	log "featherpanel-docker-updater: restoring phpMyAdmin into persisted volume"
+	log "aegisone-docker-updater: restoring phpMyAdmin into persisted volume"
 	restored=0
 	for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
-		if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx featherpanel_backend; then
-			if docker exec featherpanel_backend test -f /var/www/html/public/pma/index.php 2>/dev/null; then
-				log "featherpanel-docker-updater: phpMyAdmin already present after recreate"
+		if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx aegisone_backend; then
+			if docker exec aegisone_backend test -f /var/www/html/public/pma/index.php 2>/dev/null; then
+				log "aegisone-docker-updater: phpMyAdmin already present after recreate"
 				restored=1
 				break
 			fi
 			mkdir -p "$PMA_BACKUP"
-			if docker exec featherpanel_backend mkdir -p /var/www/html/public/pma >>"$LOG_FILE" 2>&1 \
-				&& docker cp "$PMA_BACKUP/." featherpanel_backend:/var/www/html/public/pma/ >>"$LOG_FILE" 2>&1; then
-				docker exec featherpanel_backend sh -c 'mkdir -p /var/www/html/storage/config && printf "%s\n" "preserved" > /var/www/html/storage/config/phpmyadmin.installed' >>"$LOG_FILE" 2>&1 || true
-				log "featherpanel-docker-updater: phpMyAdmin restored successfully"
+			if docker exec aegisone_backend mkdir -p /var/www/html/public/pma >>"$LOG_FILE" 2>&1 \
+				&& docker cp "$PMA_BACKUP/." aegisone_backend:/var/www/html/public/pma/ >>"$LOG_FILE" 2>&1; then
+				docker exec aegisone_backend sh -c 'mkdir -p /var/www/html/storage/config && printf "%s\n" "preserved" > /var/www/html/storage/config/phpmyadmin.installed' >>"$LOG_FILE" 2>&1 || true
+				log "aegisone-docker-updater: phpMyAdmin restored successfully"
 				restored=1
 				break
 			fi
@@ -797,15 +1025,15 @@ if [ -d "$PMA_BACKUP" ] && [ -f "$PMA_BACKUP/index.php" ]; then
 		sleep 2
 	done
 	if [ "$restored" -ne 1 ]; then
-		log "featherpanel-docker-updater: warning: could not restore phpMyAdmin backup (marker left for boot ensure)"
+		log "aegisone-docker-updater: warning: could not restore phpMyAdmin backup (marker left for boot ensure)"
 	fi
 	rm -rf "$PMA_BACKUP"
 fi
 
-log "featherpanel-docker-updater: pruning dangling Docker images (safe / not volumes)"
+log "aegisone-docker-updater: pruning dangling Docker images (safe / not volumes)"
 docker image prune -f >>"$LOG_FILE" 2>&1 || true
 
-log "featherpanel-docker-updater: compose cycle finished OK"
+log "aegisone-docker-updater: compose cycle finished OK"
 refresh_host_updater_scripts
 EOF
 	chmod 700 "$runner_script"
@@ -814,8 +1042,8 @@ EOF
 #!/bin/bash
 set -euo pipefail
 
-TOKEN_FILE="/var/www/featherpanel/.env"
-RUNNER_SCRIPT="/etc/featherpanel/docker-updater-run.sh"
+TOKEN_FILE="/var/www/aegisone/.env"
+RUNNER_SCRIPT="/etc/aegisone/docker-updater-run.sh"
 
 token_from_env() {
 	if [ ! -f "$TOKEN_FILE" ]; then
@@ -835,8 +1063,8 @@ json_string_escape() {
 		printf '%s' "$text" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))'
 		return
 	fi
-	log_err="featherpanel-docker-updater-handler: install jq or python3 to encode JSON responses"
-	logger -t featherpanel-docker-updater "$log_err" 2>/dev/null || printf '%s\n' "$log_err" >&2
+	log_err="aegisone-docker-updater-handler: install jq or python3 to encode JSON responses"
+	logger -t aegisone-docker-updater "$log_err" 2>/dev/null || printf '%s\n' "$log_err" >&2
 	printf '"%s"' "$(printf '%s' "$text" | tr -d '\r\n' | sed 's/\\/\\\\/g;s/"/\\"/g')"
 }
 
@@ -864,8 +1092,8 @@ while IFS= read -r header_line; do
 	header_line=${header_line%$'\r'}
 	[ -z "$header_line" ] && break
 	case "$header_line" in
-	X-Featherpanel-Update-Token:*)
-		auth_token=$(printf '%s' "${header_line#X-Featherpanel-Update-Token:}" | sed 's/^[[:space:]]*//')
+	X-AegisOne-Update-Token:*)
+		auth_token=$(printf '%s' "${header_line#X-AegisOne-Update-Token:}" | sed 's/^[[:space:]]*//')
 		;;
 	esac
 done
@@ -908,7 +1136,7 @@ EOF
 
 	cat <<EOF >"$service_file"
 [Unit]
-Description=FeatherPanel Docker updater host service
+Description=AegisOne Docker updater host service
 After=network.target docker.service
 Requires=docker.service
 
@@ -923,19 +1151,19 @@ WantedBy=multi-user.target
 EOF
 
 	systemctl daemon-reload
-	systemctl enable --now featherpanel-docker-updater.service >/dev/null 2>&1 || {
-		log_warn "Failed to start featherpanel-docker-updater.service. Check: systemctl status featherpanel-docker-updater.service"
+	systemctl enable --now aegisone-docker-updater.service >/dev/null 2>&1 || {
+		log_warn "Failed to start aegisone-docker-updater.service. Check: systemctl status aegisone-docker-updater.service"
 		return 0
 	}
 
 	log_info "Host Docker updater service is active on ${gateway_ip:-0.0.0.0}:9418."
-	log_info "Host updater logs: journalctl -u featherpanel-docker-updater.service -e"
-	log_info "Update runner log file: /var/www/featherpanel/install.log"
+	log_info "Host updater logs: journalctl -u aegisone-docker-updater.service -e"
+	log_info "Update runner log file: /var/www/aegisone/install.log"
 }
 
 apply_panel_port_to_compose() {
 	local compose_file="$1"
-	local compose_port_template="\${FEATHERPANEL_PANEL_PORT:-4831}:80"
+	local compose_port_template="\${AEGISONE_PANEL_PORT:-4831}:80"
 	local panel_port
 	panel_port="$(get_panel_port)"
 	sync_panel_port_env
@@ -944,15 +1172,15 @@ apply_panel_port_to_compose() {
 		return 0
 	fi
 
-	# FeatherPanel only publishes the panel service externally. Keep container port 80 and
+	# AegisOne only publishes the panel service externally. Keep container port 80 and
 	# ensure compose always reads a sanitized, non-random host port value.
-	sed -E -i "s#- \"\\$\\{(PANEL_PORT|FEATHERPANEL_PANEL_PORT):-4831\\}:80\"#- \"${compose_port_template}\"#g" "$compose_file"
+	sed -E -i "s#- \"\\$\\{(PANEL_PORT|AEGISONE_PANEL_PORT):-4831\\}:80\"#- \"${compose_port_template}\"#g" "$compose_file"
 	sed -E -i "s#- \"[0-9]{1,5}:80\"#- \"${panel_port}:80\"#g" "$compose_file"
-	log_info "Applied panel port mapping: ${panel_port}:80 (effective env: FEATHERPANEL_PANEL_PORT=${FEATHERPANEL_PANEL_PORT})"
+	log_info "Applied panel port mapping: ${panel_port}:80 (effective env: AEGISONE_PANEL_PORT=${AEGISONE_PANEL_PORT})"
 }
 
 get_compose_file_path() {
-	local configured_path="${COMPOSE_FILE_PATH:-/var/www/featherpanel/docker-compose.yml}"
+	local configured_path="${COMPOSE_FILE_PATH:-/var/www/aegisone/docker-compose.yml}"
 
 	if [ -f "$configured_path" ]; then
 		echo "$configured_path"
@@ -964,8 +1192,8 @@ get_compose_file_path() {
 		return 0
 	fi
 
-	if [ -f "/var/www/featherpanel/docker-compose.yml" ]; then
-		echo "/var/www/featherpanel/docker-compose.yml"
+	if [ -f "/var/www/aegisone/docker-compose.yml" ]; then
+		echo "/var/www/aegisone/docker-compose.yml"
 		return 0
 	fi
 
@@ -1012,7 +1240,7 @@ compose_ps() {
 # Save configuration to file
 save_config() {
 	tee "$CONFIG_FILE" >/dev/null <<EOF
-# FeatherPanel Configuration
+# AegisOne Configuration
 # This file stores your preferences for the installer and panel
 
 # Auto-update settings
@@ -1086,7 +1314,7 @@ show_config_menu() {
 	echo -e "${BOLD}${CYAN}Configuration Manager${NC}"
 	draw_hr
 	echo ""
-	echo -e "     ${BLUE}→ Manage your FeatherPanel preferences and settings${NC}"
+	echo -e "     ${BLUE}→ Manage your AegisOne preferences and settings${NC}"
 	echo ""
 	echo -e "  ${GREEN}[1]${NC} ${BOLD}View Current Configuration${NC}"
 	echo -e "     ${BLUE}→ Show all current settings${NC}"
@@ -1245,8 +1473,8 @@ configure_ports() {
 		;;
 	esac
 
-	if [ -f /var/www/featherpanel/docker-compose.yml ]; then
-		apply_panel_port_to_compose "/var/www/featherpanel/docker-compose.yml"
+	if [ -f /var/www/aegisone/docker-compose.yml ]; then
+		apply_panel_port_to_compose "/var/www/aegisone/docker-compose.yml"
 	fi
 
 	save_config
@@ -1464,7 +1692,7 @@ manage_configuration() {
 }
 
 print_banner() {
-	echo -e "${CYAN}${BOLD}FeatherPanel${NC}"
+	echo -e "${CYAN}${BOLD}AegisOne${NC}"
 	echo -e "${CYAN}${BOLD}⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⠀⠀⣀⣀⡀${NC}"
 	echo -e "${CYAN}${BOLD}⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣤⣶⣿⣽⣶⣾⣿⣿⣿⣿⠀${NC}"
 	echo -e "${CYAN}${BOLD}⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠂⣰⣿⣿⡿⠟⠋⣿⣿⣿⣿⣿⣿⠏⠀${NC}"
@@ -1485,9 +1713,9 @@ print_banner() {
 
 	echo -e "${CYAN}${BOLD}┌────────────────────────────────────────────────────────────┐${NC}"
 	echo -e "${CYAN}${BOLD}${NC}  🌐 Website:  ${BLUE}www.mythical.systems${NC}           ${CYAN}${BOLD}${NC}"
-	echo -e "${CYAN}${BOLD}${NC}  💻 Github:   ${BLUE}github.com/mythicalltd/featherpanel${NC}    ${CYAN}${BOLD}${NC}"
-	echo -e "${CYAN}${BOLD}${NC}  💬 Discord:  ${BLUE}discord.mythical.systems${NC}                ${CYAN}${BOLD}${NC}"
-	echo -e "${CYAN}${BOLD}${NC}  📚 Docs:     ${BLUE}docs.mythical.systems${NC}                   ${CYAN}${BOLD}${NC}"
+	echo -e "${CYAN}${BOLD}${NC}  💻 Github:   ${BLUE}github.com/anuragbiswas8817-beep/Aegis-One${NC}    ${CYAN}${BOLD}${NC}"
+	echo -e "${CYAN}${BOLD}${NC}  💬 Discord:  ${BLUE}github.com/anuragbiswas8817-beep/Aegis-One/issues${NC}                ${CYAN}${BOLD}${NC}"
+	echo -e "${CYAN}${BOLD}${NC}  📚 Docs:     ${BLUE}github.com/anuragbiswas8817-beep/Aegis-One${NC}                   ${CYAN}${BOLD}${NC}"
 	echo -e "${CYAN}${BOLD}└────────────────────────────────────────────────────────────┘${NC}"
 }
 
@@ -1572,11 +1800,11 @@ print_info_box() {
 }
 
 get_panel_install_mode() {
-	local mode_file="/var/www/featherpanel/.install_mode"
+	local mode_file="/var/www/aegisone/.install_mode"
 	local mode=""
 
-	if [ -n "${FP_PANEL_MODE:-}" ]; then
-		mode=$(echo "$FP_PANEL_MODE" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')
+	if [ -n "${AEGISONE_PANEL_MODE:-}" ]; then
+		mode=$(echo "$AEGISONE_PANEL_MODE" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')
 		if [ "$mode" = "docker" ] || [ "$mode" = "source" ]; then
 			echo "$mode"
 			return 0
@@ -1591,13 +1819,13 @@ get_panel_install_mode() {
 		fi
 	fi
 
-	if [ -f /var/www/featherpanel/docker-compose.yml ]; then
+	if [ -f /var/www/aegisone/docker-compose.yml ]; then
 		echo "docker"
 		return 0
 	fi
 
-	if [ -f /var/www/featherpanel/.installed ] && command -v docker >/dev/null 2>&1; then
-		if docker ps -a --format '{{.Names}}' 2>/dev/null | grep -q "^featherpanel_"; then
+	if [ -f /var/www/aegisone/.installed ] && command -v docker >/dev/null 2>&1; then
+		if docker ps -a --format '{{.Names}}' 2>/dev/null | grep -q "^aegisone_"; then
 			echo "docker"
 			return 0
 		fi
@@ -1611,12 +1839,12 @@ set_panel_install_mode() {
 	if [ "$mode" != "docker" ] && [ "$mode" != "source" ]; then
 		return 1
 	fi
-	mkdir -p /var/www/featherpanel
-	echo "$mode" >/var/www/featherpanel/.install_mode
+	mkdir -p /var/www/aegisone
+	echo "$mode" >/var/www/aegisone/.install_mode
 }
 
 get_source_scripts_branch() {
-	if [ "${USE_DEV:-false}" = "true" ] || [ -n "${FP_DEV:-}" ]; then
+	if [ "${USE_DEV:-false}" = "true" ] || [ -n "${AEGISONE_DEV:-}" ]; then
 		echo "${DEV_BRANCH:-develop}"
 	else
 		echo "main"
@@ -1625,12 +1853,12 @@ get_source_scripts_branch() {
 
 get_latest_panel_release_tag() {
 	local latest_tag=""
-	latest_tag=$(curl -fsSL "https://api.github.com/repos/MythicalLTD/FeatherPanel/releases/latest" | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1 || true)
+	latest_tag=$(curl -fsSL "https://api.github.com/repos/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/releases/latest" | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1 || true)
 	echo "$latest_tag"
 }
 
 select_source_release_mode() {
-	if [ "$USE_DEV" != "true" ] && [ -z "${FP_DEV:-}" ]; then
+	if [ "$USE_DEV" != "true" ] && [ -z "${AEGISONE_DEV:-}" ]; then
 		RELEASE_TYPE=""
 		while [[ ! "$RELEASE_TYPE" =~ ^[1-3]$ ]]; do
 			show_release_type_menu
@@ -1676,7 +1904,7 @@ show_source_mode_support_warning() {
 	echo -e "  ${RED}•${NC} Panel backup restore via installer"
 	echo ""
 	echo -e "${YELLOW}${BOLD}Proceed with care.${NC}"
-	echo -e "${BLUE}Tip:${NC} FeatherCli installs from source natively: ${BOLD}feathercli install${NC} → Panel → Install from source."
+	echo -e "${BLUE}Tip:${NC} AegisOneCli installs from source natively: ${BOLD}aegisonecli install${NC} → Panel → Install from source."
 	draw_hr
 }
 
@@ -1704,13 +1932,19 @@ run_source_subscript_from_github() {
 	local tmp_script
 
 	branch="$(get_source_scripts_branch)"
-	script_url="https://raw.githubusercontent.com/MythicalLTD/FeatherPanel/refs/heads/${branch}/installer/source/init/${subscript}.bash"
-	tmp_script="/tmp/featherpanel-source-${subscript}.bash"
+	script_url="https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/refs/heads/${branch}/panel/installer/source/init/${subscript}.bash"
+	tmp_script="/tmp/aegisone-source-${subscript}.bash"
+	local local_script="${AEGISONE_LOCAL_DIR:-}/panel/installer/source/init/${subscript}.bash"
 
-	log_info "Fetching source ${subscript} script from GitHub (${branch})"
-	if ! curl -fsSL "$script_url" -o "$tmp_script"; then
-		log_error "Failed to download source script: $script_url"
-		return 1
+	if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "$local_script" ]; then
+		log_info "Using local source ${subscript} script: ${local_script}"
+		cp -f "$local_script" "$tmp_script"
+	else
+		log_info "Fetching source ${subscript} script from GitHub (${branch})"
+		if ! curl -fsSL "$script_url" -o "$tmp_script"; then
+			log_error "Failed to download source script: $script_url"
+			return 1
+		fi
 	fi
 	chmod +x "$tmp_script"
 	if ! set_source_target_ref_env; then
@@ -1735,13 +1969,19 @@ run_source_prereq_script_from_github() {
 	local tmp_script
 
 	branch="$(get_source_scripts_branch)"
-	script_url="https://raw.githubusercontent.com/MythicalLTD/FeatherPanel/refs/heads/${branch}/installer/source/${script_name}.bash"
-	tmp_script="/tmp/featherpanel-source-${script_name}.bash"
+	script_url="https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/refs/heads/${branch}/panel/installer/source/${script_name}.bash"
+	tmp_script="/tmp/aegisone-source-${script_name}.bash"
+	local local_script="${AEGISONE_LOCAL_DIR:-}/panel/installer/source/${script_name}.bash"
 
-	log_info "Fetching source prereq script from GitHub (${branch}): ${script_name}.bash"
-	if ! curl -fsSL "$script_url" -o "$tmp_script"; then
-		log_error "Failed to download source prereq script: $script_url"
-		return 1
+	if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "$local_script" ]; then
+		log_info "Using local source prereq script: ${local_script}"
+		cp -f "$local_script" "$tmp_script"
+	else
+		log_info "Fetching source prereq script from GitHub (${branch}): ${script_name}.bash"
+		if ! curl -fsSL "$script_url" -o "$tmp_script"; then
+			log_error "Failed to download source prereq script: $script_url"
+			return 1
+		fi
 	fi
 	chmod +x "$tmp_script"
 	log_info "Running source prereq script: ${script_name}.bash"
@@ -1794,8 +2034,8 @@ prompt_panel_install_mode() {
 	default_mode=$(get_panel_install_mode)
 
 	PANEL_INSTALL_MODE="$default_mode"
-	if [ -n "${FP_PANEL_MODE:-}" ]; then
-		PANEL_INSTALL_MODE=$(echo "$FP_PANEL_MODE" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')
+	if [ -n "${AEGISONE_PANEL_MODE:-}" ]; then
+		PANEL_INSTALL_MODE=$(echo "$AEGISONE_PANEL_MODE" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')
 	fi
 
 	if [ "$PANEL_INSTALL_MODE" != "docker" ] && [ "$PANEL_INSTALL_MODE" != "source" ]; then
@@ -1803,7 +2043,7 @@ prompt_panel_install_mode() {
 	fi
 
 	# If mode is detected from disk/env, do not ask again.
-	if [ "$PANEL_INSTALL_MODE" = "unknown" ] && [ -z "${FP_PANEL_MODE:-}" ]; then
+	if [ "$PANEL_INSTALL_MODE" = "unknown" ] && [ -z "${AEGISONE_PANEL_MODE:-}" ]; then
 		local mode_choice=""
 		while [[ ! "$mode_choice" =~ ^[12]$ ]]; do
 			if [ -t 1 ]; then clear; fi
@@ -1812,7 +2052,7 @@ prompt_panel_install_mode() {
 			echo -e "${BOLD}${CYAN}Panel ${action_label} Mode${NC}"
 			draw_hr
 			echo -e "  ${GREEN}[1]${NC} ${BOLD}Docker Mode${NC} ${BLUE}(recommended for ~80% of installs)${NC}"
-			echo -e "     ${BLUE}→ Securely isolates FeatherPanel from the host${NC}"
+			echo -e "     ${BLUE}→ Securely isolates AegisOne from the host${NC}"
 			echo -e "     ${BLUE}→ You receive official updates from the official repo${NC}"
 			echo -e "     ${BLUE}→ Better default protection if an exploit happens${NC}"
 			echo -e "     ${YELLOW}→ Does not provide full panel source code on disk${NC}"
@@ -1861,11 +2101,12 @@ show_main_menu() {
 	echo -e "  ${CYAN}${BOLD}[3]${NC} ${BOLD}CLI${NC} ${CYAN}Migration & Server Management${NC}"
 	echo -e "  ${YELLOW}${BOLD}[4]${NC} ${BOLD}SSL Certificates${NC} ${CYAN}Let's Encrypt Tools${NC}"
 	echo -e "  ${MAGENTA}${BOLD}[5]${NC} ${BOLD}Databases${NC} ${CYAN}Remote MySQL/MariaDB Hosts${NC}"
-	echo -e "  ${RED}${BOLD}[6]${NC} ${BOLD}FeatherTail${NC} ${CYAN}Proxmox Host Agent (APT)${NC}"
-	echo -e "  ${MAGENTA}${BOLD}[7]${NC} ${BOLD}FeatherQuilld Daemon${NC} ${CYAN}WebHosting Daemon${NC}"
+	echo -e "  ${RED}${BOLD}[6]${NC} ${BOLD}AegisOneTail${NC} ${CYAN}Proxmox Host Agent (APT)${NC}"
+	echo -e "  ${MAGENTA}${BOLD}[7]${NC} ${BOLD}AegisOneQuilld Daemon${NC} ${CYAN}WebHosting Daemon${NC}"
 	echo -e "  ${GREEN}${BOLD}[8]${NC} ${BOLD}Configuration${NC} ${CYAN}Settings & Preferences${NC}"
 	echo ""
 	echo -e "  ${BLUE}Tip:${NC} ${YELLOW}Choose ${BOLD}8${NC}${YELLOW} to set defaults like panel port and prefer-dev behavior.${NC}"
+	echo -e "  ${GREEN}Local install:${NC} ${YELLOW}run from a checkout with ${BOLD}--local --local-node${NC}${YELLOW} to install panel + wings and bring a local node online (IPv6/LAN friendly).${NC}"
 	draw_hr
 }
 
@@ -1886,9 +2127,9 @@ show_panel_menu() {
 	echo ""
 	echo -e "  ${GREEN}${BOLD}[1]${NC} ${BOLD}Install Panel${NC}"
 	if [ "$current_mode" = "source" ]; then
-		echo -e "     ${BLUE}→ Install FeatherPanel from source using GitHub scripts${NC}"
+		echo -e "     ${BLUE}→ Install AegisOne from source using GitHub scripts${NC}"
 	else
-		echo -e "     ${BLUE}→ Install FeatherPanel web interface using Docker${NC}"
+		echo -e "     ${BLUE}→ Install AegisOne web interface using Docker${NC}"
 	fi
 	echo -e "     ${BLUE}→ Choose access method (Cloudflare Tunnel, Nginx, Apache, Direct)${NC}"
 	echo -e "     ${BLUE}→ Choose release type (Stable Release or Development Build)${NC}"
@@ -1942,13 +2183,13 @@ show_panel_info() {
 
 	local panel_port
 	panel_port=$(get_panel_port)
-	local compose_file="/var/www/featherpanel/docker-compose.yml"
-	echo -e "${BOLD}${CYAN}FeatherPanel Endpoint:${NC} ${GREEN}${panel_port}:80${NC}"
+	local compose_file="/var/www/aegisone/docker-compose.yml"
+	echo -e "${BOLD}${CYAN}AegisOne Endpoint:${NC} ${GREEN}${panel_port}:80${NC}"
 	echo ""
 
 	if command -v docker >/dev/null 2>&1; then
 		if [ ! -f "$compose_file" ]; then
-			echo -e "${YELLOW}FeatherPanel compose file not found at ${compose_file}.${NC}"
+			echo -e "${YELLOW}AegisOne compose file not found at ${compose_file}.${NC}"
 			echo ""
 			draw_hr
 			prompt "Press Enter to continue..." __continue
@@ -1956,7 +2197,7 @@ show_panel_info() {
 		fi
 
 		local container_ids
-		container_ids=$(cd /var/www/featherpanel && docker compose ps -q 2>/dev/null | tr '\n' ' ')
+		container_ids=$(cd /var/www/aegisone && docker compose ps -q 2>/dev/null | tr '\n' ' ')
 		local -a container_name_arr=()
 		local cid
 		for cid in $container_ids; do
@@ -1970,7 +2211,7 @@ show_panel_info() {
 		if [ ${#container_name_arr[@]} -eq 0 ]; then
 			while IFS= read -r cname; do
 				[ -n "$cname" ] && container_name_arr+=("$cname")
-			done < <(docker ps -a --format '{{.Names}}' | grep '^featherpanel_' || true)
+			done < <(docker ps -a --format '{{.Names}}' | grep '^aegisone_' || true)
 		fi
 
 		local container_count=0
@@ -2076,7 +2317,7 @@ show_panel_info() {
 			fi
 		fi
 
-		echo -e "${MAGENTA}${BOLD}FeatherPanel Total Usage Summary${NC}"
+		echo -e "${MAGENTA}${BOLD}AegisOne Total Usage Summary${NC}"
 		echo -e "  ${CYAN}•${NC} Containers: ${BLUE}${running_count}/${container_count}${NC} running | ${GREEN}${healthy_count}${NC} healthy"
 		echo -e "  ${CYAN}•${NC} Stack Uptime: ${BLUE}${stack_uptime}${NC}"
 		echo -e "  ${CYAN}•${NC} CPU Total: ${BLUE}${total_cpu}%${NC}"
@@ -2095,14 +2336,14 @@ show_panel_info() {
 		echo ""
 
 		echo -e "${BOLD}Container Status:${NC}"
-		(cd /var/www/featherpanel && docker compose ps) 2>/dev/null || echo "docker compose status unavailable"
+		(cd /var/www/aegisone && docker compose ps) 2>/dev/null || echo "docker compose status unavailable"
 		echo ""
 
 		echo -e "${BOLD}Container Resource Usage:${NC}"
 		if [ ${#container_name_arr[@]} -gt 0 ]; then
 			docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}\t{{.NetIO}}\t{{.BlockIO}}" "${container_name_arr[@]}" 2>/dev/null || echo "docker stats unavailable"
 		else
-			echo "No FeatherPanel containers found."
+			echo "No AegisOne containers found."
 		fi
 		echo ""
 
@@ -2114,22 +2355,22 @@ show_panel_info() {
 				echo -e "  ${CYAN}•${NC} ${container}: run=${run_state}, health=${health_state}"
 			done
 		else
-			echo -e "  ${YELLOW}•${NC} No FeatherPanel containers found"
+			echo -e "  ${YELLOW}•${NC} No AegisOne containers found"
 		fi
 		echo ""
 
-		echo -e "${BOLD}FeatherPanel Storage Usage:${NC}"
+		echo -e "${BOLD}AegisOne Storage Usage:${NC}"
 		local image_total_bytes=0
 		local volume_total_bytes=0
 		local image
-		for image in $(cd /var/www/featherpanel && docker compose config --images 2>/dev/null | awk '!seen[$0]++'); do
+		for image in $(cd /var/www/aegisone && docker compose config --images 2>/dev/null | awk '!seen[$0]++'); do
 			img_size=$(docker image inspect -f '{{.Size}}' "$image" 2>/dev/null || echo 0)
 			if [[ "$img_size" =~ ^[0-9]+$ ]]; then
 				image_total_bytes=$((image_total_bytes + img_size))
 			fi
 		done
 		local volume
-		for volume in $(docker volume ls --format '{{.Name}}' | grep '^featherpanel_'); do
+		for volume in $(docker volume ls --format '{{.Name}}' | grep '^aegisone_'); do
 			mountpoint=$(docker volume inspect -f '{{.Mountpoint}}' "$volume" 2>/dev/null || true)
 			if [ -n "$mountpoint" ] && [ -d "$mountpoint" ]; then
 				v_size=$(du -sb "$mountpoint" 2>/dev/null | awk '{print $1}')
@@ -2151,9 +2392,9 @@ show_panel_info() {
 		else
 			total_disk_human="${total_disk_bytes}B"
 		fi
-		echo -e "  ${CYAN}•${NC} FeatherPanel images total: ${BLUE}${image_total_human}${NC}"
-		echo -e "  ${CYAN}•${NC} FeatherPanel volumes total: ${BLUE}${volume_total_human}${NC}"
-		echo -e "  ${CYAN}•${NC} FeatherPanel disk total: ${BLUE}${total_disk_human}${NC}"
+		echo -e "  ${CYAN}•${NC} AegisOne images total: ${BLUE}${image_total_human}${NC}"
+		echo -e "  ${CYAN}•${NC} AegisOne volumes total: ${BLUE}${volume_total_human}${NC}"
+		echo -e "  ${CYAN}•${NC} AegisOne disk total: ${BLUE}${total_disk_human}${NC}"
 	else
 		echo -e "${YELLOW}Docker is not available on this system.${NC}"
 	fi
@@ -2176,12 +2417,12 @@ manage_panel_firewall() {
 	local reverse_proxy_detected=false
 	local reverse_proxy_details="none"
 
-	# Detect actual reverse-proxy forwarding config for FeatherPanel.
-	if [ -f /etc/nginx/sites-enabled/featherpanel ] || [ -f /etc/nginx/sites-available/featherpanel ]; then
+	# Detect actual reverse-proxy forwarding config for AegisOne.
+	if [ -f /etc/nginx/sites-enabled/aegisone ] || [ -f /etc/nginx/sites-available/aegisone ]; then
 		reverse_proxy_detected=true
 		reverse_proxy_details="nginx"
 	fi
-	if [ -f /etc/apache2/sites-enabled/featherpanel.conf ] || [ -f /etc/apache2/sites-available/featherpanel.conf ]; then
+	if [ -f /etc/apache2/sites-enabled/aegisone.conf ] || [ -f /etc/apache2/sites-available/aegisone.conf ]; then
 		reverse_proxy_detected=true
 		if [ "$reverse_proxy_details" = "none" ]; then
 			reverse_proxy_details="apache2"
@@ -2328,16 +2569,16 @@ show_webserver_menu() {
 	local nginx_status="not configured"
 	local apache_status="not configured"
 	local nginx_site
-	nginx_site="$(find_featherpanel_nginx_site || true)"
+	nginx_site="$(find_aegisone_nginx_site || true)"
 	if [ -n "$nginx_site" ]; then
 		nginx_status="configured (${nginx_site})"
 	elif command -v nginx >/dev/null 2>&1; then
-		nginx_status="installed (no FeatherPanel site)"
+		nginx_status="installed (no AegisOne site)"
 	fi
-	if [ -f /etc/apache2/sites-available/featherpanel.conf ] || [ -f /etc/apache2/sites-enabled/featherpanel.conf ]; then
+	if [ -f /etc/apache2/sites-available/aegisone.conf ] || [ -f /etc/apache2/sites-enabled/aegisone.conf ]; then
 		apache_status="configured"
 	elif command -v apache2 >/dev/null 2>&1 || command -v apachectl >/dev/null 2>&1; then
-		apache_status="installed (no FeatherPanel site)"
+		apache_status="installed (no AegisOne site)"
 	fi
 
 	echo -e "  ${BOLD}Nginx:${NC}  ${CYAN}${nginx_status}${NC}"
@@ -2346,12 +2587,12 @@ show_webserver_menu() {
 	echo -e "  ${GREEN}${BOLD}[1]${NC} ${BOLD}Reapply Nginx Config${NC}"
 	echo -e "     ${BLUE}→ Download latest Nginx reverse proxy template and reload${NC}"
 	echo -e "     ${BLUE}→ Keeps your domain; uses SSL template if a cert exists${NC}"
-	echo -e "     ${YELLOW}→ Overwrites /etc/nginx/sites-available/featherpanel (backup created)${NC}"
+	echo -e "     ${YELLOW}→ Overwrites /etc/nginx/sites-available/aegisone (backup created)${NC}"
 	echo ""
 	echo -e "  ${BLUE}${BOLD}[2]${NC} ${BOLD}Reapply Apache Config${NC}"
 	echo -e "     ${BLUE}→ Download latest Apache reverse proxy template and reload${NC}"
 	echo -e "     ${BLUE}→ Keeps your domain; uses SSL template if a cert exists${NC}"
-	echo -e "     ${YELLOW}→ Overwrites /etc/apache2/sites-available/featherpanel.conf (backup created)${NC}"
+	echo -e "     ${YELLOW}→ Overwrites /etc/apache2/sites-available/aegisone.conf (backup created)${NC}"
 	echo ""
 	echo -e "  ${YELLOW}${BOLD}[3]${NC} ${BOLD}Patch Nginx Proxy Buffers Only${NC}"
 	echo -e "     ${BLUE}→ Safe fix for large Next.js Link headers (502 / too big header)${NC}"
@@ -2360,7 +2601,7 @@ show_webserver_menu() {
 	draw_hr
 }
 
-# Detect domain from an existing FeatherPanel reverse-proxy site config.
+# Detect domain from an existing AegisOne reverse-proxy site config.
 detect_reverse_proxy_domain() {
 	local site_file="$1"
 	local domain=""
@@ -2459,17 +2700,17 @@ reapply_nginx_reverse_proxy() {
 
 	log_step "Reapplying Nginx reverse proxy configuration..."
 
-	site_file="$(find_featherpanel_nginx_site || true)"
+	site_file="$(find_aegisone_nginx_site || true)"
 	if [ -z "$site_file" ]; then
-		site_file="/etc/nginx/sites-available/featherpanel"
+		site_file="/etc/nginx/sites-available/aegisone"
 	fi
 
 	detected_domain="$(detect_reverse_proxy_domain "$site_file")"
 	if [ -z "$detected_domain" ]; then
-		detected_domain="$(detect_reverse_proxy_domain /etc/nginx/sites-available/featherpanel)"
+		detected_domain="$(detect_reverse_proxy_domain /etc/nginx/sites-available/aegisone)"
 	fi
 	if [ -z "$detected_domain" ]; then
-		detected_domain="$(detect_reverse_proxy_domain /etc/nginx/sites-enabled/featherpanel.conf)"
+		detected_domain="$(detect_reverse_proxy_domain /etc/nginx/sites-enabled/aegisone.conf)"
 	fi
 
 	domain=""
@@ -2485,7 +2726,7 @@ reapply_nginx_reverse_proxy() {
 	echo ""
 	echo -e "${BOLD}Domain:${NC} ${CYAN}${domain}${NC}"
 	echo -e "${BOLD}SSL template:${NC} ${CYAN}${has_ssl}${NC}"
-	echo -e "${YELLOW}This will overwrite the FeatherPanel Nginx site and reload Nginx.${NC}"
+	echo -e "${YELLOW}This will overwrite the AegisOne Nginx site and reload Nginx.${NC}"
 	confirm=""
 	prompt "${BOLD}Continue?${NC} ${BLUE}(y/n)${NC}: " confirm
 	if [[ ! "$confirm" =~ ^[yY]$ ]]; then
@@ -2507,14 +2748,14 @@ reapply_nginx_reverse_proxy() {
 }
 
 reapply_apache_reverse_proxy() {
-	local site_file="/etc/apache2/sites-available/featherpanel.conf"
+	local site_file="/etc/apache2/sites-available/aegisone.conf"
 	local detected_domain has_ssl domain confirm
 
 	log_step "Reapplying Apache reverse proxy configuration..."
 
 	detected_domain="$(detect_reverse_proxy_domain "$site_file")"
-	if [ -z "$detected_domain" ] && [ -f /etc/apache2/sites-enabled/featherpanel.conf ]; then
-		detected_domain="$(detect_reverse_proxy_domain /etc/apache2/sites-enabled/featherpanel.conf)"
+	if [ -z "$detected_domain" ] && [ -f /etc/apache2/sites-enabled/aegisone.conf ]; then
+		detected_domain="$(detect_reverse_proxy_domain /etc/apache2/sites-enabled/aegisone.conf)"
 	fi
 
 	domain=""
@@ -2530,7 +2771,7 @@ reapply_apache_reverse_proxy() {
 	echo ""
 	echo -e "${BOLD}Domain:${NC} ${CYAN}${domain}${NC}"
 	echo -e "${BOLD}SSL template:${NC} ${CYAN}${has_ssl}${NC}"
-	echo -e "${YELLOW}This will overwrite the FeatherPanel Apache site and reload Apache.${NC}"
+	echo -e "${YELLOW}This will overwrite the AegisOne Apache site and reload Apache.${NC}"
 	confirm=""
 	prompt "${BOLD}Continue?${NC} ${BLUE}(y/n)${NC}: " confirm
 	if [[ ! "$confirm" =~ ^[yY]$ ]]; then
@@ -2576,9 +2817,9 @@ manage_panel_webserver() {
 	3)
 		log_step "Patching Nginx proxy buffers..."
 		local site_file
-		site_file="$(find_featherpanel_nginx_site || true)"
+		site_file="$(find_aegisone_nginx_site || true)"
 		if [ -z "$site_file" ]; then
-			log_error "No FeatherPanel Nginx site found to patch."
+			log_error "No AegisOne Nginx site found to patch."
 			return 1
 		fi
 		if ! ensure_nginx_proxy_buffers; then
@@ -2624,10 +2865,10 @@ show_wings_menu() {
 	draw_hr
 	echo ""
 	echo -e "  ${GREEN}${BOLD}[1]${NC} ${BOLD}Install Wings${NC}"
-	echo -e "     ${GREEN}→ Recommended: MythicalSystems ${BOLD}APT repo${NC}${GREEN} (cleaner upgrades & easy migration)${NC}"
-	echo -e "     ${BLUE}→ Direct GitHub binary still available if you prefer${NC}"
+	echo -e "     ${GREEN}→ Recommended: ${BOLD}GitHub release binary${NC}${GREEN} (from anuragbiswas8817-beep/Aegis-One)${NC}"
+	echo -e "     ${BLUE}→ Or build from a local checkout (--local / --wings-method=source)${NC}"
 	echo -e "     ${BLUE}→ Installs Docker and required directories${NC}"
-	echo -e "     ${BLUE}→ Launches ${BOLD}featherwings configure${NC} to finish setup (node, SSL, service)${NC}"
+	echo -e "     ${BLUE}→ Launches ${BOLD}aegisonewings configure${NC} to finish setup (node, SSL, service)${NC}"
 	echo ""
 	echo -e "  ${RED}${BOLD}[2]${NC} ${BOLD}Uninstall Wings${NC}"
 	echo -e "     ${YELLOW}⚠️  WARNING: This will remove Wings and its configuration${NC}"
@@ -2635,12 +2876,16 @@ show_wings_menu() {
 	echo -e "     ${BLUE}→ Removes Wings binary and data (optional)${NC}"
 	echo ""
 	echo -e "  ${YELLOW}${BOLD}[3]${NC} ${BOLD}Update Wings${NC}"
-	echo -e "     ${GREEN}→ APT (recommended): ${BOLD}apt upgrade${NC}${GREEN} - clean, supports stable ↔ nightly switches${NC}"
-	echo -e "     ${BLUE}→ Direct installs: download latest binary and restart${NC}"
+	echo -e "     ${GREEN}→ GitHub installs: download the latest release binary and restart${NC}"
+	echo -e "     ${BLUE}→ Source installs: rebuild from the local checkout${NC}"
+	echo ""
+	echo -e "  ${GREEN}${BOLD}[5]${NC} ${BOLD}Initialize Local Node${NC}"
+	echo -e "     ${GREEN}→ Creates a Location + Node in the local panel, configures this Wings${NC}"
+	echo -e "     ${BLUE}→ Brings the node online (installs Wings first if missing)${NC}"
 	echo ""
 	echo -e "  ${CYAN}${BOLD}[4]${NC} ${BOLD}Backup Manager${NC}"
 	echo -e "     ${BLUE}→ Create, list, restore, and manage Wings backups${NC}"
-	echo -e "     ${BLUE}→ Archive volumes under /var/lib/featherpanel/wings_backup${NC}"
+	echo -e "     ${BLUE}→ Archive volumes under /var/lib/aegisone/wings_backup${NC}"
 	echo -e "     ${BLUE}→ Export/Import for migrating Wings to another server${NC}"
 	echo ""
 	draw_hr
@@ -2685,7 +2930,7 @@ show_databases_menu() {
 	echo -e "  ${GREEN}${BOLD}[1]${NC} ${BOLD}Remote Databases Setup${NC}"
 	echo -e "     ${BLUE}→ Configure MySQL/MariaDB to accept remote connections${NC}"
 	echo -e "     ${BLUE}→ Optionally open firewall port 3306 for external access${NC}"
-	echo -e "     ${BLUE}→ Create '${BOLD}featherworker${NC}' superuser for FeatherPanel database hosts${NC}"
+	echo -e "     ${BLUE}→ Create '${BOLD}aegisoneworker${NC}' superuser for AegisOne database hosts${NC}"
 	echo ""
 	draw_hr
 }
@@ -2698,15 +2943,15 @@ show_cli_menu() {
 	draw_hr
 	echo ""
 	echo -e "  ${GREEN}${BOLD}[1]${NC} ${BOLD}Install CLI${NC}"
-	echo -e "     ${BLUE}→ Install FeatherPanel CLI tool${NC}"
+	echo -e "     ${BLUE}→ Install AegisOne CLI tool${NC}"
 	echo -e "     ${BLUE}→ Downloads latest release from GitHub${NC}"
-	echo -e "     ${BLUE}→ Makes 'feathercli' command available system-wide${NC}"
-	echo -e "     ${CYAN}→ Used for Pterodactyl to FeatherPanel migration${NC}"
-	echo -e "     ${CYAN}→ Server management interface via CLI using FeatherPanel API${NC}"
+	echo -e "     ${BLUE}→ Makes 'aegisonecli' command available system-wide${NC}"
+	echo -e "     ${CYAN}→ Used for Pterodactyl to AegisOne migration${NC}"
+	echo -e "     ${CYAN}→ Server management interface via CLI using AegisOne API${NC}"
 	echo ""
 	echo -e "  ${RED}${BOLD}[2]${NC} ${BOLD}Uninstall CLI${NC}"
 	echo -e "     ${YELLOW}⚠️  WARNING: This will remove the CLI binary${NC}"
-	echo -e "     ${BLUE}→ Removes feathercli command${NC}"
+	echo -e "     ${BLUE}→ Removes aegisonecli command${NC}"
 	echo ""
 	echo -e "  ${YELLOW}${BOLD}[3]${NC} ${BOLD}Update CLI${NC}"
 	echo -e "     ${BLUE}→ Download latest CLI binary${NC}"
@@ -2788,7 +3033,7 @@ ensure_system_ready() {
 
 	local run_full_upgrade="no"
 	local env_upgrade
-	env_upgrade="$(printf '%s' "${FP_SYSTEM_UPGRADE:-}" | tr '[:upper:]' '[:lower:]')"
+	env_upgrade="$(printf '%s' "${AEGISONE_SYSTEM_UPGRADE:-}" | tr '[:upper:]' '[:lower:]')"
 
 	case "$env_upgrade" in
 	yes | y | true | 1) run_full_upgrade="yes" ;;
@@ -2801,7 +3046,7 @@ ensure_system_ready() {
 			echo -e "${BOLD}${RED}PLEASE UPDATE YOUR SYSTEM PACKAGES${NC}"
 			draw_hr
 			echo -e "${BOLD}New CVEs are being published for Linux, OpenSSL, glibc, sudo, Docker and friends almost every week.${NC}"
-			echo -e "An outdated host is the easiest way in for an attacker, no matter how secure FeatherPanel itself is."
+			echo -e "An outdated host is the easiest way in for an attacker, no matter how secure AegisOne itself is."
 			echo -e "${GREEN}${BOLD}We strongly recommend updating now, before installing or updating anything.${NC}"
 			echo ""
 			echo -e "${YELLOW}Heads-up:${NC} if a Docker, kernel or systemd update is pending, the upgrade may restart"
@@ -2824,7 +3069,7 @@ ensure_system_ready() {
 			fi
 		else
 			# No terminal at all (CI / automation): never force a full upgrade without consent.
-			log_info "Non-interactive session - skipping full apt upgrade (set FP_SYSTEM_UPGRADE=yes to enable)."
+			log_info "Non-interactive session - skipping full apt upgrade (set AEGISONE_SYSTEM_UPGRADE=yes to enable)."
 			run_full_upgrade="no"
 		fi
 		;;
@@ -2912,7 +3157,7 @@ setup_qemu_emulation() {
 	fi
 
 	log_warn "Unsupported ARM architecture detected: $arch"
-	log_warn "FeatherPanel only provides native images for amd64 and arm64 (aarch64)."
+	log_warn "AegisOne only provides native images for amd64 and arm64 (aarch64)."
 	log_warn "QEMU emulation will be used, which may result in reduced performance."
 
 	# Ensure Docker is installed before setting up QEMU
@@ -2972,16 +3217,16 @@ setup_qemu_emulation() {
 	log_info "Note: Container startup may be slower due to emulation overhead."
 }
 
-# Function to stop all FeatherPanel containers (including old v1 containers that might not be in docker-compose.yml)
-stop_all_featherpanel_containers() {
+# Function to stop all AegisOne containers (including old v1 containers that might not be in docker-compose.yml)
+stop_all_aegisone_containers() {
 	# First, try docker compose down if docker-compose.yml exists (stops containers defined in compose file)
-	if [ -f /var/www/featherpanel/docker-compose.yml ]; then
-		cd /var/www/featherpanel || true
+	if [ -f /var/www/aegisone/docker-compose.yml ]; then
+		cd /var/www/aegisone || true
 		docker compose down 2>&1 | tee -a "$LOG_FILE" >/dev/null || true
 	fi
 
-	# Then stop any remaining FeatherPanel containers by name (catches old v1 containers not in compose file)
-	RUNNING_CONTAINERS=$(docker ps --format '{{.Names}}' 2>/dev/null | grep '^featherpanel_' || true)
+	# Then stop any remaining AegisOne containers by name (catches old v1 containers not in compose file)
+	RUNNING_CONTAINERS=$(docker ps --format '{{.Names}}' 2>/dev/null | grep '^aegisone_' || true)
 
 	if [ -n "$RUNNING_CONTAINERS" ]; then
 		while IFS= read -r container; do
@@ -3088,9 +3333,9 @@ stop_cloudflared_system_service() {
 uninstall_cloudflare_tunnel() {
 	echo "Uninstalling Cloudflare Tunnel..."
 	stop_cloudflared_system_service
-	if [ -f /var/www/featherpanel/.env ]; then
+	if [ -f /var/www/aegisone/.env ]; then
 		# shellcheck source=/dev/null
-		. /var/www/featherpanel/.env
+		. /var/www/aegisone/.env
 
 		if [ -n "$TUNNEL_ID" ] && [ -n "$ACCOUNT_ID" ] && [ -n "$ZONE_ID" ] && [ -n "$CF_HOSTNAME" ]; then
 			echo "Deleting DNS record for $CF_HOSTNAME..."
@@ -3173,7 +3418,7 @@ setup_cloudflare_tunnel_full_auto() {
 	# Create unique tunnel name based on hostname to avoid conflicts
 	# Use hostname as part of tunnel name, sanitize it (remove dots, special chars)
 	TUNNEL_NAME_SANITIZED=$(echo "$CF_HOSTNAME" | sed 's/[^a-zA-Z0-9-]/-/g' | tr '[:upper:]' '[:lower:]')
-	TUNNEL_NAME="FeatherPanel-${TUNNEL_NAME_SANITIZED}"
+	TUNNEL_NAME="AegisOne-${TUNNEL_NAME_SANITIZED}"
 
 	# Check if tunnel with this name already exists
 	TUNNEL_ID=$(curl -s -X GET "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cfd_tunnel?name=$TUNNEL_NAME" \
@@ -3182,8 +3427,8 @@ setup_cloudflare_tunnel_full_auto() {
 		-H "Content-Type: application/json" | jq -r '.result[0].id')
 
 	if [ "$TUNNEL_ID" == "null" ] || [ -z "$TUNNEL_ID" ]; then
-		# Check if generic "FeatherPanel" tunnel exists (for backward compatibility)
-		TUNNEL_ID=$(curl -s -X GET "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cfd_tunnel?name=FeatherPanel" \
+		# Check if generic "AegisOne" tunnel exists (for backward compatibility)
+		TUNNEL_ID=$(curl -s -X GET "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cfd_tunnel?name=AegisOne" \
 			-H "X-Auth-Email: $CF_EMAIL" \
 			-H "X-Auth-Key: $CF_API_KEY" \
 			-H "Content-Type: application/json" | jq -r '.result[0].id')
@@ -3205,11 +3450,11 @@ setup_cloudflare_tunnel_full_auto() {
 			log_success "Created new Cloudflare Tunnel: $TUNNEL_NAME"
 		else
 			# Found generic tunnel, ask if user wants to reuse it or create new one
-			log_warn "Found existing Cloudflare Tunnel named 'FeatherPanel'."
+			log_warn "Found existing Cloudflare Tunnel named 'AegisOne'."
 			draw_hr
 			echo -e "${BOLD}${YELLOW}Tunnel Conflict${NC}"
 			draw_hr
-			echo -e "${BLUE}An existing tunnel named 'FeatherPanel' was found.${NC}"
+			echo -e "${BLUE}An existing tunnel named 'AegisOne' was found.${NC}"
 			echo -e "${BLUE}Would you like to:${NC}"
 			echo -e "  ${GREEN}[1]${NC} Reuse existing tunnel (recommended if this is the same server)"
 			echo -e "  ${YELLOW}[2]${NC} Create new tunnel with unique name: $TUNNEL_NAME"
@@ -3239,8 +3484,8 @@ setup_cloudflare_tunnel_full_auto() {
 				fi
 				log_success "Created new Cloudflare Tunnel: $TUNNEL_NAME"
 			else
-				log_info "Reusing existing tunnel 'FeatherPanel'."
-				TUNNEL_NAME="FeatherPanel"
+				log_info "Reusing existing tunnel 'AegisOne'."
+				TUNNEL_NAME="AegisOne"
 			fi
 		fi
 	else
@@ -3346,7 +3591,7 @@ setup_cloudflare_tunnel_full_auto() {
 	log_info "Full-automatic Cloudflare Tunnel setup complete."
 
 	# Persist Cloudflare credentials to .env for future uninstall/updates
-	ENV_FILE=/var/www/featherpanel/.env
+	ENV_FILE=/var/www/aegisone/.env
 	log_info "Writing Cloudflare settings to $ENV_FILE"
 	{
 		printf 'CF_EMAIL="%s"\n' "$CF_EMAIL"
@@ -3439,7 +3684,7 @@ setup_cloudflare_tunnel_client() {
 	fi
 }
 
-# MythicalSystems APT repository (FeatherWings / FeatherQuilld / FeatherTail / FeatherCli packages)
+# MythicalSystems APT repository (AegisOneWings / AegisOneQuilld / AegisOneTail / AegisOneCli packages)
 mythicalsystems_apt_supported() {
 	command -v apt-get >/dev/null 2>&1 && command -v dpkg >/dev/null 2>&1
 }
@@ -3513,9 +3758,9 @@ setup_mythicalsystems_apt_repo() {
 }
 
 # Sets DAEMON_INSTALL_METHOD (apt|direct) and DAEMON_APT_CHANNEL (stable|nightly).
-# Optional 4th arg "apt_only" forces APT (used by FeatherQuilld).
-# Env overrides: FP_DAEMON_METHOD / FP_DAEMON_CHANNEL, or component-specific
-# FP_WINGS_METHOD / FP_WINGS_CHANNEL / FP_QUILLD_CHANNEL.
+# Optional 4th arg "apt_only" forces APT (used by AegisOneQuilld).
+# Env overrides: AEGISONE_DAEMON_METHOD / AEGISONE_DAEMON_CHANNEL, or component-specific
+# AEGISONE_WINGS_METHOD / AEGISONE_WINGS_CHANNEL / AEGISONE_QUILLD_CHANNEL.
 prompt_daemon_install_method() {
 	local component_label="$1"
 	local env_method_var="$2"
@@ -3524,18 +3769,23 @@ prompt_daemon_install_method() {
 	local method="" channel=""
 	local apt_ok=false
 
+	# GitHub release binary is the default for this fork (the upstream APT repo
+	# at apt.mythicalsystems.org belongs to the original project). APT stays
+	# opt-in via an explicit method/channel choice; apt_ok only records whether
+	# an explicit APT choice can be honored on this OS.
 	if mythicalsystems_apt_supported; then
 		apt_ok=true
 	fi
 
-	eval "method=\"\${${env_method_var}:-\${FP_DAEMON_METHOD:-}}\""
-	eval "channel=\"\${${env_channel_var}:-\${FP_DAEMON_CHANNEL:-}}\""
+	eval "method=\"\${${env_method_var}:-\${AEGISONE_DAEMON_METHOD:-}}\""
+	eval "channel=\"\${${env_channel_var}:-\${AEGISONE_DAEMON_CHANNEL:-}}\""
 	method="$(printf '%s' "$method" | tr '[:upper:]' '[:lower:]')"
 	channel="$(printf '%s' "$channel" | tr '[:upper:]' '[:lower:]')"
 
 	case "$method" in
 	apt | repo | package) method="apt" ;;
 	direct | binary | github | manual) method="direct" ;;
+	source | build | checkout) method="source" ;;
 	*) method="" ;;
 	esac
 
@@ -3561,31 +3811,44 @@ prompt_daemon_install_method() {
 
 	if [ -z "$method" ]; then
 		if [ ! -t 0 ] && [ ! -t 1 ]; then
-			if [ "$apt_ok" = true ]; then
-				method="apt"
+			if [ -n "${AEGISONE_LOCAL_DIR:-}" ]; then
+				method="source"
 			else
 				method="direct"
 			fi
 		else
 			echo ""
 			echo -e "${BOLD}${CYAN}${component_label} install method${NC}"
-			if [ "$apt_ok" = true ]; then
-				echo -e "  ${GREEN}${BOLD}We strongly recommend APT${NC}${GREEN} - cleaner upgrades, package-managed systemd,${NC}"
-				echo -e "  ${GREEN}and easy migration between stable/nightly (or from a direct install).${NC}"
-				echo ""
-				echo -e "  ${GREEN}[1]${NC} ${BOLD}APT repository${NC} ${GREEN}(recommended)${NC}"
-				echo -e "  ${YELLOW}[2]${NC} ${BOLD}Direct binary${NC} ${CYAN}(GitHub download - manual updates)${NC}"
+			if [ -n "${AEGISONE_LOCAL_DIR:-}" ]; then
+				echo -e "  ${GREEN}${BOLD}A local AegisOne checkout was detected (${AEGISONE_LOCAL_DIR}).${NC}"
+				echo -e "  ${GREEN}[1]${NC} ${BOLD}Build from local checkout${NC} ${GREEN}(recommended, no download)${NC}"
+				echo -e "  ${YELLOW}[2]${NC} ${BOLD}GitHub release binary${NC} ${CYAN}(download, manual updates)${NC}"
+				echo -e "  ${CYAN}[3]${NC} ${BOLD}APT repository${NC} ${CYAN}(legacy upstream packages)${NC}"
 				method_choice=""
-				prompt "${BOLD}Select method${NC} ${BLUE}(1 recommended / 2)${NC}: " method_choice
+				prompt "${BOLD}Select method${NC} ${BLUE}(1 recommended / 2 / 3)${NC}: " method_choice
 				case "$method_choice" in
 				2) method="direct" ;;
-				*) method="apt" ;;
+				3) method="apt" ;;
+				*) method="source" ;;
 				esac
 			else
-				log_info "APT is not available on this OS - using direct binary install."
-				method="direct"
+				echo -e "  ${GREEN}[1]${NC} ${BOLD}GitHub release binary${NC} ${GREEN}(recommended)${NC}"
+				echo ""
+				method_choice=""
+				prompt "${BOLD}Select method${NC} ${BLUE}(1 recommended / 2 / 3)${NC}: " method_choice
+				case "$method_choice" in
+				2) method="source" ;;
+				3) method="apt" ;;
+				*) method="direct" ;;
+				esac
 			fi
 		fi
+	fi
+
+	# Interactive APT choice on a host without apt support: fall back cleanly.
+	if [ "$method" = "apt" ] && [ "$apt_ok" != true ] && [ "$force_apt_only" != "apt_only" ]; then
+		log_warn "APT is not available on this OS; falling back to the GitHub release binary."
+		method="direct"
 	fi
 
 	if [ "$method" = "apt" ]; then
@@ -3654,44 +3917,41 @@ warn_docker_swap_kernel() {
 }
 
 create_wings_directories() {
-	log_info "Creating FeatherWings directory structure..."
-	mkdir -p /etc/featherpanel
-	mkdir -p /var/lib/featherpanel/volumes
-	mkdir -p /var/lib/featherpanel/archives
-	mkdir -p /var/lib/featherpanel/backups
-	mkdir -p /var/lib/featherpanel/wings_backup
-	mkdir -p /var/lib/featherpanel/wings_migrations
-	mkdir -p /var/log/featherpanel
-	mkdir -p /tmp/featherpanel
-	mkdir -p /var/run/featherwings
+	log_info "Creating AegisOneWings directory structure..."
+	mkdir -p /etc/aegisone
+	mkdir -p /var/lib/aegisone/volumes
+	mkdir -p /var/lib/aegisone/archives
+	mkdir -p /var/lib/aegisone/backups
+	mkdir -p /var/lib/aegisone/wings_backup
+	mkdir -p /var/lib/aegisone/wings_migrations
+	mkdir -p /var/log/aegisone
+	mkdir -p /tmp/aegisone
+	mkdir -p /var/run/aegisonewings
 }
 
 wings_apt_package_name() {
-	if mythicalsystems_apt_package_installed featherwings-dev; then
-		echo "featherwings-dev"
-	elif mythicalsystems_apt_package_installed featherwings; then
-		echo "featherwings"
+	if mythicalsystems_apt_package_installed aegisonewings-dev; then
+		echo "aegisonewings-dev"
+	elif mythicalsystems_apt_package_installed aegisonewings; then
+		echo "aegisonewings"
 	else
 		echo ""
 	fi
 }
 
-install_wings_direct() {
-	log_info "Downloading FeatherWings binary..."
-	curl -L -o /usr/local/bin/featherwings "https://github.com/MythicalLTD/FeatherWings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
-	chmod +x /usr/local/bin/featherwings
-
-	cat <<EOF | tee /etc/systemd/system/featherwings.service >/dev/null
+# Write the systemd unit for a direct/source wings install.
+write_wings_systemd_unit() {
+	cat <<EOF | tee /etc/systemd/system/aegisonewings.service >/dev/null
 [Unit]
-Description=FeatherWings Daemon
+Description=AegisOneWings Daemon
 After=docker.service
 Requires=docker.service
 PartOf=docker.service
 
 [Service]
 User=root
-WorkingDirectory=/etc/featherpanel
-ExecStart=/usr/local/bin/featherwings
+WorkingDirectory=/etc/aegisone
+ExecStart=/usr/local/bin/aegisonewings
 Restart=always
 RestartSec=5
 StartLimitInterval=180
@@ -3702,15 +3962,59 @@ StandardError=journal
 [Install]
 WantedBy=multi-user.target
 EOF
+}
 
-	systemctl daemon-reload
-	systemctl enable featherwings
+# Download the AegisOneWings binary from the GitHub repo releases (or build
+# it when AEGISONE_LOCAL_DIR is set). Returns 1 on failure.
+download_wings_binary_from_github() {
+	local arch tmp
+	arch="$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
+	if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "${AEGISONE_LOCAL_DIR}/wings/go.mod" ]; then
+		log_info "Building AegisOneWings from local checkout: ${AEGISONE_LOCAL_DIR}/wings"
+		if ! command -v go >/dev/null 2>&1; then
+			log_error "Go is not installed; cannot build Wings from source. Install Go or unset AEGISONE_LOCAL_DIR to download the release binary."
+			return 1
+		fi
+		tmp="$(mktemp -d)"
+		if (cd "${AEGISONE_LOCAL_DIR}/wings" && CGO_ENABLED=0 go build -trimpath -o "$tmp/aegisonewings" .) >>"$LOG_FILE" 2>&1; then
+			install -m 0755 "$tmp/aegisonewings" /usr/local/bin/aegisonewings
+			rm -rf "$tmp"
+			return 0
+		fi
+		log_error "Failed to build AegisOneWings (see log)."
+		rm -rf "$tmp"
+		return 1
+	fi
+	local url="https://github.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/releases/latest/download/wings_linux_${arch}"
+	log_info "Downloading AegisOneWings from ${url}..."
+	tmp="$(mktemp)"
+	if ! curl -fL --retry 3 -o "$tmp" "$url"; then
+		log_error "Failed to download ${url}. Check the GitHub release exists and this host has network access (or build from a local checkout with --local)."
+		rm -f "$tmp"
+		return 1
+	fi
+	install -m 0755 "$tmp" /usr/local/bin/aegisonewings
+	rm -f "$tmp"
+}
+
+install_wings_direct() {
+	if ! download_wings_binary_from_github; then
+		return 1
+	fi
+	write_wings_systemd_unit
+	systemctl daemon-reload >/dev/null 2>&1 || true
+	systemctl enable aegisonewings >/dev/null 2>&1 || true
+}
+
+install_wings_source() {
+	# Same artifact as direct, but built from the local/GitHub checkout.
+	install_wings_direct
 }
 
 install_wings_apt() {
-	local pkg="featherwings"
+	local pkg="aegisonewings"
 	if [ "${DAEMON_APT_CHANNEL:-stable}" = "nightly" ]; then
-		pkg="featherwings-dev"
+		pkg="aegisonewings-dev"
 	fi
 
 	if ! setup_mythicalsystems_apt_repo; then
@@ -3718,9 +4022,9 @@ install_wings_apt() {
 	fi
 
 	# Prefer package unit over a leftover manual unit from a prior direct install
-	systemctl stop featherwings >/dev/null 2>&1 || true
+	systemctl stop aegisonewings >/dev/null 2>&1 || true
 	systemctl stop wings >/dev/null 2>&1 || true
-	rm -f /etc/systemd/system/featherwings.service /etc/systemd/system/wings.service
+	rm -f /etc/systemd/system/aegisonewings.service /etc/systemd/system/wings.service
 	systemctl daemon-reload >/dev/null 2>&1 || true
 
 	log_info "Installing APT package: ${pkg}"
@@ -3729,15 +4033,15 @@ install_wings_apt() {
 		return 1
 	fi
 
-	systemctl enable featherwings >/dev/null 2>&1 || true
+	systemctl enable aegisonewings >/dev/null 2>&1 || true
 	log_success "Installed ${pkg} via APT."
 }
 
 # Wings installation functions
 install_wings() {
-	log_step "Installing FeatherWings daemon..."
+	log_step "Installing AegisOneWings daemon..."
 
-	prompt_daemon_install_method "FeatherWings" "FP_WINGS_METHOD" "FP_WINGS_CHANNEL"
+	prompt_daemon_install_method "AegisOneWings" "AEGISONE_WINGS_METHOD" "AEGISONE_WINGS_CHANNEL"
 	ensure_docker_for_daemon "Wings"
 	warn_docker_swap_kernel
 	create_wings_directories
@@ -3746,53 +4050,55 @@ install_wings() {
 		if ! install_wings_apt; then
 			return 1
 		fi
+	elif [ "$DAEMON_INSTALL_METHOD" = "source" ]; then
+		install_wings_source
 	else
 		install_wings_direct
 	fi
 
-	log_success "FeatherWings daemon installed successfully."
+	log_success "AegisOneWings daemon installed successfully."
 }
 
-run_featherwings_configure_wizard() {
+run_aegisonewings_configure_wizard() {
 	local panel_url="${1:-}"
 
-	if ! command -v featherwings >/dev/null 2>&1; then
-		log_error "FeatherWings binary not found at /usr/local/bin/featherwings"
+	if ! command -v aegisonewings >/dev/null 2>&1; then
+		log_error "AegisOneWings binary not found at /usr/local/bin/aegisonewings"
 		return 1
 	fi
 
 	if [ ! -t 0 ] || [ ! -t 1 ]; then
-		log_info "FeatherWings is installed. Run the setup wizard on this server:"
+		log_info "AegisOneWings is installed. Run the setup wizard on this server:"
 		if [ -n "$panel_url" ]; then
-			log_info "  featherwings configure --panel-url $(printf '%q' "$panel_url")"
+			log_info "  aegisonewings configure --panel-url $(printf '%q' "$panel_url")"
 		else
-			log_info "  featherwings configure"
+			log_info "  aegisonewings configure"
 		fi
 		return 0
 	fi
 
 	echo ""
 	draw_hr
-	echo -e "${BOLD}${CYAN}FeatherWings setup wizard${NC}"
+	echo -e "${BOLD}${CYAN}AegisOneWings setup wizard${NC}"
 	draw_hr
-	echo -e "${BLUE}The wizard will connect this machine to FeatherPanel, create or join the node,${NC}"
+	echo -e "${BLUE}The wizard will connect this machine to AegisOne, create or join the node,${NC}"
 	echo -e "${BLUE}handle SSL certificates when needed, and install the systemd service.${NC}"
 	echo ""
 	if [ -n "$panel_url" ]; then
-		featherwings configure --panel-url "$panel_url"
+		aegisonewings configure --panel-url "$panel_url"
 	else
-		featherwings configure
+		aegisonewings configure
 	fi
 }
 
 uninstall_wings() {
-	log_step "Uninstalling FeatherWings daemon..."
+	log_step "Uninstalling AegisOneWings daemon..."
 
 	local apt_pkg
 	apt_pkg="$(wings_apt_package_name)"
 
-	systemctl stop featherwings >/dev/null 2>&1 || true
-	systemctl disable featherwings >/dev/null 2>&1 || true
+	systemctl stop aegisonewings >/dev/null 2>&1 || true
+	systemctl disable aegisonewings >/dev/null 2>&1 || true
 
 	if [ -n "$apt_pkg" ]; then
 		log_info "Removing APT package: ${apt_pkg}"
@@ -3800,36 +4106,36 @@ uninstall_wings() {
 		apt-get purge -y "$apt_pkg" >>"$LOG_FILE" 2>&1 || true
 	fi
 
-	rm -f /etc/systemd/system/featherwings.service /etc/systemd/system/wings.service
+	rm -f /etc/systemd/system/aegisonewings.service /etc/systemd/system/wings.service
 	systemctl daemon-reload
-	rm -f /usr/local/bin/featherwings /usr/local/bin/wings
+	rm -f /usr/local/bin/aegisonewings /usr/local/bin/wings
 
-	if [ -d /etc/featherpanel ]; then
+	if [ -d /etc/aegisone ]; then
 		remove_config="n"
-		prompt "Remove FeatherWings configuration directory (/etc/featherpanel)? (y/n): " remove_config
+		prompt "Remove AegisOneWings configuration directory (/etc/aegisone)? (y/n): " remove_config
 		if [[ "$remove_config" =~ ^[yY]$ ]]; then
-			rm -rf /etc/featherpanel
+			rm -rf /etc/aegisone
 		fi
 	fi
 
-	if [ -d /var/lib/featherpanel ]; then
+	if [ -d /var/lib/aegisone ]; then
 		remove_data="n"
-		prompt "Remove FeatherWings data directory (/var/lib/featherpanel)? (y/n): " remove_data
+		prompt "Remove AegisOneWings data directory (/var/lib/aegisone)? (y/n): " remove_data
 		if [[ "$remove_data" =~ ^[yY]$ ]]; then
-			rm -rf /var/lib/featherpanel
+			rm -rf /var/lib/aegisone
 		fi
 	fi
 
-	rm -rf /var/log/featherpanel
+	rm -rf /var/log/aegisone
 
-	log_success "FeatherWings daemon uninstalled successfully."
+	log_success "AegisOneWings daemon uninstalled successfully."
 }
 
 update_wings() {
-	log_step "Updating FeatherWings daemon..."
+	log_step "Updating AegisOneWings daemon..."
 
 	if ! wings_is_installed; then
-		log_error "FeatherWings is not installed. Please install it first."
+		log_error "AegisOneWings is not installed. Please install it first."
 		return 1
 	fi
 
@@ -3848,22 +4154,24 @@ update_wings() {
 				return 1
 			}
 		fi
-		systemctl restart featherwings >/dev/null 2>&1 || systemctl start featherwings >/dev/null 2>&1 || true
-		log_success "FeatherWings daemon updated successfully (APT: ${apt_pkg})."
+		systemctl restart aegisonewings >/dev/null 2>&1 || systemctl start aegisonewings >/dev/null 2>&1 || true
+		log_success "AegisOneWings daemon updated successfully (APT: ${apt_pkg})."
 		return 0
 	fi
 
-	systemctl stop featherwings >/dev/null 2>&1 || true
-	log_info "Downloading latest FeatherWings binary..."
-	curl -L -o /usr/local/bin/featherwings "https://github.com/MythicalLTD/FeatherWings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
-	chmod +x /usr/local/bin/featherwings
-	systemctl start featherwings
+	systemctl stop aegisonewings >/dev/null 2>&1 || true
+	log_info "Updating AegisOneWings binary (GitHub release / local checkout)..."
+	if ! download_wings_binary_from_github; then
+		log_error "AegisOneWings binary update failed."
+		return 1
+	fi
+	systemctl start aegisonewings >/dev/null 2>&1 || true
 
-	log_success "FeatherWings daemon updated successfully."
+	log_success "AegisOneWings daemon updated successfully."
 }
 
 wings_is_installed() {
-	[ -x /usr/local/bin/featherwings ] || command -v featherwings >/dev/null 2>&1 || [ -n "$(wings_apt_package_name)" ]
+	[ -x /usr/local/bin/aegisonewings ] || command -v aegisonewings >/dev/null 2>&1 || [ -n "$(wings_apt_package_name)" ]
 }
 
 wings_resolve_volumes_dir() {
@@ -3891,27 +4199,27 @@ wings_resolve_backups_dir() {
 }
 
 wings_cli_supports_node_backup() {
-	command -v featherwings >/dev/null 2>&1 && featherwings node-backup --help >/dev/null 2>&1
+	command -v aegisonewings >/dev/null 2>&1 && aegisonewings node-backup --help >/dev/null 2>&1
 }
 
 wings_stop_service() {
-	if systemctl is-active --quiet featherwings 2>/dev/null || systemctl is-active --quiet wings 2>/dev/null; then
-		log_info "Stopping FeatherWings service for consistent backup..."
-		systemctl stop featherwings 2>/dev/null || systemctl stop wings 2>/dev/null || true
+	if systemctl is-active --quiet aegisonewings 2>/dev/null || systemctl is-active --quiet wings 2>/dev/null; then
+		log_info "Stopping AegisOneWings service for consistent backup..."
+		systemctl stop aegisonewings 2>/dev/null || systemctl stop wings 2>/dev/null || true
 		return 0
 	fi
 	return 1
 }
 
 wings_start_service() {
-	systemctl start featherwings 2>/dev/null || systemctl start wings 2>/dev/null || true
+	systemctl start aegisonewings 2>/dev/null || systemctl start wings 2>/dev/null || true
 }
 
 create_wings_backup() {
-	log_step "Creating FeatherWings backup..."
+	log_step "Creating AegisOneWings backup..."
 
 	if ! wings_is_installed && [ ! -d "$(wings_resolve_volumes_dir)" ]; then
-		log_error "FeatherWings does not appear to be installed and no volumes directory was found."
+		log_error "AegisOneWings does not appear to be installed and no volumes directory was found."
 		return 1
 	fi
 
@@ -3926,7 +4234,7 @@ create_wings_backup() {
 
 	local stopped=0
 	local stop_choice="y"
-	prompt "${BOLD}Stop featherwings for consistency?${NC} ${BLUE}(Y/n)${NC}: " stop_choice
+	prompt "${BOLD}Stop aegisonewings for consistency?${NC} ${BLUE}(Y/n)${NC}: " stop_choice
 	if [[ ! "$stop_choice" =~ ^[nN]$ ]]; then
 		if wings_stop_service; then
 			stopped=1
@@ -3936,8 +4244,8 @@ create_wings_backup() {
 	mkdir -p "$WINGS_BACKUP_DIR"
 
 	if wings_cli_supports_node_backup; then
-		log_info "Using featherwings node-backup CLI..."
-		if featherwings node-backup create --mode "$mode"; then
+		log_info "Using aegisonewings node-backup CLI..."
+		if aegisonewings node-backup create --mode "$mode"; then
 			log_success "Wings backup created via CLI in $WINGS_BACKUP_DIR"
 			[ "$stopped" -eq 1 ] && wings_start_service
 			return 0
@@ -3950,7 +4258,7 @@ create_wings_backup() {
 	backups_dir=$(wings_resolve_backups_dir)
 	local ts name path temp
 	ts=$(date +%Y%m%d_%H%M%S)
-	name="featherwings_backup_${ts}.tar.gz"
+	name="aegisonewings_backup_${ts}.tar.gz"
 	path="${WINGS_BACKUP_DIR}/${name}"
 	temp=$(mktemp -d)
 	# shellcheck disable=SC2064
@@ -3958,7 +4266,7 @@ create_wings_backup() {
 
 	mkdir -p "$temp"
 	{
-		echo "FeatherWings Node Backup"
+		echo "AegisOneWings Node Backup"
 		echo "Mode: $mode"
 		echo "Created: $(date -Iseconds)"
 		echo "Hostname: $(hostname)"
@@ -4019,10 +4327,10 @@ create_wings_backup() {
 }
 
 list_wings_backups() {
-	log_step "Listing FeatherWings backups..."
+	log_step "Listing AegisOneWings backups..."
 	mkdir -p "$WINGS_BACKUP_DIR"
 	local files=()
-	mapfile -t files < <(find "$WINGS_BACKUP_DIR" \( -name 'featherwings_backup_*.tar.gz' -o -name '*.tar.gz' \) -type f 2>/dev/null | sort -r)
+	mapfile -t files < <(find "$WINGS_BACKUP_DIR" \( -name 'aegisonewings_backup_*.tar.gz' -o -name '*.tar.gz' \) -type f 2>/dev/null | sort -r)
 	if [ ${#files[@]} -eq 0 ]; then
 		log_warn "No Wings backups found in $WINGS_BACKUP_DIR"
 		return 0
@@ -4037,15 +4345,15 @@ list_wings_backups() {
 	if wings_cli_supports_node_backup; then
 		echo ""
 		log_info "CLI metadata listing:"
-		featherwings node-backup list 2>/dev/null || true
+		aegisonewings node-backup list 2>/dev/null || true
 	fi
 }
 
 restore_wings_backup() {
-	log_step "Restoring FeatherWings backup..."
+	log_step "Restoring AegisOneWings backup..."
 	mkdir -p "$WINGS_BACKUP_DIR"
 	local files=()
-	mapfile -t files < <(find "$WINGS_BACKUP_DIR" \( -name 'featherwings_backup_*.tar.gz' -o -name '*.tar.gz' \) -type f 2>/dev/null | sort -r)
+	mapfile -t files < <(find "$WINGS_BACKUP_DIR" \( -name 'aegisonewings_backup_*.tar.gz' -o -name '*.tar.gz' \) -type f 2>/dev/null | sort -r)
 	if [ ${#files[@]} -eq 0 ]; then
 		log_error "No Wings backups found in $WINGS_BACKUP_DIR"
 		return 1
@@ -4072,7 +4380,7 @@ restore_wings_backup() {
 	mkdir -p "$volumes_dir" "$backups_dir"
 
 	if wings_cli_supports_node_backup; then
-		if featherwings node-backup import --file "$archive"; then
+		if aegisonewings node-backup import --file "$archive"; then
 			log_success "Restore completed via CLI"
 			wings_start_service
 			return 0
@@ -4103,14 +4411,14 @@ restore_wings_backup() {
 	fi
 	wings_start_service
 	log_success "Wings backup restored from $(basename "$archive")"
-	log_info "Verify the node FQDN/IP in FeatherPanel if this host changed."
+	log_info "Verify the node FQDN/IP in AegisOne if this host changed."
 }
 
 delete_wings_backup() {
-	log_step "Deleting FeatherWings backup..."
+	log_step "Deleting AegisOneWings backup..."
 	mkdir -p "$WINGS_BACKUP_DIR"
 	local files=()
-	mapfile -t files < <(find "$WINGS_BACKUP_DIR" \( -name 'featherwings_backup_*.tar.gz' -o -name '*.tar.gz' \) -type f 2>/dev/null | sort -r)
+	mapfile -t files < <(find "$WINGS_BACKUP_DIR" \( -name 'aegisonewings_backup_*.tar.gz' -o -name '*.tar.gz' \) -type f 2>/dev/null | sort -r)
 	if [ ${#files[@]} -eq 0 ]; then
 		log_error "No Wings backups found"
 		return 1
@@ -4138,7 +4446,7 @@ delete_wings_backup() {
 }
 
 export_wings_migration() {
-	log_step "Exporting FeatherWings migration package..."
+	log_step "Exporting AegisOneWings migration package..."
 	mkdir -p "$WINGS_MIGRATION_DIR" "$WINGS_BACKUP_DIR"
 
 	local stopped=0
@@ -4147,7 +4455,7 @@ export_wings_migration() {
 	fi
 
 	if wings_cli_supports_node_backup; then
-		if featherwings node-backup export --out "$WINGS_MIGRATION_DIR"; then
+		if aegisonewings node-backup export --out "$WINGS_MIGRATION_DIR"; then
 			log_success "Migration package exported to $WINGS_MIGRATION_DIR"
 			[ "$stopped" -eq 1 ] && wings_start_service
 			return 0
@@ -4159,7 +4467,7 @@ export_wings_migration() {
 	volumes_dir=$(wings_resolve_volumes_dir)
 	backups_dir=$(wings_resolve_backups_dir)
 	ts=$(date +%Y%m%d_%H%M%S)
-	name="featherwings_migration_${ts}.tar.gz"
+	name="aegisonewings_migration_${ts}.tar.gz"
 	path="${WINGS_MIGRATION_DIR}/${name}"
 	temp=$(mktemp -d)
 	# shellcheck disable=SC2064
@@ -4177,22 +4485,22 @@ export_wings_migration() {
 	fi
 
 	cat >"$temp/migration_info.txt" <<EOF
-FeatherWings Migration Package
+AegisOneWings Migration Package
 Migration Name: $name
 Created: $(date -Iseconds)
 Source Host: $(hostname)
 EOF
 
 	cat >"$temp/README_MIGRATION.txt" <<'EOF'
-FeatherWings Node Migration
+AegisOneWings Node Migration
 ===========================
 
 1. Copy this archive to the destination host (scp, rsync, or SFTP).
-2. Install FeatherWings on the destination (installer: Wings > Install).
-3. Place the archive under /var/lib/featherpanel/wings_migrations/
+2. Install AegisOneWings on the destination (installer: Wings > Install).
+3. Place the archive under /var/lib/aegisone/wings_migrations/
 4. Run the installer: Wings > Backup Manager > Import Migration
-   or: featherwings node-backup import --file /path/to/archive.tar.gz
-5. Start featherwings and update the node FQDN/IP in FeatherPanel if it changed.
+   or: aegisonewings node-backup import --file /path/to/archive.tar.gz
+5. Start aegisonewings and update the node FQDN/IP in AegisOne if it changed.
 EOF
 
 	if tar -czf "$path" -C "$temp" . 2>>"$LOG_FILE"; then
@@ -4211,10 +4519,10 @@ EOF
 }
 
 import_wings_migration() {
-	log_step "Importing FeatherWings migration package..."
+	log_step "Importing AegisOneWings migration package..."
 	mkdir -p "$WINGS_MIGRATION_DIR"
 	local files=()
-	mapfile -t files < <(find "$WINGS_MIGRATION_DIR" /root /home -maxdepth 2 -name 'featherwings_migration_*.tar.gz' -type f 2>/dev/null | sort -r)
+	mapfile -t files < <(find "$WINGS_MIGRATION_DIR" /root /home -maxdepth 2 -name 'aegisonewings_migration_*.tar.gz' -type f 2>/dev/null | sort -r)
 	local custom=""
 	if [ ${#files[@]} -eq 0 ]; then
 		prompt "${BOLD}No packages found. Enter full path to migration archive${NC}: " custom
@@ -4256,15 +4564,15 @@ import_wings_migration() {
 	fi
 
 	if ! wings_is_installed; then
-		log_warn "FeatherWings binary not found. Install Wings first for a complete migration."
+		log_warn "AegisOneWings binary not found. Install Wings first for a complete migration."
 	fi
 
 	wings_stop_service || true
 	if wings_cli_supports_node_backup; then
-		if featherwings node-backup import --file "$archive"; then
+		if aegisonewings node-backup import --file "$archive"; then
 			log_success "Migration imported via CLI"
 			wings_start_service
-			log_info "Update the node FQDN/IP in FeatherPanel if this host changed."
+			log_info "Update the node FQDN/IP in AegisOne if this host changed."
 			return 0
 		fi
 	fi
@@ -4294,74 +4602,74 @@ import_wings_migration() {
 	fi
 	wings_start_service
 	log_success "Migration imported from $(basename "$archive")"
-	log_info "Update the node FQDN/IP in FeatherPanel if this host changed."
+	log_info "Update the node FQDN/IP in AegisOne if this host changed."
 }
 
-show_featherquilld_menu() {
+show_aegisonequilld_menu() {
 	if [ -t 1 ]; then clear; fi
 	print_banner
 	draw_hr
-	print_centered "FeatherQuilld Operations" "$CYAN"
+	print_centered "AegisOneQuilld Operations" "$CYAN"
 	draw_hr
 	echo ""
-	echo -e "  ${GREEN}${BOLD}[1]${NC} ${BOLD}Install FeatherQuilld${NC}"
+	echo -e "  ${GREEN}${BOLD}[1]${NC} ${BOLD}Install AegisOneQuilld${NC}"
 	echo -e "     ${GREEN}→ ${BOLD}APT only${NC}${GREEN} via MythicalSystems repo (stable or nightly)${NC}"
 	echo -e "     ${BLUE}→ Web hosting daemon (Docker + reverse proxy)${NC}"
-	echo -e "     ${BLUE}→ Launches ${BOLD}featherquilld configure${NC} / ${BOLD}quilld configure${NC} to finish setup${NC}"
+	echo -e "     ${BLUE}→ Launches ${BOLD}aegisonequilld configure${NC} / ${BOLD}quilld configure${NC} to finish setup${NC}"
 	echo ""
-	echo -e "  ${RED}${BOLD}[2]${NC} ${BOLD}Uninstall FeatherQuilld${NC}"
-	echo -e "     ${YELLOW}⚠️  WARNING: This will remove FeatherQuilld and its configuration${NC}"
+	echo -e "  ${RED}${BOLD}[2]${NC} ${BOLD}Uninstall AegisOneQuilld${NC}"
+	echo -e "     ${YELLOW}⚠️  WARNING: This will remove AegisOneQuilld and its configuration${NC}"
 	echo -e "     ${BLUE}→ Stops and removes the APT package and optional data${NC}"
 	echo ""
-	echo -e "  ${YELLOW}${BOLD}[3]${NC} ${BOLD}Update FeatherQuilld${NC}"
+	echo -e "  ${YELLOW}${BOLD}[3]${NC} ${BOLD}Update AegisOneQuilld${NC}"
 	echo -e "     ${GREEN}→ ${BOLD}apt upgrade${NC}${GREEN} - clean updates, supports stable ↔ nightly switches${NC}"
 	echo ""
 	draw_hr
 }
 
-create_featherquilld_directories() {
-	log_info "Creating FeatherQuilld directory structure..."
-	mkdir -p /etc/featherquilld
-	mkdir -p /var/lib/featherquilld/volumes
-	mkdir -p /var/lib/featherquilld/websites
-	mkdir -p /var/lib/featherquilld/archives
-	mkdir -p /var/lib/featherquilld/backups
-	mkdir -p /var/lib/featherquilld/proxy
-	mkdir -p /var/log/featherquilld
+create_aegisonequilld_directories() {
+	log_info "Creating AegisOneQuilld directory structure..."
+	mkdir -p /etc/aegisonequilld
+	mkdir -p /var/lib/aegisonequilld/volumes
+	mkdir -p /var/lib/aegisonequilld/websites
+	mkdir -p /var/lib/aegisonequilld/archives
+	mkdir -p /var/lib/aegisonequilld/backups
+	mkdir -p /var/lib/aegisonequilld/proxy
+	mkdir -p /var/log/aegisonequilld
 }
 
-featherquilld_apt_package_name() {
-	if mythicalsystems_apt_package_installed featherquilld-dev; then
-		echo "featherquilld-dev"
-	elif mythicalsystems_apt_package_installed featherquilld; then
-		echo "featherquilld"
+aegisonequilld_apt_package_name() {
+	if mythicalsystems_apt_package_installed aegisonequilld-dev; then
+		echo "aegisonequilld-dev"
+	elif mythicalsystems_apt_package_installed aegisonequilld; then
+		echo "aegisonequilld"
 	else
 		echo ""
 	fi
 }
 
-featherquilld_is_installed() {
-	[ -x /usr/local/bin/featherquilld ] ||
-		command -v featherquilld >/dev/null 2>&1 ||
+aegisonequilld_is_installed() {
+	[ -x /usr/local/bin/aegisonequilld ] ||
+		command -v aegisonequilld >/dev/null 2>&1 ||
 		command -v quilld >/dev/null 2>&1 ||
-		[ -n "$(featherquilld_apt_package_name)" ]
+		[ -n "$(aegisonequilld_apt_package_name)" ]
 }
 
-install_featherquilld_apt() {
-	local pkg="featherquilld"
+install_aegisonequilld_apt() {
+	local pkg="aegisonequilld"
 	if [ "${DAEMON_APT_CHANNEL:-stable}" = "nightly" ]; then
-		pkg="featherquilld-dev"
+		pkg="aegisonequilld-dev"
 	fi
 
 	if ! setup_mythicalsystems_apt_repo; then
 		return 1
 	fi
 
-	systemctl stop featherquilld >/dev/null 2>&1 || true
-	rm -f /etc/systemd/system/featherquilld.service
+	systemctl stop aegisonequilld >/dev/null 2>&1 || true
+	rm -f /etc/systemd/system/aegisonequilld.service
 	systemctl daemon-reload >/dev/null 2>&1 || true
 
-	create_featherquilld_directories
+	create_aegisonequilld_directories
 
 	log_info "Installing APT package: ${pkg}"
 	if ! apt-get install -y "$pkg" >>"$LOG_FILE" 2>&1; then
@@ -4369,49 +4677,49 @@ install_featherquilld_apt() {
 		return 1
 	fi
 
-	systemctl enable featherquilld >/dev/null 2>&1 || true
+	systemctl enable aegisonequilld >/dev/null 2>&1 || true
 	log_success "Installed ${pkg} via APT (quilld is available as a short alias)."
 }
 
-install_featherquilld() {
-	log_step "Installing FeatherQuilld web hosting daemon..."
+install_aegisonequilld() {
+	log_step "Installing AegisOneQuilld web hosting daemon..."
 
-	# FeatherQuilld is APT-only (no direct GitHub binary installs).
-	if ! prompt_daemon_install_method "FeatherQuilld" "FP_QUILLD_METHOD" "FP_QUILLD_CHANNEL" "apt_only"; then
+	# AegisOneQuilld is APT-only (no direct GitHub binary installs).
+	if ! prompt_daemon_install_method "AegisOneQuilld" "AEGISONE_QUILLD_METHOD" "AEGISONE_QUILLD_CHANNEL" "apt_only"; then
 		return 1
 	fi
-	ensure_docker_for_daemon "FeatherQuilld"
+	ensure_docker_for_daemon "AegisOneQuilld"
 
-	if ! install_featherquilld_apt; then
+	if ! install_aegisonequilld_apt; then
 		return 1
 	fi
 
-	log_success "FeatherQuilld daemon installed successfully."
+	log_success "AegisOneQuilld daemon installed successfully."
 	log_info "If the install wizard did not run automatically:"
-	log_info "  featherquilld configure   # or: quilld configure"
-	log_info "  systemctl enable --now featherquilld"
+	log_info "  aegisonequilld configure   # or: quilld configure"
+	log_info "  systemctl enable --now aegisonequilld"
 }
 
-run_featherquilld_configure_wizard() {
+run_aegisonequilld_configure_wizard() {
 	local quilld_bin=""
-	if command -v featherquilld >/dev/null 2>&1; then
-		quilld_bin="featherquilld"
+	if command -v aegisonequilld >/dev/null 2>&1; then
+		quilld_bin="aegisonequilld"
 	elif command -v quilld >/dev/null 2>&1; then
 		quilld_bin="quilld"
 	else
-		log_error "FeatherQuilld binary not found (featherquilld / quilld)."
+		log_error "AegisOneQuilld binary not found (aegisonequilld / quilld)."
 		return 1
 	fi
 
 	if [ ! -t 0 ] || [ ! -t 1 ]; then
-		log_info "FeatherQuilld is installed. Run the setup wizard on this server:"
+		log_info "AegisOneQuilld is installed. Run the setup wizard on this server:"
 		log_info "  ${quilld_bin} configure"
 		return 0
 	fi
 
 	echo ""
 	draw_hr
-	echo -e "${BOLD}${CYAN}FeatherQuilld setup wizard${NC}"
+	echo -e "${BOLD}${CYAN}AegisOneQuilld setup wizard${NC}"
 	draw_hr
 	echo -e "${BLUE}Modes: OAuth quick setup (recommended), paste join-data, or manual credentials.${NC}"
 	echo ""
@@ -4419,20 +4727,20 @@ run_featherquilld_configure_wizard() {
 	prompt "${BOLD}Run ${quilld_bin} configure now?${NC} ${BLUE}(y/n)${NC}: " run_configure
 	if [[ "$run_configure" =~ ^[yY]$ ]]; then
 		"$quilld_bin" configure
-		systemctl enable --now featherquilld >/dev/null 2>&1 || true
+		systemctl enable --now aegisonequilld >/dev/null 2>&1 || true
 	else
-		log_info "Skipped. Later run: ${quilld_bin} configure && systemctl enable --now featherquilld"
+		log_info "Skipped. Later run: ${quilld_bin} configure && systemctl enable --now aegisonequilld"
 	fi
 }
 
-uninstall_featherquilld() {
-	log_step "Uninstalling FeatherQuilld daemon..."
+uninstall_aegisonequilld() {
+	log_step "Uninstalling AegisOneQuilld daemon..."
 
 	local apt_pkg
-	apt_pkg="$(featherquilld_apt_package_name)"
+	apt_pkg="$(aegisonequilld_apt_package_name)"
 
-	systemctl stop featherquilld >/dev/null 2>&1 || true
-	systemctl disable featherquilld >/dev/null 2>&1 || true
+	systemctl stop aegisonequilld >/dev/null 2>&1 || true
+	systemctl disable aegisonequilld >/dev/null 2>&1 || true
 
 	if [ -n "$apt_pkg" ]; then
 		log_info "Removing APT package: ${apt_pkg}"
@@ -4440,53 +4748,53 @@ uninstall_featherquilld() {
 		apt-get purge -y "$apt_pkg" >>"$LOG_FILE" 2>&1 || true
 	fi
 
-	rm -f /etc/systemd/system/featherquilld.service
+	rm -f /etc/systemd/system/aegisonequilld.service
 	systemctl daemon-reload
-	rm -f /usr/local/bin/featherquilld /usr/local/bin/quilld
-	rm -rf /usr/local/lib/featherquilld
+	rm -f /usr/local/bin/aegisonequilld /usr/local/bin/quilld
+	rm -rf /usr/local/lib/aegisonequilld
 
 	remove_config="n"
-	prompt "Remove FeatherQuilld configuration (/etc/featherquilld)? (y/n): " remove_config
+	prompt "Remove AegisOneQuilld configuration (/etc/aegisonequilld)? (y/n): " remove_config
 	if [[ "$remove_config" =~ ^[yY]$ ]]; then
-		rm -rf /etc/featherquilld
+		rm -rf /etc/aegisonequilld
 	fi
 
 	remove_data="n"
-	prompt "Remove FeatherQuilld data (/var/lib/featherquilld)? (y/n): " remove_data
+	prompt "Remove AegisOneQuilld data (/var/lib/aegisonequilld)? (y/n): " remove_data
 	if [[ "$remove_data" =~ ^[yY]$ ]]; then
-		rm -rf /var/lib/featherquilld
+		rm -rf /var/lib/aegisonequilld
 	fi
 
-	log_success "FeatherQuilld daemon uninstalled successfully."
+	log_success "AegisOneQuilld daemon uninstalled successfully."
 }
 
-update_featherquilld() {
-	log_step "Updating FeatherQuilld daemon..."
-	if ! featherquilld_is_installed; then
-		log_error "FeatherQuilld is not installed. Please install it first."
+update_aegisonequilld() {
+	log_step "Updating AegisOneQuilld daemon..."
+	if ! aegisonequilld_is_installed; then
+		log_error "AegisOneQuilld is not installed. Please install it first."
 		return 1
 	fi
 
 	if ! mythicalsystems_apt_supported; then
-		log_error "FeatherQuilld updates are APT-only and require Debian/Ubuntu with apt-get."
+		log_error "AegisOneQuilld updates are APT-only and require Debian/Ubuntu with apt-get."
 		return 1
 	fi
 
 	local apt_pkg
-	apt_pkg="$(featherquilld_apt_package_name)"
+	apt_pkg="$(aegisonequilld_apt_package_name)"
 
 	# Legacy direct installs: migrate onto the APT package, then upgrade.
 	if [ -z "$apt_pkg" ]; then
-		log_warn "Direct binary install detected. FeatherQuilld is APT-only - migrating to the APT package..."
+		log_warn "Direct binary install detected. AegisOneQuilld is APT-only - migrating to the APT package..."
 		DAEMON_APT_CHANNEL="stable"
 		if [ "${PREFER_DEV:-no}" = "yes" ]; then
 			DAEMON_APT_CHANNEL="nightly"
 		fi
-		if ! install_featherquilld_apt; then
+		if ! install_aegisonequilld_apt; then
 			return 1
 		fi
-		systemctl restart featherquilld >/dev/null 2>&1 || systemctl start featherquilld >/dev/null 2>&1 || true
-		log_success "FeatherQuilld migrated to APT and updated successfully."
+		systemctl restart aegisonequilld >/dev/null 2>&1 || systemctl start aegisonequilld >/dev/null 2>&1 || true
+		log_success "AegisOneQuilld migrated to APT and updated successfully."
 		return 0
 	fi
 
@@ -4500,66 +4808,66 @@ update_featherquilld() {
 			return 1
 		}
 	fi
-	systemctl restart featherquilld >/dev/null 2>&1 || systemctl start featherquilld >/dev/null 2>&1 || true
-	log_success "FeatherQuilld daemon updated successfully (APT: ${apt_pkg})."
+	systemctl restart aegisonequilld >/dev/null 2>&1 || systemctl start aegisonequilld >/dev/null 2>&1 || true
+	log_success "AegisOneQuilld daemon updated successfully (APT: ${apt_pkg})."
 }
 
-show_feathertail_menu() {
+show_aegisonetail_menu() {
 	if [ -t 1 ]; then clear; fi
 	print_banner
 	draw_hr
-	print_centered "FeatherTail (Proxmox Host Agent)" "$CYAN"
+	print_centered "AegisOneTail (Proxmox Host Agent)" "$CYAN"
 	draw_hr
 	echo ""
-	echo -e "  ${GREEN}${BOLD}[1]${NC} ${BOLD}Install FeatherTail${NC}"
+	echo -e "  ${GREEN}${BOLD}[1]${NC} ${BOLD}Install AegisOneTail${NC}"
 	echo -e "     ${GREEN}→ ${BOLD}APT only${NC}${GREEN} via MythicalSystems repo (stable or nightly)${NC}"
 	echo -e "     ${BLUE}→ Requires Proxmox VE (${BOLD}pve-manager${NC}${BLUE}) - run on the Proxmox node${NC}"
 	echo -e "     ${BLUE}→ DHCP + Proxmox API agent; installs noVNC helper assets on start${NC}"
 	echo ""
-	echo -e "  ${RED}${BOLD}[2]${NC} ${BOLD}Uninstall FeatherTail${NC}"
-	echo -e "     ${YELLOW}⚠️  WARNING: This will remove FeatherTail and optionally its configuration${NC}"
+	echo -e "  ${RED}${BOLD}[2]${NC} ${BOLD}Uninstall AegisOneTail${NC}"
+	echo -e "     ${YELLOW}⚠️  WARNING: This will remove AegisOneTail and optionally its configuration${NC}"
 	echo ""
-	echo -e "  ${YELLOW}${BOLD}[3]${NC} ${BOLD}Update FeatherTail${NC}"
+	echo -e "  ${YELLOW}${BOLD}[3]${NC} ${BOLD}Update AegisOneTail${NC}"
 	echo -e "     ${GREEN}→ ${BOLD}apt upgrade${NC}${GREEN} - supports stable ↔ nightly switches${NC}"
 	echo ""
 	draw_hr
 }
 
-feathertail_apt_package_name() {
-	if mythicalsystems_apt_package_installed feathertail-dev; then
-		echo "feathertail-dev"
-	elif mythicalsystems_apt_package_installed feathertail; then
-		echo "feathertail"
+aegisonetail_apt_package_name() {
+	if mythicalsystems_apt_package_installed aegisonetail-dev; then
+		echo "aegisonetail-dev"
+	elif mythicalsystems_apt_package_installed aegisonetail; then
+		echo "aegisonetail"
 	else
 		echo ""
 	fi
 }
 
-feathertail_is_installed() {
-	[ -x /usr/local/bin/feathertail ] ||
-		command -v feathertail >/dev/null 2>&1 ||
-		[ -n "$(feathertail_apt_package_name)" ]
+aegisonetail_is_installed() {
+	[ -x /usr/local/bin/aegisonetail ] ||
+		command -v aegisonetail >/dev/null 2>&1 ||
+		[ -n "$(aegisonetail_apt_package_name)" ]
 }
 
-feathertail_require_proxmox_host() {
+aegisonetail_require_proxmox_host() {
 	if [ -d /etc/pve ] && { [ -x /usr/bin/pvesh ] || [ -x /bin/pvesh ] || command -v pveversion >/dev/null 2>&1; }; then
 		return 0
 	fi
 	if mythicalsystems_apt_supported && dpkg-query -W -f='${Status}' pve-manager 2>/dev/null | grep -q "install ok installed"; then
 		return 0
 	fi
-	log_error "FeatherTail must be installed on a Proxmox VE node (pve-manager / /etc/pve missing)."
+	log_error "AegisOneTail must be installed on a Proxmox VE node (pve-manager / /etc/pve missing)."
 	log_info "Run this installer on the Proxmox host itself, not inside a guest VM."
 	return 1
 }
 
-# Write / merge panel-issued FeatherTail token (+ optional bind) into feathertail.toml.
-configure_feathertail_from_panel_env() {
-	local cfg="/etc/feathertail/feathertail.toml"
-	local token="${FP_TAIL_TOKEN:-}"
-	local bind="${FP_TAIL_BIND:-0.0.0.0:8686}"
+# Write / merge panel-issued AegisOneTail token (+ optional bind) into aegisonetail.toml.
+configure_aegisonetail_from_panel_env() {
+	local cfg="/etc/aegisonetail/aegisonetail.toml"
+	local token="${AEGISONE_TAIL_TOKEN:-}"
+	local bind="${AEGISONE_TAIL_BIND:-0.0.0.0:8686}"
 
-	mkdir -p /etc/feathertail /var/lib/feathertail
+	mkdir -p /etc/aegisonetail /var/lib/aegisonetail
 
 	if [ -z "$token" ]; then
 		return 0
@@ -4568,7 +4876,7 @@ configure_feathertail_from_panel_env() {
 	if [ ! -f "$cfg" ]; then
 		cat >"$cfg" <<EOF
 [daemon]
-name = "feathertail-proxmox"
+name = "aegisonetail-proxmox"
 poll_interval_secs = 15
 log_level = "info"
 
@@ -4587,7 +4895,7 @@ enabled = false
 bind = "0.0.0.0:67"
 server_ip = "10.0.0.1"
 lease_time_secs = 86400
-database_path = "/var/lib/feathertail/dhcp.sqlite3"
+database_path = "/var/lib/aegisonetail/dhcp.sqlite3"
 firewall_mode = "off"
 firewall_allow_macs = []
 firewall_deny_macs = []
@@ -4600,7 +4908,7 @@ EOF
 		else
 			printf '\n[auth]\napi_token = "%s"\n' "$token" >>"$cfg"
 		fi
-		if [ -n "${FP_TAIL_BIND:-}" ]; then
+		if [ -n "${AEGISONE_TAIL_BIND:-}" ]; then
 			if grep -qE '^[[:space:]]*bind[[:space:]]*=' "$cfg"; then
 				# First bind= is under [api] in the packaged template.
 				sed -i "0,/^[[:space:]]*bind[[:space:]]*=.*/s|^[[:space:]]*bind[[:space:]]*=.*|bind = \"${bind}\"|" "$cfg"
@@ -4608,44 +4916,44 @@ EOF
 		fi
 	fi
 
-	log_success "FeatherTail token configured from panel (FP_TAIL_TOKEN)."
+	log_success "AegisOneTail token configured from panel (AEGISONE_TAIL_TOKEN)."
 }
 
-install_feathertail_apt() {
-	local pkg="feathertail"
+install_aegisonetail_apt() {
+	local pkg="aegisonetail"
 	if [ "${DAEMON_APT_CHANNEL:-stable}" = "nightly" ]; then
-		pkg="feathertail-dev"
+		pkg="aegisonetail-dev"
 	fi
 
 	if ! setup_mythicalsystems_apt_repo; then
 		return 1
 	fi
 
-	systemctl stop feathertail >/dev/null 2>&1 || true
-	rm -f /etc/systemd/system/feathertail.service
+	systemctl stop aegisonetail >/dev/null 2>&1 || true
+	rm -f /etc/systemd/system/aegisonetail.service
 	systemctl daemon-reload >/dev/null 2>&1 || true
 
-	mkdir -p /etc/feathertail /var/lib/feathertail
+	mkdir -p /etc/aegisonetail /var/lib/aegisonetail
 
 	log_info "Installing APT package: ${pkg}"
 	if ! apt-get install -y "$pkg" >>"$LOG_FILE" 2>&1; then
 		log_error "Failed to install ${pkg} from MythicalSystems APT repository."
-		log_info "FeatherTail Depends on pve-manager - confirm Proxmox apt repos are enabled on this host."
+		log_info "AegisOneTail Depends on pve-manager - confirm Proxmox apt repos are enabled on this host."
 		return 1
 	fi
 
-	configure_feathertail_from_panel_env
+	configure_aegisonetail_from_panel_env
 
-	systemctl enable feathertail >/dev/null 2>&1 || true
-	systemctl restart feathertail >/dev/null 2>&1 || systemctl start feathertail >/dev/null 2>&1 || true
+	systemctl enable aegisonetail >/dev/null 2>&1 || true
+	systemctl restart aegisonetail >/dev/null 2>&1 || systemctl start aegisonetail >/dev/null 2>&1 || true
 	log_success "Installed ${pkg} via APT."
 }
 
-install_feathertail() {
-	log_step "Installing FeatherTail Proxmox host agent..."
+install_aegisonetail() {
+	log_step "Installing AegisOneTail Proxmox host agent..."
 
 	local skip_confirm=false
-	case "$(printf '%s' "${FP_TAIL_SKIP_CONFIRM:-}" | tr '[:upper:]' '[:lower:]')" in
+	case "$(printf '%s' "${AEGISONE_TAIL_SKIP_CONFIRM:-}" | tr '[:upper:]' '[:lower:]')" in
 	1 | yes | y | true) skip_confirm=true ;;
 	esac
 	if [ ! -t 0 ] || [ ! -t 1 ]; then
@@ -4656,10 +4964,10 @@ install_feathertail() {
 		if [ -t 1 ]; then clear; fi
 		print_banner
 		draw_hr
-		echo -e "${BOLD}${CYAN}FeatherTail Installation${NC}"
+		echo -e "${BOLD}${CYAN}AegisOneTail Installation${NC}"
 		draw_hr
 		echo ""
-		echo -e "${YELLOW}This must be run on the Proxmox node you want to integrate with FeatherPanel.${NC}"
+		echo -e "${YELLOW}This must be run on the Proxmox node you want to integrate with AegisOne.${NC}"
 		echo -e "${BLUE}Install method: ${BOLD}APT only${NC}${BLUE} (package Depends on pve-manager).${NC}"
 		echo ""
 		confirm_node=""
@@ -4669,40 +4977,40 @@ install_feathertail() {
 			return 0
 		fi
 	else
-		log_info "Skipping interactive Proxmox confirm (FP_TAIL_SKIP_CONFIRM / non-interactive)."
+		log_info "Skipping interactive Proxmox confirm (AEGISONE_TAIL_SKIP_CONFIRM / non-interactive)."
 	fi
 
-	if ! feathertail_require_proxmox_host; then
+	if ! aegisonetail_require_proxmox_host; then
 		return 1
 	fi
 
-	# FeatherTail is APT-only (no direct GitHub binary installs).
-	if ! prompt_daemon_install_method "FeatherTail" "FP_TAIL_METHOD" "FP_TAIL_CHANNEL" "apt_only"; then
+	# AegisOneTail is APT-only (no direct GitHub binary installs).
+	if ! prompt_daemon_install_method "AegisOneTail" "AEGISONE_TAIL_METHOD" "AEGISONE_TAIL_CHANNEL" "apt_only"; then
 		return 1
 	fi
 
-	if ! install_feathertail_apt; then
+	if ! install_aegisonetail_apt; then
 		return 1
 	fi
 
-	log_success "FeatherTail installed successfully."
-	if [ -n "${FP_TAIL_TOKEN:-}" ]; then
-		log_info "Panel token applied to /etc/feathertail/feathertail.toml"
+	log_success "AegisOneTail installed successfully."
+	if [ -n "${AEGISONE_TAIL_TOKEN:-}" ]; then
+		log_info "Panel token applied to /etc/aegisonetail/aegisonetail.toml"
 	else
-		log_info "Edit /etc/feathertail/feathertail.toml (set api_token), then:"
+		log_info "Edit /etc/aegisonetail/aegisonetail.toml (set api_token), then:"
 	fi
-	log_info "  systemctl status feathertail"
-	log_info "  journalctl -u feathertail -f"
+	log_info "  systemctl status aegisonetail"
+	log_info "  journalctl -u aegisonetail -f"
 }
 
-uninstall_feathertail() {
-	log_step "Uninstalling FeatherTail..."
+uninstall_aegisonetail() {
+	log_step "Uninstalling AegisOneTail..."
 
 	local apt_pkg
-	apt_pkg="$(feathertail_apt_package_name)"
+	apt_pkg="$(aegisonetail_apt_package_name)"
 
-	systemctl stop feathertail >/dev/null 2>&1 || true
-	systemctl disable feathertail >/dev/null 2>&1 || true
+	systemctl stop aegisonetail >/dev/null 2>&1 || true
+	systemctl disable aegisonetail >/dev/null 2>&1 || true
 
 	if [ -n "$apt_pkg" ]; then
 		log_info "Removing APT package: ${apt_pkg}"
@@ -4710,43 +5018,43 @@ uninstall_feathertail() {
 		apt-get purge -y "$apt_pkg" >>"$LOG_FILE" 2>&1 || true
 	fi
 
-	rm -f /etc/systemd/system/feathertail.service
+	rm -f /etc/systemd/system/aegisonetail.service
 	systemctl daemon-reload
-	rm -f /usr/local/bin/feathertail
+	rm -f /usr/local/bin/aegisonetail
 
 	remove_config="n"
-	prompt "Remove FeatherTail configuration (/etc/feathertail)? (y/n): " remove_config
+	prompt "Remove AegisOneTail configuration (/etc/aegisonetail)? (y/n): " remove_config
 	if [[ "$remove_config" =~ ^[yY]$ ]]; then
-		rm -rf /etc/feathertail
+		rm -rf /etc/aegisonetail
 	fi
 
 	remove_data="n"
-	prompt "Remove FeatherTail data (/var/lib/feathertail)? (y/n): " remove_data
+	prompt "Remove AegisOneTail data (/var/lib/aegisonetail)? (y/n): " remove_data
 	if [[ "$remove_data" =~ ^[yY]$ ]]; then
-		rm -rf /var/lib/feathertail
+		rm -rf /var/lib/aegisonetail
 	fi
 
-	log_success "FeatherTail uninstalled successfully."
+	log_success "AegisOneTail uninstalled successfully."
 }
 
-update_feathertail() {
-	log_step "Updating FeatherTail..."
-	if ! feathertail_is_installed; then
-		log_error "FeatherTail is not installed. Please install it first."
+update_aegisonetail() {
+	log_step "Updating AegisOneTail..."
+	if ! aegisonetail_is_installed; then
+		log_error "AegisOneTail is not installed. Please install it first."
 		return 1
 	fi
 
 	if ! mythicalsystems_apt_supported; then
-		log_error "FeatherTail updates are APT-only and require Debian/Ubuntu with apt-get."
+		log_error "AegisOneTail updates are APT-only and require Debian/Ubuntu with apt-get."
 		return 1
 	fi
 
-	if ! feathertail_require_proxmox_host; then
+	if ! aegisonetail_require_proxmox_host; then
 		return 1
 	fi
 
 	local apt_pkg
-	apt_pkg="$(feathertail_apt_package_name)"
+	apt_pkg="$(aegisonetail_apt_package_name)"
 
 	if [ -z "$apt_pkg" ]; then
 		log_warn "Legacy/direct binary install detected. Migrating to the APT package..."
@@ -4754,10 +5062,10 @@ update_feathertail() {
 		if [ "${PREFER_DEV:-no}" = "yes" ]; then
 			DAEMON_APT_CHANNEL="nightly"
 		fi
-		if ! install_feathertail_apt; then
+		if ! install_aegisonetail_apt; then
 			return 1
 		fi
-		log_success "FeatherTail migrated to APT and updated successfully."
+		log_success "AegisOneTail migrated to APT and updated successfully."
 		return 0
 	fi
 
@@ -4771,25 +5079,25 @@ update_feathertail() {
 			return 1
 		}
 	fi
-	systemctl restart feathertail >/dev/null 2>&1 || systemctl start feathertail >/dev/null 2>&1 || true
-	log_success "FeatherTail updated successfully (APT: ${apt_pkg})."
+	systemctl restart aegisonetail >/dev/null 2>&1 || systemctl start aegisonetail >/dev/null 2>&1 || true
+	log_success "AegisOneTail updated successfully (APT: ${apt_pkg})."
 }
 
 # CLI installation functions
-feathercli_apt_package_name() {
-	if mythicalsystems_apt_package_installed feathercli-dev; then
-		echo "feathercli-dev"
-	elif mythicalsystems_apt_package_installed feathercli; then
-		echo "feathercli"
+aegisonecli_apt_package_name() {
+	if mythicalsystems_apt_package_installed aegisonecli-dev; then
+		echo "aegisonecli-dev"
+	elif mythicalsystems_apt_package_installed aegisonecli; then
+		echo "aegisonecli"
 	else
 		echo ""
 	fi
 }
 
-install_feathercli_apt() {
-	local pkg="feathercli"
+install_aegisonecli_apt() {
+	local pkg="aegisonecli"
 	if [ "${DAEMON_APT_CHANNEL:-stable}" = "nightly" ]; then
-		pkg="feathercli-dev"
+		pkg="aegisonecli-dev"
 	fi
 
 	if ! setup_mythicalsystems_apt_repo; then
@@ -4805,13 +5113,13 @@ install_feathercli_apt() {
 	log_success "Installed ${pkg} via APT."
 }
 
-install_feathercli_direct() {
-	local release="latest/download" name="feathercli"
+install_aegisonecli_direct() {
+	local release="latest/download" name="aegisonecli"
 	if [ "${1:-stable}" = "nightly" ]; then
-		release="download/featherpanel-nightly"
-		name="feathercli-dev"
+		release="download/aegisone-nightly"
+		name="aegisonecli-dev"
 	fi
-	log_step "Installing FeatherPanel CLI from GitHub release..."
+	log_step "Installing AegisOne CLI from GitHub release..."
 
 	ARCH=$(uname -m)
 	case "$ARCH" in
@@ -4826,15 +5134,15 @@ install_feathercli_direct() {
 		;;
 	*)
 		log_error "Unsupported architecture: $ARCH"
-		log_info "FeatherPanel CLI supports x64, arm64, and arm only."
+		log_info "AegisOne CLI supports x64, arm64, and arm only."
 		return 1
 		;;
 	esac
 
 	log_info "Detected architecture: $ARCH ($ARCH_NAME)"
 
-	local binary_name="feathercli-linux-${ARCH_NAME}"
-	local url="https://github.com/mythicalltd/featherpanel/releases/${release}/${binary_name}"
+	local binary_name="aegisonecli-linux-${ARCH_NAME}"
+	local url="https://github.com/anuragbiswas8817-beep/Aegis-One/releases/${release}/${binary_name}"
 	local target="/usr/local/bin/${name}"
 
 	log_info "Downloading: ${binary_name} (${name})"
@@ -4852,105 +5160,105 @@ install_feathercli_direct() {
 	log_success "Installed ${name} at ${target}."
 }
 
-install_feathercli() {
-	log_step "Installing FeatherPanel CLI..."
+install_aegisonecli() {
+	log_step "Installing AegisOne CLI..."
 
-	if ! prompt_daemon_install_method "FeatherCli" "FP_CLI_METHOD" "FP_CLI_CHANNEL"; then
+	if ! prompt_daemon_install_method "AegisOneCli" "AEGISONE_CLI_METHOD" "AEGISONE_CLI_CHANNEL"; then
 		return 1
 	fi
 
 	if [ "${DAEMON_INSTALL_METHOD:-apt}" = "apt" ]; then
-		if install_feathercli_apt; then
+		if install_aegisonecli_apt; then
 			:
 		else
 			log_warn "APT install failed; falling back to GitHub release binary."
-			if ! install_feathercli_direct; then
+			if ! install_aegisonecli_direct; then
 				return 1
 			fi
 		fi
 	else
-		if ! install_feathercli_direct; then
+		if ! install_aegisonecli_direct; then
 			return 1
 		fi
 	fi
 
-	if command -v feathercli >/dev/null 2>&1 || [ -x /usr/local/bin/feathercli ]; then
-		CLI_VERSION=$(feathercli --version 2>/dev/null || feathercli version 2>/dev/null || echo "unknown")
-		log_success "FeatherPanel CLI installed successfully."
+	if command -v aegisonecli >/dev/null 2>&1 || [ -x /usr/local/bin/aegisonecli ]; then
+		CLI_VERSION=$(aegisonecli --version 2>/dev/null || aegisonecli version 2>/dev/null || echo "unknown")
+		log_success "AegisOne CLI installed successfully."
 		if [ "$CLI_VERSION" != "unknown" ]; then
 			log_info "Installed version: $CLI_VERSION"
 		fi
-		log_info "You can now use 'feathercli' command from anywhere."
+		log_info "You can now use 'aegisonecli' command from anywhere."
 		log_info "Use cases:"
-		log_info "  • Migrate from Pterodactyl/Pelican to FeatherPanel"
-		log_info "  • Server management via CLI using FeatherPanel API"
+		log_info "  • Migrate from Pterodactyl/Pelican to AegisOne"
+		log_info "  • Server management via CLI using AegisOne API"
 	else
 		log_warn "CLI binary installed but may not be in PATH."
-		log_info "Try running: /usr/local/bin/feathercli"
+		log_info "Try running: /usr/local/bin/aegisonecli"
 	fi
 }
 
-uninstall_feathercli() {
-	log_step "Uninstalling FeatherPanel CLI..."
+uninstall_aegisonecli() {
+	log_step "Uninstalling AegisOne CLI..."
 
 	local apt_pkg
-	apt_pkg="$(feathercli_apt_package_name)"
+	apt_pkg="$(aegisonecli_apt_package_name)"
 	if [ -n "$apt_pkg" ]; then
 		apt-get remove -y "$apt_pkg" >>"$LOG_FILE" 2>&1 || true
 	fi
 
-	if [ ! -f /usr/local/bin/feathercli ] && [ -z "$apt_pkg" ]; then
-		log_warn "FeatherPanel CLI does not appear to be installed."
+	if [ ! -f /usr/local/bin/aegisonecli ] && [ -z "$apt_pkg" ]; then
+		log_warn "AegisOne CLI does not appear to be installed."
 		return 0
 	fi
 
-	rm -f /usr/local/bin/feathercli
-	log_success "FeatherPanel CLI uninstalled successfully."
+	rm -f /usr/local/bin/aegisonecli
+	log_success "AegisOne CLI uninstalled successfully."
 }
 
-update_feathercli() {
-	log_step "Updating FeatherPanel CLI..."
+update_aegisonecli() {
+	log_step "Updating AegisOne CLI..."
 
 	local apt_pkg
-	apt_pkg="$(feathercli_apt_package_name)"
+	apt_pkg="$(aegisonecli_apt_package_name)"
 
 	if [ -n "$apt_pkg" ]; then
 		if ! setup_mythicalsystems_apt_repo; then
 			return 1
 		fi
-		CURRENT_VERSION=$(feathercli --version 2>/dev/null || feathercli version 2>/dev/null || echo "unknown")
+		CURRENT_VERSION=$(aegisonecli --version 2>/dev/null || aegisonecli version 2>/dev/null || echo "unknown")
 		if [ "$CURRENT_VERSION" != "unknown" ]; then
 			log_info "Current version: $CURRENT_VERSION"
 		fi
 		if apt-get install --only-upgrade -y "$apt_pkg" >>"$LOG_FILE" 2>&1; then
-			NEW_VERSION=$(feathercli --version 2>/dev/null || feathercli version 2>/dev/null || echo "unknown")
+			NEW_VERSION=$(aegisonecli --version 2>/dev/null || aegisonecli version 2>/dev/null || echo "unknown")
 			if [ "$NEW_VERSION" != "unknown" ]; then
 				log_info "Updated to version: $NEW_VERSION"
 			fi
-			log_success "FeatherPanel CLI updated successfully via APT."
+			log_success "AegisOne CLI updated successfully via APT."
 			return 0
 		fi
 		log_warn "APT upgrade failed; falling back to reinstall."
 	fi
 
-	if [ ! -f /usr/local/bin/feathercli ] && [ -z "$apt_pkg" ]; then
-		log_error "FeatherPanel CLI is not installed. Please install it first."
+	if [ ! -f /usr/local/bin/aegisonecli ] && [ -z "$apt_pkg" ]; then
+		log_error "AegisOne CLI is not installed. Please install it first."
 		return 1
 	fi
 
-	CURRENT_VERSION=$(feathercli --version 2>/dev/null || feathercli version 2>/dev/null || echo "unknown")
+	CURRENT_VERSION=$(aegisonecli --version 2>/dev/null || aegisonecli version 2>/dev/null || echo "unknown")
 	if [ "$CURRENT_VERSION" != "unknown" ]; then
 		log_info "Current version: $CURRENT_VERSION"
 	fi
 
-	if install_feathercli; then
-		NEW_VERSION=$(feathercli --version 2>/dev/null || feathercli version 2>/dev/null || echo "unknown")
+	if install_aegisonecli; then
+		NEW_VERSION=$(aegisonecli --version 2>/dev/null || aegisonecli version 2>/dev/null || echo "unknown")
 		if [ "$NEW_VERSION" != "unknown" ]; then
 			log_info "Updated to version: $NEW_VERSION"
 		fi
-		log_success "FeatherPanel CLI updated successfully."
+		log_success "AegisOne CLI updated successfully."
 	else
-		log_error "Failed to update FeatherPanel CLI."
+		log_error "Failed to update AegisOne CLI."
 		return 1
 	fi
 }
@@ -4992,13 +5300,13 @@ restart_nginx_after_standalone() {
 	fi
 
 	if [ "$rc" -ne 0 ]; then
-		log_warn "Nginx config is invalid; temporarily disabling FeatherPanel site so Nginx can start."
+		log_warn "Nginx config is invalid; temporarily disabling AegisOne site so Nginx can start."
 		printf '%s\n' "$test_out" >&2
 		local site
 		for site in \
-			/etc/nginx/sites-enabled/featherpanel \
-			/etc/nginx/sites-enabled/featherpanel.conf \
-			/etc/nginx/sites-enabled/FeatherPanel.conf
+			/etc/nginx/sites-enabled/aegisone \
+			/etc/nginx/sites-enabled/aegisone.conf \
+			/etc/nginx/sites-enabled/AegisOne.conf
 		do
 			if [ -e "$site" ]; then
 				mv "$site" "${site}.bak.invalid.$(date +%Y%m%d%H%M%S)" 2>/dev/null || true
@@ -5214,9 +5522,9 @@ create_ssl_certificate_http() {
 
 	# Check if reverse proxy is already configured for this domain
 	local config_updated=false
-	if [ -f /etc/nginx/sites-enabled/featherpanel ] && grep -q "$domain" /etc/nginx/sites-enabled/featherpanel 2>/dev/null; then
+	if [ -f /etc/nginx/sites-enabled/aegisone ] && grep -q "$domain" /etc/nginx/sites-enabled/aegisone 2>/dev/null; then
 		log_info "Updating existing Nginx configuration to use SSL..."
-		if render_reverse_proxy_template ".github/docker/ssl/nginx.conf" "$domain" /etc/nginx/sites-available/featherpanel &&
+		if render_reverse_proxy_template ".github/docker/ssl/nginx.conf" "$domain" /etc/nginx/sites-available/aegisone &&
 			nginx -t >>"$LOG_FILE" 2>&1; then
 			systemctl reload nginx 2>&1 | tee -a "$LOG_FILE" >/dev/null
 			log_success "Nginx SSL configuration updated and reloaded successfully"
@@ -5224,9 +5532,9 @@ create_ssl_certificate_http() {
 		else
 			log_error "Nginx configuration test failed. Check $LOG_FILE for details."
 		fi
-	elif [ -f /etc/apache2/sites-enabled/featherpanel.conf ] && grep -q "$domain" /etc/apache2/sites-enabled/featherpanel.conf 2>/dev/null; then
+	elif [ -f /etc/apache2/sites-enabled/aegisone.conf ] && grep -q "$domain" /etc/apache2/sites-enabled/aegisone.conf 2>/dev/null; then
 		log_info "Updating existing Apache configuration to use SSL..."
-		if render_reverse_proxy_template ".github/docker/ssl/apache2.conf" "$domain" /etc/apache2/sites-available/featherpanel.conf &&
+		if render_reverse_proxy_template ".github/docker/ssl/apache2.conf" "$domain" /etc/apache2/sites-available/aegisone.conf &&
 			apache2ctl configtest >>"$LOG_FILE" 2>&1; then
 			systemctl reload apache2 2>&1 | tee -a "$LOG_FILE" >/dev/null
 			log_success "Apache SSL configuration updated and reloaded successfully"
@@ -5252,7 +5560,7 @@ create_ssl_certificate_http() {
 			draw_hr
 			echo -e "${BOLD}${YELLOW}Reverse Proxy Configuration${NC}"
 			draw_hr
-			echo -e "${BLUE}A web server ($webserver_detected) is detected but not configured for FeatherPanel.${NC}"
+			echo -e "${BLUE}A web server ($webserver_detected) is detected but not configured for AegisOne.${NC}"
 			echo -e "${BLUE}Would you like to automatically configure it with SSL for this domain?${NC}"
 			setup_reverse_proxy="n"
 			prompt "${BOLD}Configure $webserver_detected with SSL now?${NC} ${BLUE}(y/n, default: n)${NC}: " setup_reverse_proxy
@@ -5330,9 +5638,9 @@ create_ssl_certificate_dns() {
 
 	# Check if reverse proxy is already configured for this domain
 	local config_updated=false
-	if [ -f /etc/nginx/sites-enabled/featherpanel ] && grep -q "$domain" /etc/nginx/sites-enabled/featherpanel 2>/dev/null; then
+	if [ -f /etc/nginx/sites-enabled/aegisone ] && grep -q "$domain" /etc/nginx/sites-enabled/aegisone 2>/dev/null; then
 		log_info "Updating existing Nginx configuration to use SSL..."
-		if render_reverse_proxy_template ".github/docker/ssl/nginx.conf" "$domain" /etc/nginx/sites-available/featherpanel &&
+		if render_reverse_proxy_template ".github/docker/ssl/nginx.conf" "$domain" /etc/nginx/sites-available/aegisone &&
 			nginx -t >>"$LOG_FILE" 2>&1; then
 			systemctl reload nginx 2>&1 | tee -a "$LOG_FILE" >/dev/null
 			log_success "Nginx SSL configuration updated and reloaded successfully"
@@ -5340,9 +5648,9 @@ create_ssl_certificate_dns() {
 		else
 			log_error "Nginx configuration test failed. Check $LOG_FILE for details."
 		fi
-	elif [ -f /etc/apache2/sites-enabled/featherpanel.conf ] && grep -q "$domain" /etc/apache2/sites-enabled/featherpanel.conf 2>/dev/null; then
+	elif [ -f /etc/apache2/sites-enabled/aegisone.conf ] && grep -q "$domain" /etc/apache2/sites-enabled/aegisone.conf 2>/dev/null; then
 		log_info "Updating existing Apache configuration to use SSL..."
-		if render_reverse_proxy_template ".github/docker/ssl/apache2.conf" "$domain" /etc/apache2/sites-available/featherpanel.conf &&
+		if render_reverse_proxy_template ".github/docker/ssl/apache2.conf" "$domain" /etc/apache2/sites-available/aegisone.conf &&
 			apache2ctl configtest >>"$LOG_FILE" 2>&1; then
 			systemctl reload apache2 2>&1 | tee -a "$LOG_FILE" >/dev/null
 			log_success "Apache SSL configuration updated and reloaded successfully"
@@ -5368,7 +5676,7 @@ create_ssl_certificate_dns() {
 			draw_hr
 			echo -e "${BOLD}${YELLOW}Reverse Proxy Configuration${NC}"
 			draw_hr
-			echo -e "${BLUE}A web server ($webserver_detected) is detected but not configured for FeatherPanel.${NC}"
+			echo -e "${BLUE}A web server ($webserver_detected) is detected but not configured for AegisOne.${NC}"
 			echo -e "${BLUE}Would you like to automatically configure it with SSL for this domain?${NC}"
 			setup_reverse_proxy="n"
 			prompt "${BOLD}Configure $webserver_detected with SSL now?${NC} ${BLUE}(y/n, default: n)${NC}: " setup_reverse_proxy
@@ -5493,14 +5801,14 @@ create_wings_ssl_certificate() {
 		;;
 	esac
 
-	# Set proper permissions for FeatherWings (running as root)
+	# Set proper permissions for AegisOneWings (running as root)
 	chown -R root:root /etc/letsencrypt/live/"$domain" 2>/dev/null || true
 	chown -R root:root /etc/letsencrypt/archive/"$domain" 2>/dev/null || true
 
-	log_success "SSL certificate created successfully for FeatherWings ($domain)"
+	log_success "SSL certificate created successfully for AegisOneWings ($domain)"
 	log_info "Certificate location: /etc/letsencrypt/live/$domain/"
 	log_info "No Apache or Nginx setup is required for Wings certificate creation."
-	log_info "You can now configure FeatherWings to use these certificates in /etc/featherpanel/config.yml"
+	log_info "You can now configure AegisOneWings to use these certificates in /etc/aegisone/config.yml"
 	log_info "Certificate paths:"
 	log_info "  - Certificate: /etc/letsencrypt/live/$domain/fullchain.pem"
 	log_info "  - Private Key: /etc/letsencrypt/live/$domain/privkey.pem"
@@ -5520,8 +5828,8 @@ setup_ssl_auto_renewal() {
 		restart_command="systemctl restart nginx"
 	elif systemctl is-active --quiet apache2; then
 		restart_command="systemctl restart apache2"
-	elif systemctl is-active --quiet featherwings; then
-		restart_command="systemctl restart featherwings"
+	elif systemctl is-active --quiet aegisonewings; then
+		restart_command="systemctl restart aegisonewings"
 	else
 		restart_command="systemctl reload-or-restart nginx"
 	fi
@@ -5561,15 +5869,15 @@ setup_ssl_auto_renewal() {
 	log_info "If renewed, the following command will be executed: $restart_command"
 }
 
-find_featherpanel_nginx_site() {
+find_aegisone_nginx_site() {
 	local candidate
 	for candidate in \
-		/etc/nginx/sites-available/featherpanel \
-		/etc/nginx/sites-available/featherpanel.conf \
-		/etc/nginx/sites-available/FeatherPanel.conf \
-		/etc/nginx/sites-enabled/featherpanel \
-		/etc/nginx/sites-enabled/featherpanel.conf \
-		/etc/nginx/sites-enabled/FeatherPanel.conf
+		/etc/nginx/sites-available/aegisone \
+		/etc/nginx/sites-available/aegisone.conf \
+		/etc/nginx/sites-available/AegisOne.conf \
+		/etc/nginx/sites-enabled/aegisone \
+		/etc/nginx/sites-enabled/aegisone.conf \
+		/etc/nginx/sites-enabled/AegisOne.conf
 	do
 		# Resolve symlinks so we patch the real file nginx loads.
 		if [ -e "$candidate" ]; then
@@ -5585,10 +5893,10 @@ find_featherpanel_nginx_site() {
 # Returns 1 only when a patch was applied and nginx -t rejected it.
 ensure_nginx_proxy_buffers() {
 	local site_file=""
-	site_file="$(find_featherpanel_nginx_site || true)"
+	site_file="$(find_aegisone_nginx_site || true)"
 
 	if [ -z "$site_file" ] || [ ! -f "$site_file" ]; then
-		log_info "No FeatherPanel Nginx site found; skipping proxy buffer patch."
+		log_info "No AegisOne Nginx site found; skipping proxy buffer patch."
 		return 0
 	fi
 
@@ -5669,8 +5977,8 @@ render_reverse_proxy_template() {
 	local relative_path="$1"
 	local domain="$2"
 	local dest="$3"
-	local local_file="/var/www/featherpanel/${relative_path}"
-	local remote_url="https://raw.githubusercontent.com/MythicalLTD/FeatherPanel/refs/heads/main/${relative_path}"
+	local local_file="/var/www/aegisone/${relative_path}"
+	local remote_url="https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/refs/heads/main/${relative_path}"
 	local tmp
 
 	if [ -z "$domain" ]; then
@@ -5732,24 +6040,24 @@ setup_nginx_reverse_proxy() {
 	# Download/customize nginx config
 	if [ "$has_ssl" = "true" ]; then
 		log_info "Installing SSL-enabled Nginx configuration for ${domain}..."
-		if ! render_reverse_proxy_template ".github/docker/ssl/nginx.conf" "$domain" /etc/nginx/sites-available/featherpanel; then
+		if ! render_reverse_proxy_template ".github/docker/ssl/nginx.conf" "$domain" /etc/nginx/sites-available/aegisone; then
 			return 1
 		fi
 	else
 		log_info "Installing HTTP-only Nginx configuration for ${domain}..."
-		if ! render_reverse_proxy_template ".github/docker/plaintext/nginx.conf" "$domain" /etc/nginx/sites-available/featherpanel; then
+		if ! render_reverse_proxy_template ".github/docker/plaintext/nginx.conf" "$domain" /etc/nginx/sites-available/aegisone; then
 			return 1
 		fi
 	fi
 
 	# Enable the site
-	ln -sf /etc/nginx/sites-available/featherpanel /etc/nginx/sites-enabled/featherpanel
-	# Remove legacy filename if present so only one FeatherPanel site is active
-	if [ -f /etc/nginx/sites-enabled/featherpanel.conf ] && [ ! -L /etc/nginx/sites-enabled/featherpanel.conf ]; then
-		log_warn "Found legacy /etc/nginx/sites-enabled/featherpanel.conf - disabling it to avoid duplicate servers."
-		mv /etc/nginx/sites-enabled/featherpanel.conf "/etc/nginx/sites-enabled/featherpanel.conf.bak.$(date +%Y%m%d%H%M%S)"
-	elif [ -L /etc/nginx/sites-enabled/featherpanel.conf ]; then
-		rm -f /etc/nginx/sites-enabled/featherpanel.conf
+	ln -sf /etc/nginx/sites-available/aegisone /etc/nginx/sites-enabled/aegisone
+	# Remove legacy filename if present so only one AegisOne site is active
+	if [ -f /etc/nginx/sites-enabled/aegisone.conf ] && [ ! -L /etc/nginx/sites-enabled/aegisone.conf ]; then
+		log_warn "Found legacy /etc/nginx/sites-enabled/aegisone.conf - disabling it to avoid duplicate servers."
+		mv /etc/nginx/sites-enabled/aegisone.conf "/etc/nginx/sites-enabled/aegisone.conf.bak.$(date +%Y%m%d%H%M%S)"
+	elif [ -L /etc/nginx/sites-enabled/aegisone.conf ]; then
+		rm -f /etc/nginx/sites-enabled/aegisone.conf
 	fi
 
 	# Older upstream templates may omit this; ensure it's present after install
@@ -5802,18 +6110,18 @@ setup_apache_reverse_proxy() {
 	# Download/customize apache config
 	if [ "$has_ssl" = "true" ]; then
 		log_info "Installing SSL-enabled Apache configuration for ${domain}..."
-		if ! render_reverse_proxy_template ".github/docker/ssl/apache2.conf" "$domain" /etc/apache2/sites-available/featherpanel.conf; then
+		if ! render_reverse_proxy_template ".github/docker/ssl/apache2.conf" "$domain" /etc/apache2/sites-available/aegisone.conf; then
 			return 1
 		fi
 	else
 		log_info "Installing HTTP-only Apache configuration for ${domain}..."
-		if ! render_reverse_proxy_template ".github/docker/plaintext/apache2.conf" "$domain" /etc/apache2/sites-available/featherpanel.conf; then
+		if ! render_reverse_proxy_template ".github/docker/plaintext/apache2.conf" "$domain" /etc/apache2/sites-available/aegisone.conf; then
 			return 1
 		fi
 	fi
 
 	# Enable the site
-	a2ensite featherpanel 2>&1 | tee -a "$LOG_FILE" >/dev/null || true
+	a2ensite aegisone 2>&1 | tee -a "$LOG_FILE" >/dev/null || true
 
 	# Test apache configuration
 	if apache2ctl configtest 2>&1 | tee -a "$LOG_FILE" >/dev/null; then
@@ -5846,26 +6154,26 @@ install_acme_sh() {
 	log_info "For more information, visit: https://github.com/acmesh-official/acme.sh"
 }
 
-install_featherpanel_command() {
-	log_step "Installing global 'featherpanel' command..."
+install_aegisone_command() {
+	log_step "Installing global 'aegisone' command..."
 
-	# Create the featherpanel command script
-	cat <<'EOF' | tee /usr/local/bin/featherpanel >/dev/null
+	# Create the aegisone command script
+	cat <<'EOF' | tee /usr/local/bin/aegisone >/dev/null
 #!/bin/bash
-# FeatherPanel CLI wrapper
+# AegisOne CLI wrapper
 # Executes commands for Docker or Source installs
 
 # Handle special "run-script" command
 if [ "$1" = "run-script" ]; then
-    echo "Running featherpanel installer script..."
-    curl -sSL https://get.featherpanel.com/stable.sh | bash
+    echo "Running aegisone installer script..."
+    curl -sSL https://raw.githubusercontent.com/__AEGISONE_GITHUB_OWNER__/__AEGISONE_GITHUB_REPO__/main/panel/installer/install.bash | bash
     exit $?
 fi
 
-MODE_FILE="/var/www/featherpanel/.install_mode"
-PANEL_ROOT="/var/www/featherpanel"
+MODE_FILE="/var/www/aegisone/.install_mode"
+PANEL_ROOT="/var/www/aegisone"
 SOURCE_ENTRYPOINT="${PANEL_ROOT}/app"
-CONTAINER_NAME="featherpanel_backend"
+CONTAINER_NAME="aegisone_backend"
 
 detect_mode() {
     if [ -f "$MODE_FILE" ]; then
@@ -5903,8 +6211,8 @@ fi
 
 # Check if container exists and is running
 if [ "$MODE" != "docker" ] || ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
-    echo "Error: FeatherPanel backend container '${CONTAINER_NAME}' is not running." >&2
-    echo "Please ensure FeatherPanel is installed and running (docker or source mode)." >&2
+    echo "Error: AegisOne backend container '${CONTAINER_NAME}' is not running." >&2
+    echo "Please ensure AegisOne is installed and running (docker or source mode)." >&2
     exit 1
 fi
 
@@ -5916,29 +6224,32 @@ else
 fi
 EOF
 
-	# Make it executable
-	chmod +x /usr/local/bin/featherpanel
+	# Substitute the configured GitHub owner/repo into the generated wrapper
+	sed -i "s#__AEGISONE_GITHUB_OWNER__#${AEGISONE_GITHUB_OWNER}#; s#__AEGISONE_GITHUB_REPO__#${AEGISONE_GITHUB_REPO}#" /usr/local/bin/aegisone 2>/dev/null || true
 
-	log_success "Global 'featherpanel' command installed successfully."
-	log_info "You can now use 'featherpanel <command>' to run CLI commands."
-	log_info "Example: featherpanel help"
+	# Make it executable
+	chmod +x /usr/local/bin/aegisone
+
+	log_success "Global 'aegisone' command installed successfully."
+	log_info "You can now use 'aegisone <command>' to run CLI commands."
+	log_info "Example: aegisone help"
 }
 
-# Detect whether FeatherPanel appears to be installed on this system
-is_featherpanel_installed() {
+# Detect whether AegisOne appears to be installed on this system
+is_aegisone_installed() {
 	# Core installation directory indicators
-	if [ -d /var/www/featherpanel ]; then
-		if [ -f /var/www/featherpanel/docker-compose.yml ] || [ -f /var/www/featherpanel/.installed ]; then
+	if [ -d /var/www/aegisone ]; then
+		if [ -f /var/www/aegisone/docker-compose.yml ] || [ -f /var/www/aegisone/.installed ]; then
 			return 0
 		fi
 	fi
 
 	# Docker containers/volumes (covers cases where .installed was removed)
 	if command -v docker >/dev/null 2>&1; then
-		if docker ps -a --format '{{.Names}}' 2>/dev/null | grep -q '^featherpanel_'; then
+		if docker ps -a --format '{{.Names}}' 2>/dev/null | grep -q '^aegisone_'; then
 			return 0
 		fi
-		if docker volume ls --format '{{.Name}}' 2>/dev/null | grep -q '^featherpanel_'; then
+		if docker volume ls --format '{{.Name}}' 2>/dev/null | grep -q '^aegisone_'; then
 			return 0
 		fi
 	fi
@@ -5956,7 +6267,7 @@ setup_remote_mysql_host() {
 	echo -e "  ${BLUE}This helper will:${NC}"
 	echo -e "  ${CYAN}•${NC} Allow MySQL/MariaDB to listen on all interfaces (0.0.0.0)"
 	echo -e "  ${CYAN}•${NC} Optionally open port 3306 in your firewall"
-	echo -e "  ${CYAN}•${NC} Create a '${BOLD}featherworker${NC}' superuser for FeatherPanel to manage databases"
+	echo -e "  ${CYAN}•${NC} Create a '${BOLD}aegisoneworker${NC}' superuser for AegisOne to manage databases"
 	echo ""
 	echo -e "  ${YELLOW}Note:${NC} This is required if your nodes connect from other servers."
 	echo ""
@@ -6027,8 +6338,8 @@ setup_remote_mysql_host() {
 	log_info "Using config file: $db_conf"
 
 	# Backup config
-	if [ ! -f "${db_conf}.featherpanel.bak" ]; then
-		cp "$db_conf" "${db_conf}.featherpanel.bak" 2>>"$LOG_FILE" || true
+	if [ ! -f "${db_conf}.aegisone.bak" ]; then
+		cp "$db_conf" "${db_conf}.aegisone.bak" 2>>"$LOG_FILE" || true
 	fi
 
 	log_step "Enabling remote access (bind-address = 0.0.0.0)..."
@@ -6073,7 +6384,7 @@ setup_remote_mysql_host() {
 	fi
 
 	# Prepare MySQL client command as root
-	log_step "Creating 'featherworker' MySQL user for Remote Databases..."
+	log_step "Creating 'aegisoneworker' MySQL user for Remote Databases..."
 	local MYSQL_CMD=""
 
 	if mysql -e "SELECT 1" >/dev/null 2>&1; then
@@ -6085,16 +6396,16 @@ setup_remote_mysql_host() {
 	fi
 
 	# Generate strong random password (letters + digits only to avoid quoting issues)
-	local FEATHERWORKER_PASS
-	FEATHERWORKER_PASS=$(tr -dc 'A-Za-z0-9' </dev/urandom 2>/dev/null | head -c 32)
+	local AEGISONEWORKER_PASS
+	AEGISONEWORKER_PASS=$(tr -dc 'A-Za-z0-9' </dev/urandom 2>/dev/null | head -c 32)
 
 	# Create user and grant full privileges
 	if ! $MYSQL_CMD <<EOF 2>>"$LOG_FILE"; then
-CREATE USER IF NOT EXISTS 'featherworker'@'%' IDENTIFIED BY '${FEATHERWORKER_PASS}';
-GRANT ALL PRIVILEGES ON *.* TO 'featherworker'@'%' WITH GRANT OPTION;
+CREATE USER IF NOT EXISTS 'aegisoneworker'@'%' IDENTIFIED BY '${AEGISONEWORKER_PASS}';
+GRANT ALL PRIVILEGES ON *.* TO 'aegisoneworker'@'%' WITH GRANT OPTION;
 FLUSH PRIVILEGES;
 EOF
-		log_error "Failed to create or grant privileges to 'featherworker' user."
+		log_error "Failed to create or grant privileges to 'aegisoneworker' user."
 		log_info "Check MySQL/MariaDB logs and credentials, then try again."
 		return 1
 	fi
@@ -6113,8 +6424,8 @@ EOF
 	fi
 	echo -e "  ${BLUE}Host (for Panel Database Host):${NC} ${CYAN}${DB_HOST_DISPLAY}${NC}"
 	echo -e "  ${BLUE}Port:${NC} ${CYAN}3306${NC}"
-	echo -e "  ${BLUE}Username:${NC} ${CYAN}featherworker${NC}"
-	echo -e "  ${BLUE}Password:${NC} ${CYAN}${FEATHERWORKER_PASS}${NC}"
+	echo -e "  ${BLUE}Username:${NC} ${CYAN}aegisoneworker${NC}"
+	echo -e "  ${BLUE}Password:${NC} ${CYAN}${AEGISONEWORKER_PASS}${NC}"
 	echo ""
 	echo -e "  ${YELLOW}Important:${NC} Add this host in the Panel under ${BOLD}Admin → Database Hosts${NC}"
 	echo -e "  ${YELLOW}Warning:${NC} This user has global privileges. Keep the password secret."
@@ -6124,16 +6435,16 @@ EOF
 
 # Backup management functions
 create_backup() {
-	log_step "Creating FeatherPanel backup..."
+	log_step "Creating AegisOne backup..."
 
-	if ! is_featherpanel_installed; then
-		log_error "FeatherPanel is not installed. Nothing to backup."
+	if ! is_aegisone_installed; then
+		log_error "AegisOne is not installed. Nothing to backup."
 		return 1
 	fi
 
 	# Check if containers are running
-	if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -q "featherpanel_backend\|featherpanel_mysql"; then
-		log_error "FeatherPanel containers are not running. Cannot create backup."
+	if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -q "aegisone_backend\|aegisone_mysql"; then
+		log_error "AegisOne containers are not running. Cannot create backup."
 		return 1
 	fi
 
@@ -6142,7 +6453,7 @@ create_backup() {
 
 	# Generate backup filename with timestamp
 	BACKUP_TIMESTAMP=$(date +%Y%m%d_%H%M%S)
-	BACKUP_NAME="featherpanel_backup_${BACKUP_TIMESTAMP}.tar.gz"
+	BACKUP_NAME="aegisone_backup_${BACKUP_TIMESTAMP}.tar.gz"
 	BACKUP_PATH="${BACKUP_DIR}/${BACKUP_NAME}"
 
 	log_info "Backup will be saved to: $BACKUP_PATH"
@@ -6161,7 +6472,7 @@ create_backup() {
 	declare -a ACTUAL_VOLUMES=()
 
 	# Get volumes directly from running containers
-	for container in featherpanel_mysql featherpanel_backend featherpanel_redis; do
+	for container in aegisone_mysql aegisone_backend aegisone_redis; do
 		if docker ps --format '{{.Names}}' 2>/dev/null | grep -q "^${container}$"; then
 			# Get volume names from container mounts
 			while IFS= read -r volume_name; do
@@ -6176,18 +6487,18 @@ create_backup() {
 	if [ ${#ACTUAL_VOLUMES[@]} -eq 0 ]; then
 		log_info "Getting volumes from docker volume list..."
 		while IFS= read -r volume_name; do
-			if [ -n "$volume_name" ] && [[ "$volume_name" =~ ^featherpanel_ ]]; then
+			if [ -n "$volume_name" ] && [[ "$volume_name" =~ ^aegisone_ ]]; then
 				if [[ ! " ${ACTUAL_VOLUMES[*]} " =~ ${volume_name} ]]; then
 					ACTUAL_VOLUMES+=("$volume_name")
 				fi
 			fi
-		done < <(docker volume ls --format "{{.Name}}" 2>/dev/null | grep "^featherpanel_" || true)
+		done < <(docker volume ls --format "{{.Name}}" 2>/dev/null | grep "^aegisone_" || true)
 	fi
 
 	# Fallback: Try known volume names if still nothing found
 	if [ ${#ACTUAL_VOLUMES[@]} -eq 0 ]; then
 		log_warn "Could not detect volumes from containers, trying known volume names..."
-		ACTUAL_VOLUMES=("featherpanel_mariadb_data" "featherpanel_redis_data" "featherpanel_featherpanel_attachments" "featherpanel_featherpanel_config" "featherpanel_featherpanel_snapshots" "featherpanel_featherpanel_data")
+		ACTUAL_VOLUMES=("aegisone_mariadb_data" "aegisone_redis_data" "aegisone_aegisone_attachments" "aegisone_aegisone_config" "aegisone_aegisone_snapshots" "aegisone_aegisone_data")
 	fi
 
 	# Backup each volume that actually exists
@@ -6215,7 +6526,7 @@ create_backup() {
 	done
 
 	if [ $VOLUMES_FOUND -eq 0 ]; then
-		log_error "No volumes found to backup. Is FeatherPanel installed and running?"
+		log_error "No volumes found to backup. Is AegisOne installed and running?"
 		return 1
 	fi
 
@@ -6232,19 +6543,19 @@ create_backup() {
 	mkdir -p "$CONFIG_DIR"
 
 	# Copy important config files
-	if [ -f /var/www/featherpanel/docker-compose.yml ]; then
-		cp /var/www/featherpanel/docker-compose.yml "$CONFIG_DIR/" 2>>"$LOG_FILE"
+	if [ -f /var/www/aegisone/docker-compose.yml ]; then
+		cp /var/www/aegisone/docker-compose.yml "$CONFIG_DIR/" 2>>"$LOG_FILE"
 	fi
-	if [ -f /var/www/featherpanel/.env ]; then
-		cp /var/www/featherpanel/.env "$CONFIG_DIR/" 2>>"$LOG_FILE"
+	if [ -f /var/www/aegisone/.env ]; then
+		cp /var/www/aegisone/.env "$CONFIG_DIR/" 2>>"$LOG_FILE"
 	fi
 
 	# Create backup info file
 	cat >"${TEMP_BACKUP_DIR}/backup_info.txt" <<EOF
-FeatherPanel Backup
+AegisOne Backup
 Created: $(date)
 Backup Name: $BACKUP_NAME
-Version: $(grep -oP 'image: ghcr.io/mythicalltd/featherpanel-backend:\K[^\s]+' /var/www/featherpanel/docker-compose.yml 2>/dev/null || echo "unknown")
+Version: $(grep -oP "image: ghcr.io/${AEGISONE_GITHUB_OWNER:-anuragbiswas8817-beep}/aegisone-backend:\\K[^\\s]+" /var/www/aegisone/docker-compose.yml 2>/dev/null || echo "unknown")
 Backup Method: Volume-only backup (safest and most reliable)
 Volumes Backed Up: $VOLUMES_FOUND
 Database: Backed up via mariadb_data volume (raw files)
@@ -6265,12 +6576,12 @@ EOF
 }
 
 ask_backup_before_update() {
-	# Check if FeatherPanel is installed and containers are running
-	if ! is_featherpanel_installed; then
+	# Check if AegisOne is installed and containers are running
+	if ! is_aegisone_installed; then
 		return 0 # Not installed, no backup needed
 	fi
 
-	if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -q "featherpanel_backend\|featherpanel_mysql"; then
+	if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -q "aegisone_backend\|aegisone_mysql"; then
 		return 0 # Containers not running, no backup needed
 	fi
 
@@ -6279,9 +6590,9 @@ ask_backup_before_update() {
 	draw_hr
 	echo -e "${BOLD}${CYAN}Update Safety${NC}"
 	draw_hr
-	echo -e "${BLUE}You're about to update FeatherPanel to a new version.${NC}"
+	echo -e "${BLUE}You're about to update AegisOne to a new version.${NC}"
 	echo -e "${RED}${BOLD}Important:${NC} ${YELLOW}Plugins, themes, custom modifications, and 3rd-party modifications may be removed during update.${NC}"
-	echo -e "${YELLOW}If you modified FeatherPanel code, create a backup before continuing.${NC}"
+	echo -e "${YELLOW}If you modified AegisOne code, create a backup before continuing.${NC}"
 	echo -e "${YELLOW}If you have custom addons, export them before the update.${NC}"
 	echo ""
 	echo -e "${YELLOW}Would you like to create a backup first?${NC}"
@@ -6311,14 +6622,14 @@ ask_backup_before_update() {
 }
 
 list_backups() {
-	log_step "Listing FeatherPanel backups..."
+	log_step "Listing AegisOne backups..."
 
 	if [ ! -d "$BACKUP_DIR" ]; then
 		log_warn "Backup directory does not exist. No backups found."
 		return 0
 	fi
 
-	mapfile -t BACKUP_FILES < <(find "$BACKUP_DIR" -name "featherpanel_backup_*.tar.gz" -type f 2>/dev/null | sort -r)
+	mapfile -t BACKUP_FILES < <(find "$BACKUP_DIR" -name "aegisone_backup_*.tar.gz" -type f 2>/dev/null | sort -r)
 
 	if [ ${#BACKUP_FILES[@]} -eq 0 ]; then
 		log_warn "No backups found in $BACKUP_DIR"
@@ -6339,7 +6650,7 @@ list_backups() {
 		BACKUP_DATE=$(stat -c %y "$backup_file" 2>/dev/null | cut -d' ' -f1,2 | cut -d'.' -f1 || echo "Unknown")
 
 		# Extract timestamp from filename
-		BACKUP_TIMESTAMP=$(echo "$BACKUP_NAME" | sed -n 's/featherpanel_backup_\(.*\)\.tar\.gz/\1/p')
+		BACKUP_TIMESTAMP=$(echo "$BACKUP_NAME" | sed -n 's/aegisone_backup_\(.*\)\.tar\.gz/\1/p')
 
 		echo -e "  ${GREEN}[$index]${NC} ${BOLD}$BACKUP_NAME${NC}"
 		echo -e "     ${BLUE}• Size:${NC} $BACKUP_SIZE"
@@ -6354,10 +6665,10 @@ list_backups() {
 }
 
 restore_backup() {
-	log_step "Restoring FeatherPanel from backup..."
+	log_step "Restoring AegisOne from backup..."
 
-	if ! is_featherpanel_installed; then
-		log_error "FeatherPanel is not installed. Please install first before restoring."
+	if ! is_aegisone_installed; then
+		log_error "AegisOne is not installed. Please install first before restoring."
 		return 1
 	fi
 
@@ -6367,7 +6678,7 @@ restore_backup() {
 		return 1
 	fi
 
-	mapfile -t BACKUP_FILES < <(find "$BACKUP_DIR" -name "featherpanel_backup_*.tar.gz" -type f 2>/dev/null | sort -r)
+	mapfile -t BACKUP_FILES < <(find "$BACKUP_DIR" -name "aegisone_backup_*.tar.gz" -type f 2>/dev/null | sort -r)
 
 	if [ ${#BACKUP_FILES[@]} -eq 0 ]; then
 		log_error "No backups found in $BACKUP_DIR"
@@ -6400,7 +6711,7 @@ restore_backup() {
 	echo ""
 	echo -e "${RED}${BOLD}⚠️  WARNING: Restoring will replace all current Panel data!${NC}"
 	echo -e "${YELLOW}This operation will:${NC}"
-	echo -e "  ${RED}•${NC} Stop all FeatherPanel containers"
+	echo -e "  ${RED}•${NC} Stop all AegisOne containers"
 	echo -e "  ${RED}•${NC} Replace database with backup data"
 	echo -e "  ${RED}•${NC} Replace all volumes with backup data"
 	echo -e "  ${RED}•${NC} Restart containers with restored data"
@@ -6428,9 +6739,9 @@ restore_backup() {
 		return 0
 	fi
 
-	log_info "Stopping FeatherPanel containers..."
+	log_info "Stopping AegisOne containers..."
 	if ! run_with_spinner "Stopping containers" "Containers stopped." \
-		bash -c "cd /var/www/featherpanel && docker compose down"; then
+		bash -c "cd /var/www/aegisone && docker compose down"; then
 		log_error "Failed to stop containers"
 		return 1
 	fi
@@ -6533,20 +6844,20 @@ restore_backup() {
 		prompt "${BOLD}Restore configuration files (docker-compose.yml, .env)?${NC} ${BLUE}(y/n)${NC}: " restore_config
 		if [[ "$restore_config" =~ ^[yY]$ ]]; then
 			if [ -f "${TEMP_RESTORE_DIR}/config/docker-compose.yml" ]; then
-				cp "${TEMP_RESTORE_DIR}/config/docker-compose.yml" /var/www/featherpanel/docker-compose.yml
+				cp "${TEMP_RESTORE_DIR}/config/docker-compose.yml" /var/www/aegisone/docker-compose.yml
 				log_info "docker-compose.yml restored"
 			fi
 			if [ -f "${TEMP_RESTORE_DIR}/config/.env" ]; then
-				cp "${TEMP_RESTORE_DIR}/config/.env" /var/www/featherpanel/.env
-				chmod 600 /var/www/featherpanel/.env
+				cp "${TEMP_RESTORE_DIR}/config/.env" /var/www/aegisone/.env
+				chmod 600 /var/www/aegisone/.env
 				log_info ".env restored"
 			fi
 		fi
 	fi
 
-	log_info "Starting FeatherPanel containers..."
+	log_info "Starting AegisOne containers..."
 	if ! run_with_spinner "Starting containers" "Containers started." \
-		bash -c "cd /var/www/featherpanel && docker compose up -d"; then
+		bash -c "cd /var/www/aegisone && docker compose up -d"; then
 		log_error "Failed to start containers"
 		return 1
 	fi
@@ -6557,14 +6868,14 @@ restore_backup() {
 }
 
 delete_backup() {
-	log_step "Deleting FeatherPanel backup..."
+	log_step "Deleting AegisOne backup..."
 
 	if [ ! -d "$BACKUP_DIR" ]; then
 		log_error "Backup directory does not exist. No backups found."
 		return 1
 	fi
 
-	mapfile -t BACKUP_FILES < <(find "$BACKUP_DIR" -name "featherpanel_backup_*.tar.gz" -type f 2>/dev/null | sort -r)
+	mapfile -t BACKUP_FILES < <(find "$BACKUP_DIR" -name "aegisone_backup_*.tar.gz" -type f 2>/dev/null | sort -r)
 
 	if [ ${#BACKUP_FILES[@]} -eq 0 ]; then
 		log_error "No backups found in $BACKUP_DIR"
@@ -6629,26 +6940,26 @@ delete_backup() {
 }
 
 export_migration() {
-	log_step "Creating migration package for FeatherPanel..."
+	log_step "Creating migration package for AegisOne..."
 
-	if ! is_featherpanel_installed; then
-		log_error "FeatherPanel is not installed. Nothing to export."
+	if ! is_aegisone_installed; then
+		log_error "AegisOne is not installed. Nothing to export."
 		return 1
 	fi
 
 	# Check if containers are running
-	if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -q "featherpanel_backend\|featherpanel_mysql"; then
-		log_error "FeatherPanel containers are not running. Cannot create migration package."
+	if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -q "aegisone_backend\|aegisone_mysql"; then
+		log_error "AegisOne containers are not running. Cannot create migration package."
 		return 1
 	fi
 
 	# Create migration directory
-	MIGRATION_DIR="/var/www/featherpanel/migrations"
+	MIGRATION_DIR="/var/www/aegisone/migrations"
 	mkdir -p "$MIGRATION_DIR"
 
 	# Generate migration filename with timestamp
 	MIGRATION_TIMESTAMP=$(date +%Y%m%d_%H%M%S)
-	MIGRATION_NAME="featherpanel_migration_${MIGRATION_TIMESTAMP}.tar.gz"
+	MIGRATION_NAME="aegisone_migration_${MIGRATION_TIMESTAMP}.tar.gz"
 	MIGRATION_PATH="${MIGRATION_DIR}/${MIGRATION_NAME}"
 
 	log_info "Migration package will be saved to: $MIGRATION_PATH"
@@ -6667,7 +6978,7 @@ export_migration() {
 	declare -a ACTUAL_VOLUMES=()
 
 	# Get volumes directly from running containers
-	for container in featherpanel_mysql featherpanel_backend featherpanel_redis; do
+	for container in aegisone_mysql aegisone_backend aegisone_redis; do
 		if docker ps --format '{{.Names}}' 2>/dev/null | grep -q "^${container}$"; then
 			# Get volume names from container mounts
 			while IFS= read -r volume_name; do
@@ -6682,18 +6993,18 @@ export_migration() {
 	if [ ${#ACTUAL_VOLUMES[@]} -eq 0 ]; then
 		log_info "Getting volumes from docker volume list..."
 		while IFS= read -r volume_name; do
-			if [ -n "$volume_name" ] && [[ "$volume_name" =~ ^featherpanel_ ]]; then
+			if [ -n "$volume_name" ] && [[ "$volume_name" =~ ^aegisone_ ]]; then
 				if [[ ! " ${ACTUAL_VOLUMES[*]} " =~ ${volume_name} ]]; then
 					ACTUAL_VOLUMES+=("$volume_name")
 				fi
 			fi
-		done < <(docker volume ls --format "{{.Name}}" 2>/dev/null | grep "^featherpanel_" || true)
+		done < <(docker volume ls --format "{{.Name}}" 2>/dev/null | grep "^aegisone_" || true)
 	fi
 
 	# Fallback: Try known volume names if still nothing found
 	if [ ${#ACTUAL_VOLUMES[@]} -eq 0 ]; then
 		log_warn "Could not detect volumes from containers, trying known volume names..."
-		ACTUAL_VOLUMES=("featherpanel_mariadb_data" "featherpanel_redis_data" "featherpanel_featherpanel_attachments" "featherpanel_featherpanel_config" "featherpanel_featherpanel_snapshots")
+		ACTUAL_VOLUMES=("aegisone_mariadb_data" "aegisone_redis_data" "aegisone_aegisone_attachments" "aegisone_aegisone_config" "aegisone_aegisone_snapshots")
 	fi
 
 	# Export each volume that actually exists
@@ -6721,7 +7032,7 @@ export_migration() {
 	done
 
 	if [ $VOLUMES_FOUND -eq 0 ]; then
-		log_error "No volumes found to export. Is FeatherPanel installed and running?"
+		log_error "No volumes found to export. Is AegisOne installed and running?"
 		return 1
 	fi
 
@@ -6738,27 +7049,27 @@ export_migration() {
 	mkdir -p "$CONFIG_DIR"
 
 	# Copy important config files
-	if [ -f /var/www/featherpanel/docker-compose.yml ]; then
-		cp /var/www/featherpanel/docker-compose.yml "$CONFIG_DIR/" 2>>"$LOG_FILE"
+	if [ -f /var/www/aegisone/docker-compose.yml ]; then
+		cp /var/www/aegisone/docker-compose.yml "$CONFIG_DIR/" 2>>"$LOG_FILE"
 	fi
-	if [ -f /var/www/featherpanel/.env ]; then
-		cp /var/www/featherpanel/.env "$CONFIG_DIR/" 2>>"$LOG_FILE"
+	if [ -f /var/www/aegisone/.env ]; then
+		cp /var/www/aegisone/.env "$CONFIG_DIR/" 2>>"$LOG_FILE"
 	fi
 
 	# Create migration info file
 	cat >"${TEMP_MIGRATION_DIR}/migration_info.txt" <<EOF
-FeatherPanel Migration Package
+AegisOne Migration Package
 Created: $(date)
 Migration Name: $MIGRATION_NAME
 Source Server: $(hostname)
 Source IP: $(curl -s ifconfig.me 2>/dev/null || echo "Unknown")
-Version: $(grep -oP 'image: ghcr.io/mythicalltd/featherpanel-backend:\K[^\s]+' /var/www/featherpanel/docker-compose.yml 2>/dev/null || echo "unknown")
+Version: $(grep -oP "image: ghcr.io/${AEGISONE_GITHUB_OWNER:-anuragbiswas8817-beep}/aegisone-backend:\\K[^\\s]+" /var/www/aegisone/docker-compose.yml 2>/dev/null || echo "unknown")
 Backup Method: Volume-only backup (safest and most reliable)
 
-IMPORTANT: This is a migration package for moving FeatherPanel to another server.
+IMPORTANT: This is a migration package for moving AegisOne to another server.
 To import this package on the destination server:
 1. Transfer this file to the destination server
-2. Launch the FeatherPanel installer and navigate to: Panel > Backup Manager > Import Migration
+2. Launch the AegisOne installer and navigate to: Panel > Backup Manager > Import Migration
 3. Follow the import wizard to complete the migration
 
 This package contains:
@@ -6770,10 +7081,10 @@ EOF
 	# Create README with transfer instructions
 	cat >"${TEMP_MIGRATION_DIR}/README_MIGRATION.txt" <<'EOF'
 ========================================
-FeatherPanel Migration Package
+AegisOne Migration Package
 ========================================
 
-This package contains a complete export of your FeatherPanel installation
+This package contains a complete export of your AegisOne installation
 that can be imported on another server.
 
 TRANSFER METHODS:
@@ -6781,7 +7092,7 @@ TRANSFER METHODS:
 Method 1: SCP (Recommended)
 ----------------------------
 On the DESTINATION server, run:
-  scp user@source-server:/var/www/featherpanel/migrations/featherpanel_migration_*.tar.gz ./
+  scp user@source-server:/var/www/aegisone/migrations/aegisone_migration_*.tar.gz ./
 
 Method 2: Manual Download
 -------------------------
@@ -6791,21 +7102,21 @@ Method 2: Manual Download
    - Cloud storage (upload from source, download on destination)
 
 2. Transfer to destination server at:
-   /var/www/featherpanel/migrations/
+   /var/www/aegisone/migrations/
 
 Method 3: rsync
 ---------------
 On the DESTINATION server, run:
-  rsync -avz user@source-server:/var/www/featherpanel/migrations/featherpanel_migration_*.tar.gz ./
+  rsync -avz user@source-server:/var/www/aegisone/migrations/aegisone_migration_*.tar.gz ./
 
 IMPORT INSTRUCTIONS:
 --------------------
-1. Ensure FeatherPanel is installed on the destination server
-2. Launch the FeatherPanel installer
+1. Ensure AegisOne is installed on the destination server
+2. Launch the AegisOne installer
 3. Navigate to: Panel > Backup Manager > Import Migration
 4. Follow the import wizard to complete the migration
 
-NOTE: The destination server must have FeatherPanel installed before
+NOTE: The destination server must have AegisOne installed before
 importing this migration package.
 EOF
 
@@ -6842,19 +7153,19 @@ EOF
 		echo -e "${GREEN}Method 3: Manual Download${NC}"
 		echo -e "  ${BLUE}1.${NC} Download the file from: ${CYAN}$MIGRATION_PATH${NC}"
 		echo -e "  ${BLUE}2.${NC} Upload to destination server"
-		echo -e "  ${BLUE}3.${NC} Place in: ${CYAN}/var/www/featherpanel/migrations/${NC}"
+		echo -e "  ${BLUE}3.${NC} Place in: ${CYAN}/var/www/aegisone/migrations/${NC}"
 		echo ""
 		draw_hr
 		print_centered "Import Instructions" "$YELLOW"
 		draw_hr
 		echo ""
 		echo -e "${BOLD}On the destination server:${NC}"
-		echo -e "  ${BLUE}1.${NC} Ensure FeatherPanel is installed"
-		echo -e "  ${BLUE}2.${NC} Launch the FeatherPanel installer"
+		echo -e "  ${BLUE}1.${NC} Ensure AegisOne is installed"
+		echo -e "  ${BLUE}2.${NC} Launch the AegisOne installer"
 		echo -e "  ${BLUE}3.${NC} Navigate to: ${CYAN}Panel > Backup Manager > Import Migration${NC}"
 		echo -e "  ${BLUE}4.${NC} Follow the import wizard"
 		echo ""
-		echo -e "${YELLOW}${BOLD}Note:${NC} The destination server must have FeatherPanel installed before importing."
+		echo -e "${YELLOW}${BOLD}Note:${NC} The destination server must have AegisOne installed before importing."
 		echo ""
 		draw_hr
 
@@ -6866,17 +7177,17 @@ EOF
 }
 
 import_migration() {
-	log_step "Importing FeatherPanel migration package..."
+	log_step "Importing AegisOne migration package..."
 
 	# Check if already installed (optional - can import during fresh install)
-	MIGRATION_DIR="/var/www/featherpanel/migrations"
+	MIGRATION_DIR="/var/www/aegisone/migrations"
 	mkdir -p "$MIGRATION_DIR"
 
 	# Look for migration packages
-	mapfile -t MIGRATION_FILES < <(find "$MIGRATION_DIR" -name "featherpanel_migration_*.tar.gz" -type f 2>/dev/null | sort -r)
+	mapfile -t MIGRATION_FILES < <(find "$MIGRATION_DIR" -name "aegisone_migration_*.tar.gz" -type f 2>/dev/null | sort -r)
 
 	# Also check current directory and common locations
-	mapfile -t ADDITIONAL_FILES < <(find /root /home -maxdepth 2 -name "featherpanel_migration_*.tar.gz" -type f 2>/dev/null | head -5)
+	mapfile -t ADDITIONAL_FILES < <(find /root /home -maxdepth 2 -name "aegisone_migration_*.tar.gz" -type f 2>/dev/null | head -5)
 	MIGRATION_FILES+=("${ADDITIONAL_FILES[@]}")
 
 	if [ ${#MIGRATION_FILES[@]} -eq 0 ]; then
@@ -6935,13 +7246,13 @@ import_migration() {
 		echo ""
 		echo -e "${RED}${BOLD}⚠️  WARNING: Importing will replace all current Panel data!${NC}"
 		echo -e "${YELLOW}This operation will:${NC}"
-		if [ -f /var/www/featherpanel/.installed ]; then
-			echo -e "  ${RED}•${NC} Stop all FeatherPanel containers"
+		if [ -f /var/www/aegisone/.installed ]; then
+			echo -e "  ${RED}•${NC} Stop all AegisOne containers"
 			echo -e "  ${RED}•${NC} Replace database with migration data"
 			echo -e "  ${RED}•${NC} Replace all volumes with migration data"
 			echo -e "  ${RED}•${NC} Restart containers with imported data"
 		else
-			echo -e "  ${RED}•${NC} Install FeatherPanel with imported data"
+			echo -e "  ${RED}•${NC} Install AegisOne with imported data"
 			echo -e "  ${RED}•${NC} Restore database and volumes from migration"
 		fi
 		echo ""
@@ -6985,17 +7296,17 @@ import_migration() {
 	fi
 
 	# Check if Panel is installed
-	if [ -f /var/www/featherpanel/.installed ]; then
-		log_info "Stopping FeatherPanel containers..."
+	if [ -f /var/www/aegisone/.installed ]; then
+		log_info "Stopping AegisOne containers..."
 		if ! run_with_spinner "Stopping containers" "Containers stopped." \
-			bash -c "cd /var/www/featherpanel && docker compose down"; then
+			bash -c "cd /var/www/aegisone && docker compose down"; then
 			log_error "Failed to stop containers"
 			return 1
 		fi
 	else
-		log_info "FeatherPanel not installed. Will install with imported data."
+		log_info "AegisOne not installed. Will install with imported data."
 		# Ensure directories exist
-		mkdir -p /var/www/featherpanel
+		mkdir -p /var/www/aegisone
 		mkdir -p "$BACKUP_DIR"
 	fi
 
@@ -7010,8 +7321,8 @@ import_migration() {
 	fi
 
 	# Check if this is a fresh install or update
-	if [ ! -f /var/www/featherpanel/.installed ]; then
-		log_info "Fresh installation detected. Setting up FeatherPanel first..."
+	if [ ! -f /var/www/aegisone/.installed ]; then
+		log_info "Fresh installation detected. Setting up AegisOne first..."
 
 		# Install Docker if not present
 		if ! command -v docker &>/dev/null; then
@@ -7023,15 +7334,15 @@ import_migration() {
 		fi
 
 		# Download docker-compose.yml if not present
-		if [ ! -f /var/www/featherpanel/docker-compose.yml ]; then
+		if [ ! -f /var/www/aegisone/docker-compose.yml ]; then
 			if [ -f "${TEMP_IMPORT_DIR}/config/docker-compose.yml" ]; then
-				cp "${TEMP_IMPORT_DIR}/config/docker-compose.yml" /var/www/featherpanel/docker-compose.yml
+				cp "${TEMP_IMPORT_DIR}/config/docker-compose.yml" /var/www/aegisone/docker-compose.yml
 				log_info "Using docker-compose.yml from migration package"
 			else
 				log_info "Downloading docker-compose.yml..."
 				COMPOSE_URL=$(get_compose_file_url)
 				if ! run_with_spinner "Downloading docker-compose.yml" "docker-compose.yml downloaded." \
-					curl -fsSL -o /var/www/featherpanel/docker-compose.yml "$COMPOSE_URL"; then
+					fetch_compose_file_from_github /var/www/aegisone/docker-compose.yml; then
 					log_error "Failed to download docker-compose.yml"
 					return 1
 				fi
@@ -7040,8 +7351,8 @@ import_migration() {
 
 		# Copy .env if present in migration
 		if [ -f "${TEMP_IMPORT_DIR}/config/.env" ]; then
-			cp "${TEMP_IMPORT_DIR}/config/.env" /var/www/featherpanel/.env
-			chmod 600 /var/www/featherpanel/.env
+			cp "${TEMP_IMPORT_DIR}/config/.env" /var/www/aegisone/.env
+			chmod 600 /var/www/aegisone/.env
 			log_info "Restored .env from migration package"
 		fi
 	fi
@@ -7051,7 +7362,7 @@ import_migration() {
 	if [ -f "${TEMP_IMPORT_DIR}/database.sql" ]; then
 		# Start MySQL container
 		if ! run_with_spinner "Starting MySQL for import" "MySQL started." \
-			bash -c "cd /var/www/featherpanel && docker compose up -d mysql"; then
+			bash -c "cd /var/www/aegisone && docker compose up -d mysql"; then
 			log_error "Failed to start MySQL container"
 			return 1
 		fi
@@ -7061,7 +7372,7 @@ import_migration() {
 		max_attempts=30
 		attempt=0
 		while [ $attempt -lt $max_attempts ]; do
-			if docker exec featherpanel_mysql mysql -u root -pfeatherpanel_root -e "SELECT 1" >/dev/null 2>&1; then
+			if docker exec aegisone_mysql mysql -u root -paegisone_root -e "SELECT 1" >/dev/null 2>&1; then
 				break
 			fi
 			attempt=$((attempt + 1))
@@ -7075,13 +7386,13 @@ import_migration() {
 
 		# Drop and recreate database
 		log_info "Preparing database for import..."
-		docker exec -i featherpanel_mysql mysql -u root -pfeatherpanel_root <<EOF 2>>"$LOG_FILE" || true
-DROP DATABASE IF EXISTS featherpanel;
-CREATE DATABASE featherpanel;
+		docker exec -i aegisone_mysql mysql -u root -paegisone_root <<EOF 2>>"$LOG_FILE" || true
+DROP DATABASE IF EXISTS aegisone;
+CREATE DATABASE aegisone;
 EOF
 
 		# Restore database
-		if docker exec -i featherpanel_mysql mysql -u root -pfeatherpanel_root featherpanel <"${TEMP_IMPORT_DIR}/database.sql" 2>>"$LOG_FILE"; then
+		if docker exec -i aegisone_mysql mysql -u root -paegisone_root aegisone <"${TEMP_IMPORT_DIR}/database.sql" 2>>"$LOG_FILE"; then
 			log_success "Database imported"
 		else
 			log_error "Failed to import database"
@@ -7118,18 +7429,18 @@ EOF
 		log_warn "Volumes backup not found in migration package"
 	fi
 
-	log_info "Starting FeatherPanel containers..."
+	log_info "Starting AegisOne containers..."
 	if ! run_with_spinner "Starting containers" "Containers started." \
-		bash -c "cd /var/www/featherpanel && docker compose up -d"; then
+		bash -c "cd /var/www/aegisone && docker compose up -d"; then
 		log_error "Failed to start containers"
 		return 1
 	fi
 
 	# Mark as installed
-	touch /var/www/featherpanel/.installed
+	touch /var/www/aegisone/.installed
 
-	# Install global featherpanel command
-	install_featherpanel_command
+	# Install global aegisone command
+	install_aegisone_command
 
 	log_success "Migration import completed successfully from $MIGRATION_NAME"
 	log_warn "Please verify that the Panel is working correctly after import."
@@ -7203,7 +7514,7 @@ ghcr_tag_exists() {
 resolve_published_image_tag() {
 	local image_name="$1"
 	local preferred_tag="$2"
-	local repo="mythicalltd/${image_name}"
+	local repo="${AEGISONE_GITHUB_OWNER}/${image_name}"
 
 	# Stable / floating tags - trust as-is
 	case "$preferred_tag" in
@@ -7245,11 +7556,11 @@ modify_compose_for_dev() {
 	local resolved_backend resolved_frontend resolved_frontendv2 resolved_mcp resolved_runner
 	registry_base=$(get_registry_base)
 
-	resolved_backend=$(resolve_published_image_tag "featherpanel-backend" "$backend_tag")
-	resolved_frontend=$(resolve_published_image_tag "featherpanel-frontend" "$frontend_tag")
-	resolved_frontendv2=$(resolve_published_image_tag "featherpanel-frontendv2" "$frontend_tag")
-	resolved_mcp=$(resolve_published_image_tag "featherpanel-mcp" "$frontend_tag")
-	resolved_runner=$(resolve_published_image_tag "featherpanel-async-runner" "$frontend_tag")
+	resolved_backend=$(resolve_published_image_tag "aegisone-backend" "$backend_tag")
+	resolved_frontend=$(resolve_published_image_tag "aegisone-frontend" "$frontend_tag")
+	resolved_frontendv2=$(resolve_published_image_tag "aegisone-frontendv2" "$frontend_tag")
+	resolved_mcp=$(resolve_published_image_tag "aegisone-mcp" "$frontend_tag")
+	resolved_runner=$(resolve_published_image_tag "aegisone-async-runner" "$frontend_tag")
 
 	log_info "Modifying docker-compose.yml to use dev images..."
 	log_info "Backend tag: $resolved_backend (requested: $backend_tag)"
@@ -7265,24 +7576,24 @@ modify_compose_for_dev() {
 
 	# Use sed to replace image tags
 	# Replace backend image
-	sed -i "s|image: .*mythicalltd/featherpanel-backend:latest|image: ${registry_base}/mythicalltd/featherpanel-backend:${resolved_backend}|g" "$compose_file"
-	sed -i "s|image: .*mythicalltd/featherpanel-backend:.*|image: ${registry_base}/mythicalltd/featherpanel-backend:${resolved_backend}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-backend:latest|image: ${registry_base}/anuragbiswas8817-beep/aegisone-backend:${resolved_backend}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-backend:.*|image: ${registry_base}/anuragbiswas8817-beep/aegisone-backend:${resolved_backend}|g" "$compose_file"
 
 	# Replace legacy frontend image (pre-frontendv2 compose files)
-	sed -i "s|image: .*mythicalltd/featherpanel-frontend:latest|image: ${registry_base}/mythicalltd/featherpanel-frontend:${resolved_frontend}|g" "$compose_file"
-	sed -i "s|image: .*mythicalltd/featherpanel-frontend:.*|image: ${registry_base}/mythicalltd/featherpanel-frontend:${resolved_frontend}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-frontend:latest|image: ${registry_base}/anuragbiswas8817-beep/aegisone-frontend:${resolved_frontend}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-frontend:.*|image: ${registry_base}/anuragbiswas8817-beep/aegisone-frontend:${resolved_frontend}|g" "$compose_file"
 
 	# Replace frontendv2 image (current 1.4+ compose)
-	sed -i "s|image: .*mythicalltd/featherpanel-frontendv2:latest|image: ${registry_base}/mythicalltd/featherpanel-frontendv2:${resolved_frontendv2}|g" "$compose_file"
-	sed -i "s|image: .*mythicalltd/featherpanel-frontendv2:.*|image: ${registry_base}/mythicalltd/featherpanel-frontendv2:${resolved_frontendv2}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-frontendv2:latest|image: ${registry_base}/anuragbiswas8817-beep/aegisone-frontendv2:${resolved_frontendv2}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-frontendv2:.*|image: ${registry_base}/anuragbiswas8817-beep/aegisone-frontendv2:${resolved_frontendv2}|g" "$compose_file"
 
 	# Replace MCP image
-	sed -i "s|image: .*mythicalltd/featherpanel-mcp:latest|image: ${registry_base}/mythicalltd/featherpanel-mcp:${resolved_mcp}|g" "$compose_file"
-	sed -i "s|image: .*mythicalltd/featherpanel-mcp:.*|image: ${registry_base}/mythicalltd/featherpanel-mcp:${resolved_mcp}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-mcp:latest|image: ${registry_base}/anuragbiswas8817-beep/aegisone-mcp:${resolved_mcp}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-mcp:.*|image: ${registry_base}/anuragbiswas8817-beep/aegisone-mcp:${resolved_mcp}|g" "$compose_file"
 
 	# Replace async-runner image
-	sed -i "s|image: .*mythicalltd/featherpanel-async-runner:latest|image: ${registry_base}/mythicalltd/featherpanel-async-runner:${resolved_runner}|g" "$compose_file"
-	sed -i "s|image: .*mythicalltd/featherpanel-async-runner:.*|image: ${registry_base}/mythicalltd/featherpanel-async-runner:${resolved_runner}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-async-runner:latest|image: ${registry_base}/anuragbiswas8817-beep/aegisone-async-runner:${resolved_runner}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-async-runner:.*|image: ${registry_base}/anuragbiswas8817-beep/aegisone-async-runner:${resolved_runner}|g" "$compose_file"
 
 	log_success "docker-compose.yml modified for dev images"
 }
@@ -7319,50 +7630,319 @@ get_compose_file_url() {
 		branch="${DEV_BRANCH:-develop}"
 	fi
 
-	echo "https://raw.githubusercontent.com/MythicalLTD/FeatherPanel/refs/heads/${branch}/${compose_file}"
+	echo "https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/refs/heads/${branch}/panel/${compose_file}"
+}
+
+# Download a compose file from the GitHub monorepo (raw), or copy it from a
+# local checkout. Returns 1 when neither source produced the file.
+fetch_compose_file_from_github() {
+	local dest="$1"
+	local compose_name=""
+	compose_name="$(basename "$(get_compose_file_url)")"
+	if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "${AEGISONE_LOCAL_DIR}/panel/${compose_name}" ]; then
+		log_info "Using docker-compose file from local checkout: ${AEGISONE_LOCAL_DIR}/panel/${compose_name}"
+		cp -f "${AEGISONE_LOCAL_DIR}/panel/${compose_name}" "$dest"
+		return 0
+	fi
+	curl -fsSL -o "$dest" "$(get_compose_file_url)"
+}
+
+# Resolve per-release image tags from git tags (composer.json "version").
+get_git_image_tag() {
+	local tag_dir="${1:-/var/www/aegisone}"
+	if [ -f "${tag_dir}/backend/composer.json" ]; then
+		grep -m1 '"version"' "${tag_dir}/backend/composer.json" | sed -E 's/.*"version"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/' | sed -E 's/^v//' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+' || true
+		return 0
+	fi
+	true
+}
+
+# Install the panel tree into /var/www/aegisone from the GitHub monorepo
+# tarball (or the local checkout), preserving an existing .env.
+stage_panel_tree_from_github() {
+	local dest="${1:-/var/www/aegisone}"
+	local stage
+	stage="$(mktemp -d)"
+	log_step "Fetching panel files from GitHub..."
+	if ! aegisone_fetch_repo_tree "$stage"; then
+		rm -rf "$stage"
+		log_error "Could not fetch the panel files (see log). Set AEGISONE_LOCAL_DIR to a checkout to install offline."
+		return 1
+	fi
+	if ! aegisone_copy_panel_tree "$stage" "$dest"; then
+		rm -rf "$stage"
+		return 1
+	fi
+	rm -rf "$stage"
+	log_success "Panel files installed to ${dest}."
+}
+
+# --- Panel CLI helpers (docker or source install) -------------------------
+aegisone_panel_cli() {
+	if [ -f /var/www/aegisone/.install_mode ] && grep -qi source /var/www/aegisone/.install_mode; then
+		(cd /var/www/aegisone/backend && php cli "$@")
+	elif docker ps --format '{{.Names}}' 2>/dev/null | grep -qx aegisone_backend; then
+		docker exec -i aegisone_backend php cli "$@"
+	elif [ -f /var/www/aegisone/backend/cli ]; then
+		(cd /var/www/aegisone/backend && php cli "$@")
+	else
+		return 127
+	fi
+}
+
+# Run the panel CLI and print ONLY its stdout. Human-readable CLI output
+# (panels, banners) goes to stderr and is kept in the log.
+aegisone_panel_cli_json() {
+	local out rc
+	out="$(aegisone_panel_cli "$@" 2>>"$LOG_FILE")"
+	rc=$?
+	if [ $rc -ne 0 ]; then
+		printf '%s' "$out" >&2
+		return $rc
+	fi
+	printf '%s' "$out"
+}
+
+# stdin: JSON array of nodes -> print id of first node whose .fqdn == $1
+aegisone_json_node_id_by_fqdn() {
+	local wanted="$1"
+	if command -v jq >/dev/null 2>&1; then
+		jq -r --arg f "$wanted" '[.[] | select(type == "object") | select(.fqdn == $f) | .id][0] // empty' 2>/dev/null
+		return 0
+	fi
+	if command -v python3 >/dev/null 2>&1; then
+		python3 -c 'import json,sys; d=json.load(sys.stdin); print(next((str(x.get("id","")) for x in d if isinstance(x,dict) and x.get("fqdn")==sys.argv[1]), ""), end="")' "$wanted" 2>/dev/null
+		return 0
+	fi
+	if command -v php >/dev/null 2>&1; then
+		AEGISONE_JSON_FQDN="$wanted" php -r '$d=json_decode(file_get_contents("php://stdin"),true); foreach((array)$d as $x){ if(is_array($x)&&($x["fqdn"]??null)===getenv("AEGISONE_JSON_FQDN")){ echo $x["id"]; break; } }' 2>/dev/null
+		return 0
+	fi
+	grep -o "\"id\"[[:space:]]*:[[:space:]]*\"*[0-9]*\"*[^}]*\"fqdn\"[[:space:]]*:[[:space:]]*\"${wanted}\"" | head -n1 | grep -o '[0-9][0-9]*' | head -n1
+}
+
+# stdin: nodes health JSON -> print .status of the node with .id == $1
+aegisone_json_node_status() {
+	local wanted="$1"
+	if command -v jq >/dev/null 2>&1; then
+		jq -r --argjson id "$wanted" '[.[] | select(type == "object") | select(.id == $id) | .status][0] // empty' 2>/dev/null
+		return 0
+	fi
+	if command -v python3 >/dev/null 2>&1; then
+		python3 -c 'import json,sys; d=json.load(sys.stdin); print(next((str(x.get("status","")) for x in d if isinstance(x,dict) and str(x.get("id"))==sys.argv[1]), ""), end="")' "$wanted" 2>/dev/null
+		return 0
+	fi
+	if command -v php >/dev/null 2>&1; then
+		AEGISONE_JSON_ID="$wanted" php -r '$d=json_decode(file_get_contents("php://stdin"),true); foreach((array)$d as $x){ if(is_array($x)&&(string)($x["id"]??"")===getenv("AEGISONE_JSON_ID")){ echo $x["status"]??""; break; } }' 2>/dev/null
+		return 0
+	fi
+	grep -o "\"id\"[[:space:]]*:[[:space:]]*\"${wanted}\"[^}]*\"status\"[[:space:]]*:[[:space:]]*\"[^\"]*\"" | grep -o '"status"[[:space:]]*:[[:space:]]*"[^"]*"' | sed 's/.*:"//;s/"$//' | head -n1
+}
+
+# --- Local node initializer ------------------------------------------------
+# Creates (or reuses) a Location + Node in the panel via the panel CLI,
+# configures this host's Wings with the returned join-data, starts the
+# daemon and waits until the panel sees it online. Idempotent unless
+# --force is given (then fresh daemon credentials are minted).
+initialize_local_node() {
+	local force="${1:-}"
+	log_step "Initializing local node (location + node + wings configure)..."
+
+	# The panel backend may still be booting after a fresh install.
+	local _wait_ready=false _ready_attempt
+	for _ready_attempt in $(seq 1 30); do
+		if aegisone_panel_cli_json locations list --type=game --json >/dev/null 2>&1; then
+			_wait_ready=true
+			break
+		fi
+		sleep 5
+	done
+	if [ "$_wait_ready" != true ]; then
+		log_error "Panel CLI is not reachable on this host (backend not running yet?)."
+		log_error "Wait for the panel to finish starting, then re-run with --local-node."
+		return 1
+	fi
+
+	local panel_url="" candidate_ip="" bracketed=""
+	panel_url="${AEGISONE_PANEL_URL:-}"
+	if [ -z "$panel_url" ]; then
+		candidate_ip="${PUBLIC_IPV6:-${PUBLIC_IPV4:-}}"
+		if [ -z "$candidate_ip" ]; then
+			candidate_ip="$(hostname -I 2>/dev/null | awk '{print $1}')"
+		fi
+		candidate_ip="$(printf '%s' "$candidate_ip" | tr -d '[:space:]')"
+		if [ -n "$candidate_ip" ]; then
+			bracketed="$(aegisone_bracket_host "$candidate_ip")"
+			panel_url="http://${bracketed}:${AEGISONE_PANEL_PORT:-4831}"
+		fi
+	fi
+
+	local location_name="${AEGISONE_LOCAL_LOCATION_NAME:-Local}"
+	local node_name="${AEGISONE_LOCAL_NODE_NAME:-Local Wings}"
+	local fqdn="${AEGISONE_LOCAL_FQDN:-}"
+	local scheme="${AEGISONE_LOCAL_SCHEME:-http}"
+	local panel_scheme="${scheme}"
+	if [ -n "$panel_url" ]; then
+		case "$panel_url" in
+		https://*) panel_scheme="https" ;;
+		http://*) panel_scheme="http" ;;
+		*) panel_url="http://${panel_url}" ;;
+		esac
+		if [ -z "$fqdn" ]; then
+			fqdn="$(printf '%s' "$panel_url" | sed -E 's#^[a-zA-Z]+://##; s#/.*##; s#:[0-9]+$##; s#^\[##; s#\]$##')"
+		fi
+	fi
+	if [ -z "$fqdn" ]; then
+		fqdn="localhost"
+	fi
+	if [ "${#fqdn}" -gt 255 ] || [ "${fqdn}" != "${fqdn//[[:space:]]/}" ]; then
+		log_error "Invalid node FQDN: '${fqdn}'"
+		return 1
+	fi
+
+	log_info "Panel URL: ${panel_url:-<unset>} (node fqdn: ${fqdn}, scheme: ${scheme})"
+
+	# 1. Location (create unless a game location with that name exists)
+	local location_id=""
+	location_id="$(aegisone_panel_cli_json locations list --type=game --json 2>/dev/null | aegisone_json_id_by_name "$location_name" || true)"
+	if [ -z "$location_id" ] || ! [[ "$location_id" =~ ^[0-9]+$ ]]; then
+		log_info "Creating location '${location_name}'..."
+		location_id="$(aegisone_panel_cli_json locations create "$location_name" --type=game --json 2>/dev/null | aegisone_json_str "location.id" || true)"
+	fi
+	if [ -z "$location_id" ] || ! [[ "$location_id" =~ ^[0-9]+$ ]]; then
+		log_error "Could not determine the location id for '${location_name}'."
+		return 1
+	fi
+	log_info "Location '${location_name}' ready (id ${location_id})."
+
+	# 2. Node (create unless one already exists for this fqdn)
+	local existing_id=""
+	if [ "$force" != "force" ]; then
+		existing_id="$(aegisone_panel_cli_json nodes list --search="$fqdn" --type=game --json 2>/dev/null | aegisone_json_node_id_by_fqdn "$fqdn" || true)"
+	fi
+	if [ -n "$existing_id" ] && [[ "$existing_id" =~ ^[0-9]+$ ]]; then
+		log_warn "Node for ${fqdn} already exists (id ${existing_id}); reusing it."
+		log_warn "Its join credentials are only printed once at creation; re-run with --force to mint fresh ones,"
+		log_warn "or configure this Wings manually from the panel node page."
+		return 1
+	fi
+
+	local node_json=""
+	log_info "Creating node '${node_name}' for ${fqdn}..."
+	node_json="$(aegisone_panel_cli_json nodes create "$node_name" --json --location-id="$location_id" --fqdn="$fqdn" --scheme="$scheme" --daemon-port="${AEGISONE_LOCAL_DAEMON_PORT:-8080}" --sftp-port="${AEGISONE_LOCAL_SFTP_PORT:-2022}" --public-ip-v4="${PUBLIC_IPV4:-}" --public-ip-v6="${PUBLIC_IPV6:-}" --description="Auto: ${panel_url:-local}" 2>/dev/null || true)"
+	local node_id node_uuid node_token_id node_token daemon_port sftp_port
+	node_id="$(printf '%s' "$node_json" | aegisone_json_str "node.id")"
+	node_uuid="$(printf '%s' "$node_json" | aegisone_json_str "node.uuid")"
+	node_token_id="$(printf '%s' "$node_json" | aegisone_json_str "node.daemon_token_id")"
+	node_token="$(printf '%s' "$node_json" | aegisone_json_str "node.daemon_token")"
+	daemon_port="$(printf '%s' "$node_json" | aegisone_json_str "node.daemonListen")"
+	sftp_port="$(printf '%s' "$node_json" | aegisone_json_str "node.daemonSFTP")"
+	if [ -z "$node_id" ] || [ -z "$node_uuid" ] || [ -z "$node_token_id" ] || [ -z "$node_token" ]; then
+		log_error "Node creation did not return join credentials (see log): ${node_json}"
+		return 1
+	fi
+	log_success "Node created (id ${node_id}, uuid ${node_uuid})."
+
+	# 3. Configure this host's Wings with the join-data
+	local join_data join_file
+	detect_public_ips >/dev/null 2>&1 || true
+	if [ -z "$panel_url" ]; then
+		candidate_ip="${PUBLIC_IPV6:-${PUBLIC_IPV4:-}}"
+		candidate_ip="$(printf '%s' "$candidate_ip" | tr -d '[:space:]')"
+		if [ -n "$candidate_ip" ]; then
+			bracketed="$(aegisone_bracket_host "$candidate_ip")"
+			panel_url="http://${bracketed}:${AEGISONE_PANEL_PORT:-4831}"
+		fi
+	fi
+	if [ -z "$panel_url" ]; then
+		panel_url="http://localhost:${AEGISONE_PANEL_PORT:-4831}"
+	fi
+	if [ -z "$daemon_port" ]; then
+		daemon_port="${AEGISONE_LOCAL_DAEMON_PORT:-8080}"
+	fi
+	if [ -z "$sftp_port" ]; then
+		sftp_port="${AEGISONE_LOCAL_SFTP_PORT:-2022}"
+	fi
+	# Remote query port mirrors the daemon port in this initializer.
+	join_data="$(printf 'uuid: %s\ntoken_id: %s\ntoken: %s\nremote: %s\napi:\n  port: %s\nremote_query:\n  timeout: 30\n' \
+		"$node_uuid" "$node_token_id" "$node_token" "$panel_url" "$daemon_port")"
+	join_file="$(mktemp)"
+	printf '%s' "$join_data" >"$join_file"
+	chmod 600 "$join_file"
+
+	log_info "Configuring AegisOneWings with panel join-data (${panel_url})..."
+	if ! aegisonewings configure --join-data "$join_file" --install-service >>"$LOG_FILE" 2>&1; then
+		log_error "Wings configure failed; see ${LOG_FILE}."
+		rm -f "$join_file"
+		return 1
+	fi
+	rm -f "$join_file"
+
+	# 4. Start the daemon and wait until the panel sees the node online
+	systemctl daemon-reload >/dev/null 2>&1 || true
+	systemctl restart aegisonewings >/dev/null 2>&1 || systemctl start aegisonewings >/dev/null 2>&1 || true
+	log_info "Waiting for the node to come online..."
+	local attempt online=false
+	for attempt in $(seq 1 30); do
+		local health_status=""
+		health_status="$(aegisone_panel_cli_json nodes health --json 2>/dev/null | aegisone_json_node_status "$node_id" || true)"
+		if [ "$health_status" = "ok" ] || [ "$health_status" = "online" ]; then
+			online=true
+			break
+		fi
+		sleep 2
+	done
+	if [ "$online" = true ]; then
+		log_success "Local node '${node_name}' is online (panel sees node ${node_id} healthy)."
+		log_info "Panel: ${panel_url}"
+	else
+		log_warn "Node created and Wings configured, but the panel has not reported it online yet."
+		log_warn "Check: systemctl status aegisonewings; aegisone nodes health"
+	fi
+	return 0
 }
 
 # Docker-only flow
 uninstall_docker() {
-	if [ ! -f /var/www/featherpanel/.installed ]; then
-		log_warn "FeatherPanel does not appear to be installed. Nothing to uninstall."
+	if [ ! -f /var/www/aegisone/.installed ]; then
+		log_warn "AegisOne does not appear to be installed. Nothing to uninstall."
 		support_hint
 		return 0
 	fi
-	echo "Uninstalling FeatherPanel (Docker)..."
+	echo "Uninstalling AegisOne (Docker)..."
 	uninstall_cloudflare_tunnel
 	# Legacy: older installs used cloudflared in Docker; remove any leftover containers
 	if command -v docker >/dev/null 2>&1; then
 		log_step "Removing legacy Cloudflare Tunnel Docker container(s) if present..."
 		remove_cloudflared_docker_container_if_present
 	fi
-	if [ -f /var/www/featherpanel/docker-compose.yml ]; then
+	if [ -f /var/www/aegisone/docker-compose.yml ]; then
 		log_step "Stopping and removing Docker containers..."
-		(cd /var/www/featherpanel && docker compose down -v) >>"$LOG_FILE" 2>&1 || true
+		(cd /var/www/aegisone && docker compose down -v) >>"$LOG_FILE" 2>&1 || true
 	fi
 	# Remove secrets and sensitive files
-	if [ -f /var/www/featherpanel/.env ]; then
+	if [ -f /var/www/aegisone/.env ]; then
 		echo "Removing .env file containing secrets..."
-		rm -f /var/www/featherpanel/.env
+		rm -f /var/www/aegisone/.env
 	fi
 
-	# Remove global featherpanel command
-	if [ -f /usr/local/bin/featherpanel ]; then
-		log_info "Removing global 'featherpanel' command..."
-		rm -f /usr/local/bin/featherpanel
+	# Remove global aegisone command
+	if [ -f /usr/local/bin/aegisone ]; then
+		log_info "Removing global 'aegisone' command..."
+		rm -f /usr/local/bin/aegisone
 	fi
 
-	rm -rf /var/www/featherpanel
+	rm -rf /var/www/aegisone
 	echo "Docker-based uninstallation complete."
 }
 
 ensure_env_cloudflare() {
-	ENV_FILE=/var/www/featherpanel/.env
+	ENV_FILE=/var/www/aegisone/.env
 	if [ -f "$ENV_FILE" ]; then
-		log_info ".env already exists at /var/www/featherpanel/.env. Skipping creation."
+		log_info ".env already exists at /var/www/aegisone/.env. Skipping creation."
 		return 0
 	fi
-	log_info "Creating /var/www/featherpanel/.env for Cloudflare settings..."
+	log_info "Creating /var/www/aegisone/.env for Cloudflare settings..."
 	cat <<EOF | tee "$ENV_FILE" >/dev/null
 # Cloudflare settings used by the installer/uninstaller
 CF_EMAIL=""
@@ -7485,7 +8065,7 @@ fi
 sync_panel_port_env
 
 if [ "$REFRESH_DOCKER_UPDATER_ONLY" = true ]; then
-	mkdir -p /var/www/featherpanel
+	mkdir -p /var/www/aegisone
 	ensure_docker_updater_env
 	setup_host_docker_updater
 	log_success "Host Docker updater scripts refreshed."
@@ -7493,11 +8073,11 @@ if [ "$REFRESH_DOCKER_UPDATER_ONLY" = true ]; then
 fi
 
 if [ "$INSTALL_PANEL_COMMAND_ONLY" = true ]; then
-	install_featherpanel_command
+	install_aegisone_command
 	exit 0
 fi
 
-install_feathercli_icu() {
+install_aegisonecli_icu() {
 	local package
 	mythicalsystems_apt_supported || return 1
 	package="$(LC_ALL=C apt-cache depends libicu-dev 2>>"$LOG_FILE" |
@@ -7506,18 +8086,18 @@ install_feathercli_icu() {
 		return 1
 	fi
 
-	log_info "FeatherCLI could not find ICU; installing ${package} from the configured APT sources."
+	log_info "AegisOneCLI could not find ICU; installing ${package} from the configured APT sources."
 	apt-get install -y "$package" >>"$LOG_FILE" 2>&1
 }
 
-feathercli_installer_bin() {
+aegisonecli_installer_bin() {
 	local bin="$1" help attempt
 	[ -x "$bin" ] || return 1
 	for attempt in 1 2; do
 		if help="$( (ulimit -c 0; "$bin" install --help) 2>&1)"; then
 			# Older builds can return zero while displaying root help for an unknown command.
 			if grep -Eq '^[[:space:]]+[^[:space:]]+ install([[:space:]]|$)' <<<"$help"; then
-				FEATHERCLI_BIN="$bin"
+				AEGISONECLI_BIN="$bin"
 				return 0
 			fi
 			log_warn "${bin##*/} did not provide installer help."
@@ -7526,7 +8106,7 @@ feathercli_installer_bin() {
 
 		printf '[WARN] %s install --help failed:\n%s\n' "$bin" "$help" >>"$LOG_FILE"
 		if [ "$attempt" = 1 ] && [[ "$help" == *"Couldn't find a valid ICU package"* ]] &&
-			install_feathercli_icu; then
+			install_aegisonecli_icu; then
 			continue
 		fi
 		log_warn "${bin##*/} could not start:"
@@ -7535,28 +8115,28 @@ feathercli_installer_bin() {
 	done
 }
 
-install_feathercli_for_channel() {
-	local channel="$1" method="$2" pkg="feathercli" bin installed=false
-	[ "$channel" != "nightly" ] || pkg="feathercli-dev"
+install_aegisonecli_for_channel() {
+	local channel="$1" method="$2" pkg="aegisonecli" bin installed=false
+	[ "$channel" != "nightly" ] || pkg="aegisonecli-dev"
 	bin="$(command -v "$pkg" 2>/dev/null || printf '%s\n' "/usr/local/bin/${pkg}")"
 	if [ "$method" = "apt" ] && mythicalsystems_apt_package_installed "$pkg"; then
 		installed=true
 	fi
-	if [ "$installed" = false ] && feathercli_installer_bin "$bin"; then
+	if [ "$installed" = false ] && aegisonecli_installer_bin "$bin"; then
 		return 0
 	fi
 	if [ "$method" = "apt" ]; then
-		if DAEMON_APT_CHANNEL="$channel" install_feathercli_apt || [ "$installed" = true ]; then
-			feathercli_installer_bin "/usr/local/bin/${pkg}"
+		if DAEMON_APT_CHANNEL="$channel" install_aegisonecli_apt || [ "$installed" = true ]; then
+			aegisonecli_installer_bin "/usr/local/bin/${pkg}"
 			return
 		fi
 		log_warn "APT could not install ${pkg}; trying the same channel on GitHub."
 	fi
-	install_feathercli_direct "$channel" && feathercli_installer_bin "/usr/local/bin/${pkg}"
+	install_aegisonecli_direct "$channel" && aegisonecli_installer_bin "/usr/local/bin/${pkg}"
 }
 
-ensure_feathercli_installer() {
-	local channel="${FP_CLI_CHANNEL:-}" method="${FP_CLI_METHOD:-apt}"
+ensure_aegisonecli_installer() {
+	local channel="${AEGISONE_CLI_CHANNEL:-}" method="${AEGISONE_CLI_METHOD:-apt}"
 	case "${channel,,}" in
 	nightly | dev | development) channel="nightly" ;;
 	stable | release) channel="stable" ;;
@@ -7576,32 +8156,32 @@ ensure_feathercli_installer() {
 	if [ "$method" = "apt" ]; then
 		install_packages curl ca-certificates file
 	fi
-	if install_feathercli_for_channel "$channel" "$method"; then
+	if install_aegisonecli_for_channel "$channel" "$method"; then
 		return 0
 	fi
-	if [ "$channel" = "stable" ] && [ -z "${FP_CLI_CHANNEL:-}" ]; then
-		log_warn "The stable FeatherCLI installer is unavailable; trying nightly (feathercli-dev)."
-		install_feathercli_for_channel nightly "$method"
+	if [ "$channel" = "stable" ] && [ -z "${AEGISONE_CLI_CHANNEL:-}" ]; then
+		log_warn "The stable AegisOneCLI installer is unavailable; trying nightly (aegisonecli-dev)."
+		install_aegisonecli_for_channel nightly "$method"
 		return
 	fi
 	return 1
 }
 
 if [ "$USE_CLI_INSTALLER" = true ]; then
-	# Consume the rest of the Bash script so curl can finish before we exit or exec FeatherCLI.
+	# Consume the rest of the Bash script so curl can finish before we exit or exec AegisOneCLI.
 	if [ -z "${BASH_SOURCE[0]:-}" ] && [ -p /dev/stdin ]; then
 		cat >/dev/null
 	fi
-	log_warn "The FeatherCLI installer is experimental. This bash installer stays the supported path."
-	if ensure_feathercli_installer; then
-		log_info "Starting: ${FEATHERCLI_BIN##*/} install ${CLI_SUBCOMMAND[*]} ${CLI_FORWARD_ARGS[*]}"
+	log_warn "The AegisOneCLI installer is experimental. This bash installer stays the supported path."
+	if ensure_aegisonecli_installer; then
+		log_info "Starting: ${AEGISONECLI_BIN##*/} install ${CLI_SUBCOMMAND[*]} ${CLI_FORWARD_ARGS[*]}"
 		# curl | bash leaves stdin on the pipe; give the interactive UI the real terminal.
 		if [ ! -t 0 ] && { : </dev/tty; } 2>/dev/null; then
-			exec "$FEATHERCLI_BIN" install "${CLI_SUBCOMMAND[@]}" "${CLI_FORWARD_ARGS[@]}" </dev/tty
+			exec "$AEGISONECLI_BIN" install "${CLI_SUBCOMMAND[@]}" "${CLI_FORWARD_ARGS[@]}" </dev/tty
 		fi
-		exec "$FEATHERCLI_BIN" install "${CLI_SUBCOMMAND[@]}" "${CLI_FORWARD_ARGS[@]}"
+		exec "$AEGISONECLI_BIN" install "${CLI_SUBCOMMAND[@]}" "${CLI_FORWARD_ARGS[@]}"
 	fi
-	log_error "Could not start the FeatherCLI installer. See $LOG_FILE for details. The Bash installer was not started."
+	log_error "Could not start the AegisOneCLI installer. See $LOG_FILE for details. The Bash installer was not started."
 	exit 1
 fi
 
@@ -7682,7 +8262,7 @@ if [ -f /etc/os-release ]; then
 		echo -e "${YELLOW}This means:${NC}"
 		echo -e "  ${RED}•${NC} No security updates or patches are available"
 		echo -e "  ${RED}•${NC} Your system is vulnerable to security issues"
-		echo -e "  ${RED}•${NC} FeatherPanel may not work correctly"
+		echo -e "  ${RED}•${NC} AegisOne may not work correctly"
 		echo ""
 		echo -e "${BOLD}${RED}We strongly recommend upgrading to a supported OS version.${NC}"
 		echo ""
@@ -7783,7 +8363,7 @@ if [ -f /etc/os-release ]; then
 				echo -e "${BLUE}Docker Daemon:${NC} ${GREEN}Running${NC}"
 			else
 				echo -e "${BLUE}Docker Daemon:${NC} ${RED}Not running${NC}"
-				echo -e "${YELLOW}  The Docker daemon must be running for FeatherPanel to work.${NC}"
+				echo -e "${YELLOW}  The Docker daemon must be running for AegisOne to work.${NC}"
 			fi
 
 			if [ "$docker_daemon_running" = true ]; then
@@ -7805,10 +8385,10 @@ if [ -f /etc/os-release ]; then
 			draw_hr
 			echo -e "${RED}${BOLD}Important Notice:${NC}"
 			echo ""
-			echo -e "${YELLOW}${BOLD}FeatherPanel and MythicalSystems are NOT obligated to provide${NC}"
+			echo -e "${YELLOW}${BOLD}AegisOne and MythicalSystems are NOT obligated to provide${NC}"
 			echo -e "${YELLOW}${BOLD}support for installations on systems with existing Docker installations.${NC}"
 			echo ""
-			echo -e "${BLUE}${BOLD}We strongly recommend installing FeatherPanel on a clean VM${NC}"
+			echo -e "${BLUE}${BOLD}We strongly recommend installing AegisOne on a clean VM${NC}"
 			echo -e "${BLUE}${BOLD}without any pre-existing Docker setup.${NC}"
 			echo ""
 			if [ "$docker_compose_works" != true ]; then
@@ -7922,7 +8502,7 @@ if [ -f /etc/os-release ]; then
 			echo ""
 			echo -e "${YELLOW}${BOLD}Your system appears to be running on ${virt_warning} virtualization.${NC}"
 			echo ""
-			echo -e "${RED}${BOLD}WARNING:${NC} ${YELLOW}FeatherPanel/Wings require Docker, which typically does NOT work${NC}"
+			echo -e "${RED}${BOLD}WARNING:${NC} ${YELLOW}AegisOne/Wings require Docker, which typically does NOT work${NC}"
 			echo -e "${YELLOW}on systems using ${virt_warning} virtualization.${NC}"
 			echo ""
 			echo -e "${BLUE}System Requirements:${NC}"
@@ -7965,7 +8545,7 @@ if [ -f /etc/os-release ]; then
 			echo ""
 			draw_hr
 			echo ""
-			echo -e "${RED}${BOLD}FeatherPanel and MythicalSystems are NOT obligated to provide${NC}"
+			echo -e "${RED}${BOLD}AegisOne and MythicalSystems are NOT obligated to provide${NC}"
 			echo -e "${RED}${BOLD}support for installations on incompatible virtualization platforms.${NC}"
 			echo ""
 			draw_hr
@@ -7991,20 +8571,20 @@ if [ -f /etc/os-release ]; then
 	fi
 
 	# Environment overrides for non-interactive mode (must run before menus).
-	# Do not clear COMPONENT_TYPE on empty FP_COMPONENT - --config may have set it.
-	case "${FP_COMPONENT:-}" in
+	# Do not clear COMPONENT_TYPE on empty AEGISONE_COMPONENT - --config may have set it.
+	case "${AEGISONE_COMPONENT:-}" in
 	panel) COMPONENT_TYPE="1" ;;
 	wings) COMPONENT_TYPE="2" ;;
 	cli) COMPONENT_TYPE="3" ;;
 	ssl) COMPONENT_TYPE="4" ;;
 	db | databases) COMPONENT_TYPE="5" ;;
-	proxmox | feathertail | tail) COMPONENT_TYPE="6" ;;
-	featherquilld) COMPONENT_TYPE="7" ;;
+	proxmox | aegisonetail | tail) COMPONENT_TYPE="6" ;;
+	aegisonequilld) COMPONENT_TYPE="7" ;;
 	config | configuration) COMPONENT_TYPE="8" ;;
 	*) ;;
 	esac
 
-	case "${FP_ACTION:-}" in
+	case "${AEGISONE_ACTION:-}" in
 	install) INST_TYPE="1" ;;
 	uninstall) INST_TYPE="2" ;;
 	update) INST_TYPE="3" ;;
@@ -8063,7 +8643,7 @@ if [ -f /etc/os-release ]; then
 			echo -e "${RED}${BOLD}⚠️  WARNING: Uninstall Operation${NC}"
 			draw_hr
 			echo -e "${YELLOW}This will permanently delete:${NC}"
-			echo -e "  ${RED}•${NC} All FeatherPanel Docker containers"
+			echo -e "  ${RED}•${NC} All AegisOne Docker containers"
 			echo -e "  ${RED}•${NC} All Panel data and configuration"
 			echo -e "  ${RED}•${NC} Installation files"
 			echo ""
@@ -8077,14 +8657,14 @@ if [ -f /etc/os-release ]; then
 		fi
 	elif [ "$COMPONENT_TYPE" = "2" ]; then
 		# Wings operations
-		while [[ ! "$INST_TYPE" =~ ^[1-4]$ ]]; do
+		while [[ ! "$INST_TYPE" =~ ^[1-5]$ ]]; do
 			show_wings_menu
 			echo ""
-			prompt "${BOLD}${CYAN}Select operation${NC} ${BLUE}(1/2/3/4)${NC}: " INST_TYPE
-			if [[ ! "$INST_TYPE" =~ ^[1-4]$ ]]; then
+			prompt "${BOLD}${CYAN}Select operation${NC} ${BLUE}(1/2/3/4/5)${NC}: " INST_TYPE
+			if [[ ! "$INST_TYPE" =~ ^[1-5]$ ]]; then
 				echo ""
 				echo -e "${RED}${BOLD}✗ Invalid input!${NC}"
-				echo -e "${YELLOW}Please enter ${BOLD}1${NC} (Install), ${BOLD}2${NC} (Uninstall), ${BOLD}3${NC} (Update), or ${BOLD}4${NC} (Backup Manager)${NC}"
+				echo -e "${YELLOW}Please enter ${BOLD}1${NC} (Install), ${BOLD}2${NC} (Uninstall), ${BOLD}3${NC} (Update), ${BOLD}4${NC} (Backup Manager), or ${BOLD}5${NC} (Initialize Local Node)${NC}"
 				echo ""
 				sleep 2
 			fi
@@ -8097,7 +8677,7 @@ if [ -f /etc/os-release ]; then
 			echo -e "${RED}${BOLD}⚠️  WARNING: Uninstall Operation${NC}"
 			draw_hr
 			echo -e "${YELLOW}This will permanently delete:${NC}"
-			echo -e "  ${RED}•${NC} FeatherWings systemd service"
+			echo -e "  ${RED}•${NC} AegisOneWings systemd service"
 			echo -e "  ${RED}•${NC} Wings binary"
 			echo -e "  ${RED}•${NC} Configuration and data (optional)"
 			echo ""
@@ -8131,8 +8711,8 @@ if [ -f /etc/os-release ]; then
 			echo -e "${RED}${BOLD}⚠️  WARNING: Uninstall Operation${NC}"
 			draw_hr
 			echo -e "${YELLOW}This will permanently delete:${NC}"
-			echo -e "  ${RED}•${NC} FeatherPanel CLI binary"
-			echo -e "  ${RED}•${NC} feathercli command"
+			echo -e "  ${RED}•${NC} AegisOne CLI binary"
+			echo -e "  ${RED}•${NC} aegisonecli command"
 			echo ""
 			draw_hr
 			confirm_uninstall=""
@@ -8172,7 +8752,7 @@ if [ -f /etc/os-release ]; then
 		done
 	elif [ "$COMPONENT_TYPE" = "6" ]; then
 		while [[ ! "$INST_TYPE" =~ ^[1-3]$ ]]; do
-			show_feathertail_menu
+			show_aegisonetail_menu
 			echo ""
 			prompt "${BOLD}${CYAN}Select operation${NC} ${BLUE}(1/2/3)${NC}: " INST_TYPE
 			if [[ ! "$INST_TYPE" =~ ^[1-3]$ ]]; then
@@ -8190,8 +8770,8 @@ if [ -f /etc/os-release ]; then
 			echo -e "${RED}${BOLD}⚠️  WARNING: Uninstall Operation${NC}"
 			draw_hr
 			echo -e "${YELLOW}This will permanently delete:${NC}"
-			echo -e "  ${RED}•${NC} FeatherTail systemd service"
-			echo -e "  ${RED}•${NC} FeatherTail binary / APT package"
+			echo -e "  ${RED}•${NC} AegisOneTail systemd service"
+			echo -e "  ${RED}•${NC} AegisOneTail binary / APT package"
 			echo -e "  ${RED}•${NC} Configuration and data (optional)"
 			echo ""
 			draw_hr
@@ -8204,7 +8784,7 @@ if [ -f /etc/os-release ]; then
 		fi
 	elif [ "$COMPONENT_TYPE" = "7" ]; then
 		while [[ ! "$INST_TYPE" =~ ^[1-3]$ ]]; do
-			show_featherquilld_menu
+			show_aegisonequilld_menu
 			echo ""
 			prompt "${BOLD}${CYAN}Select operation${NC} ${BLUE}(1/2/3)${NC}: " INST_TYPE
 			if [[ ! "$INST_TYPE" =~ ^[1-3]$ ]]; then
@@ -8222,8 +8802,8 @@ if [ -f /etc/os-release ]; then
 			echo -e "${RED}${BOLD}⚠️  WARNING: Uninstall Operation${NC}"
 			draw_hr
 			echo -e "${YELLOW}This will permanently delete:${NC}"
-			echo -e "  ${RED}•${NC} FeatherQuilld systemd service"
-			echo -e "  ${RED}•${NC} FeatherQuilld binary"
+			echo -e "  ${RED}•${NC} AegisOneQuilld systemd service"
+			echo -e "  ${RED}•${NC} AegisOneQuilld binary"
 			echo -e "  ${RED}•${NC} Configuration and data (optional)"
 			echo ""
 			draw_hr
@@ -8242,16 +8822,16 @@ if [ -f /etc/os-release ]; then
 	fi
 
 	# Environment overrides for dev mode
-	if [ -n "${FP_DEV:-}" ] && [ "${FP_DEV}" = "true" ]; then
+	if [ -n "${AEGISONE_DEV:-}" ] && [ "${AEGISONE_DEV}" = "true" ]; then
 		USE_DEV=true
 	fi
-	if [ -n "${FP_DEV_BRANCH:-}" ]; then
+	if [ -n "${AEGISONE_DEV_BRANCH:-}" ]; then
 		USE_DEV=true
-		DEV_BRANCH="${FP_DEV_BRANCH}"
+		DEV_BRANCH="${AEGISONE_DEV_BRANCH}"
 	fi
-	if [ -n "${FP_DEV_SHA:-}" ]; then
+	if [ -n "${AEGISONE_DEV_SHA:-}" ]; then
 		USE_DEV=true
-		DEV_SHA="${FP_DEV_SHA}"
+		DEV_SHA="${AEGISONE_DEV_SHA}"
 	fi
 
 	reinstall="n"
@@ -8287,31 +8867,31 @@ if [ -f /etc/os-release ]; then
 				exit 1
 			fi
 			set_panel_install_mode "source" || true
-			install_featherpanel_command
-			log_success "FeatherPanel source installation completed successfully."
+			install_aegisone_command
+			log_success "AegisOne source installation completed successfully."
 			log_info "Installation log saved at: $LOG_FILE"
 			support_hint
 			exit 0
 		fi
 		set_panel_install_mode "$PANEL_INSTALL_MODE" || true
 
-		# Check if FeatherPanel is already installed (unless skip flag is set)
+		# Check if AegisOne is already installed (unless skip flag is set)
 		if [ "$SKIP_INSTALL_CHECK" = false ]; then
 			INSTALLED=false
 
 			# Check for .installed file
-			if [ -f /var/www/featherpanel/.installed ]; then
+			if [ -f /var/www/aegisone/.installed ]; then
 				INSTALLED=true
 			fi
 
 			# Check for docker-compose.yml
-			if [ -f /var/www/featherpanel/docker-compose.yml ]; then
+			if [ -f /var/www/aegisone/docker-compose.yml ]; then
 				INSTALLED=true
 			fi
 
 			# Check if containers are running
 			if command -v docker >/dev/null 2>&1; then
-				if docker ps --format '{{.Names}}' 2>/dev/null | grep -q "featherpanel_backend\|featherpanel_frontend\|featherpanel_mysql\|featherpanel_redis"; then
+				if docker ps --format '{{.Names}}' 2>/dev/null | grep -q "aegisone_backend\|aegisone_frontend\|aegisone_mysql\|aegisone_redis"; then
 					INSTALLED=true
 				fi
 			fi
@@ -8320,16 +8900,16 @@ if [ -f /etc/os-release ]; then
 				if [ -t 1 ]; then clear; fi
 				print_banner
 				draw_hr
-				echo -e "${YELLOW}${BOLD}⚠️  FeatherPanel Already Installed${NC}"
+				echo -e "${YELLOW}${BOLD}⚠️  AegisOne Already Installed${NC}"
 				draw_hr
 				echo ""
-				echo -e "${BLUE}FeatherPanel appears to be already installed on this system.${NC}"
+				echo -e "${BLUE}AegisOne appears to be already installed on this system.${NC}"
 				echo ""
 				echo -e "${BLUE}Detected installation indicators:${NC}"
-				[ -f /var/www/featherpanel/.installed ] && echo -e "  ${GREEN}✓${NC} Installation marker file exists"
-				[ -f /var/www/featherpanel/docker-compose.yml ] && echo -e "  ${GREEN}✓${NC} docker-compose.yml found"
-				if command -v docker >/dev/null 2>&1 && docker ps --format '{{.Names}}' 2>/dev/null | grep -q "featherpanel"; then
-					echo -e "  ${GREEN}✓${NC} FeatherPanel containers are running"
+				[ -f /var/www/aegisone/.installed ] && echo -e "  ${GREEN}✓${NC} Installation marker file exists"
+				[ -f /var/www/aegisone/docker-compose.yml ] && echo -e "  ${GREEN}✓${NC} docker-compose.yml found"
+				if command -v docker >/dev/null 2>&1 && docker ps --format '{{.Names}}' 2>/dev/null | grep -q "aegisone"; then
+					echo -e "  ${GREEN}✓${NC} AegisOne containers are running"
 				fi
 				echo ""
 				echo -e "${YELLOW}What would you like to do?${NC}"
@@ -8350,11 +8930,11 @@ if [ -f /etc/os-release ]; then
 				case $reinstall_choice in
 				1)
 					echo ""
-					echo -e "${GREEN}To update FeatherPanel, please run the installer again and select:${NC}"
+					echo -e "${GREEN}To update AegisOne, please run the installer again and select:${NC}"
 					echo -e "  ${CYAN}•${NC} Component: ${BOLD}Panel${NC} (option 1)"
 					echo -e "  ${CYAN}•${NC} Operation: ${BOLD}Update Panel${NC} (option 2)"
 					echo ""
-					echo -e "${BLUE}Or use: ${BOLD}FP_COMPONENT=panel FP_ACTION=update $0${NC}"
+					echo -e "${BLUE}Or use: ${BOLD}AEGISONE_COMPONENT=panel AEGISONE_ACTION=update $0${NC}"
 					echo ""
 					exit 0
 					;;
@@ -8369,13 +8949,13 @@ if [ -f /etc/os-release ]; then
 					fi
 					log_info "Proceeding with reinstallation..."
 					# Stop and remove existing containers before reinstalling
-					if [ -f /var/www/featherpanel/docker-compose.yml ] && command -v docker >/dev/null 2>&1; then
-						log_info "Stopping existing FeatherPanel containers..."
-						cd /var/www/featherpanel || true
+					if [ -f /var/www/aegisone/docker-compose.yml ] && command -v docker >/dev/null 2>&1; then
+						log_info "Stopping existing AegisOne containers..."
+						cd /var/www/aegisone || true
 						docker compose down -v >/dev/null 2>&1 || true
 					fi
 					# Remove .installed marker to allow fresh installation
-					rm -f /var/www/featherpanel/.installed
+					rm -f /var/www/aegisone/.installed
 					# Continue with installation (will overwrite)
 					;;
 				3)
@@ -8389,7 +8969,7 @@ if [ -f /etc/os-release ]; then
 		fi
 
 		# Release type selection (only if not already set via CLI/env)
-		if [ "$USE_DEV" != "true" ] && [ -z "${FP_DEV:-}" ]; then
+		if [ "$USE_DEV" != "true" ] && [ -z "${AEGISONE_DEV:-}" ]; then
 			RELEASE_TYPE=""
 			while [[ ! "$RELEASE_TYPE" =~ ^[1-3]$ ]]; do
 				show_release_type_menu
@@ -8440,8 +9020,8 @@ if [ -f /etc/os-release ]; then
 		# Unified access method selection
 		ACCESS_METHOD=""
 		# Env override for access method
-		if [ -n "${FP_ACCESS_METHOD:-}" ]; then
-			ACCESS_METHOD="$FP_ACCESS_METHOD"
+		if [ -n "${AEGISONE_ACCESS_METHOD:-}" ]; then
+			ACCESS_METHOD="$AEGISONE_ACCESS_METHOD"
 		fi
 
 		while [[ ! "$ACCESS_METHOD" =~ ^[1-4]$ ]]; do
@@ -8460,7 +9040,7 @@ if [ -f /etc/os-release ]; then
 			REVERSE_PROXY_TYPE="none"
 
 			# Env override
-			if [ -n "${FP_CF_MODE:-}" ]; then CF_TUNNEL_MODE="$FP_CF_MODE"; fi
+			if [ -n "${AEGISONE_CF_MODE:-}" ]; then CF_TUNNEL_MODE="$AEGISONE_CF_MODE"; fi
 			while [[ ! "$CF_TUNNEL_MODE" =~ ^[12]$ ]]; do
 				show_cf_mode_menu
 				prompt "${BOLD}Enter mode${NC} ${BLUE}(1/2)${NC}: " CF_TUNNEL_MODE
@@ -8493,9 +9073,9 @@ if [ -f /etc/os-release ]; then
 
 				echo ""
 				log_info "Entering Full Automatic setup for Cloudflare Tunnel."
-				[ -n "${FP_EMAIL:-}" ] && CF_EMAIL="$FP_EMAIL"
-				[ -n "${FP_API_KEY:-}" ] && CF_API_KEY="$FP_API_KEY"
-				[ -n "${FP_HOSTNAME:-}" ] && CF_HOSTNAME="$FP_HOSTNAME"
+				[ -n "${AEGISONE_EMAIL:-}" ] && CF_EMAIL="$AEGISONE_EMAIL"
+				[ -n "${AEGISONE_API_KEY:-}" ] && CF_API_KEY="$AEGISONE_API_KEY"
+				[ -n "${AEGISONE_HOSTNAME:-}" ] && CF_HOSTNAME="$AEGISONE_HOSTNAME"
 				while [ -z "$CF_EMAIL" ]; do
 					prompt "${BOLD}Cloudflare Email${NC}: " CF_EMAIL
 				done
@@ -8507,7 +9087,7 @@ if [ -f /etc/os-release ]; then
 				done
 			else
 				echo -e "${YELLOW}Semi-Automatic mode selected.${NC}"
-				[ -n "${FP_TUNNEL_TOKEN:-}" ] && CF_TUNNEL_TOKEN="$FP_TUNNEL_TOKEN"
+				[ -n "${AEGISONE_TUNNEL_TOKEN:-}" ] && CF_TUNNEL_TOKEN="$AEGISONE_TUNNEL_TOKEN"
 				while [ -z "$CF_TUNNEL_TOKEN" ]; do
 					prompt_secret "${BOLD}Cloudflare Tunnel Token${NC}: " CF_TUNNEL_TOKEN
 				done
@@ -8601,16 +9181,16 @@ if [ -f /etc/os-release ]; then
 				draw_hr
 				echo ""
 				echo -e "${YELLOW}${BOLD}IMPORTANT NOTICE:${NC}"
-				echo -e "${BLUE}FeatherPanel provides native images for ${BOLD}amd64${NC} and ${BOLD}arm64 (aarch64)${NC} only.${NC}"
+				echo -e "${BLUE}AegisOne provides native images for ${BOLD}amd64${NC} and ${BOLD}arm64 (aarch64)${NC} only.${NC}"
 				echo -e "${BLUE}Your system architecture (${BOLD}$ARCH${NC}) is not natively supported.${NC}"
 				echo ""
-				echo -e "${BLUE}To allow FeatherPanel to run on your ARM system, the installer will:${NC}"
+				echo -e "${BLUE}To allow AegisOne to run on your ARM system, the installer will:${NC}"
 				echo -e "  ${CYAN}•${NC} Install QEMU virtualization and emulation packages"
 				echo -e "  ${CYAN}•${NC} Configure Docker to use emulation for amd64 containers"
-				echo -e "  ${CYAN}•${NC} Run FeatherPanel containers through emulation"
+				echo -e "  ${CYAN}•${NC} Run AegisOne containers through emulation"
 				echo ""
 				echo -e "${YELLOW}${BOLD}Performance Notice:${NC}"
-				echo -e "${YELLOW}Running FeatherPanel through emulation will result in:${NC}"
+				echo -e "${YELLOW}Running AegisOne through emulation will result in:${NC}"
 				echo -e "  ${YELLOW}•${NC} Slower container startup times"
 				echo -e "  ${YELLOW}•${NC} Higher CPU and memory usage"
 				echo -e "  ${YELLOW}•${NC} Reduced overall performance compared to native systems"
@@ -8626,9 +9206,9 @@ if [ -f /etc/os-release ]; then
 			setup_qemu_emulation
 		fi
 
-		mkdir -p /var/www/featherpanel
+		mkdir -p /var/www/aegisone
 		mkdir -p "$BACKUP_DIR"
-		cd /var/www/featherpanel || exit 1
+		cd /var/www/aegisone || exit 1
 
 		# Only create Cloudflare .env if Cloudflare Tunnel is selected
 		if [[ "$CF_TUNNEL_SETUP" =~ ^[yY]$ ]]; then
@@ -8637,15 +9217,21 @@ if [ -f /etc/os-release ]; then
 		ensure_docker_updater_env
 		setup_host_docker_updater
 
-		if [ ! -f /var/www/featherpanel/docker-compose.yml ]; then
+		if [ ! -f /var/www/aegisone/docker-compose.yml ]; then
+			# GitHub/local checkout: fetch the whole panel tree into /var/www/aegisone
+			# first (compose, backend, frontend assets). Skipped when a compose
+			# file already exists (update/repair flows keep their own copy).
+			stage_panel_tree_from_github "/var/www/aegisone" || exit 1
+		fi
+		if [ ! -f /var/www/aegisone/docker-compose.yml ]; then
 			COMPOSE_URL=$(get_compose_file_url)
-			if ! run_with_spinner "Downloading docker-compose.yml for FeatherPanel" "docker-compose.yml downloaded." \
-				curl -fsSL -o /var/www/featherpanel/docker-compose.yml "$COMPOSE_URL"; then
+			if ! run_with_spinner "Downloading docker-compose.yml for AegisOne" "docker-compose.yml downloaded." \
+				fetch_compose_file_from_github /var/www/aegisone/docker-compose.yml; then
 				exit 1
 			fi
 		fi
 
-		apply_panel_port_to_compose "/var/www/featherpanel/docker-compose.yml"
+		apply_panel_port_to_compose "/var/www/aegisone/docker-compose.yml"
 
 		# Modify docker-compose.yml for dev images if dev mode is enabled
 		# (Only show confirmation if not already confirmed via GUI)
@@ -8662,7 +9248,7 @@ if [ -f /etc/os-release ]; then
 				echo -e "${YELLOW}${BOLD}⚠️  Development Release Mode${NC}"
 				draw_hr
 				echo ""
-				echo -e "${YELLOW}You are installing a ${BOLD}development release${NC} of FeatherPanel.${NC}"
+				echo -e "${YELLOW}You are installing a ${BOLD}development release${NC} of AegisOne.${NC}"
 				echo ""
 				echo -e "${BLUE}Dev Release Information:${NC}"
 				if [ -n "$DEV_BRANCH" ]; then
@@ -8686,7 +9272,7 @@ if [ -f /etc/os-release ]; then
 				fi
 			fi
 
-			modify_compose_for_dev "/var/www/featherpanel/docker-compose.yml" "$DEV_TAG" "$DEV_TAG"
+			modify_compose_for_dev "/var/www/aegisone/docker-compose.yml" "$DEV_TAG" "$DEV_TAG"
 		fi
 
 		print_banner
@@ -8703,11 +9289,11 @@ if [ -f /etc/os-release ]; then
 			fi
 		fi
 
-		# Stop all existing FeatherPanel containers (including old v1 containers) before starting
-		stop_all_featherpanel_containers
+		# Stop all existing AegisOne containers (including old v1 containers) before starting
+		stop_all_aegisone_containers
 
-		if ! run_with_spinner "Starting FeatherPanel stack" "FeatherPanel stack started." docker compose up -d; then
-			log_error "Failed to start FeatherPanel stack"
+		if ! run_with_spinner "Starting AegisOne stack" "AegisOne stack started." docker compose up -d; then
+			log_error "Failed to start AegisOne stack"
 			echo ""
 			draw_hr
 			echo -e "${RED}${BOLD}Container Start Failure${NC}"
@@ -8743,8 +9329,8 @@ if [ -f /etc/os-release ]; then
 			echo ""
 			draw_hr
 			echo -e "${BLUE}For more details, check:${NC}"
-			echo -e "  ${CYAN}•${NC} Docker logs: ${BOLD}docker compose -f /var/www/featherpanel/docker-compose.yml logs${NC}"
-			echo -e "  ${CYAN}•${NC} Container status: ${BOLD}docker compose -f /var/www/featherpanel/docker-compose.yml ps${NC}"
+			echo -e "  ${CYAN}•${NC} Docker logs: ${BOLD}docker compose -f /var/www/aegisone/docker-compose.yml logs${NC}"
+			echo -e "  ${CYAN}•${NC} Container status: ${BOLD}docker compose -f /var/www/aegisone/docker-compose.yml ps${NC}"
 			echo -e "  ${CYAN}•${NC} Installation log: ${BOLD}$LOG_FILE${NC}"
 			draw_hr
 
@@ -8811,7 +9397,7 @@ if [ -f /etc/os-release ]; then
 			fi
 
 			log_info "Using domain: $panel_domain"
-			log_info "This will be the main domain for your FeatherPanel (not a subdirectory like /panel)."
+			log_info "This will be the main domain for your AegisOne (not a subdirectory like /panel)."
 
 			# Ask if user wants to set up SSL certificate
 			setup_ssl_during_install="${PANEL_SSL_CHOICE:-}"
@@ -8932,17 +9518,17 @@ if [ -f /etc/os-release ]; then
 			fi
 
 			# Ensure Panel is running
-			if ! docker compose -f /var/www/featherpanel/docker-compose.yml ps | grep -q "Up"; then
-				log_info "Ensuring FeatherPanel containers are running..."
+			if ! docker compose -f /var/www/aegisone/docker-compose.yml ps | grep -q "Up"; then
+				log_info "Ensuring AegisOne containers are running..."
 
 				# Check architecture - ARM64 is natively supported
 				ARCH=$(uname -m)
 				if [[ "$ARCH" == "aarch64" ]] || [[ "$ARCH" == "arm64" ]]; then
 					log_info "ARM64 architecture detected: $ARCH - native images available"
 					# Try to start with native images
-					if ! run_with_spinner "Starting FeatherPanel stack" "FeatherPanel stack started." \
-						bash -c "cd /var/www/featherpanel && docker compose up -d"; then
-						log_warn "Failed to start FeatherPanel. Reverse proxy configured but Panel is not running."
+					if ! run_with_spinner "Starting AegisOne stack" "AegisOne stack started." \
+						bash -c "cd /var/www/aegisone && docker compose up -d"; then
+						log_warn "Failed to start AegisOne. Reverse proxy configured but Panel is not running."
 					fi
 				elif [[ "$ARCH" == "armv7l" ]] || [[ "$ARCH" == "armv6l" ]]; then
 					if [ "$FORCE_ARM" = true ]; then
@@ -8951,15 +9537,15 @@ if [ -f /etc/os-release ]; then
 						log_info "Unsupported ARM architecture detected: $ARCH - QEMU emulation will be used"
 					fi
 					# Try to start anyway (QEMU should be configured)
-					if ! run_with_spinner "Starting FeatherPanel stack" "FeatherPanel stack started." \
-						bash -c "cd /var/www/featherpanel && docker compose up -d"; then
-						log_warn "Failed to start FeatherPanel. Reverse proxy configured but Panel is not running."
+					if ! run_with_spinner "Starting AegisOne stack" "AegisOne stack started." \
+						bash -c "cd /var/www/aegisone && docker compose up -d"; then
+						log_warn "Failed to start AegisOne. Reverse proxy configured but Panel is not running."
 						log_info "Ensure QEMU emulation is properly configured."
 					fi
 				else
-					if ! run_with_spinner "Starting FeatherPanel stack" "FeatherPanel stack started." \
-						bash -c "cd /var/www/featherpanel && docker compose up -d"; then
-						log_error "Failed to start FeatherPanel stack"
+					if ! run_with_spinner "Starting AegisOne stack" "AegisOne stack started." \
+						bash -c "cd /var/www/aegisone && docker compose up -d"; then
+						log_error "Failed to start AegisOne stack"
 						echo ""
 						draw_hr
 						echo -e "${RED}${BOLD}Container Start Failure${NC}"
@@ -8984,8 +9570,8 @@ if [ -f /etc/os-release ]; then
 
 						echo ""
 						draw_hr
-						log_warn "Failed to start FeatherPanel. Reverse proxy is configured but Panel is not running."
-						log_info "Check logs: docker compose -f /var/www/featherpanel/docker-compose.yml logs"
+						log_warn "Failed to start AegisOne. Reverse proxy is configured but Panel is not running."
+						log_info "Check logs: docker compose -f /var/www/aegisone/docker-compose.yml logs"
 					else
 						# Verify containers are actually running
 						sleep 2
@@ -8998,23 +9584,23 @@ if [ -f /etc/os-release ]; then
 					fi
 				fi
 			else
-				log_info "FeatherPanel containers are already running."
+				log_info "AegisOne containers are already running."
 			fi
 
 			draw_hr
 			if [ "$has_ssl" = "true" ]; then
-				log_info "Reverse proxy configured with SSL. You can access FeatherPanel at https://$panel_domain"
+				log_info "Reverse proxy configured with SSL. You can access AegisOne at https://$panel_domain"
 			else
-				log_info "Reverse proxy configured. You can access FeatherPanel at http://$panel_domain"
+				log_info "Reverse proxy configured. You can access AegisOne at http://$panel_domain"
 				log_info "To add SSL later, use the SSL Certificate options in the main menu."
 			fi
 			draw_hr
 		fi
 
-		touch /var/www/featherpanel/.installed
+		touch /var/www/aegisone/.installed
 
-		# Install global featherpanel command
-		install_featherpanel_command
+		# Install global aegisone command
+		install_aegisone_command
 
 		# Optional: guide user through Remote Database (MySQL/MariaDB) host setup
 		if command -v mysql >/dev/null 2>&1 || command -v mariadb >/dev/null 2>&1 ||
@@ -9024,11 +9610,11 @@ if [ -f /etc/os-release ]; then
 			print_centered "Remote Databases (Optional)" "$CYAN"
 			draw_hr
 			echo ""
-			echo -e "  ${BLUE}FeatherPanel can manage databases on a separate MySQL/MariaDB host for your nodes.${NC}"
+			echo -e "  ${BLUE}AegisOne can manage databases on a separate MySQL/MariaDB host for your nodes.${NC}"
 			echo -e "  ${BLUE}The Remote Databases helper can:${NC}"
 			echo -e "    ${CYAN}•${NC} Enable external access on MySQL/MariaDB (0.0.0.0)"
 			echo -e "    ${CYAN}•${NC} Open port 3306 in your firewall (if supported)"
-			echo -e "    ${CYAN}•${NC} Create a '${BOLD}featherworker${NC}' superuser for automatic database creation"
+			echo -e "    ${CYAN}•${NC} Create a '${BOLD}aegisoneworker${NC}' superuser for automatic database creation"
 			echo ""
 			setup_remote_db=""
 			prompt "${BOLD}Run Remote Databases setup now for this server?${NC} ${BLUE}(y/n)${NC}: " setup_remote_db
@@ -9050,6 +9636,15 @@ if [ -f /etc/os-release ]; then
 		echo ""
 
 		log_success "Panel installation completed successfully!"
+
+		if [ "$LOCAL_NODE" = true ]; then
+			if ! wings_is_installed; then
+				install_wings || log_warn "Wings install failed; skipping local node initialization."
+			fi
+			if wings_is_installed; then
+				initialize_local_node || log_warn "Local node initialization failed; see log at $LOG_FILE"
+			fi
+		fi
 		if [ "$USE_DEV" = true ]; then
 			log_warn "DEVELOPMENT RELEASE: This is a dev build and may be unstable."
 		fi
@@ -9132,7 +9727,7 @@ if [ -f /etc/os-release ]; then
 			prompt "Are you sure you want to uninstall the source-based installation? (y/n): " confirm
 			if [ "$confirm" = "y" ]; then
 				remove_source_data="n"
-				prompt "Delete source files at /var/www/featherpanel too? (y/n): " remove_source_data
+				prompt "Delete source files at /var/www/aegisone too? (y/n): " remove_source_data
 				if [[ "$remove_source_data" =~ ^[yY]$ ]]; then
 					export REMOVE_DATA=true
 				else
@@ -9150,8 +9745,8 @@ if [ -f /etc/os-release ]; then
 			fi
 			exit 0
 		fi
-		if ! is_featherpanel_installed; then
-			echo "FeatherPanel does not appear to be installed. Nothing to uninstall."
+		if ! is_aegisone_installed; then
+			echo "AegisOne does not appear to be installed. Nothing to uninstall."
 			exit 0
 		fi
 		prompt "Are you sure you want to uninstall the Docker-based installation? (y/n): " confirm
@@ -9172,14 +9767,14 @@ if [ -f /etc/os-release ]; then
 				exit 1
 			fi
 			set_panel_install_mode "source" || true
-			install_featherpanel_command
-			log_success "FeatherPanel source update completed successfully."
+			install_aegisone_command
+			log_success "AegisOne source update completed successfully."
 			log_info "Installation log saved at: $LOG_FILE"
 			exit 0
 		fi
 
-		if ! is_featherpanel_installed; then
-			echo "FeatherPanel does not appear to be installed. Nothing to update."
+		if ! is_aegisone_installed; then
+			echo "AegisOne does not appear to be installed. Nothing to update."
 			exit 0
 		fi
 
@@ -9188,14 +9783,14 @@ if [ -f /etc/os-release ]; then
 
 		# Check current installation type BEFORE doing anything
 		CURRENT_IS_DEV=false
-		if [ -f /var/www/featherpanel/docker-compose.yml ]; then
-			if grep -q "featherpanel-backend:dev" /var/www/featherpanel/docker-compose.yml 2>/dev/null; then
+		if [ -f /var/www/aegisone/docker-compose.yml ]; then
+			if grep -q "aegisone-backend:dev" /var/www/aegisone/docker-compose.yml 2>/dev/null; then
 				CURRENT_IS_DEV=true
 			fi
 		fi
 
 		# Release type selection for updates (only if not already set via CLI/env)
-		if [ "$USE_DEV" != "true" ] && [ -z "${FP_DEV:-}" ]; then
+		if [ "$USE_DEV" != "true" ] && [ -z "${AEGISONE_DEV:-}" ]; then
 			if [ "$CURRENT_IS_DEV" = true ]; then
 				# Currently on dev, ask if they want to stay on dev or switch to release
 				if [ -t 1 ]; then clear; fi
@@ -9222,11 +9817,11 @@ if [ -f /etc/os-release ]; then
 				if [ "$update_choice" = "1" ]; then
 					USE_DEV=true
 					# Try to detect current branch from compose file
-					if grep -q "featherpanel-backend:dev-develop" /var/www/featherpanel/docker-compose.yml 2>/dev/null; then
+					if grep -q "aegisone-backend:dev-develop" /var/www/aegisone/docker-compose.yml 2>/dev/null; then
 						DEV_BRANCH="develop"
-					elif grep -q "featherpanel-backend:dev-" /var/www/featherpanel/docker-compose.yml 2>/dev/null; then
+					elif grep -q "aegisone-backend:dev-" /var/www/aegisone/docker-compose.yml 2>/dev/null; then
 						# Extract branch from tag
-						EXTRACTED_BRANCH=$(grep "featherpanel-backend:dev-" /var/www/featherpanel/docker-compose.yml | sed -n 's/.*featherpanel-backend:dev-\([^-]*\).*/\1/p' | head -1)
+						EXTRACTED_BRANCH=$(grep "aegisone-backend:dev-" /var/www/aegisone/docker-compose.yml | sed -n 's/.*aegisone-backend:dev-\([^-]*\).*/\1/p' | head -1)
 						if [ -n "$EXTRACTED_BRANCH" ]; then
 							DEV_BRANCH="$EXTRACTED_BRANCH"
 						else
@@ -9321,17 +9916,17 @@ if [ -f /etc/os-release ]; then
 		fi
 
 		print_banner
-		log_step "Updating FeatherPanel components..."
+		log_step "Updating AegisOne components..."
 		COMPOSE_URL=$(get_compose_file_url)
-		if [ ! -f /var/www/featherpanel/docker-compose.yml ]; then
-			if ! run_with_spinner "Downloading docker-compose.yml for FeatherPanel" "docker-compose.yml downloaded." \
-				curl -fsSL -o /var/www/featherpanel/docker-compose.yml "$COMPOSE_URL"; then
+		if [ ! -f /var/www/aegisone/docker-compose.yml ]; then
+			if ! run_with_spinner "Downloading docker-compose.yml for AegisOne" "docker-compose.yml downloaded." \
+				fetch_compose_file_from_github /var/www/aegisone/docker-compose.yml; then
 				upload_logs_on_fail
 				exit 1
 			fi
 		else
 			if ! run_with_spinner "Refreshing docker-compose.yml from upstream" "docker-compose.yml refreshed." \
-				curl -fsSL -o /var/www/featherpanel/docker-compose.yml "$COMPOSE_URL"; then
+				fetch_compose_file_from_github /var/www/aegisone/docker-compose.yml; then
 				log_warn "Could not refresh compose file; keeping existing copy."
 			fi
 		fi
@@ -9340,26 +9935,26 @@ if [ -f /etc/os-release ]; then
 		if [ "$USE_DEV" = true ]; then
 			DEV_TAG=$(get_dev_image_tag)
 			log_info "Using dev release mode with tag: $DEV_TAG"
-			modify_compose_for_dev "/var/www/featherpanel/docker-compose.yml" "$DEV_TAG" "$DEV_TAG"
-		elif [ -f /var/www/featherpanel/docker-compose.yml ] && grep -q "featherpanel-backend:dev" /var/www/featherpanel/docker-compose.yml 2>/dev/null; then
+			modify_compose_for_dev "/var/www/aegisone/docker-compose.yml" "$DEV_TAG" "$DEV_TAG"
+		elif [ -f /var/www/aegisone/docker-compose.yml ] && grep -q "aegisone-backend:dev" /var/www/aegisone/docker-compose.yml 2>/dev/null; then
 			# Switching from dev to release - restore to latest
 			log_info "Switching to release images (latest)"
-			modify_compose_for_dev "/var/www/featherpanel/docker-compose.yml" "latest" "latest"
+			modify_compose_for_dev "/var/www/aegisone/docker-compose.yml" "latest" "latest"
 		fi
 
-		apply_panel_port_to_compose "/var/www/featherpanel/docker-compose.yml"
+		apply_panel_port_to_compose "/var/www/aegisone/docker-compose.yml"
 		ensure_docker_updater_env
 		setup_host_docker_updater
 
 		# Ask user if they want to create a backup before updating
 		ask_backup_before_update
 
-		# Stop all existing FeatherPanel containers first (including old v1 containers)
-		if ! run_with_spinner "Stopping all FeatherPanel containers" "All containers stopped." stop_all_featherpanel_containers; then
+		# Stop all existing AegisOne containers first (including old v1 containers)
+		if ! run_with_spinner "Stopping all AegisOne containers" "All containers stopped." stop_all_aegisone_containers; then
 			log_warn "Some containers may not have stopped cleanly, continuing..."
 		fi
 
-		if ! run_with_spinner "Pulling FeatherPanel Docker images" "Docker images updated." bash -c "cd /var/www/featherpanel && docker compose pull"; then
+		if ! run_with_spinner "Pulling AegisOne Docker images" "Docker images updated." bash -c "cd /var/www/aegisone && docker compose pull"; then
 			upload_logs_on_fail
 			exit 1
 		fi
@@ -9374,13 +9969,13 @@ if [ -f /etc/os-release ]; then
 				log_warn "Unsupported ARM architecture detected: $ARCH (--force-arm flag set)"
 			else
 				log_info "Unsupported ARM architecture detected: $ARCH - using QEMU emulation"
-				log_warn "Note: FeatherPanel runs through emulation on unsupported ARM. Consider using AMD64/x86_64 or ARM64 for better performance."
+				log_warn "Note: AegisOne runs through emulation on unsupported ARM. Consider using AMD64/x86_64 or ARM64 for better performance."
 			fi
 			setup_qemu_emulation
 		fi
 
-		if ! run_with_spinner "Starting FeatherPanel stack" "FeatherPanel stack started." bash -c "cd /var/www/featherpanel && docker compose up -d"; then
-			log_error "Failed to start FeatherPanel stack"
+		if ! run_with_spinner "Starting AegisOne stack" "AegisOne stack started." bash -c "cd /var/www/aegisone && docker compose up -d"; then
+			log_error "Failed to start AegisOne stack"
 			echo ""
 			draw_hr
 			echo -e "${RED}${BOLD}Container Start Failure${NC}"
@@ -9414,8 +10009,8 @@ if [ -f /etc/os-release ]; then
 			echo ""
 			draw_hr
 			echo -e "${BLUE}For more details, check:${NC}"
-			echo -e "  ${CYAN}•${NC} Docker logs: ${BOLD}docker compose -f /var/www/featherpanel/docker-compose.yml logs${NC}"
-			echo -e "  ${CYAN}•${NC} Container status: ${BOLD}docker compose -f /var/www/featherpanel/docker-compose.yml ps${NC}"
+			echo -e "  ${CYAN}•${NC} Docker logs: ${BOLD}docker compose -f /var/www/aegisone/docker-compose.yml logs${NC}"
+			echo -e "  ${CYAN}•${NC} Container status: ${BOLD}docker compose -f /var/www/aegisone/docker-compose.yml ps${NC}"
 			echo -e "  ${CYAN}•${NC} Installation log: ${BOLD}$LOG_FILE${NC}"
 			draw_hr
 			upload_logs_on_fail
@@ -9441,16 +10036,16 @@ if [ -f /etc/os-release ]; then
 			exit 1
 		fi
 
-		# Always ensure global featherpanel command is installed/updated
-		install_featherpanel_command
+		# Always ensure global aegisone command is installed/updated
+		install_aegisone_command
 
 		# Patch host nginx if present (Next.js Link headers exceed default upstream buffers)
 		ensure_nginx_proxy_buffers
 
 		# Ensure install marker exists after successful updates.
 		# This prevents feature gates from failing when the marker was accidentally removed.
-		touch /var/www/featherpanel/.installed
-		log_success "FeatherPanel updated successfully."
+		touch /var/www/aegisone/.installed
+		log_success "AegisOne updated successfully."
 		exit 0
 	elif [ "$COMPONENT_TYPE" = "1" ] && [ "$INST_TYPE" = "4" ]; then
 		# Panel Backup Manager
@@ -9458,8 +10053,8 @@ if [ -f /etc/os-release ]; then
 			exit 1
 		fi
 
-		if ! is_featherpanel_installed; then
-			log_error "FeatherPanel is not installed. Nothing to backup."
+		if ! is_aegisone_installed; then
+			log_error "AegisOne is not installed. Nothing to backup."
 			exit 1
 		fi
 
@@ -9562,7 +10157,7 @@ if [ -f /etc/os-release ]; then
 		# Wings Install
 		if wings_is_installed; then
 			reinstall=""
-			prompt "FeatherWings appears to be already installed. Do you want to reinstall? (y/n): " reinstall
+			prompt "AegisOneWings appears to be already installed. Do you want to reinstall? (y/n): " reinstall
 			if [[ ! "$reinstall" =~ ^[yY]$ ]]; then
 				echo "Exiting installation."
 				exit 0
@@ -9578,18 +10173,20 @@ if [ -f /etc/os-release ]; then
 		fi
 		log_success "Wings installation finished. See log at $LOG_FILE"
 
-		if [ "${FP_WINGS_SKIP_CONFIGURE:-}" = "true" ]; then
-			log_info "FeatherWings binary is ready. Run ${BOLD}featherwings configure${NC} on this server to finish setup."
+		if [ "$LOCAL_NODE" = true ]; then
+			initialize_local_node || exit 1
+		elif [ "${AEGISONE_WINGS_SKIP_CONFIGURE:-}" = "true" ]; then
+			log_info "AegisOneWings binary is ready. Run ${BOLD}aegisonewings configure${NC} on this server to finish setup."
 		else
-			run_featherwings_configure_wizard "${FP_PANEL_URL:-}"
+			run_aegisonewings_configure_wizard "${AEGISONE_PANEL_URL:-}"
 		fi
 	elif [ "$COMPONENT_TYPE" = "2" ] && [ "$INST_TYPE" = "2" ]; then
 		# Wings Uninstall
 		if ! wings_is_installed; then
-			echo "FeatherWings does not appear to be installed. Nothing to uninstall."
+			echo "AegisOneWings does not appear to be installed. Nothing to uninstall."
 			exit 0
 		fi
-		prompt "Are you sure you want to uninstall FeatherWings? (y/n): " confirm
+		prompt "Are you sure you want to uninstall AegisOneWings? (y/n): " confirm
 		if [ "$confirm" = "y" ]; then
 			uninstall_wings
 		else
@@ -9599,7 +10196,7 @@ if [ -f /etc/os-release ]; then
 	elif [ "$COMPONENT_TYPE" = "2" ] && [ "$INST_TYPE" = "3" ]; then
 		# Wings Update
 		if ! wings_is_installed; then
-			echo "FeatherWings does not appear to be installed. Nothing to update."
+			echo "AegisOneWings does not appear to be installed. Nothing to update."
 			exit 0
 		fi
 		print_banner
@@ -9610,6 +10207,17 @@ if [ -f /etc/os-release ]; then
 			exit 1
 		fi
 		exit 0
+	elif [ "$COMPONENT_TYPE" = "2" ] && [ "$INST_TYPE" = "5" ]; then
+		# Local Node Initializer (location -> node -> configure -> online)
+		if ! wings_is_installed; then
+			install_wings || { log_error "Wings installation failed. See log at $LOG_FILE"; exit 1; }
+		fi
+		if initialize_local_node; then
+			log_success "Local node initialized. See log at $LOG_FILE"
+		else
+			log_error "Local node initialization failed. See log at $LOG_FILE"
+			exit 1
+		fi
 	elif [ "$COMPONENT_TYPE" = "2" ] && [ "$INST_TYPE" = "4" ]; then
 		# Wings Backup Manager
 		WINGS_BACKUP_ACTION=""
@@ -9674,8 +10282,8 @@ if [ -f /etc/os-release ]; then
 		esac
 	elif [ "$COMPONENT_TYPE" = "3" ] && [ "$INST_TYPE" = "1" ]; then
 		# CLI Install
-		if [ -f /usr/local/bin/feathercli ]; then
-			log_warn "FeatherPanel CLI appears to be already installed."
+		if [ -f /usr/local/bin/aegisonecli ]; then
+			log_warn "AegisOne CLI appears to be already installed."
 			reinstall_cli=""
 			prompt "${BOLD}Do you want to reinstall?${NC} ${BLUE}(y/n)${NC}: " reinstall_cli
 			if [[ ! "$reinstall_cli" =~ ^[yY]$ ]]; then
@@ -9685,7 +10293,7 @@ if [ -f /etc/os-release ]; then
 		fi
 
 		install_packages curl jq
-		if install_feathercli; then
+		if install_aegisonecli; then
 			log_success "CLI installation finished. See log at $LOG_FILE"
 		else
 			log_error "CLI installation failed. See log at $LOG_FILE"
@@ -9693,20 +10301,20 @@ if [ -f /etc/os-release ]; then
 		fi
 	elif [ "$COMPONENT_TYPE" = "3" ] && [ "$INST_TYPE" = "2" ]; then
 		# CLI Uninstall
-		if [ ! -f /usr/local/bin/feathercli ]; then
-			echo "FeatherPanel CLI does not appear to be installed. Nothing to uninstall."
+		if [ ! -f /usr/local/bin/aegisonecli ]; then
+			echo "AegisOne CLI does not appear to be installed. Nothing to uninstall."
 			exit 0
 		fi
-		uninstall_feathercli
+		uninstall_aegisonecli
 		log_success "CLI uninstallation finished. See log at $LOG_FILE"
 	elif [ "$COMPONENT_TYPE" = "3" ] && [ "$INST_TYPE" = "3" ]; then
 		# CLI Update
-		if [ ! -f /usr/local/bin/feathercli ]; then
-			echo "FeatherPanel CLI does not appear to be installed. Nothing to update."
+		if [ ! -f /usr/local/bin/aegisonecli ]; then
+			echo "AegisOne CLI does not appear to be installed. Nothing to update."
 			exit 0
 		fi
 		print_banner
-		if update_feathercli; then
+		if update_aegisonecli; then
 			log_success "CLI updated successfully. See log at $LOG_FILE"
 		else
 			log_error "CLI update failed. See log at $LOG_FILE"
@@ -9753,80 +10361,80 @@ if [ -f /etc/os-release ]; then
 			exit 1
 		fi
 	elif [ "$COMPONENT_TYPE" = "6" ] && [ "$INST_TYPE" = "1" ]; then
-		if feathertail_is_installed; then
+		if aegisonetail_is_installed; then
 			reinstall=""
-			prompt "FeatherTail appears to be already installed. Reinstall? (y/n): " reinstall
+			prompt "AegisOneTail appears to be already installed. Reinstall? (y/n): " reinstall
 			if [[ ! "$reinstall" =~ ^[yY]$ ]]; then
 				echo "Exiting installation."
 				exit 0
 			fi
 		fi
-		if install_feathertail; then
-			log_success "FeatherTail install finished. See log at $LOG_FILE"
+		if install_aegisonetail; then
+			log_success "AegisOneTail install finished. See log at $LOG_FILE"
 		else
-			log_error "FeatherTail install failed. See log at $LOG_FILE"
+			log_error "AegisOneTail install failed. See log at $LOG_FILE"
 			exit 1
 		fi
 	elif [ "$COMPONENT_TYPE" = "6" ] && [ "$INST_TYPE" = "2" ]; then
-		if ! feathertail_is_installed; then
-			echo "FeatherTail does not appear to be installed. Nothing to uninstall."
+		if ! aegisonetail_is_installed; then
+			echo "AegisOneTail does not appear to be installed. Nothing to uninstall."
 			exit 0
 		fi
-		if uninstall_feathertail; then
-			log_success "FeatherTail uninstall finished. See log at $LOG_FILE"
+		if uninstall_aegisonetail; then
+			log_success "AegisOneTail uninstall finished. See log at $LOG_FILE"
 		else
-			log_error "FeatherTail uninstall failed. See log at $LOG_FILE"
+			log_error "AegisOneTail uninstall failed. See log at $LOG_FILE"
 			exit 1
 		fi
 	elif [ "$COMPONENT_TYPE" = "6" ] && [ "$INST_TYPE" = "3" ]; then
-		if ! feathertail_is_installed; then
-			echo "FeatherTail does not appear to be installed. Nothing to update."
+		if ! aegisonetail_is_installed; then
+			echo "AegisOneTail does not appear to be installed. Nothing to update."
 			exit 0
 		fi
-		if update_feathertail; then
-			log_success "FeatherTail update finished. See log at $LOG_FILE"
+		if update_aegisonetail; then
+			log_success "AegisOneTail update finished. See log at $LOG_FILE"
 		else
-			log_error "FeatherTail update failed. See log at $LOG_FILE"
+			log_error "AegisOneTail update failed. See log at $LOG_FILE"
 			exit 1
 		fi
 	elif [ "$COMPONENT_TYPE" = "7" ] && [ "$INST_TYPE" = "1" ]; then
-		if featherquilld_is_installed; then
+		if aegisonequilld_is_installed; then
 			reinstall=""
-			prompt "FeatherQuilld appears to be already installed. Reinstall? (y/n): " reinstall
+			prompt "AegisOneQuilld appears to be already installed. Reinstall? (y/n): " reinstall
 			if [[ ! "$reinstall" =~ ^[yY]$ ]]; then
 				echo "Exiting installation."
 				exit 0
 			fi
 		fi
-		if install_featherquilld; then
-			log_success "FeatherQuilld install finished. See log at $LOG_FILE"
-			if [ "${FP_QUILLD_SKIP_CONFIGURE:-}" != "true" ]; then
-				run_featherquilld_configure_wizard
+		if install_aegisonequilld; then
+			log_success "AegisOneQuilld install finished. See log at $LOG_FILE"
+			if [ "${AEGISONE_QUILLD_SKIP_CONFIGURE:-}" != "true" ]; then
+				run_aegisonequilld_configure_wizard
 			fi
 		else
-			log_error "FeatherQuilld install failed. See log at $LOG_FILE"
+			log_error "AegisOneQuilld install failed. See log at $LOG_FILE"
 			exit 1
 		fi
 	elif [ "$COMPONENT_TYPE" = "7" ] && [ "$INST_TYPE" = "2" ]; then
-		if ! featherquilld_is_installed; then
-			echo "FeatherQuilld does not appear to be installed. Nothing to uninstall."
+		if ! aegisonequilld_is_installed; then
+			echo "AegisOneQuilld does not appear to be installed. Nothing to uninstall."
 			exit 0
 		fi
-		if uninstall_featherquilld; then
-			log_success "FeatherQuilld uninstall finished. See log at $LOG_FILE"
+		if uninstall_aegisonequilld; then
+			log_success "AegisOneQuilld uninstall finished. See log at $LOG_FILE"
 		else
-			log_error "FeatherQuilld uninstall failed. See log at $LOG_FILE"
+			log_error "AegisOneQuilld uninstall failed. See log at $LOG_FILE"
 			exit 1
 		fi
 	elif [ "$COMPONENT_TYPE" = "7" ] && [ "$INST_TYPE" = "3" ]; then
-		if ! featherquilld_is_installed; then
-			echo "FeatherQuilld does not appear to be installed. Nothing to update."
+		if ! aegisonequilld_is_installed; then
+			echo "AegisOneQuilld does not appear to be installed. Nothing to update."
 			exit 0
 		fi
-		if update_featherquilld; then
-			log_success "FeatherQuilld update finished. See log at $LOG_FILE"
+		if update_aegisonequilld; then
+			log_success "AegisOneQuilld update finished. See log at $LOG_FILE"
 		else
-			log_error "FeatherQuilld update failed. See log at $LOG_FILE"
+			log_error "AegisOneQuilld update failed. See log at $LOG_FILE"
 			exit 1
 		fi
 	else

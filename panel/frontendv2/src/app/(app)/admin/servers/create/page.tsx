@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,9 +21,9 @@ import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { StepIndicator } from '@/components/ui/step-indicator';
 import { toast } from 'sonner';
@@ -71,7 +71,7 @@ import { OwnerPickerSheet } from '@/components/admin/OwnerPickerSheet';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 import { Sensitive } from '@/components/common/Sensitive';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { CheckboxField } from '@/components/ui/checkbox';
 import {
     type BackupPrefill,
@@ -1112,7 +1112,7 @@ export default function CreateServerPage() {
             <WidgetRenderer widgets={getWidgets('admin-servers-create', 'after-header')} />
 
             {(fromBackup || fromBackupLoading) && (
-                <div className='fp-surface mt-6 rounded-lg border p-4'>
+                <div className='aegisone-surface mt-6 rounded-lg border p-4'>
                     {fromBackupLoading || !fromBackup ? (
                         <div className='text-muted-foreground flex items-center gap-2 text-sm'>
                             <Loader2 className='h-4 w-4 animate-spin' />
@@ -1120,7 +1120,7 @@ export default function CreateServerPage() {
                         </div>
                     ) : (
                         <div className='flex gap-3'>
-                            <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
+                            <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
                                 <ArchiveRestore className='h-4 w-4' aria-hidden />
                             </div>
                             <div className='min-w-0 flex-1 space-y-2'>
@@ -1173,10 +1173,10 @@ export default function CreateServerPage() {
             )}
 
             {infraGate.status === 'blocked' && (
-                <div className='fp-surface mt-6 rounded-lg border'>
+                <div className='aegisone-surface mt-6 rounded-lg border'>
                     <div className='flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6'>
                         <div className='flex min-w-0 flex-1 gap-3'>
-                            <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
+                            <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
                                 <AlertTriangle className='h-4 w-4' aria-hidden />
                             </div>
                             <div className='min-w-0 space-y-1'>
@@ -1230,7 +1230,7 @@ export default function CreateServerPage() {
                 </div>
             )}
 
-            <div className='fp-surface mt-6 mb-6 rounded-lg border px-4 py-3.5'>
+            <div className='aegisone-surface mt-6 mb-6 rounded-lg border px-4 py-3.5'>
                 <StepIndicator steps={wizardSteps} currentStep={currentStep} onStepClick={setCurrentStep} />
             </div>
 
@@ -1303,7 +1303,7 @@ export default function CreateServerPage() {
                 {currentStep === 6 && <Step6Review {...stepProps} />}
             </div>
 
-            <div className='fp-surface mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4 sm:p-6'>
+            <div className='aegisone-surface mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4 sm:p-6'>
                 <Button variant='outline' onClick={handlePrevious} disabled={currentStep === 1} className='gap-2'>
                     <ChevronLeft className='h-4 w-4' />
                     {t('admin.servers.form.wizard.previous')}
@@ -1337,7 +1337,7 @@ export default function CreateServerPage() {
                         onClick={handleSubmit}
                         disabled={submitting || navDisabled}
                         className='gap-2'
-                        data-fp-save-shortcut
+                        data-aegisone-save-shortcut
                     >
                         {submitting ? (
                             <>

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -25,8 +25,8 @@ import {
     DialogFooter,
     DialogDescription,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { toast } from 'sonner';
 import { useFileManagerApi } from '@/contexts/FileManagerApiContext';
 import { ShieldCheck, Info } from 'lucide-react';
@@ -74,7 +74,7 @@ export function PermissionsDialog({ open, onOpenChange, uuid, root, files, onSuc
             <DialogContent className='sm:max-w-md'>
                 <DialogHeader>
                     <div className='flex items-center gap-3'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg border'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg border'>
                             <ShieldCheck className='h-4 w-4' />
                         </div>
                         <div>
@@ -87,7 +87,7 @@ export function PermissionsDialog({ open, onOpenChange, uuid, root, files, onSuc
                 </DialogHeader>
 
                 <div className='flex flex-col gap-4 py-4'>
-                    <div className='fp-surface-inset flex items-start gap-3 rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset flex items-start gap-3 rounded-lg border p-4'>
                         <Info className='mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400' />
                         <p className='text-muted-foreground text-xs leading-relaxed'>
                             {t('files.dialogs.permissions.info')}
@@ -115,7 +115,7 @@ export function PermissionsDialog({ open, onOpenChange, uuid, root, files, onSuc
                         onClick={handleUpdate}
                         disabled={loading || !mode}
                         className='px-6'
-                        data-fp-save-shortcut
+                        data-aegisone-save-shortcut
                     >
                         {t('files.dialogs.permissions.update')}
                     </Button>

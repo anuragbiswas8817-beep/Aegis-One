@@ -3,7 +3,7 @@ package server
 import "testing"
 
 func TestResolveImportPath(t *testing.T) {
-	base := "/var/lib/featherpanel/volumes/0f6c1a54-1111-2222-3333-444455556666"
+	base := "/var/lib/aegisone/volumes/0f6c1a54-1111-2222-3333-444455556666"
 
 	allowed := []string{"", "/", "/world", "world/level.dat", "./plugins/./x.jar"}
 	for _, dst := range allowed {

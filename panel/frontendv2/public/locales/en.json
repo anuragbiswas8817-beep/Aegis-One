@@ -21,7 +21,7 @@
         "keptAfterDelete": "{{count}} backups kept. You can find them under Kept backups.",
         "keptAfterDelete_one": "1 backup kept. You can find it under Kept backups.",
         "nothingToKeep": "This server has no finished backups to keep.",
-        "nodeCannotKeepWarning": "The node of this server runs an older FeatherWings that can't keep backups. Backups stored on the node ({{count}}) will be deleted with the server. Backups in remote storage ({{remote}}) are kept.",
+        "nodeCannotKeepWarning": "The node of this server runs an older AegisOneWings that can't keep backups. Backups stored on the node ({{count}}) will be deleted with the server. Backups in remote storage ({{remote}}) are kept.",
         "nodeUnreachableWarning": "This server's node couldn't be reached, so its {{count}} backups on the node can't be kept right now. Try again later, or untick this option to delete the server without them.",
         "nodeUnreachableWarning_one": "This server's node couldn't be reached, so its backup on the node can't be kept right now. Try again later, or untick this option to delete the server without it.",
         "targetServer": "Server",
@@ -531,14 +531,14 @@
             "CLOUDFLARE_NOT_CONFIGURED": "Cloudflare integration isn't configured",
             "CLOUDFLARE_ZONE_ERROR": "Couldn't resolve Cloudflare zone for domain",
             "CLOUDINIT_NOT_RESTORED": "Cloud-init seed ISO wasn't restored after ISO unmount",
-            "CLOUD_CREDENTIALS_INVALID": "Invalid FeatherCloud credentials.",
+            "CLOUD_CREDENTIALS_INVALID": "Invalid AegisOneCloud credentials.",
             "CLOUD_CREDENTIALS_NOT_CONFIGURED": "Mythic Cloud isn't linked. Connect under Cloud Connections.",
-            "CLOUD_CREDENTIALS_REQUIRED": "Missing FeatherCloud authentication headers.",
-            "CLOUD_CREDENTIALS_ROTATION_FAILED": "Couldn't rotate FeatherCloud credentials",
+            "CLOUD_CREDENTIALS_REQUIRED": "Missing AegisOneCloud authentication headers.",
+            "CLOUD_CREDENTIALS_ROTATION_FAILED": "Couldn't rotate AegisOneCloud credentials",
             "CLOUD_DISABLED_IN_DEMO": "Cloud features aren't available on demo instances.",
             "CLOUD_DISCONNECT_FAILED": "Couldn't disconnect Mythic Cloud",
-            "CLOUD_FEATHERCLOUD_CREDENTIALS_FAILED": "Couldn't store FeatherCloud credentials",
-            "CLOUD_INTEGRATION_NOT_CONFIGURED": "FeatherCloud integration isn't configured on this panel.",
+            "CLOUD_AEGISONECLOUD_CREDENTIALS_FAILED": "Couldn't store AegisOneCloud credentials",
+            "CLOUD_INTEGRATION_NOT_CONFIGURED": "AegisOneCloud integration isn't configured on this panel.",
             "CLOUD_MEMBER_SYNC_FAILED": "Couldn't sync Mythic team members",
             "CLOUD_MODULE_DISABLED": "Eggs module is disabled",
             "CLOUD_PANEL_CREDENTIALS_FAILED": "Couldn't store panel credentials",
@@ -634,7 +634,7 @@
             "DISCORD_ALREADY_LINKED": "This Discord account is already linked to another user.",
             "DISCORD_OAUTH_DISABLED": "Discord login isn't enabled.",
             "DISCORD_USER_NOT_FOUND": "No linked Discord user was found.",
-            "DHCP_LXC_UNSUPPORTED": "DHCP-assigned IPs require a QEMU/KVM guest (FeatherTail resolves MAC from QEMU config)",
+            "DHCP_LXC_UNSUPPORTED": "DHCP-assigned IPs require a QEMU/KVM guest (AegisOneTail resolves MAC from QEMU config)",
             "DISK_PERMISSION_DENIED": "Only the WebSpace owner or an admin can change disk quota",
             "DISMISS_FAILED": "Couldn't dismiss notification",
             "DNS_HOST_NOT_FOUND": "DNS host not found",
@@ -644,7 +644,7 @@
             "DOCKER_DEPLOYMENT_REQUIRED": "Docker updates are available only for Docker deployments.",
             "DOCKER_UPDATER_NOT_CONFIGURED": "Docker updater isn't configured. Missing DOCKER_UPDATER_URL or DOCKER_UPDATER_TOKEN.",
             "DOCKER_UPDATER_PAYLOAD_ERROR": "Couldn't build updater request payload.",
-            "DOCKER_UPDATER_REQUEST_FAILED": "The host updater isn't reachable. Check \"systemctl status featherpanel-docker-updater\" on the server.",
+            "DOCKER_UPDATER_REQUEST_FAILED": "The host updater isn't reachable. Check \"systemctl status aegisone-docker-updater\" on the server.",
             "DOCUMENT_ROOT_LOCKED": "Document root is managed by the WebPlate and can't be changed here",
             "DOMAIN_CREATE_FAILED": "Couldn't create domain",
             "DOMAIN_DELETE_FAILED": "Couldn't delete domain",
@@ -731,8 +731,8 @@
             "FILE_CONTENT_ERROR": "File content couldn't be retrieved",
             "FILE_EXISTS": "A file with this name already exists.",
             "FILE_MISSING": "File missing on server",
-            "FEATHERTAIL_REQUIRED": "Enable FeatherTail on this VDS node before assigning DHCP IPs",
-            "FEATHERTAIL_TOKEN_RESET_FAILED": "Couldn't reset FeatherTail token",
+            "AEGISONETAIL_REQUIRED": "Enable AegisOneTail on this VDS node before assigning DHCP IPs",
+            "AEGISONETAIL_TOKEN_RESET_FAILED": "Couldn't reset AegisOneTail token",
             "FILE_NOT_FOUND": "Translation file not found",
             "FILE_READ_ERROR": "Couldn't read translation file",
             "FILE_REQUIRED": "Choose a file to upload",
@@ -974,8 +974,8 @@
             "INVALID_PURCHASE": "Invalid purchase",
             "INVALID_QUERY": "Query must be at least 2 characters",
             "INVALID_QUESTION": "Question body is required (max 2000 characters).",
-            "INVALID_QUILLD_AUTH": "Invalid FeatherQuilld authentication",
-            "INVALID_QUILLD_TOKEN": "Invalid FeatherQuilld authorization format",
+            "INVALID_QUILLD_AUTH": "Invalid AegisOneQuilld authentication",
+            "INVALID_QUILLD_TOKEN": "Invalid AegisOneQuilld authorization format",
             "INVALID_RATE_LIMIT": "Invalid {$field} value. Must be a positive integer.",
             "INVALID_RATING": "Rating must be an integer from 1 to 5.",
             "INVALID_REALM_ID": "Missing or invalid realm ID",
@@ -1088,7 +1088,7 @@
             "LDAP_ALREADY_LINKED": "This LDAP account is already linked to another user.",
             "LDAP_LINK_FAILED": "Couldn't link LDAP account.",
             "LDAP_UNLINK_FAILED": "Couldn't unlink LDAP account",
-            "LEGACY_ICON_CDN_GONE": "Legacy icon CDN (api.featherpanel.com) is offline. Use absolute Mythic CDN icon URLs.",
+            "LEGACY_ICON_CDN_GONE": "Legacy icon CDN (api.aegisone.com) is offline. Use absolute Mythic CDN icon URLs.",
             "LIBRARY_FAILED": "Couldn't load library",
             "LINK_FAILED": "Couldn't link Discord account",
             "LIST_ERROR": "Couldn't list directory",
@@ -1131,7 +1131,7 @@
             "MISSING_BACKUP_UUID": "Missing backup UUID",
             "MISSING_BUILD": "Build ID or UUID is required",
             "MISSING_CLOUD_CREDENTIALS": "Missing required parameters: cloud_api_key, cloud_api_secret.",
-            "MISSING_CLOUD_KEYS": "FeatherCloud public and private keys are required.",
+            "MISSING_CLOUD_KEYS": "AegisOneCloud public and private keys are required.",
             "MISSING_COMMAND": "Command type is required",
             "MISSING_CONFIG": "Config is required and must be a string",
             "MISSING_CONTENT": "Request body is missing",
@@ -1339,8 +1339,8 @@
             "PLUGIN_ROUTE_FAILED": "This plugin route couldn't be completed",
             "PLUGIN_UNAVAILABLE": "This plugin is unavailable",
             "PORT_RANGE_TOO_LARGE": "Port range too large. Maximum 1000 ports allowed per request",
-            "INVALID_FREE_CLAIM_METHOD": "Choose how you supported FeatherPanel: star or share.",
-            "PREMIUM_REQUIRED": "This extra is part of FeatherPanel Premium, an optional donation. You can also get it for free by starring the repo or spreading the word.",
+            "INVALID_FREE_CLAIM_METHOD": "Choose how you supported AegisOne: star or share.",
+            "PREMIUM_REQUIRED": "This extra is part of AegisOne Premium, an optional donation. You can also get it for free by starring the repo or spreading the word.",
             "PRIMARY_ALLOCATION_CLEANUP_FAILED": "Couldn't unassign previous primary allocation",
             "PRIMARY_ALLOCATION_DELETE": "Can't delete primary allocation",
             "PRIMARY_ALLOCATION_NOT_FOUND": "Server primary allocation not found",
@@ -1366,7 +1366,7 @@
             "PROXY_DISABLED": "Proxy management is disabled",
             "PROXY_LIMIT_REACHED": "You have reached the maximum number of proxies ({$maxAllowed}) for this server",
             "PROXY_NOT_FOUND": "Proxy not found",
-            "PTERODACTYL_IMPORT_DEPRECATED": "Direct HTTP import is no longer supported. Use the Pterodactyl Migration Agent (curl -sSL https://get.featherpanel.com/stable.sh | bash).",
+            "PTERODACTYL_IMPORT_DEPRECATED": "Direct HTTP import is no longer supported. Use the Pterodactyl Migration Agent (curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | bash).",
             "PUBLIC_API_KEY_NOT_ALLOWED": "The public key of this API client can't be used as a Bearer token. Use the private key.",
             "PUBLIC_KEY_EMPTY": "Public key can't be empty",
             "PUBLIC_KEY_REQUIRED": "Public key is required",
@@ -1467,7 +1467,7 @@
             "SPELL_REQUIRED": "Select a spell (game type) for your server.",
             "SPELL_RETRIEVE_FAILED": "Couldn't retrieve created spell",
             "SPELL_UPDATE_FAILED": "Couldn't update spell",
-            "SPELL_NO_UPDATE_SOURCE": "This spell has no update source. Link it to a FeatherCloud egg or set an update URL.",
+            "SPELL_NO_UPDATE_SOURCE": "This spell has no update source. Link it to a AegisOneCloud egg or set an update URL.",
             "SPELL_LOCAL_CHANGED": "This spell was changed since the preview. Review the changes again.",
             "SPELL_REVISION_STORE_FAILED": "Couldn't store the spell revision",
             "SPELL_VARIABLE_NAME_AMBIGUOUS": "Several variables of this spell share the same name. Rename or remove the duplicates first.",
@@ -1710,22 +1710,22 @@
             "INVALID_TRANSFER": "Pick at least one file and valid folders",
             "TARGET_NOT_FOUND": "Target server not found",
             "TRANSFER_CREATE_FAILED": "Couldn't queue the transfer",
-            "FEATHEROS_STATE_SAVE_FAILED": "Couldn't save the desktop state",
-            "FEATHEROS_STATE_TOO_LARGE": "Desktop state is too large",
-            "FEATHEROS_INVALID_STATE": "Invalid desktop state",
-            "FEATHEROS_INVALID_INSTANCE": "Missing or invalid instance_id",
-            "FEATHEROS_SESSION_ACTIVE": "FeatherOS is already open in another tab or device",
-            "FEATHEROS_SESSION_STOLEN": "This FeatherOS session was moved elsewhere",
-            "FEATHEROS_NOTE_LIMIT": "Too many notes",
+            "AEGISONEOS_STATE_SAVE_FAILED": "Couldn't save the desktop state",
+            "AEGISONEOS_STATE_TOO_LARGE": "Desktop state is too large",
+            "AEGISONEOS_INVALID_STATE": "Invalid desktop state",
+            "AEGISONEOS_INVALID_INSTANCE": "Missing or invalid instance_id",
+            "AEGISONEOS_SESSION_ACTIVE": "AegisOneOS is already open in another tab or device",
+            "AEGISONEOS_SESSION_STOLEN": "This AegisOneOS session was moved elsewhere",
+            "AEGISONEOS_NOTE_LIMIT": "Too many notes",
             "INVALID_NOTE_ID": "Missing or invalid note ID",
-            "FEATHEROS_NOTE_CREATE_FAILED": "Couldn't create the note",
-            "FEATHEROS_NOTE_NOT_FOUND": "Note not found",
-            "FEATHEROS_NOTE_TOO_LARGE": "Note is too large",
-            "FEATHEROS_NOTE_UPDATE_FAILED": "Couldn't update the note",
-            "FEATHEROS_NOTE_DELETE_FAILED": "Couldn't delete the note",
-            "FEATHEROS_STATE_RESET_FAILED": "Couldn't reset the desktop state",
-            "FEATHEROS_WALLPAPER_SAVE_FAILED": "Couldn't save wallpaper",
-            "FEATHEROS_TRASH_UNAVAILABLE": "Trash is unavailable. Run database migrations, then try again.",
+            "AEGISONEOS_NOTE_CREATE_FAILED": "Couldn't create the note",
+            "AEGISONEOS_NOTE_NOT_FOUND": "Note not found",
+            "AEGISONEOS_NOTE_TOO_LARGE": "Note is too large",
+            "AEGISONEOS_NOTE_UPDATE_FAILED": "Couldn't update the note",
+            "AEGISONEOS_NOTE_DELETE_FAILED": "Couldn't delete the note",
+            "AEGISONEOS_STATE_RESET_FAILED": "Couldn't reset the desktop state",
+            "AEGISONEOS_WALLPAPER_SAVE_FAILED": "Couldn't save wallpaper",
+            "AEGISONEOS_TRASH_UNAVAILABLE": "Trash is unavailable. Run database migrations, then try again.",
             "ALT_RESET_FAILED": "Couldn't reset alt detection",
             "INVALID_DISCORD_WEBHOOK": "Enter a valid Discord webhook URL",
             "NOTIFICATION_SETTINGS_SAVE_FAILED": "Couldn't save notification settings",
@@ -1773,7 +1773,7 @@
             "DESTINATION_NOT_CONNECTED": "This storage isn't connected. Reconnect it and try again.",
             "DOWNLOAD_LINK_INVALID": "This download link is invalid or has expired. Start the download again from the panel.",
             "ENCRYPTION_KEY_MISSING": "The panel has no encryption key configured. Ask an administrator.",
-            "NODE_RESUMABLE_UNSUPPORTED": "This node runs a FeatherWings version that can't upload backups to this storage. Ask an administrator to update Wings.",
+            "NODE_RESUMABLE_UNSUPPORTED": "This node runs a AegisOneWings version that can't upload backups to this storage. Ask an administrator to update Wings.",
             "OAUTH_ACCOUNT_MISMATCH": "You signed in with a different account. Reconnect with the account this storage was set up with.",
             "OAUTH_DENIED": "Access wasn't granted, so the storage wasn't connected.",
             "OAUTH_FAILED": "Connecting the storage failed. Try again.",
@@ -1973,7 +1973,7 @@
             "FILE_NAME_REQUIRED": "Enter a file name for the download.",
             "FILE_NOT_AVAILABLE": "This file isn't available to you.",
             "AUTOMATIC_MEMBER": "This server joined automatically; an administrator manages it.",
-            "FEATHERPROXY_DISABLED": "FeatherProxy isn't enabled for this node.",
+            "AEGISONEPROXY_DISABLED": "AegisOneProxy isn't enabled for this node.",
             "INVALID_ALIAS": "Alias must use lowercase letters, digits and dashes.",
             "INVALID_ENDPOINT": "Endpoint must be host:port.",
             "INVALID_KEEPALIVE": "Keepalive must be between 0 and 3600 seconds.",
@@ -1988,9 +1988,9 @@
             "PRIVATE_NETWORKS_UNSUPPORTED": "Private networks aren't available on this server's node.",
             "PROXY_PORT_TAKEN": "Another proxy already listens on this port.",
             "INVALID_BACKUP_ID": "Invalid backup ID",
-            "NOT_A_FEATHERNEST_INSTANCE": "This database isn't a dedicated instance",
-            "NOT_A_FEATHERNEST_NODE": "This database host isn't a FeatherNest node",
-            "DOCKER_UPDATER_OUTDATED": "The host updater is too old for this. Run \"feathercli install updater setup\" on the server.",
+            "NOT_A_AEGISONENEST_INSTANCE": "This database isn't a dedicated instance",
+            "NOT_A_AEGISONENEST_NODE": "This database host isn't a AegisOneNest node",
+            "DOCKER_UPDATER_OUTDATED": "The host updater is too old for this. Run \"aegisonecli install updater setup\" on the server.",
             "DOCKER_UPDATE_RUNNING": "An update is already running.",
             "DOCKER_UPDATE_INVALID_CHANNEL": "Select either the stable or dev channel.",
             "DOCKER_UPDATE_INVALID_SHA": "The commit SHA must be 7 to 40 hex characters.",
@@ -2203,7 +2203,7 @@
     "branding": {
         "running_on": "Running on {name} {version}",
         "copyright": "{company}",
-        "powered_by": "Powered by FeatherPanel"
+        "powered_by": "Powered by AegisOne"
     },
     "links": {
         "aria_label": "Panel links",
@@ -3004,7 +3004,7 @@
             "claudeStepName": "Name: Panel (or anything you like).",
             "claudeStepUrl": "Remote MCP server URL:",
             "claudeStepConnect": "Click Continue, then Connect. Claude starts OAuth with the panel.",
-            "claudeStepConsent": "Sign in to the panel and approve (creates an API key) or paste an existing fp_ key.",
+            "claudeStepConsent": "Sign in to the panel and approve (creates an API key) or paste an existing aegisone_ key.",
             "claudeStepHeader": "Optional: under Request headers, add authorization = Bearer YOUR_API_KEY (skips interactive OAuth).",
             "claudeStepAltHeader": "Alternatively use header x-api-key = YOUR_API_KEY (same panel API key, no Bearer prefix).",
             "claudeHeadersOptional": "API-key request headers still work for Cursor and clients that support static headers. Claude.ai prefers the OAuth Connect button.",
@@ -3430,9 +3430,9 @@
             "connect": "Connect {provider}",
             "connectTitle": "Connect {provider}",
             "connectDescription": {
-                "gdrive": "You will sign in with Google and allow access. The panel can only see the files it creates, in a \"FeatherPanel Backups\" folder.",
-                "dropbox": "You will sign in with Dropbox and allow access. The panel only gets its own app folder (Apps/FeatherPanel), where backups go to \"FeatherPanel Backups\".",
-                "onedrive": "You will sign in with Microsoft and allow access. The panel only gets its own app folder in your OneDrive (Apps/FeatherPanel)."
+                "gdrive": "You will sign in with Google and allow access. The panel can only see the files it creates, in a \"AegisOne Backups\" folder.",
+                "dropbox": "You will sign in with Dropbox and allow access. The panel only gets its own app folder (Apps/AegisOne), where backups go to \"AegisOne Backups\".",
+                "onedrive": "You will sign in with Microsoft and allow access. The panel only gets its own app folder in your OneDrive (Apps/AegisOne)."
             },
             "connectNote": {
                 "gdrive": "You can disconnect at any time here or in your Google account settings. Backups use your own storage quota.",
@@ -3679,7 +3679,7 @@
                 "upload_success": "Logs uploaded",
                 "upload_failed": "Couldn't upload logs",
                 "uploaded_title": "Server logs uploaded",
-                "uploaded_description": "Share this paste.mythicalsystems.org URL with support or anyone helping you debug.",
+                "uploaded_description": "Share this paste URL with support or anyone helping you debug.",
                 "url_copied": "Log URL copied to clipboard"
             },
             "terminal": {
@@ -4560,9 +4560,9 @@
             "security": "Security",
             "settings": "Settings",
             "system": "System",
-            "myfeatherpanel": "MyFeatherPanel",
+            "myaegisone": "MyAegisOne",
             "developer": "Developer",
-            "feathercloud": "FeatherCloud",
+            "aegisonecloud": "AegisOneCloud",
             "tickets": "Tickets",
             "content": "Content",
             "plugins": "Plugins"
@@ -4621,8 +4621,8 @@
             "panelMarketplace": "Panel marketplace",
             "cloudManagement": "Cloud management",
             "cloudConnections": "Cloud connections",
-            "featherpanelPremium": "FeatherPanel Premium",
-            "myFeatherPanel": "MyFeatherPanel",
+            "aegisonePremium": "AegisOne Premium",
+            "myAegisOne": "MyAegisOne",
             "reportIssue": "Report an Issue",
             "suggestFeature": "Suggest a new thing",
             "knowledgebase": "Knowledge base",
@@ -4705,7 +4705,7 @@
             "settings": "Settings",
             "extensions": "Plugins & webhooks",
             "maintenance": "Maintenance",
-            "feathercloud": "FeatherCloud",
+            "aegisonecloud": "AegisOneCloud",
             "developer": "Developer",
             "account": "Account"
         },
@@ -4728,7 +4728,7 @@
             "settings": "How the panel looks, sends mail and talks to its users.",
             "extensions": "Plugins installed on the panel and the webhooks it sends.",
             "maintenance": "Updates, storage, the database and migration tools.",
-            "feathercloud": "Your FeatherCloud connection, premium features and the marketplace.",
+            "aegisonecloud": "Your AegisOneCloud connection, premium features and the marketplace.",
             "developer": "Tools for building and testing plugins."
         },
         "descriptions": {
@@ -4779,7 +4779,7 @@
             "admin-ticket-priorities": "How urgent a ticket can be.",
             "admin-ticket-statuses": "The stages a ticket moves through.",
             "admin-security-center": "An overview of the panel's security settings.",
-            "admin-featherzerotrust": "Scan servers for malware and suspicious files.",
+            "admin-aegisonezerotrust": "Scan servers for malware and suspicious files.",
             "admin-rate-limits": "How many requests a client may send.",
             "admin-blocked-ips": "Addresses that may not reach the panel.",
             "admin-blocked-email-domains": "Email domains that may not register.",
@@ -4789,19 +4789,19 @@
             "admin-images": "Uploaded images used across the panel.",
             "admin-subdomains": "Domains servers can get subdomains on.",
             "admin-translations": "Edit and add panel languages.",
-            "admin-feathercloud-ai-agent": "The assistant that helps users in the panel.",
+            "admin-aegisonecloud-ai-agent": "The assistant that helps users in the panel.",
             "admin-plugins": "Install, update and configure plugins.",
             "admin-webhooks": "Send panel events to other services.",
             "admin-updates": "Check for and install panel updates.",
             "admin-storage-sense": "Find what uses disk space and clean it up.",
             "admin-database-management": "The panel's own database: migrations and backups.",
             "admin-pterodactyl-importer": "Move users and servers over from Pterodactyl.",
-            "admin-support": "Share diagnostics with the FeatherPanel team.",
-            "admin-myfeatherpanel-cloud": "Link this panel to your FeatherCloud account.",
-            "admin-myfeatherpanel-premium": "Premium features and license.",
-            "admin-myfeatherpanel-marketplace": "Plugins, spells and translations to install.",
-            "admin-myfeatherpanel-report-issue": "Tell the FeatherPanel team about a bug.",
-            "admin-myfeatherpanel-suggest": "Suggest a feature.",
+            "admin-support": "Share diagnostics with the AegisOne team.",
+            "admin-myaegisone-cloud": "Link this panel to your AegisOneCloud account.",
+            "admin-myaegisone-premium": "Premium features and license.",
+            "admin-myaegisone-marketplace": "Plugins, spells and translations to install.",
+            "admin-myaegisone-report-issue": "Tell the AegisOne team about a bug.",
+            "admin-myaegisone-suggest": "Suggest a feature.",
             "admin-builder-studio": "Build plugins visually.",
             "admin-dev-plugins": "Create and test plugins locally.",
             "admin-dev-console": "Run panel commands from the browser.",
@@ -4995,10 +4995,10 @@
             "plugin_update_available_one": "{count} update available",
             "nodes_need_updates": "{count} nodes need updates",
             "node_needs_updates_one": "{count} node needs updates",
-            "featherquilld": "FeatherQuilld"
+            "aegisonequilld": "AegisOneQuilld"
         },
         "panel": {
-            "title": "FeatherPanel",
+            "title": "AegisOne",
             "current": "Current version",
             "latest": "Latest version",
             "up_to_date": "Panel is up to date",
@@ -5037,11 +5037,11 @@
             "loading": "Loading nodes…",
             "column_node": "Node"
         },
-        "featherquilld": {
-            "title": "FeatherQuilld web nodes",
-            "description": "Monitor and update the FeatherQuilld daemon on your web hosting nodes.",
+        "aegisonequilld": {
+            "title": "AegisOneQuilld web nodes",
+            "description": "Monitor and update the AegisOneQuilld daemon on your web hosting nodes.",
             "up_to_date": "Up to date",
-            "failed": "Couldn't check FeatherQuilld versions",
+            "failed": "Couldn't check AegisOneQuilld versions",
             "no_nodes": "No web nodes found.",
             "filter_needs_update": "Needs update",
             "filter_all": "All web nodes",
@@ -5076,7 +5076,7 @@
         },
         "integrity": {
             "title": "System integrity & infrastructure health",
-            "description": "FeatherPanel checks Wings nodes and marketplace plugins for newer versions so you can keep them current.",
+            "description": "AegisOne checks Wings nodes and marketplace plugins for newer versions so you can keep them current.",
             "note": "Updates are non-destructive and preserve all your configurations.",
             "view_docs": "View documentation"
         },
@@ -5093,8 +5093,8 @@
         "column_version": "Version",
         "column_status": "Status",
         "hero": {
-            "available_title": "FeatherPanel {version} is available",
-            "latest_title": "FeatherPanel is up to date",
+            "available_title": "AegisOne {version} is available",
+            "latest_title": "AegisOne is up to date",
             "channel": "Channel",
             "php": "PHP",
             "running": "running {version}",
@@ -5124,13 +5124,13 @@
             "backup_title": "Always keep a backup",
             "backup_body": "Updates run migrations on your database. A recent backup lets you roll back if something goes wrong.",
             "plugins_title": "Plugins come from the store",
-            "plugins_body": "Plugin updates are matched against the FeatherCloud store. Plugins installed by hand show as not in the store.",
+            "plugins_body": "Plugin updates are matched against the AegisOneCloud store. Plugins installed by hand show as not in the store.",
             "wings_title": "Wings updates per node",
             "wings_body": "Nodes that can't self update are marked Manual update. Update those on the node itself."
         },
         "updater": {
             "options": "Update options",
-            "dialog_title": "Update FeatherPanel",
+            "dialog_title": "Update AegisOne",
             "dialog_description": "Pick the release channel. The server backs up, pulls the new images and restarts the panel; if the new version doesn't start, it goes back to the previous one.",
             "switch_and_update": "Switch and update",
             "channel": "Release channel",
@@ -5145,12 +5145,12 @@
             "commit_hint": "Pin an exact build by commit SHA. Leave empty for the newest build of the branch.",
             "dev_warning": "Development builds can contain unfinished features and database changes that can't be undone. Back up first.",
             "backup": "Back up first",
-            "backup_hint": "Saves the database and files to /var/www/featherpanel/backups before updating.",
+            "backup_hint": "Saves the database and files to /var/www/aegisone/backups before updating.",
             "running_now": "Running now: {channel} ({image})",
-            "legacy_notice": "This server uses the old host updater: it can only update to the latest build of the current channel and shows no progress. Run \"feathercli install updater setup\" on the server for channel switching and live progress.",
+            "legacy_notice": "This server uses the old host updater: it can only update to the latest build of the current channel and shows no progress. Run \"aegisonecli install updater setup\" on the server for channel switching and live progress.",
             "rollback_pinned": "The last update failed and was rolled back. The panel runs the previous version until an update succeeds.",
             "status_failed": "Couldn't read the updater status.",
-            "job_running": "Updating FeatherPanel…",
+            "job_running": "Updating AegisOne…",
             "job_succeeded": "Update finished",
             "job_failed": "Update failed",
             "job_interrupted": "Update was interrupted",
@@ -5158,7 +5158,7 @@
             "target": "Target: {target}",
             "reconnecting": "The panel is restarting. Reconnecting…",
             "reload": "Reload panel",
-            "failed_hint": "If the new version didn't start, the previous one was started again. The log below and /var/www/featherpanel/install.log on the server show what went wrong."
+            "failed_hint": "If the new version didn't start, the previous one was started again. The log below and /var/www/aegisone/install.log on the server show what went wrong."
         }
     },
     "sidebar": {
@@ -5236,7 +5236,7 @@
         "copyEmail": "Copy email",
         "showEmail": "Show email",
         "hideEmail": "Hide email",
-        "poweredBy": "powered by featherpanel",
+        "poweredBy": "powered by aegisone",
         "localStorageMenu": "Browser storage",
         "localStorageDefaultAppName": "Hosting panel",
         "localStorageTitle": "{appName} browser storage",
@@ -5375,7 +5375,7 @@
             "footer": "Developer mode only · actions here are local to your browser unless noted",
             "loading": "Checking developer mode…",
             "disabledTitle": "Developer mode is off",
-            "disabledHint": "Enable app_developer_mode in panel settings, then type ##icanhasfeatherpanel in global search.",
+            "disabledHint": "Enable app_developer_mode in panel settings, then type ##icanhasaegisone in global search.",
             "launcherTitle": "Open the debug console",
             "launcherHint": "Full-panel developer menu with real benchmarks, log tailing, network probes, and storage tools.",
             "launcherFilter": "Jump to section matching “{filter}”",
@@ -5394,7 +5394,7 @@
             "benchmarkEmpty": "No results yet. Run the suite to measure this device and panel latency.",
             "benchmarkFailed": "Benchmark suite failed",
             "hardReload": "Hard reload page",
-            "openDocs": "Open icanhasfeatherpanel docs",
+            "openDocs": "Open icanhasaegisone docs",
             "openDevPlugins": "Open dev plugins",
             "openLogViewer": "Open admin log viewer",
             "backToSearch": "Back to global search",
@@ -5940,7 +5940,7 @@
         "tabFiles": "Server backups",
         "tabDatabases": "Database dumps",
         "fileBackupHint": "Creates a Wings file backup. Limit: {limit}.",
-        "databaseBackupHint": "Writes SQL dumps to /.featherpanel-database-backups on the server. They appear under Database dumps, not as Wings backup slots.",
+        "databaseBackupHint": "Writes SQL dumps to /.aegisone-database-backups on the server. They appear under Database dumps, not as Wings backup slots.",
         "fileBackupTypeHelp": "Full server file archive managed by Wings. Counts toward your backup limit.",
         "databaseBackupTypeHelp": "MySQL/MariaDB SQL dumps saved on the server filesystem. Unlimited by the Wings backup quota.",
         "fullBackupTypeHelp": "Dumps databases, optional panel metadata, then a Wings file archive of everything.",
@@ -5979,7 +5979,7 @@
         "destinationPlaceholder": "Select a destination",
         "ignoreFiles": "Ignored files",
         "ignoreFilesPlaceholder": "e.g. *.log or logs/* press Enter or + to add",
-        "ignoreFilesHelp": "Add gitignore-style patterns (e.g. \"*.log\", \"logs/*\"). Leave empty to use .featherpanelignore in the server root (also accepts .pteroignore / .pelicanignore).",
+        "ignoreFilesHelp": "Add gitignore-style patterns (e.g. \"*.log\", \"logs/*\"). Leave empty to use .aegisoneignore in the server root (also accepts .pteroignore / .pelicanignore).",
         "ignoreFilesList": "Ignored files list",
         "create": "Create backup",
         "restore": "Restore",
@@ -6498,7 +6498,7 @@
         "selectBackupType": "Select backup type…",
         "backupIgnoredFilesLabel": "Ignored files",
         "backupIgnoredFilesPlaceholder": "*.log, cache/*, temp/*",
-        "backupIgnoredFilesHelp": "Gitignore-style patterns to exclude (comma-separated). Leave empty to use .featherpanelignore in the server root.",
+        "backupIgnoredFilesHelp": "Gitignore-style patterns to exclude (comma-separated). Leave empty to use .aegisoneignore in the server root.",
         "databaseScope": "Databases to include",
         "databaseScopeHelp": "Back up every MySQL/MariaDB database on this server, or only the ones you select.",
         "databaseScopeAll": "All databases",
@@ -6510,7 +6510,7 @@
         "noDatabasesAvailable": "No MySQL/MariaDB databases found on this server.",
         "fullMetadataSection": "Databases & metadata",
         "includeMetadata": "Include panel metadata",
-        "includeMetadataHelp": "Writes schedules, allocations, firewall, proxies, hooks, subusers (with avatars), env, and more into /.featherpanel-backup/ as JSON, Markdown, text, and dark-mode Tailwind HTML.",
+        "includeMetadataHelp": "Writes schedules, allocations, firewall, proxies, hooks, subusers (with avatars), env, and more into /.aegisone-backup/ as JSON, Markdown, text, and dark-mode Tailwind HTML.",
         "includeEncrypted": "Include encrypted secrets",
         "includeEncryptedHelp": "Decrypts custom env vars and includes database passwords and proxy TLS keys in the metadata pack. Treat the backup as highly sensitive.",
         "includeActivities": "Include activity log",
@@ -8974,7 +8974,7 @@
                 "resumable": "Cloud destination"
             },
             "keepOnDelete": "Keep backups",
-            "keepOnDeleteHint": "Finished backups stay available under Server backups, so you can create a new server from them later. Local and PBS backups are only kept when the node runs a FeatherWings version that supports it.",
+            "keepOnDeleteHint": "Finished backups stay available under Server backups, so you can create a new server from them later. Local and PBS backups are only kept when the node runs a AegisOneWings version that supports it.",
             "keptAfterDelete": "{{count}} backups kept",
             "keptAfterDelete_one": "1 backup kept",
             "loadingBackup": "Loading backup…",
@@ -9110,7 +9110,7 @@
             "title": "Recommended partners",
             "description": "Affiliate hosting partners for game and VDS infrastructure.",
             "banner_title": "Sponsors & affiliates",
-            "banner_description": "These partners help us keep FeatherPanel free and actively maintained.",
+            "banner_description": "These partners help us keep AegisOne free and actively maintained.",
             "hide_this": "Hide this",
             "hide_confirm": "Hide this section permanently on this browser?",
             "hide_cancel_title": "Okay :(((",
@@ -9135,8 +9135,8 @@
             "port_speeds": "Port speeds",
             "ddos_protection": "DDoS Protection",
             "features": "Features",
-            "support_title": "Support FeatherPanel",
-            "support_description": "Affiliate purchases and sponsorships help us keep FeatherPanel free. You can support us with partner purchases, addons at my.mythicalsystems.org, or direct donations.",
+            "support_title": "Support AegisOne",
+            "support_description": "Affiliate purchases and sponsorships help us keep AegisOne free. You can support us with partner purchases, addons at my.mythicalsystems.org, or direct donations.",
             "support_cloud": "Buy addons",
             "support_github": "GitHub Sponsors",
             "support_paypal": "PayPal",
@@ -9278,8 +9278,8 @@
                     "title": "Admin notifications",
                     "description": "Legacy rows in the global notifications table (dashboard banners)."
                 },
-                "featherzerotrust_logs": {
-                    "title": "FeatherZeroTrust logs",
+                "aegisonezerotrust_logs": {
+                    "title": "AegisOneZeroTrust logs",
                     "description": "Scan batches and per-server results (child rows cascade)."
                 },
                 "sso_expired_tokens": {
@@ -9394,7 +9394,7 @@
                 "groupAttribute": "Group attribute",
                 "groupAttributePlaceholder": "memberOf",
                 "requiredGroup": "Required group",
-                "requiredGroupPlaceholder": "cn=featherpanel-users,ou=groups,dc=example,dc=com",
+                "requiredGroupPlaceholder": "cn=aegisone-users,ou=groups,dc=example,dc=com",
                 "requiredGroupHelp": "Only users in this group can log in. Leave empty to allow all users.",
                 "provisioningOptions": "Provisioning options",
                 "autoProvisionLabel": "Auto-provision users",
@@ -9605,8 +9605,8 @@
                 "flag_none": "None",
                 "type": "Location type",
                 "type_description": "Each location serves one infrastructure type only. The type is permanent and can't be changed after creation.",
-                "webhosting_alpha_title": "FeatherPanel WebHosting is still in ALPHA",
-                "webhosting_alpha_description": "Bugs, outages, or data loss may occur. To the extent permitted by applicable law, FeatherPanel and its developers aren't liable for damages, losses, or issues arising from use of this alpha feature. Report problems so we can fix them.",
+                "webhosting_alpha_title": "AegisOne WebHosting is still in ALPHA",
+                "webhosting_alpha_description": "Bugs, outages, or data loss may occur. To the extent permitted by applicable law, AegisOne and its developers aren't liable for damages, losses, or issues arising from use of this alpha feature. Report problems so we can fix them.",
                 "webhosting_alpha_consent": "I understand the alpha risks and agree to the notice above.",
                 "webhosting_alpha_required": "Agree to the WebHosting alpha notice before creating this location.",
                 "type_immutable_notice": "Location type is permanent and was set when this location was created.",
@@ -9618,7 +9618,7 @@
             "type": {
                 "game": {
                     "label": "Game hosting",
-                    "description": "Managed by FeatherWings (Wings)",
+                    "description": "Managed by AegisOneWings (Wings)",
                     "badge": "Game"
                 },
                 "vps": {
@@ -9629,7 +9629,7 @@
                 },
                 "web": {
                     "label": "Web hosting",
-                    "description": "Managed by FeatherQuilld (WebHosting)",
+                    "description": "Managed by AegisOneQuilld (WebHosting)",
                     "badge": "Web",
                     "coming_soon": "Coming soon"
                 }
@@ -9676,7 +9676,7 @@
                 "ip_pool": "IP pool",
                 "templates": "Templates",
                 "dhcp": "DHCP agent",
-                "feathertail": "FeatherTail",
+                "aegisonetail": "AegisOneTail",
                 "firewall": "Firewall",
                 "info": "Info",
                 "plans": "Plans"
@@ -9710,7 +9710,7 @@
                 "field_description": "Description (optional)",
                 "field_lxc_root_password": "Default LXC root password",
                 "field_lxc_root_password_placeholder": "e.g. P@ssw0rd (shown to users after deploy)",
-                "field_lxc_root_password_help": "Informational only. FeatherPanel doesn't change the root password on the container; this value is just displayed to users as the default root password for LXC instances created from this template.",
+                "field_lxc_root_password_help": "Informational only. AegisOne doesn't change the root password on the container; this value is just displayed to users as the default root password for LXC instances created from this template.",
                 "security_recommendation": "Security recommendation",
                 "lxc_security_warning": "LXC isn't recommended for public hosting due to security risks.",
                 "create_success": "Template added.",
@@ -9718,7 +9718,7 @@
                 "delete_success": "Template deleted.",
                 "delete_failed": "Couldn't delete template.",
                 "delete_confirm_title": "Delete template?",
-                "delete_confirm_desc": "This only removes the template from FeatherPanel. The VM on Proxmox isn't affected."
+                "delete_confirm_desc": "This only removes the template from AegisOne. The VM on Proxmox isn't affected."
             },
             "info": {
                 "version_title": "Proxmox VE version",
@@ -9747,7 +9747,7 @@
             },
             "form": {
                 "create_title": "Create VDS node",
-                "create_description": "Connect a new Proxmox hypervisor to FeatherPanel using a PVE API token.",
+                "create_description": "Connect a new Proxmox hypervisor to AegisOne using a PVE API token.",
                 "create_short": "Create VDS node",
                 "edit_title": "Edit VDS node",
                 "edit_description": "Update Proxmox connection details, location and network settings.",
@@ -9854,7 +9854,7 @@
                 "success_one": "Connected. 1 node returned in {ms} ms.",
                 "failed": "Connection failed.",
                 "token_setup_reminder_title": "Token setup reminder",
-                "token_setup_reminder_description": "Use a Proxmox API token created for the intended account, and verify the permissions match the actions FeatherPanel will perform on this node.",
+                "token_setup_reminder_description": "Use a Proxmox API token created for the intended account, and verify the permissions match the actions AegisOne will perform on this node.",
                 "vnc_upstream_title": "VNC console upstream",
                 "vnc_upstream_description": "Where async-runner opens the Proxmox VNC WebSocket when “Proxy VNC via panel” is enabled. Leave empty to reuse the API hostname above.",
                 "vnc_upstream_hint_title": "Needed behind Cloudflare / Access",
@@ -9890,40 +9890,40 @@
                 },
                 "footer_description": "DHCP Agent is still in development. When it ships, you will manage VM networking through DHCP from this page."
             },
-            "feathertail": {
-                "setup_title": "FeatherTail setup",
-                "setup_help": "Install FeatherTail on the Proxmox host with the panel-issued token. The agent serves noVNC helpers and (optionally) DHCP - panel VNC still uses the Connection tab upstream settings.",
-                "exposure_title": "Keep FeatherTail off the public internet",
+            "aegisonetail": {
+                "setup_title": "AegisOneTail setup",
+                "setup_help": "Install AegisOneTail on the Proxmox host with the panel-issued token. The agent serves noVNC helpers and (optionally) DHCP - panel VNC still uses the Connection tab upstream settings.",
+                "exposure_title": "Keep AegisOneTail off the public internet",
                 "exposure_body": "Reach the agent over a private VLAN / internal bridge (RFC1918), or via a Cloudflare Tunnel / private reverse proxy that only this panel can use. Don't leave TCP 8686 open to the internet. Bearer auth helps, but network exposure still matters.",
                 "checklist_install": "Run the install command as root on the Proxmox node (APT package Depends on pve-manager).",
-                "checklist_firewall": "Allow only this panel (or your tunnel) to reach FeatherTail. Prefer a private IP on an internal VLAN, not a public hostname.",
+                "checklist_firewall": "Allow only this panel (or your tunnel) to reach AegisOneTail. Prefer a private IP on an internal VLAN, not a public hostname.",
                 "checklist_test": "Set the URL to that private address, save, then use Test connection.",
-                "checklist_dhcp": "Leave DHCP disabled in feathertail.toml until you are ready to serve leases on this node.",
-                "setup_step_1": "Step 1: install FeatherTail (writes api_token from the panel)",
+                "checklist_dhcp": "Leave DHCP disabled in aegisonetail.toml until you are ready to serve leases on this node.",
+                "setup_step_1": "Step 1: install AegisOneTail (writes api_token from the panel)",
                 "setup_step_2": "Step 2: already installed? Re-apply the token and config only",
                 "copy_install": "Copy install command",
                 "copy_setup": "Copy setup command",
                 "token_hidden_hint": "The token is hidden on screen. Copying gives you the full command with the token.",
                 "setup_unavailable": "Setup commands couldn't be loaded. Save the node and try again.",
-                "settings_title": "FeatherTail connection",
-                "enabled": "Enable FeatherTail integration",
-                "enabled_help": "When enabled, the panel treats this node as having a FeatherTail agent for health checks and DHCP lease hooks.",
-                "url": "FeatherTail URL",
+                "settings_title": "AegisOneTail connection",
+                "enabled": "Enable AegisOneTail integration",
+                "enabled_help": "When enabled, the panel treats this node as having a AegisOneTail agent for health checks and DHCP lease hooks.",
+                "url": "AegisOneTail URL",
                 "url_help": "Base URL of the agent API (not Proxmox :8006). Example: http://10.0.0.5:8686",
                 "url_privacy_hint": "Use a private / VLAN address or tunnel hostname. Avoid publishing this endpoint on the open internet.",
                 "tls_no_verify": "Skip TLS verification",
                 "tls_no_verify_help": "Only for lab HTTPS with self-signed certificates.",
                 "test_button": "Test connection",
-                "test_success": "FeatherTail is reachable.",
-                "test_failed": "Couldn't reach FeatherTail. Check URL, firewall, and that the agent is running.",
+                "test_success": "AegisOneTail is reachable.",
+                "test_failed": "Couldn't reach AegisOneTail. Check URL, firewall, and that the agent is running.",
                 "reset_token": "Reset agent token",
                 "reset_help": "After resetting, copy the install or setup command again and re-run it on the Proxmox node.",
-                "reset_success": "FeatherTail token reset. Re-run the setup command on the node.",
-                "reset_failed": "Couldn't reset FeatherTail token.",
+                "reset_success": "AegisOneTail token reset. Re-run the setup command on the node.",
+                "reset_failed": "Couldn't reset AegisOneTail token.",
                 "leases_title": "DHCP leases",
-                "leases_help": "Live leases from FeatherTail. Pool IPs marked DHCP are registered automatically on QEMU create; only those show here unless assigned manually.",
-                "leases_empty": "No leases reported by FeatherTail yet.",
-                "leases_fetch_failed": "Couldn't load FeatherTail leases.",
+                "leases_help": "Live leases from AegisOneTail. Pool IPs marked DHCP are registered automatically on QEMU create; only those show here unless assigned manually.",
+                "leases_empty": "No leases reported by AegisOneTail yet.",
+                "leases_fetch_failed": "Couldn't load AegisOneTail leases.",
                 "leases_delete_success": "Lease deleted.",
                 "leases_delete_failed": "Couldn't delete lease.",
                 "leases_col_vmid": "VMID",
@@ -10008,11 +10008,11 @@
             "help": {
                 "what": {
                     "title": "What are VDS Nodes?",
-                    "description": "VDS nodes in FeatherPanel map to your Proxmox hypervisors and allow you to provision and manage virtual machines."
+                    "description": "VDS nodes in AegisOne map to your Proxmox hypervisors and allow you to provision and manage virtual machines."
                 },
                 "utility": {
                     "title": "How are they used?",
-                    "connect": "Connect Proxmox clusters to FeatherPanel using API tokens.",
+                    "connect": "Connect Proxmox clusters to AegisOne using API tokens.",
                     "monitor": "Monitor basic connectivity to each hypervisor from the panel.",
                     "mapLocations": "Bind each VDS node to a VPS location so customers know where their VMs live."
                 },
@@ -10022,7 +10022,7 @@
                 },
                 "proxmox": {
                     "title": "Proxmox integration",
-                    "p1": "FeatherPanel talks to Proxmox using PVE API tokens over HTTPS, so your credentials never need to be entered directly on each node.",
+                    "p1": "AegisOne talks to Proxmox using PVE API tokens over HTTPS, so your credentials never need to be entered directly on each node.",
                     "p2": "Use the connection test action to quickly verify that your token, host, and SSL configuration are valid."
                 }
             },
@@ -10108,7 +10108,7 @@
                     "step1": "1. Download latest cloud images on your Proxmox node",
                     "step2": "2. Create a Debian 13 cloud-init template (example VMID 9000)",
                     "step3": "3. Create an Ubuntu 24.04 cloud-init template (example VMID 9001)",
-                    "step4": "4. Hook into FeatherPanel",
+                    "step4": "4. Hook into AegisOne",
                     "step5": "5. Avoid disk resize timeouts (recommended)",
                     "best_practice_title": "Best practice: why use VMs?"
                 },
@@ -10117,9 +10117,9 @@
                     "security_warning": "Security warning",
                     "step1": "1. Download a container template",
                     "step2": "2. Create the container",
-                    "step3": "3. Prepare for FeatherPanel (before converting to template)",
+                    "step3": "3. Prepare for AegisOne (before converting to template)",
                     "step4": "4. Convert to template",
-                    "step5": "5. Hook into FeatherPanel"
+                    "step5": "5. Hook into AegisOne"
                 }
             }
         },
@@ -10220,7 +10220,7 @@
                     "description": "Templates are pre-built VM images (e.g. Ubuntu 22.04, Debian 12) that Proxmox clones when creating a new VM. For QEMU/KVM plans, creating an instance always uses a template the panel clones that VM and applies the plan's CPU, RAM and disk. LXC can use different flows.",
                     "how_to_setup": "How to set up templates",
                     "step1": "On your Proxmox host: create a VM, install the OS, clean it (e.g. remove machine-id, cloud-init if needed), then in the Proxmox UI right‑click the VM → Convert to template.",
-                    "step2": "In FeatherPanel: go to VM Nodes (VDS Nodes), open the node that runs that Proxmox host, and open the Templates tab. Add a template: give it a name and the Template VMID (the VMID of the template VM in Proxmox). Once registered, that template appears when creating a VM instance from a plan on this node."
+                    "step2": "In AegisOne: go to VM Nodes (VDS Nodes), open the node that runs that Proxmox host, and open the Templates tab. Add a template: give it a name and the Template VMID (the VMID of the template VM in Proxmox). Once registered, that template appears when creating a VM instance from a plan on this node."
                 }
             }
         },
@@ -10276,7 +10276,7 @@
             "create_ip_and_assign": "Create IP and assign",
             "initiating_creation": "Initiating VM creation…",
             "network_multi_hint": "Add or remove IPs (Proxmox net0, net1, …). Select IP from pool for each interface.",
-            "network_multi_qemu_hint": "Add or remove IPs for this VM. FeatherPanel will keep virtual NICs and cloud-init ipconfig entries aligned automatically.",
+            "network_multi_qemu_hint": "Add or remove IPs for this VM. AegisOne will keep virtual NICs and cloud-init ipconfig entries aligned automatically.",
             "add_ip": "Add IP",
             "primary_ip": "Primary",
             "secondary_ip": "Secondary",
@@ -10316,7 +10316,7 @@
             "reinstall_lxc_help": "Enter a new root password for the reinstalled LXC container.",
             "reinstall_lxc_password": "Root password",
             "lxc_root_password_label": "Default LXC root password",
-            "lxc_root_password_help": "This is the informational root password stored on the LXC template. FeatherPanel doesn't change the password on the container; this is for you to show the default credentials to users.",
+            "lxc_root_password_help": "This is the informational root password stored on the LXC template. AegisOne doesn't change the password on the container; this is for you to show the default credentials to users.",
             "lxc_root_password_show": "Show password",
             "lxc_root_password_hide": "Hide password",
             "lxc_root_password_copied": "Root password copied to clipboard.",
@@ -10561,7 +10561,7 @@
                 "title": "Allocation firewall",
                 "description": "Let Wings open the host firewall for ports that are assigned to servers on this node. Rules are only added (ACCEPT), never blocked, and are removed when you turn this off.",
                 "enabled": "Open assigned allocations",
-                "enabled_help": "Adds ACCEPT rules in a FEATHER-ALLOC chain reached from DOCKER-USER for every allocation that belongs to a server.",
+                "enabled_help": "Adds ACCEPT rules in a AEGISONE-ALLOC chain reached from DOCKER-USER for every allocation that belongs to a server.",
                 "backend": "Firewall backend",
                 "backend_auto": "Automatic",
                 "backend_iptables": "iptables",
@@ -10625,19 +10625,19 @@
                 "proxy_yes": "Behind proxy",
                 "proxy_help": "Pick this if Wings sits behind a proxy such as Cloudflare. Wings then skips loading certificates on boot.",
                 "daemon_type": "Daemon type",
-                "daemon_type_featherwings": "FeatherWings (recommended)",
+                "daemon_type_aegisonewings": "AegisOneWings (recommended)",
                 "daemon_type_wings_rs": "Calagopus / wings-rs (performance)",
-                "daemon_type_recommended_title": "FeatherWings is recommended for FeatherPanel",
-                "daemon_type_recommended_body": "Choose FeatherWings if you want panel features such as trash, firewall, FastDL, proxy, import, share, modules, and self-update.",
+                "daemon_type_recommended_title": "AegisOneWings is recommended for AegisOne",
+                "daemon_type_recommended_body": "Choose AegisOneWings if you want panel features such as trash, firewall, FastDL, proxy, import, share, modules, and self-update.",
                 "daemon_type_performance_title": "Calagopus is for peak performance only",
-                "daemon_type_performance_body": "Calagopus (wings-rs) is generally recommended only when raw performance is the priority. It has fewer features and doesn't support the full FeatherPanel feature set.",
+                "daemon_type_performance_body": "Calagopus (wings-rs) is generally recommended only when raw performance is the priority. It has fewer features and doesn't support the full AegisOne feature set.",
                 "daemon_type_last_warning_title": "Last warning",
-                "daemon_type_last_warning_body": "If you choose Calagopus, you won't have all FeatherPanel features. You also can't change the daemon type for this node later.",
-                "daemon_type_confirm_checkbox": "I hereby confirm by clicking this checkbox that my choice of daemon isn't changeable and I won't be able to change my daemon or use all FeatherPanel features with my choice.",
+                "daemon_type_last_warning_body": "If you choose Calagopus, you won't have all AegisOne features. You also can't change the daemon type for this node later.",
+                "daemon_type_confirm_checkbox": "I hereby confirm by clicking this checkbox that my choice of daemon isn't changeable and I won't be able to change my daemon or use all AegisOne features with my choice.",
                 "daemon_type_confirm_required": "You must confirm the Calagopus daemon choice before creating this node.",
                 "daemon_type_immutable_help": "Daemon type is set when the node is created and can't be changed.",
                 "daemon_type_immutable": "Daemon type can't be changed after the node is created.",
-                "daemon_type_migration_locked": "This node already uses Calagopus (wings-rs). Migrating to FeatherWings isn't supported.",
+                "daemon_type_migration_locked": "This node already uses Calagopus (wings-rs). Migrating to AegisOneWings isn't supported.",
                 "daemon_type_migration_forbidden": "Daemon type can't be changed after the node is created.",
                 "daemon_base": "Daemon server file directory",
                 "daemon_base_help": "Enter the directory where server files should be stored. If you use OVH you should check your partition scheme. You may need to use /home/daemon-data to have enough space.",
@@ -10651,7 +10651,7 @@
                 "fastdl_port": "FastDL Port",
                 "fastdl_port_help": "Public nginx FastDL listen port (default 80). Used in sv_downloadurl not the Wings API port.",
                 "check_install_exit_code": "Fail installs on non-zero exit code",
-                "check_install_exit_code_help": "When enabled, FeatherWings marks a server install as failed if the install script exits with a non-zero code. When disabled (default), it only logs a warning.",
+                "check_install_exit_code_help": "When enabled, AegisOneWings marks a server install as failed if the install script exits with a non-zero code. When disabled (default), it only logs a warning.",
                 "cpu_shares": "Container CPU shares",
                 "cpu_shares_help": "Relative CPU weight for servers with a CPU limit when the host is saturated. Default 1024; 0 uses the Docker engine default.",
                 "sftp_subdomain": "SFTP hostname (optional)",
@@ -10691,7 +10691,7 @@
             },
             "wings": {
                 "config_title": "Wings configuration",
-                "config_help": "This configuration file should be saved as /etc/featherpanel/config.yml on your Wings daemon.",
+                "config_help": "This configuration file should be saved as /etc/aegisone/config.yml on your Wings daemon.",
                 "copy_config": "Copy config",
                 "reset_key": "Request master daemon reset key",
                 "reset_key_help": "Generating a new master daemon key will invalidate the old one. You will need to update your Wings configuration manually.",
@@ -10701,15 +10701,15 @@
                 "reset_key_propagated": "New daemon key generated and applied on the node",
                 "config_copied": "Wings configuration copied to clipboard",
                 "setup_command_title": "Quick setup",
-                "setup_command_help": "Run these commands on your game node server in order. Step 1 installs FeatherWings only. Step 2 launches the interactive setup wizard. It handles OAuth, node configuration, SSL certificates, and the systemd service.",
-                "setup_step_1": "Step 1: Install FeatherWings",
+                "setup_command_help": "Run these commands on your game node server in order. Step 1 installs AegisOneWings only. Step 2 launches the interactive setup wizard. It handles OAuth, node configuration, SSL certificates, and the systemd service.",
+                "setup_step_1": "Step 1: Install AegisOneWings",
                 "setup_step_2": "Step 2: Run setup wizard",
                 "copy_setup_command": "Copy command",
                 "setup_command_copied": "Setup command copied to clipboard",
                 "join_data_title": "Advanced: join data only",
-                "join_data_help": "If the wizard can't run interactively, use this join-data value with: featherwings configure --join-data <value> --override --install-service",
+                "join_data_help": "If the wizard can't run interactively, use this join-data value with: aegisonewings configure --join-data <value> --override --install-service",
                 "copy_join_data": "Copy join data",
-                "setup_command_then": "The setup wizard connects to your panel, verifies DNS, issues SSL certificates when needed, writes config.yml, and starts featherwings.",
+                "setup_command_then": "The setup wizard connects to your panel, verifies DNS, issues SSL certificates when needed, writes config.yml, and starts aegisonewings.",
                 "setup_command_unavailable": "Setup command couldn't be loaded."
             },
             "columns": {},
@@ -10769,7 +10769,7 @@
                 },
                 "wings": {
                     "title": "About Wings (the daemon)",
-                    "p1": "Wings is the daemon FeatherPanel uses to talk to your Docker host. It schedules and runs containers so game servers start and stop where you put them.",
+                    "p1": "Wings is the daemon AegisOne uses to talk to your Docker host. It schedules and runs containers so game servers start and stop where you put them.",
                     "p2": "Locations group regions; nodes are the machines Wings runs on. Together they give you health checks, resource limits, and a clear place to deploy each server."
                 }
             },
@@ -10908,7 +10908,7 @@
                     "success": "Report generated",
                     "upload_success": "Report uploaded",
                     "upload_url": "Upload URL",
-                    "upload_url_help": "Optional URL to upload the report to (e.g. https://pastes.mythicalsystems.org).",
+                    "upload_url_help": "Optional URL to upload the report to (the panel AEGISONE_PASTE_URL).",
                     "uploaded": "Report uploaded to {url}",
                     "system_logs_title": "System logs",
                     "system_logs_description": "Fetch recent daemon system logs from this Calagopus node.",
@@ -11610,7 +11610,7 @@
                     "show_on_status": "Show on status page",
                     "show_on_status_help": "When disabled, this server is hidden from the public status page. Panel operation and monitoring are unaffected.",
                     "auto_start": "Auto start on node reconnect",
-                    "auto_start_help": "When enabled, this server starts automatically after the game node reboots or FeatherWings reconnects. Manually stopped and suspended servers are skipped.",
+                    "auto_start_help": "When enabled, this server starts automatically after the game node reboots or AegisOneWings reconnects. Manually stopped and suspended servers are skipped.",
                     "auto_start_delay": "Extra auto start delay (seconds)",
                     "auto_start_delay_help": "Additional wait before this server starts during a staggered node recovery (0-3600). Global stagger settings still apply.",
                     "location_node": "Node & location",
@@ -12045,22 +12045,22 @@
             "cache_failed": "Couldn't clear cache.",
             "app_url_warning": {
                 "title": "APP_URL mismatch detected",
-                "message": "Your panel is currently using the default featherpanel.mythical.systems URL. This will cause security issues and breaks authentication.",
+                "message": "Your panel is currently using the default aegisone.mythical.systems URL. This will cause security issues and breaks authentication.",
                 "remind_me": "Remind me later",
                 "update_settings": "Update settings"
             },
             "update_banner": {
                 "title": "Update {version} available",
-                "message": "A newer FeatherPanel build is ready. Review release notes and update when convenient.",
+                "message": "A newer AegisOne build is ready. Review release notes and update when convenient.",
                 "action": "View updates"
             },
             "eula": {
                 "title": "End user license agreement",
-                "subtitle": "Terms and conditions for using FeatherPanel"
+                "subtitle": "Terms and conditions for using AegisOne"
             }
         },
         "welcome": {
-            "running_version": "Running FeatherPanel {version}",
+            "running_version": "Running AegisOne {version}",
             "welcome_back": "Welcome back, ",
             "subtitle": "Here's what's happening across your panel.",
             "subtitle_update": "Update {version} is available • Review release notes when ready",
@@ -12146,16 +12146,16 @@
             "unknown_user": "Unknown user"
         },
         "donation_nudge": {
-            "title": "Enjoying FeatherPanel?",
-            "body": "FeatherPanel is free, non-profit and fiscally hosted by Hack Club HCB. If it helps you, a small donation keeps it going. You don't lose anything by skipping this.",
-            "donate": "Support FeatherPanel",
+            "title": "Enjoying AegisOne?",
+            "body": "AegisOne is free, non-profit and fiscally hosted by Hack Club HCB. If it helps you, a small donation keeps it going. You don't lose anything by skipping this.",
+            "donate": "Support AegisOne",
             "free": "Can't donate? Get Premium free",
             "dismiss": "Hide for 30 days"
         },
         "cloud_hub": {
-            "title": "MyFeatherPanel",
+            "title": "MyAegisOne",
             "description": "Cloud services, marketplace, and community",
-            "premium": "FeatherPanel Premium",
+            "premium": "AegisOne Premium",
             "premium_desc": "Optional donation to support the project",
             "marketplace": "Marketplace",
             "marketplace_desc": "Browse spells, plugins, and products",
@@ -12166,7 +12166,7 @@
             "suggest": "Suggest a feature",
             "suggest_desc": "Share ideas for the roadmap",
             "cloud": "Cloud connections",
-            "cloud_desc": "Link FeatherCloud and sync services"
+            "cloud_desc": "Link AegisOneCloud and sync services"
         },
         "cron": {
             "title": "Cron status",
@@ -12267,8 +12267,8 @@
                 "removed": "Removed"
             },
             "update_instructions": {
-                "title": "Update FeatherPanel",
-                "description": "To update your FeatherPanel installation, please log in to your server via SSH and run one of the following commands:",
+                "title": "Update AegisOne",
+                "description": "To update your AegisOne installation, please log in to your server via SSH and run one of the following commands:",
                 "ssh_method": "Using SSH:",
                 "curl_method": "Using cURL:",
                 "follow_process": "Follow the update process on your server after running the command.",
@@ -12913,17 +12913,17 @@
             "map_open_node": "Open node"
         },
         "marketplace": {
-            "title": "FeatherCloud Marketplace",
-            "subtitle": "Browse and install extensions, spells, and translations to enhance your FeatherPanel experience",
+            "title": "AegisOneCloud Marketplace",
+            "subtitle": "Browse and install extensions, spells, and translations to enhance your AegisOne experience",
             "index": {
                 "plugins": {
                     "title": "Plugins",
-                    "description": "Mythic marketplace addons linked to this panel browse team products and install .fpa releases",
+                    "description": "Mythic marketplace addons linked to this panel browse team products and install .aegisone releases",
                     "available": "Available"
                 },
                 "spells": {
                     "title": "Spells",
-                    "description": "Server templates to run specific games and applications on FeatherPanel",
+                    "description": "Server templates to run specific games and applications on AegisOne",
                     "available": "Available"
                 },
                 "translations": {
@@ -12944,11 +12944,11 @@
                 },
                 "about": {
                     "title": "About the marketplace",
-                    "description": "Browse official and community plugins and spells for FeatherPanel. Install what you need from here."
+                    "description": "Browse official and community plugins and spells for AegisOne. Install what you need from here."
                 },
                 "browse": "Browse",
                 "tips": {
-                    "start_title": "Link FeatherCloud first",
+                    "start_title": "Link AegisOneCloud first",
                     "start_body": "Connect your account under Cloud Connections to browse paid products and download what you own.",
                     "spells_title": "Spells are server templates",
                     "spells_body": "Import spells to add new games and apps that users can deploy on their servers.",
@@ -12962,12 +12962,12 @@
             "plugins": {
                 "title": "Plugins",
                 "installed": "Installed",
-                "subtitle": "FeatherPanel plugins from Mythic marketplace browse, review, and install.",
+                "subtitle": "AegisOne plugins from Mythic marketplace browse, review, and install.",
                 "back": "Back to marketplace",
                 "marketplace": "Marketplace",
                 "refresh": "Refresh",
                 "loading_error": "Couldn't load Mythic store",
-                "credentials_error": "Mythic Cloud isn't linked. Connect under MyFeatherPanel → Cloud Connections.",
+                "credentials_error": "Mythic Cloud isn't linked. Connect under MyAegisOne → Cloud Connections.",
                 "not_linked": {
                     "title": "Not linked",
                     "action": "Open Cloud connections"
@@ -12988,9 +12988,9 @@
                     "free": "Free",
                     "paid": "Paid"
                 },
-                "search_placeholder": "Search FeatherPanel plugins…",
-                "catalog_count": "{shown} of {total} in FeatherPanel Plugins",
-                "catalog_suffix": "in FeatherPanel Plugins",
+                "search_placeholder": "Search AegisOne plugins…",
+                "catalog_count": "{shown} of {total} in AegisOne Plugins",
+                "catalog_suffix": "in AegisOne Plugins",
                 "updates_available_one": "{count} update available",
                 "updates_available_other": "{count} updates available",
                 "select_actionable": "Select actionable",
@@ -12999,7 +12999,7 @@
                 "loading_catalog": "Loading catalog…",
                 "empty": {
                     "title": "No plugins found",
-                    "no_products": "Mythic returned no FeatherPanel plugins for this cloud. Re-link Cloud Connections if curl shows products.",
+                    "no_products": "Mythic returned no AegisOne plugins for this cloud. Re-link Cloud Connections if curl shows products.",
                     "no_match": "No plugins match your search or price filter."
                 },
                 "labels": {
@@ -13112,7 +13112,7 @@
                 "install": "Install",
                 "installing": "Installing…",
                 "requires_cloud": "Requires Cloud account",
-                "premium_not_licensed": "Not licensed on this FeatherCloud team",
+                "premium_not_licensed": "Not licensed on this AegisOneCloud team",
                 "verified": "Verified",
                 "premium": "Premium",
                 "purchase_at_store": "Buy on store",
@@ -13167,8 +13167,8 @@
                     "install_failed": "Couldn't install selected plugins",
                     "install_failed_single": "Couldn't install {identifier}",
                     "multiple_requirements_issues": "{count} plugins have unmet requirements and can't be installed",
-                    "premium_not_owned": "This premium addon isn't in your FeatherCloud purchases. Only addons your team already owns can go in the download list.",
-                    "premium_skipped_not_owned": "Some premium plugins were skipped because your FeatherCloud team doesn't own them."
+                    "premium_not_owned": "This premium addon isn't in your AegisOneCloud purchases. Only addons your team already owns can go in the download list.",
+                    "premium_skipped_not_owned": "Some premium plugins were skipped because your AegisOneCloud team doesn't own them."
                 },
                 "ui_preview": {
                     "banner_title": "UI preview mode",
@@ -13184,17 +13184,17 @@
                 },
                 "repo": {
                     "title": "Plugin repositories",
-                    "description": "Where plugins are downloaded from. This is locked to the official FeatherPanel repository.",
-                    "official_name": "Official FeatherPanel repository",
+                    "description": "Where plugins are downloaded from. This is locked to the official AegisOne repository.",
+                    "official_name": "Official AegisOne repository",
                     "official_badge": "Official",
-                    "locked_notice": "This repository is managed by FeatherPanel. Adding more repositories will be available soon."
+                    "locked_notice": "This repository is managed by AegisOne. Adding more repositories will be available soon."
                 },
                 "count_of": "{shown} of {total} plugins",
                 "selected_count": "{count} selected",
                 "select_one": "Select for bulk install",
                 "tips": {
                     "install_title": "One click installs",
-                    "install_body": "Plugins download straight from FeatherCloud and install into the panel. No manual uploads needed.",
+                    "install_body": "Plugins download straight from AegisOneCloud and install into the panel. No manual uploads needed.",
                     "updates_title": "Keep plugins current",
                     "updates_body": "Cards marked Update have a newer release. Select several and apply them together.",
                     "trust_title": "Review before installing",
@@ -13210,7 +13210,7 @@
                 "install_success": "Installed {identifier}",
                 "pterodactyl_banner": {
                     "title": "Pterodactyl game eggs store",
-                    "description": "FeatherPanel uses the official Pterodactyl eggs repository. Browse and install game server configurations that are verified and maintained by the Pterodactyl community.",
+                    "description": "AegisOne uses the official Pterodactyl eggs repository. Browse and install game server configurations that are verified and maintained by the Pterodactyl community.",
                     "powered_by": "Powered by Pterodactyl official eggs",
                     "view_github": "Browse eggs",
                     "learn_more": "Learn more"
@@ -13235,7 +13235,7 @@
                     "verified": "Verified",
                     "pterodactyl_verified": "Pterodactyl verified",
                     "unverified_warning": "Unverified spell. Review source before installing",
-                    "external_source": "This spell is from an external source and may not be verified by FeatherPanel",
+                    "external_source": "This spell is from an external source and may not be verified by AegisOne",
                     "install": "Install",
                     "no_description": "No description available",
                     "download_egg": "Download egg JSON",
@@ -13291,17 +13291,17 @@
                     "install_title": "Install spells",
                     "install_desc": "Select a realm and install spells with one click. Verified spells are marked with a checkmark for your safety.",
                     "security_title": "Security & liability",
-                    "security_desc": "Installing third-party spells can be risky. FeatherPanel and its team aren't liable for what you install."
+                    "security_desc": "Installing third-party spells can be risky. AegisOne and its team aren't liable for what you install."
                 }
             }
         },
-        "feathercloud": {
+        "aegisonecloud": {
             "common": {
                 "not_linked_title": "Not linked",
                 "open_cloud_connections": "Open Cloud connections",
                 "checking_connection": "Checking connection",
                 "checking_link": "Checking Mythic Cloud link…",
-                "credentials_error": "Mythic Cloud isn't linked. Connect under MyFeatherPanel → Cloud Connections first.",
+                "credentials_error": "Mythic Cloud isn't linked. Connect under MyAegisOne → Cloud Connections first.",
                 "not_linked_short": "Mythic Cloud isn't linked.",
                 "member_uuid_required": "Link your Mythic account or ask your team owner to invite a matching email."
             },
@@ -13357,13 +13357,13 @@
             },
             "suggestions": {
                 "title": "Suggest a new thing",
-                "subtitle": "Ideas land on the Mythic suggestions board for featherpanel (not GitHub until accepted). We attach basic environment details automatically (no logs).",
+                "subtitle": "Ideas land on the Mythic suggestions board for aegisone (not GitHub until accepted). We attach basic environment details automatically (no logs).",
                 "title_required": "Add a short title for your idea",
                 "progress": "Collecting environment info…",
                 "success": "Suggestion sent",
                 "failed": "Couldn't submit suggestion",
                 "auto_attach_title": "What we attach automatically",
-                "auto_attach_1": "Tagged as [Feature] on featherpanel",
+                "auto_attach_1": "Tagged as [Feature] on aegisone",
                 "auto_attach_2": "Version, PHP, OS, install type, and counts",
                 "auto_attach_3": "Installed plugins and PHP extensions",
                 "form_title": "Your idea",
@@ -13378,13 +13378,13 @@
             },
             "issues": {
                 "title": "Report an Issue",
-                "subtitle": "Always filed on featherpanel. Panel logs, every node's diagnostics, and environment details are attached automatically.",
+                "subtitle": "Always filed on aegisone. Panel logs, every node's diagnostics, and environment details are attached automatically.",
                 "title_required": "Add a short title",
                 "progress": "Collecting panel logs, node diagnostics, and environment info…",
                 "success": "Issue sent with automatic diagnostics",
                 "failed": "Couldn't create issue",
                 "auto_attach_title": "What we attach automatically",
-                "auto_attach_1": "Project locked to featherpanel",
+                "auto_attach_1": "Project locked to aegisone",
                 "auto_attach_2": "Panel app / web / mail / runner logs (uploaded as pastes)",
                 "auto_attach_3": "Wings diagnostics + recent logs for every node",
                 "auto_attach_4": "Version, PHP, OS, counts, plugins, and extensions",
@@ -13401,36 +13401,36 @@
                 "send": "Send issue to Mythic"
             }
         },
-        "featherpanel_premium": {
-            "title": "FeatherPanel Premium",
-            "subtitle": "Premium is an optional monthly donation that helps keep FeatherPanel going. As a thank you, you can rename the AI assistant, customize the sidebar and hide the FeatherPanel credit and version. You don't get less of the panel without it.",
+        "aegisone_premium": {
+            "title": "AegisOne Premium",
+            "subtitle": "Premium is an optional monthly donation that helps keep AegisOne going. As a thank you, you can rename the AI assistant, customize the sidebar and hide the AegisOne credit and version. You don't get less of the panel without it.",
             "refresh": "Refresh entitlement",
-            "load_failed": "Couldn't load FeatherPanel Premium status",
+            "load_failed": "Couldn't load AegisOne Premium status",
             "save_failed": "Couldn't save Premium settings",
             "saved": "Premium settings saved",
-            "premium_required": "These extras are part of FeatherPanel Premium. Donate monthly, or get it for free by starring the repo or spreading the word.",
+            "premium_required": "These extras are part of AegisOne Premium. Donate monthly, or get it for free by starring the repo or spreading the word.",
             "open_cloud": "Open Cloud connections",
-            "get_premium": "Support FeatherPanel",
+            "get_premium": "Support AegisOne",
             "manage_on_mythic": "Manage on Mythic",
             "free_path": {
                 "title": "Can't donate? Get Premium for free",
-                "description": "Money shouldn't stand in the way. Star FeatherPanel on GitHub or spread the word (post about it, share it with a friend, mention it in your community), then claim it below. Free Premium lasts 30 days; renew it any time by starring or sharing again.",
+                "description": "Money shouldn't stand in the way. Star AegisOne on GitHub or spread the word (post about it, share it with a friend, mention it in your community), then claim it below. Free Premium lasts 30 days; renew it any time by starring or sharing again.",
                 "renew_title": "Renew your free Premium",
                 "renew_description": "Free Premium lasts 30 days. When it runs out, the extras switch back to the defaults. Renew by starring the repo or spreading the word again.",
-                "active_desc": "Free community Premium is active. Thanks for starring or sharing FeatherPanel.",
+                "active_desc": "Free community Premium is active. Thanks for starring or sharing AegisOne.",
                 "expires": "Free Premium expires on {date}.",
                 "star": "Star on GitHub",
                 "claim_star": "I starred it",
                 "claim_share": "I spread the word",
                 "renew_star": "Renew: I starred it",
                 "renew_share": "Renew: I spread the word",
-                "honor_note": "No checks, we trust you. Thanks for helping more people find FeatherPanel.",
+                "honor_note": "No checks, we trust you. Thanks for helping more people find AegisOne.",
                 "claimed": "Free Premium is active for 30 days.",
                 "claim_failed": "Couldn't claim free Premium"
             },
             "donate": {
-                "note": "FeatherPanel is a non-profit project, fiscally hosted by Hack Club HCB. Donations go straight to development and hosting.",
-                "link": "Support FeatherPanel"
+                "note": "AegisOne is a non-profit project, fiscally hosted by Hack Club HCB. Donations go straight to development and hosting.",
+                "link": "Support AegisOne"
             },
             "your_team": "your team",
             "status": {
@@ -13438,8 +13438,8 @@
                 "active": "Premium is active",
                 "inactive": "Premium isn't active, and that is completely fine",
                 "not_linked": "Link Mythic Cloud first so this panel can read your team's Premium entitlement.",
-                "active_desc": "Premium is active for {team}. Thanks for supporting FeatherPanel. Customize your AI assistant and branding below.",
-                "inactive_desc": "FeatherPanel is free and stays free, and every feature works without Premium. Premium is an optional monthly donation that helps pay for development, hosting and support. As a thank you, it lets you rename the AI assistant, customize the sidebar, and hide the powered-by footer and panel version.",
+                "active_desc": "Premium is active for {team}. Thanks for supporting AegisOne. Customize your AI assistant and branding below.",
+                "inactive_desc": "AegisOne is free and stays free, and every feature works without Premium. Premium is an optional monthly donation that helps pay for development, hosting and support. As a thank you, it lets you rename the AI assistant, customize the sidebar, and hide the powered-by footer and panel version.",
                 "higher_limits": "Premium limits are active on Mythic (paste, temp files, and Panel API).",
                 "checked_at": "Last checked",
                 "expires_at": "Cache valid until",
@@ -13447,16 +13447,16 @@
             },
             "customize": {
                 "card_title": "Premium thank-you extras",
-                "description": "These settings apply across the panel for all users. Clearing a field restores the FeatherPanel default.",
+                "description": "These settings apply across the panel for all users. Clearing a field restores the AegisOne default.",
                 "ai_name": "AI assistant name",
-                "ai_name_placeholder": "FeatherPanel AI",
+                "ai_name_placeholder": "AegisOne AI",
                 "ai_name_help": "Shown in the chat header and assistant bubbles. Leave empty for the default name.",
                 "ai_avatar": "AI assistant picture",
                 "ai_avatar_help": "Upload an image or paste a URL. Leave empty to use your panel logo.",
-                "show_powered_by": "Show \"Powered by FeatherPanel\"",
-                "show_powered_by_help": "Turn off to hide FeatherPanel branding in the sidebar and related surfaces.",
+                "show_powered_by": "Show \"Powered by AegisOne\"",
+                "show_powered_by_help": "Turn off to hide AegisOne branding in the sidebar and related surfaces.",
                 "show_version": "Show panel version",
-                "show_version_help": "Turn off to hide the FeatherPanel version badge in the sidebar.",
+                "show_version_help": "Turn off to hide the AegisOne version badge in the sidebar.",
                 "save": "Save changes"
             },
             "sidebar": {
@@ -13501,9 +13501,9 @@
                 "active_badge": "Premium active",
                 "inactive_badge": "Premium inactive",
                 "manage": "Manage premium",
-                "get": "Support FeatherPanel",
+                "get": "Support AegisOne",
                 "get_free": "Can't donate? Get it free",
-                "open_page": "FeatherPanel Premium",
+                "open_page": "AegisOne Premium",
                 "download_success": "Premium package {name} v{version} downloaded",
                 "download_failed": "Couldn't download premium package",
                 "fetch_summary_failed": "Couldn't fetch cloud summary",
@@ -13548,19 +13548,19 @@
             },
             "features": {
                 "title": "Cloud-powered features",
-                "feather_ai": {
-                    "title": "FeatherAI",
-                    "description": "Access FeatherPanel's built-in AI model for intelligent automation and analysis without requiring external API keys.",
+                "aegisone_ai": {
+                    "title": "AegisOneAI",
+                    "description": "Access AegisOne's built-in AI model for intelligent automation and analysis without requiring external API keys.",
                     "coming_soon": "Coming soon"
                 },
                 "premium_plugins": {
                     "title": "Premium plugins",
-                    "description": "Buy and install paid plugins from the FeatherCloud marketplace.",
+                    "description": "Buy and install paid plugins from the AegisOneCloud marketplace.",
                     "premium": "Premium"
                 },
                 "cloud_intelligence": {
                     "title": "Cloud intelligence database",
-                    "description": "Block known abusive IPs and hashes shared across the FeatherCloud network.",
+                    "description": "Block known abusive IPs and hashes shared across the AegisOneCloud network.",
                     "active": "Active"
                 }
             },
@@ -13577,7 +13577,7 @@
                 "title": "Security & benefits",
                 "identification": {
                     "title": "Instance identification",
-                    "description": "Your credentials uniquely identify your FeatherPanel instance to its owner."
+                    "description": "Your credentials uniquely identify your AegisOne instance to its owner."
                 },
                 "privacy": {
                     "title": "Security & privacy",
@@ -13603,12 +13603,12 @@
             },
             "rotate_dialog": {
                 "title": "Confirm key rotation",
-                "description": "New FeatherCloud keys are generated and the current ones stop working immediately.",
+                "description": "New AegisOneCloud keys are generated and the current ones stop working immediately.",
                 "important": "Important:",
                 "warning1": "New keys will be generated immediately",
-                "warning2": "You must update your FeatherCloud account with the new keys",
+                "warning2": "You must update your AegisOneCloud account with the new keys",
                 "warning3": "Old keys will no longer work after rotation",
-                "warning4": "After rotating, link with FeatherCloud again so it can issue new API keys. Premium and cloud features stay offline until that finishes",
+                "warning4": "After rotating, link with AegisOneCloud again so it can issue new API keys. Premium and cloud features stay offline until that finishes",
                 "cancel": "Cancel",
                 "confirm": "Rotate keys",
                 "rotating": "Rotating…"
@@ -13635,7 +13635,7 @@
                 "missing_params": "Missing OAuth return parameters (public_identity_key, private_key, mythic_user_id, team_uuid). Try connecting again.",
                 "whats_next": "What's next?",
                 "next_step1": "Open the marketplace to see purchased products",
-                "next_step2": "Report issues or suggest features under MyFeatherPanel",
+                "next_step2": "Report issues or suggest features under MyAegisOne",
                 "next_step3": "Browse and import Mythic eggs",
                 "error_desc": "Try connecting again from Cloud connections.",
                 "go_to_cloud": "Back to Cloud connections",
@@ -14273,30 +14273,30 @@
             }
         },
         "support": {
-            "title": "FeatherPanel Support",
-            "description": "Remote access and resources when working with FeatherPanel developers on an active support ticket.",
+            "title": "AegisOne Support",
+            "description": "Remote access and resources when working with AegisOne developers on an active support ticket.",
             "tabs": {
                 "sshx": "Remote shell (sshx)",
                 "resources": "Logs & resources"
             },
             "sshx": {
-                "title": "Share shell access with FeatherPanel devs",
-                "description": "Use sshx only when you are actively in a support ticket with FeatherPanel developers and they explicitly ask for remote shell access on this server.",
+                "title": "Share shell access with AegisOne devs",
+                "description": "Use sshx only when you are actively in a support ticket with AegisOne developers and they explicitly ask for remote shell access on this server.",
                 "warning_title": "Ticket-only. Don't use unless a dev asked right now",
                 "warning_body": "An sshx link grants full SSH-level access to your server. Treat it like handing someone your root password.",
-                "warning_only_team": "Only use this when you are talking with FeatherPanel developers right now in an open support ticket and they requested shell access.",
+                "warning_only_team": "Only use this when you are talking with AegisOne developers right now in an open support ticket and they requested shell access.",
                 "warning_trusted": "Only paste the link in that ticket. Anyone with the link can access your system.",
                 "warning_self": "You can open the link yourself in a browser first to verify it works before sharing it in the ticket.",
                 "step_install": "Step 1: Install sshx",
-                "step_install_help": "Run this on your panel server (the machine hosting FeatherPanel):",
+                "step_install_help": "Run this on your panel server (the machine hosting AegisOne):",
                 "step_run": "Step 2: Start a session",
                 "step_run_help": "After installation, run sshx in the same shell. It prints a link you can share:",
                 "copy_command": "Copy command",
                 "output_title": "Example output",
                 "output_help": "Copy only the Link URL from the terminal output, not your shell history.",
-                "output_share": "Paste that link in your open support ticket only while FeatherPanel devs are actively helping you. Close the session with Ctrl+C when they are done.",
+                "output_share": "Paste that link in your open support ticket only while AegisOne devs are actively helping you. Close the session with Ctrl+C when they are done.",
                 "learn_more_title": "About sshx",
-                "learn_more_body": "sshx is a third-party tool that creates encrypted, browser-based shell sessions. FeatherPanel doesn't operate sshx.io. You install and run it on your own server.",
+                "learn_more_body": "sshx is a third-party tool that creates encrypted, browser-based shell sessions. AegisOne doesn't operate sshx.io. You install and run it on your own server.",
                 "learn_more_link": "Visit sshx.io"
             },
             "resources": {
@@ -14307,7 +14307,7 @@
                 "discord_description": "Ask questions and get help from the community and MythicalSystems team.",
                 "open_discord": "Join Discord",
                 "docs_title": "Documentation",
-                "docs_description": "Official FeatherPanel guides, API reference, and troubleshooting docs.",
+                "docs_description": "Official AegisOne guides, API reference, and troubleshooting docs.",
                 "open_docs": "Open docs"
             }
         },
@@ -14347,7 +14347,7 @@
                 "success": "Test email sent. Check your inbox.",
                 "failed_short": "Couldn't send test email",
                 "failed": "Couldn't send test email. Check your email settings.",
-                "troubleshooting": "If emails aren't being sent, check the async_runner logs on your server: cd /var/www/featherpanel && docker compose logs async-runner -f"
+                "troubleshooting": "If emails aren't being sent, check the async_runner logs on your server: cd /var/www/aegisone && docker compose logs async-runner -f"
             },
             "mail_providers": {
                 "free_tier": "Free tier",
@@ -14384,18 +14384,18 @@
                 "button": "Update Docker deployment",
                 "in_progress_button": "System update ongoing",
                 "updating": "Updating Docker deployment…",
-                "confirm": "This will pull the latest FeatherPanel Docker images and recreate containers. Continue?",
+                "confirm": "This will pull the latest AegisOne Docker images and recreate containers. Continue?",
                 "success": "Docker update has been triggered.",
                 "failed": "Couldn't trigger Docker update.",
                 "confirm_modal": {
-                    "title": "Update FeatherPanel",
-                    "description": "This will pull the latest FeatherPanel Docker images and recreate containers. Do you want to continue?",
+                    "title": "Update AegisOne",
+                    "description": "This will pull the latest AegisOne Docker images and recreate containers. Do you want to continue?",
                     "confirm": "Update to latest",
                     "cancel": "Cancel"
                 },
                 "progress_modal": {
                     "title": "System update ongoing",
-                    "description": "Wait for FeatherPanel to update. Don't close this tab. Containers are restarting, so your browser may show a connection error; that usually means the update has started. This page will refresh periodically until the panel responds again."
+                    "description": "Wait for AegisOne to update. Don't close this tab. Containers are restarting, so your browser may show a connection error; that usually means the update has started. This page will refresh periodically until the panel responds again."
                 }
             },
             "fields": {
@@ -15053,7 +15053,7 @@
                 },
                 "server_bandwidth_enabled": {
                     "label": "Server traffic statistics",
-                    "description": "Collect daily network traffic for every game server from FeatherWings nodes (every 15 minutes) and show it to owners and admins. Limits below only apply while this is on."
+                    "description": "Collect daily network traffic for every game server from AegisOneWings nodes (every 15 minutes) and show it to owners and admins. Limits below only apply while this is on."
                 },
                 "server_bandwidth_quota_gb": {
                     "label": "Default traffic quota (GB)",
@@ -15341,7 +15341,7 @@
                 "telemetry": {
                     "telemetry": {
                         "title": "Telemetry",
-                        "description": "Installation reports and analytics sent to FeatherPanel."
+                        "description": "Installation reports and analytics sent to AegisOne."
                     },
                     "other": {
                         "title": "Other",
@@ -15493,7 +15493,7 @@
                     },
                     "bandwidth": {
                         "title": "Traffic",
-                        "description": "Daily traffic statistics, quotas and speed limits for game servers (FeatherWings only)."
+                        "description": "Daily traffic statistics, quotas and speed limits for game servers (AegisOneWings only)."
                     }
                 },
                 "chatbot": {
@@ -15766,7 +15766,7 @@
             "import_tab_preset": "Bundled preset",
             "import_tab_url": "From URL",
             "import_tab_paste": "Paste text",
-            "import_preset_body": "Import the FeatherPanel disposable-domain preset from the bundled file. Large lists run in batches; existing domains stay unchanged.",
+            "import_preset_body": "Import the AegisOne disposable-domain preset from the bundled file. Large lists run in batches; existing domains stay unchanged.",
             "import_preset": "Import preset list",
             "import_help": "Adds thousands of disposable / throwaway domains from the bundled file into the database. Existing domains are skipped. You can remove entries anytime.",
             "import_confirm": "Import the bundled disposable-domain preset ({file})? This may take a minute.",
@@ -15821,7 +15821,7 @@
         },
         "pterodactyl_importer": {
             "title": "Pterodactyl importer",
-            "description": "Import servers, users, and nodes from Pterodactyl into FeatherPanel. Follow the steps below.",
+            "description": "Import servers, users, and nodes from Pterodactyl into AegisOne. Follow the steps below.",
             "toasts": {
                 "failed_load_key": "Couldn't load API key details",
                 "failed_fetch_keys": "Couldn't fetch API keys",
@@ -15909,7 +15909,7 @@
             },
             "create_key": {
                 "title": "Create new API key",
-                "description": "Create a new API key for the Pterodactyl Migration Agent. This key will be used to authenticate the migration agent with your FeatherPanel instance.",
+                "description": "Create a new API key for the Pterodactyl Migration Agent. This key will be used to authenticate the migration agent with your AegisOne instance.",
                 "name_label": "API key name",
                 "placeholder": "e.g. Pterodactyl migration agent",
                 "help_text": "Choose a descriptive name to identify this API key.",
@@ -16012,11 +16012,11 @@
                 },
                 "migrations": {
                     "title": "Migrations",
-                    "description": "Execute database schema updates when upgrading FeatherPanel or installing plugins. Always verify output logs."
+                    "description": "Execute database schema updates when upgrading AegisOne or installing plugins. Always verify output logs."
                 },
                 "safety": {
                     "title": "Safety & backups",
-                    "description": "Always backup your database before running migrations or major operations. FeatherPanel isn't responsible for data loss due to unsafe operations."
+                    "description": "Always backup your database before running migrations or major operations. AegisOne isn't responsible for data loss due to unsafe operations."
                 }
             }
         },
@@ -16025,7 +16025,7 @@
             "viewAndManage_node": "Managing databases for node: {node}",
             "web": {
                 "title": "Database hosts",
-                "description": "Database servers where webspaces create their databases. A host can serve every web node or be bound to one. FeatherNest hosts serve game servers only and aren't listed here."
+                "description": "Database servers where webspaces create their databases. A host can serve every web node or be bound to one. AegisOneNest hosts serve game servers only and aren't listed here."
             },
             "description": "These are databases that your users (clients) can create for their servers. Mark a host as \"all nodes\", or bind it to one Wings node. Servers only see hosts that match their node (or global hosts).",
             "search_placeholder": "Search by name, host or username…",
@@ -16093,8 +16093,8 @@
                     "description": "These entries are database hosts (MySQL/MariaDB/PostgreSQL) that customers attach to game servers. Use \"all nodes\" for a shared cluster anyone can use, or assign a host to one Wings node so workloads stay local to that machine. The host can also be a separate database-only server that runs no node daemon: enter its hostname or IP and admin credentials, and keep \"All nodes (global)\" so servers on every node can use it."
                 }
             },
-            "feathernest": {
-                "type_help": "A FeatherNest node runs a dedicated database instance per server. Enter the agent address and its API token below.",
+            "aegisonenest": {
+                "type_help": "A AegisOneNest node runs a dedicated database instance per server. Enter the agent address and its API token below.",
                 "intro": "Settings for instances created on this node.",
                 "api_host": "Agent address",
                 "token_id": "Token ID",
@@ -16115,7 +16115,7 @@
                 "max_per_server": "Instances per server",
                 "max_per_server_help": "0 means only the server's database limit applies.",
                 "status_title": "Node status",
-                "status_failed": "Couldn't reach the FeatherNest node",
+                "status_failed": "Couldn't reach the AegisOneNest node",
                 "version": "Agent version",
                 "instances": "Instances",
                 "ports": "Ports used",
@@ -16127,14 +16127,14 @@
         },
         "builder": {
             "title": "Builder Studio",
-            "description": "Create plugin drafts, try the demo, then ship an install or .fpa export.",
+            "description": "Create plugin drafts, try the demo, then ship an install or .aegisone export.",
             "demo_name": "Demo: JSON API hello",
             "projects_title": "My projects",
             "project_name": "Project name",
             "loading": "Loading Builder Studio…",
             "preview": "Preview",
             "empty_title": "No projects yet",
-            "empty_description": "Try the demo, start blank, or import a .fpa / builder.json file.",
+            "empty_description": "Try the demo, start blank, or import a .aegisone / builder.json file.",
             "updated": "Updated {date}",
             "stages": {
                 "ui": "UI",
@@ -16150,7 +16150,7 @@
             },
             "ship": {
                 "title": "Validate, export, or install",
-                "description": "Generate files, download a .fpa package, or install the plugin on this panel."
+                "description": "Generate files, download a .aegisone package, or install the plugin on this panel."
             },
             "tips": {
                 "step1": "Events mode → add a listener (or use a quick button).",
@@ -16165,7 +16165,7 @@
                 "new": "New",
                 "new_hint": "Blank plugin draft.",
                 "import": "Import",
-                "import_hint": ".fpa or builder.json",
+                "import_hint": ".aegisone or builder.json",
                 "open": "Open",
                 "export": "Export",
                 "refresh": "Refresh",
@@ -16188,7 +16188,7 @@
         "dev": {
             "plugins": {
                 "title": "Plugin manager",
-                "description": "Create and manage FeatherPanel plugins",
+                "description": "Create and manage AegisOne plugins",
                 "search_placeholder": "Search plugins by name, identifier, description, or author…",
                 "loading": "Loading plugins…",
                 "no_results": "No plugins found matching your search",
@@ -16412,7 +16412,7 @@
                     "generate": "Generate",
                     "install": "Install",
                     "install_anyway": "Install anyway",
-                    "export": "Export .fpa",
+                    "export": "Export .aegisone",
                     "load_preset": "Start from a preset",
                     "templates": "Templates",
                     "use_template": "Use template",
@@ -16448,7 +16448,7 @@
                     "palette": "Nodes",
                     "palette_hint": "Drag “Listen to panel event” first, pick the event on the right, then connect actions.",
                     "board_help_title": "Logic board = when X happens, do Y",
-                    "board_help_body": "Start with an event listen graph, pick the FeatherPanel event on the start node, then wire logs, console commands, HTTP, server files (list/pull/write/delete), JSON responses, or call another graph. Fullscreen hides the app chrome so you can actually see what you're doing.",
+                    "board_help_body": "Start with an event listen graph, pick the AegisOne event on the start node, then wire logs, console commands, HTTP, server files (list/pull/write/delete), JSON responses, or call another graph. Fullscreen hides the app chrome so you can actually see what you're doing.",
                     "add_graph": "Blank API/route graph",
                     "quick_server_created": "Listen: server created",
                     "quick_power": "Listen: Start/Stop power",
@@ -16457,7 +16457,7 @@
                     "fullscreen": "Fullscreen",
                     "exit_fullscreen": "Exit fullscreen",
                     "fullscreen_hint": "Esc exits. Sidebar and navbar are hidden.",
-                    "panel_event_hint": "Choose which FeatherPanel event starts this graph. We also add it under Architecture → Events automatically.",
+                    "panel_event_hint": "Choose which AegisOne event starts this graph. We also add it under Architecture → Events automatically.",
                     "undo": "Undo",
                     "redo": "Redo",
                     "copy": "Copy",
@@ -16536,7 +16536,7 @@
                     "subuser_permissions": "Subuser permissions",
                     "routes": "Routes",
                     "events": "Events",
-                    "events_help_title": "React when FeatherPanel does something",
+                    "events_help_title": "React when AegisOne does something",
                     "events_help_body": "Pick a panel moment (like “server created”), then choose what your plugin should do. Most people: pick the event → run a logic graph. Want a finished example? Open Templates → Examples (JSON API hello, or Power on → console command).",
                     "quick_server_created": "When a server is created",
                     "quick_server_power": "When Start/Stop is pressed",
@@ -16544,7 +16544,7 @@
                     "quick_user_created": "When a user is created",
                     "custom_events": "My events",
                     "custom_events_advanced": "Advanced: create my own events",
-                    "custom_events_help": "Only needed if your plugin emits its own signals for other listeners. To watch FeatherPanel itself, use the listeners above.",
+                    "custom_events_help": "Only needed if your plugin emits its own signals for other listeners. To watch AegisOne itself, use the listeners above.",
                     "panel_events": "Panel events",
                     "event_listeners": "When something happens…",
                     "event_listeners_help": "Each row is: when X happens in the panel → do Y.",
@@ -16791,7 +16791,7 @@
             "actions": {
                 "refresh": "Refresh",
                 "check_updates": "Check updates",
-                "upload": "Upload plugin (.fpa)",
+                "upload": "Upload plugin (.aegisone)",
                 "install_url": "Install URL",
                 "configure": "Configure",
                 "uninstall": "Uninstall",
@@ -16935,8 +16935,8 @@
                 "install_url": {
                     "title": "Install from URL",
                     "url_label": "Plugin URL",
-                    "url_placeholder": "https://example.com/plugin.fpa",
-                    "url_description": "Enter the direct URL to a FeatherPanel plugin file (.fpa).",
+                    "url_placeholder": "https://example.com/plugin.aegisone",
+                    "url_description": "Enter the direct URL to a AegisOne plugin file (.aegisone).",
                     "security_warning_title": "Security warning",
                     "warning": "Warning: It is unsafe to install plugins from URLs that aren't from the official repository."
                 },
@@ -16974,7 +16974,7 @@
             "help": {
                 "install": {
                     "title": "Install & upload",
-                    "description": "Upload .fpa files via the GUI or install via a direct URL. Use the actions below to configure, manage, or uninstall plugins."
+                    "description": "Upload .aegisone files via the GUI or install via a direct URL. Use the actions below to configure, manage, or uninstall plugins."
                 },
                 "config": {
                     "title": "Configuration",
@@ -16982,7 +16982,7 @@
                 },
                 "security": {
                     "title": "Security & liability",
-                    "description": "Installing third‑party plugins can be risky (panel corruption or system compromise). FeatherPanel and its team aren't liable for what you install or develop."
+                    "description": "Installing third‑party plugins can be risky (panel corruption or system compromise). AegisOne and its team aren't liable for what you install or develop."
                 },
                 "reminder": {}
             },
@@ -17234,18 +17234,18 @@
                 "up_to_date": "Up to date",
                 "pinned": "Pinned",
                 "pinned_help": "This spell is pinned to its current version. Unpin it to apply updates.",
-                "source_feathercloud": "Updates from FeatherCloud egg {id}",
+                "source_aegisonecloud": "Updates from AegisOneCloud egg {id}",
                 "source_url": "Updates from {url}",
-                "source_none": "No update source. Link a FeatherCloud egg or set an update URL on the General tab.",
+                "source_none": "No update source. Link a AegisOneCloud egg or set an update URL on the General tab.",
                 "current_revision": "Current revision",
                 "current_version": "Installed upstream version",
                 "checked_at": "Last checked",
                 "update": "Review and update",
                 "pin_label": "Pin to current version",
                 "pin_help": "Pinned spells skip updates until you unpin them.",
-                "feathercloud_link": "FeatherCloud egg id",
-                "feathercloud_placeholder": "e.g. games-paper",
-                "feathercloud_help": "Used to check the FeatherCloud catalog for new versions. Leave empty to use the update URL instead.",
+                "aegisonecloud_link": "AegisOneCloud egg id",
+                "aegisonecloud_placeholder": "e.g. games-paper",
+                "aegisonecloud_help": "Used to check the AegisOneCloud catalog for new versions. Leave empty to use the update URL instead.",
                 "no_history": "No revisions yet. The next change to this spell starts the history.",
                 "current": "Current",
                 "by": "by {user}",
@@ -17454,7 +17454,7 @@
             "help": {
                 "cross_compatible": {
                     "title": "Cross-compatible spells",
-                    "description": "Realms and spells are fully cross-compatible. We maintain a spells repository that works with both FeatherPanel and Pterodactyl, so you can fetch and use the same spells in either panel. You can also bring your own spells: import them here or host them in your own repo."
+                    "description": "Realms and spells are fully cross-compatible. We maintain a spells repository that works with both AegisOne and Pterodactyl, so you can fetch and use the same spells in either panel. You can also bring your own spells: import them here or host them in your own repo."
                 },
                 "what_are_spells": {
                     "title": "What are Spells (eggs)?",
@@ -17470,7 +17470,7 @@
                 },
                 "sources": {
                     "title": "Sources & compatibility",
-                    "description": "Use our cross-compatible spells repo (FeatherPanel ↔ Pterodactyl) or bring your own JSON-defined spells. Import locally or host them in your own repository."
+                    "description": "Use our cross-compatible spells repo (AegisOne ↔ Pterodactyl) or bring your own JSON-defined spells. Import locally or host them in your own repository."
                 }
             },
             "crashPolicy": {
@@ -17690,15 +17690,15 @@
             "title": "Mail",
             "description": "Built-in mail is provisioned automatically when you install Mailserver on a web node. Customers get mailboxes, DNS records, and webmail from the WebSpace email page.",
             "autoTitle": "Most setups need zero configuration here",
-            "autoHint": "Install the Mailserver package on a web node (Admin → Web node → Package manager). FeatherPanel registers the mail host, MX/SPF/DKIM/DMARC hints, and optional node webmail automatically.",
+            "autoHint": "Install the Mailserver package on a web node (Admin → Web node → Package manager). AegisOne registers the mail host, MX/SPF/DKIM/DMARC hints, and optional node webmail automatically.",
             "builtinSection": "Active on your nodes",
-            "builtinHint": "Mail hosts registered from FeatherQuilld Mailserver packages on your web nodes.",
+            "builtinHint": "Mail hosts registered from AegisOneQuilld Mailserver packages on your web nodes.",
             "setupSection": "Finish mail setup",
             "setupHint": "These web nodes don't have built-in mail yet. Install Mailserver on the node or register a host if the package is already installed.",
             "externalSection": "External mail providers",
             "addExternal": "Add external mail host",
             "addExternalCollapsed": "Use this only for third-party IMAP/SMTP or a custom provisioning webhook.",
-            "externalHint": "Only needed for third-party IMAP/SMTP or a custom provisioning webhook, not for FeatherQuilld docker-mailserver.",
+            "externalHint": "Only needed for third-party IMAP/SMTP or a custom provisioning webhook, not for AegisOneQuilld docker-mailserver.",
             "externalRowDetails": "{hostname} · IMAP {imapHost}:{imapPort}",
             "installMailserver": "Install mailserver",
             "registerHost": "Register mail host",
@@ -17718,7 +17718,7 @@
             },
             "create": "Add mail host",
             "helpTitle": "How to add a mail server",
-            "helpHint": "Two ways: let the panel install the mail stack on a FeatherQuilld web node, or connect a mail server that already runs somewhere else.",
+            "helpHint": "Two ways: let the panel install the mail stack on a AegisOneQuilld web node, or connect a mail server that already runs somewhere else.",
             "helpCaseA": "Option A - mailcow on a web node (the panel installs and manages it)",
             "helpA1": "Install the stack: Web node -> this node -> Package manager -> \"Mail server (mailcow: dockerized)\" -> Install. Docker must be installed first; the installer clones mailcow, writes mailcow.conf (hostname, loopback ports, generated API key) and starts the containers.",
             "helpA2": "Switch the backend: Web node -> Configuration -> Advanced Config Overrides (JSON) -> {\"system\":{\"mail\":{\"backend\":\"mailcow\"}}}. Without this the daemon keeps driving docker-mailserver; unknown values are rejected instead of switching silently.",
@@ -17732,7 +17732,7 @@
             "helpB3": "On the mailcow side: create a read/write API key and allow the panel/daemon IP (API_ALLOW_FROM or the key's allow-from list); behind NAT set SKIP_IP_CHECK=y.",
             "helpB4": "Reach 25 (inbound MX), 587 (submission) and 993 (IMAPS) from the panel/daemon host, and set PTR/rDNS plus SPF/DKIM/DMARC.",
             "helpB5": "Create domains and mailboxes in mailcow itself. In this mode the panel only stores them and makes no remote call.",
-            "helpBPitfalls": "Watch out: encryptions, MX and SPF/DKIM/DMARC are API-only today (PATCH /api/admin/mail-hosts/{id}); autoresponders only work on a mailcow that runs on a FeatherQuilld node; \"Webhook API\" needs your own bridge, otherwise every mailbox action fails.",
+            "helpBPitfalls": "Watch out: encryptions, MX and SPF/DKIM/DMARC are API-only today (PATCH /api/admin/mail-hosts/{id}); autoresponders only work on a mailcow that runs on a AegisOneQuilld node; \"Webhook API\" needs your own bridge, otherwise every mailbox action fails.",
             "helpDocs": "Full guide (mail backends)",
             "empty": "No mail hosts yet",
             "emptyHint": "Install Mailserver on a web node from the package manager to get started.",
@@ -17776,7 +17776,7 @@
         },
         "dnsHosts": {
             "title": "DNS hosts",
-            "description": "PowerDNS on FeatherQuilld web nodes, used to host WebSpace DNS zones.",
+            "description": "PowerDNS on AegisOneQuilld web nodes, used to host WebSpace DNS zones.",
             "loadFailed": "Couldn't load DNS hosts",
             "createFailed": "Couldn't create DNS host",
             "deleteFailed": "Couldn't delete DNS host",
@@ -17812,8 +17812,8 @@
                 "nodeHint": "Install PowerDNS on the web node first (Admin → Web node → Package manager)."
             }
         },
-        "featherai_agent": {
-            "title": "FeatherCloud AI Agent",
+        "aegisoneai_agent": {
+            "title": "AegisOneCloud AI Agent",
             "subtitle": "Configure and customize your AI chatbot assistant",
             "config": {
                 "title": "Chatbot configuration",
@@ -17950,8 +17950,8 @@
                 "create_spell_first": "Create a spell first in the Spells section."
             }
         },
-        "featherzerotrust": {
-            "title": "FeatherZeroTrust",
+        "aegisonezerotrust": {
+            "title": "AegisOneZeroTrust",
             "description": "Advanced threat detection and malicious file scanning for your infrastructure",
             "tabs": {
                 "scanner": "Scanner",
@@ -18142,7 +18142,7 @@
                 "malwarebazaar": {
                     "title": "MalwareBazaar Integration",
                     "enable": "Enable MalwareBazaar Import",
-                    "enableDesc": "Allow importing suspicious hashes from MalwareBazaar into FeatherZeroTrust.",
+                    "enableDesc": "Allow importing suspicious hashes from MalwareBazaar into AegisOneZeroTrust.",
                     "apiKey": "MalwareBazaar API Key (optional)",
                     "apiKeyPlaceholder": "Auth-Key value (optional)",
                     "apiKeyDesc": "Leave empty if your usage doesn't require authentication.",
@@ -18184,7 +18184,7 @@
         },
         "webNodes": {
             "title": "Nodes (Web)",
-            "description": "Connect and manage FeatherQuilld nodes for web hosting.",
+            "description": "Connect and manage AegisOneQuilld nodes for web hosting.",
             "viewAndManage": "View and manage web nodes in the location: {location}.",
             "search_placeholder": "Search web nodes by name or FQDN…",
             "no_results": "No web nodes found",
@@ -18192,15 +18192,15 @@
             "hostingSetup": {
                 "tab": "Hosting setup",
                 "title": "Web hosting readiness",
-                "description": "Verify FeatherQuilld, reverse proxy, Docker, and ACME before provisioning customer sites on this node.",
-                "openQuilld": "FeatherQuilld config",
+                "description": "Verify AegisOneQuilld, reverse proxy, Docker, and ACME before provisioning customer sites on this node.",
+                "openQuilld": "AegisOneQuilld config",
                 "openStatus": "Daemon status & diagnostics"
             },
             "form": {
                 "create_title": "Create web node",
-                "create_description": "Register a FeatherQuilld daemon node for web hosting.",
+                "create_description": "Register a AegisOneQuilld daemon node for web hosting.",
                 "edit_title": "Edit web node",
-                "edit_description": "Update this FeatherQuilld web hosting node.",
+                "edit_description": "Update this AegisOneQuilld web hosting node.",
                 "basic_details": "Basic details",
                 "configuration": "Configuration",
                 "name": "Name",
@@ -18211,7 +18211,7 @@
                 "visibility_public": "Public",
                 "visibility_private": "Private",
                 "fqdn": "FQDN",
-                "fqdn_help": "Domain name used to reach the FeatherQuilld daemon (e.g. web.node.example.com).",
+                "fqdn_help": "Domain name used to reach the AegisOneQuilld daemon (e.g. web.node.example.com).",
                 "ssl": "Communicate over SSL",
                 "ssl_https": "Use SSL connection",
                 "ssl_http": "Use HTTP connection",
@@ -18219,15 +18219,15 @@
                 "proxy_none": "Not behind proxy",
                 "proxy_yes": "Behind proxy",
                 "daemon_base": "Daemon base directory",
-                "daemon_base_help": "Panel-only unless changed from /var/lib/featherquilld, then emitted as system.root_directory in the daemon config.",
+                "daemon_base_help": "Panel-only unless changed from /var/lib/aegisonequilld, then emitted as system.root_directory in the daemon config.",
                 "websites_path": "Volumes directory (system.data)",
-                "websites_path_help": "Optional. Only added to the generated config when set. Example: /var/lib/featherquilld/volumes",
+                "websites_path_help": "Optional. Only added to the generated config when set. Example: /var/lib/aegisonequilld/volumes",
                 "backups_path": "Backup directory (system.backup_directory)",
                 "backups_path_help": "Optional. Only added to the generated config when set.",
                 "addons_path": "Plugins directory (plugins.directory)",
                 "addons_path_help": "Optional. Only added to the generated config when set.",
                 "config_overrides": "Advanced config overrides (JSON)",
-                "config_overrides_help": "Optional JSON merged into the generated config. Use for docker, api.ssl, or any other FeatherQuilld settings not covered above.",
+                "config_overrides_help": "Optional JSON merged into the generated config. Use for docker, api.ssl, or any other AegisOneQuilld settings not covered above.",
                 "network": "Network",
                 "remote_sftp": "Remote & SFTP",
                 "remote_section": "Remote (panel API)",
@@ -18235,10 +18235,10 @@
                 "remote_timeout_help": "Seconds to wait for panel API responses (remote.timeout).",
                 "remote_timeout_invalid": "Timeout must be at least 1 second",
                 "remote_retry_limit": "Retry limit",
-                "remote_retry_limit_help": "How many times FeatherQuilld retries failed panel requests (remote.retry_limit).",
+                "remote_retry_limit_help": "How many times AegisOneQuilld retries failed panel requests (remote.retry_limit).",
                 "remote_retry_limit_invalid": "Retry limit must be zero or greater",
                 "remote_app_name": "Panel app name",
-                "remote_app_name_help": "Sent to FeatherQuilld as remote.app_name from your panel settings (General → App Name). Update panel branding to change this value.",
+                "remote_app_name_help": "Sent to AegisOneQuilld as remote.app_name from your panel settings (General → App Name). Update panel branding to change this value.",
                 "remote_custom_headers": "Custom headers",
                 "remote_custom_headers_add": "Add header",
                 "remote_custom_headers_empty": "No custom headers. Add one to send extra HTTP headers with every panel request.",
@@ -18256,9 +18256,9 @@
                 "sftp_enabled": "SFTP enabled",
                 "sftp_enabled_yes": "Enabled",
                 "sftp_enabled_no": "Disabled",
-                "sftp_enabled_help": "Whether FeatherQuilld exposes SFTP for website file access. Enabled by default.",
+                "sftp_enabled_help": "Whether AegisOneQuilld exposes SFTP for website file access. Enabled by default.",
                 "sftp_port": "SFTP port",
-                "sftp_port_help": "Port FeatherQuilld listens on for SFTP connections (sftp.port). Default: 2222.",
+                "sftp_port_help": "Port AegisOneQuilld listens on for SFTP connections (sftp.port). Default: 2222.",
                 "sftp_port_invalid": "SFTP port must be between 1 and 65535",
                 "sftp_key_algorithm": "Host key algorithm",
                 "sftp_key_algorithm_help": "SSH algorithm used for SFTP host keys (sftp.key_algorithm).",
@@ -18272,21 +18272,21 @@
                 "ftp_enabled": "Classic FTP",
                 "ftp_enabled_yes": "Enabled",
                 "ftp_enabled_no": "Disabled",
-                "ftp_enabled_help": "When enabled, FeatherQuilld serves classic FTP using the same WebSpace credentials as SFTP.",
+                "ftp_enabled_help": "When enabled, AegisOneQuilld serves classic FTP using the same WebSpace credentials as SFTP.",
                 "ftp_port": "FTP port",
                 "ftp_passive_min": "Passive port min",
                 "ftp_passive_max": "Passive port max",
                 "seconds": "sec",
                 "advanced": "Advanced settings",
-                "quilld_config": "FeatherQuilld",
+                "quilld_config": "AegisOneQuilld",
                 "daemon_type": "Daemon type",
-                "daemon_type_immutable_help": "FeatherQuilld is the web hosting daemon for this node type and can't be changed.",
+                "daemon_type_immutable_help": "AegisOneQuilld is the web hosting daemon for this node type and can't be changed.",
                 "memory_overallocate": "Memory over-allocation",
                 "disk_overallocate": "Disk over-allocation",
                 "memory": "Total memory (MiB)",
                 "disk": "Total disk space (MiB)",
                 "daemon_port": "Daemon API port",
-                "daemon_port_help": "Port FeatherQuilld listens on for panel API traffic (api.port). Default: 8989.",
+                "daemon_port_help": "Port AegisOneQuilld listens on for panel API traffic (api.port). Default: 8989.",
                 "upload_size": "Upload size limit (MiB)",
                 "maintenance": "Maintenance mode",
                 "maintenance_disabled": "Disabled",
@@ -18296,7 +18296,7 @@
                 "select_location_description": "Select a web hosting location for this node. Total locations: {total}",
                 "location_picker_existing": "Existing",
                 "location_picker_create": "New location",
-                "create_location_hint": "Creates a web hosting location (for FeatherQuilld), then selects it for this node.",
+                "create_location_hint": "Creates a web hosting location (for AegisOneQuilld), then selects it for this node.",
                 "create_location_submit": "Create and select",
                 "create_location_name_required": "Enter a location name (at least 2 characters).",
                 "search_locations": "Search locations by name…",
@@ -18316,14 +18316,14 @@
                 "card_resources": "Resources & allocation",
                 "card_resources_description": "Memory and disk limits enforced by the panel for websites on this node.",
                 "card_storage_paths": "Storage paths",
-                "card_storage_paths_description": "Optional paths merged into the generated FeatherQuilld config when set.",
+                "card_storage_paths_description": "Optional paths merged into the generated AegisOneQuilld config when set.",
                 "card_config_overrides_description": "Raw JSON merged last into the daemon config for advanced tuning.",
                 "card_host_ssl": "Host & SSL",
-                "card_host_ssl_description": "How the panel and clients reach this FeatherQuilld daemon.",
+                "card_host_ssl_description": "How the panel and clients reach this AegisOneQuilld daemon.",
                 "card_ports": "Daemon ports",
                 "card_ports_description": "API and SFTP listen ports exposed on this node.",
                 "card_backend_ports": "WebSpace backend port range",
-                "card_backend_ports_description": "Loopback ports FeatherQuilld assigns to WebSpace containers and static backends (not public firewall ports).",
+                "card_backend_ports_description": "Loopback ports AegisOneQuilld assigns to WebSpace containers and static backends (not public firewall ports).",
                 "backend_port_min": "Backend port min",
                 "backend_port_min_help": "Start of the loopback pool (system.proxy.backend_port_min). Default: 20000.",
                 "backend_port_max": "Backend port max",
@@ -18340,16 +18340,16 @@
                 "card_maintenance": "Maintenance mode",
                 "card_maintenance_description": "Temporarily stop new deployments while keeping existing sites running.",
                 "card_upload_limits": "Upload limits",
-                "card_upload_limits_description": "Maximum upload size for API requests to FeatherQuilld.",
+                "card_upload_limits_description": "Maximum upload size for API requests to AegisOneQuilld.",
                 "card_advanced_note_description": "Quick reference for advanced daemon settings.",
                 "advanced_note": "Daemon ports are configured under Network. Remote panel timeouts, custom headers, and SFTP authentication are under Remote & SFTP.",
                 "card_remote_panel": "Panel connection",
-                "card_remote_panel_description": "How FeatherQuilld talks back to this panel (remote.app_name, timeout, retry_limit, custom_headers).",
+                "card_remote_panel_description": "How AegisOneQuilld talks back to this panel (remote.app_name, timeout, retry_limit, custom_headers).",
                 "card_sftp_auth": "SFTP authentication",
                 "card_sftp_auth_description": "SSH host keys and login policy. SFTP port is set under Network.",
-                "card_quilld_after_create": "FeatherQuilld Setup",
+                "card_quilld_after_create": "AegisOneQuilld Setup",
                 "card_quilld_after_create_description": "Available immediately after the node is created.",
-                "quilld_after_create_hint": "After you create this node, the FeatherQuilld tab opens with install commands, the generated config (ports and SFTP settings included) and daemon credentials.",
+                "quilld_after_create_hint": "After you create this node, the AegisOneQuilld tab opens with install commands, the generated config (ports and SFTP settings included) and daemon credentials.",
                 "create_validation_failed": "Fix the highlighted fields before creating this node.",
                 "create_validation_failed_tab": "Check the {tab} tab and fix the highlighted fields.",
                 "save_validation_failed_tab": "Check the {tab} tab and fix the highlighted fields before saving.",
@@ -18373,16 +18373,16 @@
                 "proxy_provider": "Proxy provider",
                 "acme_email": "ACME email",
                 "acme_staging": "ACME staging",
-                "card_backups_provider_description": "Configure where FeatherQuilld stores WebSpace backups (local disk, S3, Restic, or Proxmox Backup Server).",
+                "card_backups_provider_description": "Configure where AegisOneQuilld stores WebSpace backups (local disk, S3, Restic, or Proxmox Backup Server).",
                 "backups_provider_help": "Local uses the backup directory above. Other providers require credentials on the node.",
                 "backups_s3_force_path_style_help": "Enable for MinIO and other S3-compatible endpoints that require path-style addressing.",
-                "proxy_enabled_help": "When enabled, FeatherQuilld manages the reverse proxy and TLS for hosted sites on this node.",
+                "proxy_enabled_help": "When enabled, AegisOneQuilld manages the reverse proxy and TLS for hosted sites on this node.",
                 "acme_email_help": "Optional fallback for Let's Encrypt. Certificates use the site owner's account email; this node email is used only when that is missing (and for Traefik).",
                 "acme_staging_help": "Use the ACME staging environment for testing certificates (not trusted by browsers)."
             },
             "daemon": {
-                "title": "FeatherQuilld Credentials",
-                "help": "Use these credentials when configuring the FeatherQuilld daemon on this node. Resetting them invalidates the previous token.",
+                "title": "AegisOneQuilld Credentials",
+                "help": "Use these credentials when configuring the AegisOneQuilld daemon on this node. Resetting them invalidates the previous token.",
                 "token_id": "Daemon token ID",
                 "token": "Daemon token",
                 "reset_key": "Reset daemon token",
@@ -18394,7 +18394,7 @@
             "tabs": {
                 "details": "Details",
                 "configuration": "Configuration",
-                "quilld": "FeatherQuilld"
+                "quilld": "AegisOneQuilld"
             },
             "quilld": {
                 "config_title": "Full configuration",
@@ -18402,21 +18402,21 @@
                 "join_config_title": "Join configuration",
                 "copy_join_config": "Copy join config",
                 "runtime_config_title": "Runtime configuration",
-                "runtime_config_help": "Fetched by FeatherQuilld from GET /api/quilld-remote/config after join. Contains paths, SFTP, and other operational settings.",
+                "runtime_config_help": "Fetched by AegisOneQuilld from GET /api/quilld-remote/config after join. Contains paths, SFTP, and other operational settings.",
                 "copy_runtime_config": "Copy runtime config",
                 "config_unavailable": "Config couldn't be loaded.",
                 "copy_config": "Copy config",
-                "reset_key_help": "Generating a new daemon token invalidates the old one. Update FeatherQuilld with the new join config afterward.",
+                "reset_key_help": "Generating a new daemon token invalidates the old one. Update AegisOneQuilld with the new join config afterward.",
                 "setup_command_title": "Quick setup",
-                "setup_command_help": "Step 1 installs FeatherQuilld. Step 2 applies minimal join data (panel URL, credentials, headers, API port). The daemon then pulls the runtime config from the panel.",
-                "setup_step_1": "Step 1: Install FeatherQuilld",
+                "setup_command_help": "Step 1 installs AegisOneQuilld. Step 2 applies minimal join data (panel URL, credentials, headers, API port). The daemon then pulls the runtime config from the panel.",
+                "setup_step_1": "Step 1: Install AegisOneQuilld",
                 "setup_step_2": "Step 2: Join with panel credentials",
                 "copy_setup_command": "Copy command",
                 "copy_full_command": "Copy full command",
                 "join_data_title": "Join data only (base64)",
-                "join_data_help": "Copy this value for featherquilld configure without the full shell command.",
+                "join_data_help": "Copy this value for aegisonequilld configure without the full shell command.",
                 "copy_join_data": "Copy join data",
-                "setup_command_then": "After join, FeatherQuilld fetches the runtime config from GET /api/quilld-remote/config using the embedded bearer token.",
+                "setup_command_then": "After join, AegisOneQuilld fetches the runtime config from GET /api/quilld-remote/config using the embedded bearer token.",
                 "setup_command_unavailable": "Setup command couldn't be loaded."
             },
             "actions": {
@@ -18438,11 +18438,11 @@
             "help": {
                 "what": {
                     "title": "What are web nodes?",
-                    "description": "Web nodes are machines that run FeatherQuilld, the daemon that manages web hosting accounts for FeatherPanel."
+                    "description": "Web nodes are machines that run AegisOneQuilld, the daemon that manages web hosting accounts for AegisOne."
                 },
                 "utility": {
                     "title": "What can web nodes do?",
-                    "connect": "Connect FeatherQuilld daemons to the panel",
+                    "connect": "Connect AegisOneQuilld daemons to the panel",
                     "limits": "Define memory, disk, and upload limits",
                     "mapLocations": "Group nodes under web hosting locations"
                 },
@@ -18460,7 +18460,7 @@
                 "health": "Daemon health",
                 "utilization": "Utilization",
                 "system": "System",
-                "fetch_failed": "Couldn't reach FeatherQuilld on this node",
+                "fetch_failed": "Couldn't reach AegisOneQuilld on this node",
                 "uptime": "Uptime",
                 "webspaces": "WebSpaces",
                 "panel": "Panel link",
@@ -18483,7 +18483,7 @@
             "diagnostics": {
                 "tab": "Diagnostics",
                 "self_test_title": "Self-test checks",
-                "fetch_failed": "Couldn't load diagnostics from FeatherQuilld",
+                "fetch_failed": "Couldn't load diagnostics from AegisOneQuilld",
                 "rerun_self_test": "Re-run self-test",
                 "self_test_refreshed": "Self-test refreshed",
                 "copy_report": "Copy report",
@@ -18494,7 +18494,7 @@
                 "warningsCount_one": "1 warning",
                 "all_clear": "All checks passed",
                 "logs_title": "Daemon logs",
-                "logs_description": "Tail recent lines from FeatherQuilld latest.log or archived sessions.",
+                "logs_description": "Tail recent lines from AegisOneQuilld latest.log or archived sessions.",
                 "logs_directory": "Logs directory",
                 "log_file": "Log file",
                 "log_lines": "Lines",
@@ -18509,7 +18509,7 @@
             "packages": {
                 "tab": "Package manager",
                 "title": "Host packages",
-                "description": "Install or remove reverse-proxy and runtime packages on this node via FeatherQuilld.",
+                "description": "Install or remove reverse-proxy and runtime packages on this node via AegisOneQuilld.",
                 "fetch_failed": "Couldn't load package status from the daemon",
                 "detected_manager": "Detected package manager: {manager}",
                 "installed": "Installed",
@@ -18548,8 +18548,8 @@
         },
         "webPlates": {
             "title": "WebPlates",
-            "subtitle": "Web hosting templates for FeatherQuilld.",
-            "description": "Web hosting templates for FeatherQuilld, not game Spells.",
+            "subtitle": "Web hosting templates for AegisOneQuilld.",
+            "description": "Web hosting templates for AegisOneQuilld, not game Spells.",
             "search_placeholder": "Search by name, description, or author…",
             "no_results": "No webplates found",
             "no_description": "No description",
@@ -18622,7 +18622,7 @@
             "help": {
                 "cross_compatible": {
                     "title": "WebPlates vs Spells",
-                    "description": "WebPlates are web hosting templates for FeatherQuilld the web counterpart to Spells (eggs) for game servers. They define runtime, document root, install scripts, and default schedules for WebSpaces."
+                    "description": "WebPlates are web hosting templates for AegisOneQuilld the web counterpart to Spells (eggs) for game servers. They define runtime, document root, install scripts, and default schedules for WebSpaces."
                 },
                 "what_are_webplates": {
                     "title": "What are WebPlates?",
@@ -18634,7 +18634,7 @@
                 },
                 "under_the_hood": {
                     "title": "Under the hood",
-                    "description": "Runtime image, container port, document root, install container/entry/script, and optional startup commands define how FeatherQuilld builds and serves the site."
+                    "description": "Runtime image, container port, document root, install container/entry/script, and optional startup commands define how AegisOneQuilld builds and serves the site."
                 },
                 "sources": {
                     "title": "Sources & schedules",
@@ -18667,7 +18667,7 @@
         },
         "webSpaces": {
             "title": "WebSpaces",
-            "description": "Hosted websites on FeatherQuilld nodes, built from WebPlates.",
+            "description": "Hosted websites on AegisOneQuilld nodes, built from WebPlates.",
             "wizard": {
                 "step1_title": "Node & WebPlate",
                 "step1_subtitle": "Choose where and how to host",
@@ -18687,7 +18687,7 @@
             "recheck_infrastructure": "Recheck infrastructure",
             "create_web_node_cta": "Create web node",
             "create_webplate_cta": "Create WebPlate",
-            "node_help": "FeatherQuilld node where this site will be provisioned.",
+            "node_help": "AegisOneQuilld node where this site will be provisioned.",
             "webplate_help": "Runtime template used to install and configure the site.",
             "search_placeholder": "Search by name, domain, node, or plate…",
             "no_results": "No WebSpaces found",
@@ -18717,7 +18717,7 @@
                 },
                 "resources": {
                     "title": "Resources & configuration",
-                    "description": "Each WebSpace has disk limits, domains, SSL, and a WebPlate runtime managed through FeatherQuilld."
+                    "description": "Each WebSpace has disk limits, domains, SSL, and a WebPlate runtime managed through AegisOneQuilld."
                 },
                 "tips": {
                     "title": "Tips",
@@ -18728,13 +18728,13 @@
             },
             "form": {
                 "create_title": "Create WebSpace",
-                "create_description": "Pick a web node and WebPlate, then sync to FeatherQuilld.",
+                "create_description": "Pick a web node and WebPlate, then sync to AegisOneQuilld.",
                 "submit_create": "Create & sync",
                 "name": "Name",
                 "name_placeholder": "My site",
                 "description": "Description",
                 "web_node": "Web node",
-                "web_node_placeholder": "Select a FeatherQuilld node",
+                "web_node_placeholder": "Select a AegisOneQuilld node",
                 "webplate": "WebPlate",
                 "webplate_placeholder": "Select a template",
                 "disk": "Disk limit (MiB)",
@@ -18790,7 +18790,7 @@
                 "status": "Install status",
                 "output": "Install output",
                 "in_progress": "Installing WebPlate on the node via WebSocket.",
-                "wings_hint": "Streaming install output from FeatherQuilld, like Wings.",
+                "wings_hint": "Streaming install output from AegisOneQuilld, like Wings.",
                 "complete_hint": "Install finished. You can open the WebSpace.",
                 "open_webspace": "Open WebSpace",
                 "daemon_sync_failed": "The panel saved this WebSpace but couldn't reach the daemon. Check the web node connection, then retry pushing it to the daemon.",
@@ -19001,11 +19001,11 @@
             },
             "pterodactyl_importer": {
                 "t1_title": "Moving from Pterodactyl",
-                "t1_body": "The importer copies users, nodes, nests and servers from a Pterodactyl database into FeatherPanel.",
+                "t1_body": "The importer copies users, nodes, nests and servers from a Pterodactyl database into AegisOne.",
                 "t2_title": "Before you start",
                 "t2_body": "Run it on a fresh panel and keep a backup of both databases. Server files stay on your nodes."
             },
-            "featherzerotrust": {
+            "aegisonezerotrust": {
                 "t1_title": "Zero Trust scanning",
                 "t1_body": "The scanner checks server files for known malware hashes and suspicious patterns.",
                 "t2_title": "Your own hashes",
@@ -19025,7 +19025,7 @@
             },
             "dev_plugins": {
                 "t1_title": "Building plugins",
-                "t1_body": "Create a plugin skeleton, edit its manifest and export a .fpa file when it is ready to share.",
+                "t1_body": "Create a plugin skeleton, edit its manifest and export a .aegisone file when it is ready to share.",
                 "t2_title": "Test locally",
                 "t2_body": "Install your plugin on a test panel before publishing so you can check migrations and settings."
             },
@@ -19078,14 +19078,14 @@
                 "t2_body": "Keep mounts read only unless servers really need to write to them."
             },
             "cloud_management": {
-                "t1_title": "FeatherCloud link",
+                "t1_title": "AegisOneCloud link",
                 "t1_body": "Linking the panel unlocks the marketplace, update checks and premium features.",
                 "t2_title": "Keys stay private",
                 "t2_body": "The cloud keys identify this panel. Regenerate them if you think they leaked."
             },
             "premium": {
                 "t1_title": "Why Premium exists",
-                "t1_body": "Premium is a donation, not a paywall: the panel is complete without it. It helps keep FeatherPanel maintained, and you can get it for free by starring the repo or sharing it.",
+                "t1_body": "Premium is a donation, not a paywall: the panel is complete without it. It helps keep AegisOne maintained, and you can get it for free by starring the repo or sharing it.",
                 "t2_title": "Custom sidebar",
                 "t2_body": "Reorder or hide items per area and add your own links. Use reset to go back to the defaults."
             },
@@ -19305,9 +19305,9 @@
                 "description": "One JSON object per line with level, timestamp, request id, user, route and context, ready for Promtail or Grafana Alloy.",
                 "enabled": "Write JSON logs",
                 "enabled_help": "Runs next to the regular panel logs, which stay unchanged.",
-                "env_override": "FEATHERPANEL_LOG_FORMAT=json is set in the environment, so JSON logs stay on regardless of this switch.",
+                "env_override": "AEGISONE_LOG_FORMAT=json is set in the environment, so JSON logs stay on regardless of this switch.",
                 "target": "Output",
-                "target_file": "File (storage/logs/featherpanel.json.log)",
+                "target_file": "File (storage/logs/aegisone.json.log)",
                 "target_stderr": "Standard error (container logs)",
                 "target_both": "File and standard error",
                 "min_level": "Minimum level",
@@ -19350,8 +19350,8 @@
         },
         "daemonHealth": {
             "title": "Daemon health",
-            "description_wings": "Readiness checks and live metrics read from this node's FeatherWings /health/ready and /metrics endpoints.",
-            "description_web": "Readiness checks and live metrics read from this node's FeatherQuilld /health/ready and /metrics endpoints.",
+            "description_wings": "Readiness checks and live metrics read from this node's AegisOneWings /health/ready and /metrics endpoints.",
+            "description_web": "Readiness checks and live metrics read from this node's AegisOneQuilld /health/ready and /metrics endpoints.",
             "loading": "Checking the daemon…",
             "load_failed": "Couldn't load daemon health",
             "auto_refresh": "Auto refresh",
@@ -19370,8 +19370,8 @@
             "checks_passing": "All checks pass",
             "details_hidden": "The daemon only returned check statuses. Messages are shown when it accepts the panel's node token.",
             "metrics_title": "Live metrics",
-            "unsupported_wings": "This FeatherWings version has no health or metrics endpoints. Update Wings to see health checks and live metrics here.",
-            "unsupported_web": "This FeatherQuilld version has no health or metrics endpoints. Update FeatherQuilld to see health checks and live metrics here.",
+            "unsupported_wings": "This AegisOneWings version has no health or metrics endpoints. Update Wings to see health checks and live metrics here.",
+            "unsupported_web": "This AegisOneQuilld version has no health or metrics endpoints. Update AegisOneQuilld to see health checks and live metrics here.",
             "status": {
                 "healthy": "Healthy",
                 "degraded": "Degraded",
@@ -19457,7 +19457,7 @@
                 }
             },
             "quilld": {
-                "title": "FeatherQuilld activity",
+                "title": "AegisOneQuilld activity",
                 "webspaces": "WebSpaces",
                 "domains": "Domains",
                 "waf_enabled": "Firewall enabled",
@@ -19493,22 +19493,22 @@
                 "ok_wings": "",
                 "ok_web": "",
                 "unauthorized_wings": "Copy metrics.token from the node's config.yml into the metrics token field below. The node token isn't accepted on /metrics.",
-                "unauthorized_web": "The daemon rejected the node token. Set api.metrics.token in /etc/featherquilld/config.yml and paste it below.",
+                "unauthorized_web": "The daemon rejected the node token. Set api.metrics.token in /etc/aegisonequilld/config.yml and paste it below.",
                 "forbidden_wings": "Add the panel's address to metrics.allowed_ips in the node's config.yml.",
-                "forbidden_web": "Add the panel's address to api.metrics.allowed_ips in /etc/featherquilld/config.yml.",
+                "forbidden_web": "Add the panel's address to api.metrics.allowed_ips in /etc/aegisonequilld/config.yml.",
                 "not_enabled_wings": "Set metrics.enabled: true in the node's config.yml and restart Wings. If metrics use a dedicated port, enter its URL below.",
-                "not_enabled_web": "Set api.metrics.enabled: true in /etc/featherquilld/config.yml and restart. If metrics use a dedicated port, enter its URL below.",
-                "unsupported_wings": "Update FeatherWings to get the health and metrics endpoints.",
-                "unsupported_web": "Update FeatherQuilld to get the health and metrics endpoints.",
+                "not_enabled_web": "Set api.metrics.enabled: true in /etc/aegisonequilld/config.yml and restart. If metrics use a dedicated port, enter its URL below.",
+                "unsupported_wings": "Update AegisOneWings to get the health and metrics endpoints.",
+                "unsupported_web": "Update AegisOneQuilld to get the health and metrics endpoints.",
                 "unreachable_wings": "Check the metrics URL and that the panel can reach that port.",
                 "unreachable_web": "Check the metrics URL and that the panel can reach that port.",
                 "error_wings": "Check the Wings logs on the node.",
-                "error_web": "Check the FeatherQuilld logs on the node."
+                "error_web": "Check the AegisOneQuilld logs on the node."
             },
             "settings": {
                 "title": "Metrics access",
                 "description_wings": "How the panel reads /metrics on this node. Wings protects /metrics with its own token or an IP allowlist.",
-                "description_web": "How the panel reads /metrics on this node. FeatherQuilld accepts the node token, so a separate token is optional.",
+                "description_web": "How the panel reads /metrics on this node. AegisOneQuilld accepts the node token, so a separate token is optional.",
                 "url": "Metrics URL",
                 "url_help": "Leave empty to use /metrics on the daemon API. Set it when metrics run on a dedicated listener.",
                 "token": "Metrics token",
@@ -19579,7 +19579,7 @@
             "form": {
                 "createTitle": "Add webhook",
                 "editTitle": "Edit webhook",
-                "hint": "FeatherPanel sends a POST request with a JSON body to this URL for every event you pick.",
+                "hint": "AegisOne sends a POST request with a JSON body to this URL for every event you pick.",
                 "url": "Payload URL",
                 "urlRequired": "Enter the payload URL",
                 "description": "Description",
@@ -19615,16 +19615,16 @@
                 "description": "Deliveries run in the background. A failed delivery is retried up to {attempts} times with growing delays (1 min, 5 min, 30 min, 2 h).",
                 "allowPrivate": "Allow private and local targets",
                 "allowPrivateHelp": "By default webhooks may only call public addresses. Turn this on to allow localhost, LAN and other private addresses, for example a billing system on the same server.",
-                "allowPrivateEnv": "Private targets are also allowed by the FEATHERPANEL_WEBHOOKS_ALLOW_PRIVATE environment variable.",
+                "allowPrivateEnv": "Private targets are also allowed by the AEGISONE_WEBHOOKS_ALLOW_PRIVATE environment variable.",
                 "saved": "Webhook settings saved",
                 "saveFailed": "Couldn't save webhook settings"
             },
             "verify": {
                 "title": "Verify requests",
                 "description": "Check the signature before you trust a request.",
-                "headerSignature": "X-FeatherPanel-Signature: \"sha256=\" + HMAC-SHA256 of \"<timestamp>.<raw body>\" with your secret.",
-                "headerTimestamp": "X-FeatherPanel-Timestamp: Unix time of the attempt. Reject requests older than a few minutes.",
-                "headerEvent": "X-FeatherPanel-Event and X-FeatherPanel-Delivery: event name and event ID (the same ID on retries, so you can skip duplicates).",
+                "headerSignature": "X-AegisOne-Signature: \"sha256=\" + HMAC-SHA256 of \"<timestamp>.<raw body>\" with your secret.",
+                "headerTimestamp": "X-AegisOne-Timestamp: Unix time of the attempt. Reject requests older than a few minutes.",
+                "headerEvent": "X-AegisOne-Event and X-AegisOne-Delivery: event name and event ID (the same ID on retries, so you can skip duplicates).",
                 "retries": "Answer with any 2xx status. Anything else, or no answer within 10 seconds, counts as a failure."
             },
             "deliveries": {
@@ -19665,7 +19665,7 @@
                 },
                 "web": {
                     "title": "Web hosting nodes",
-                    "description": "Control which FeatherQuilld web-hosting nodes this subject can view and manage."
+                    "description": "Control which AegisOneQuilld web-hosting nodes this subject can view and manage."
                 }
             },
             "restricted": "Restricted",
@@ -19876,7 +19876,7 @@
             "form": {
                 "createTitle": "Add Git repository",
                 "editTitle": "Edit Git repository",
-                "description": "Point FeatherPanel at a Git repository and branch that holds egg files.",
+                "description": "Point AegisOne at a Git repository and branch that holds egg files.",
                 "name": "Name",
                 "descriptionField": "Description",
                 "url": "Repository URL",
@@ -20119,7 +20119,7 @@
                 "refreshFailed": "Couldn't reach the agent on this node",
                 "configFailed": "Couldn't load the configuration",
                 "emptyTitle": "No nodes",
-                "emptyDescription": "Add a FeatherWings node first.",
+                "emptyDescription": "Add a AegisOneWings node first.",
                 "enabled": "Node added to the mesh",
                 "disabled": "Node removed from the mesh",
                 "agentUnreachable": "Node added, but its agent didn't answer. Install it with the configuration below.",
@@ -20135,7 +20135,7 @@
                 "behind": "Not up to date",
                 "relayBadge": "Relay",
                 "viaBadge": "Through {name}",
-                "wingsOutdated": "FeatherWings needs an update",
+                "wingsOutdated": "AegisOneWings needs an update",
                 "editTitle": "Mesh settings for {name}",
                 "editDescription": "How other nodes reach this node over WireGuard.",
                 "endpoint": "Endpoint",
@@ -20149,9 +20149,9 @@
                 "publicKey": "Public key",
                 "publicKeyHelp": "Filled in by the agent. Change it only if you set the key by hand.",
                 "configTitle": "Agent setup for {name}",
-                "configDescription": "Install FeatherProxy on the node, then use these files.",
-                "wingsConfig": "Add to the FeatherWings config.yml",
-                "configSteps": "Save the first file, start FeatherProxy, add the second block to FeatherWings and restart it. The agent sends its key to the panel on its first sync."
+                "configDescription": "Install AegisOneProxy on the node, then use these files.",
+                "wingsConfig": "Add to the AegisOneWings config.yml",
+                "configSteps": "Save the first file, start AegisOneProxy, add the second block to AegisOneWings and restart it. The agent sends its key to the panel on its first sync."
             },
             "proxies": {
                 "help": "Public ports on a node that forward to a server's private address.",
@@ -20300,10 +20300,10 @@
             "send": "Send",
             "terminalSubtitle": "Live container logs and commands.",
             "connection": {
-                "connecting": "Connecting to FeatherQuilld…",
-                "connected": "Connected to FeatherQuilld",
+                "connecting": "Connecting to AegisOneQuilld…",
+                "connected": "Connected to AegisOneQuilld",
                 "error": "Can't connect. Retrying…",
-                "disconnected": "Disconnected from FeatherQuilld",
+                "disconnected": "Disconnected from AegisOneQuilld",
                 "info": "Live logs will be available once connected."
             },
             "not_found": {
@@ -21215,7 +21215,7 @@
             "checks": {
                 "daemon_proxy_binary": {
                     "message": "Reverse proxy not installed",
-                    "detail": "Install Caddy or nginx on the web node (must match system.proxy.provider in FeatherQuilld config.yml)."
+                    "detail": "Install Caddy or nginx on the web node (must match system.proxy.provider in AegisOneQuilld config.yml)."
                 },
                 "daemon_docker": {
                     "message": "Docker not available",
@@ -21250,12 +21250,12 @@
             "sslTitle": "SSL (Let's Encrypt / ACME)",
             "sslStep1Caddy": "Install Caddy on the web node and open ports 80/443 (apt install caddy).",
             "sslStep1Nginx": "Install nginx on the web node and open ports 80/443 (apt install nginx).",
-            "sslStep1Traefik": "Make sure Traefik is running and watching the FeatherQuilld dynamic config file.",
+            "sslStep1Traefik": "Make sure Traefik is running and watching the AegisOneQuilld dynamic config file.",
             "sslStep2": "Certificates are issued over HTTP-01 using the site owner's account email. DNS must already point at the node; you don't need to set up Cloudflare for SSL.",
             "sslEnabledNote": "SSL is on. {provider} requests certificates automatically once DNS is correct.",
             "sslDisabledNote": "SSL is off, so visitors use plain HTTP. Turn on SSL, fix DNS and make sure the reverse proxy is running.",
             "backendTitle": "Backend port (internal)",
-            "backendBody": "FeatherQuilld gives your app container a loopback port, such as 20000. The reverse proxy forwards public traffic to it on 127.0.0.1.",
+            "backendBody": "AegisOneQuilld gives your app container a loopback port, such as 20000. The reverse proxy forwards public traffic to it on 127.0.0.1.",
             "backendWarning": "Don't open the backend port range on your firewall. To preview from your computer, use the SSH tunnel command below instead of the node's public IP.",
             "liveDnsResults": "Live DNS check results"
         },
@@ -21280,7 +21280,7 @@
                 "production": "Ready to sell"
             },
             "setup": {
-                "web_nodes": "Web nodes (FeatherQuilld)",
+                "web_nodes": "Web nodes (AegisOneQuilld)",
                 "webplates": "WebPlates (templates)",
                 "daemon": "Daemon connectivity",
                 "reverse_proxy": "Caddy / nginx / Traefik on node",
@@ -22679,7 +22679,7 @@
                         "checkHealth": "Check health",
                         "webNodeOptional": "Web node (optional)",
                         "allWebNodesGlobal": "All web nodes (global)",
-                        "scopeThisHostToAFeatherQuilld": "Scope this host to a FeatherQuilld web node, or leave global.",
+                        "scopeThisHostToAAegisOneQuilld": "Scope this host to a AegisOneQuilld web node, or leave global.",
                         "updated": "Updated"
                     }
                 }
@@ -22705,9 +22705,9 @@
                     "target": "Target"
                 }
             },
-            "feathercloud": {
+            "aegisonecloud": {
                 "marketplace": {
-                    "teamMythicMarketplaceProductsReleasesFpa": "Team Mythic marketplace products releases, .fpa downloads, and reviews."
+                    "teamMythicMarketplaceProductsReleasesFpa": "Team Mythic marketplace products releases, .aegisone downloads, and reviews."
                 },
                 "products": {
                     "shared": {
@@ -22737,19 +22737,19 @@
                     "user": "User"
                 }
             },
-            "featherpanelAiAgent": {
-                "youAreAHelpfulAssistantFor": "You are a helpful assistant for FeatherPanel…",
+            "aegisoneAiAgent": {
+                "youAreAHelpfulAssistantFor": "You are a helpful assistant for AegisOne…",
                 "userIsAnAdminWithFull": "User is an admin with full access…",
                 "reset": "Reset",
                 "tryAgain": "Try again"
             },
-            "featherpanelPremium": {
+            "aegisonePremium": {
                 "premiumSidebarEditor": {
                     "customLink": "Custom link"
                 },
                 "premium": "Premium"
             },
-            "featherzerotrust": {
+            "aegisonezerotrust": {
                 "tabs": {
                     "configTab": {
                         "smallJARsAreSuspicious": "Small JARs are suspicious"
@@ -22890,14 +22890,14 @@
                         "network": "Network:",
                         "set": "Set",
                         "static": "Static",
-                        "featherPanelWillOverrideTheseSettingsDuring": "(FeatherPanel will override these settings during cloning).",
+                        "aegisonePanelWillOverrideTheseSettingsDuring": "(AegisOne will override these settings during cloning).",
                         "confirm": "Confirm:",
                         "reviewSettingsAndClick": "Review settings and click",
                         "finish": "Finish",
                         "beforeYouConvertThisCTTo": "Before you convert this CT to a template, start it once and configure SSH so deployed clients can actually connect. Open",
                         "passwordAuthenticationYes": "PasswordAuthentication yes",
                         "permitRootLoginYes": "PermitRootLogin yes",
-                        "onceSSHSettingsAreCorrectEnsure": "Once SSH settings are correct, ensure the container also has the needed tools for FeatherPanel. Run:",
+                        "onceSSHSettingsAreCorrectEnsure": "Once SSH settings are correct, ensure the container also has the needed tools for AegisOne. Run:",
                         "stopTheContainerRightClickIt": "Stop the container. Right-click it in the Proxmox tree and select",
                         "convertToTemplate": "Convert to template",
                         "inTheTemplatesTabOfYour": "In the Templates tab of your VDS Node, add a new template using the VMID of the LXC template you just created. Ensure you select"
@@ -22943,14 +22943,14 @@
                         "importantBeforeConvertingBootTheVM": "Important before converting: boot the VM once and verify",
                         "inYourPlansProductsUseTemplate": "In your plans / products, use template ID",
                         "ifCreatesFailWith": "If creates fail with",
-                        "thisIsACommonFixFor": "This is a common fix for intermittent resize timeouts under load and is safe for directory / NFS / qcow2-backed storages used by FeatherPanel provisioning.",
-                        "vMsQEMUKVMProvideTheStrongest": "VMs (QEMU/KVM) provide the strongest isolation and best compatibility with modern workloads like Docker and complex networking. FeatherPanel developers and security experts recommend VMs over LXC for all commercial hosting applications to prevent container escapes and resource abuse."
+                        "thisIsACommonFixFor": "This is a common fix for intermittent resize timeouts under load and is safe for directory / NFS / qcow2-backed storages used by AegisOne provisioning.",
+                        "vMsQEMUKVMProvideTheStrongest": "VMs (QEMU/KVM) provide the strongest isolation and best compatibility with modern workloads like Docker and complex networking. AegisOne developers and security experts recommend VMs over LXC for all commercial hosting applications to prevent container escapes and resource abuse."
                     }
                 },
                 "create": {
-                    "forVDSConsoleAccessOverVNC": "After creating this node, open the FeatherTail tab for APT install commands. FeatherTail installs noVNC helpers on the Proxmox host.",
-                    "thenSelectTheVNCOptionDuring": "Console proxy settings stay under the Connection tab (vnc_upstream). FeatherTail replaces the old zip-based VNC agent install.",
-                    "afterCreateOpenFeatherTail": "After creating this node, open the FeatherTail tab for APT install commands. FeatherTail installs noVNC helpers on the Proxmox host; console proxy settings stay under Connection.",
+                    "forVDSConsoleAccessOverVNC": "After creating this node, open the AegisOneTail tab for APT install commands. AegisOneTail installs noVNC helpers on the Proxmox host.",
+                    "thenSelectTheVNCOptionDuring": "Console proxy settings stay under the Connection tab (vnc_upstream). AegisOneTail replaces the old zip-based VNC agent install.",
+                    "afterCreateOpenAegisOneTail": "After creating this node, open the AegisOneTail tab for APT install commands. AegisOneTail installs noVNC helpers on the Proxmox host; console proxy settings stay under Connection.",
                     "whenCreatingTheAPITokenMake": "When creating the API token, make sure to create it for the user"
                 }
             },
@@ -22984,7 +22984,7 @@
                         "leaveBlankOnUpdateToKeep": "Leave blank on update to keep the current password."
                     },
                     "selfUpdateTab": {
-                        "currentlyInstalledFeatherQuilldBinary": "Currently installed FeatherQuilld binary",
+                        "currentlyInstalledAegisOneQuilldBinary": "Currently installed AegisOneQuilld binary",
                         "availableFromUpstream": "Available from upstream"
                     },
                     "statusTab": {
@@ -23333,7 +23333,7 @@
             "infrastructure": "Infrastructure",
             "knowledgebase": "Knowledge base",
             "dev": "Developer",
-            "feathercloud": "FeatherCloud",
+            "aegisonecloud": "AegisOneCloud",
             "hosting-packages": "Hosting packages"
         }
     },
@@ -23377,7 +23377,7 @@
         },
         "webNodes": {
             "title": "No web nodes yet",
-            "description": "Web nodes run FeatherQuilld for website hosting. Connect one to start creating web spaces."
+            "description": "Web nodes run AegisOneQuilld for website hosting. Connect one to start creating web spaces."
         },
         "mounts": {
             "title": "No mounts yet",
@@ -23675,13 +23675,13 @@
             "server_body": "Put a node to work with a real server.",
             "docs_title": "Read the docs",
             "docs_body": "Guides for Wings, spells, plugins and more.",
-            "support_note": "FeatherPanel is non-profit. If it helps you, you can",
+            "support_note": "AegisOne is non-profit. If it helps you, you can",
             "support_link": "support the project"
         },
         "progress_label": "Setup progress",
         "keyboard_hint": "Tip: press Enter to continue, Alt + ← to go back, Alt + → to continue.",
         "hero": {
-            "title": "Welcome to FeatherPanel",
+            "title": "Welcome to AegisOne",
             "body": "Let's get your panel ready. A few quick steps and you are good to go.",
             "chip_time": "About 5 minutes",
             "chip_later": "Change anything later",
@@ -23758,7 +23758,7 @@
             "dismiss": "Dismiss"
         }
     },
-    "featheros": {
+    "aegisoneos": {
         "server_workspace": {
             "open": "Open server window",
             "group_manage": "Manage",
@@ -23985,7 +23985,7 @@
             "search": "Search",
             "settings": "Editor settings",
             "source_control": "Source control",
-            "welcome_title": "Welcome to FeatherOS Code",
+            "welcome_title": "Welcome to AegisOneOS Code",
             "welcome_explorer": "Open a file to start a workspace. Tabs and changes stay inside this editor window.",
             "open_file_hint": "Choose a server and file",
             "open_folder": "Open folder",
@@ -24362,7 +24362,7 @@
         },
         "wallpapers": {
             "aurora": "Aurora",
-            "feather": "Feather",
+            "aegisone": "AegisOne",
             "graphite": "Graphite",
             "meadow": "Meadow",
             "ocean": "Ocean",
@@ -24377,23 +24377,23 @@
         },
         "desktop_only": {
             "title": "Desktop only",
-            "body": "FeatherOS is designed for desktop browsers with a mouse and keyboard. Open this page on a computer to use the OS desktop.",
+            "body": "AegisOneOS is designed for desktop browsers with a mouse and keyboard. Open this page on a computer to use the OS desktop.",
             "back": "Back to dashboard"
         },
         "session": {
-            "checking": "Checking for another FeatherOS session…",
+            "checking": "Checking for another AegisOneOS session…",
             "other_tab_label": "Another browser tab",
             "blocked_tab_title": "Already open in another tab",
-            "blocked_tab_body": "This tab was kept idle to save resources and avoid conflicting desktop saves. Use the other tab, or move FeatherOS here.",
+            "blocked_tab_body": "This tab was kept idle to save resources and avoid conflicting desktop saves. Use the other tab, or move AegisOneOS here.",
             "blocked_device_title": "Already open on another device",
-            "blocked_device_body": "Only one FeatherOS session can run at a time so your desktop state stays consistent. Close the other session, or take over from here.",
+            "blocked_device_body": "Only one AegisOneOS session can run at a time so your desktop state stays consistent. Close the other session, or take over from here.",
             "stolen_title": "This session was closed",
-            "stolen_body": "FeatherOS moved to another tab or device to keep a single active desktop and protect your saved layout.",
+            "stolen_body": "AegisOneOS moved to another tab or device to keep a single active desktop and protect your saved layout.",
             "active_elsewhere": "Active session: {label}",
-            "use_here": "Use FeatherOS here",
+            "use_here": "Use AegisOneOS here",
             "back": "Back to dashboard",
             "safety_note": "Taking over closes the other session immediately so file edits and desktop state can't fight each other.",
-            "acquire_failed": "Couldn't start FeatherOS. Check your connection and try again."
+            "acquire_failed": "Couldn't start AegisOneOS. Check your connection and try again."
         },
         "mission": {
             "title": "Mission control",
@@ -24444,7 +24444,7 @@
             "saved": "Saved theme “{name}”",
             "import": "Import…",
             "imported": "Imported “{name}”",
-            "import_failed": "That file isn't a FeatherOS theme.",
+            "import_failed": "That file isn't a AegisOneOS theme.",
             "export": "Export",
             "apply_named": "Apply {name}",
             "builtin_midnight": "Midnight",
@@ -24481,13 +24481,13 @@
             "status_fullscreen": "Fullscreen, keyboard not captured",
             "status_locked": "Keyboard captured",
             "prompt_title": "Get the full keyboard",
-            "prompt_body": "Go fullscreen so Alt+Tab, the Win key and every shortcut work inside FeatherOS, like a real desktop.",
+            "prompt_body": "Go fullscreen so Alt+Tab, the Win key and every shortcut work inside AegisOneOS, like a real desktop.",
             "dont_ask": "Don't show again",
-            "description": "Fullscreen with keyboard lock: Alt+Tab, the Win key and its shortcuts go to FeatherOS instead of your computer. Hold Esc to leave.",
+            "description": "Fullscreen with keyboard lock: Alt+Tab, the Win key and its shortcuts go to AegisOneOS instead of your computer. Hold Esc to leave.",
             "description_no_lock": "Fullscreen. Your browser can't lock the keyboard, so Alt+Tab and the Win key may still go to your computer. Use Chrome or Edge for the full experience.",
             "enter": "Enter",
             "exit": "Exit",
-            "entered": "Immersive mode on. Alt+Tab and Win now belong to FeatherOS. Hold Esc to leave.",
+            "entered": "Immersive mode on. Alt+Tab and Win now belong to AegisOneOS. Hold Esc to leave.",
             "entered_no_lock": "Fullscreen on. Use Chrome or Edge to also capture Alt+Tab and the Win key.",
             "failed": "Your browser blocked fullscreen."
         },
@@ -24828,7 +24828,7 @@
             "webhookSecret": "Webhook signing secret",
             "secretKept": "Secret saved. Type a new one to replace it.",
             "secretPlaceholder": "Signing secret (optional)",
-            "signatureHint": "Requests carry X-FeatherPanel-Signature: sha256=HMAC(secret, timestamp + \".\" + body).",
+            "signatureHint": "Requests carry X-AegisOne-Signature: sha256=HMAC(secret, timestamp + \".\" + body).",
             "clearSecret": "Remove secret",
             "secretCleared": "Signing secret removed",
             "saved": "Alert settings saved",
@@ -25528,7 +25528,7 @@
         "subtitle": "The license this panel runs under, where to get its code, and the notices of the libraries in it.",
         "license": {
             "title": "{name} runs on free software",
-            "description": "FeatherPanel is published under the GNU Affero General Public License. That gives you rights over the code, including as a user of a hosted panel.",
+            "description": "AegisOne is published under the GNU Affero General Public License. That gives you rights over the code, including as a user of a hosted panel.",
             "software": "Software",
             "version": "Version",
             "licenseLabel": "License",
@@ -25568,7 +25568,7 @@
         "never": "Never",
         "mobileUptime": "{days7} in 7 days, {days30} in 30 days",
         "offlineNodes": "These web nodes are not responding, so their websites show the last known state: {nodes}",
-        "outdatedNodes": "Update FeatherQuilld on these web nodes to check their websites: {nodes}",
+        "outdatedNodes": "Update AegisOneQuilld on these web nodes to check their websites: {nodes}",
         "alertsOff": "Website alerts are turned off. Turn them on under Nodes, Status, Alerts, Settings.",
         "emptyTitle": "No websites yet",
         "emptyDescription": "Websites appear here once you create a webspace.",

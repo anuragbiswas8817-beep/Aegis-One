@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,15 +22,15 @@ import { useRouter } from 'next/navigation';
 import { useTranslation } from '@/contexts/TranslationContext';
 import axios from 'axios';
 import { invalidatePluginRoutesCache } from '@/hooks/usePluginRoutes';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { Checkbox } from '@/components/ui/checkbox';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { DataTable, RowActionsMenu, StatusDot, TableIdentity } from '@/components/featherui/DataTable';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { DataTable, RowActionsMenu, StatusDot, TableIdentity } from '@/components/aegisoneui/DataTable';
 import { pluginListStatus } from '@/lib/plugin-list-status';
 import { Sheet, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import {
@@ -67,7 +67,7 @@ import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { cn } from '@/lib/utils';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import {
-    FEATHERPANEL_CATEGORY_SLUG,
+    AEGISONE_CATEGORY_SLUG,
     type StoreItem,
     comparePluginVersions,
     downloadAndInstall,
@@ -78,7 +78,7 @@ import {
     productSlug,
     resolveInstallVersion,
     storeLatestVersion,
-} from '@/app/(app)/admin/feathercloud/products/_shared';
+} from '@/app/(app)/admin/aegisonecloud/products/_shared';
 
 interface ConfigField {
     name: string;
@@ -379,7 +379,7 @@ export default function PluginsPage() {
                     params: {
                         page: 1,
                         limit: 100,
-                        category: FEATHERPANEL_CATEGORY_SLUG,
+                        category: AEGISONE_CATEGORY_SLUG,
                         type: 'product',
                     },
                 });
@@ -938,14 +938,14 @@ export default function PluginsPage() {
                             <label className='cursor-pointer'>
                                 <Upload className='mr-2 h-4 w-4' />
                                 {t('admin.plugins.actions.upload')}
-                                <input type='file' accept='.fpa' className='hidden' onChange={onUploadPlugin} />
+                                <input type='file' accept='.aegisone' className='hidden' onChange={onUploadPlugin} />
                             </label>
                         </Button>
                         <Button size='sm' onClick={() => setConfirmUrlOpen(true)}>
                             <Plus className='mr-2 h-4 w-4' />
                             {t('admin.plugins.actions.install_url')}
                         </Button>
-                        <Button size='sm' variant='outline' onClick={() => router.push('/admin/feathercloud/products')}>
+                        <Button size='sm' variant='outline' onClick={() => router.push('/admin/aegisonecloud/products')}>
                             <Store className='mr-2 h-4 w-4' />
                             {t('admin.plugins.actions.store')}
                         </Button>
@@ -955,7 +955,7 @@ export default function PluginsPage() {
 
             {safeMode ? (
                 <div
-                    className='fp-surface-inset rounded-lg border px-4 py-3 text-sm'
+                    className='aegisone-surface-inset rounded-lg border px-4 py-3 text-sm'
                     data-testid='plugin-safe-mode-banner'
                 >
                     {t('admin.plugins.banners.safe_mode')}
@@ -965,11 +965,11 @@ export default function PluginsPage() {
             <WidgetRenderer widgets={getWidgets('admin-plugins', 'after-header')} />
 
             <div className='grid gap-3 sm:grid-cols-3'>
-                <div className='fp-surface rounded-lg border px-4 py-3'>
+                <div className='aegisone-surface rounded-lg border px-4 py-3'>
                     <p className='text-muted-foreground text-xs'>{t('admin.plugins.stats.installed')}</p>
                     <p className='mt-1 text-sm font-medium'>{plugins.length}</p>
                 </div>
-                <div className='fp-surface rounded-lg border px-4 py-3'>
+                <div className='aegisone-surface rounded-lg border px-4 py-3'>
                     <p className='text-muted-foreground text-xs'>{t('admin.plugins.stats.updates')}</p>
                     <p className='mt-1 text-sm font-medium'>
                         {storeError
@@ -981,7 +981,7 @@ export default function PluginsPage() {
                               : t('admin.plugins.stats.up_to_date')}
                     </p>
                 </div>
-                <div className='fp-surface rounded-lg border px-4 py-3'>
+                <div className='aegisone-surface rounded-lg border px-4 py-3'>
                     <p className='text-muted-foreground text-xs'>{t('admin.plugins.stats.issues')}</p>
                     <p className='mt-1 text-sm font-medium'>
                         {issueCount > 0
@@ -1258,7 +1258,7 @@ export default function PluginsPage() {
                                                     )}
                                                 </div>
                                                 {field.type === 'boolean' ? (
-                                                    <div className='fp-surface-inset flex items-center gap-3 rounded-lg border p-3'>
+                                                    <div className='aegisone-surface-inset flex items-center gap-3 rounded-lg border p-3'>
                                                         <input
                                                             type='checkbox'
                                                             checked={pluginConfig.settings[field.name] === 'true'}
@@ -1322,7 +1322,7 @@ export default function PluginsPage() {
                                             <Button
                                                 onClick={saveAllSettings}
                                                 disabled={savingSetting}
-                                                data-fp-save-shortcut
+                                                data-aegisone-save-shortcut
                                             >
                                                 {savingSetting ? (
                                                     <RefreshCw className='mr-2 h-4 w-4 animate-spin' />
@@ -1346,7 +1346,7 @@ export default function PluginsPage() {
                                 )}
                             </div>
 
-                            <div className='fp-surface-inset space-y-5 rounded-lg border p-6'>
+                            <div className='aegisone-surface-inset space-y-5 rounded-lg border p-6'>
                                 <div className='flex items-start justify-between gap-4'>
                                     <div className='space-y-1.5'>
                                         <h3 className='text-foreground text-base font-semibold'>
@@ -1450,7 +1450,7 @@ export default function PluginsPage() {
                                 )}
                             </div>
 
-                            <div className='fp-surface-inset space-y-5 rounded-lg border p-6'>
+                            <div className='aegisone-surface-inset space-y-5 rounded-lg border p-6'>
                                 <div className='space-y-1.5'>
                                     <h3 className='text-foreground text-base font-semibold'>
                                         {t('admin.plugins.drawers.config.spell_restrictions.title')}
@@ -1501,7 +1501,7 @@ export default function PluginsPage() {
                                                     )}
                                                 </Badge>
                                             </div>
-                                            <div className='fp-surface-inset flex flex-wrap gap-2 rounded-md border p-3'>
+                                            <div className='aegisone-surface-inset flex flex-wrap gap-2 rounded-md border p-3'>
                                                 {selectedSpellsDetails.map((spell) => (
                                                     <Badge
                                                         key={spell.id}
@@ -1704,7 +1704,7 @@ export default function PluginsPage() {
                                             className='bg-primary hover:bg-primary/90 w-full font-medium'
                                             onClick={saveSpellRestrictions}
                                             disabled={savingSpellRestrictions}
-                                            data-fp-save-shortcut
+                                            data-aegisone-save-shortcut
                                         >
                                             {savingSpellRestrictions ? (
                                                 <>
@@ -1787,7 +1787,7 @@ export default function PluginsPage() {
                                 {t('admin.plugins.dialogs.install_url.url_description')}
                             </p>
                         </div>
-                        <div className='text-foreground fp-surface-inset rounded-md border p-3 text-sm [&_svg]:text-amber-500'>
+                        <div className='text-foreground aegisone-surface-inset rounded-md border p-3 text-sm [&_svg]:text-amber-500'>
                             <div className='mb-1 flex items-center gap-2 font-semibold'>
                                 <AlertTriangle className='h-4 w-4' />
                                 {t('admin.plugins.dialogs.install_url.security_warning_title')}

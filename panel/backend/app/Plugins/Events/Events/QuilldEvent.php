@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class QuilldEvent implements PluginEvent
      */
     public static function onQuilldSftpAuthenticated(): string
     {
-        return 'featherpanel:quilld:sftp:authenticated';
+        return 'aegisone:quilld:sftp:authenticated';
     }
 
     /**
@@ -34,7 +34,7 @@ class QuilldEvent implements PluginEvent
      */
     public static function onQuilldWebSpaceRetrieved(): string
     {
-        return 'featherpanel:quilld:webspace:retrieved';
+        return 'aegisone:quilld:webspace:retrieved';
     }
 
     /**
@@ -42,7 +42,7 @@ class QuilldEvent implements PluginEvent
      */
     public static function onQuilldWebSpaceUpdated(): string
     {
-        return 'featherpanel:quilld:webspace:updated';
+        return 'aegisone:quilld:webspace:updated';
     }
 
     /**
@@ -50,7 +50,7 @@ class QuilldEvent implements PluginEvent
      */
     public static function onQuilldInstallRetrieved(): string
     {
-        return 'featherpanel:quilld:install:retrieved';
+        return 'aegisone:quilld:install:retrieved';
     }
 
     /**
@@ -58,7 +58,7 @@ class QuilldEvent implements PluginEvent
      */
     public static function onQuilldInstallCompleted(): string
     {
-        return 'featherpanel:quilld:install:completed';
+        return 'aegisone:quilld:install:completed';
     }
 
     /**
@@ -66,7 +66,7 @@ class QuilldEvent implements PluginEvent
      */
     public static function onQuilldTransferStatusReported(): string
     {
-        return 'featherpanel:quilld:transfer:status';
+        return 'aegisone:quilld:transfer:status';
     }
 
     /**
@@ -74,7 +74,7 @@ class QuilldEvent implements PluginEvent
      */
     public static function onQuilldActivityLogged(): string
     {
-        return 'featherpanel:quilld:activity:logged';
+        return 'aegisone:quilld:activity:logged';
     }
 
     /**
@@ -82,6 +82,6 @@ class QuilldEvent implements PluginEvent
      */
     public static function onQuilldConfigRetrieved(): string
     {
-        return 'featherpanel:quilld:config:retrieved';
+        return 'aegisone:quilld:config:retrieved';
     }
 }

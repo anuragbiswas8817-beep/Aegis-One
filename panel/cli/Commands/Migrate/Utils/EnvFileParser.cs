@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace FeatherCli.Commands.Migrate.Utils;
+namespace AegisOneCli.Commands.Migrate.Utils;
 
 public static class EnvFileParser
 {

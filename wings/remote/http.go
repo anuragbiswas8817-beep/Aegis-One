@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	"github.com/mythicalltd/featherwings/internal/metrics"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/metrics"
 	"io"
 	"net/http"
 	"strconv"
@@ -12,14 +12,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/mythicalltd/featherwings/internal/models"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/models"
 
 	"emperror.dev/errors"
 	"github.com/apex/log"
 	"github.com/cenkalti/backoff/v4"
 	"github.com/goccy/go-json"
 
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 // criticalHeaders are the headers Wings sets itself; custom headers from the
@@ -146,7 +146,7 @@ func (c *client) requestOnce(ctx context.Context, method, path string, body io.R
 	}
 
 	tokenId, token := c.credentials()
-	req.Header.Set("User-Agent", fmt.Sprintf("FeatherPanel Wings/v%s (id:%s)", system.Version, tokenId))
+	req.Header.Set("User-Agent", fmt.Sprintf("AegisOne Wings/v%s (id:%s)", system.Version, tokenId))
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Authorization", fmt.Sprintf("Bearer %s.%s", tokenId, token))

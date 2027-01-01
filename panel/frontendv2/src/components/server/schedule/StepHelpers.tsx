@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import * as React from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { toast } from 'sonner';
 import { testRegex } from './schedule-steps';
-import { Input } from '@/components/featherui/Input';
+import { Input } from '@/components/aegisoneui/Input';
 import { cn } from '@/lib/utils';
 
 /** Clickable {{variable}} chips; clicking copies the placeholder. */
@@ -64,7 +64,7 @@ export function RegexTester({ pattern, caseInsensitive }: { pattern: string; cas
     );
 
     return (
-        <div className='fp-surface-inset space-y-2 rounded-lg border p-3' data-testid='regex-tester'>
+        <div className='aegisone-surface-inset space-y-2 rounded-lg border p-3' data-testid='regex-tester'>
             <p className='text-muted-foreground text-xs font-semibold'>{t('serverTasks.steps.regex.tester')}</p>
             <Input
                 value={sample}

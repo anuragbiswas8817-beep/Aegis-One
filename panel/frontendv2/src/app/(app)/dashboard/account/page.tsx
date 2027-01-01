@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -193,8 +193,8 @@ export default function AccountPage() {
                     </Tab.List>
 
                     {/* One opaque card behind every tab, so text never sits straight on a bright or busy
-                        background. Cards inside it render as inset panels (fp-surface-group). */}
-                    <Tab.Panels className='fp-surface fp-surface-group min-w-0 rounded-lg border p-4 sm:p-6'>
+                        background. Cards inside it render as inset panels (aegisone-surface-group). */}
+                    <Tab.Panels className='aegisone-surface aegisone-surface-group min-w-0 rounded-lg border p-4 sm:p-6'>
                         {tabs.map((tab) => (
                             <Tab.Panel key={tab.id} className='focus:outline-none'>
                                 <tab.component />

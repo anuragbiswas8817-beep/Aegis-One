@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -33,7 +33,7 @@ export function EmailProviderHint({
     }
 
     return (
-        <div className='fp-surface-inset space-y-2 rounded-lg border p-4 text-sm'>
+        <div className='aegisone-surface-inset space-y-2 rounded-lg border p-4 text-sm'>
             <div className='flex flex-wrap items-center gap-2'>
                 <span className='text-foreground font-medium'>{preset.label}</span>
                 {preset.freeTier ? (

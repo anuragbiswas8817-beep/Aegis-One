@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -25,9 +25,9 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { cn } from '@/lib/utils';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { formatDateTimeInTz, formatRelativeTime } from '@/lib/dateUtils';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
@@ -186,7 +186,7 @@ export default function CategoryArticlesPage({ params }: { params: Promise<{ id:
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder={t('dashboard.knowledgebase.search_category')}
                         aria-label={t('dashboard.knowledgebase.search_category')}
-                        className='fp-surface-field placeholder:text-muted-foreground/70 focus:border-primary/50 focus:ring-primary/15 h-10 w-full rounded-lg border pr-9 pl-9 text-sm transition-colors outline-none focus:ring-2 [&::-webkit-search-cancel-button]:hidden'
+                        className='aegisone-surface-field placeholder:text-muted-foreground/70 focus:border-primary/50 focus:ring-primary/15 h-10 w-full rounded-lg border pr-9 pl-9 text-sm transition-colors outline-none focus:ring-2 [&::-webkit-search-cancel-button]:hidden'
                     />
                     {query && (
                         <button
@@ -205,7 +205,7 @@ export default function CategoryArticlesPage({ params }: { params: Promise<{ id:
             <WidgetRenderer widgets={getWidgets('dashboard-knowledgebase-category', 'before-articles-list')} />
             {articles.length === 0 ? (
                 search ? (
-                    <div className='fp-surface text-muted-foreground rounded-lg border px-4 py-8 text-center text-sm'>
+                    <div className='aegisone-surface text-muted-foreground rounded-lg border px-4 py-8 text-center text-sm'>
                         {t('dashboard.knowledgebase.no_results')}
                     </div>
                 ) : (
@@ -218,7 +218,7 @@ export default function CategoryArticlesPage({ params }: { params: Promise<{ id:
             ) : (
                 <ul
                     className={cn(
-                        'fp-surface divide-border/60 divide-y overflow-hidden rounded-lg border transition-opacity',
+                        'aegisone-surface divide-border/60 divide-y overflow-hidden rounded-lg border transition-opacity',
                         loading && 'opacity-60',
                     )}
                 >

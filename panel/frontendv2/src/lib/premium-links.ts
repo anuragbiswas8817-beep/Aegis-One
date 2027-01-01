@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -13,8 +13,8 @@ by the Free Software Foundation, either version 3 of the License, or
 See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
-/** FeatherPanel GitHub repository (star it to get free community Premium). */
-export const FEATHERPANEL_REPO_URL = 'https://github.com/MythicalLTD/FeatherPanel';
+/** AegisOne GitHub repository (star it to get free community Premium). */
+export const AEGISONE_REPO_URL = 'https://github.com/anuragbiswas8817-beep/Aegis-One';
 
-/** Donations to MythicalSystems through Hack Club HCB (FeatherPanel is a non-profit project). */
-export const FEATHERPANEL_DONATE_URL = 'https://hcb.hackclub.com/donations/start/mythicalsystems';
+/** Donations to MythicalSystems through Hack Club HCB (AegisOne is a non-profit project). */
+export const AEGISONE_DONATE_URL = 'https://hcb.hackclub.com/donations/start/mythicalsystems';

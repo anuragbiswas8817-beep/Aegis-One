@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,19 +15,19 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import axios from 'axios';
 import { Ticket as TicketIcon, Plus, Search, Trash2, MessageCircle, Inbox, Server as ServerIcon } from 'lucide-react';
-import { StatBand, type StatBandItem } from '@/components/featherui/StatBand';
+import { StatBand, type StatBandItem } from '@/components/aegisoneui/StatBand';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
 import { formatDateTimeInTz, formatRelativeTime } from '@/lib/dateUtils';
 import { cn } from '@/lib/utils';
 import { TicketPriorityTag, TicketStatusPill } from '@/components/tickets/TicketBits';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 
@@ -37,9 +37,9 @@ import { useSession } from '@/contexts/SessionContext';
 import Permissions from '@/lib/permissions';
 import { toast } from 'sonner';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { ListPagination } from '@/components/featherui/ListPagination';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 
 interface Category {
     id: number;
@@ -243,12 +243,12 @@ export default function TicketsPage() {
         };
 
         if (typeof window !== 'undefined') {
-            window.addEventListener('featherpanel:ticket-replied', onTicketReplied);
+            window.addEventListener('aegisone:ticket-replied', onTicketReplied);
         }
 
         return () => {
             if (typeof window !== 'undefined') {
-                window.removeEventListener('featherpanel:ticket-replied', onTicketReplied);
+                window.removeEventListener('aegisone:ticket-replied', onTicketReplied);
             }
         };
     }, [fetchTickets]);
@@ -415,7 +415,7 @@ export default function TicketsPage() {
 
             <WidgetRenderer widgets={getWidgets('dashboard-tickets', 'before-tickets-list')} />
             {loading ? (
-                <div className='fp-surface divide-border/50 divide-y overflow-hidden rounded-lg border'>
+                <div className='aegisone-surface divide-border/50 divide-y overflow-hidden rounded-lg border'>
                     {[1, 2, 3, 4].map((i) => (
                         <div key={i} className='flex items-center gap-4 px-4 py-4'>
                             <div className='min-w-0 flex-1 space-y-2'>
@@ -459,7 +459,7 @@ export default function TicketsPage() {
                     }
                 />
             ) : (
-                <div className='fp-surface overflow-hidden rounded-lg border'>
+                <div className='aegisone-surface overflow-hidden rounded-lg border'>
                     <ul className='divide-border/50 divide-y'>
                         {tickets.map((ticket) => {
                             const unread = Boolean(ticket.has_unread_messages_since_last_reply);

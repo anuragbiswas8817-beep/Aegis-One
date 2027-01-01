@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,7 +30,7 @@ use App\Chat\ServerBandwidth as BandwidthStore;
 
 /**
  * BServerBandwidthCollector - every 15 minutes, reads the daily network traffic of
- * every game server from each FeatherWings node (one /api/system/bandwidth call per
+ * every game server from each AegisOneWings node (one /api/system/bandwidth call per
  * node, in parallel) and stores it per server, UTC day and node. Then it tells
  * owners when a server reaches the warning share or the whole of its transfer
  * quota, once per period. Wings itself throttles or stops servers over quota.
@@ -45,7 +45,7 @@ class BServerBandwidthCollector implements TimeTask
     public function run()
     {
         $cron = new Cron('server-bandwidth-collector', '15M');
-        $force = getenv('FP_CRON_FORCE') === '1';
+        $force = getenv('AEGISONE_CRON_FORCE') === '1';
         try {
             $cron->runIfDue(function () {
                 $this->processTask();
@@ -82,7 +82,7 @@ class BServerBandwidthCollector implements TimeTask
         MinecraftColorCodeSupport::sendOutputWithNewLine('&aProcessing ServerBandwidthCollector...');
 
         $pdo = Database::getPdoConnection();
-        $servers = $pdo->query('SELECT id, uuid, uuidShort, name, owner_id, node_id, bandwidth_limit_gb, bandwidth_bonus_gb, bandwidth_bonus_period FROM featherpanel_servers WHERE node_id IS NOT NULL')
+        $servers = $pdo->query('SELECT id, uuid, uuidShort, name, owner_id, node_id, bandwidth_limit_gb, bandwidth_bonus_gb, bandwidth_bonus_period FROM aegisone_servers WHERE node_id IS NOT NULL')
             ->fetchAll(\PDO::FETCH_ASSOC);
         if ($servers === []) {
             MinecraftColorCodeSupport::sendOutputWithNewLine('&7No servers to collect bandwidth for');

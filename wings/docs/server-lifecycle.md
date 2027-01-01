@@ -1,6 +1,6 @@
 # Server Lifecycle & Management
 
-This document provides comprehensive documentation on server creation, installation, configuration synchronization, lifecycle management, and power control in FeatherWings.
+This document provides comprehensive documentation on server creation, installation, configuration synchronization, lifecycle management, and power control in AegisOneWings.
 
 ## Table of Contents
 
@@ -19,7 +19,7 @@ This document provides comprehensive documentation on server creation, installat
 
 ## Overview
 
-FeatherWings manages game server instances through a sophisticated lifecycle system that handles:
+AegisOneWings manages game server instances through a sophisticated lifecycle system that handles:
 
 - **Initial creation** via Panel API requests
 - **Installation** using Docker containers and egg scripts
@@ -87,7 +87,7 @@ Wings periodically verifies Docker against tracked process state (`docker.runtim
 
 ```mermaid
 flowchart TB
-    Panel[FeatherPanel] -->|POST /api/servers| Wings
+    Panel[AegisOne] -->|POST /api/servers| Wings
     Wings -->|GetServerConfiguration| Panel
     Panel -->|Returns ServerConfigurationResponse| Wings
     Wings -->|InitServer| Manager[Server Manager]
@@ -206,8 +206,8 @@ Container:
   Cmd: ["/bin/ash", "/mnt/install/install.sh"]
   WorkingDir: /mnt/server
   Mounts:
-    - /tmp/featherpanel/<uuid>:/mnt/install  # Install script
-    - /var/lib/featherpanel/volumes/<uuid>:/mnt/server  # Server data
+    - /tmp/aegisone/<uuid>:/mnt/install  # Install script
+    - /var/lib/aegisone/volumes/<uuid>:/mnt/server  # Server data
   Environment:
     - <all server environment variables>
   Limits:
@@ -411,7 +411,7 @@ sequenceDiagram
 
 1. **Stop Processes**: Force stop container
 2. **Close Filesystem**: Unmount and close filesystem handles
-3. **Delete Data**: Remove `/var/lib/featherpanel/volumes/<uuid>`
+3. **Delete Data**: Remove `/var/lib/aegisone/volumes/<uuid>`
 4. **Context Cancellation**: Cancel all background tasks
 5. **Event Cleanup**: Destroy event bus and websocket connections
 6. **Manager Removal**: Remove from active server list
@@ -455,8 +455,8 @@ sequenceDiagram
 
 ```yaml
 system:
-  data: /var/lib/featherpanel/volumes          # Server data directory
-  tmp_directory: /tmp/featherpanel              # Temp files for installs
+  data: /var/lib/aegisone/volumes          # Server data directory
+  tmp_directory: /tmp/aegisone              # Temp files for installs
   disk_check_interval: 150                      # Seconds between disk checks
   check_permissions_on_boot: true               # Verify file permissions
   crash_detection:
@@ -602,7 +602,7 @@ pie title Server States Across Wings Instance
 
 1. Check install logs: Available via websocket or Panel
 2. Verify Docker image exists and is accessible
-3. Check disk space in `/var/lib/featherpanel/volumes`
+3. Check disk space in `/var/lib/aegisone/volumes`
 4. Review installation script for errors
 5. Check installer limits: May need more memory/CPU
 
@@ -610,7 +610,7 @@ pie title Server States Across Wings Instance
 
 1. Verify Panel connectivity: Check `remote` URL in config.yml
 2. Check authentication: Verify `token_id` and `token`
-3. Review Wings logs: `/var/log/featherpanel/wings.log`
+3. Review Wings logs: `/var/log/aegisone/wings.log`
 4. Ensure Panel has correct node configuration
 
 ---

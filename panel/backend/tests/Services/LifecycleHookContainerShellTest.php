@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -206,7 +206,7 @@ class TestableLifecycleHookExecutor extends LifecycleHookExecutorService
 
     public function runShell(array $payload, array $nodeOverrides = []): array
     {
-        $node = array_merge(['daemon_type' => 'featherwings'], $nodeOverrides);
+        $node = array_merge(['daemon_type' => 'aegisonewings'], $nodeOverrides);
 
         return $this->executeContainerShell($payload, ['uuid' => 'uuid-1'], $node);
     }

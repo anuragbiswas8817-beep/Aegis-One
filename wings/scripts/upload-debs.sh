@@ -19,7 +19,7 @@ if [[ "${#deb_files[@]}" -eq 0 ]]; then
   shopt -s nullglob
   if [[ -n "${VERSION:-}" ]]; then
     VERSION="${VERSION#v}"
-    deb_files=("${OUT_DIR}/featherwings_${VERSION}"_*.deb)
+    deb_files=("${OUT_DIR}/aegisonewings_${VERSION}"_*.deb)
   else
     echo "No ${MANIFEST} found and VERSION is unset; refusing to upload every .deb in ${OUT_DIR}." >&2
     echo "Run ./scripts/build-deb.sh first, or set VERSION explicitly." >&2

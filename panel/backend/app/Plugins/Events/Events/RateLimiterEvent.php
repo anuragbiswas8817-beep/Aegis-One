@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class RateLimiterEvent implements PluginEvent
      */
     public static function onRateLimiterGlobalUpdated(): string
     {
-        return 'featherpanel:rate-limiter:global:update';
+        return 'aegisone:rate-limiter:global:update';
     }
 
     /**
@@ -34,7 +34,7 @@ class RateLimiterEvent implements PluginEvent
      */
     public static function onRateLimiterUpdated(): string
     {
-        return 'featherpanel:rate-limiter:update';
+        return 'aegisone:rate-limiter:update';
     }
 
     /**
@@ -42,7 +42,7 @@ class RateLimiterEvent implements PluginEvent
      */
     public static function onRateLimiterDeleted(): string
     {
-        return 'featherpanel:rate-limiter:delete';
+        return 'aegisone:rate-limiter:delete';
     }
 
     /**
@@ -50,6 +50,6 @@ class RateLimiterEvent implements PluginEvent
      */
     public static function onRateLimiterBulkUpdated(): string
     {
-        return 'featherpanel:rate-limiter:bulk:update';
+        return 'aegisone:rate-limiter:bulk:update';
     }
 }

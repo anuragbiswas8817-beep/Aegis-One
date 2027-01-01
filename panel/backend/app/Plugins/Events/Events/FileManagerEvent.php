@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class FileManagerEvent implements PluginEvent
      */
     public static function onFileRead(): string
     {
-        return 'featherpanel:admin:file_manager:file:read';
+        return 'aegisone:admin:file_manager:file:read';
     }
 
     /**
@@ -35,7 +35,7 @@ class FileManagerEvent implements PluginEvent
      */
     public static function onFileSaved(): string
     {
-        return 'featherpanel:admin:file_manager:file:saved';
+        return 'aegisone:admin:file_manager:file:saved';
     }
 
     /**
@@ -43,7 +43,7 @@ class FileManagerEvent implements PluginEvent
      */
     public static function onFileCreated(): string
     {
-        return 'featherpanel:admin:file_manager:file:created';
+        return 'aegisone:admin:file_manager:file:created';
     }
 
     /**
@@ -51,7 +51,7 @@ class FileManagerEvent implements PluginEvent
      */
     public static function onFileDeleted(): string
     {
-        return 'featherpanel:admin:file_manager:file:deleted';
+        return 'aegisone:admin:file_manager:file:deleted';
     }
 
     /**
@@ -59,7 +59,7 @@ class FileManagerEvent implements PluginEvent
      */
     public static function onDirectoryBrowsed(): string
     {
-        return 'featherpanel:admin:file_manager:directory:browsed';
+        return 'aegisone:admin:file_manager:directory:browsed';
     }
 
     // File Manager Error Events
@@ -68,6 +68,6 @@ class FileManagerEvent implements PluginEvent
      */
     public static function onFileManagerError(): string
     {
-        return 'featherpanel:admin:file_manager:error';
+        return 'aegisone:admin:file_manager:error';
     }
 }

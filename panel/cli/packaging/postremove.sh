@@ -7,15 +7,15 @@ case "${1:-}" in
   *) exit 0 ;;
 esac
 
-name="${DPKG_MAINTSCRIPT_PACKAGE:-feathercli}"
-if [ "$name" = "feathercli-dev" ] && [ -L /usr/local/bin/feathercli ] \
-  && [ "$(readlink /usr/local/bin/feathercli)" = "/usr/local/bin/feathercli-dev" ]; then
-  rm -f /usr/local/bin/feathercli
+name="${DPKG_MAINTSCRIPT_PACKAGE:-aegisonecli}"
+if [ "$name" = "aegisonecli-dev" ] && [ -L /usr/local/bin/aegisonecli ] \
+  && [ "$(readlink /usr/local/bin/aegisonecli)" = "/usr/local/bin/aegisonecli-dev" ]; then
+  rm -f /usr/local/bin/aegisonecli
 fi
 completions=/usr/share/bash-completion/completions
-if [ "$name" = "feathercli-dev" ] && [ -L "$completions/feathercli" ] \
-  && [ "$(readlink "$completions/feathercli")" = "$completions/feathercli-dev" ]; then
-  rm -f "$completions/feathercli"
+if [ "$name" = "aegisonecli-dev" ] && [ -L "$completions/aegisonecli" ] \
+  && [ "$(readlink "$completions/aegisonecli")" = "$completions/aegisonecli-dev" ]; then
+  rm -f "$completions/aegisonecli"
 fi
 
 exit 0

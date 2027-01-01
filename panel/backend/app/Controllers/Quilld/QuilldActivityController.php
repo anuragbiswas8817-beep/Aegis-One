@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Ingest activity batches from FeatherQuilld daemons.
+ * Ingest activity batches from AegisOneQuilld daemons.
  */
 class QuilldActivityController
 {
@@ -36,7 +36,7 @@ class QuilldActivityController
     {
         $webNode = $request->attributes->get('quilld_node');
         if (!is_array($webNode)) {
-            return ApiResponse::error('Invalid FeatherQuilld authentication', 'INVALID_QUILLD_AUTH', 403);
+            return ApiResponse::error('Invalid AegisOneQuilld authentication', 'INVALID_QUILLD_AUTH', 403);
         }
 
         $data = json_decode($request->getContent(), true);

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class DatabasesEvent implements PluginEvent
      */
     public static function onDatabasesRetrieved(): string
     {
-        return 'featherpanel:admin:databases:retrieved';
+        return 'aegisone:admin:databases:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class DatabasesEvent implements PluginEvent
      */
     public static function onDatabaseRetrieved(): string
     {
-        return 'featherpanel:admin:databases:database:retrieved';
+        return 'aegisone:admin:databases:database:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class DatabasesEvent implements PluginEvent
      */
     public static function onDatabaseCreated(): string
     {
-        return 'featherpanel:admin:databases:database:created';
+        return 'aegisone:admin:databases:database:created';
     }
 
     /**
@@ -51,7 +51,7 @@ class DatabasesEvent implements PluginEvent
      */
     public static function onDatabaseUpdated(): string
     {
-        return 'featherpanel:admin:databases:database:updated';
+        return 'aegisone:admin:databases:database:updated';
     }
 
     /**
@@ -59,7 +59,7 @@ class DatabasesEvent implements PluginEvent
      */
     public static function onDatabaseDeleted(): string
     {
-        return 'featherpanel:admin:databases:database:deleted';
+        return 'aegisone:admin:databases:database:deleted';
     }
 
     /**
@@ -67,7 +67,7 @@ class DatabasesEvent implements PluginEvent
      */
     public static function onDatabasesByNodeRetrieved(): string
     {
-        return 'featherpanel:admin:databases:by:node:retrieved';
+        return 'aegisone:admin:databases:by:node:retrieved';
     }
 
     /**
@@ -75,7 +75,7 @@ class DatabasesEvent implements PluginEvent
      */
     public static function onDatabaseHealthChecked(): string
     {
-        return 'featherpanel:admin:databases:database:health:checked';
+        return 'aegisone:admin:databases:database:health:checked';
     }
 
     /**
@@ -83,7 +83,7 @@ class DatabasesEvent implements PluginEvent
      */
     public static function onDatabaseConnectionTested(): string
     {
-        return 'featherpanel:admin:databases:connection:tested';
+        return 'aegisone:admin:databases:connection:tested';
     }
 
     // Databases Error Events
@@ -92,7 +92,7 @@ class DatabasesEvent implements PluginEvent
      */
     public static function onDatabasesError(): string
     {
-        return 'featherpanel:admin:databases:error';
+        return 'aegisone:admin:databases:error';
     }
 
     /**
@@ -100,7 +100,7 @@ class DatabasesEvent implements PluginEvent
      */
     public static function onDatabaseNotFound(): string
     {
-        return 'featherpanel:admin:databases:database:not:found';
+        return 'aegisone:admin:databases:database:not:found';
     }
 
     /**
@@ -108,6 +108,6 @@ class DatabasesEvent implements PluginEvent
      */
     public static function onDatabaseConnectionError(): string
     {
-        return 'featherpanel:admin:databases:database:connection:error';
+        return 'aegisone:admin:databases:database:connection:error';
     }
 }

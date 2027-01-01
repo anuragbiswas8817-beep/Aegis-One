@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -242,7 +242,7 @@ class PluginEventsTest extends TestCase
      */
     private function isolateHealth(): callable
     {
-        $dir = sys_get_temp_dir() . '/fp-ev-health-' . uniqid('', true);
+        $dir = sys_get_temp_dir() . '/aegisone-ev-health-' . uniqid('', true);
         mkdir($dir, 0777, true);
         PluginHealth::setLogDir($dir);
         PluginIsolation::reset();

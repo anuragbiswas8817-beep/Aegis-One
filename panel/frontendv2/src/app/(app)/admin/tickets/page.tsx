@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -26,21 +26,21 @@ import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { TicketPriorityTag, TicketStatusPill } from '@/components/tickets/TicketBits';
 import { Ticket, Trash2, RefreshCw, CalendarDays, Sun, MessagesSquare, Server, X } from 'lucide-react';
-import { StatBand, type StatBandItem } from '@/components/featherui/StatBand';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { StatBand, type StatBandItem } from '@/components/aegisoneui/StatBand';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { Button } from '@/components/featherui/Button';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { Button } from '@/components/aegisoneui/Button';
 import { toast } from 'sonner';
 import Link from 'next/link';
 import { Select } from '@/components/ui/select-native';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { usePersistedListFilters } from '@/hooks/usePersistedListFilters';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 interface User {
     id: number;
@@ -82,7 +82,7 @@ interface Pagination {
     hasPrev: boolean;
 }
 
-const TICKETS_LIST_FILTERS_KEY = 'featherpanel_admin_tickets_filters_v1';
+const TICKETS_LIST_FILTERS_KEY = 'aegisone_admin_tickets_filters_v1';
 const TICKETS_LIST_FILTERS_DEFAULTS = {
     searchQuery: '',
     statusFilter: 'all',
@@ -400,7 +400,7 @@ export default function TicketsPage() {
             ) : (
                 <div className='space-y-4'>
                     <WidgetRenderer widgets={getWidgets('admin-tickets', 'before-list')} />
-                    <ul className='fp-surface divide-border/50 divide-y overflow-hidden rounded-lg border'>
+                    <ul className='aegisone-surface divide-border/50 divide-y overflow-hidden rounded-lg border'>
                         {tickets.map((ticket) => {
                             const activityAt = ticket.updated_at || ticket.created_at;
                             return (

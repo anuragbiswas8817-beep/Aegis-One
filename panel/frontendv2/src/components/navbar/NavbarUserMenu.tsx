@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -38,7 +38,7 @@ import { HIDDEN_IP_PLACEHOLDER } from '@/lib/ip-mask';
 import type { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import { RoleBadge } from '@/components/RoleBadge';
 import { cn, copyToClipboard } from '@/lib/utils';
-import { PoweredByFeatherPanel } from '@/components/branding/PoweredByFeatherPanel';
+import { PoweredByAegisOne } from '@/components/branding/PoweredByAegisOne';
 import type { UserInfo } from '@/contexts/SessionContext';
 import type { AppSettings } from '@/types/settings';
 import { isModuleEnabled } from '@/lib/modules';
@@ -218,8 +218,8 @@ export function NavbarUserMenu({
                 leaveFrom='transform opacity-100 scale-100 translate-y-0'
                 leaveTo='transform opacity-0 scale-[0.97] translate-y-1'
             >
-                <Menu.Items className='fp-menu-surface absolute right-0 z-50 mt-2 w-[min(20rem,calc(100vw-1rem))] origin-top-right overflow-hidden rounded-lg border focus:outline-none sm:w-72'>
-                    <div className='relative border-b border-[var(--fp-surface-border)] px-4 py-4'>
+                <Menu.Items className='aegisone-menu-surface absolute right-0 z-50 mt-2 w-[min(20rem,calc(100vw-1rem))] origin-top-right overflow-hidden rounded-lg border focus:outline-none sm:w-72'>
+                    <div className='relative border-b border-[var(--aegisone-surface-border)] px-4 py-4'>
                         <div className='flex items-start gap-3'>
                             <UserAvatar
                                 user={user}
@@ -398,7 +398,7 @@ export function NavbarUserMenu({
 
                     <PluginSlot id='shell.user-menu' className='border-border/40 border-t px-2 py-1' showActions />
                     <div className='border-border/40 border-t px-3 py-2'>
-                        <PoweredByFeatherPanel variant='menu' />
+                        <PoweredByAegisOne variant='menu' />
                     </div>
                 </Menu.Items>
             </Transition>

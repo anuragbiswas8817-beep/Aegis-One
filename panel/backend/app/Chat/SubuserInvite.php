@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ use App\App;
  */
 class SubuserInvite
 {
-    private static string $table = 'featherpanel_server_subuser_invites';
+    private static string $table = 'aegisone_server_subuser_invites';
 
     /** @return array{id: int, token: string}|null */
     public static function create(int $serverId, int $createdBy, array $permissions, int $expiresInSeconds, int $maxUses): ?array
@@ -80,7 +80,7 @@ class SubuserInvite
         $pdo = Database::getPdoConnection();
         $stmt = $pdo->prepare(
             'SELECT i.id, i.permissions, i.max_uses, i.uses, i.expires_at, i.created_at, u.username AS created_by_username FROM ' . self::$table . ' i
-             LEFT JOIN featherpanel_users u ON u.id = i.created_by
+             LEFT JOIN aegisone_users u ON u.id = i.created_by
              WHERE i.server_id = :server_id AND i.revoked_at IS NULL AND i.expires_at > :now AND i.uses < i.max_uses ORDER BY i.id DESC LIMIT 50'
         );
         $stmt->execute(['server_id' => $serverId, 'now' => date('Y-m-d H:i:s')]);

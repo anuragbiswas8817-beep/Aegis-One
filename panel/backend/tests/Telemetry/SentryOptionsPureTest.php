@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,13 +28,13 @@ final class SentryOptionsPureTest extends TestCase
             'SENTRY_DSN' => 'https://public@example.invalid/1',
             'SENTRY_ENVIRONMENT' => 'staging',
             'SENTRY_TRACES_SAMPLE_RATE' => '0.5',
-            'SENTRY_RELEASE' => 'featherpanel@test',
+            'SENTRY_RELEASE' => 'aegisone@test',
         ]);
 
         self::assertNull($opts['dsn']);
         self::assertSame('staging', $opts['environment']);
         self::assertSame(0.5, $opts['traces_sample_rate']);
-        self::assertSame('featherpanel@test', $opts['release']);
+        self::assertSame('aegisone@test', $opts['release']);
         self::assertFalse($opts['send_default_pii']);
         self::assertSame('none', $opts['max_request_body_size']);
         self::assertSame([SentryTelemetry::class, 'sanitizeEvent'], $opts['before_send']);

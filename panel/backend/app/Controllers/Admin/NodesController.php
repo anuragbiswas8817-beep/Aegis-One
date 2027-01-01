@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -38,7 +38,7 @@ use App\Helpers\DaemonCapabilities;
 use App\CloudFlare\CloudFlareRealIP;
 use App\Services\NodeVisibilityService;
 use App\Plugins\Events\Events\NodesEvent;
-use App\Helpers\FeatherWingsConfigBuilder;
+use App\Helpers\AegisOneWingsConfigBuilder;
 use Symfony\Component\HttpFoundation\Request;
 use App\Observability\NodeDaemonObservability;
 use App\Services\Wings\AllocationFirewallSync;
@@ -60,8 +60,8 @@ use App\Services\Wings\Exceptions\WingsConnectionException;
         new OA\Property(
             property: 'daemon_type',
             type: 'string',
-            enum: ['featherwings', 'wings_rs'],
-            description: 'Node daemon implementation (FeatherWings or Calagopus wings-rs)'
+            enum: ['aegisonewings', 'wings_rs'],
+            description: 'Node daemon implementation (AegisOneWings or Calagopus wings-rs)'
         ),
         new OA\Property(
             property: 'capabilities',
@@ -117,9 +117,9 @@ use App\Services\Wings\Exceptions\WingsConnectionException;
         new OA\Property(
             property: 'daemon_type',
             type: 'string',
-            enum: ['featherwings', 'wings_rs'],
+            enum: ['aegisonewings', 'wings_rs'],
             description: 'Daemon implementation for this node',
-            default: 'featherwings'
+            default: 'aegisonewings'
         ),
         new OA\Property(
             property: 'public_ip_v4',
@@ -156,7 +156,7 @@ use App\Services\Wings\Exceptions\WingsConnectionException;
         new OA\Property(
             property: 'daemon_type',
             type: 'string',
-            enum: ['featherwings', 'wings_rs'],
+            enum: ['aegisonewings', 'wings_rs'],
             description: 'Daemon implementation for this node'
         ),
         new OA\Property(
@@ -414,7 +414,7 @@ class NodesController
         $data['daemon_token'] = Node::generateDaemonToken();
 
         $data['daemon_type'] = DaemonCapabilities::normalizeType(
-            (string) ($data['daemon_type'] ?? DaemonCapabilities::TYPE_FEATHERWINGS)
+            (string) ($data['daemon_type'] ?? DaemonCapabilities::TYPE_AEGISONEWINGS)
         );
         $caps = DaemonCapabilities::forType($data['daemon_type']);
         if (!isset($data['daemonBase']) || trim((string) $data['daemonBase']) === '') {
@@ -595,7 +595,7 @@ class NodesController
 
         if (array_key_exists('daemon_type', $data)) {
             $currentType = DaemonCapabilities::normalizeType(
-                (string) ($node['daemon_type'] ?? DaemonCapabilities::TYPE_FEATHERWINGS)
+                (string) ($node['daemon_type'] ?? DaemonCapabilities::TYPE_AEGISONEWINGS)
             );
             $requestedType = DaemonCapabilities::normalizeType((string) $data['daemon_type']);
             if ($requestedType !== $currentType) {
@@ -1236,7 +1236,7 @@ class NodesController
             }
             try {
                 $result = Wings::fromNode($node, 15)->getConfig()->pushPanelConfiguration(Node::buildPanelConfigurationPayload(array_merge($node, $data)));
-                // FeatherWings answers applied=false when ignore_panel_config_updates is set.
+                // AegisOneWings answers applied=false when ignore_panel_config_updates is set.
                 if (($result['applied'] ?? true) === false) {
                     return ApiResponse::error('The node ignores panel config updates (ignore_panel_config_updates); tokens were not rotated', 'NODE_CREDENTIAL_PROPAGATION_IGNORED', 409);
                 }
@@ -1269,7 +1269,7 @@ class NodesController
     #[OA\Get(
         path: '/api/admin/nodes/{id}/setup-command',
         summary: 'Get node setup command',
-        description: 'Returns install command (step 1) and setup command (step 2) to configure the node. Step 1 installs FeatherWings only; step 2 runs the interactive featherwings configure wizard.',
+        description: 'Returns install command (step 1) and setup command (step 2) to configure the node. Step 1 installs AegisOneWings only; step 2 runs the interactive aegisonewings configure wizard.',
         tags: ['Admin - Nodes'],
         parameters: [
             new OA\Parameter(
@@ -1288,9 +1288,9 @@ class NodesController
                     properties: [
                         new OA\Property(property: 'panel_url', type: 'string', description: 'Panel base URL'),
                         new OA\Property(property: 'config_url', type: 'string', description: 'Full URL to fetch config (GET with Wings Bearer token)'),
-                        new OA\Property(property: 'install_command', type: 'string', description: 'Step 1: Install FeatherWings on the node (binary + Docker, no SSL)'),
-                        new OA\Property(property: 'setup_command', type: 'string', description: 'Step 2: Run featherwings configure (handles node join, SSL, and systemd)'),
-                        new OA\Property(property: 'config_path_hint', type: 'string', description: 'Suggested config path on the node (e.g. /etc/featherpanel/config.yml)'),
+                        new OA\Property(property: 'install_command', type: 'string', description: 'Step 1: Install AegisOneWings on the node (binary + Docker, no SSL)'),
+                        new OA\Property(property: 'setup_command', type: 'string', description: 'Step 2: Run aegisonewings configure (handles node join, SSL, and systemd)'),
+                        new OA\Property(property: 'config_path_hint', type: 'string', description: 'Suggested config path on the node (e.g. /etc/aegisone/config.yml)'),
                     ]
                 )
             ),
@@ -1315,7 +1315,7 @@ class NodesController
 
         $caps = DaemonCapabilities::fromNode($node);
         $configYaml = Node::generateWingsConfigYaml($node, $panelUrl);
-        $joinYaml = FeatherWingsConfigBuilder::buildJoinConfigYaml($node, $panelUrl);
+        $joinYaml = AegisOneWingsConfigBuilder::buildJoinConfigYaml($node, $panelUrl);
         $commands = $caps->buildSetupCommands($panelUrl, $configUrl, $bearer, $configYaml, $joinYaml);
         $defaults = $caps->defaults();
 
@@ -1697,7 +1697,7 @@ class NodesController
                     new OA\Property(
                         property: 'values',
                         type: 'object',
-                        description: 'Configuration values to update using dot notation (e.g., {"api.port": 8443, "system.root_directory": "/var/lib/featherpanel"})',
+                        description: 'Configuration values to update using dot notation (e.g., {"api.port": 8443, "system.root_directory": "/var/lib/aegisone"})',
                         additionalProperties: true
                     ),
                     new OA\Property(property: 'restart', type: 'boolean', description: 'Whether to restart Wings after update', default: false),
@@ -1845,8 +1845,8 @@ class NodesController
 
     #[OA\Get(
         path: '/api/admin/nodes/{id}/version-status',
-        summary: 'Check FeatherWings version status',
-        description: 'Check if the node\'s FeatherWings version matches the latest version available on GitHub. Compares the installed version with the latest release from mythicalltd/featherwings repository.',
+        summary: 'Check AegisOneWings version status',
+        description: 'Check if the node\'s AegisOneWings version matches the latest version available on GitHub. Compares the installed version with the latest release from anuragbiswas8817-beep/aegisonewings repository.',
         tags: ['Admin - Nodes'],
         parameters: [
             new OA\Parameter(
@@ -1863,7 +1863,7 @@ class NodesController
                 description: 'Version status retrieved successfully',
                 content: new OA\JsonContent(
                     properties: [
-                        new OA\Property(property: 'current_version', type: 'string', description: 'Currently installed FeatherWings version'),
+                        new OA\Property(property: 'current_version', type: 'string', description: 'Currently installed AegisOneWings version'),
                         new OA\Property(property: 'latest_version', type: 'string', nullable: true, description: 'Latest available version from GitHub'),
                         new OA\Property(property: 'is_up_to_date', type: 'boolean', description: 'Whether the installed version matches the latest'),
                         new OA\Property(property: 'update_available', type: 'boolean', description: 'Whether an update is available'),
@@ -1927,7 +1927,7 @@ class NodesController
                         'timeout' => 5,
                         'verify' => true,
                         'headers' => [
-                            'User-Agent' => 'FeatherPanel',
+                            'User-Agent' => 'AegisOne',
                             'Accept' => 'application/vnd.github.v3+json',
                         ],
                     ]);
@@ -2165,7 +2165,7 @@ class NodesController
     }
 
     /**
-     * Map FeatherPanel self-update options to Calagopus POST /api/system/upgrade payload.
+     * Map AegisOne self-update options to Calagopus POST /api/system/upgrade payload.
      *
      * @param array<string, mixed> $options
      *
@@ -2229,7 +2229,7 @@ class NodesController
         // pointing the upgrade mechanism at an attacker-controlled repository.
         $allowedRepos = [
             'calagopus/wings',
-            'mythicalltd/featherwings',
+            'anuragbiswas8817-beep/aegisonewings',
         ];
         if (!in_array($owner . '/' . $repo, $allowedRepos, true)) {
             return [
@@ -2275,7 +2275,7 @@ class NodesController
                 'timeout' => 10,
                 'verify' => true,
                 'headers' => [
-                    'User-Agent' => 'FeatherPanel',
+                    'User-Agent' => 'AegisOne',
                     'Accept' => 'application/vnd.github.v3+json',
                 ],
             ]);

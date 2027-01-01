@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import type { AppSettings } from '@/types/settings';
 
-const PMA_AUTH_CONTEXT_KEY = 'fp_pma_auth';
+const PMA_AUTH_CONTEXT_KEY = 'aegisone_pma_auth';
 const PMA_AUTH_CONTEXT_VERSION = 1;
 
 export type PmaAuthContext = {
@@ -50,7 +50,7 @@ type TranslateFn = (key: string, params?: Record<string, string>) => string;
 
 function sanitizePmaAppUrl(url: string): string {
     const trimmed = (url || '').trim();
-    if (!trimmed || trimmed.includes('featherpanel.mythical.systems')) {
+    if (!trimmed || trimmed.includes('aegisone.mythical.systems')) {
         return '/';
     }
     return trimmed;

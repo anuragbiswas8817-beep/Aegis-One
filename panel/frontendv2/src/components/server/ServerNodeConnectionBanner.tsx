@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -33,7 +33,7 @@ export function ServerNodeConnectionBanner() {
     return (
         <div
             role='status'
-            className='fp-surface-inset mb-4 flex items-start gap-3 rounded-lg border px-3.5 py-2.5 text-sm'
+            className='aegisone-surface-inset mb-4 flex items-start gap-3 rounded-lg border px-3.5 py-2.5 text-sm'
         >
             <Icon className='mt-0.5 h-4 w-4 shrink-0 text-amber-500' />
             <div className='min-w-0 flex-1'>

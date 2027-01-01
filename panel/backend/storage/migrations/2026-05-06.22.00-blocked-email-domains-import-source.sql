@@ -1,4 +1,4 @@
-ALTER TABLE `featherpanel_blocked_email_domains`
+ALTER TABLE `aegisone_blocked_email_domains`
 MODIFY COLUMN `source`
     ENUM('manual','preset','import')
     NOT NULL DEFAULT 'manual'

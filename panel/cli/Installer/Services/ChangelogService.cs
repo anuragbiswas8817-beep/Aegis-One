@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
-/// <summary>One FeatherPanel release with its changelog, grouped the way mythicalsystems.org/changelogs shows it.</summary>
+/// <summary>One AegisOne release with its changelog, grouped the way mythicalsystems.org/changelogs shows it.</summary>
 public sealed record PanelRelease(
     string Version,
     DateTime? Published,
@@ -24,13 +24,15 @@ public sealed record PanelRelease(
 
 /// <summary>
 /// What changed between the installed panel and the newest release. The changelog comes from
-/// mythicalsystems.org/changelogs (structured: added, improved, fixed…) through <see cref="Inertia"/>; GitHub releases
-/// are the fallback. Shown before an update and from the Panel section.
+/// GitHub releases (or an optional Inertia changelog page via $AEGISONE_CHANGELOG_URL). Shown before an update
+/// and from the Panel section.
 /// </summary>
 public static class ChangelogService
 {
-    public const string PageUrl = "https://www.mythicalsystems.org/changelogs?project=featherpanel";
-    private const string GitHubApi = "https://api.github.com/repos/MythicalLTD/FeatherPanel/releases?per_page=30";
+    public const string PageUrl = "https://github.com/anuragbiswas8817-beep/Aegis-One/releases";
+    private static string GitHubApi =>
+        $"https://api.github.com/repos/{InstallerOptions.Env("AEGISONE_GITHUB_OWNER") ?? "anuragbiswas8817-beep"}/" +
+        $"{InstallerOptions.Env("AEGISONE_GITHUB_REPO") ?? "Aegis-One"}/releases?per_page=30";
 
     private static (DateTime At, IReadOnlyList<PanelRelease> Releases)? _cache;
 
@@ -41,16 +43,21 @@ public static class ChangelogService
     {
         if (_cache is { } c && DateTime.UtcNow - c.At < TimeSpan.FromHours(1)) return c.Releases;
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("feathercli");
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("aegisonecli");
         IReadOnlyList<PanelRelease> releases = Array.Empty<PanelRelease>();
-        try
+        // Optional structured changelog page (Inertia); skipped for the default GitHub releases page.
+        var changelogUrl = InstallerOptions.Env("AEGISONE_CHANGELOG_URL") ?? PageUrl;
+        if (!changelogUrl.Contains("github.com", StringComparison.OrdinalIgnoreCase))
         {
-            var json = await Inertia.FetchAsync(http, PageUrl, "changelogs/index", "releases", ct);
-            if (json != null) releases = FromInertia(json);
-        }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
-        {
-            InstallLog.Warn($"Changelog from mythicalsystems.org failed: {ex.Message}");
+            try
+            {
+                var json = await Inertia.FetchAsync(http, changelogUrl, "changelogs/index", "releases", ct);
+                if (json != null) releases = FromInertia(json);
+            }
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
+            {
+                InstallLog.Warn($"Changelog page fetch failed: {ex.Message}");
+            }
         }
         if (releases.Count == 0)
         {

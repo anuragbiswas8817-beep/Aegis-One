@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -33,9 +33,9 @@ use App\Chat\Database;
 final class NodeVisibilityService
 {
     private const NODE_TABLES = [
-        'wings' => 'featherpanel_nodes',
-        'vm' => 'featherpanel_vm_nodes',
-        'web' => 'featherpanel_web_nodes',
+        'wings' => 'aegisone_nodes',
+        'vm' => 'aegisone_vm_nodes',
+        'web' => 'aegisone_web_nodes',
     ];
 
     public static function getEffectiveAllowedNodeIds(?array $user, string $nodeType): ?array
@@ -120,7 +120,7 @@ final class NodeVisibilityService
     public static function withLock(string $key, callable $callback): mixed
     {
         $pdo = Database::getPdoConnection();
-        $name = 'fp_nv_' . md5($key);
+        $name = 'aegisone_nv_' . md5($key);
         $acquire = $pdo->prepare('SELECT GET_LOCK(:name, 10)');
         $acquire->execute(['name' => $name]);
         if ((int) $acquire->fetchColumn() !== 1) {
@@ -216,7 +216,7 @@ final class NodeVisibilityService
         self::assertNodeType($nodeType);
         $pdo = Database::getPdoConnection();
         $stmt = $pdo->prepare(
-            'SELECT id FROM featherpanel_node_visibility_policies WHERE subject_type = :subject_type AND subject_id = :subject_id AND node_type = :node_type LIMIT 1'
+            'SELECT id FROM aegisone_node_visibility_policies WHERE subject_type = :subject_type AND subject_id = :subject_id AND node_type = :node_type LIMIT 1'
         );
         $stmt->execute([
             'subject_type' => $subjectType,
@@ -229,7 +229,7 @@ final class NodeVisibilityService
         }
 
         $nodes = $pdo->prepare(
-            'SELECT node_id FROM featherpanel_node_visibility_allowed_nodes WHERE policy_id = :policy_id ORDER BY node_id ASC'
+            'SELECT node_id FROM aegisone_node_visibility_allowed_nodes WHERE policy_id = :policy_id ORDER BY node_id ASC'
         );
         $nodes->execute(['policy_id' => (int) $policyId]);
 
@@ -259,7 +259,7 @@ final class NodeVisibilityService
 
         try {
             $lookup = $pdo->prepare(
-                'SELECT id FROM featherpanel_node_visibility_policies WHERE subject_type = :subject_type AND subject_id = :subject_id AND node_type = :node_type LIMIT 1'
+                'SELECT id FROM aegisone_node_visibility_policies WHERE subject_type = :subject_type AND subject_id = :subject_id AND node_type = :node_type LIMIT 1'
             );
             $lookup->execute([
                 'subject_type' => $subjectType,
@@ -270,7 +270,7 @@ final class NodeVisibilityService
 
             if (!$enabled) {
                 if ($policyId !== false) {
-                    $delete = $pdo->prepare('DELETE FROM featherpanel_node_visibility_policies WHERE id = :id');
+                    $delete = $pdo->prepare('DELETE FROM aegisone_node_visibility_policies WHERE id = :id');
                     $delete->execute(['id' => (int) $policyId]);
                 }
                 if ($ownsTransaction) {
@@ -282,7 +282,7 @@ final class NodeVisibilityService
 
             if ($policyId === false) {
                 $insert = $pdo->prepare(
-                    'INSERT INTO featherpanel_node_visibility_policies (subject_type, subject_id, node_type) VALUES (:subject_type, :subject_id, :node_type)'
+                    'INSERT INTO aegisone_node_visibility_policies (subject_type, subject_id, node_type) VALUES (:subject_type, :subject_id, :node_type)'
                 );
                 $insert->execute([
                     'subject_type' => $subjectType,
@@ -292,13 +292,13 @@ final class NodeVisibilityService
                 $policyId = (int) $pdo->lastInsertId();
             } else {
                 $policyId = (int) $policyId;
-                $deleteNodes = $pdo->prepare('DELETE FROM featherpanel_node_visibility_allowed_nodes WHERE policy_id = :policy_id');
+                $deleteNodes = $pdo->prepare('DELETE FROM aegisone_node_visibility_allowed_nodes WHERE policy_id = :policy_id');
                 $deleteNodes->execute(['policy_id' => $policyId]);
             }
 
             if ($nodeIds !== []) {
                 $insertNode = $pdo->prepare(
-                    'INSERT INTO featherpanel_node_visibility_allowed_nodes (policy_id, node_id) VALUES (:policy_id, :node_id)'
+                    'INSERT INTO aegisone_node_visibility_allowed_nodes (policy_id, node_id) VALUES (:policy_id, :node_id)'
                 );
                 foreach ($nodeIds as $nodeId) {
                     $insertNode->execute(['policy_id' => $policyId, 'node_id' => $nodeId]);
@@ -368,10 +368,10 @@ final class NodeVisibilityService
 
         $pdo = Database::getPdoConnection();
         $stmt = $pdo->prepare(
-            'DELETE FROM featherpanel_node_visibility_allowed_nodes
+            'DELETE FROM aegisone_node_visibility_allowed_nodes
              WHERE node_id = :node_id
                AND policy_id IN (
-                   SELECT id FROM featherpanel_node_visibility_policies WHERE node_type = :node_type
+                   SELECT id FROM aegisone_node_visibility_policies WHERE node_type = :node_type
                )'
         );
         $stmt->execute(['node_id' => $nodeId, 'node_type' => $nodeType]);
@@ -389,7 +389,7 @@ final class NodeVisibilityService
 
         $pdo = Database::getPdoConnection();
         $stmt = $pdo->prepare(
-            'DELETE FROM featherpanel_node_visibility_policies WHERE subject_type = :subject_type AND subject_id = :subject_id'
+            'DELETE FROM aegisone_node_visibility_policies WHERE subject_type = :subject_type AND subject_id = :subject_id'
         );
         $stmt->execute(['subject_type' => $subjectType, 'subject_id' => $subjectId]);
     }

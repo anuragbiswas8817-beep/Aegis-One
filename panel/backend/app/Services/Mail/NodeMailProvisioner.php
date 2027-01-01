@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,10 +18,10 @@
 namespace App\Services\Mail;
 
 use App\Chat\WebNode;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 
 /**
- * Provisions mailboxes on a FeatherQuilld web node (docker-mailserver).
+ * Provisions mailboxes on a AegisOneQuilld web node (docker-mailserver).
  */
 class NodeMailProvisioner
 {
@@ -42,7 +42,7 @@ class NodeMailProvisioner
         }
 
         $body = array_merge(['action' => $action], $payload);
-        $result = FeatherQuilldClient::mailProvision($webNode, $body);
+        $result = AegisOneQuilldClient::mailProvision($webNode, $body);
         if (!$result['ok']) {
             $detail = is_array($result['body']) ? ($result['body']['error'] ?? null) : null;
             $message = is_string($detail) && $detail !== ''

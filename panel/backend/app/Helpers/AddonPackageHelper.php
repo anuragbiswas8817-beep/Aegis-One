@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@
 namespace App\Helpers;
 
 /**
- * Extract password-protected .fpa addon packages.
+ * Extract password-protected .aegisone addon packages.
  *
  * Marketplace packages from Mythic are re-encrypted with AES-256 (PKZIP 5.1).
  * Info-ZIP `unzip` only supports traditional ZipCrypto (PKZIP ≤ 4.6), so extraction
@@ -31,9 +31,9 @@ class AddonPackageHelper
     public const MAX_TOTAL_UNCOMPRESSED_BYTES = 1073741824; // 1 GiB
 
     /**
-     * Extract a .fpa archive into a destination directory.
+     * Extract a .aegisone archive into a destination directory.
      *
-     * @param string $archivePath Path to the .fpa / zip file
+     * @param string $archivePath Path to the .aegisone / zip file
      * @param string $destinationDir Directory to extract into (created if missing)
      * @param string $password Archive password
      * @param list<string>|null $entries Optional subset of entries to extract (e.g. ['conf.yml'])

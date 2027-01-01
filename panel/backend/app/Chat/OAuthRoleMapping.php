@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ namespace App\Chat;
  */
 class OAuthRoleMapping
 {
-    private static string $table = 'featherpanel_oauth_role_mappings';
+    private static string $table = 'aegisone_oauth_role_mappings';
 
     /**
      * @return list<array<string, mixed>>
@@ -32,7 +32,7 @@ class OAuthRoleMapping
         $stmt = Database::getPdoConnection()->query(
             'SELECT m.*, r.name AS role_name, r.display_name AS role_display_name, r.color AS role_color
              FROM ' . self::$table . ' m
-             LEFT JOIN featherpanel_roles r ON r.id = m.role_id
+             LEFT JOIN aegisone_roles r ON r.id = m.role_id
              ORDER BY m.priority DESC, m.id ASC'
         );
 
@@ -50,7 +50,7 @@ class OAuthRoleMapping
         $stmt = Database::getPdoConnection()->prepare(
             'SELECT m.*, r.name AS role_name, r.display_name AS role_display_name, r.color AS role_color
              FROM ' . self::$table . ' m
-             LEFT JOIN featherpanel_roles r ON r.id = m.role_id
+             LEFT JOIN aegisone_roles r ON r.id = m.role_id
              WHERE m.id = :id LIMIT 1'
         );
         $stmt->execute(['id' => $id]);

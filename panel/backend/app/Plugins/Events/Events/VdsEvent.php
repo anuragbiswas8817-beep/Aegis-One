@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsCreated(): string
     {
-        return 'featherpanel:vds:created';
+        return 'aegisone:vds:created';
     }
 
     /**
@@ -34,7 +34,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsUpdated(): string
     {
-        return 'featherpanel:vds:updated';
+        return 'aegisone:vds:updated';
     }
 
     /**
@@ -42,7 +42,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsDeleted(): string
     {
-        return 'featherpanel:vds:deleted';
+        return 'aegisone:vds:deleted';
     }
 
     /**
@@ -50,7 +50,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsPowerAction(): string
     {
-        return 'featherpanel:vds:power:action';
+        return 'aegisone:vds:power:action';
     }
 
     /**
@@ -58,7 +58,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsReinstalled(): string
     {
-        return 'featherpanel:vds:reinstall';
+        return 'aegisone:vds:reinstall';
     }
 
     /**
@@ -66,7 +66,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsSuspended(): string
     {
-        return 'featherpanel:vds:suspended';
+        return 'aegisone:vds:suspended';
     }
 
     /**
@@ -74,7 +74,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsUnsuspended(): string
     {
-        return 'featherpanel:vds:unsuspended';
+        return 'aegisone:vds:unsuspended';
     }
 
     /**
@@ -82,7 +82,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsBackupCreated(): string
     {
-        return 'featherpanel:vds:backup:create';
+        return 'aegisone:vds:backup:create';
     }
 
     /**
@@ -90,7 +90,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsBackupDeleted(): string
     {
-        return 'featherpanel:vds:backup:delete';
+        return 'aegisone:vds:backup:delete';
     }
 
     /**
@@ -98,7 +98,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsBackupRestored(): string
     {
-        return 'featherpanel:vds:backup:restore';
+        return 'aegisone:vds:backup:restore';
     }
 
     /**
@@ -106,7 +106,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsSubuserCreated(): string
     {
-        return 'featherpanel:vds:subuser:create';
+        return 'aegisone:vds:subuser:create';
     }
 
     /**
@@ -114,7 +114,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsSubuserDeleted(): string
     {
-        return 'featherpanel:vds:subuser:delete';
+        return 'aegisone:vds:subuser:delete';
     }
 
     /**
@@ -122,7 +122,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsNetworkUpdated(): string
     {
-        return 'featherpanel:vds:network:update';
+        return 'aegisone:vds:network:update';
     }
 
     /**
@@ -130,7 +130,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsQemuHardwareUpdated(): string
     {
-        return 'featherpanel:vds:qemu:hardware:update';
+        return 'aegisone:vds:qemu:hardware:update';
     }
 
     /**
@@ -138,7 +138,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsIsoMounted(): string
     {
-        return 'featherpanel:vds:iso:mount';
+        return 'aegisone:vds:iso:mount';
     }
 
     /**
@@ -146,7 +146,7 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsIsoUnmounted(): string
     {
-        return 'featherpanel:vds:iso:unmount';
+        return 'aegisone:vds:iso:unmount';
     }
 
     /**
@@ -154,6 +154,6 @@ class VdsEvent implements PluginEvent
      */
     public static function onVdsConsoleAccessed(): string
     {
-        return 'featherpanel:vds:console:access';
+        return 'aegisone:vds:console:access';
     }
 }

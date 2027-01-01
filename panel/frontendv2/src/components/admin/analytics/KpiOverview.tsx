@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -79,7 +79,7 @@ export function Panel({
     children: ReactNode;
 }) {
     return (
-        <section className={cn('fp-surface flex min-w-0 flex-col rounded-lg border p-4 sm:p-5', className)}>
+        <section className={cn('aegisone-surface flex min-w-0 flex-col rounded-lg border p-4 sm:p-5', className)}>
             <div className='mb-4 flex flex-wrap items-start justify-between gap-2'>
                 <div className='min-w-0'>
                     <h2 className='text-sm font-semibold sm:text-base'>{title}</h2>
@@ -436,7 +436,7 @@ export function ModuleMix({ data }: { data: KpiOverview }) {
                                 {statuses.map((s) => (
                                     <span
                                         key={s.status}
-                                        className='fp-surface-inset inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs'
+                                        className='aegisone-surface-inset inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs'
                                     >
                                         <span className='capitalize'>{s.status}</span>
                                         <span className='text-muted-foreground tabular-nums'>{s.count}</span>
@@ -508,7 +508,7 @@ function CapacityBar({
 function NodeRow({ node }: { node: KpiNode }) {
     const { t } = useTranslation();
     return (
-        <li className='fp-surface-inset rounded-lg border p-3'>
+        <li className='aegisone-surface-inset rounded-lg border p-3'>
             <div className='mb-2 flex flex-wrap items-center justify-between gap-2'>
                 <span className='flex min-w-0 items-center gap-2'>
                     <span className='truncate text-sm font-medium'>{node.name}</span>
@@ -587,7 +587,7 @@ export function NodeCapacity({ data }: { data: KpiOverview }) {
                                 {vdsNodes.map((n) => (
                                     <li
                                         key={n.id}
-                                        className='fp-surface-inset flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm'
+                                        className='aegisone-surface-inset flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm'
                                     >
                                         <span className='truncate font-medium'>{n.name}</span>
                                         <span className='text-muted-foreground shrink-0 text-xs tabular-nums'>
@@ -882,7 +882,7 @@ interface HeadlineItem {
 
 /** Literal Tailwind classes for the dividers between headline cells at each breakpoint. */
 function headlineBorders(i: number, n: number): string {
-    const out = ['border-[var(--fp-surface-border)]'];
+    const out = ['border-[var(--aegisone-surface-border)]'];
     if (n === 3) {
         if (i > 0) out.push('border-t sm:border-t-0 sm:border-l');
         return out.join(' ');
@@ -1006,7 +1006,7 @@ export function HeadlineBand({ data }: { data: KpiOverview }) {
     return (
         <section
             aria-label={t('admin.analytics.overview.headline.label')}
-            className={cn('fp-surface grid overflow-hidden rounded-lg border', HEADLINE_COLS[items.length])}
+            className={cn('aegisone-surface grid overflow-hidden rounded-lg border', HEADLINE_COLS[items.length])}
         >
             {items.map((item, i) => (
                 <HeadlineCell key={item.key} item={item} className={headlineBorders(i, items.length)} />
@@ -1153,7 +1153,7 @@ export function InsightGrid({ data }: { data: KpiOverview }) {
             className={cn('grid grid-cols-2 gap-2 sm:gap-3', INSIGHT_COLS[insights.length])}
         >
             {insights.map((i) => (
-                <div key={i.key} className='fp-surface flex min-w-0 flex-col rounded-lg border p-3.5'>
+                <div key={i.key} className='aegisone-surface flex min-w-0 flex-col rounded-lg border p-3.5'>
                     <div className='flex items-center justify-between gap-2'>
                         <p className='text-muted-foreground truncate text-xs font-medium' title={i.label}>
                             {i.label}
@@ -1222,7 +1222,7 @@ export function EngagementPanel({ data }: { data: KpiOverview }) {
                     );
                 })}
             </ul>
-            <dl className='mt-5 grid grid-cols-3 gap-2 border-t border-[var(--fp-surface-border)] pt-4'>
+            <dl className='mt-5 grid grid-cols-3 gap-2 border-t border-[var(--aegisone-surface-border)] pt-4'>
                 {extras.map((e) => (
                     <div key={e.key} className='min-w-0'>
                         <dt className='text-muted-foreground line-clamp-2 text-[11px] leading-snug'>{e.label}</dt>

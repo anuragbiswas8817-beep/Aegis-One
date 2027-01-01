@@ -1,4 +1,4 @@
-# FeatherPanel GitHub Security Policy
+# AegisOne GitHub Security Policy
 
 ## Table of Contents
 

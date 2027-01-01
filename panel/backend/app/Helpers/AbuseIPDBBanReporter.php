@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -122,7 +122,7 @@ class AbuseIPDBBanReporter
     public static function buildDefaultComment(array $user, string $banReason = ''): string
     {
         $username = (string) ($user['username'] ?? 'unknown');
-        $comment = 'User "' . $username . '" banned on FeatherPanel.';
+        $comment = 'User "' . $username . '" banned on AegisOne.';
         if (trim($banReason) !== '') {
             $comment .= ' Reason: ' . trim($banReason);
         }

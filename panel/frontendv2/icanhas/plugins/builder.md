@@ -13,7 +13,7 @@ A plugin you install or export from the builder includes:
 
 Installing writes into `backend/storage/addons/{identifier}` through the same addon install path used by the marketplace. If that identifier already belongs to a plugin that was not created in the builder, the install is refused unless you confirm overwrite.
 
-Export downloads a password-protected `.fpa` package.
+Export downloads a password-protected `.aegisone` package.
 
 ## Surfaces and blocks
 

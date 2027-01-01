@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_vm_instance_activities` (
+CREATE TABLE IF NOT EXISTS `aegisone_vm_instance_activities` (
 	`id` int(11) NOT NULL AUTO_INCREMENT,
 	`vm_instance_id` int(11) NOT NULL,
 	`vm_node_id` int(11) NOT NULL,
@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS `featherpanel_vm_instance_activities` (
 	KEY `vm_instance_activities_user_id_foreign` (`user_id`),
 	KEY `vm_instance_activities_event_index` (`event`),
 	KEY `vm_instance_activities_timestamp_index` (`timestamp`),
-	CONSTRAINT `vm_instance_activities_vm_instance_id_foreign` FOREIGN KEY (`vm_instance_id`) REFERENCES `featherpanel_vm_instances` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `vm_instance_activities_vm_node_id_foreign` FOREIGN KEY (`vm_node_id`) REFERENCES `featherpanel_vm_nodes` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `vm_instance_activities_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `featherpanel_users` (`id`) ON DELETE SET NULL
+	CONSTRAINT `vm_instance_activities_vm_instance_id_foreign` FOREIGN KEY (`vm_instance_id`) REFERENCES `aegisone_vm_instances` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `vm_instance_activities_vm_node_id_foreign` FOREIGN KEY (`vm_node_id`) REFERENCES `aegisone_vm_nodes` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `vm_instance_activities_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `aegisone_users` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

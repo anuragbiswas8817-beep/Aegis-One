@@ -1,4 +1,4 @@
-# Caddy - FeatherPanel frontend (replaces nginx)
+# Caddy - AegisOne frontend (replaces nginx)
 # Proxies /api, /pma, /attachments, /addons, /components to backend; everything else to Next.js
 
 {
@@ -70,7 +70,7 @@
 		reverse_proxy backend:80
 	}
 
-	# FeatherPanel MCP (Streamable HTTP + OAuth AS)
+	# AegisOne MCP (Streamable HTTP + OAuth AS)
 	@mcp path /mcp*
 	handle @mcp {
 		reverse_proxy mcp:3001 {

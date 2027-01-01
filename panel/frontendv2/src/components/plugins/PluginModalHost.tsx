@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -46,7 +46,7 @@ export function PluginModalHost() {
 
     return (
         <div
-            className='fp-scrim fixed inset-0 z-[80] flex items-center justify-center p-4'
+            className='aegisone-scrim fixed inset-0 z-[80] flex items-center justify-center p-4'
             role='dialog'
             aria-modal='true'
             aria-label={def.title || def.id}

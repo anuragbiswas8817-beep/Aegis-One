@@ -99,7 +99,7 @@ Plugin commands are checked **before** core commands. A plugin command named lik
 
 ### Invoke
 
-Run from the backend directory (inside Docker: `docker exec -it featherpanel_backend php cli …`, or the `featherpanel` wrapper on the host):
+Run from the backend directory (inside Docker: `docker exec -it aegisone_backend php cli …`, or the `aegisone` wrapper on the host):
 
 ```bash
 php cli {commandname}

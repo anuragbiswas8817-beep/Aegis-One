@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -44,7 +44,7 @@ const api = axios.create({
 });
 
 /** Ban details for the login page, kept when a signed-in user is sent there because of a ban. */
-export const BAN_NOTICE_KEY = 'fp_ban_notice';
+export const BAN_NOTICE_KEY = 'aegisone_ban_notice';
 
 const handleAuthStateFailure = (banNotice?: string) => {
     if (typeof window === 'undefined') return;
@@ -52,7 +52,7 @@ const handleAuthStateFailure = (banNotice?: string) => {
     // Several requests can fail at once: a later one must not wipe the notice.
     const keptBanNotice = banNotice ?? sessionStorage.getItem(BAN_NOTICE_KEY);
 
-    const preservedClientSync = localStorage.getItem('fp:ui:pref:sync');
+    const preservedClientSync = localStorage.getItem('aegisone:ui:pref:sync');
 
     // Clear all storage
     localStorage.clear();
@@ -62,14 +62,14 @@ const handleAuthStateFailure = (banNotice?: string) => {
     }
 
     if (preservedClientSync) {
-        localStorage.setItem('fp:ui:pref:sync', preservedClientSync);
+        localStorage.setItem('aegisone:ui:pref:sync', preservedClientSync);
     }
 
     // Clear cookies
     document.cookie.split(';').forEach((cookie) => {
         const eqPos = cookie.indexOf('=');
         const name = eqPos > -1 ? cookie.substring(0, eqPos).trim() : cookie.trim();
-        if (name === '_fp_ui_sid' || isAnalyticsPreferenceCookie(name)) {
+        if (name === '_aegisone_ui_sid' || isAnalyticsPreferenceCookie(name)) {
             return;
         }
         document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
@@ -85,7 +85,7 @@ const handleAuthStateFailure = (banNotice?: string) => {
 const attachClientSyncRequestInterceptor = (client: AxiosInstance) => {
     client.interceptors.request.use((config) => {
         // Never attach panel identity headers to cross-origin Wings/node URLs -
-        // those hosts do not allow X-FP-UI-* in Access-Control-Allow-Headers.
+        // those hosts do not allow X-AEGISONE-UI-* in Access-Control-Allow-Headers.
         const absoluteUrl = (() => {
             const url = String(config.url || '');
             if (/^https?:\/\//i.test(url)) return url;
@@ -163,7 +163,7 @@ const attachCommonResponseInterceptor = (client: AxiosInstance) => {
             const status = error.response?.status;
             const requestUrl = String(error.config?.url || '');
             // Only force logout on explicit session/auth failures.
-            // Some non-auth endpoints (e.g. FeatherCloud integration) can also return 401
+            // Some non-auth endpoints (e.g. AegisOneCloud integration) can also return 401
             // for external credential issues and should not clear the user's panel session.
             const isSessionEndpoint = requestUrl.includes('/api/user/session') || requestUrl.includes('/user/session');
             const isAuthEndpoint = requestUrl.includes('/api/user/auth/') || requestUrl.includes('/user/auth/');
@@ -249,7 +249,7 @@ attachPanelAnalyticsInterceptor(axios);
 attachReauthInterceptor(api);
 attachReauthInterceptor(axios);
 
-export type FeatherpanelApiErrorBody = {
+export type AegisOneApiErrorBody = {
     success?: boolean;
     message?: string;
     error_message?: string;
@@ -257,7 +257,7 @@ export type FeatherpanelApiErrorBody = {
 };
 
 /** Human-readable message from panel JSON errors (e.g. ApiResponse::error). */
-export function getFeatherpanelApiErrorMessage(error: unknown): string | null {
+export function getAegisOneApiErrorMessage(error: unknown): string | null {
     if (!axios.isAxiosError(error)) {
         return null;
     }
@@ -265,7 +265,7 @@ export function getFeatherpanelApiErrorMessage(error: unknown): string | null {
     if (!d || typeof d !== 'object') {
         return null;
     }
-    const body = d as FeatherpanelApiErrorBody & {
+    const body = d as AegisOneApiErrorBody & {
         errors?: Array<{ detail?: string | null; code?: string | null } | null> | null;
     };
     const msg = body.message ?? body.error_message;
@@ -279,7 +279,7 @@ export function getFeatherpanelApiErrorMessage(error: unknown): string | null {
     return null;
 }
 
-export function getFeatherpanelApiErrorCode(error: unknown): string | null {
+export function getAegisOneApiErrorCode(error: unknown): string | null {
     if (!axios.isAxiosError(error)) {
         return null;
     }
@@ -287,7 +287,7 @@ export function getFeatherpanelApiErrorCode(error: unknown): string | null {
     if (!d || typeof d !== 'object') {
         return null;
     }
-    const code = (d as FeatherpanelApiErrorBody).error_code;
+    const code = (d as AegisOneApiErrorBody).error_code;
     return typeof code === 'string' && code !== '' ? code : null;
 }
 

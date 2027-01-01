@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,11 +18,11 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { Label } from '@/components/ui/label';
 import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from '@/components/ui/sheet';
 import { toast } from 'sonner';
@@ -30,7 +30,7 @@ import { Plus, Trash2, Search, RefreshCw, Network, Star, ChevronLeft, ChevronRig
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { TabBlankState, TabHintCard, TabTableShell, TabToolbar } from './TabPrimitives';
 import { Sensitive } from '@/components/common/Sensitive';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 interface VmIp {
     id: number;
@@ -390,7 +390,7 @@ export function IpPoolTab({ nodeId, nodeName }: IpPoolTabProps) {
                             />
                         </div>
                         <select
-                            className='fp-field'
+                            className='aegisone-field'
                             value={filterScope}
                             onChange={(e) => setFilterScope(e.target.value as 'all' | 'public' | 'private')}
                             aria-label={t('admin.vdsNodes.ips.col_scope')}
@@ -400,7 +400,7 @@ export function IpPoolTab({ nodeId, nodeName }: IpPoolTabProps) {
                             <option value='private'>{t('admin.vdsNodes.ips.scope_private')}</option>
                         </select>
                         <select
-                            className='fp-field'
+                            className='aegisone-field'
                             value={filterMode}
                             onChange={(e) => setFilterMode(e.target.value as 'all' | 'static' | 'dhcp')}
                             aria-label={t('admin.vdsNodes.ips.col_mode')}
@@ -410,7 +410,7 @@ export function IpPoolTab({ nodeId, nodeName }: IpPoolTabProps) {
                             <option value='dhcp'>{t('admin.vdsNodes.ips.mode_dhcp')}</option>
                         </select>
                         <select
-                            className='fp-field'
+                            className='aegisone-field'
                             value={filterPve}
                             onChange={(e) => setFilterPve(e.target.value)}
                             aria-label={t('admin.vdsNodes.ips.col_pve_node')}
@@ -718,7 +718,7 @@ export function IpPoolTab({ nodeId, nodeName }: IpPoolTabProps) {
                             <Label className='text-sm font-medium'>{t('admin.vdsNodes.ips.col_ip')}</Label>
                             <Input
                                 placeholder='192.168.1.100'
-                                data-fp-sensitive=''
+                                data-aegisone-sensitive=''
                                 value={createForm.ip}
                                 className='font-mono'
                                 onChange={(e) => setCreateForm((p) => ({ ...p, ip: e.target.value }))}
@@ -759,7 +759,7 @@ export function IpPoolTab({ nodeId, nodeName }: IpPoolTabProps) {
                         <div className='space-y-2'>
                             <Label className='text-sm font-medium'>{t('admin.vdsNodes.ips.col_scope')}</Label>
                             <select
-                                className='fp-field w-full'
+                                className='aegisone-field w-full'
                                 value={createForm.address_scope}
                                 onChange={(e) =>
                                     setCreateForm((p) => ({
@@ -775,7 +775,7 @@ export function IpPoolTab({ nodeId, nodeName }: IpPoolTabProps) {
                         <div className='space-y-2'>
                             <Label className='text-sm font-medium'>{t('admin.vdsNodes.ips.col_mode')}</Label>
                             <select
-                                className='fp-field w-full'
+                                className='aegisone-field w-full'
                                 value={createForm.assignment_mode}
                                 onChange={(e) =>
                                     setCreateForm((p) => ({
@@ -791,7 +791,7 @@ export function IpPoolTab({ nodeId, nodeName }: IpPoolTabProps) {
                         <div className='space-y-2'>
                             <Label className='text-sm font-medium'>{t('admin.vdsNodes.ips.col_pve_node')}</Label>
                             <select
-                                className='fp-field w-full'
+                                className='aegisone-field w-full'
                                 value={createForm.pve_node}
                                 onChange={(e) => setCreateForm((p) => ({ ...p, pve_node: e.target.value }))}
                             >
@@ -821,7 +821,7 @@ export function IpPoolTab({ nodeId, nodeName }: IpPoolTabProps) {
                     <Button
                         onClick={createMode === 'bulk' ? handleCreateBulk : handleCreate}
                         loading={creating}
-                        data-fp-save-shortcut
+                        data-aegisone-save-shortcut
                     >
                         {t('common.create')}
                     </Button>
@@ -838,7 +838,7 @@ export function IpPoolTab({ nodeId, nodeName }: IpPoolTabProps) {
                 <div className='mt-8 space-y-6'>
                     <div className='space-y-2'>
                         <Label className='text-sm font-medium'>{t('admin.vdsNodes.ips.col_ip')}</Label>
-                        <Input data-fp-sensitive='' value={editForm.ip} disabled className='bg-muted/30 font-mono' />
+                        <Input data-aegisone-sensitive='' value={editForm.ip} disabled className='bg-muted/30 font-mono' />
                         <p className='text-muted-foreground text-xs'>{t('admin.vdsNodes.ips.edit.ip_immutable')}</p>
                     </div>
                     <div className='grid grid-cols-2 gap-4'>
@@ -872,7 +872,7 @@ export function IpPoolTab({ nodeId, nodeName }: IpPoolTabProps) {
                         <div className='space-y-2'>
                             <Label className='text-sm font-medium'>{t('admin.vdsNodes.ips.col_scope')}</Label>
                             <select
-                                className='fp-field w-full'
+                                className='aegisone-field w-full'
                                 value={editForm.address_scope}
                                 onChange={(e) =>
                                     setEditForm((p) => ({
@@ -888,7 +888,7 @@ export function IpPoolTab({ nodeId, nodeName }: IpPoolTabProps) {
                         <div className='space-y-2'>
                             <Label className='text-sm font-medium'>{t('admin.vdsNodes.ips.col_mode')}</Label>
                             <select
-                                className='fp-field w-full'
+                                className='aegisone-field w-full'
                                 value={editForm.assignment_mode}
                                 onChange={(e) =>
                                     setEditForm((p) => ({
@@ -904,7 +904,7 @@ export function IpPoolTab({ nodeId, nodeName }: IpPoolTabProps) {
                         <div className='space-y-2'>
                             <Label className='text-sm font-medium'>{t('admin.vdsNodes.ips.col_pve_node')}</Label>
                             <select
-                                className='fp-field w-full'
+                                className='aegisone-field w-full'
                                 value={editForm.pve_node}
                                 onChange={(e) => setEditForm((p) => ({ ...p, pve_node: e.target.value }))}
                             >

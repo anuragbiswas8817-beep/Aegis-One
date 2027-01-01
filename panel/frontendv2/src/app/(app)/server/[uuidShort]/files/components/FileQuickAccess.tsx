@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ import { cn } from '@/lib/utils';
 import { parentPath } from '@/lib/files-view-prefs';
 
 const chip =
-    'fp-surface-inset hover:border-primary/40 hover:text-foreground text-muted-foreground inline-flex max-w-[14rem] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs transition-colors';
+    'aegisone-surface-inset hover:border-primary/40 hover:text-foreground text-muted-foreground inline-flex max-w-[14rem] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs transition-colors';
 
 export function FileQuickAccess({
     currentDirectory,
@@ -115,7 +115,7 @@ export function FileQuickAccessPanel({
 }) {
     const { t } = useTranslation();
     return (
-        <aside className='fp-surface sticky top-4 flex max-h-[calc(100vh-2rem)] w-60 shrink-0 flex-col gap-4 overflow-y-auto rounded-lg border p-3'>
+        <aside className='aegisone-surface sticky top-4 flex max-h-[calc(100vh-2rem)] w-60 shrink-0 flex-col gap-4 overflow-y-auto rounded-lg border p-3'>
             <div className='flex items-center justify-between gap-2'>
                 <p className='text-sm font-semibold'>{t('files.quick.title')}</p>
                 <button

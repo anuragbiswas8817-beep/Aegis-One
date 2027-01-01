@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -35,7 +35,7 @@ import type { Server, ServerFolder } from '@/types/server';
 import { StatusBadge } from './StatusBadge';
 import { ResourceBar, ResourceCell } from './ResourceBar';
 import { Checkbox } from '@/components/ui/checkbox';
-import { OverflowText } from '@/components/featherui/OverflowText';
+import { OverflowText } from '@/components/aegisoneui/OverflowText';
 import { safeCssUrl } from '@/lib/safe-css-url';
 import { ServiceExpiryChip } from '@/components/common/ServiceExpiryChip';
 
@@ -88,7 +88,7 @@ export function ServerCard({
         return (
             <div
                 className={cn(
-                    'fp-surface-solid fp-lift group relative flex flex-col items-stretch gap-3 rounded-lg border p-3 sm:flex-row sm:items-center sm:gap-5 sm:px-4',
+                    'aegisone-surface-solid aegisone-lift group relative flex flex-col items-stretch gap-3 rounded-lg border p-3 sm:flex-row sm:items-center sm:gap-5 sm:px-4',
                     !accessible && 'opacity-60',
                 )}
             >
@@ -200,7 +200,7 @@ export function ServerCard({
                                 leaveFrom='transform opacity-100 scale-100'
                                 leaveTo='transform opacity-0 scale-95'
                             >
-                                <MenuItems className='fp-menu-surface absolute right-0 z-10 mt-1 w-48 origin-top-right rounded-lg border p-1 focus:outline-none'>
+                                <MenuItems className='aegisone-menu-surface absolute right-0 z-10 mt-1 w-48 origin-top-right rounded-lg border p-1 focus:outline-none'>
                                     {server.folder_id ? (
                                         <MenuItem>
                                             {({ active }) => (
@@ -262,7 +262,7 @@ export function ServerCard({
     return (
         <div
             className={cn(
-                'fp-surface-solid fp-lift group relative overflow-hidden rounded-lg border',
+                'aegisone-surface-solid aegisone-lift group relative overflow-hidden rounded-lg border',
                 !accessible && 'opacity-60',
             )}
         >
@@ -277,7 +277,7 @@ export function ServerCard({
                                 ),
                             }}
                         />
-                        <div className='fp-fade-t absolute inset-0' />
+                        <div className='aegisone-fade-t absolute inset-0' />
                     </div>
                 )}
                 {isConnected && status === 'running' && (
@@ -354,7 +354,7 @@ export function ServerCard({
                                 leaveFrom='transform opacity-100 scale-100'
                                 leaveTo='transform opacity-0 scale-95'
                             >
-                                <MenuItems className='fp-menu-surface absolute right-0 z-10 mt-1 w-48 origin-top-right rounded-lg border p-1 focus:outline-none'>
+                                <MenuItems className='aegisone-menu-surface absolute right-0 z-10 mt-1 w-48 origin-top-right rounded-lg border p-1 focus:outline-none'>
                                     {server.folder_id ? (
                                         <MenuItem>
                                             {({ active }) => (
@@ -438,7 +438,7 @@ export function ServerCard({
 
                 <Link
                     href={serverUrl}
-                    className='fp-surface-inset grid cursor-pointer grid-cols-3 divide-x divide-[var(--fp-surface-border)] rounded-md border'
+                    className='aegisone-surface-inset grid cursor-pointer grid-cols-3 divide-x divide-[var(--aegisone-surface-border)] rounded-md border'
                 >
                     <ResourceCell
                         label={t('servers.cpuShort')}

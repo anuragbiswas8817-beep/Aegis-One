@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,10 +23,10 @@ import { useParams, usePathname, useRouter, useSearchParams } from 'next/navigat
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import {
     Save,
     Server,
@@ -82,7 +82,7 @@ import {
 } from './types';
 import { safeBack } from '@/lib/safe-back';
 import { Sensitive } from '@/components/common/Sensitive';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 const initialFormData: ServerFormData = {
     name: '',
@@ -239,7 +239,7 @@ export default function EditServerPage() {
         has_prev: false,
     });
 
-    const tabStorageKey = `featherpanel_admin_server_edit_tab_${serverId}`;
+    const tabStorageKey = `aegisone_admin_server_edit_tab_${serverId}`;
     const isAllowedTab = useCallback(
         (tab: string) =>
             ['details', 'resources', 'application', 'limits', 'startup', 'mounts', 'allocations', 'actions'].includes(
@@ -1129,7 +1129,7 @@ export default function EditServerPage() {
                             <ArrowLeft className='mr-2 h-4 w-4' />
                             {t('common.back')}
                         </Button>
-                        <Button onClick={handleSubmit} loading={saving} data-fp-save-shortcut>
+                        <Button onClick={handleSubmit} loading={saving} data-aegisone-save-shortcut>
                             <Save className='mr-2 h-4 w-4' />
                             {t('admin.servers.edit.save')}
                         </Button>
@@ -1260,7 +1260,7 @@ export default function EditServerPage() {
 
                     {!['actions'].includes(activeTab) && (
                         <div className='flex justify-end'>
-                            <Button onClick={handleSubmit} loading={saving} data-fp-save-shortcut>
+                            <Button onClick={handleSubmit} loading={saving} data-aegisone-save-shortcut>
                                 <Save className='mr-2 h-4 w-4' />
                                 {t('admin.servers.edit.save')}
                             </Button>

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { ArrowDown, ArrowUp, Disc3, HardDrive, Loader2, Network } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useTranslation } from '@/contexts/TranslationContext';
@@ -166,7 +166,7 @@ export function VdsBootOrderCard({ vmId, canEdit, refreshKey = 0 }: VdsBootOrder
                                             onCheckedChange={(v) => toggle(d.id, v)}
                                             aria-label={t('vds.boot.order.enable')}
                                         />
-                                        <span className='fp-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-lg'>
+                                        <span className='aegisone-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-lg'>
                                             <Icon className='h-4 w-4' />
                                         </span>
                                         <div className='min-w-0 flex-1'>

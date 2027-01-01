@@ -1,6 +1,6 @@
 # Real Plugin Examples (Patterns, Not Clones)
 
-These are **real addons** that ship with / are developed against FeatherPanel. Use them as pattern references - copy structure and idioms, not entire products.
+These are **real addons** that ship with / are developed against AegisOne. Use them as pattern references - copy structure and idioms, not entire products.
 
 All paths are under `backend/storage/addons/{identifier}/`.
 
@@ -9,7 +9,7 @@ All paths are under `backend/storage/addons/{identifier}/`.
 | Identifier | Good for learning | Notable pieces |
 |------------|-------------------|----------------|
 | **discordplus** | Settings UI, middleware gate, widgets, admin sidebar page | `config:`, `middleware/`, `widgets.json`, `sidebar.json`, `Frontend/index.js` |
-| **featherimages** | Migrations + Chat models + Vite client/admin apps | `Chat/`, `Migrations/`, `Frontend/App/`, dual sidebar |
+| **aegisoneimages** | Migrations + Chat models + Vite client/admin apps | `Chat/`, `Migrations/`, `Frontend/App/`, dual sidebar |
 | **minecraftutils** | Multi-route server addon + server sidebar group | Several `Routes/*.php`, `registerServerRoute`, `Libs/` |
 | **minecraftpluginmanger** | Required API key setting + server UI | `requiredConfigs`, CurseForge key in `config:` |
 | **bedrockaddoninstaller** | Server-scoped search API | `Controllers/Servers/`, server routes |
@@ -49,7 +49,7 @@ config:
 
 - `Frontend/widgets.json` - dashboard + account banners (`useRawRendering`, `borderless`) and `admin-users-edit` card
 - `Frontend/sidebar.json` - admin page `/discordplus` → `/discordplus/dist/admin.html`
-- `Frontend/index.js` - waits for `window.FeatherPanel.api`, polls `/api/user/discordplus/status`
+- `Frontend/index.js` - waits for `window.AegisOne.api`, polls `/api/user/discordplus/status`
 
 ### Middleware
 
@@ -57,15 +57,15 @@ Folder is lowercase `middleware/`. Class implements `App\Middleware\MiddlewareIn
 
 ---
 
-## featherimages - database + dual UI
+## aegisoneimages - database + dual UI
 
 **Why study it:** clean Chat/Migration/Vite stack.
 
 ```
-featherimages/
-├── FeatherImages.php
+aegisoneimages/
+├── AegisOneImages.php
 ├── conf.yml
-├── Chat/Upload.php          # PDO model → featherpanel_imagehosting_*
+├── Chat/Upload.php          # PDO model → aegisone_imagehosting_*
 ├── Migrations/*.sql
 ├── Controllers/{User,Admin}/
 ├── Routes/
@@ -77,13 +77,13 @@ featherimages/
 Chat model idiom (`Chat/Upload.php`):
 
 ```php
-namespace App\Addons\featherimages\Chat;
+namespace App\Addons\aegisoneimages\Chat;
 
 use App\Chat\Database;
 
 class Upload
 {
-    private static string $table = 'featherpanel_imagehosting_uploads';
+    private static string $table = 'aegisone_imagehosting_uploads';
 
     public static function getById(int $id): ?array
     {

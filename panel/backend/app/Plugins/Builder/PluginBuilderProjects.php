@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -149,7 +149,7 @@ class PluginBuilderProjects
     }
 
     /**
-     * Import a builder.json object, a wrapped project, or a passworded .fpa archive.
+     * Import a builder.json object, a wrapped project, or a passworded .aegisone archive.
      *
      * @return array{id: string, name: string, description: string, created_at: string, updated_at: string, demo: bool, tip_step: int, spec: array<string, mixed>}
      */
@@ -185,7 +185,7 @@ class PluginBuilderProjects
         if (!@mkdir($temp, 0755, true)) {
             throw new \RuntimeException('Could not create a temporary import directory.');
         }
-        $archive = $temp . '/upload.fpa';
+        $archive = $temp . '/upload.aegisone';
         try {
             if (@file_put_contents($archive, $raw) === false) {
                 throw new \RuntimeException('Could not store the uploaded archive.');
@@ -193,14 +193,14 @@ class PluginBuilderProjects
             $zip = new \ZipArchive();
             $opened = $zip->open($archive);
             if ($opened !== true) {
-                throw new \InvalidArgumentException('Not a valid .fpa archive or JSON file.');
+                throw new \InvalidArgumentException('Not a valid .aegisone archive or JSON file.');
             }
             $zip->setPassword(CloudPluginsController::PASSWORD);
             $extract = $temp . '/out';
             @mkdir($extract, 0755, true);
             if (!$zip->extractTo($extract)) {
                 $zip->close();
-                throw new \InvalidArgumentException('Could not read the .fpa archive. It may be corrupted or use a different password.');
+                throw new \InvalidArgumentException('Could not read the .aegisone archive. It may be corrupted or use a different password.');
             }
             $zip->close();
             $builder = $this->findBuilderJson($extract);

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -84,7 +84,7 @@ export function FileTransfersPanel({
     if (visible.length === 0) return null;
 
     return (
-        <div className='fp-surface space-y-2 rounded-lg border p-3'>
+        <div className='aegisone-surface space-y-2 rounded-lg border p-3'>
             <p className='flex items-center gap-2 text-sm font-semibold'>
                 <ArrowRightLeft className='text-primary h-4 w-4' />
                 {t('files.transfer.panel_title')}
@@ -92,7 +92,7 @@ export function FileTransfersPanel({
             {visible.map((j) => {
                 const running = j.status === 'pending' || j.status === 'running';
                 return (
-                    <div key={j.uuid} className='fp-surface-inset rounded-lg border px-3 py-2'>
+                    <div key={j.uuid} className='aegisone-surface-inset rounded-lg border px-3 py-2'>
                         <div className='flex items-center gap-2 text-sm'>
                             {running ? (
                                 <Loader2 className='text-primary h-4 w-4 shrink-0 animate-spin' />

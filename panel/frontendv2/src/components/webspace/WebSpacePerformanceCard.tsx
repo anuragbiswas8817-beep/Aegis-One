@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
  */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,9 +22,9 @@ import { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
 import { Gauge, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { useTranslation } from '@/contexts/TranslationContext';
@@ -282,13 +282,13 @@ export function WebSpacePerformanceCard({ uuidShort }: { uuidShort: string }) {
             <div className='space-y-6'>
                 <p className='text-muted-foreground text-sm'>{t('webSpaces.settings.performance.help')}</p>
                 {nodeUnsupported && (
-                    <p className='fp-surface-inset text-muted-foreground rounded-md border px-3 py-2 text-xs'>
+                    <p className='aegisone-surface-inset text-muted-foreground rounded-md border px-3 py-2 text-xs'>
                         {t('webSpaces.settings.performance.unsupported', { provider: status?.provider ?? '' })}
                     </p>
                 )}
 
                 {loadFailed && (
-                    <div className='fp-surface-inset flex flex-wrap items-center justify-between gap-2 rounded-md border px-3 py-2 text-xs'>
+                    <div className='aegisone-surface-inset flex flex-wrap items-center justify-between gap-2 rounded-md border px-3 py-2 text-xs'>
                         <span className='text-muted-foreground'>{t('webSpaces.settings.performance.loadFailed')}</span>
                         <Button size='sm' variant='outline' onClick={() => setReloadKey((k) => k + 1)}>
                             {t('webSpaces.settings.performance.retry')}

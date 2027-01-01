@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -37,7 +37,7 @@ use App\Controllers\User\CalagopusClientCompatController;
  * download URL so it pulls the archive itself, decompress at the destination, then clean
  * up the temporary archive on both sides (and the originals for a move). When the pull
  * cannot run (for example private node addresses), the panel streams the files instead.
- * FeatherWings (wings-rs) on both ends uses its native copy-remote endpoint.
+ * AegisOneWings (wings-rs) on both ends uses its native copy-remote endpoint.
  */
 class CrossServerTransfer
 {
@@ -174,7 +174,7 @@ class CrossServerTransfer
     {
         $sourceService = Wings::fromNode($sourceNode, 900)->getServer();
         $targetService = Wings::fromNode($targetNode, 900)->getServer();
-        $archiveBase = '.fp-transfer-' . substr(bin2hex(random_bytes(8)), 0, 12);
+        $archiveBase = '.aegisone-transfer-' . substr(bin2hex(random_bytes(8)), 0, 12);
 
         FileTransfer::update($id, ['stage' => 'compressing', 'progress' => 15]);
         $compressed = $sourceService->compressFiles((string) $source['uuid'], $root, $files, $archiveBase, 'tar.gz', null, true);

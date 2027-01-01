@@ -182,7 +182,7 @@ func (m configureTUI) renderBanner(width int) string {
 	}
 
 	lines := []string{
-		lipConfigureTeal().Bold(true).Render("FeatherWings"),
+		lipConfigureTeal().Bold(true).Render("AegisOneWings"),
 		"",
 		lipConfigureMuted().Italic(true).Render(tagline),
 	}

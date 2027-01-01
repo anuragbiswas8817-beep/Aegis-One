@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -35,13 +35,13 @@ import {
     Globe,
 } from 'lucide-react';
 
-import { BlockedState } from '@/components/featherui/BlockedState';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -373,7 +373,7 @@ export default function ServerAllocationsPage() {
             <WidgetRenderer widgets={getWidgets('server-allocations', 'allocation-header')} />
 
             {limitReached && (
-                <div className='fp-surface-inset rounded-lg border px-3.5 py-3 text-sm'>
+                <div className='aegisone-surface-inset rounded-lg border px-3.5 py-3 text-sm'>
                     <div className='flex items-start gap-3'>
                         <div className='mt-0.5 shrink-0'>
                             <AlertTriangle className='h-4 w-4 text-amber-500' />
@@ -427,12 +427,12 @@ export default function ServerAllocationsPage() {
                         }
                     />
                 ) : (
-                    <div className='fp-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
+                    <div className='aegisone-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
                         {filteredAllocations.map((allocation) => (
                             <div key={allocation.id} className={cn('flex items-start gap-3 px-4 py-3 sm:items-center')}>
                                 <span
                                     className={cn(
-                                        'fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border',
+                                        'aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border',
                                         allocation.is_primary ? 'text-foreground' : 'text-muted-foreground',
                                     )}
                                 >
@@ -548,7 +548,7 @@ export default function ServerAllocationsPage() {
                         <div className='space-y-6 p-6'>
                             <DialogHeader>
                                 <div className='flex items-center gap-4'>
-                                    <div className='fp-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
+                                    <div className='aegisone-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
                                         <Trash2 className='h-5 w-5 text-red-500' />
                                     </div>
                                     <div className='space-y-0.5'>
@@ -593,7 +593,7 @@ export default function ServerAllocationsPage() {
                         <div className='space-y-6 p-6'>
                             <DialogHeader>
                                 <div className='flex items-center gap-4'>
-                                    <div className='fp-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
+                                    <div className='aegisone-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
                                         <Star className='h-5 w-5 fill-amber-500 text-amber-600 dark:text-amber-400' />
                                     </div>
                                     <div className='space-y-0.5'>
@@ -605,7 +605,7 @@ export default function ServerAllocationsPage() {
                                 </div>
                             </DialogHeader>
 
-                            <div className='fp-surface-inset flex items-center justify-between rounded-lg border p-4'>
+                            <div className='aegisone-surface-inset flex items-center justify-between rounded-lg border p-4'>
                                 <span className='font-mono text-sm font-semibold'>
                                     <Sensitive>
                                         {maskEndpoint(selectedAllocation?.ip, selectedAllocation?.port, false)}
@@ -632,7 +632,7 @@ export default function ServerAllocationsPage() {
                         <div className='space-y-6 p-6'>
                             <DialogHeader>
                                 <div className='flex items-center gap-4'>
-                                    <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                                    <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                                         <Plus className='h-4 w-4' />
                                     </div>
                                     <div className='space-y-0.5'>
@@ -673,7 +673,7 @@ export default function ServerAllocationsPage() {
                                             <div className='flex items-center gap-4'>
                                                 <div
                                                     className={cn(
-                                                        'fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg border',
+                                                        'aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg border',
                                                     )}
                                                 >
                                                     <Network className='text-muted-foreground h-4 w-4' />

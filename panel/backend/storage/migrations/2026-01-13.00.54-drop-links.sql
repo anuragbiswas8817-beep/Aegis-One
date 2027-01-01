@@ -1,1 +1,1 @@
-DROP TABLE IF EXISTS `featherpanel_redirect_links`;
+DROP TABLE IF EXISTS `aegisone_redirect_links`;

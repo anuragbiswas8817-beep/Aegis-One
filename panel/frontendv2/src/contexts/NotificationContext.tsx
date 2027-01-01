@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -55,7 +55,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
-            const stored = localStorage.getItem('featherpanel_dismissed_notifications');
+            const stored = localStorage.getItem('aegisone_dismissed_notifications');
             if (stored) {
                 try {
                     setDismissedIds(JSON.parse(stored));
@@ -68,7 +68,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
 
     useEffect(() => {
         if (typeof window !== 'undefined' && dismissedIds.length > 0) {
-            localStorage.setItem('featherpanel_dismissed_notifications', JSON.stringify(dismissedIds));
+            localStorage.setItem('aegisone_dismissed_notifications', JSON.stringify(dismissedIds));
         }
     }, [dismissedIds]);
 

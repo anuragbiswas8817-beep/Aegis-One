@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,7 +30,7 @@ use App\Helpers\WebSpaceGateway;
 use App\Helpers\PermissionHelper;
 use App\Chat\WebSpaceSubuserInvite;
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\WebSpacePluginEvents;
 use App\Helpers\CheckWebSpacePermission;
 use App\Plugins\Events\Events\WebSpaceEvent;
@@ -389,7 +389,7 @@ class WebSpaceSubuserController
 
         $uuid = (string) ($space['uuid'] ?? '');
         $perms = array_values(array_map('strval', $permissions));
-        FeatherQuilldClient::pushWebSpaceWsPermissions($webNode, $uuid, $userUuid, $perms);
+        AegisOneQuilldClient::pushWebSpaceWsPermissions($webNode, $uuid, $userUuid, $perms);
     }
 
     /**
@@ -402,7 +402,7 @@ class WebSpaceSubuserController
             return;
         }
 
-        FeatherQuilldClient::deauthorizeUser($webNode, $userUuid, [(string) ($space['uuid'] ?? '')]);
+        AegisOneQuilldClient::deauthorizeUser($webNode, $userUuid, [(string) ($space['uuid'] ?? '')]);
     }
 
     /**

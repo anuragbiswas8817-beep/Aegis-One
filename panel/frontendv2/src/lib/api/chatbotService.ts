@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -14,10 +14,10 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
 import axios from 'axios';
-import { getFeatherpanelApiErrorMessage } from '@/lib/api';
+import { getAegisOneApiErrorMessage } from '@/lib/api';
 
 function apiFailureMessage(error: unknown, fallback: string): string {
-    return getFeatherpanelApiErrorMessage(error) || (error instanceof Error ? error.message : '') || fallback;
+    return getAegisOneApiErrorMessage(error) || (error instanceof Error ? error.message : '') || fallback;
 }
 
 function payloadFailureMessage(payload: unknown, fallback: string): string {

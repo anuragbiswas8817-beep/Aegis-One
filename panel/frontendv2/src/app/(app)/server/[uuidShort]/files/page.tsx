@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -62,21 +62,21 @@ import { isBinaryLikeFileName } from '@/lib/binary-like-file-names';
 import { FileObject } from '@/types/server';
 import {
     createTrashFolderEntry,
-    FEATHER_TRASH_DIR,
+    AEGISONE_TRASH_DIR,
     filterSelectableFiles,
     isTrashShortcut,
     trashStatsFromList,
     type TrashFolderStats,
-} from '@/lib/feather-trash';
+} from '@/lib/aegisone-trash';
 import { Download, X, Upload, CheckCircle2, AlertCircle, Info, Pause, Play } from 'lucide-react';
 import React, { use } from 'react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 type FileWithPath = { file: File; relativePath: string };
 
-const DRAG_MIME = 'application/x-featherpanel-files';
+const DRAG_MIME = 'application/x-aegisone-files';
 
 function normalizePath(p: string): string {
     const withLeading = p.startsWith('/') ? p : `/${p}`;
@@ -1428,7 +1428,7 @@ export default function ServerFilesPage({ params }: { params: Promise<{ uuidShor
 
             <div className='flex flex-col gap-4'>
                 <div className='sticky top-0 z-20'>
-                    <div className='fp-surface rounded-lg border p-1.5'>
+                    <div className='aegisone-surface rounded-lg border p-1.5'>
                         <FileBreadcrumbs
                             currentDirectory={currentDirectory || '/'}
                             onNavigate={navigate}
@@ -1480,7 +1480,7 @@ export default function ServerFilesPage({ params }: { params: Promise<{ uuidShor
                 <WidgetRenderer widgets={getWidgets('server-files', 'after-search-bar')} />
 
                 {error ? (
-                    <div className='fp-surface rounded-lg border p-5'>
+                    <div className='aegisone-surface rounded-lg border p-5'>
                         <div className='mb-1.5 flex items-center gap-2'>
                             <AlertCircle className='text-muted-foreground h-4 w-4' />
                             <h3 className='text-base font-semibold'>
@@ -1814,7 +1814,7 @@ export default function ServerFilesPage({ params }: { params: Promise<{ uuidShor
                         <WidgetRenderer widgets={getWidgets('server-files', 'before-files-list')} />
 
                         {listLimited && searchResults === null ? (
-                            <div className='text-foreground fp-surface-inset flex items-start gap-3 rounded-lg border px-4 py-3 text-sm'>
+                            <div className='text-foreground aegisone-surface-inset flex items-start gap-3 rounded-lg border px-4 py-3 text-sm'>
                                 <Info className='mt-0.5 h-4 w-4 shrink-0 text-amber-400' />
                                 <p>
                                     {t('files.list.truncated', {
@@ -1889,7 +1889,7 @@ export default function ServerFilesPage({ params }: { params: Promise<{ uuidShor
                                     anchorName={anchorName}
                                     isSearching={Boolean(searchQuery.trim()) || searchResults !== null}
                                     onNavigate={(name) => {
-                                        if (name === FEATHER_TRASH_DIR) {
+                                        if (name === AEGISONE_TRASH_DIR) {
                                             router.push(`/server/${uuidShort}/files/trash`);
                                             return;
                                         }
@@ -1974,7 +1974,7 @@ export default function ServerFilesPage({ params }: { params: Promise<{ uuidShor
                         className='border-primary/60 absolute inset-3 rounded-lg border-2 border-dashed sm:inset-6'
                     />
                     <div className='bg-popover relative flex max-w-md flex-col items-center gap-3 rounded-lg border p-6 sm:p-8'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-md'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-md'>
                             <Upload className='h-4 w-4' />
                         </div>
                         <div className='text-center'>
@@ -2136,7 +2136,7 @@ export default function ServerFilesPage({ params }: { params: Promise<{ uuidShor
                         <div className='space-y-1'>
                             <label className='text-sm font-medium'>{t('files.search.advanced.include_label')}</label>
                             <input
-                                className='fp-surface-inset w-full rounded-md border border-[var(--fp-surface-border)] px-3 py-2 text-sm'
+                                className='aegisone-surface-inset w-full rounded-md border border-[var(--aegisone-surface-border)] px-3 py-2 text-sm'
                                 placeholder={t('files.search.advanced.include_placeholder')}
                                 value={includePattern}
                                 onChange={(e) => setIncludePattern(e.target.value)}
@@ -2146,7 +2146,7 @@ export default function ServerFilesPage({ params }: { params: Promise<{ uuidShor
                         <div className='space-y-1'>
                             <label className='text-sm font-medium'>{t('files.search.advanced.exclude_label')}</label>
                             <input
-                                className='fp-surface-inset w-full rounded-md border border-[var(--fp-surface-border)] px-3 py-2 text-sm'
+                                className='aegisone-surface-inset w-full rounded-md border border-[var(--aegisone-surface-border)] px-3 py-2 text-sm'
                                 placeholder={t('files.search.advanced.exclude_placeholder')}
                                 value={excludePattern}
                                 onChange={(e) => setExcludePattern(e.target.value)}
@@ -2158,7 +2158,7 @@ export default function ServerFilesPage({ params }: { params: Promise<{ uuidShor
                                 {t('files.search.advanced.search_text_label')}
                             </label>
                             <input
-                                className='fp-surface-inset w-full rounded-md border border-[var(--fp-surface-border)] px-3 py-2 text-sm'
+                                className='aegisone-surface-inset w-full rounded-md border border-[var(--aegisone-surface-border)] px-3 py-2 text-sm'
                                 placeholder={t('files.search.advanced.search_text_placeholder')}
                                 value={contentQuery}
                                 onChange={(e) => setContentQuery(e.target.value)}
@@ -2172,7 +2172,7 @@ export default function ServerFilesPage({ params }: { params: Promise<{ uuidShor
                                 {t('files.search.advanced.max_file_size_label')}
                             </label>
                             <input
-                                className='fp-surface-inset w-full rounded-md border border-[var(--fp-surface-border)] px-3 py-2 text-sm'
+                                className='aegisone-surface-inset w-full rounded-md border border-[var(--aegisone-surface-border)] px-3 py-2 text-sm'
                                 type='number'
                                 min={0}
                                 placeholder={t('files.search.advanced.max_file_size')}
@@ -2187,7 +2187,7 @@ export default function ServerFilesPage({ params }: { params: Promise<{ uuidShor
                             <label className='text-sm font-medium'>{t('files.search.advanced.file_size_label')}</label>
                             <div className='grid grid-cols-2 gap-2'>
                                 <input
-                                    className='fp-surface-inset w-full rounded-md border border-[var(--fp-surface-border)] px-3 py-2 text-sm'
+                                    className='aegisone-surface-inset w-full rounded-md border border-[var(--aegisone-surface-border)] px-3 py-2 text-sm'
                                     type='number'
                                     min={0}
                                     placeholder={t('files.search.advanced.minimum_placeholder')}
@@ -2195,7 +2195,7 @@ export default function ServerFilesPage({ params }: { params: Promise<{ uuidShor
                                     onChange={(e) => setMinSizeBytes(Number(e.target.value || 0))}
                                 />
                                 <input
-                                    className='fp-surface-inset w-full rounded-md border border-[var(--fp-surface-border)] px-3 py-2 text-sm'
+                                    className='aegisone-surface-inset w-full rounded-md border border-[var(--aegisone-surface-border)] px-3 py-2 text-sm'
                                     type='number'
                                     min={0}
                                     placeholder={t('files.search.advanced.maximum_placeholder')}

@@ -7,9 +7,9 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/fastdl"
-	"github.com/mythicalltd/featherwings/router/middleware"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/fastdl"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/middleware"
 )
 
 // FastDLConfigResponse represents the FastDL configuration for a server

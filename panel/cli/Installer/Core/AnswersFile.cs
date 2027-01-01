@@ -1,52 +1,52 @@
 using Newtonsoft.Json.Linq;
 
-namespace FeatherCli.Installer.Core;
+namespace AegisOneCli.Installer.Core;
 
 /// <summary>
 /// `--answers file`: every question the installer asks, answered up front. Accepts JSON
-/// ({"access":"nginx","domain":"panel.example.com"}) or KEY=VALUE lines. Keys are the FP_* names
+/// ({"access":"nginx","domain":"panel.example.com"}) or KEY=VALUE lines. Keys are the AEGISONE_* names
 /// install.bash uses, or the short names below. Values already in the environment win.
 /// </summary>
 public static class AnswersFile
 {
     private static readonly Dictionary<string, string> Aliases = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["access"] = "FP_ACCESS_METHOD",
-        ["domain"] = "FP_DOMAIN",
-        ["ssl"] = "FP_SSL",
-        ["email"] = "FP_EMAIL",
-        ["system_upgrade"] = "FP_SYSTEM_UPGRADE",
-        ["panel_mode"] = "FP_PANEL_MODE",
-        ["cloudflare_mode"] = "FP_CF_MODE",
-        ["cloudflare_api_key"] = "FP_API_KEY",
-        ["cloudflare_hostname"] = "FP_HOSTNAME",
-        ["tunnel_token"] = "FP_TUNNEL_TOKEN",
-        ["wings_method"] = "FP_WINGS_METHOD",
-        ["wings_channel"] = "FP_WINGS_CHANNEL",
-        ["wings_skip_configure"] = "FP_WINGS_SKIP_CONFIGURE",
-        ["quilld_channel"] = "FP_QUILLD_CHANNEL",
-        ["tail_channel"] = "FP_TAIL_CHANNEL",
-        ["tail_token"] = "FP_TAIL_TOKEN",
-        ["tail_bind"] = "FP_TAIL_BIND",
-        ["panel_url"] = "FP_PANEL_URL",
-        ["proxy_channel"] = "FP_PROXY_CHANNEL",
-        ["proxy_config"] = "FP_PROXY_CONFIG",
-        ["accept_terms"] = "FP_ACCEPT_TERMS",
-        ["nest_channel"] = "FP_NEST_CHANNEL",
-        ["nest_public_host"] = "FP_NEST_PUBLIC_HOST",
-        ["admin_username"] = "FP_ADMIN_USERNAME",
-        ["admin_email"] = "FP_ADMIN_EMAIL",
-        ["admin_password"] = "FP_ADMIN_PASSWORD",
-        ["admin_first_name"] = "FP_ADMIN_FIRST_NAME",
-        ["admin_last_name"] = "FP_ADMIN_LAST_NAME",
-        ["panel_name"] = "FP_PANEL_NAME",
-        ["panel_timezone"] = "FP_PANEL_TIMEZONE",
-        ["panel_support_url"] = "FP_PANEL_SUPPORT_URL",
-        ["panel_features"] = "FP_PANEL_FEATURES",
-        ["registration"] = "FP_REGISTRATION",
+        ["access"] = "AEGISONE_ACCESS_METHOD",
+        ["domain"] = "AEGISONE_DOMAIN",
+        ["ssl"] = "AEGISONE_SSL",
+        ["email"] = "AEGISONE_EMAIL",
+        ["system_upgrade"] = "AEGISONE_SYSTEM_UPGRADE",
+        ["panel_mode"] = "AEGISONE_PANEL_MODE",
+        ["cloudflare_mode"] = "AEGISONE_CF_MODE",
+        ["cloudflare_api_key"] = "AEGISONE_API_KEY",
+        ["cloudflare_hostname"] = "AEGISONE_HOSTNAME",
+        ["tunnel_token"] = "AEGISONE_TUNNEL_TOKEN",
+        ["wings_method"] = "AEGISONE_WINGS_METHOD",
+        ["wings_channel"] = "AEGISONE_WINGS_CHANNEL",
+        ["wings_skip_configure"] = "AEGISONE_WINGS_SKIP_CONFIGURE",
+        ["quilld_channel"] = "AEGISONE_QUILLD_CHANNEL",
+        ["tail_channel"] = "AEGISONE_TAIL_CHANNEL",
+        ["tail_token"] = "AEGISONE_TAIL_TOKEN",
+        ["tail_bind"] = "AEGISONE_TAIL_BIND",
+        ["panel_url"] = "AEGISONE_PANEL_URL",
+        ["proxy_channel"] = "AEGISONE_PROXY_CHANNEL",
+        ["proxy_config"] = "AEGISONE_PROXY_CONFIG",
+        ["accept_terms"] = "AEGISONE_ACCEPT_TERMS",
+        ["nest_channel"] = "AEGISONE_NEST_CHANNEL",
+        ["nest_public_host"] = "AEGISONE_NEST_PUBLIC_HOST",
+        ["admin_username"] = "AEGISONE_ADMIN_USERNAME",
+        ["admin_email"] = "AEGISONE_ADMIN_EMAIL",
+        ["admin_password"] = "AEGISONE_ADMIN_PASSWORD",
+        ["admin_first_name"] = "AEGISONE_ADMIN_FIRST_NAME",
+        ["admin_last_name"] = "AEGISONE_ADMIN_LAST_NAME",
+        ["panel_name"] = "AEGISONE_PANEL_NAME",
+        ["panel_timezone"] = "AEGISONE_PANEL_TIMEZONE",
+        ["panel_support_url"] = "AEGISONE_PANEL_SUPPORT_URL",
+        ["panel_features"] = "AEGISONE_PANEL_FEATURES",
+        ["registration"] = "AEGISONE_REGISTRATION",
     };
 
-    /// <summary>install.bash menu numbers for FP_ACCESS_METHOD.</summary>
+    /// <summary>install.bash menu numbers for AEGISONE_ACCESS_METHOD.</summary>
     private static readonly Dictionary<string, string> AccessValues = new(StringComparer.OrdinalIgnoreCase)
     {
         ["cloudflare"] = "1", ["tunnel"] = "1", ["nginx"] = "2", ["apache"] = "3", ["apache2"] = "3", ["direct"] = "4", ["ip"] = "4",
@@ -83,10 +83,10 @@ public static class AnswersFile
         foreach (var (key, value) in pairs)
         {
             var name = Aliases.TryGetValue(key, out var alias) ? alias : key.ToUpperInvariant();
-            if (!name.StartsWith("FP_") && name is not "FEATHERCLI_NO_ANIMATION")
+            if (!name.StartsWith("AEGISONE_") && name is not "AEGISONECLI_NO_ANIMATION")
                 throw new InstallerException($"{path}: unknown answer '{key}'.",
-                    $"Use FP_* names or: {string.Join(", ", Aliases.Keys)}");
-            result[name] = name == "FP_ACCESS_METHOD" && AccessValues.TryGetValue(value, out var n) ? n : value;
+                    $"Use AEGISONE_* names or: {string.Join(", ", Aliases.Keys)}");
+            result[name] = name == "AEGISONE_ACCESS_METHOD" && AccessValues.TryGetValue(value, out var n) ? n : value;
         }
         return result;
     }

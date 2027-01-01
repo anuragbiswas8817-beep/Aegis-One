@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -38,7 +38,7 @@ export function TrendChart({ title, description, data, color = '#8b5cf6', classN
     const points = data.map((d) => ({ date: d.date, count: Number(d.count) || 0 }));
 
     return (
-        <Card className={cn('fp-surface col-span-1 min-w-0 border', className)}>
+        <Card className={cn('aegisone-surface col-span-1 min-w-0 border', className)}>
             <CardHeader>
                 <CardTitle>{title}</CardTitle>
                 <CardDescription>{description}</CardDescription>

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ use Symfony\Component\HttpFoundation\Response;
  * Admin-toggleable panel modules (game servers, web hosting, VDS).
  *
  * A disabled module keeps its data but its user and admin API answers 403 MODULE_DISABLED.
- * Daemon callbacks (Wings, FeatherQuilld, Proxmox tasks) are never gated so running
+ * Daemon callbacks (Wings, AegisOneQuilld, Proxmox tasks) are never gated so running
  * infrastructure keeps reporting while a module is hidden.
  */
 class ModuleGate

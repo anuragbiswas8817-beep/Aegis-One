@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,8 +24,8 @@ use App\App;
  */
 class NodeBackupRun
 {
-    private static string $runsTable = 'featherpanel_node_backup_runs';
-    private static string $itemsTable = 'featherpanel_node_backup_run_items';
+    private static string $runsTable = 'aegisone_node_backup_runs';
+    private static string $itemsTable = 'aegisone_node_backup_run_items';
 
     public static function createRun(int $policyId, int $nodesTotal = 0): int | false
     {
@@ -259,7 +259,7 @@ class NodeBackupRun
         $stmt = $pdo->prepare(
             'SELECT i.*, n.name AS node_name, n.uuid AS node_uuid, n.fqdn AS node_fqdn'
             . ' FROM ' . self::$itemsTable . ' i'
-            . ' LEFT JOIN featherpanel_nodes n ON n.id = i.node_id'
+            . ' LEFT JOIN aegisone_nodes n ON n.id = i.node_id'
             . ' WHERE i.run_id = :run_id ORDER BY i.id ASC'
         );
         $stmt->execute(['run_id' => $runId]);

@@ -2,9 +2,9 @@ package router
 
 //go:generate sh -c "cd .. && swag init --generalInfo router/docs.go --output docs/swagger --parseDependency --parseInternal --quiet"
 
-// @title FeatherWings API
+// @title AegisOneWings API
 // @version 1.0
-// @description API documentation for the FeatherWings daemon.
+// @description API documentation for the AegisOneWings daemon.
 // @BasePath /
 // @schemes https http
 // @securityDefinitions.apikey NodeToken
@@ -16,7 +16,7 @@ package router
 // @in query
 // @name token
 // @contact.name Mythical Ltd
-// @contact.url https://github.com/mythicalltd/featherwings
+// @contact.url https://github.com/anuragbiswas8817-beep/Aegis-One/wings
 // @produce json
 // @produce text/plain
 type docStub struct{}

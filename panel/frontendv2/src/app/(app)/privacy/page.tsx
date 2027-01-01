@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,9 +22,9 @@ import { useTranslation } from '@/contexts/TranslationContext';
 /** Cookie names are fixed identifiers, shown as they appear in the browser. */
 const COOKIES: { names: string[]; key: string; kind: 'necessary' | 'preference' | 'optional' }[] = [
     { names: ['remember_token'], key: 'session', kind: 'necessary' },
-    { names: ['featherpanel_analytics_consent_v2'], key: 'consent', kind: 'necessary' },
-    { names: ['_fp_ui_sid'], key: 'device', kind: 'optional' },
-    { names: ['fp_locale', 'fp_icon_library'], key: 'display', kind: 'preference' },
+    { names: ['aegisone_analytics_consent_v2'], key: 'consent', kind: 'necessary' },
+    { names: ['_aegisone_ui_sid'], key: 'device', kind: 'optional' },
+    { names: ['aegisone_locale', 'aegisone_icon_library'], key: 'display', kind: 'preference' },
     { names: ['serverUuid', 'webspaceUuid', 'vdsId'], key: 'context', kind: 'preference' },
 ];
 
@@ -42,7 +42,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function PrivacyPage() {
     const { t } = useTranslation();
     const { settings, core } = useSettings();
-    const panel = settings?.app_name?.trim() || 'FeatherPanel';
+    const panel = settings?.app_name?.trim() || 'AegisOne';
     // With telemetry off, nothing goes to the panel's makers, so the page does not mention them.
     const stats = core?.telemetry === true;
     const contact = settings?.app_support_url?.trim() || settings?.website_url?.trim();

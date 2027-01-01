@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Download, X, Loader2, AlertCircle } from 'lucide-react';
 import { FileObject } from '@/types/server';
 import { formatFileSize } from '@/lib/utils';
@@ -131,7 +131,7 @@ export function ImagePreviewDialog({
 
                     {error && (
                         <div className='flex flex-col items-center gap-3 px-4 text-center'>
-                            <div className='fp-surface-inset flex h-12 w-12 items-center justify-center rounded-full border'>
+                            <div className='aegisone-surface-inset flex h-12 w-12 items-center justify-center rounded-full border'>
                                 <AlertCircle className='h-6 w-6 text-red-500' />
                             </div>
                             <p className='max-w-xs text-sm font-medium text-red-400'>{error}</p>

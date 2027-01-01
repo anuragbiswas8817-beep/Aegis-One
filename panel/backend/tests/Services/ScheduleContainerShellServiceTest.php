@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -115,7 +115,7 @@ class ScheduleContainerShellServiceTest extends TestCase
             ]));
 
         $svc = $this->service($serverService);
-        $result = $svc->run($this->server(), ['daemon_type' => 'featherwings'], json_encode(['command' => $command, 'timeout' => 20]), ['task_id' => 9, 'schedule_id' => 3]);
+        $result = $svc->run($this->server(), ['daemon_type' => 'aegisonewings'], json_encode(['command' => $command, 'timeout' => 20]), ['task_id' => 9, 'schedule_id' => 3]);
 
         $this->assertSame(0, $result['exit_code']);
         $this->assertSame('some example linux command executed by schedule', $result['stdout']);

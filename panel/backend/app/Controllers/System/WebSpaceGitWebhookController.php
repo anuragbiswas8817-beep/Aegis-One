@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ namespace App\Controllers\System;
 use App\Chat\WebNode;
 use App\Chat\WebSpace;
 use App\Helpers\ApiResponse;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\WebSpaceGitDeployer;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -46,7 +46,7 @@ class WebSpaceGitWebhookController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $read = FeatherQuilldClient::getWebSpaceFileContents($webNode, $uuid, '.featherquilld/git-deploy.json');
+        $read = AegisOneQuilldClient::getWebSpaceFileContents($webNode, $uuid, '.aegisonequilld/git-deploy.json');
         if (!$read['ok']) {
             return ApiResponse::error('Git webhook is not configured', 'WEBHOOK_NOT_CONFIGURED', 404);
         }
@@ -59,7 +59,7 @@ class WebSpaceGitWebhookController
 
         $payload = $request->getContent();
         $signature = (string) ($request->headers->get('X-Hub-Signature-256')
-            ?? $request->headers->get('X-Feather-Signature')
+            ?? $request->headers->get('X-AegisOne-Signature')
             ?? '');
         $secret = (string) $config['secret'];
         if ($signature === '' || !$this->signatureValid($payload, $signature, $secret)) {
@@ -94,7 +94,7 @@ class WebSpaceGitWebhookController
             return hash_equals($expected, $provided);
         }
 
-        // Plain shared secret fallback (X-Feather-Signature: <secret>)
+        // Plain shared secret fallback (X-AegisOne-Signature: <secret>)
         return hash_equals($secret, $header);
     }
 }

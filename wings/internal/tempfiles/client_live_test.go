@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/mythicalltd/featherwings/internal/tempfiles"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/tempfiles"
 )
 
 func TestUploadAnonymousTinyFile(t *testing.T) {

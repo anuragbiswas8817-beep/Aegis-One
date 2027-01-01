@@ -1,9 +1,9 @@
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Services;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Services;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 
-namespace FeatherCli.Installer.Flows;
+namespace AegisOneCli.Installer.Flows;
 
 /// <summary>"What's new": the changelog between the installed panel and the newest release, in the terminal reader.</summary>
 public static class ChangelogFlow

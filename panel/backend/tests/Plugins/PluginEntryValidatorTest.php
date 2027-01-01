@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,7 +31,7 @@ class PluginEntryValidatorTest extends TestCase
         // Soft/test boot — required only when validatePackage reaches isConfigValid.
         App::getInstance(false, true, true);
 
-        $this->tmp = sys_get_temp_dir() . '/fp-entry-' . uniqid('', true);
+        $this->tmp = sys_get_temp_dir() . '/aegisone-entry-' . uniqid('', true);
         mkdir($this->tmp, 0777, true);
     }
 

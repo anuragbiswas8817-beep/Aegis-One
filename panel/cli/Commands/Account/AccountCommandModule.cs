@@ -1,11 +1,11 @@
 using System.CommandLine;
 using Microsoft.Extensions.DependencyInjection;
-using FeatherCli.Core.Commands;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
+using AegisOneCli.Core.Commands;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
 using Spectre.Console;
 
-namespace FeatherCli.Commands.Account;
+namespace AegisOneCli.Commands.Account;
 
 public class AccountCommandModule : ICommandModule
 {
@@ -26,12 +26,12 @@ public class AccountCommandModule : ICommandModule
         var cmd = new Command("me", "Show the current user session");
         cmd.SetHandler(async () =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
 
             if (!await config.IsConfiguredAsync() || !await api.ValidateConnectionAsync())
             {
-                AnsiConsole.MarkupLine("[red]✗ API not configured or unreachable. Run 'feathercli config setup'.[/]");
+                AnsiConsole.MarkupLine("[red]✗ API not configured or unreachable. Run 'aegisonecli config setup'.[/]");
                 return;
             }
 
@@ -85,7 +85,7 @@ public class AccountCommandModule : ICommandModule
         var cmd = new Command("list", "List SSH keys");
         cmd.SetHandler(async () =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await config.IsConfiguredAsync() || !await api.ValidateConnectionAsync())
             {
@@ -140,7 +140,7 @@ public class AccountCommandModule : ICommandModule
 
         cmd.SetHandler(async (string name, string? key, string? file) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await config.IsConfiguredAsync() || !await api.ValidateConnectionAsync())
             {
@@ -189,7 +189,7 @@ public class AccountCommandModule : ICommandModule
 
         cmd.SetHandler(async (int id, bool force) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await config.IsConfiguredAsync() || !await api.ValidateConnectionAsync())
             {
@@ -229,7 +229,7 @@ public class AccountCommandModule : ICommandModule
         var cmd = new Command("list", "List notifications");
         cmd.SetHandler(async () =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await config.IsConfiguredAsync() || !await api.ValidateConnectionAsync())
             {
@@ -279,7 +279,7 @@ public class AccountCommandModule : ICommandModule
 
         cmd.SetHandler(async (int id) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await config.IsConfiguredAsync() || !await api.ValidateConnectionAsync())
             {

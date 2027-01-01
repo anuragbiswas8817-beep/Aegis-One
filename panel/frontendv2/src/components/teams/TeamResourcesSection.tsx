@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,9 +20,9 @@ import Link from 'next/link';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { ExternalLink, Globe, Link2Off, Loader2, MonitorCog, Plus } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { Button } from '@/components/aegisoneui/Button';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import { Badge } from '@/components/ui/badge';
 import {
     Dialog,

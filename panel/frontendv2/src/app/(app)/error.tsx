@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { reportPanelInteraction } from '@/lib/panel-analytics';
 import { captureClientException } from '@/lib/client-error-reporting';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import ThemeCustomizer from '@/components/layout/ThemeCustomizer';
 import BackgroundWrapper from '@/components/theme/BackgroundWrapper';
@@ -78,7 +78,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
                 </div>
 
                 <div className='relative z-10 w-full max-w-md'>
-                    <div className='fp-surface rounded-lg border p-8'>
+                    <div className='aegisone-surface rounded-lg border p-8'>
                         <div className='flex flex-col items-center text-center'>
                             <div className='bg-destructive/10 text-destructive border-destructive/20 mb-6 flex h-10 w-10 items-center justify-center rounded-lg border'>
                                 <AlertTriangle className='h-5 w-5' strokeWidth={1.5} />
@@ -95,7 +95,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
                             </p>
 
                             {!staleVersion && error.digest && (
-                                <p className='fp-surface-inset text-muted-foreground mb-6 rounded-lg border px-3 py-1.5 font-mono text-xs'>
+                                <p className='aegisone-surface-inset text-muted-foreground mb-6 rounded-lg border px-3 py-1.5 font-mono text-xs'>
                                     {t('errors.500.error_id')}: {error.digest}
                                 </p>
                             )}
@@ -125,7 +125,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
                                     <summary className='text-muted-foreground hover:text-foreground cursor-pointer text-xs font-medium transition-colors'>
                                         {t('errors.500.details')}
                                     </summary>
-                                    <div className='fp-surface-inset mt-4 max-h-48 overflow-auto rounded-lg border p-4 font-mono text-xs'>
+                                    <div className='aegisone-surface-inset mt-4 max-h-48 overflow-auto rounded-lg border p-4 font-mono text-xs'>
                                         <p className='text-destructive mb-2 font-semibold'>{error.name}</p>
                                         <p className='text-muted-foreground whitespace-pre-wrap'>{error.message}</p>
                                         {error.stack && (

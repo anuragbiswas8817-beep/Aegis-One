@@ -1,9 +1,9 @@
 using System.CommandLine;
 using Microsoft.Extensions.DependencyInjection;
-using FeatherCli.Core.Commands;
-using FeatherCli.Commands.Server.Commands;
+using AegisOneCli.Core.Commands;
+using AegisOneCli.Commands.Server.Commands;
 
-namespace FeatherCli.Commands.Server;
+namespace AegisOneCli.Commands.Server;
 
 public class ServerCommandModule : ICommandModule
 {

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,9 +15,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { BlockedState } from '@/components/featherui/BlockedState';
-import { PageLoading } from '@/components/featherui/PageLoading';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import * as React from 'react';
 import axios, { AxiosError } from 'axios';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
@@ -44,10 +44,10 @@ import {
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { Button } from '@/components/aegisoneui/Button';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import type { LifecycleHook, LifecycleHookStep, LifecycleHookType, LifecycleTaskType } from '@/types/server';
 import { formatBackupPayloadDisplay } from '@/components/server/backup/backup-payload';
@@ -618,7 +618,7 @@ export default function ServerLifecycleHooksPage() {
                     ))}
                 </div>
 
-                <div className='fp-surface rounded-lg border p-4 sm:p-5'>
+                <div className='aegisone-surface rounded-lg border p-4 sm:p-5'>
                     <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
                         <div className='min-w-0 space-y-1'>
                             <p className='text-muted-foreground text-xs font-medium'>

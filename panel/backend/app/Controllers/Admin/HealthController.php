@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -167,7 +167,7 @@ class HealthController
     private function crons(): array
     {
         $rows = Database::getPdoConnection()
-            ->query('SELECT task_name, last_run_at, last_run_success, last_run_message FROM featherpanel_timed_tasks ORDER BY task_name')
+            ->query('SELECT task_name, last_run_at, last_run_success, last_run_message FROM aegisone_timed_tasks ORDER BY task_name')
             ->fetchAll(\PDO::FETCH_ASSOC);
         $now = time();
         $tasks = [];
@@ -202,9 +202,9 @@ class HealthController
     private function queue(): array
     {
         $pdo = Database::getPdoConnection();
-        $mail = $pdo->query("SELECT SUM(status = 'pending') AS pending, SUM(status = 'failed') AS failed, MIN(CASE WHEN status = 'pending' THEN created_at END) AS oldest FROM featherpanel_mail_queue WHERE deleted = 'false'")
+        $mail = $pdo->query("SELECT SUM(status = 'pending') AS pending, SUM(status = 'failed') AS failed, MIN(CASE WHEN status = 'pending' THEN created_at END) AS oldest FROM aegisone_mail_queue WHERE deleted = 'false'")
             ->fetch(\PDO::FETCH_ASSOC) ?: [];
-        $autoStart = (int) $pdo->query("SELECT COUNT(*) FROM featherpanel_server_auto_start_queue WHERE status IN ('pending', 'processing')")->fetchColumn();
+        $autoStart = (int) $pdo->query("SELECT COUNT(*) FROM aegisone_server_auto_start_queue WHERE status IN ('pending', 'processing')")->fetchColumn();
         $pending = (int) ($mail['pending'] ?? 0);
         $oldest = !empty($mail['oldest']) ? strtotime((string) $mail['oldest']) : null;
         // Mail that waits more than 30 minutes means the mail cron is stuck.

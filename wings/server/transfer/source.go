@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 // maxTransferResponseSize is the most that is read of the target's answer.
@@ -132,7 +132,7 @@ func (t *Transfer) PushArchiveToTarget(url, token string, backups []string) ([]b
 		}
 
 		// Write main archive checksum.
-		// Calagopus wings-rs expects "checksum"; FeatherWings receivers historically used
+		// Calagopus wings-rs expects "checksum"; AegisOneWings receivers historically used
 		// "checksum_archive". Send both so FW→Calagopus and FW→FW transfers work.
 		checksumHex := hex.EncodeToString(mainHasher.Sum(nil))
 		if err := mp.WriteField("checksum", checksumHex); err != nil {

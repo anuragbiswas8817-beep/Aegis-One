@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,8 +19,8 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Button } from '@/components/featherui/Button';
-import { PageCard } from '@/components/featherui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { LayoutGrid, AlertTriangle, Loader2, RotateCw, CheckCircle2, XCircle, Settings } from 'lucide-react';
@@ -283,13 +283,13 @@ export function ModulesTab({ node }: ModulesTabProps) {
 
                 <div className='space-y-4 py-4'>
                     {selectedModule?.enabled && (
-                        <div className='text-foreground fp-surface-inset flex items-center gap-3 rounded-lg border p-4 text-xs'>
+                        <div className='text-foreground aegisone-surface-inset flex items-center gap-3 rounded-lg border p-4 text-xs'>
                             <AlertTriangle className='h-4 w-4 shrink-0' />
                             {t('admin.node.view.modules.configure_disabled_notice')}
                         </div>
                     )}
                     <textarea
-                        className='fp-surface-inset focus:ring-primary h-80 w-full rounded-lg border p-4 font-mono text-xs focus:ring-1 focus:outline-none'
+                        className='aegisone-surface-inset focus:ring-primary h-80 w-full rounded-lg border p-4 font-mono text-xs focus:ring-1 focus:outline-none'
                         value={configData}
                         onChange={(e) => setConfigData(e.target.value)}
                         placeholder='{ ... }'
@@ -305,7 +305,7 @@ export function ModulesTab({ node }: ModulesTabProps) {
                         onClick={handleSaveConfig}
                         loading={savingConfig}
                         disabled={fetchingConfig || selectedModule?.enabled}
-                        data-fp-save-shortcut
+                        data-aegisone-save-shortcut
                     >
                         {t('common.save')}
                     </Button>

@@ -1,0 +1,22 @@
+[Unit]
+Description=AegisOneWings Daemon
+Documentation=https://github.com/anuragbiswas8817-beep/Aegis-One/wings
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+PartOf=docker.service
+ConditionPathExists=/etc/aegisone/config.yml
+
+[Service]
+User=root
+WorkingDirectory=/etc/aegisone
+ExecStart=/usr/local/bin/aegisonewings --config /etc/aegisone/config.yml
+Restart=on-failure
+RestartSec=5
+StartLimitInterval=180
+StartLimitBurst=30
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

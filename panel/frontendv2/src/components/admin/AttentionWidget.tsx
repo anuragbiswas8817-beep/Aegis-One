@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -126,8 +126,8 @@ export function AttentionWidget({
     };
 
     return (
-        <section className='fp-surface min-w-0 rounded-lg border p-4 sm:p-5'>
-            <header className='flex items-start gap-3 border-b border-[var(--fp-surface-border)] pb-3.5'>
+        <section className='aegisone-surface min-w-0 rounded-lg border p-4 sm:p-5'>
+            <header className='flex items-start gap-3 border-b border-[var(--aegisone-surface-border)] pb-3.5'>
                 <div className='min-w-0 flex-1 space-y-0.5'>
                     <h2 className='text-sm leading-5 font-semibold'>{t('admin.attention.title')}</h2>
                     <p className='text-muted-foreground truncate text-[13px] leading-snug'>
@@ -156,7 +156,7 @@ export function AttentionWidget({
                         </Link>
                     </div>
                 ) : items.length === 0 ? (
-                    <div className='fp-surface-inset flex items-center gap-3 rounded-lg border p-3'>
+                    <div className='aegisone-surface-inset flex items-center gap-3 rounded-lg border p-3'>
                         <CheckCircle2
                             className='h-4.5 w-4.5 shrink-0 text-emerald-700 dark:text-emerald-400'
                             aria-hidden
@@ -173,11 +173,11 @@ export function AttentionWidget({
                                 <Link
                                     href={item.href}
                                     onClick={item.id === 'cron' ? onRevealCron : undefined}
-                                    className='group fp-surface-inset hover:border-primary/40 flex items-center gap-3 rounded-lg border p-3 transition-colors'
+                                    className='group aegisone-surface-inset hover:border-primary/40 flex items-center gap-3 rounded-lg border p-3 transition-colors'
                                 >
                                     <span
                                         className={cn(
-                                            'fp-icon-tile relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border',
+                                            'aegisone-icon-tile relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border',
                                             toneStyles[item.tone].tile,
                                         )}
                                     >

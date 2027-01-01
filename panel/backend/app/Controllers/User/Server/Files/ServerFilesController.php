@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -241,13 +241,13 @@ class ServerFilesController
                 $contents = [];
             }
 
-            // Legacy {contents: [files...]}, Calagopus {entries,...}, FeatherWings flat list, or {files: [...]}.
+            // Legacy {contents: [files...]}, Calagopus {entries,...}, AegisOneWings flat list, or {files: [...]}.
             if (isset($contents['contents']) && is_array($contents['contents']) && array_is_list($contents['contents'])) {
                 $contents = array_values($contents['contents']);
             } elseif (isset($contents['entries']) && is_array($contents['entries'])) {
                 $contents = array_values($contents['entries']);
             } elseif (array_is_list($contents)) {
-                // FeatherWings flat list - keep as-is
+                // AegisOneWings flat list - keep as-is
             } elseif (isset($contents['files']) && is_array($contents['files']) && array_is_list($contents['files'])) {
                 $contents = $contents['files'];
             } else {
@@ -2689,7 +2689,7 @@ class ServerFilesController
                 'expires_in' => $expiresIn,
                 'chunked' => false,
             ];
-            // Resumable chunked uploads (FeatherWings): the browser sends big files in
+            // Resumable chunked uploads (AegisOneWings): the browser sends big files in
             // parts below the proxy's request limit (Cloudflare: 100 MB).
             if (DaemonCapabilities::fromNode($node)->supports(DaemonCapabilities::FEATURE_CHUNKED_UPLOAD)) {
                 $data['chunked'] = true;

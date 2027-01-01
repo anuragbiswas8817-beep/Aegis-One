@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -26,11 +26,11 @@ import {
     SimpleBarChart,
     SimplePieChart,
 } from '@/components/admin/analytics/SharedCharts';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { MapPin, Server, Network, Database, EthernetPort, Globe, Wrench, Unplug } from 'lucide-react';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 
 interface InfrastructureDashboard {
     locations: { total_locations: number; with_nodes: number; empty_locations: number };
@@ -165,7 +165,7 @@ export default function InfrastructureAnalyticsPage() {
                             count: String(locations.empty_locations),
                         })}`}
                         icon={MapPin}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                     <ResourceCard
                         title={String(nodes.total_nodes)}
@@ -176,7 +176,7 @@ export default function InfrastructureAnalyticsPage() {
                             count: String(nodes.private_nodes),
                         })}`}
                         icon={Server}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                     <ResourceCard
                         title={String(nodes.maintenance_nodes)}
@@ -185,7 +185,7 @@ export default function InfrastructureAnalyticsPage() {
                             count: String(nodes.proxy_nodes),
                         })}
                         icon={Wrench}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                     <ResourceCard
                         title={String(databases.total_databases)}
@@ -194,7 +194,7 @@ export default function InfrastructureAnalyticsPage() {
                             count: String(databases.by_type.length),
                         })}
                         icon={Database}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                     <ResourceCard
                         title={String(allocations.assigned)}
@@ -203,7 +203,7 @@ export default function InfrastructureAnalyticsPage() {
                             percentage: String(allocations.percentage_used),
                         })}
                         icon={Network}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                     <ResourceCard
                         title={String(allocations.available)}
@@ -212,7 +212,7 @@ export default function InfrastructureAnalyticsPage() {
                             total: String(allocations.total_allocations),
                         })}
                         icon={Unplug}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                     <ResourceCard
                         title={topPort ? String(topPort.port) : '-'}
@@ -221,7 +221,7 @@ export default function InfrastructureAnalyticsPage() {
                             count: String(topPort?.assigned ?? 0),
                         })}
                         icon={EthernetPort}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                     <ResourceCard
                         title={topIp ? String(topIp.total_ports) : '0'}
@@ -235,7 +235,7 @@ export default function InfrastructureAnalyticsPage() {
                                 : t('admin.analytics.infrastructure.no_allocation_usage_data')
                         }
                         icon={Globe}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                 </div>
 

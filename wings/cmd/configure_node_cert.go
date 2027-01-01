@@ -522,7 +522,7 @@ func ensureNodeTLSCertificate(ctx context.Context, domain, email, serverIP strin
 
 	fmt.Println()
 	fmt.Println(lipConfigureWarn().Render("No Let's Encrypt certificate was found for this domain."))
-	fmt.Println(lipConfigureMuted().Render("FeatherWings needs a valid certificate when the panel uses HTTPS and this node is not behind a reverse proxy."))
+	fmt.Println(lipConfigureMuted().Render("AegisOneWings needs a valid certificate when the panel uses HTTPS and this node is not behind a reverse proxy."))
 	fmt.Println()
 
 	generate := true
@@ -569,7 +569,7 @@ func ensureNodeTLSCertificate(ctx context.Context, domain, email, serverIP strin
 		return "", err
 	}
 	if cfg.challenge == certbotChallengeHTTP && (tcpPortInUse(80) || tcpPortInUse(443)) {
-		fmt.Println(lipConfigureMuted().Render("Ports 80/443 are in use — FeatherWings will stop known web servers, issue the certificate, then start them again."))
+		fmt.Println(lipConfigureMuted().Render("Ports 80/443 are in use — AegisOneWings will stop known web servers, issue the certificate, then start them again."))
 		fmt.Println()
 	}
 

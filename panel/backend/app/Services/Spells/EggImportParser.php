@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -39,7 +39,7 @@ class EggImportParser
     public const MAX_URL_LENGTH = 2048;
 
     /**
-     * Pelican config placeholders and the names FeatherPanel resolves for Wings.
+     * Pelican config placeholders and the names AegisOne resolves for Wings.
      */
     private const PLACEHOLDER_MAP = [
         'server.allocations.default.ip' => 'server.build.default.ip',
@@ -101,7 +101,7 @@ class EggImportParser
         $version = is_array($data['meta'] ?? null) ? ($data['meta']['version'] ?? null) : null;
         $warnings = [];
         if ($version === null) {
-            $format = isset($data['config']) || isset($data['scripts']) ? 'PTDL_v2' : 'featherpanel';
+            $format = isset($data['config']) || isset($data['scripts']) ? 'PTDL_v2' : 'aegisone';
         } elseif (is_string($version) && in_array($version, self::PELICAN_VERSIONS, true)) {
             $format = $version;
             [$data, $warnings] = self::convertPelican($data);

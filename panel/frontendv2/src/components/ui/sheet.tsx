@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -29,7 +29,7 @@ interface SheetProps {
     className?: string;
     /**
      * When true (default), Ctrl/Cmd+S submits a child form marked with
-     * `data-fp-save-shortcut` while the sheet is open.
+     * `data-aegisone-save-shortcut` while the sheet is open.
      */
     enableSaveShortcut?: boolean;
 }
@@ -62,7 +62,7 @@ export function Sheet({ open, onOpenChange, children, className, enableSaveShort
                     leaveFrom='opacity-100'
                     leaveTo='opacity-0'
                 >
-                    <div className='fp-scrim fixed inset-0 transition-opacity' aria-hidden='true' />
+                    <div className='aegisone-scrim fixed inset-0 transition-opacity' aria-hidden='true' />
                 </TransitionChild>
 
                 <div className='fixed inset-0 overflow-hidden'>

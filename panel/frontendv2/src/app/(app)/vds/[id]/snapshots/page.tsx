@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ import { useParams, useRouter } from 'next/navigation';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { Camera, Clock, Loader2, MemoryStick, Plus, RefreshCw, RotateCcw, Trash2 } from 'lucide-react';
-import { StatBand, type StatBandItem } from '@/components/featherui/StatBand';
+import { StatBand, type StatBandItem } from '@/components/aegisoneui/StatBand';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
 import { useVmInstance } from '@/contexts/VmInstanceContext';
@@ -28,10 +28,10 @@ import { formatDateTimeInTz, formatRelativeTime } from '@/lib/dateUtils';
 import { cn } from '@/lib/utils';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { isReauthCancelled, useVdsReauth } from '@/components/vds/VdsReauth';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { VdsPageHeader } from '@/components/vds/VdsPageHeader';
 import { VdsPageLoading } from '@/components/vds/VdsPageLoading';
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -217,7 +217,7 @@ export default function VdsSnapshotsPage() {
             />
 
             {limitReached && limit > 0 && (
-                <div className='text-foreground fp-surface-inset rounded-lg border px-4 py-3 text-sm [&_svg]:text-amber-500'>
+                <div className='text-foreground aegisone-surface-inset rounded-lg border px-4 py-3 text-sm [&_svg]:text-amber-500'>
                     {t('vds.snapshots.limit_reached', { limit: String(limit) })}
                 </div>
             )}
@@ -242,13 +242,13 @@ export default function VdsSnapshotsPage() {
             ) : (
                 <div className='space-y-4'>
                     <StatBand items={statItems} />
-                    <div className='fp-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
+                    <div className='aegisone-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
                         {snapshots.map((snap) => (
                             <div
                                 key={snap.name}
                                 className='flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:flex-nowrap'
                             >
-                                <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
+                                <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
                                     <Camera className='h-4 w-4' />
                                 </span>
                                 <div className='min-w-0 flex-1'>

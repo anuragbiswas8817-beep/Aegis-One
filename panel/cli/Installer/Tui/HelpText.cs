@@ -1,4 +1,4 @@
-namespace FeatherCli.Installer.Tui;
+namespace AegisOneCli.Installer.Tui;
 
 /// <summary>
 /// The words behind <c>?</c>: what each section is for and what each of its actions really does. Action texts are
@@ -16,9 +16,9 @@ public static class HelpText
     {
         ["Overview"] = "The live state of this server: CPU, memory, disk and network, the panel with its users, servers and containers, " +
                        "and a getting-started checklist. Anything that needs attention shows up as an alert at the top (F4 lists them; most can be fixed from there).",
-        ["Panel"] = "FeatherPanel itself. A Docker install runs it as containers from docker-compose.yml in /var/www/featherpanel; " +
+        ["Panel"] = "AegisOne itself. A Docker install runs it as containers from docker-compose.yml in /var/www/aegisone; " +
                     "this is where you update it, start and stop it, read its logs and run the first-run setup.",
-        ["Services"] = "Every container and systemd service that belongs to FeatherPanel on this server, whether it runs and whether it starts at boot. " +
+        ["Services"] = "Every container and systemd service that belongs to AegisOne on this server, whether it runs and whether it starts at boot. " +
                        "Pick a row with ↑↓, then act on it.",
         ["Daemons"] = "The programs that run next to the panel: Wings runs game servers, Quilld, Proxy, Nest and Tail add their own features, the CLI is this tool. " +
                       "Install, configure, update and restart them here.",
@@ -26,11 +26,11 @@ public static class HelpText
                      "plus the firewall rules.",
         ["Certificates"] = "TLS certificates on this server: Let's Encrypt ones issued by certbot and self-signed ones. Expired or soon-expiring ones raise an alert; " +
                            "renewals normally happen on their own once automatic renewal is set up.",
-        ["Backups"] = "Panel and Wings archives in /var/www/featherpanel/backups and migrations. A backup restores on this server; a migration package moves the " +
+        ["Backups"] = "Panel and Wings archives in /var/www/aegisone/backups and migrations. A backup restores on this server; a migration package moves the " +
                       "panel to a new one. Off-site copies send them to another machine over SSH.",
         ["Databases"] = "Database hosts that game servers can create databases on: MariaDB, MySQL, PostgreSQL, MongoDB, ClickHouse or Redis, each in its own container, " +
                         "or MariaDB installed directly on the host. Add the shown login to the panel under Admin → Databases.",
-        ["Settings"] = "Choices this tool remembers in .featherpanel.conf: schedules for updates and backups, the panel port, where images come from and more.",
+        ["Settings"] = "Choices this tool remembers in .aegisone.conf: schedules for updates and backups, the panel port, where images come from and more.",
         ["Health"] = "A full check of the server: OS, Docker, ports, DNS, disk, memory and the panel's own state, with what to do about every problem found.",
         ["Logs"] = "Everything this tool did, step by step, in install.log. Support asks for this file first.",
     };
@@ -40,7 +40,7 @@ public static class HelpText
         // Overview
         ["Overview:g"] = "Runs the next unfinished step of the getting-started checklist (install, domain, certificate, admin account, backup…).",
         ["Overview:u"] = "Updates the panel to the newest release. Shows what's new first, offers a backup, pulls the new images and rolls back on its own if the new version doesn't start.",
-        ["Overview:i"] = "Installs FeatherPanel on this server, with Docker (recommended) or from source.",
+        ["Overview:i"] = "Installs AegisOne on this server, with Docker (recommended) or from source.",
         ["Overview:w"] = "Installs Wings, the daemon that runs game servers, or reconnects it to the panel if it is already installed.",
         ["Overview:r"] = "Renews every Let's Encrypt certificate that expired or expires within 14 days. Shows where each domain points first, " +
                          "renews them one by one, and offers to delete the ones that still fail (domains you no longer use).",
@@ -49,9 +49,9 @@ public static class HelpText
         ["Overview:x"] = "Opens the classic install.bash menu, for anything this tool doesn't cover yet.",
 
         // Panel
-        ["Panel:i"] = "Installs FeatherPanel: picks Docker or source, asks for the port and domain, starts it and offers the first-run setup.",
+        ["Panel:i"] = "Installs AegisOne: picks Docker or source, asks for the port and domain, starts it and offers the first-run setup.",
         ["Panel:m"] = "Brings a panel over from another server using a migration package exported there.",
-        ["Panel:r:Remove leftovers of the old install"] = "Removes what an earlier install left behind: the host updater service and the 'featherpanel' command. Backups stay.",
+        ["Panel:r:Remove leftovers of the old install"] = "Removes what an earlier install left behind: the host updater service and the 'aegisone' command. Backups stay.",
         ["Panel:u"] = "Updates to the newest release: shows the changelog, offers a backup, pulls the images and recreates the containers. A failed update rolls back to the old images.",
         ["Panel:s"] = "Starts every panel container (docker compose up).",
         ["Panel:r"] = "Restarts every panel container. The panel is offline for a few seconds.",
@@ -60,7 +60,7 @@ public static class HelpText
         ["Panel:n"] = "Opens the changelog: everything released since the version this server runs, or the latest releases when it is up to date.",
         ["Panel:o"] = "The first-run setup: creates the admin account and sets the panel name, URL, time zone, features and registration.",
         ["Panel:c"] = "Runs the installer over the existing panel. It asks what to do: update, repair (install again, keeping all data) or start over.",
-        ["Panel:h"] = "Installs the host updater (lets the panel update itself from its admin area) and the 'featherpanel' command.",
+        ["Panel:h"] = "Installs the host updater (lets the panel update itself from its admin area) and the 'aegisone' command.",
         ["Panel:f"] = "Allows the web ports and blocks direct access to the panel port, so the panel is only reachable through the web server. Uses ufw when it is active, otherwise iptables.",
         ["Panel:x"] = "Removes the panel: containers, volumes with the database and uploads, .env and the host updater. Offers a backup first; backups/ is kept.",
 
@@ -72,7 +72,7 @@ public static class HelpText
         ["Services:b"] = "Switches whether the selected systemd service starts when the server boots.",
 
         // Daemons (Wings uses the same keys when it is the selected row)
-        ["Daemons:i"] = "Installs the selected daemon from the FeatherPanel package repository.",
+        ["Daemons:i"] = "Installs the selected daemon from the AegisOne package repository.",
         ["Daemons:u"] = "Updates the selected daemon to its newest version and restarts it.",
         ["Daemons:c:Setup wizard"] = "Walks through connecting the daemon to the panel: the node token or configuration from the panel's admin area, then starts it.",
         ["Daemons:c:Set up node"] = "Sets up this Proxy node: its key, its configuration and the service, then starts it.",
@@ -124,7 +124,7 @@ public static class HelpText
         ["Databases:l"] = "Follows the selected database's logs live. Ctrl+C returns here.",
         ["Databases:x"] = "Removes the selected database container. Asks whether to delete its data volume too.",
         ["Databases:n"] = "Creates a new database host in Docker: pick the engine, which address it listens on and the port. Prints the login when it's ready.",
-        ["Databases:m"] = "Installs MariaDB directly on the host (apt, no Docker) with a featherworker user, or gives that user a new password.",
+        ["Databases:m"] = "Installs MariaDB directly on the host (apt, no Docker) with a aegisoneworker user, or gives that user a new password.",
 
         // Settings
         ["Settings:a"] = "Schedules automatic panel updates (systemd timer). A backup is made first when Backup before update is on.",
@@ -143,7 +143,7 @@ public static class HelpText
 
         // Logs
         ["Logs:f"] = "Follows install.log live. Ctrl+C returns here.",
-        ["Logs:u"] = "Uploads the newest part of install.log to pastes.mythicalsystems.org with tokens, keys and passwords removed, and gives you the link to send to support.",
+        ["Logs:u"] = "Uploads the newest part of install.log to the configured paste service (AEGISONE_PASTE_URL) with tokens, keys and passwords removed, and gives you the link to send to support.",
         ["Logs:r"] = "Explains how support can get a temporary shell on this server with sshx, only when you open a ticket and agree.",
         ["Logs:c"] = "Empties install.log.",
     };

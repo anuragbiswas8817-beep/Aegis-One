@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -34,7 +34,7 @@ type StoredRegistration = ActionRegistration & { priority: number };
 
 /**
  * Cancelable, ordered action hooks (middleware-style).
- * Host call sites: `await pluginActionHooks.run('fp:server:power', { action, uuid })`
+ * Host call sites: `await pluginActionHooks.run('aegisone:server:power', { action, uuid })`
  */
 export class PluginActionHooks {
     private hooks = new Map<string, StoredRegistration[]>();

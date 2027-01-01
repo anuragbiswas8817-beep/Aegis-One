@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -98,14 +98,14 @@ export function ScrollableTabsList({ className, wrapperClassName, children, ...p
             <div
                 aria-hidden
                 className={cn(
-                    'fp-fade-r pointer-events-none absolute inset-y-0 left-0 w-10 rounded-l-[inherit] transition-opacity [--fp-fade:var(--background)]',
+                    'aegisone-fade-r pointer-events-none absolute inset-y-0 left-0 w-10 rounded-l-[inherit] transition-opacity [--aegisone-fade:var(--background)]',
                     edges.start ? 'opacity-100' : 'opacity-0',
                 )}
             />
             <div
                 aria-hidden
                 className={cn(
-                    'fp-fade-l pointer-events-none absolute inset-y-0 right-0 w-10 rounded-r-[inherit] transition-opacity [--fp-fade:var(--background)]',
+                    'aegisone-fade-l pointer-events-none absolute inset-y-0 right-0 w-10 rounded-r-[inherit] transition-opacity [--aegisone-fade:var(--background)]',
                     edges.end ? 'opacity-100' : 'opacity-0',
                 )}
             />

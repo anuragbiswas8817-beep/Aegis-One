@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
-using FeatherCli.Core.Configuration;
+using AegisOneCli.Core.Configuration;
 
-namespace FeatherCli.Core.Api;
+namespace AegisOneCli.Core.Api;
 
 public abstract class BaseApiService
 {
@@ -24,7 +24,7 @@ public abstract class BaseApiService
 
         if (string.IsNullOrEmpty(apiUrl) || string.IsNullOrEmpty(apiKey))
         {
-            throw new InvalidOperationException("API URL and API Key must be configured. Run 'feathercli config setup' first.");
+            throw new InvalidOperationException("API URL and API Key must be configured. Run 'aegisonecli config setup' first.");
         }
 
         var url = $"{apiUrl.TrimEnd('/')}{endpoint}";
@@ -71,7 +71,7 @@ public abstract class BaseApiService
 
     protected T Unpack<T>(string content)
     {
-        var wrapped = JsonConvert.DeserializeObject<FeatherCli.Core.Models.ApiResponse<T>>(content);
+        var wrapped = JsonConvert.DeserializeObject<AegisOneCli.Core.Models.ApiResponse<T>>(content);
         if (wrapped != null && (wrapped.Data != null || wrapped.Success || wrapped.Error))
         {
             if (wrapped.Error)

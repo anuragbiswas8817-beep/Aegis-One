@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/internal/bandwidth"
-	"github.com/mythicalltd/featherwings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/bandwidth"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
 )
 
 func bandwidthConfiguration(t *testing.T, bw map[string]any) remote.ServerConfigurationResponse {

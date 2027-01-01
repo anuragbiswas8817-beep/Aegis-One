@@ -82,7 +82,7 @@ for tag in "${release_tags[@]}"; do
 
   for arch in ${ARCHES}; do
     binary="${release_dir}/wings_linux_${arch}"
-    deb_name="featherwings_${version}_${arch}.deb"
+    deb_name="aegisonewings_${version}_${arch}.deb"
     deb_path="${release_dir}/${deb_name}"
 
     if [[ ! -f "${binary}" ]]; then
@@ -91,8 +91,8 @@ for tag in "${release_tags[@]}"; do
     fi
 
     mkdir -p "${ROOT}/dist"
-    cp -f "${binary}" "${ROOT}/dist/featherwings"
-    chmod 755 "${ROOT}/dist/featherwings"
+    cp -f "${binary}" "${ROOT}/dist/aegisonewings"
+    chmod 755 "${ROOT}/dist/aegisonewings"
 
     VERSION="${version}" "${ROOT}/scripts/generate-deb-metadata.sh"
 

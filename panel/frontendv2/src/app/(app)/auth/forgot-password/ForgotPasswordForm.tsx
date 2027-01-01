@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,8 +17,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Dialog, DialogHeader, DialogTitleCustom, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { CheckCircle, Mail, ArrowRight } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
@@ -175,7 +175,7 @@ export default function ForgotPasswordForm() {
             <Dialog open={showSuccessDialog} onClose={handleDialogClose}>
                 <DialogHeader>
                     <DialogTitleCustom className='flex items-center gap-2'>
-                        <div className='fp-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
+                        <div className='aegisone-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
                             <CheckCircle className='h-5 w-5 text-emerald-500' />
                         </div>
                         <span>{t('auth.forgot_password.success_title')}</span>

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -91,7 +91,7 @@ class NodeDaemonPureHelpersTest extends TestCase
         $this->assertNull($wings['sftp']['listening']);
         $this->assertNull($wings['docker_up']);
 
-        $quilld = NodeDaemonObservability::summarizeQuilld(PrometheusParser::parse('featherquilld_webspaces 0'));
+        $quilld = NodeDaemonObservability::summarizeQuilld(PrometheusParser::parse('aegisonequilld_webspaces 0'));
         $this->assertSame(0, $quilld['webspaces']['total']);
         $this->assertSame([], $quilld['proxies']);
         $this->assertNull($quilld['host']);

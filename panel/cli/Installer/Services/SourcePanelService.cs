@@ -1,9 +1,9 @@
 using System.Security.Cryptography;
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
+using AegisOneCli.Installer.Ui;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 /// <summary>Answers for a source install, collected before anything runs.</summary>
 public sealed class SourcePlan
@@ -21,15 +21,15 @@ public sealed class SourcePlan
 }
 
 /// <summary>
-/// FeatherPanel built from the git checkout on the host: FrankenPHP backend, Next.js standalone frontend, MCP
+/// AegisOne built from the git checkout on the host: FrankenPHP backend, Next.js standalone frontend, MCP
 /// server and the Rust async runner as systemd units behind nginx. Replaces installer/source/*.bash, which stay
 /// only for the legacy install.bash.
 /// </summary>
 public static class SourcePanelService
 {
-    public const string DefaultRepo = "https://github.com/mythicalltd/featherpanel.git";
-    /// <summary>FEATHERPANEL_SOURCE_REPO installs from a fork or mirror.</summary>
-    public static string Repo => InstallerOptions.Env("FEATHERPANEL_SOURCE_REPO") ?? DefaultRepo;
+    public const string DefaultRepo = "https://github.com/anuragbiswas8817-beep/Aegis-One.git";
+    /// <summary>AEGISONE_SOURCE_REPO installs from a fork or mirror.</summary>
+    public static string Repo => InstallerOptions.Env("AEGISONE_SOURCE_REPO") ?? DefaultRepo;
     private const string NvmVersion = "v0.40.4";
 
     public static SourceLayout Layout => new(InstallerPaths.PanelRoot);
@@ -62,11 +62,13 @@ public static class SourcePanelService
             return;
         }
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("FeatherCli-Installer");
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("AegisOneCli-Installer");
         var json = Newtonsoft.Json.Linq.JObject.Parse(
-            await http.GetStringAsync("https://api.github.com/repos/MythicalLTD/FeatherPanel/releases/latest"));
+            await http.GetStringAsync(
+                $"https://api.github.com/repos/{InstallerOptions.Env("AEGISONE_GITHUB_OWNER") ?? "anuragbiswas8817-beep"}/" +
+                $"{InstallerOptions.Env("AEGISONE_GITHUB_REPO") ?? "Aegis-One"}/releases/latest"));
         plan.RefType = "tag";
-        plan.Ref = json["tag_name"]?.ToString() ?? throw new InstallerException("Could not resolve the latest FeatherPanel release.");
+        plan.Ref = json["tag_name"]?.ToString() ?? throw new InstallerException("Could not resolve the latest AegisOne release.");
     }
 
     public static List<InstallStep> InstallSteps(SystemInfo sys, SourcePlan plan)
@@ -160,7 +162,7 @@ public static class SourcePanelService
             await FixPermissionsAsync(l);
             MarkSource();
             try { HostIntegrationService.InstallPanelCommand(ctx.Log); }
-            catch (Exception ex) { ctx.Warn($"'featherpanel' shell command not installed: {ex.Message}"); }
+            catch (Exception ex) { ctx.Warn($"'aegisone' shell command not installed: {ex.Message}"); }
         }));
         return steps;
     }
@@ -447,7 +449,7 @@ public static class SourcePanelService
         var keep = new[] { "backend/public/pma", "backend/public/webmail" }
             .Select(p => Path.Combine(l.PanelDir, p))
             .Where(p => File.Exists(Path.Combine(p, "index.php")))
-            .ToDictionary(p => p, p => Path.Combine(Path.GetTempPath(), $"featherpanel-keep-{Guid.NewGuid():N}"));
+            .ToDictionary(p => p, p => Path.Combine(Path.GetTempPath(), $"aegisone-keep-{Guid.NewGuid():N}"));
         foreach (var (src, tmp) in keep)
         {
             Directory.CreateDirectory(tmp);
@@ -469,6 +471,7 @@ public static class SourcePanelService
             await GitAsync(l.PanelDir, log, "reset", "--hard", $"origin/{plan.Ref}");
         }
         await GitAsync(l.PanelDir, log, clean.ToArray());
+        await FlattenMonorepoAsync(l, log);
 
         foreach (var (src, tmp) in keep)
         {
@@ -519,7 +522,7 @@ public static class SourcePanelService
     {
         var password = PanelEnv(l, "DATABASE_PASSWORD");
         if (string.IsNullOrEmpty(password) || password == "change-me") password = RandomHex(24);
-        const string db = "featherpanel", user = "featherpanel", host = "127.0.0.1";
+        const string db = "aegisone", user = "aegisone", host = "127.0.0.1";
         var sql = $"""
             CREATE DATABASE IF NOT EXISTS `{db}`;
             CREATE USER IF NOT EXISTS '{user}'@'{host}' IDENTIFIED BY '{password.Replace("'", "''")}';
@@ -557,7 +560,7 @@ public static class SourcePanelService
         var password = PanelEnv(l, "REDIS_PASSWORD") ?? SourceTemplates.ReadRequirePass(text) ?? RandomHex(24);
         if (SourceTemplates.ReadRequirePass(text) != password)
         {
-            File.Copy(conf, conf + ".bak.featherpanel", overwrite: true);
+            File.Copy(conf, conf + ".bak.aegisone", overwrite: true);
             await File.WriteAllTextAsync(conf, SourceTemplates.SetRequirePass(text, password));
             await Shell.RunAsync("systemctl", new[] { "restart", "redis-server" }, log);
         }
@@ -664,7 +667,7 @@ public static class SourcePanelService
     public static async Task BuildFrontendAsync(SourceLayout l, Action<string> log)
     {
         await NodeAsync("pnpm install --frozen-lockfile=false", l.FrontendDir, log, "pnpm install (frontend)");
-        var heap = int.TryParse(InstallerOptions.Env("FEATHERPANEL_BUILD_HEAP_MB"), out var h) && h >= 1024 ? h : SourceLayout.DefaultBuildHeapMb;
+        var heap = int.TryParse(InstallerOptions.Env("AEGISONE_BUILD_HEAP_MB"), out var h) && h >= 1024 ? h : SourceLayout.DefaultBuildHeapMb;
         var meminfo = File.Exists("/proc/meminfo") ? await File.ReadAllTextAsync("/proc/meminfo") : "";
         if (SourceTemplates.LowMemoryWarning(SourceTemplates.MemoryPlusSwapMb(meminfo), heap) is { } warning)
         {
@@ -741,13 +744,46 @@ public static class SourcePanelService
         var text = await File.ReadAllTextAsync(SourceTemplates.NginxSiteAvailable);
         var patched = SourceTemplates.EnsureLocations(text);
         if (patched == text) return;
-        File.Copy(SourceTemplates.NginxSiteAvailable, SourceTemplates.NginxSiteAvailable + ".bak.feathercli", overwrite: true);
+        File.Copy(SourceTemplates.NginxSiteAvailable, SourceTemplates.NginxSiteAvailable + ".bak.aegisonecli", overwrite: true);
         await ApplyNginxAsync(patched, log);
         log("Added the missing panel locations to the nginx site");
     }
 
     /// <summary>Old source installs served PHP through an nginx php-fpm block on :8721, which FrankenPHP now owns.</summary>
     private static async Task MigrateNginxFromFpmAsync(Action<string> log)
+    {
+        if (!File.Exists(SourceTemplates.NginxSiteAvailable)) return;
+        var text = await File.ReadAllTextAsync(SourceTemplates.NginxSiteAvailable);
+        if (!SourceTemplates.HasFpmBackend(text)) return;
+        File.Copy(SourceTemplates.NginxSiteAvailable, SourceTemplates.NginxSiteAvailable + ".pre-frankenphp.bak", overwrite: true);
+        await ApplyNginxAsync(SourceTemplates.StripFpmBackend(text), log);
+        // nginx must release the port before FrankenPHP binds it.
+        await Shell.RunAsync("systemctl", new[] { "restart", "nginx" }, log);
+        log("Moved the backend from php-fpm to FrankenPHP; disable php-fpm if nothing else needs it");
+    }
+
+    /// <summary>File.Delete throws when the folder is missing; uninstall must work on partial installs.</summary>
+    private static void DeleteIfExists(string path)
+    {
+        var info = new FileInfo(path);
+        if (info.Exists || info.LinkTarget != null) info.Delete();
+    }
+
+    // ---- mode marker --------------------------------------------------------------------------
+
+    public static void MarkSource()
+    {
+        Directory.CreateDirectory(InstallerPaths.PanelRoot);
+        File.WriteAllText(InstallerPaths.InstallModeFile, "source\n");
+    }
+
+    public static string Mode()
+    {
+        if (File.Exists(InstallerPaths.InstallModeFile)) return File.ReadAllText(InstallerPaths.InstallModeFile).Trim().ToLowerInvariant();
+        return File.Exists(InstallerPaths.ComposeFile) ? "docker" : "unknown";
+    }
+}
+eNginxFromFpmAsync(Action<string> log)
     {
         if (!File.Exists(SourceTemplates.NginxSiteAvailable)) return;
         var text = await File.ReadAllTextAsync(SourceTemplates.NginxSiteAvailable);

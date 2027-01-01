@@ -1,5 +1,5 @@
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_server_databases` (
+	IF NOT EXISTS `aegisone_server_databases` (
 		`id` int(11) NOT NULL AUTO_INCREMENT,
 		`server_id` int(11) NOT NULL,
 		`database_host_id` int(11) NOT NULL,
@@ -17,6 +17,6 @@ CREATE TABLE
 		KEY `server_databases_username_index` (`username`),
 		KEY `server_databases_created_at_index` (`created_at`),
 		KEY `server_databases_updated_at_index` (`updated_at`),
-		CONSTRAINT `server_databases_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `featherpanel_servers` (`id`) ON DELETE CASCADE,
-		CONSTRAINT `server_databases_database_host_id_foreign` FOREIGN KEY (`database_host_id`) REFERENCES `featherpanel_databases` (`id`) ON DELETE CASCADE
+		CONSTRAINT `server_databases_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `aegisone_servers` (`id`) ON DELETE CASCADE,
+		CONSTRAINT `server_databases_database_host_id_foreign` FOREIGN KEY (`database_host_id`) REFERENCES `aegisone_databases` (`id`) ON DELETE CASCADE
 	) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

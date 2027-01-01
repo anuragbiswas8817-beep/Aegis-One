@@ -586,7 +586,7 @@ parameters:
 			message: '#^Strict comparison using \!\=\= between mixed and null will always evaluate to true\.$#'
 			identifier: notIdentical.alwaysTrue
 			count: 4
-			path: app/Controllers/Admin/FeatherZeroTrustController.php
+			path: app/Controllers/Admin/AegisOneZeroTrustController.php
 
 		-
 			message: '#^Strict comparison using \!\=\= between mixed and null will always evaluate to true\.$#'
@@ -1300,25 +1300,25 @@ parameters:
 			message: '#^Strict comparison using \!\=\= between mixed and null will always evaluate to true\.$#'
 			identifier: notIdentical.alwaysTrue
 			count: 1
-			path: app/Controllers/Quilld/FeatherQuilldConfigController.php
+			path: app/Controllers/Quilld/AegisOneQuilldConfigController.php
 
 		-
 			message: '#^Strict comparison using \!\=\= between mixed and null will always evaluate to true\.$#'
 			identifier: notIdentical.alwaysTrue
 			count: 1
-			path: app/Controllers/Quilld/FeatherQuilldTransferController.php
+			path: app/Controllers/Quilld/AegisOneQuilldTransferController.php
 
 		-
 			message: '#^Offset ''deleted'' on array\{ok\: true, deleted\: int, error\?\: string\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
-			path: app/Controllers/Quilld/FeatherQuilldWebSpaceController.php
+			path: app/Controllers/Quilld/AegisOneQuilldWebSpaceController.php
 
 		-
 			message: '#^Strict comparison using \!\=\= between mixed and null will always evaluate to true\.$#'
 			identifier: notIdentical.alwaysTrue
 			count: 1
-			path: app/Controllers/Quilld/FeatherQuilldWebSpaceController.php
+			path: app/Controllers/Quilld/AegisOneQuilldWebSpaceController.php
 
 		-
 			message: '#^Strict comparison using \!\=\= between mixed and null will always evaluate to true\.$#'
@@ -2212,7 +2212,7 @@ parameters:
 			message: '#^Strict comparison using \!\=\= between array\{type\?\: non\-empty\-string, name\?\: non\-empty\-string, page\: int, per_page\: int\} and array\{\} will always evaluate to true\.$#'
 			identifier: notIdentical.alwaysTrue
 			count: 1
-			path: app/Helpers/FeatherQuilldClient.php
+			path: app/Helpers/AegisOneQuilldClient.php
 
 		-
 			message: '#^Strict comparison using \=\=\= between non\-falsy\-string and '''' will always evaluate to false\.$#'
@@ -2488,7 +2488,7 @@ parameters:
 			message: '#^Offset 0 on non\-empty\-list\<string\> on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
-			path: app/Middleware/FeatherQuilldMiddleware.php
+			path: app/Middleware/AegisOneQuilldMiddleware.php
 
 		-
 			message: '#^Offset 0 on non\-empty\-list\<string\> on left side of \?\? always exists and is not nullable\.$#'
@@ -3262,73 +3262,73 @@ parameters:
 			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
-			path: app/Services/FeatherCloud/FeatherPanelPremium.php
+			path: app/Services/AegisOneCloud/AegisOnePremium.php
 
 		-
 			message: '#^Call to function array_is_list\(\) with array\<string, mixed\> will always evaluate to false\.$#'
 			identifier: function.impossibleType
 			count: 2
-			path: app/Services/FeatherCloud/MythicEggsClient.php
+			path: app/Services/AegisOneCloud/MythicEggsClient.php
 
 		-
 			message: '#^Call to function is_array\(\) with array\<string, mixed\> will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
-			path: app/Services/FeatherCloud/MythicEggsClient.php
+			path: app/Services/AegisOneCloud/MythicEggsClient.php
 
 		-
 			message: '#^Offset ''logs_summary'' on array\{diagnostics\: array\<string, mixed\>, log_pastes\: array\<string, array\<string, mixed\>\>, node_pastes\: list\<array\<string, mixed\>\>, logs_summary\: string\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 2
-			path: app/Services/FeatherCloud/MythicIssueReportCollector.php
+			path: app/Services/AegisOneCloud/MythicIssueReportCollector.php
 
 		-
 			message: '#^Call to function array_is_list\(\) with array\<string, mixed\> will always evaluate to false\.$#'
 			identifier: function.impossibleType
 			count: 1
-			path: app/Services/FeatherCloud/MythicMemberResolver.php
+			path: app/Services/AegisOneCloud/MythicMemberResolver.php
 
 		-
-			message: '#^Offset ''by_email'' on array\{by_email\: array\<string, string\>, by_feather_uuid\: array\<string, string\>, synced_at\: string\|null\} on left side of \?\? always exists and is not nullable\.$#'
+			message: '#^Offset ''by_email'' on array\{by_email\: array\<string, string\>, by_aegisone_uuid\: array\<string, string\>, synced_at\: string\|null\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
-			path: app/Services/FeatherCloud/MythicMemberResolver.php
+			path: app/Services/AegisOneCloud/MythicMemberResolver.php
 
 		-
-			message: '#^Offset ''by_feather_uuid'' on array\{by_email\: array\<string, string\>, by_feather_uuid\: array\<string, string\>, synced_at\: string\|null\} on left side of \?\? always exists and is not nullable\.$#'
+			message: '#^Offset ''by_aegisone_uuid'' on array\{by_email\: array\<string, string\>, by_aegisone_uuid\: array\<string, string\>, synced_at\: string\|null\} on left side of \?\? always exists and is not nullable\.$#'
 			identifier: nullCoalesce.offset
 			count: 1
-			path: app/Services/FeatherCloud/MythicMemberResolver.php
+			path: app/Services/AegisOneCloud/MythicMemberResolver.php
 
 		-
-			message: '#^Property App\\Services\\FeatherZeroTrust\\Configuration\:\:\$cache is never read, only written\.$#'
+			message: '#^Property App\\Services\\AegisOneZeroTrust\\Configuration\:\:\$cache is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1
-			path: app/Services/FeatherZeroTrust/Configuration.php
+			path: app/Services/AegisOneZeroTrust/Configuration.php
 
 		-
-			message: '#^Parameter &\$detections by\-ref type of method App\\Services\\FeatherZeroTrust\\Scanner\:\:scanDirectory\(\) expects array\<string, mixed\>, array\<int\|string, mixed\> given\.$#'
+			message: '#^Parameter &\$detections by\-ref type of method App\\Services\\AegisOneZeroTrust\\Scanner\:\:scanDirectory\(\) expects array\<string, mixed\>, array\<int\|string, mixed\> given\.$#'
 			identifier: parameterByRef.type
 			count: 2
-			path: app/Services/FeatherZeroTrust/Scanner.php
+			path: app/Services/AegisOneZeroTrust/Scanner.php
 
 		-
-			message: '#^Parameter &\$errors by\-ref type of method App\\Services\\FeatherZeroTrust\\Scanner\:\:scanDirectory\(\) expects array\<string, mixed\>, array\<int\|string, mixed\> given\.$#'
+			message: '#^Parameter &\$errors by\-ref type of method App\\Services\\AegisOneZeroTrust\\Scanner\:\:scanDirectory\(\) expects array\<string, mixed\>, array\<int\|string, mixed\> given\.$#'
 			identifier: parameterByRef.type
 			count: 2
-			path: app/Services/FeatherZeroTrust/Scanner.php
+			path: app/Services/AegisOneZeroTrust/Scanner.php
 
 		-
-			message: '#^Property App\\Services\\FeatherZeroTrust\\Scanner\:\:\$wings is never read, only written\.$#'
+			message: '#^Property App\\Services\\AegisOneZeroTrust\\Scanner\:\:\$wings is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1
-			path: app/Services/FeatherZeroTrust/Scanner.php
+			path: app/Services/AegisOneZeroTrust/Scanner.php
 
 		-
 			message: '#^Strict comparison using \!\=\= between mixed and null will always evaluate to true\.$#'
 			identifier: notIdentical.alwaysTrue
 			count: 1
-			path: app/Services/FeatherZeroTrust/SuspensionService.php
+			path: app/Services/AegisOneZeroTrust/SuspensionService.php
 
 		-
 			message: '#^Offset ''adapter'' on array\{id\: int, uuid\: string, name\: string, adapter\: string\} on left side of \?\? always exists and is not nullable\.$#'

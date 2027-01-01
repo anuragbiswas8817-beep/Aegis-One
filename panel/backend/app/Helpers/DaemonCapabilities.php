@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,11 +18,11 @@
 namespace App\Helpers;
 
 /**
- * Static capability matrix for node daemon types (FeatherWings vs wings-rs).
+ * Static capability matrix for node daemon types (AegisOneWings vs wings-rs).
  */
 class DaemonCapabilities
 {
-    public const TYPE_FEATHERWINGS = 'featherwings';
+    public const TYPE_AEGISONEWINGS = 'aegisonewings';
     public const TYPE_WINGS_RS = 'wings_rs';
 
     public const FEATURE_CORE = 'core';
@@ -59,7 +59,7 @@ class DaemonCapabilities
     public const FEATURE_DEVICE_PASSTHROUGH = 'device_passthrough';
     /** Daemon applies the crash policy sent with a server. Reported live only. */
     public const FEATURE_CRASH_POLICY = 'crash_policy';
-    /** Daemon attaches servers to FeatherProxy private networks. Reported live only. */
+    /** Daemon attaches servers to AegisOneProxy private networks. Reported live only. */
     public const FEATURE_PRIVATE_NETWORKS = 'private_networks';
     public const FEATURE_FILE_FINGERPRINTS = 'file_fingerprints';
     public const FEATURE_PAGINATED_FILE_LIST = 'paginated_file_list';
@@ -81,7 +81,7 @@ class DaemonCapabilities
 
     /** @var list<string> */
     public const VALID_TYPES = [
-        self::TYPE_FEATHERWINGS,
+        self::TYPE_AEGISONEWINGS,
         self::TYPE_WINGS_RS,
     ];
 
@@ -134,7 +134,7 @@ class DaemonCapabilities
 
     /** @var array<string, list<string>> */
     private const MATRIX = [
-        self::TYPE_FEATHERWINGS => [
+        self::TYPE_AEGISONEWINGS => [
             self::FEATURE_CORE,
             self::FEATURE_MODULES,
             self::FEATURE_LIVE_CONFIG,
@@ -217,7 +217,7 @@ class DaemonCapabilities
      */
     public static function fromNode(array $node): self
     {
-        $caps = new self((string) ($node['daemon_type'] ?? self::TYPE_FEATHERWINGS));
+        $caps = new self((string) ($node['daemon_type'] ?? self::TYPE_AEGISONEWINGS));
 
         $raw = $node['live_features'] ?? null;
         if ($raw === null) {
@@ -309,7 +309,7 @@ class DaemonCapabilities
 
     public static function normalizeType(string $type): string
     {
-        return self::isValidType($type) ? $type : self::TYPE_FEATHERWINGS;
+        return self::isValidType($type) ? $type : self::TYPE_AEGISONEWINGS;
     }
 
     public function getType(): string
@@ -317,9 +317,9 @@ class DaemonCapabilities
         return $this->type;
     }
 
-    public function isFeatherWings(): bool
+    public function isAegisOneWings(): bool
     {
-        return $this->type === self::TYPE_FEATHERWINGS;
+        return $this->type === self::TYPE_AEGISONEWINGS;
     }
 
     public function isWingsRs(): bool
@@ -400,24 +400,24 @@ class DaemonCapabilities
         }
 
         return [
-            'daemon_base' => '/var/lib/featherpanel/volumes',
-            'config_dir' => '/etc/featherpanel',
-            'config_path' => '/etc/featherpanel/config.yml',
-            'systemd_unit' => 'featherwings',
-            'github_owner' => 'mythicalltd',
-            'github_repo' => 'featherwings',
-            'display_name' => 'FeatherWings',
+            'daemon_base' => '/var/lib/aegisone/volumes',
+            'config_dir' => '/etc/aegisone',
+            'config_path' => '/etc/aegisone/config.yml',
+            'systemd_unit' => 'aegisonewings',
+            'github_owner' => 'anuragbiswas8817-beep',
+            'github_repo' => 'Aegis-One',
+            'display_name' => 'AegisOneWings',
         ];
     }
 
     /**
      * Build install + config setup shell commands for this daemon type.
      *
-     * @param string $panelUrl Panel base URL (for featherwings configure --panel-url)
-     * @param string $configUrl Panel URL for GET /api/remote/config (FeatherWings curl flow)
+     * @param string $panelUrl Panel base URL (for aegisonewings configure --panel-url)
+     * @param string $configUrl Panel URL for GET /api/remote/config (AegisOneWings curl flow)
      * @param string $bearer Wings bearer token (token_id.token)
      * @param string|null $configYaml Full config.yml content; required for Calagopus join-data setup
-     * @param string|null $joinYaml Minimal bootstrap YAML for FeatherWings join-data setup
+     * @param string|null $joinYaml Minimal bootstrap YAML for AegisOneWings join-data setup
      *
      * @return array{install_command: string, setup_command: string, config_path_hint: string, join_data?: string}
      */
@@ -451,7 +451,7 @@ class DaemonCapabilities
             ];
         }
 
-        $installCommand = 'curl -sSL https://get.featherpanel.com/installer.sh | env FP_COMPONENT=wings FP_ACTION=install FP_WINGS_SKIP_CONFIGURE=true bash';
+        $installCommand = 'curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | env AEGISONE_COMPONENT=wings AEGISONE_ACTION=install AEGISONE_WINGS_SKIP_CONFIGURE=true bash';
         $joinData = '';
         if ($joinYaml !== null && $joinYaml !== '') {
             $joinData = base64_encode($joinYaml);
@@ -460,9 +460,9 @@ class DaemonCapabilities
         }
 
         if ($joinData !== '') {
-            $setupCommand = 'featherwings configure --join-data ' . escapeshellarg($joinData) . ' --override --install-service';
+            $setupCommand = 'aegisonewings configure --join-data ' . escapeshellarg($joinData) . ' --override --install-service';
         } else {
-            $setupCommand = 'featherwings configure --panel-url ' . escapeshellarg($panelUrl) . ' --install-service';
+            $setupCommand = 'aegisonewings configure --panel-url ' . escapeshellarg($panelUrl) . ' --install-service';
         }
 
         $payload = [

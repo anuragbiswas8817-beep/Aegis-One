@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import Link from 'next/link';
 import { Bug, Cloud, Lightbulb, Package, Store } from 'lucide-react';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import type { LucideIcon } from 'lucide-react';
@@ -44,7 +44,7 @@ export function CloudHubWidget() {
         {
             name: t('admin.cloud_hub.premium'),
             description: t('admin.cloud_hub.premium_desc'),
-            href: '/admin/featherpanel-premium',
+            href: '/admin/aegisone-premium',
             icon: Package,
             color: 'text-primary',
             bg: 'bg-primary/10',
@@ -53,7 +53,7 @@ export function CloudHubWidget() {
         {
             name: t('admin.cloud_hub.marketplace'),
             description: t('admin.cloud_hub.marketplace_desc'),
-            href: '/admin/feathercloud/marketplace',
+            href: '/admin/aegisonecloud/marketplace',
             icon: Store,
             color: 'text-emerald-500',
             bg: 'bg-emerald-500/10',
@@ -71,7 +71,7 @@ export function CloudHubWidget() {
         {
             name: t('admin.cloud_hub.report_issue'),
             description: t('admin.cloud_hub.report_issue_desc'),
-            href: '/admin/feathercloud/issues',
+            href: '/admin/aegisonecloud/issues',
             icon: Bug,
             color: 'text-red-500',
             bg: 'bg-red-500/10',
@@ -80,7 +80,7 @@ export function CloudHubWidget() {
         {
             name: t('admin.cloud_hub.suggest'),
             description: t('admin.cloud_hub.suggest_desc'),
-            href: '/admin/feathercloud/suggestions',
+            href: '/admin/aegisonecloud/suggestions',
             icon: Lightbulb,
             color: 'text-amber-500',
             bg: 'bg-amber-500/10',

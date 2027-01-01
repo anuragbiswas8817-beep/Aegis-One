@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,8 +20,8 @@ import axios from 'axios';
 import { ShieldCheck } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { setReauthHandler, type ReauthMethod, type ReauthRequest } from '@/lib/reauth';
@@ -113,7 +113,7 @@ export default function ReauthDialog() {
 
     return (
         <Dialog open={request !== null} onClose={() => (busy ? undefined : finish(false))} className='max-w-md'>
-            <form onSubmit={submit} data-fp-save-shortcut>
+            <form onSubmit={submit} data-aegisone-save-shortcut>
                 <DialogHeader>
                     <DialogTitle className='flex items-center gap-2'>
                         <ShieldCheck className='text-primary h-5 w-5' />
@@ -125,7 +125,7 @@ export default function ReauthDialog() {
                 </DialogHeader>
 
                 <div className='mt-4 space-y-2'>
-                    <Label htmlFor='fp-reauth-secret' className='text-foreground'>
+                    <Label htmlFor='aegisone-reauth-secret' className='text-foreground'>
                         {method === 'password'
                             ? t('auth.reauth.password')
                             : method === 'totp'
@@ -133,7 +133,7 @@ export default function ReauthDialog() {
                               : t('auth.reauth.emailCode')}
                     </Label>
                     <Input
-                        id='fp-reauth-secret'
+                        id='aegisone-reauth-secret'
                         type={method === 'password' ? 'password' : 'text'}
                         inputMode={isCode ? 'numeric' : undefined}
                         autoComplete={method === 'password' ? 'current-password' : 'one-time-code'}

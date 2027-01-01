@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_vm_ips` (
+CREATE TABLE IF NOT EXISTS `aegisone_vm_ips` (
 	`id` int(11) NOT NULL AUTO_INCREMENT,
 	`vm_node_id` int(11) NOT NULL,
 	`ip` varchar(191) NOT NULL,
@@ -11,6 +11,6 @@ CREATE TABLE IF NOT EXISTS `featherpanel_vm_ips` (
 	PRIMARY KEY (`id`),
 	UNIQUE KEY `vm_ips_vm_node_id_ip_unique` (`vm_node_id`, `ip`),
 	KEY `vm_ips_vm_node_id_foreign` (`vm_node_id`),
-	CONSTRAINT `vm_ips_vm_node_id_foreign` FOREIGN KEY (`vm_node_id`) REFERENCES `featherpanel_vm_nodes` (`id`) ON DELETE CASCADE
+	CONSTRAINT `vm_ips_vm_node_id_foreign` FOREIGN KEY (`vm_node_id`) REFERENCES `aegisone_vm_nodes` (`id`) ON DELETE CASCADE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;
 

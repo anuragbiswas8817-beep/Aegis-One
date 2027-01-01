@@ -1,4 +1,4 @@
-# FeatherPanel MCP Server
+# AegisOne MCP Server
 FROM node:24-alpine AS builder
 
 WORKDIR /app
@@ -21,7 +21,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV MCP_HOST=0.0.0.0
 ENV MCP_PORT=3001
-ENV FEATHERPANEL_URL=http://backend:80
+ENV AEGISONE_URL=http://backend:80
 ENV MCP_OAUTH_STORE_PATH=/data/oauth-store.json
 
 COPY --from=builder /app/package.json ./

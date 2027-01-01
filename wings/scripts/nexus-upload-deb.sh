@@ -32,7 +32,7 @@ NEXUS_BLOCKED_VERSIONS="${NEXUS_BLOCKED_VERSIONS:-}"
 if [[ -n "${NEXUS_BLOCKED_VERSIONS}" ]]; then
   for blocked in ${NEXUS_BLOCKED_VERSIONS//,/ }; do
     blocked="${blocked#v}"
-    if [[ -n "${blocked}" && "${filename}" == "featherwings_${blocked}_"* ]]; then
+    if [[ -n "${blocked}" && "${filename}" == "aegisonewings_${blocked}_"* ]]; then
       echo "Refusing to upload blocked version ${blocked}: ${filename}" >&2
       exit 3
     fi
@@ -40,9 +40,9 @@ if [[ -n "${NEXUS_BLOCKED_VERSIONS}" ]]; then
 fi
 
 # Prod package must not use git-describe dirty versions (e.g. 1.3.7.10-5-gabcdef).
-# Dev channel (~dev+) is allowed for featherwings-dev only.
-if [[ "${filename}" == featherwings_* && "${filename}" != featherwings-dev_* ]]; then
-  if [[ "${NEXUS_BLOCK_DEV_VERSIONS:-1}" == "1" && "${filename}" =~ featherwings_.*-g[0-9a-f]+_ ]]; then
+# Dev channel (~dev+) is allowed for aegisonewings-dev only.
+if [[ "${filename}" == aegisonewings_* && "${filename}" != aegisonewings-dev_* ]]; then
+  if [[ "${NEXUS_BLOCK_DEV_VERSIONS:-1}" == "1" && "${filename}" =~ aegisonewings_.*-g[0-9a-f]+_ ]]; then
     echo "Refusing to upload dirty git-describe version for prod package: ${filename}" >&2
     echo "Use a clean release tag version instead (e.g. 1.3.7.10)." >&2
     exit 3

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -47,7 +47,7 @@ export type BlockType = (typeof BLOCK_TYPES)[number];
 
 export const CONTAINER_BLOCKS: BlockType[] = ['section', 'grid', 'stack', 'tabs', 'modal'];
 export const MAX_BLOCK_DEPTH = 3;
-export const DEFAULT_PLUGIN_ICON = 'https://github.com/featherpanel-com.png';
+export const DEFAULT_PLUGIN_ICON = 'https://github.com/aegisone-com.png';
 
 export interface BuilderBlock {
     id: string;

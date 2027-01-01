@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,16 +22,16 @@ use App\Chat\WebNode;
 use App\Chat\WebSpace;
 use App\Chat\WebSpaceTransfer;
 use App\Helpers\WingsUrlHelper;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\WebSpaceActivityLogger;
 
 /**
- * Orchestrate WebSpace moves between FeatherQuilld nodes.
+ * Orchestrate WebSpace moves between AegisOneQuilld nodes.
  */
 class WebSpaceTransferInitiator
 {
     /**
-     * Pure transfer payload for the source FeatherQuilld daemon.
+     * Pure transfer payload for the source AegisOneQuilld daemon.
      *
      * @return array{url: string, token: string, start_on_completion: bool, include_backups: bool}
      */
@@ -131,7 +131,7 @@ class WebSpaceTransferInitiator
             return ['success' => false, 'error' => 'Destination node missing daemon credentials', 'code' => 'DEST_CREDS', 'http_status' => 400];
         }
 
-        $daemon = FeatherQuilldClient::request(
+        $daemon = AegisOneQuilldClient::request(
             $sourceNode,
             'POST',
             '/api/webspaces/' . $webspaceUuid . '/transfer',

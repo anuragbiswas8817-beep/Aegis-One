@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { activateOnKey } from '@/lib/a11y';
-import { BlockedState } from '@/components/featherui/BlockedState';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
 import * as React from 'react';
 import { validateEggVariable } from '@/lib/eggVariableRules';
 import { EggVariableInput } from '@/components/server/EggVariableInput';
@@ -24,12 +24,12 @@ import { useParams, useRouter, usePathname } from 'next/navigation';
 import axios, { AxiosError } from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { Zap, ChevronRight, RefreshCw, Save, Terminal, Container, Settings, Lock, Plus, Trash2 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
-import { FormSection } from '@/components/featherui/FormSection';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
+import { FormSection } from '@/components/aegisoneui/FormSection';
 import { toast } from 'sonner';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
 import { useSettings } from '@/contexts/SettingsContext';
@@ -39,9 +39,9 @@ import { ServerSpellNoticeBanner } from '@/components/server/ServerSpellNoticeBa
 import { cn, isEnabled } from '@/lib/utils';
 import { buildSpellDockerImageOptions, resolveSpellDefaultDockerImage } from '@/lib/spellDockerImages';
 import type { Variable, Server, CustomVariable } from '@/types/server';
-import { PageLoading } from '@/components/featherui/PageLoading';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 
 interface ServerResponse {
@@ -415,7 +415,7 @@ export default function ServerStartupPage() {
                             size='default'
                             onClick={handleSave}
                             disabled={saving || !unsaved || hasVariableErrors}
-                            data-fp-save-shortcut
+                            data-aegisone-save-shortcut
                             loading={saving}
                             className='order-1 min-w-0 flex-1 sm:order-2 sm:flex-none'
                         >
@@ -558,7 +558,7 @@ export default function ServerStartupPage() {
                                     {customVariables.map((variable) => (
                                         <div
                                             key={variable.id}
-                                            className='fp-surface-inset flex items-center justify-between gap-3 rounded-lg border p-4'
+                                            className='aegisone-surface-inset flex items-center justify-between gap-3 rounded-lg border p-4'
                                         >
                                             <div className='min-w-0'>
                                                 <p className='truncate text-xs font-medium'>{variable.name}</p>
@@ -676,7 +676,7 @@ export default function ServerStartupPage() {
                             ) : (
                                 <div className='space-y-2.5'>
                                     <label className='text-sm font-medium'>{t('serverStartup.currentImage')}</label>
-                                    <div className='fp-surface-inset rounded-lg border px-3 py-2.5 text-xs'>
+                                    <div className='aegisone-surface-inset rounded-lg border px-3 py-2.5 text-xs'>
                                         <p className='font-medium'>
                                             {selectedDockerImageLabel || t('serverStartup.noDockerImageSelected')}
                                         </p>
@@ -758,7 +758,7 @@ export default function ServerStartupPage() {
                     {canChangeSpell && (
                         <FormSection className='bg-primary/5 border-primary/10 group relative overflow-hidden'>
                             <div className='relative z-10 flex items-center gap-5'>
-                                <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                                <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                                     <Zap className='h-4 w-4' />
                                 </div>
                                 <div className='space-y-1'>

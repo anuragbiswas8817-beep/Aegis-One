@@ -2,50 +2,50 @@
 <html lang="en">
     <head>
         <meta charset="utf-8" />
-        <title>Plugin Themes &amp; UI Packs - FeatherPanel</title>
+        <title>Plugin Themes &amp; UI Packs - AegisOne</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
             name="description"
-            content="How to make FeatherPanel theme packs and UI packs: theme.json, ui.json, overrides, Dev templates."
+            content="How to make AegisOne theme packs and UI packs: theme.json, ui.json, overrides, Dev templates."
         />
-        <link rel="stylesheet" href="/icanhasfeatherpanel/assets/docs.css" />
+        <link rel="stylesheet" href="/icanhasaegisone/assets/docs.css" />
         <style>
-            .fp-prose pre {
+            .aegisone-prose pre {
                 background: #0f172a;
                 border: 1px solid #1f2937;
                 border-radius: 0.5rem;
                 padding: 1rem;
                 overflow-x: auto;
             }
-            .fp-prose table {
+            .aegisone-prose table {
                 width: 100%;
                 border-collapse: collapse;
                 font-size: 0.875rem;
                 margin: 0.75rem 0;
             }
-            .fp-prose th,
-            .fp-prose td {
+            .aegisone-prose th,
+            .aegisone-prose td {
                 border: 1px solid #1f2937;
                 padding: 0.5rem 0.75rem;
                 text-align: left;
             }
-            .fp-prose th {
+            .aegisone-prose th {
                 background: #0f172a;
             }
-            .fp-callout {
+            .aegisone-callout {
                 border: 1px solid #1f2937;
                 border-radius: 0.75rem;
                 padding: 1rem 1.25rem;
                 margin: 1rem 0;
                 background: #0b1220;
             }
-            .fp-grid-2 {
+            .aegisone-grid-2 {
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
                 gap: 1rem;
                 margin: 1rem 0;
             }
-            .fp-card-mini {
+            .aegisone-card-mini {
                 border: 1px solid #1f2937;
                 border-radius: 0.75rem;
                 padding: 1rem;
@@ -53,52 +53,52 @@
             }
         </style>
     </head>
-    <body class="fp-docs">
-        <div class="fp-shell">
-            <nav class="fp-nav" aria-label="Documentation">
-                <a class="fp-brand" href="/icanhasfeatherpanel/">
-                    <span class="fp-brand-mark" aria-hidden="true"></span>
-                    <span>FeatherPanel Docs</span>
+    <body class="aegisone-docs">
+        <div class="aegisone-shell">
+            <nav class="aegisone-nav" aria-label="Documentation">
+                <a class="aegisone-brand" href="/icanhasaegisone/">
+                    <span class="aegisone-brand-mark" aria-hidden="true"></span>
+                    <span>AegisOne Docs</span>
                 </a>
-                <div class="fp-nav-links">
-                    <a href="/icanhasfeatherpanel/">Home</a>
-                    <a href="/icanhasfeatherpanel/plugins/" class="active">Plugins</a>
-                    <a href="/icanhasfeatherpanel/plugin-power.html">Power SDK</a>
-                    <a href="/icanhasfeatherpanel/api/">API</a>
-                    <a href="/icanhasfeatherpanel/rag/">RAG</a>
+                <div class="aegisone-nav-links">
+                    <a href="/icanhasaegisone/">Home</a>
+                    <a href="/icanhasaegisone/plugins/" class="active">Plugins</a>
+                    <a href="/icanhasaegisone/plugin-power.html">Power SDK</a>
+                    <a href="/icanhasaegisone/api/">API</a>
+                    <a href="/icanhasaegisone/rag/">RAG</a>
                 </div>
             </nav>
 
-            <header class="fp-hero">
+            <header class="aegisone-hero">
                 <h1>Plugin Themes &amp; UI Packs</h1>
-                <p class="fp-muted">
+                <p class="aegisone-muted">
                     Extend appearance and layout at runtime - no panel <code>pnpm build</code> when installing a pack.
                 </p>
-                <div class="fp-formats">
-                    <a class="fp-badge" href="/icanhasfeatherpanel/view.html?doc=plugins/themes.md"
+                <div class="aegisone-formats">
+                    <a class="aegisone-badge" href="/icanhasaegisone/view.html?doc=plugins/themes.md"
                         >How to make themes (MD)</a
                     >
-                    <a class="fp-badge" href="/icanhasfeatherpanel/view.html?doc=plugins/ui-packs.md">UI packs (MD)</a>
-                    <a class="fp-badge" href="/icanhasfeatherpanel/plugin-power.html">Power SDK</a>
+                    <a class="aegisone-badge" href="/icanhasaegisone/view.html?doc=plugins/ui-packs.md">UI packs (MD)</a>
+                    <a class="aegisone-badge" href="/icanhasaegisone/plugin-power.html">Power SDK</a>
                 </div>
             </header>
 
-            <main class="fp-prose" style="max-width: 960px; margin: 0 auto; padding: 0 1.25rem 3rem">
-                <div class="fp-callout">
+            <main class="aegisone-prose" style="max-width: 960px; margin: 0 auto; padding: 0 1.25rem 3rem">
+                <div class="aegisone-callout">
                     Full guides:
-                    <a href="/icanhasfeatherpanel/plugins/themes.md">themes.md</a> ·
-                    <a href="/icanhasfeatherpanel/plugins/ui-packs.md">ui-packs.md</a>
+                    <a href="/icanhasaegisone/plugins/themes.md">themes.md</a> ·
+                    <a href="/icanhasaegisone/plugins/ui-packs.md">ui-packs.md</a>
                     (raw Markdown is what crawlers should index).
                 </div>
 
                 <h2>Which one do I need?</h2>
-                <div class="fp-grid-2">
-                    <div class="fp-card-mini">
+                <div class="aegisone-grid-2">
+                    <div class="aegisone-card-mini">
                         <h3>Theme pack</h3>
                         <p>Colors, radius, accents, optional CSS. Users pick under Preferences → Appearance.</p>
                         <p><code>Frontend/theme.json</code> + optional <code>theme.css</code></p>
                     </div>
-                    <div class="fp-card-mini">
+                    <div class="aegisone-card-mini">
                         <h3>UI pack</h3>
                         <p>Replace shell regions, hide slots, swap pages, toolbar actions. One active at a time.</p>
                         <p><code>Frontend/ui.json</code> (+ optional overrides / <code>index.js</code>)</p>
@@ -132,12 +132,12 @@
                     <code>GET /api/system/plugin-theme-css?id=plugin:packId</code>
                 </p>
                 <p>
-                    Schema: <a href="/icanhasfeatherpanel/schemas/plugin-theme.schema.json">plugin-theme.schema.json</a>
+                    Schema: <a href="/icanhasaegisone/schemas/plugin-theme.schema.json">plugin-theme.schema.json</a>
                 </p>
                 <p>Admin locks: <code>app_theme_pack_default</code> / <code>app_theme_pack_lock</code></p>
 
                 <h2>Token keys</h2>
-                <p class="fp-muted">
+                <p class="aegisone-muted">
                     <code>background</code>, <code>foreground</code>, <code>card</code>, <code>card-foreground</code>,
                     <code>popover</code>, <code>popover-foreground</code>, <code>primary</code>,
                     <code>primary-foreground</code>, <code>secondary</code>, <code>secondary-foreground</code>,
@@ -174,8 +174,8 @@
                     APIs: <code>GET /api/system/plugin-ui-packs</code> · <code>GET /api/system/plugin-overrides</code>
                 </p>
                 <p>
-                    Schemas: <a href="/icanhasfeatherpanel/schemas/plugin-ui-pack.schema.json">ui-pack</a> ·
-                    <a href="/icanhasfeatherpanel/schemas/plugin-overrides.schema.json">overrides</a>
+                    Schemas: <a href="/icanhasaegisone/schemas/plugin-ui-pack.schema.json">ui-pack</a> ·
+                    <a href="/icanhasaegisone/schemas/plugin-overrides.schema.json">overrides</a>
                 </p>
                 <p>Admin: <code>app_ui_pack_default</code> / <code>app_ui_pack_lock</code></p>
 
@@ -191,14 +191,14 @@
 
                 <h2>Host bridge</h2>
                 <p>
-                    Panel exposes <code>window.FeatherPanel</code> v2 - see
-                    <a href="/icanhasfeatherpanel/plugin-power.html">Power SDK</a>.
+                    Panel exposes <code>window.AegisOne</code> v2 - see
+                    <a href="/icanhasaegisone/plugin-power.html">Power SDK</a>.
                 </p>
                 <ul>
-                    <li><code>featherpanel-ready</code> → host replies with <code>featherpanel-theme</code></li>
-                    <li><code>featherpanel-navigate</code> <code>{ path }</code></li>
-                    <li><code>featherpanel-toast</code> <code>{ message, level }</code></li>
-                    <li><code>featherpanel-bus</code>: event/action bridge for iframes</li>
+                    <li><code>aegisone-ready</code> → host replies with <code>aegisone-theme</code></li>
+                    <li><code>aegisone-navigate</code> <code>{ path }</code></li>
+                    <li><code>aegisone-toast</code> <code>{ message, level }</code></li>
+                    <li><code>aegisone-bus</code>: event/action bridge for iframes</li>
                 </ul>
 
                 <h2>React remotes</h2>
@@ -214,10 +214,10 @@
                 </p>
             </main>
 
-            <footer class="fp-footer">
-                Guides: <a href="/icanhasfeatherpanel/plugins/themes.md">themes.md</a> ·
-                <a href="/icanhasfeatherpanel/plugins/ui-packs.md">ui-packs.md</a> ·
-                <a href="/icanhasfeatherpanel/plugins/power-sdk.md">power-sdk.md</a>
+            <footer class="aegisone-footer">
+                Guides: <a href="/icanhasaegisone/plugins/themes.md">themes.md</a> ·
+                <a href="/icanhasaegisone/plugins/ui-packs.md">ui-packs.md</a> ·
+                <a href="/icanhasaegisone/plugins/power-sdk.md">power-sdk.md</a>
             </footer>
         </div>
     </body>

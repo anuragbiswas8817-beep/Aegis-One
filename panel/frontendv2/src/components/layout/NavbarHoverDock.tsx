@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -50,7 +50,7 @@ export function NavbarHoverDock({ children }: { children: ReactNode }) {
         // Desktop: the bar overlays the page instead of reserving its full height, so revealing it on
         // hover never pushes content down and hiding it never leaves an empty band. A slim handle marks
         // the hover target while the bar is tucked away, rather than a sliver of the clipped bar.
-        <div className='fp-chrome-motion relative z-30 lg:h-5 lg:shrink-0 lg:motion-reduce:h-auto'>
+        <div className='aegisone-chrome-motion relative z-30 lg:h-5 lg:shrink-0 lg:motion-reduce:h-auto'>
             <div
                 className='lg:absolute lg:inset-x-0 lg:top-0 lg:motion-reduce:static'
                 onMouseEnter={openDock}
@@ -60,7 +60,7 @@ export function NavbarHoverDock({ children }: { children: ReactNode }) {
                 <div
                     aria-hidden
                     className={cn(
-                        'fp-navbar-handle hidden lg:mx-auto lg:mt-1.5 lg:block lg:h-1.5 lg:w-24 lg:rounded-full lg:transition-opacity lg:duration-200',
+                        'aegisone-navbar-handle hidden lg:mx-auto lg:mt-1.5 lg:block lg:h-1.5 lg:w-24 lg:rounded-full lg:transition-opacity lg:duration-200',
                         open ? 'lg:opacity-0' : 'lg:opacity-100',
                         'lg:motion-reduce:hidden',
                     )}

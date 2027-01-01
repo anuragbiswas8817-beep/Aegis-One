@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -52,7 +52,7 @@ export const POWER_UNAVAILABLE_STATUSES = new Set([
 ]);
 
 /**
- * Runs the `fp:server:power` plugin hooks (and `fp:ui:confirm` for a kill). Returns the action to
+ * Runs the `aegisone:server:power` plugin hooks (and `aegisone:ui:confirm` for a kill). Returns the action to
  * send, which a plugin may have changed, or null when a plugin cancelled it.
  */
 export async function runServerPowerHooks(
@@ -61,11 +61,11 @@ export async function runServerPowerHooks(
 ): Promise<ServerPowerAction | null> {
     const { pluginActionHooks } = await import('@/lib/plugin-sdk/action-hooks');
     const { pluginEventBus } = await import('@/lib/plugin-sdk/event-bus');
-    const { FP_ACTIONS, FP_EVENTS } = await import('@/lib/plugin-sdk/ids');
+    const { AEGISONE_ACTIONS, AEGISONE_EVENTS } = await import('@/lib/plugin-sdk/ids');
 
-    const hookCtx = await pluginActionHooks.run(FP_ACTIONS.SERVER_POWER, { action, uuid, uuidShort });
+    const hookCtx = await pluginActionHooks.run(AEGISONE_ACTIONS.SERVER_POWER, { action, uuid, uuidShort });
     if (hookCtx.cancelled) {
-        pluginEventBus.emit(FP_EVENTS.SERVER_POWER_RESULT, {
+        pluginEventBus.emit(AEGISONE_EVENTS.SERVER_POWER_RESULT, {
             uuid,
             action,
             ok: false,
@@ -77,7 +77,7 @@ export async function runServerPowerHooks(
     const finalAction = (hookCtx.action as ServerPowerAction) || action;
 
     if (finalAction === 'kill') {
-        const confirmCtx = await pluginActionHooks.run(FP_ACTIONS.UI_CONFIRM, {
+        const confirmCtx = await pluginActionHooks.run(AEGISONE_ACTIONS.UI_CONFIRM, {
             kind: 'server-kill',
             uuid,
             message: killMessage,
@@ -91,9 +91,9 @@ export async function runServerPowerHooks(
 /** Tells plugins how a power action ended. */
 export async function emitServerPowerResult(uuid: string, action: ServerPowerAction, error?: unknown): Promise<void> {
     const { pluginEventBus } = await import('@/lib/plugin-sdk/event-bus');
-    const { FP_EVENTS } = await import('@/lib/plugin-sdk/ids');
+    const { AEGISONE_EVENTS } = await import('@/lib/plugin-sdk/ids');
     pluginEventBus.emit(
-        FP_EVENTS.SERVER_POWER_RESULT,
+        AEGISONE_EVENTS.SERVER_POWER_RESULT,
         error === undefined
             ? { uuid, action, ok: true }
             : { uuid, action, ok: false, error: error instanceof Error ? error.message : String(error) },

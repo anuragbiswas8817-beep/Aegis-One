@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,7 @@ use App\Helpers\ApiResponse;
 use App\Helpers\WebSpaceGateway;
 use App\Helpers\WebSpaceDaemonSync;
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\WebSpaceActivityLogger;
 use App\Helpers\CheckWebSpacePermission;
 use App\Helpers\WebSpacePerformanceSettings;
@@ -92,7 +92,7 @@ class WebSpacePerformanceController
         if ($ctx instanceof Response) {
             return $ctx;
         }
-        $daemon = FeatherQuilldClient::getWebSpaceImageCache($ctx['webNode'], (string) $ctx['space']['uuid']);
+        $daemon = AegisOneQuilldClient::getWebSpaceImageCache($ctx['webNode'], (string) $ctx['space']['uuid']);
         if (!$daemon['ok'] || !is_array($daemon['body'])) {
             return ApiResponse::success(['daemon_unreachable' => true], 'OK', 200);
         }
@@ -133,7 +133,7 @@ class WebSpacePerformanceController
             }
         }
 
-        $daemon = FeatherQuilldClient::purgeWebSpaceImageCache($ctx['webNode'], (string) $ctx['space']['uuid'], $paths);
+        $daemon = AegisOneQuilldClient::purgeWebSpaceImageCache($ctx['webNode'], (string) $ctx['space']['uuid'], $paths);
         if (!$daemon['ok']) {
             $status = (int) $daemon['status'];
 

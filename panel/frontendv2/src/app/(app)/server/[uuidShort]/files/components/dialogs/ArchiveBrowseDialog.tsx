@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { getApiErrorMessage } from '@/lib/api-errors';
 import { useEffect, useState, type DragEvent } from 'react';
 import { ARCHIVE_EXTRACT_DRAG_MIME, type ArchiveExtractDragPayload, type ArchiveListEntry } from '@/lib/files-api';
 import { useFileManagerApi } from '@/contexts/FileManagerApiContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { formatFileSize } from '@/lib/utils';
 import { Archive, ChevronLeft, File as FileIcon, Folder, GripVertical, X } from 'lucide-react';
@@ -154,10 +154,10 @@ export function ArchiveBrowsePanel({
     if (!open || !archiveFileName) return null;
 
     return (
-        <section className='fp-surface border-primary/20 animate-in fade-in slide-in-from-top-2 overflow-hidden rounded-lg border'>
+        <section className='aegisone-surface border-primary/20 animate-in fade-in slide-in-from-top-2 overflow-hidden rounded-lg border'>
             <div className='border-border/60 flex flex-col gap-4 border-b p-5 lg:flex-row lg:items-start lg:justify-between'>
                 <div className='flex min-w-0 gap-4'>
-                    <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                    <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                         <Archive className='h-4 w-4' />
                     </div>
                     <div className='min-w-0 space-y-1'>

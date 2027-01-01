@@ -1,6 +1,6 @@
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Installer.Platform;
+namespace AegisOneCli.Installer.Platform;
 
 public sealed record HostStats(double Load1, int Cpus, long MemTotalMb, long MemUsedMb, long DiskTotalGb, long DiskUsedGb, TimeSpan Uptime, double CpuPercent);
 

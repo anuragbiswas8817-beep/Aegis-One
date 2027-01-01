@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ namespace App\Helpers;
 class GameServerQuery
 {
     /**
-     * Mapping of FeatherPanel game types to GameQ protocol identifiers.
+     * Mapping of AegisOne game types to GameQ protocol identifiers.
      */
     private const PROTOCOL_MAP = [
         'minecraft' => 'minecraft',
@@ -44,7 +44,7 @@ class GameServerQuery
     /**
      * Query a game server for player status.
      *
-     * @param string $gameType FeatherPanel game type identifier (e.g., 'minecraft', 'cs2', 'rust')
+     * @param string $gameType AegisOne game type identifier (e.g., 'minecraft', 'cs2', 'rust')
      * @param string $host Server IP/hostname
      * @param int $port Server game port
      * @param int $timeout Query timeout in seconds (default 5)
@@ -68,9 +68,9 @@ class GameServerQuery
     }
 
     /**
-     * Get the GameQ protocol class identifier for a given FeatherPanel game type.
+     * Get the GameQ protocol class identifier for a given AegisOne game type.
      *
-     * @param string $gameType FeatherPanel game type identifier
+     * @param string $gameType AegisOne game type identifier
      *
      * @throws \InvalidArgumentException If the game type is not supported
      *
@@ -89,7 +89,7 @@ class GameServerQuery
      * Normalize the GameQ response into a standard format.
      *
      * @param array $result Raw GameQ result array for a server
-     * @param string $gameType FeatherPanel game type identifier
+     * @param string $gameType AegisOne game type identifier
      *
      * @return array Normalized response with keys: name, map, max_players, player_count, players, connect
      */
@@ -313,7 +313,7 @@ class GameServerQuery
     /**
      * Query a game server using the GameQ library (for Source Engine, FiveM, etc.).
      *
-     * @param string $gameType FeatherPanel game type identifier
+     * @param string $gameType AegisOne game type identifier
      * @param string $host Server IP/hostname
      * @param int $port Server port
      * @param int $timeout Timeout in seconds

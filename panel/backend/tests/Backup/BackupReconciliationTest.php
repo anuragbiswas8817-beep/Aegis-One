@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -62,27 +62,27 @@ final class BackupReconciliationTest extends TestCase
     {
         $db = $this->database();
         VmBackupReconciler::applyResult($db, $this->task(), null, 'Backup failed on node');
-        self::assertSame('failed', $db->query('SELECT status FROM featherpanel_vm_tasks')->fetchColumn());
-        self::assertSame('failed', $db->query('SELECT status FROM featherpanel_vm_instance_backups WHERE id = 1')->fetchColumn());
-        self::assertSame('completed', $db->query('SELECT status FROM featherpanel_vm_instance_backups WHERE id = 2')->fetchColumn());
+        self::assertSame('failed', $db->query('SELECT status FROM aegisone_vm_tasks')->fetchColumn());
+        self::assertSame('failed', $db->query('SELECT status FROM aegisone_vm_instance_backups WHERE id = 1')->fetchColumn());
+        self::assertSame('completed', $db->query('SELECT status FROM aegisone_vm_instance_backups WHERE id = 2')->fetchColumn());
     }
 
     public function testConcurrentCompletionIsNotOverwritten(): void
     {
         $db = $this->database();
-        $db->exec("UPDATE featherpanel_vm_tasks SET status = 'completed'");
-        $db->exec("UPDATE featherpanel_vm_instance_backups SET status = 'completed' WHERE id = 1");
+        $db->exec("UPDATE aegisone_vm_tasks SET status = 'completed'");
+        $db->exec("UPDATE aegisone_vm_instance_backups SET status = 'completed' WHERE id = 1");
         VmBackupReconciler::applyResult($db, $this->task(), null, 'Stale failure snapshot');
-        self::assertSame('completed', $db->query('SELECT status FROM featherpanel_vm_tasks')->fetchColumn());
-        self::assertSame('completed', $db->query('SELECT status FROM featherpanel_vm_instance_backups WHERE id = 1')->fetchColumn());
+        self::assertSame('completed', $db->query('SELECT status FROM aegisone_vm_tasks')->fetchColumn());
+        self::assertSame('completed', $db->query('SELECT status FROM aegisone_vm_instance_backups WHERE id = 1')->fetchColumn());
     }
 
     public function testVerifiedCompletionRepairsArchiveMetadata(): void
     {
         $db = $this->database();
         VmBackupReconciler::applyResult($db, $this->task(), ['volid' => 'nas:backup/verified.vma.zst', 'storage' => 'nas', 'size' => 2048, 'ctime' => 123], 'OK');
-        self::assertSame('completed', $db->query('SELECT status FROM featherpanel_vm_tasks')->fetchColumn());
-        $backup = $db->query('SELECT * FROM featherpanel_vm_instance_backups WHERE id = 1')->fetch(\PDO::FETCH_ASSOC);
+        self::assertSame('completed', $db->query('SELECT status FROM aegisone_vm_tasks')->fetchColumn());
+        $backup = $db->query('SELECT * FROM aegisone_vm_instance_backups WHERE id = 1')->fetch(\PDO::FETCH_ASSOC);
         self::assertSame('completed', $backup['status']);
         self::assertSame('nas:backup/verified.vma.zst', $backup['volid']);
         self::assertSame(2048, $backup['size_bytes']);
@@ -114,8 +114,8 @@ final class BackupReconciliationTest extends TestCase
             VmBackupReconciler::applyResult($db, $task, ['volid' => 'nas:backup/test', 'storage' => 'nas'], 'OK');
             self::fail('Wrong owner must prevent completion');
         } catch (\RuntimeException) {
-            self::assertSame('running', $db->query('SELECT status FROM featherpanel_vm_tasks')->fetchColumn());
-            self::assertSame('nas:backup/other', $db->query('SELECT volid FROM featherpanel_vm_instance_backups WHERE id = 2')->fetchColumn());
+            self::assertSame('running', $db->query('SELECT status FROM aegisone_vm_tasks')->fetchColumn());
+            self::assertSame('nas:backup/other', $db->query('SELECT volid FROM aegisone_vm_instance_backups WHERE id = 2')->fetchColumn());
         }
     }
 
@@ -125,33 +125,33 @@ final class BackupReconciliationTest extends TestCase
         $task = $this->task();
         $task['data'] = '{}';
         VmBackupReconciler::applyResult($db, $task, ['volid' => 'nas:backup/recovered', 'storage' => 'nas', 'size' => 123], 'OK');
-        $meta = json_decode($db->query('SELECT data FROM featherpanel_vm_tasks')->fetchColumn(), true);
+        $meta = json_decode($db->query('SELECT data FROM aegisone_vm_tasks')->fetchColumn(), true);
         self::assertGreaterThan(2, $meta['backup_id']);
-        self::assertSame('completed', $db->query('SELECT status FROM featherpanel_vm_tasks')->fetchColumn());
-        self::assertSame('nas:backup/recovered', $db->query('SELECT volid FROM featherpanel_vm_instance_backups WHERE id = ' . $meta['backup_id'])->fetchColumn());
+        self::assertSame('completed', $db->query('SELECT status FROM aegisone_vm_tasks')->fetchColumn());
+        self::assertSame('nas:backup/recovered', $db->query('SELECT volid FROM aegisone_vm_instance_backups WHERE id = ' . $meta['backup_id'])->fetchColumn());
     }
 
     public function testWebspaceFailureCannotChangeAnotherOwnerOrCompletedBackup(): void
     {
         $db = new \PDO('sqlite::memory:');
-        $db->exec('CREATE TABLE featherpanel_webspace_backups (uuid TEXT, webspace_id INTEGER, status TEXT, completed_at TEXT)');
-        $db->exec("INSERT INTO featherpanel_webspace_backups VALUES ('one', 10, 'pending', NULL), ('two', 99, 'pending', NULL), ('three', 10, 'completed', '2026-10-01')");
+        $db->exec('CREATE TABLE aegisone_webspace_backups (uuid TEXT, webspace_id INTEGER, status TEXT, completed_at TEXT)');
+        $db->exec("INSERT INTO aegisone_webspace_backups VALUES ('one', 10, 'pending', NULL), ('two', 99, 'pending', NULL), ('three', 10, 'completed', '2026-10-01')");
         WebSpaceBackupReconciler::markFailed($db, 10, 'one');
         WebSpaceBackupReconciler::markFailed($db, 10, 'two');
         WebSpaceBackupReconciler::markFailed($db, 10, 'three');
-        self::assertSame('failed', $db->query("SELECT status FROM featherpanel_webspace_backups WHERE uuid = 'one'")->fetchColumn());
-        self::assertSame('pending', $db->query("SELECT status FROM featherpanel_webspace_backups WHERE uuid = 'two'")->fetchColumn());
-        self::assertSame('completed', $db->query("SELECT status FROM featherpanel_webspace_backups WHERE uuid = 'three'")->fetchColumn());
+        self::assertSame('failed', $db->query("SELECT status FROM aegisone_webspace_backups WHERE uuid = 'one'")->fetchColumn());
+        self::assertSame('pending', $db->query("SELECT status FROM aegisone_webspace_backups WHERE uuid = 'two'")->fetchColumn());
+        self::assertSame('completed', $db->query("SELECT status FROM aegisone_webspace_backups WHERE uuid = 'three'")->fetchColumn());
     }
 
     private function database(): \PDO
     {
         $db = new \PDO('sqlite::memory:');
         $db->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
-        $db->exec('CREATE TABLE featherpanel_vm_tasks (task_id TEXT, instance_id INTEGER, vmid INTEGER, task_type TEXT, status TEXT, error TEXT, data TEXT, updated_at TEXT)');
-        $db->exec('CREATE TABLE featherpanel_vm_instance_backups (id INTEGER PRIMARY KEY, vm_instance_id INTEGER, vmid INTEGER, storage TEXT, volid TEXT, size_bytes INTEGER, ctime INTEGER, format TEXT, status TEXT)');
-        $db->exec("INSERT INTO featherpanel_vm_tasks VALUES ('task-1', 10, 103, 'backup', 'running', NULL, '{\"backup_id\":1}', NULL)");
-        $db->exec("INSERT INTO featherpanel_vm_instance_backups VALUES (1, 10, 103, 'pending', 'pending', 0, 0, NULL, 'pending'), (2, 99, 104, 'nas', 'nas:backup/other', 123, 0, NULL, 'completed')");
+        $db->exec('CREATE TABLE aegisone_vm_tasks (task_id TEXT, instance_id INTEGER, vmid INTEGER, task_type TEXT, status TEXT, error TEXT, data TEXT, updated_at TEXT)');
+        $db->exec('CREATE TABLE aegisone_vm_instance_backups (id INTEGER PRIMARY KEY, vm_instance_id INTEGER, vmid INTEGER, storage TEXT, volid TEXT, size_bytes INTEGER, ctime INTEGER, format TEXT, status TEXT)');
+        $db->exec("INSERT INTO aegisone_vm_tasks VALUES ('task-1', 10, 103, 'backup', 'running', NULL, '{\"backup_id\":1}', NULL)");
+        $db->exec("INSERT INTO aegisone_vm_instance_backups VALUES (1, 10, 103, 'pending', 'pending', 0, 0, NULL, 'pending'), (2, 99, 104, 'nas', 'nas:backup/other', 123, 0, NULL, 'completed')");
 
         return $db;
     }

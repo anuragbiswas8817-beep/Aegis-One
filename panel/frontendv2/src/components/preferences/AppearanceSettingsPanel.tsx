@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -32,10 +32,10 @@ import {
     Upload,
     Zap,
 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { FormSection } from '@/components/featherui/FormSection';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { FormSection } from '@/components/aegisoneui/FormSection';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Input } from '@/components/aegisoneui/Input';
 import { useTheme } from '@/contexts/ThemeContext';
 import { UI_DENSITIES, UI_SCALES, type BackgroundImageFit } from '@/contexts/ThemeContext';
 import { useTranslation } from '@/contexts/TranslationContext';
@@ -46,7 +46,7 @@ import { useNavbarSticky } from '@/hooks/useNavbarSticky';
 import { CONSOLE_STATS_LAYOUTS, useConsoleStatsLayout } from '@/hooks/useConsoleStatsLayout';
 import { useChromeLayout } from '@/hooks/useChromeLayout';
 import { useSidebarPreferences } from '@/hooks/useSidebarPreferences';
-import { useFeatherOsSidebarShortcut } from '@/hooks/useFeatherOsSidebarShortcut';
+import { useAegisOneOsSidebarShortcut } from '@/hooks/useAegisOneOsSidebarShortcut';
 import { isModuleEnabled } from '@/lib/modules';
 import { BACKGROUND_ANIMATED_VARIANTS, type BackgroundAnimatedVariant } from '@/lib/background-variants';
 import { STATIC_BACKGROUND_PREVIEWS } from '@/lib/background-previews';
@@ -164,7 +164,7 @@ function SegmentGroup({
             <div
                 role='group'
                 aria-label={label}
-                className='fp-surface-field inline-flex max-w-full shrink-0 flex-wrap gap-0.5 self-start rounded-md border p-0.5 sm:self-auto'
+                className='aegisone-surface-field inline-flex max-w-full shrink-0 flex-wrap gap-0.5 self-start rounded-md border p-0.5 sm:self-auto'
             >
                 {children}
             </div>
@@ -273,7 +273,7 @@ function AnimatedBackgroundTile({
                     aria-hidden
                 />
             )}
-            <div className='fp-fade-t absolute inset-x-0 bottom-0 px-3 pt-10 pb-2.5 [--fp-fade-from:0.85] [--fp-fade:0_0%_0%]'>
+            <div className='aegisone-fade-t absolute inset-x-0 bottom-0 px-3 pt-10 pb-2.5 [--aegisone-fade-from:0.85] [--aegisone-fade:0_0%_0%]'>
                 <p className='truncate text-xs font-semibold text-white'>{label}</p>
             </div>
             {active && (
@@ -449,7 +449,7 @@ export default function AppearanceSettingsPanel() {
     const { statsLayout, setStatsLayout } = useConsoleStatsLayout();
     const { chromeLayout, setChromeLayout } = useChromeLayout();
     const sidebar = useSidebarPreferences();
-    const { showOsInSidebar, setShowOsInSidebar } = useFeatherOsSidebarShortcut();
+    const { showOsInSidebar, setShowOsInSidebar } = useAegisOneOsSidebarShortcut();
     const { packs: uiPacks, uiPackId, setUiPackId } = usePluginUi();
     const { t, availableLanguages, setLocale, locale, isLocaleLocked } = useTranslation();
     const { settings } = useSettings();
@@ -1031,7 +1031,7 @@ export default function AppearanceSettingsPanel() {
                                     type='button'
                                     onClick={() => setFontFamily(font.value)}
                                     className={cn(
-                                        'fp-surface-inset hover:border-primary/40 flex flex-col rounded-lg border p-4 text-left transition-colors',
+                                        'aegisone-surface-inset hover:border-primary/40 flex flex-col rounded-lg border p-4 text-left transition-colors',
                                         fontFamily === font.value && 'border-primary bg-primary/10',
                                     )}
                                 >
@@ -1373,7 +1373,7 @@ export default function AppearanceSettingsPanel() {
                         )}
                         <FormSection variant='plain'>
                             <div className='mb-4 flex items-start gap-3'>
-                                <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                                <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                                     <Globe className='h-4 w-4' aria-hidden />
                                 </div>
                                 <div>

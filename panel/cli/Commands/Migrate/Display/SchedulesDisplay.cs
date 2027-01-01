@@ -1,7 +1,7 @@
 using Spectre.Console;
-using FeatherCli.Commands.Migrate.Models;
+using AegisOneCli.Commands.Migrate.Models;
 
-namespace FeatherCli.Commands.Migrate.Display;
+namespace AegisOneCli.Commands.Migrate.Display;
 
 public static class SchedulesDisplay
 {

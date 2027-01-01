@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class RealmsEvent implements PluginEvent
      */
     public static function onRealmsRetrieved(): string
     {
-        return 'featherpanel:admin:realms:retrieved';
+        return 'aegisone:admin:realms:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class RealmsEvent implements PluginEvent
      */
     public static function onRealmRetrieved(): string
     {
-        return 'featherpanel:admin:realms:realm:retrieved';
+        return 'aegisone:admin:realms:realm:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class RealmsEvent implements PluginEvent
      */
     public static function onRealmCreated(): string
     {
-        return 'featherpanel:admin:realms:realm:created';
+        return 'aegisone:admin:realms:realm:created';
     }
 
     /**
@@ -51,7 +51,7 @@ class RealmsEvent implements PluginEvent
      */
     public static function onRealmUpdated(): string
     {
-        return 'featherpanel:admin:realms:realm:updated';
+        return 'aegisone:admin:realms:realm:updated';
     }
 
     /**
@@ -59,7 +59,7 @@ class RealmsEvent implements PluginEvent
      */
     public static function onRealmDeleted(): string
     {
-        return 'featherpanel:admin:realms:realm:deleted';
+        return 'aegisone:admin:realms:realm:deleted';
     }
 
     // Realms Error Events
@@ -68,7 +68,7 @@ class RealmsEvent implements PluginEvent
      */
     public static function onRealmsError(): string
     {
-        return 'featherpanel:admin:realms:error';
+        return 'aegisone:admin:realms:error';
     }
 
     /**
@@ -76,6 +76,6 @@ class RealmsEvent implements PluginEvent
      */
     public static function onRealmNotFound(): string
     {
-        return 'featherpanel:admin:realms:realm:not:found';
+        return 'aegisone:admin:realms:realm:not:found';
     }
 }

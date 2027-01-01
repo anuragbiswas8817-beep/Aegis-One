@@ -1,5 +1,5 @@
 -- Add resource columns to vm_instances so RAM/CPU/disk/on_boot are tracked in the DB.
-ALTER TABLE `featherpanel_vm_instances`
+ALTER TABLE `aegisone_vm_instances`
     ADD COLUMN IF NOT EXISTS `memory` INT NOT NULL DEFAULT 512,
     ADD COLUMN IF NOT EXISTS `cpus` INT NOT NULL DEFAULT 1,
     ADD COLUMN IF NOT EXISTS `cores` INT NOT NULL DEFAULT 1,

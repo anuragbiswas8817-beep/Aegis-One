@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -67,7 +67,7 @@ export function OAuthConsentShell({ children, className }: { children: ReactNode
 }
 
 function Panel({ children, className }: { children: ReactNode; className?: string }) {
-    return <section className={cn('fp-surface rounded-lg border p-5 sm:p-7', className)}>{children}</section>;
+    return <section className={cn('aegisone-surface rounded-lg border p-5 sm:p-7', className)}>{children}</section>;
 }
 
 export function OAuthConsentButton({
@@ -152,7 +152,7 @@ export function OAuthConsentCard({
             </div>
 
             {signedInAs ? (
-                <div className='fp-surface-inset text-muted-foreground mt-5 rounded-lg border px-3.5 py-3 text-sm'>
+                <div className='aegisone-surface-inset text-muted-foreground mt-5 rounded-lg border px-3.5 py-3 text-sm'>
                     {t('ui.components.auth.oAuthConsentCard.signedInAs')}{' '}
                     <span className='text-foreground font-medium'>{signedInAs}</span>
                 </div>

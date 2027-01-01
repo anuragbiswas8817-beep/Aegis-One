@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,8 +16,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Input } from '@/components/featherui/Input';
-import { Button } from '@/components/featherui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Button } from '@/components/aegisoneui/Button';
 import { Select } from '@/components/ui/select-native';
 import { Label } from '@/components/ui/label';
 import { Plus, Trash2 } from 'lucide-react';
@@ -55,7 +55,7 @@ export function CustomHeadersEditor({ entries, onChange, error }: CustomHeadersE
             </div>
 
             {entries.length === 0 ? (
-                <div className='fp-surface rounded-lg border border-dashed px-4 py-8 text-center'>
+                <div className='aegisone-surface rounded-lg border border-dashed px-4 py-8 text-center'>
                     <p className='text-muted-foreground text-xs'>
                         {t('admin.webNodes.form.remote_custom_headers_empty')}
                     </p>
@@ -65,7 +65,7 @@ export function CustomHeadersEditor({ entries, onChange, error }: CustomHeadersE
                     {entries.map((entry, index) => (
                         <div
                             key={index}
-                            className='fp-surface-inset grid grid-cols-1 gap-3 rounded-lg border p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_140px_auto] md:items-center'
+                            className='aegisone-surface-inset grid grid-cols-1 gap-3 rounded-lg border p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_140px_auto] md:items-center'
                         >
                             <Input
                                 placeholder={t('admin.webNodes.form.remote_custom_headers_key_placeholder')}

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class NodesEvent implements PluginEvent
      */
     public static function onNodesRetrieved(): string
     {
-        return 'featherpanel:admin:nodes:retrieved';
+        return 'aegisone:admin:nodes:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class NodesEvent implements PluginEvent
      */
     public static function onNodeRetrieved(): string
     {
-        return 'featherpanel:admin:nodes:node:retrieved';
+        return 'aegisone:admin:nodes:node:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class NodesEvent implements PluginEvent
      */
     public static function onNodeCreated(): string
     {
-        return 'featherpanel:admin:nodes:node:created';
+        return 'aegisone:admin:nodes:node:created';
     }
 
     /**
@@ -51,7 +51,7 @@ class NodesEvent implements PluginEvent
      */
     public static function onNodeUpdated(): string
     {
-        return 'featherpanel:admin:nodes:node:updated';
+        return 'aegisone:admin:nodes:node:updated';
     }
 
     /**
@@ -59,7 +59,7 @@ class NodesEvent implements PluginEvent
      */
     public static function onNodeDeleted(): string
     {
-        return 'featherpanel:admin:nodes:node:deleted';
+        return 'aegisone:admin:nodes:node:deleted';
     }
 
     /**
@@ -67,7 +67,7 @@ class NodesEvent implements PluginEvent
      */
     public static function onNodeKeyReset(): string
     {
-        return 'featherpanel:admin:nodes:node:key:reset';
+        return 'aegisone:admin:nodes:node:key:reset';
     }
 
     // Nodes Error Events
@@ -76,7 +76,7 @@ class NodesEvent implements PluginEvent
      */
     public static function onNodesError(): string
     {
-        return 'featherpanel:admin:nodes:error';
+        return 'aegisone:admin:nodes:error';
     }
 
     /**
@@ -84,7 +84,7 @@ class NodesEvent implements PluginEvent
      */
     public static function onNodeNotFound(): string
     {
-        return 'featherpanel:admin:nodes:node:not:found';
+        return 'aegisone:admin:nodes:node:not:found';
     }
 
     /**
@@ -92,6 +92,6 @@ class NodesEvent implements PluginEvent
      */
     public static function onNodeConnectionError(): string
     {
-        return 'featherpanel:admin:nodes:node:connection:error';
+        return 'aegisone:admin:nodes:node:connection:error';
     }
 }

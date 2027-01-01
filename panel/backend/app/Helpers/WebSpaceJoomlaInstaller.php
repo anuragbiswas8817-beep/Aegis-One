@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -50,7 +50,7 @@ class WebSpaceJoomlaInstaller
         self::ensureRunning($webNode, $space);
         $containerPath = WebSpaceAppsCatalog::containerPath($runtime, $directory);
 
-        $pull = FeatherQuilldClient::pullWebSpaceFile(
+        $pull = AegisOneQuilldClient::pullWebSpaceFile(
             $webNode,
             $uuid,
             self::JOOMLA_ZIP,
@@ -62,7 +62,7 @@ class WebSpaceJoomlaInstaller
         }
 
         $zipPath = rtrim($directory, '/') . '/joomla.zip';
-        $decompress = FeatherQuilldClient::decompressWebSpaceFile($webNode, $uuid, $zipPath, $directory);
+        $decompress = AegisOneQuilldClient::decompressWebSpaceFile($webNode, $uuid, $zipPath, $directory);
         if (!$decompress['ok']) {
             throw new \RuntimeException($decompress['error'] ?? 'Failed to extract Joomla');
         }
@@ -119,14 +119,14 @@ class WebSpaceJoomlaInstaller
             return;
         }
 
-        $power = FeatherQuilldClient::powerWebSpace($webNode, (string) $space['uuid'], 'start');
+        $power = AegisOneQuilldClient::powerWebSpace($webNode, (string) $space['uuid'], 'start');
         if (!$power['ok']) {
             throw new \RuntimeException($power['error'] ?? 'Failed to start WebSpace');
         }
 
         $deadline = time() + 30;
         while (time() < $deadline) {
-            $status = FeatherQuilldClient::getWebSpaceStatus($webNode, (string) $space['uuid']);
+            $status = AegisOneQuilldClient::getWebSpaceStatus($webNode, (string) $space['uuid']);
             $body = is_array($status['body']) ? $status['body'] : [];
             if (strtolower((string) ($body['state'] ?? '')) === 'running') {
                 $space['state'] = 'running';
@@ -145,7 +145,7 @@ class WebSpaceJoomlaInstaller
      */
     private static function runExec(array $webNode, string $uuid, string $cmd, int $timeout, string $fallback): string
     {
-        $result = FeatherQuilldClient::execWebSpaceCommand($webNode, $uuid, $cmd, $timeout);
+        $result = AegisOneQuilldClient::execWebSpaceCommand($webNode, $uuid, $cmd, $timeout);
         if (!$result['ok']) {
             throw new \RuntimeException($result['error'] ?? $fallback);
         }

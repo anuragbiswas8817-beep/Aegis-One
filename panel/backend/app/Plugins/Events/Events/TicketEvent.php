@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketCreated(): string
     {
-        return 'featherpanel:ticket:created';
+        return 'aegisone:ticket:created';
     }
 
     /**
@@ -34,7 +34,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketUpdated(): string
     {
-        return 'featherpanel:ticket:updated';
+        return 'aegisone:ticket:updated';
     }
 
     /**
@@ -42,7 +42,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketDeleted(): string
     {
-        return 'featherpanel:ticket:deleted';
+        return 'aegisone:ticket:deleted';
     }
 
     /**
@@ -50,7 +50,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketMessageCreated(): string
     {
-        return 'featherpanel:ticket:message:created';
+        return 'aegisone:ticket:message:created';
     }
 
     /**
@@ -58,7 +58,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketMessageDeleted(): string
     {
-        return 'featherpanel:ticket:message:deleted';
+        return 'aegisone:ticket:message:deleted';
     }
 
     /**
@@ -66,7 +66,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketAttachmentCreated(): string
     {
-        return 'featherpanel:ticket:attachment:created';
+        return 'aegisone:ticket:attachment:created';
     }
 
     /**
@@ -74,7 +74,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketAttachmentDeleted(): string
     {
-        return 'featherpanel:ticket:attachment:deleted';
+        return 'aegisone:ticket:attachment:deleted';
     }
 
     /**
@@ -82,7 +82,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketStatusChanged(): string
     {
-        return 'featherpanel:ticket:status:changed';
+        return 'aegisone:ticket:status:changed';
     }
 
     /**
@@ -90,7 +90,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketClosed(): string
     {
-        return 'featherpanel:ticket:closed';
+        return 'aegisone:ticket:closed';
     }
 
     /**
@@ -98,7 +98,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketReopened(): string
     {
-        return 'featherpanel:ticket:reopened';
+        return 'aegisone:ticket:reopened';
     }
 
     /**
@@ -106,7 +106,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketCategoryCreated(): string
     {
-        return 'featherpanel:ticket:category:created';
+        return 'aegisone:ticket:category:created';
     }
 
     /**
@@ -114,7 +114,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketCategoryUpdated(): string
     {
-        return 'featherpanel:ticket:category:updated';
+        return 'aegisone:ticket:category:updated';
     }
 
     /**
@@ -122,7 +122,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketCategoryDeleted(): string
     {
-        return 'featherpanel:ticket:category:deleted';
+        return 'aegisone:ticket:category:deleted';
     }
 
     /**
@@ -130,7 +130,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketStatusCreated(): string
     {
-        return 'featherpanel:ticket:status:created';
+        return 'aegisone:ticket:status:created';
     }
 
     /**
@@ -138,7 +138,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketStatusUpdated(): string
     {
-        return 'featherpanel:ticket:status:updated';
+        return 'aegisone:ticket:status:updated';
     }
 
     /**
@@ -146,7 +146,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketStatusDeleted(): string
     {
-        return 'featherpanel:ticket:status:deleted';
+        return 'aegisone:ticket:status:deleted';
     }
 
     /**
@@ -154,7 +154,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketPriorityCreated(): string
     {
-        return 'featherpanel:ticket:priority:created';
+        return 'aegisone:ticket:priority:created';
     }
 
     /**
@@ -162,7 +162,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketPriorityUpdated(): string
     {
-        return 'featherpanel:ticket:priority:updated';
+        return 'aegisone:ticket:priority:updated';
     }
 
     /**
@@ -170,7 +170,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketPriorityDeleted(): string
     {
-        return 'featherpanel:ticket:priority:deleted';
+        return 'aegisone:ticket:priority:deleted';
     }
 
     /**
@@ -178,7 +178,7 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketMessageUpdated(): string
     {
-        return 'featherpanel:ticket:message:updated';
+        return 'aegisone:ticket:message:updated';
     }
 
     /**
@@ -186,6 +186,6 @@ class TicketEvent implements PluginEvent
      */
     public static function onTicketAttachmentUpdated(): string
     {
-        return 'featherpanel:ticket:attachment:updated';
+        return 'aegisone:ticket:attachment:updated';
     }
 }

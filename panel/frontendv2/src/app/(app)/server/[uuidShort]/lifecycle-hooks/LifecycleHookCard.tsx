@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { LucideIcon } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 
 interface LifecycleHookCardProps {
     icon: LucideIcon;
@@ -69,7 +69,7 @@ export function LifecycleHookCard({
             }}
             className={cn(
                 'group flex w-full cursor-pointer flex-col rounded-lg border p-4 text-left transition-colors',
-                'fp-surface hover:bg-foreground/[0.02]',
+                'aegisone-surface hover:bg-foreground/[0.02]',
                 'focus-visible:ring-ring outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
                 isSelected ? 'border-primary/50 ring-primary/30 ring-1' : 'hover:border-foreground/20',
             )}

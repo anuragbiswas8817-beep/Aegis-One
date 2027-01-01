@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,9 +19,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
@@ -192,7 +192,7 @@ export function DiagnosticsTab({ nodeId, onOpenQuilldTab, systemLogsEnabled = tr
 
     const reportText = useMemo(() => {
         const lines: string[] = [];
-        lines.push('FeatherQuilld diagnostics report');
+        lines.push('AegisOneQuilld diagnostics report');
         lines.push(`Version: ${diagnostics?.version || '-'}`);
         lines.push(`Panel reachable: ${diagnostics?.panel_reachable ? 'yes' : 'no'}`);
         if (diagnostics?.last_panel_error) {
@@ -347,7 +347,7 @@ export function DiagnosticsTab({ nodeId, onOpenQuilldTab, systemLogsEnabled = tr
                             <div className='min-w-0 flex-1 space-y-2'>
                                 <Label>{t('admin.webNodes.diagnostics.log_file')}</Label>
                                 <select
-                                    className='fp-field w-full'
+                                    className='aegisone-field w-full'
                                     value={selectedFile}
                                     onChange={(e) => setSelectedFile(e.target.value)}
                                 >
@@ -388,7 +388,7 @@ export function DiagnosticsTab({ nodeId, onOpenQuilldTab, systemLogsEnabled = tr
 
                         {logsError && <p className='text-destructive text-sm'>{logsError}</p>}
 
-                        <div className='overflow-hidden rounded-lg border border-[var(--fp-surface-border)] bg-zinc-950'>
+                        <div className='overflow-hidden rounded-lg border border-[var(--aegisone-surface-border)] bg-zinc-950'>
                             <pre className='max-h-[28rem] overflow-auto p-4 font-mono text-xs leading-relaxed text-zinc-300'>
                                 {logsLoading
                                     ? t('admin.webNodes.diagnostics.logs_loading')

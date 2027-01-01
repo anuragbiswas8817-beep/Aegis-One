@@ -16,8 +16,8 @@ import (
 	"github.com/klauspost/pgzip"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/router/tokens"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/tokens"
 )
 
 const userIgnoreTestUser = "7a1f2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"

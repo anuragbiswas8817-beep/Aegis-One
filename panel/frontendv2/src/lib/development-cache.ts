@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -30,7 +30,7 @@ export async function clearDevelopmentCaches(): Promise<void> {
         (async () => {
             if (!('caches' in window)) return;
             const keys = await caches.keys();
-            await Promise.all(keys.filter((key) => key.startsWith('fp-pwa-')).map((key) => caches.delete(key)));
+            await Promise.all(keys.filter((key) => key.startsWith('aegisone-pwa-')).map((key) => caches.delete(key)));
         })(),
         (async () => {
             if (!('serviceWorker' in navigator)) return;

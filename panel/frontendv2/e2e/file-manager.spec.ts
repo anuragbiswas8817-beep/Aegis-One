@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -90,13 +90,13 @@ test('file manager context menu includes plugin actions', async ({ page, api, si
     await expect(page.getByRole('main').getByText('server.properties', { exact: true })).toBeVisible();
     await page.waitForFunction(() =>
         Boolean(
-            (window as unknown as { FeatherPanel?: { actions?: { register?: (...args: unknown[]) => unknown } } })
-                .FeatherPanel?.actions?.register,
+            (window as unknown as { AegisOne?: { actions?: { register?: (...args: unknown[]) => unknown } } })
+                .AegisOne?.actions?.register,
         ),
     );
     await page.evaluate(() => {
         const host = window as unknown as {
-            FeatherPanel: {
+            AegisOne: {
                 actions: {
                     register: (
                         id: string,
@@ -108,7 +108,7 @@ test('file manager context menu includes plugin actions', async ({ page, api, si
                 };
             };
         };
-        host.FeatherPanel.actions.register('fp:files:contextmenu', {
+        host.AegisOne.actions.register('aegisone:files:contextmenu', {
             id: 'e2e-scan',
             handler: async (ctx, next) => {
                 const items = Array.isArray(ctx.items) ? ctx.items : [];

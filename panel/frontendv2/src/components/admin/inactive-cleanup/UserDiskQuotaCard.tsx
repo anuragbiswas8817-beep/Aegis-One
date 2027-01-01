@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,9 +23,9 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useSession } from '@/contexts/SessionContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import Permissions from '@/lib/permissions';
-import { Button } from '@/components/featherui/Button';
-import { PageCard } from '@/components/featherui/PageCard';
-import { SizeInput } from '@/components/featherui/SizeInput';
+import { Button } from '@/components/aegisoneui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { SizeInput } from '@/components/aegisoneui/SizeInput';
 import { Select } from '@/components/ui/select-native';
 
 interface QuotaSummary {

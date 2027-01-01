@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -34,7 +34,7 @@ class ServerAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total servers
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_servers');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_servers');
         $total = (int) $stmt->fetchColumn();
 
         // Servers by status
@@ -42,7 +42,7 @@ class ServerAnalytics
             SELECT 
                 status,
                 COUNT(*) as count
-            FROM featherpanel_servers
+            FROM aegisone_servers
             GROUP BY status
         ');
         $byStatus = $stmt->fetchAll(\PDO::FETCH_ASSOC);
@@ -87,8 +87,8 @@ class ServerAnalytics
                 r.name as realm_name,
                 r.description,
                 COUNT(s.id) as server_count
-            FROM featherpanel_realms r
-            LEFT JOIN featherpanel_servers s ON r.id = s.realms_id
+            FROM aegisone_realms r
+            LEFT JOIN aegisone_servers s ON r.id = s.realms_id
             GROUP BY r.id, r.name, r.description
             ORDER BY server_count DESC
         ');
@@ -122,9 +122,9 @@ class ServerAnalytics
                 sp.name as spell_name,
                 r.name as realm_name,
                 COUNT(s.id) as server_count
-            FROM featherpanel_spells sp
-            LEFT JOIN featherpanel_servers s ON sp.id = s.spell_id
-            LEFT JOIN featherpanel_realms r ON sp.realm_id = r.id
+            FROM aegisone_spells sp
+            LEFT JOIN aegisone_servers s ON sp.id = s.spell_id
+            LEFT JOIN aegisone_realms r ON sp.realm_id = r.id
             GROUP BY sp.id, sp.name, r.name
             ORDER BY server_count DESC
             LIMIT 20
@@ -159,14 +159,14 @@ class ServerAnalytics
                 SELECT 
                     server_id,
                     COUNT(*) as db_count
-                FROM featherpanel_server_databases
+                FROM aegisone_server_databases
                 GROUP BY server_id
             ) as db_counts
         ');
         $result = $stmt->fetch(\PDO::FETCH_ASSOC);
 
         // Total servers
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_servers');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_servers');
         $totalServers = (int) $stmt->fetchColumn();
 
         // Servers without databases
@@ -182,7 +182,7 @@ class ServerAnalytics
                 SELECT 
                     server_id,
                     COUNT(*) as db_count
-                FROM featherpanel_server_databases
+                FROM aegisone_server_databases
                 GROUP BY server_id
             ) as counts
             GROUP BY db_count
@@ -221,8 +221,8 @@ class ServerAnalytics
                 s.name as server_name,
                 s.allocation_limit,
                 COUNT(a.id) + 1 as allocation_count
-            FROM featherpanel_servers s
-            LEFT JOIN featherpanel_allocations a ON s.id = a.server_id AND a.id != s.allocation_id
+            FROM aegisone_servers s
+            LEFT JOIN aegisone_allocations a ON s.id = a.server_id AND a.id != s.allocation_id
             GROUP BY s.id, s.name, s.allocation_limit
             ORDER BY allocation_count DESC
             LIMIT 20
@@ -243,8 +243,8 @@ class ServerAnalytics
                 SELECT 
                     s.id,
                     COUNT(a.id) + 1 as alloc_count
-                FROM featherpanel_servers s
-                LEFT JOIN featherpanel_allocations a ON s.id = a.server_id AND a.id != s.allocation_id
+                FROM aegisone_servers s
+                LEFT JOIN aegisone_allocations a ON s.id = a.server_id AND a.id != s.allocation_id
                 GROUP BY s.id
             ) as counts
         ');
@@ -275,12 +275,12 @@ class ServerAnalytics
                 COALESCE(AVG(memory), 0) as avg_memory,
                 COALESCE(AVG(disk), 0) as avg_disk,
                 COALESCE(AVG(cpu), 0) as avg_cpu
-            FROM featherpanel_servers
+            FROM aegisone_servers
         ');
         $resources = $stmt->fetch(\PDO::FETCH_ASSOC);
 
         // Servers with unlimited resources (0 = unlimited)
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_servers WHERE memory = 0 OR cpu = 0 OR disk = 0');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_servers WHERE memory = 0 OR cpu = 0 OR disk = 0');
         $unlimitedServers = (int) $stmt->fetchColumn();
 
         return [
@@ -307,7 +307,7 @@ class ServerAnalytics
             SELECT 
                 status,
                 COUNT(*) as count
-            FROM featherpanel_servers
+            FROM aegisone_servers
             GROUP BY status
             ORDER BY count DESC
         ');
@@ -341,7 +341,7 @@ class ServerAnalytics
             SELECT 
                 image,
                 COUNT(*) as count
-            FROM featherpanel_servers
+            FROM aegisone_servers
             GROUP BY image
             ORDER BY count DESC
             LIMIT :limit
@@ -376,16 +376,16 @@ class ServerAnalytics
                 AVG(backup_limit) as avg_backup_limit,
                 MAX(database_limit) as max_database_limit,
                 MAX(backup_limit) as max_backup_limit
-            FROM featherpanel_servers
+            FROM aegisone_servers
         ');
         $limits = $stmt->fetch(\PDO::FETCH_ASSOC);
 
         // Servers with no database limit
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_servers WHERE database_limit = 0');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_servers WHERE database_limit = 0');
         $noDatabaseLimit = (int) $stmt->fetchColumn();
 
         // Servers with no backup limit
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_servers WHERE backup_limit = 0');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_servers WHERE backup_limit = 0');
         $noBackupLimit = (int) $stmt->fetchColumn();
 
         return [
@@ -408,15 +408,15 @@ class ServerAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total backups
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_server_backups');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_server_backups');
         $totalBackups = (int) $stmt->fetchColumn();
 
         // Servers with backups
-        $stmt = $pdo->query('SELECT COUNT(DISTINCT server_id) FROM featherpanel_server_backups');
+        $stmt = $pdo->query('SELECT COUNT(DISTINCT server_id) FROM aegisone_server_backups');
         $serversWithBackups = (int) $stmt->fetchColumn();
 
         // Total servers
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_servers');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_servers');
         $totalServers = (int) $stmt->fetchColumn();
 
         // Average backups per server
@@ -429,8 +429,8 @@ class ServerAnalytics
                 s.name as server_name,
                 s.backup_limit,
                 COUNT(b.id) as backup_count
-            FROM featherpanel_servers s
-            LEFT JOIN featherpanel_server_backups b ON s.id = b.server_id
+            FROM aegisone_servers s
+            LEFT JOIN aegisone_server_backups b ON s.id = b.server_id
             GROUP BY s.id, s.name, s.backup_limit
             HAVING backup_count > 0
             ORDER BY backup_count DESC
@@ -462,15 +462,15 @@ class ServerAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total schedules
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_server_schedules');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_server_schedules');
         $totalSchedules = (int) $stmt->fetchColumn();
 
         // Servers with schedules
-        $stmt = $pdo->query('SELECT COUNT(DISTINCT server_id) FROM featherpanel_server_schedules');
+        $stmt = $pdo->query('SELECT COUNT(DISTINCT server_id) FROM aegisone_server_schedules');
         $serversWithSchedules = (int) $stmt->fetchColumn();
 
         // Total tasks
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_server_schedules_tasks');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_server_schedules_tasks');
         $totalTasks = (int) $stmt->fetchColumn();
 
         // Average schedules per server
@@ -484,13 +484,13 @@ class ServerAnalytics
                 COUNT(sc.id) as schedule_count,
                 (
                     SELECT COUNT(*) 
-                    FROM featherpanel_server_schedules_tasks t 
+                    FROM aegisone_server_schedules_tasks t 
                     WHERE t.schedule_id IN (
-                        SELECT id FROM featherpanel_server_schedules WHERE server_id = s.id
+                        SELECT id FROM aegisone_server_schedules WHERE server_id = s.id
                     )
                 ) as task_count
-            FROM featherpanel_servers s
-            LEFT JOIN featherpanel_server_schedules sc ON s.id = sc.server_id
+            FROM aegisone_servers s
+            LEFT JOIN aegisone_server_schedules sc ON s.id = sc.server_id
             GROUP BY s.id, s.name
             HAVING schedule_count > 0
             ORDER BY schedule_count DESC
@@ -522,11 +522,11 @@ class ServerAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total subusers
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_server_subusers');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_server_subusers');
         $totalSubusers = (int) $stmt->fetchColumn();
 
         // Servers with subusers
-        $stmt = $pdo->query('SELECT COUNT(DISTINCT server_id) FROM featherpanel_server_subusers');
+        $stmt = $pdo->query('SELECT COUNT(DISTINCT server_id) FROM aegisone_server_subusers');
         $serversWithSubusers = (int) $stmt->fetchColumn();
 
         // Average subusers per server
@@ -538,8 +538,8 @@ class ServerAnalytics
                 s.id as server_id,
                 s.name as server_name,
                 COUNT(su.id) as subuser_count
-            FROM featherpanel_servers s
-            LEFT JOIN featherpanel_server_subusers su ON s.id = su.server_id
+            FROM aegisone_servers s
+            LEFT JOIN aegisone_server_subusers su ON s.id = su.server_id
             GROUP BY s.id, s.name
             HAVING subuser_count > 0
             ORDER BY subuser_count DESC
@@ -569,13 +569,13 @@ class ServerAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total server activities
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_server_activities');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_server_activities');
         $totalActivities = (int) $stmt->fetchColumn();
 
         // Activities today
         $stmt = $pdo->query('
             SELECT COUNT(*) 
-            FROM featherpanel_server_activities 
+            FROM aegisone_server_activities 
             WHERE created_at >= CURDATE() AND created_at < CURDATE() + INTERVAL 1 DAY
         ');
         $today = (int) $stmt->fetchColumn();
@@ -586,8 +586,8 @@ class ServerAnalytics
                 s.id as server_id,
                 s.name as server_name,
                 COUNT(a.id) as activity_count
-            FROM featherpanel_servers s
-            LEFT JOIN featherpanel_server_activities a ON s.id = a.server_id
+            FROM aegisone_servers s
+            LEFT JOIN aegisone_server_activities a ON s.id = a.server_id
             GROUP BY s.id, s.name
             HAVING activity_count > 0
             ORDER BY activity_count DESC
@@ -604,7 +604,7 @@ class ServerAnalytics
             SELECT 
                 event,
                 COUNT(*) as count
-            FROM featherpanel_server_activities
+            FROM aegisone_server_activities
             GROUP BY event
             ORDER BY count DESC
             LIMIT 10
@@ -633,7 +633,7 @@ class ServerAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total server variables
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_server_variables');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_server_variables');
         $totalVariables = (int) $stmt->fetchColumn();
 
         // Average variables per server
@@ -641,7 +641,7 @@ class ServerAnalytics
             SELECT AVG(var_count) as avg_vars
             FROM (
                 SELECT server_id, COUNT(*) as var_count
-                FROM featherpanel_server_variables
+                FROM aegisone_server_variables
                 GROUP BY server_id
             ) as counts
         ');
@@ -653,8 +653,8 @@ class ServerAnalytics
                 sv.name,
                 sv.env_variable,
                 COUNT(v.id) as usage_count
-            FROM featherpanel_spell_variables sv
-            LEFT JOIN featherpanel_server_variables v ON sv.id = v.variable_id
+            FROM aegisone_spell_variables sv
+            LEFT JOIN aegisone_server_variables v ON sv.id = v.variable_id
             GROUP BY sv.id, sv.name, sv.env_variable
             ORDER BY usage_count DESC
             LIMIT 15
@@ -687,7 +687,7 @@ class ServerAnalytics
             SELECT 
                 DATE(created_at) as date,
                 COUNT(*) as count
-            FROM featherpanel_servers
+            FROM aegisone_servers
             WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL :days DAY) + INTERVAL 1 DAY
             GROUP BY DATE(created_at)
             ORDER BY date ASC
@@ -728,7 +728,7 @@ class ServerAnalytics
                 AVG(disk) as avg_disk,
                 AVG(cpu) as avg_cpu,
                 COUNT(*) as server_count
-            FROM featherpanel_servers
+            FROM aegisone_servers
             WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL :days DAY) + INTERVAL 1 DAY
             GROUP BY DATE(created_at)
             ORDER BY date ASC
@@ -781,7 +781,7 @@ class ServerAnalytics
                     ELSE 'Over 6 months'
                 END as age_group,
                 COUNT(*) as count
-            FROM featherpanel_servers
+            FROM aegisone_servers
             GROUP BY age_group
             ORDER BY 
                 CASE age_group
@@ -825,7 +825,7 @@ class ServerAnalytics
                     ELSE '>8 GB'
                 END as memory_range,
                 COUNT(*) as count
-            FROM featherpanel_servers
+            FROM aegisone_servers
             GROUP BY memory_range
             ORDER BY 
                 CASE memory_range
@@ -853,7 +853,7 @@ class ServerAnalytics
                     ELSE '>100 GB'
                 END as disk_range,
                 COUNT(*) as count
-            FROM featherpanel_servers
+            FROM aegisone_servers
             GROUP BY disk_range
             ORDER BY 
                 CASE disk_range
@@ -880,7 +880,7 @@ class ServerAnalytics
                     ELSE '>400%'
                 END as cpu_range,
                 COUNT(*) as count
-            FROM featherpanel_servers
+            FROM aegisone_servers
             GROUP BY cpu_range
             ORDER BY 
                 CASE cpu_range
@@ -916,7 +916,7 @@ class ServerAnalytics
                 COALESCE(SUM(installed_at IS NOT NULL), 0) AS installed,
                 COALESCE(SUM(installed_at IS NULL), 0) AS not_installed,
                 COALESCE(SUM(last_error IS NOT NULL), 0) AS with_errors
-            FROM featherpanel_servers
+            FROM aegisone_servers
         ');
         $counts = $stmt->fetch(\PDO::FETCH_ASSOC) ?: [];
         $installed = (int) ($counts['installed'] ?? 0);
@@ -929,7 +929,7 @@ class ServerAnalytics
             SELECT
                 COUNT(*) as sample_size,
                 AVG(TIMESTAMPDIFF(SECOND, created_at, installed_at)) as avg_seconds
-            FROM featherpanel_servers
+            FROM aegisone_servers
             WHERE installed_at IS NOT NULL
               AND created_at IS NOT NULL
               AND installed_at >= created_at
@@ -967,7 +967,7 @@ class ServerAnalytics
                 COALESCE(SUM(suspended = 1), 0) AS suspended,
                 COALESCE(SUM(swap > 0), 0) AS with_swap,
                 COALESCE(SUM(threads IS NOT NULL), 0) AS with_thread_limit
-            FROM featherpanel_servers
+            FROM aegisone_servers
         ');
         $counts = $stmt->fetch(\PDO::FETCH_ASSOC) ?: [];
         $skipScripts = (int) ($counts['skip_scripts'] ?? 0);

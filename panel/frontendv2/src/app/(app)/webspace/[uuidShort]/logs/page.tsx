@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ import { Copy, Loader2, Play, RefreshCw, RotateCcw, Search, Square } from 'lucid
 import { toast } from 'sonner';
 import { WebSpacePageHeader as PageHeader } from '@/components/webspace/WebSpacePageHeader';
 import { HeadlessSelect } from '@/components/ui/headless-select';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
     AlertDialog,
@@ -296,7 +296,7 @@ export default function WebSpaceLogsPage() {
                     }
                 />
 
-                <div className='fp-surface flex flex-wrap gap-2 rounded-lg border p-2'>
+                <div className='aegisone-surface flex flex-wrap gap-2 rounded-lg border p-2'>
                     {tabs.map((item) => (
                         <button
                             key={item.id}
@@ -382,7 +382,7 @@ export default function WebSpaceLogsPage() {
                     )}
                 </div>
 
-                <div className='fp-surface rounded-lg border'>
+                <div className='aegisone-surface rounded-lg border'>
                     <div className='border-border/50 flex items-center justify-between border-b px-4 py-2'>
                         <p className='text-muted-foreground text-xs font-medium'>
                             {tabs.find((x) => x.id === tab)?.label}

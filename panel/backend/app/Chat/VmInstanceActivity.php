@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,13 +20,13 @@ namespace App\Chat;
 use App\App;
 
 /**
- * VmInstanceActivity service/model for CRUD operations on the featherpanel_vm_instance_activities table.
+ * VmInstanceActivity service/model for CRUD operations on the aegisone_vm_instance_activities table.
  *
  * VM instance-specific activity log (power, subuser, console, etc.), similar to ServerActivity for servers.
  */
 class VmInstanceActivity
 {
-    private static string $table = 'featherpanel_vm_instance_activities';
+    private static string $table = 'aegisone_vm_instance_activities';
 
     /**
      * Create a new VM instance activity log.
@@ -151,8 +151,8 @@ class VmInstanceActivity
                        u.avatar AS user_avatar,
                        r.name AS user_role_name
                 FROM ' . self::$table . ' a
-                LEFT JOIN featherpanel_users u ON a.user_id = u.id
-                LEFT JOIN featherpanel_roles r ON u.role_id = r.id
+                LEFT JOIN aegisone_users u ON a.user_id = u.id
+                LEFT JOIN aegisone_roles r ON u.role_id = r.id
                 ' . $whereClause . '
                 ORDER BY a.timestamp DESC
                 LIMIT :limit OFFSET :offset';

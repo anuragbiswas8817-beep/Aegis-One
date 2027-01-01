@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ use App\Chat\WebNode;
 use App\Helpers\ApiResponse;
 use App\Helpers\WebSpaceGateway;
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\CheckWebSpacePermission;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -52,7 +52,7 @@ class WebSpaceLogsController
         $regex = filter_var($request->query->get('regex', false), FILTER_VALIDATE_BOOLEAN);
         $scanLines = max($lines, min(10000, (int) $request->query->get('scan_lines', 10000)));
 
-        $daemon = FeatherQuilldClient::getWebSpaceProxyLogs(
+        $daemon = AegisOneQuilldClient::getWebSpaceProxyLogs(
             $webNode,
             (string) $space['uuid'],
             $domain !== '' ? $domain : null,
@@ -97,7 +97,7 @@ class WebSpaceLogsController
         }
 
         $domain = trim((string) $request->query->get('domain', ''));
-        $daemon = FeatherQuilldClient::rotateWebSpaceProxyLogs(
+        $daemon = AegisOneQuilldClient::rotateWebSpaceProxyLogs(
             $webNode,
             (string) $space['uuid'],
             $domain !== '' ? $domain : null,

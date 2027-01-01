@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -38,18 +38,18 @@ import {
     Shield,
     Image as ImageIcon,
 } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from '@/components/ui/sheet';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { formatApiDate } from '@/lib/dateUtils';
 
 interface Category {
@@ -508,7 +508,7 @@ export default function KnowledgeBaseCategoriesPage() {
                         </SheetDescription>
                     </SheetHeader>
 
-                    <form onSubmit={handleCreate} className='mt-6 flex-1 space-y-4' data-fp-save-shortcut>
+                    <form onSubmit={handleCreate} className='mt-6 flex-1 space-y-4' data-aegisone-save-shortcut>
                         <div className='space-y-2'>
                             <Label htmlFor='create-name'>{t('admin.knowledgebase.categories.form.name')}</Label>
                             <Input
@@ -598,7 +598,7 @@ export default function KnowledgeBaseCategoriesPage() {
                         </SheetDescription>
                     </SheetHeader>
 
-                    <form onSubmit={handleEdit} className='mt-6 flex-1 space-y-4' data-fp-save-shortcut>
+                    <form onSubmit={handleEdit} className='mt-6 flex-1 space-y-4' data-aegisone-save-shortcut>
                         <div className='space-y-2'>
                             <Label htmlFor='edit-name'>{t('admin.knowledgebase.categories.form.name')}</Label>
                             <Input

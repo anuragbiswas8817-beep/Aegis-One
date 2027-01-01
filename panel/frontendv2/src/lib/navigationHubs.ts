@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -97,7 +97,7 @@ const NAVIGATION_HUBS: Record<NavigationHubScope, Record<string, NavigationHubDe
         settings: adminHub('settings', Settings, 'system'),
         extensions: adminHub('extensions', Puzzle, 'system'),
         maintenance: adminHub('maintenance', Wrench, 'system'),
-        feathercloud: adminHub('feathercloud', Cloud, 'system'),
+        aegisonecloud: adminHub('aegisonecloud', Cloud, 'system'),
         developer: adminHub('developer', Code, 'system'),
     },
     main: {

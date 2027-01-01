@@ -1,8 +1,8 @@
 using System.Security.Cryptography;
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 public sealed record FirewallPlan(bool Ufw, bool UfwActive, bool Iptables, IReadOnlyList<int> Allow, int? Deny, string Reason);
 
@@ -12,7 +12,7 @@ public static class FirewallService
     public static async Task<FirewallPlan> PlanAsync(int panelPort)
     {
         var proxied = File.Exists(InstallerPaths.NginxSite) || File.Exists(InstallerPaths.NginxSiteEnabled)
-                      || File.Exists(InstallerPaths.ApacheSite) || File.Exists("/etc/apache2/sites-enabled/featherpanel.conf");
+                      || File.Exists(InstallerPaths.ApacheSite) || File.Exists("/etc/apache2/sites-enabled/aegisone.conf");
         var ufw = Shell.CommandExists("ufw");
         var active = ufw && (await Shell.RunAsync("ufw", new[] { "status" })).Output.Contains("Status: active");
         var ipt = Shell.CommandExists("iptables");
@@ -51,7 +51,7 @@ public static class FirewallService
 
 public sealed record RemoteDbResult(string Host, string User, string Password);
 
-/// <summary>Prepares a MySQL/MariaDB server for FeatherPanel "Database Hosts" (port of setup_remote_mysql_host).</summary>
+/// <summary>Prepares a MySQL/MariaDB server for AegisOne "Database Hosts" (port of setup_remote_mysql_host).</summary>
 public static class RemoteDatabaseService
 {
     public static async Task<string?> ServiceAsync()
@@ -80,7 +80,7 @@ public static class RemoteDatabaseService
         }
 
         var conf = ConfigFile() ?? throw new InstallerException("Could not find the MySQL/MariaDB server config file.");
-        if (!File.Exists(conf + ".featherpanel.bak")) File.Copy(conf, conf + ".featherpanel.bak");
+        if (!File.Exists(conf + ".aegisone.bak")) File.Copy(conf, conf + ".aegisone.bak");
         var lines = File.ReadAllLines(conf).ToList();
         var bind = lines.FindIndex(l => System.Text.RegularExpressions.Regex.IsMatch(l, @"^\s*#?\s*bind-address"));
         if (bind >= 0) lines[bind] = "bind-address = 0.0.0.0";
@@ -93,7 +93,7 @@ public static class RemoteDatabaseService
         File.WriteAllLines(conf, lines);
         log($"bind-address = 0.0.0.0 in {conf}");
         if (!(await Shell.RunAsync("systemctl", new[] { "restart", service }, log)).Ok)
-            throw new InstallerException($"{service} did not restart.", $"Your previous config is at {conf}.featherpanel.bak");
+            throw new InstallerException($"{service} did not restart.", $"Your previous config is at {conf}.aegisone.bak");
 
         if (openFirewall)
         {
@@ -111,16 +111,16 @@ public static class RemoteDatabaseService
         var password = new string(Enumerable.Range(0, 32).Select(_ => alphabet[RandomNumberGenerator.GetInt32(alphabet.Length)]).ToArray());
         // ALTER as well as CREATE so re-running the helper actually rotates the password.
         var sql = $"""
-            CREATE USER IF NOT EXISTS 'featherworker'@'%' IDENTIFIED BY '{password}';
-            ALTER USER 'featherworker'@'%' IDENTIFIED BY '{password}';
-            GRANT ALL PRIVILEGES ON *.* TO 'featherworker'@'%' WITH GRANT OPTION;
+            CREATE USER IF NOT EXISTS 'aegisoneworker'@'%' IDENTIFIED BY '{password}';
+            ALTER USER 'aegisoneworker'@'%' IDENTIFIED BY '{password}';
+            GRANT ALL PRIVILEGES ON *.* TO 'aegisoneworker'@'%' WITH GRANT OPTION;
             FLUSH PRIVILEGES;
             """;
         var args = rootPassword == null ? Array.Empty<string>() : new[] { "-u", "root", $"-p{rootPassword}" };
         var r = await Shell.RunAsync("mysql", args, stdin: sql);
-        if (!r.Ok) throw new InstallerException("Could not create the featherworker user.", "Check the root password.");
+        if (!r.Ok) throw new InstallerException("Could not create the aegisoneworker user.", "Check the root password.");
 
         var (v4, _) = await SystemInfo.DetectPublicIpsAsync();
-        return new RemoteDbResult(v4 ?? "YOUR_DATABASE_SERVER_IP", "featherworker", password);
+        return new RemoteDbResult(v4 ?? "YOUR_DATABASE_SERVER_IP", "aegisoneworker", password);
     }
 }

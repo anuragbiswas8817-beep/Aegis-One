@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ use App\Chat\Subuser;
 /**
  * ignored_files patterns of a subuser: matching files and directories are hidden
  * from that subuser and every operation on them is refused. Same syntax and
- * matching as FeatherWings:
+ * matching as AegisOneWings:
  *
  *  - "*" matches any characters except "/", "?" one character except "/",
  *    "**" any characters including "/", and [abc] a character set.

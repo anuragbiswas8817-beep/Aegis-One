@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class WebNodeEvent implements PluginEvent
      */
     public static function onWebNodeCreated(): string
     {
-        return 'featherpanel:web:node:create';
+        return 'aegisone:web:node:create';
     }
 
     /**
@@ -34,7 +34,7 @@ class WebNodeEvent implements PluginEvent
      */
     public static function onWebNodeUpdated(): string
     {
-        return 'featherpanel:web:node:update';
+        return 'aegisone:web:node:update';
     }
 
     /**
@@ -42,7 +42,7 @@ class WebNodeEvent implements PluginEvent
      */
     public static function onWebNodeDeleted(): string
     {
-        return 'featherpanel:web:node:delete';
+        return 'aegisone:web:node:delete';
     }
 
     /**
@@ -50,6 +50,6 @@ class WebNodeEvent implements PluginEvent
      */
     public static function onWebNodeKeyReset(): string
     {
-        return 'featherpanel:web:node:key:reset';
+        return 'aegisone:web:node:key:reset';
     }
 }

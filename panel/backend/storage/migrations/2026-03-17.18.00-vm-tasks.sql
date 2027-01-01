@@ -1,5 +1,5 @@
 -- VM background tasks tracking
-CREATE TABLE IF NOT EXISTS `featherpanel_vm_tasks` (
+CREATE TABLE IF NOT EXISTS `aegisone_vm_tasks` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
     `task_id` varchar(64) NOT NULL,
     `instance_id` int(11) DEFAULT NULL,

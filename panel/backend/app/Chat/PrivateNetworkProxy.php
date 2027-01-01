@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,12 +21,12 @@ use App\App;
 use App\Helpers\UUIDUtils;
 
 /**
- * L4 proxies (FeatherProxy): a TCP or UDP listener on a node that forwards to a server's private
+ * L4 proxies (AegisOneProxy): a TCP or UDP listener on a node that forwards to a server's private
  * address, optionally with a PROXY protocol v2 header so the backend sees the real client.
  */
 class PrivateNetworkProxy
 {
-    private static string $table = 'featherpanel_private_network_proxies';
+    private static string $table = 'aegisone_private_network_proxies';
 
     /**
      * @param array<string, mixed> $data
@@ -73,9 +73,9 @@ class PrivateNetworkProxy
             $stmt = Database::getPdoConnection()->query('SELECT p.*, n.name AS node_name, n.uuid AS node_uuid, s.name AS server_name, s.uuid AS server_uuid,
                     pn.name AS network_name, pn.slug AS network_slug
                 FROM ' . self::$table . ' p
-                INNER JOIN featherpanel_nodes n ON n.id = p.node_id
-                INNER JOIN featherpanel_servers s ON s.id = p.server_id
-                INNER JOIN featherpanel_private_networks pn ON pn.id = p.network_id
+                INNER JOIN aegisone_nodes n ON n.id = p.node_id
+                INNER JOIN aegisone_servers s ON s.id = p.server_id
+                INNER JOIN aegisone_private_networks pn ON pn.id = p.network_id
                 ORDER BY p.id ASC');
 
             return array_map([self::class, 'format'], $stmt ? $stmt->fetchAll(\PDO::FETCH_ASSOC) : []);

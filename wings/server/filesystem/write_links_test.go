@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/featherwings/internal/ufs"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/ufs"
 )
 
 // openForWrite returns the size the opened file had, and only truncates it when

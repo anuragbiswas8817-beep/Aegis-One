@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ use App\Plugins\PluginHelper;
 use App\Controllers\Admin\CloudPluginsController;
 
 /**
- * Installs a generated plugin into the addons directory and packages it as .fpa.
+ * Installs a generated plugin into the addons directory and packages it as .aegisone.
  */
 class PluginBuilderInstaller
 {
@@ -186,7 +186,7 @@ class PluginBuilderInstaller
     }
 
     /**
-     * Build a password-protected .fpa archive from a generated spec or an installed plugin.
+     * Build a password-protected .aegisone archive from a generated spec or an installed plugin.
      *
      * @param array<string, mixed>|null $spec
      *
@@ -216,7 +216,7 @@ class PluginBuilderInstaller
                 $source = $installed;
             }
 
-            $archive = $tempRoot . '/' . $identifier . '.fpa';
+            $archive = $tempRoot . '/' . $identifier . '.aegisone';
             $entries = $this->zipDirectory($source, $archive, CloudPluginsController::PASSWORD);
             $contents = file_get_contents($archive);
             if ($contents === false) {
@@ -224,7 +224,7 @@ class PluginBuilderInstaller
             }
 
             return [
-                'filename' => $identifier . '.fpa',
+                'filename' => $identifier . '.aegisone',
                 'contents' => $contents,
                 'entries' => $entries,
             ];
@@ -241,7 +241,7 @@ class PluginBuilderInstaller
         $source = rtrim($source, '/');
         $zip = new \ZipArchive();
         if ($zip->open($archive, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
-            throw new \RuntimeException('Failed to create the .fpa archive.');
+            throw new \RuntimeException('Failed to create the .aegisone archive.');
         }
         if ($password !== '') {
             $zip->setPassword($password);

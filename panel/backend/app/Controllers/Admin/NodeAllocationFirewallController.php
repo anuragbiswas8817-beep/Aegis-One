@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,7 +30,7 @@ use Symfony\Component\HttpFoundation\Response;
 use App\Services\Wings\Exceptions\WingsRequestException;
 
 /**
- * Status and manual reconcile of the firewall rules FeatherWings derives from
+ * Status and manual reconcile of the firewall rules AegisOneWings derives from
  * server allocations.
  */
 class NodeAllocationFirewallController

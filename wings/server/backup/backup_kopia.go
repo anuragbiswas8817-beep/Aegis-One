@@ -17,9 +17,9 @@ import (
 	"emperror.dev/errors"
 	"github.com/apex/log"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem"
 )
 
 const (
@@ -29,7 +29,7 @@ const (
 	KopiaChecksumType = "kopia"
 
 	// kopiaPin keeps snapshots from being expired by kopia's own retention.
-	kopiaPin = "featherpanel"
+	kopiaPin = "aegisone"
 	// kopiaRulesPerCall limits the number of ignore rules set per policy call.
 	kopiaRulesPerCall = 500
 )
@@ -206,7 +206,7 @@ func (b *KopiaBackup) Generate(ctx context.Context, fsys *filesystem.Filesystem,
 	args := []string{"snapshot", "create", root, "--json",
 		"--tags=" + snapshotServerTagPrefix + b.ServerId(),
 		"--tags=" + snapshotBackupTagPrefix + b.Identifier(),
-		"--description=FeatherPanel backup " + b.Identifier(),
+		"--description=AegisOne backup " + b.Identifier(),
 	}
 	if !cfg.Retention.Enabled() {
 		args = append(args, "--pin="+kopiaPin)

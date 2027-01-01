@@ -3,7 +3,7 @@
  */
 
 const sessionTokens = new Map<string, string>();
-let defaultApiKey: string | undefined = process.env.FEATHERPANEL_API_KEY?.trim() || undefined;
+let defaultApiKey: string | undefined = process.env.AEGISONE_API_KEY?.trim() || undefined;
 
 export function setDefaultApiKey(apiKey: string | undefined): void {
     defaultApiKey = apiKey?.trim() || undefined;
@@ -30,7 +30,7 @@ export function getApiKey(sessionId?: string): string {
     }
 
     throw new Error(
-        'Missing FeatherPanel API key. For remote MCP, send Authorization: Bearer <api_key> or x-api-key. For stdio, set FEATHERPANEL_API_KEY.',
+        'Missing AegisOne API key. For remote MCP, send Authorization: Bearer <api_key> or x-api-key. For stdio, set AEGISONE_API_KEY.',
     );
 }
 

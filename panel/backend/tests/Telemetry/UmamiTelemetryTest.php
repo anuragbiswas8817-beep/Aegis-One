@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -37,7 +37,7 @@ final class UmamiTelemetryTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->directory = sys_get_temp_dir() . '/fp-umami-' . bin2hex(random_bytes(8));
+        $this->directory = sys_get_temp_dir() . '/aegisone-umami-' . bin2hex(random_bytes(8));
         mkdir($this->directory);
         $db = new \PDO('sqlite:' . $this->directory . '/state.sqlite');
         $db->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
@@ -58,10 +58,10 @@ final class UmamiTelemetryTest extends TestCase
     public function testEventContainsOnlyRealCountsWithoutAnInstallationIdentity(): void
     {
         $db = new \PDO('sqlite::memory:');
-        $db->exec('CREATE TABLE featherpanel_users (email TEXT)');
-        $db->exec("INSERT INTO featherpanel_users VALUES ('private@example.com'), ('other@example.com')");
-        $db->exec('CREATE TABLE featherpanel_servers (name TEXT)');
-        $db->exec("INSERT INTO featherpanel_servers VALUES ('secret-server')");
+        $db->exec('CREATE TABLE aegisone_users (email TEXT)');
+        $db->exec("INSERT INTO aegisone_users VALUES ('private@example.com'), ('other@example.com')");
+        $db->exec('CREATE TABLE aegisone_servers (name TEXT)');
+        $db->exec("INSERT INTO aegisone_servers VALUES ('secret-server')");
         $collector = new UmamiStatistics($db);
         $telemetry = $this->telemetry([self::receipt(), self::receipt()], true, $collector->collect(...));
         self::assertTrue($telemetry->report());
@@ -105,26 +105,26 @@ final class UmamiTelemetryTest extends TestCase
     {
         $db = new \PDO('sqlite::memory:');
         $db->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
-        $db->exec('CREATE TABLE featherpanel_server_backups (server_id INTEGER, deleted_at TEXT, is_successful INTEGER, created_at TEXT, completed_at TEXT)');
-        $db->exec("INSERT INTO featherpanel_server_backups VALUES
+        $db->exec('CREATE TABLE aegisone_server_backups (server_id INTEGER, deleted_at TEXT, is_successful INTEGER, created_at TEXT, completed_at TEXT)');
+        $db->exec("INSERT INTO aegisone_server_backups VALUES
             (1, NULL, 1, '2026-10-01 00:00:00', '2026-10-01 01:00:00'),
             (1, NULL, 0, '2026-10-02 00:00:00', '2026-10-02 01:00:00'),
             (2, NULL, 0, '2026-09-01 00:00:00', NULL),
             (2, NULL, 0, '2026-10-06 10:00:00', NULL),
             (3, '2026-10-04 00:00:00', 0, '2026-10-03 00:00:00', '2026-10-03 01:00:00')");
-        $db->exec('CREATE TABLE featherpanel_server_schedules (server_id INTEGER, is_active INTEGER, last_run_at TEXT)');
-        $db->exec("INSERT INTO featherpanel_server_schedules VALUES
+        $db->exec('CREATE TABLE aegisone_server_schedules (server_id INTEGER, is_active INTEGER, last_run_at TEXT)');
+        $db->exec("INSERT INTO aegisone_server_schedules VALUES
             (1, 1, '2026-10-05 00:00:00'), (1, 0, '2026-08-01 00:00:00'), (2, 1, NULL)");
-        $db->exec('CREATE TABLE featherpanel_server_activities (event TEXT, timestamp TEXT, metadata TEXT)');
-        $db->exec("INSERT INTO featherpanel_server_activities VALUES
+        $db->exec('CREATE TABLE aegisone_server_activities (event TEXT, timestamp TEXT, metadata TEXT)');
+        $db->exec("INSERT INTO aegisone_server_activities VALUES
             ('file_written', '2026-10-05 00:00:00', 'private-path'),
             ('archive_decompressed', '2026-10-05 00:00:00', 'private-archive'),
             ('file_written', '2026-08-01 00:00:00', 'old-private-path'),
             ('schedule_run_now', '2026-10-05 00:00:00', 'private-name'),
             ('schedule_executed', '2026-10-05 00:01:00', 'private-name'),
             ('unrecognized-private-event', '2026-10-05 00:00:00', 'private-data')");
-        $db->exec('CREATE TABLE featherpanel_vm_tasks (task_type TEXT, status TEXT, created_at TEXT)');
-        $db->exec("INSERT INTO featherpanel_vm_tasks VALUES
+        $db->exec('CREATE TABLE aegisone_vm_tasks (task_type TEXT, status TEXT, created_at TEXT)');
+        $db->exec("INSERT INTO aegisone_vm_tasks VALUES
             ('backup', 'completed', '2026-10-01 00:00:00'),
             ('restore', 'failed', '2026-10-02 00:00:00'),
             ('backup', 'failed', '2026-08-01 00:00:00')");
@@ -148,8 +148,8 @@ final class UmamiTelemetryTest extends TestCase
     {
         $db = new \PDO('sqlite::memory:');
         $db->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
-        $db->exec('CREATE TABLE featherpanel_server_schedules (server_id INTEGER, is_active INTEGER, last_run_at TEXT)');
-        $db->exec('CREATE TABLE featherpanel_users (email TEXT)');
+        $db->exec('CREATE TABLE aegisone_server_schedules (server_id INTEGER, is_active INTEGER, last_run_at TEXT)');
+        $db->exec('CREATE TABLE aegisone_users (email TEXT)');
         $counts = (new UmamiStatistics($db))->collect();
         self::assertSame(0, $counts['users']);
         self::assertSame(0, $counts['schedules']);

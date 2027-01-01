@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -132,7 +132,7 @@ export const adminSettingsApi = {
         return data;
     },
 
-    /** Starts a panel update on the host. With the FeatherCLI updater it returns at once (async: true). */
+    /** Starts a panel update on the host. With the AegisOneCLI updater it returns at once (async: true). */
     triggerDockerUpdate: async (options: DockerUpdateOptions = {}) => {
         const { data } = await axios.post<{
             success: boolean;

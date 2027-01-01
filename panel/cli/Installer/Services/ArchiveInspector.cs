@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 public sealed record ArchiveDetails(IReadOnlyDictionary<string, string> Info, IReadOnlyList<string> Volumes, bool HasConfig);
 
@@ -13,7 +13,7 @@ public static class ArchiveInspector
     private static readonly ConcurrentDictionary<string, (DateTime Mtime, ArchiveDetails Details)> Cache = new();
     private static readonly ConcurrentDictionary<string, VerifyResult> Verified = new();
 
-    public static bool IsPanel(ArchiveFile a) => a.Name.StartsWith("featherpanel_");
+    public static bool IsPanel(ArchiveFile a) => a.Name.StartsWith("aegisone_");
 
     public static VerifyResult? LastVerify(string path) => Verified.TryGetValue(path, out var v) ? v : null;
 

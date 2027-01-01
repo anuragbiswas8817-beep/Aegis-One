@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import axios from 'axios';
 import { Check, MonitorSmartphone, ShieldX, TriangleAlert } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
 import { getApiErrorMessage, type TranslateFn } from '@/lib/api-errors';
@@ -131,7 +131,7 @@ export function QrResultScreen({
 
     return (
         <div className='animate-fade-in-up mx-auto flex min-h-[70svh] w-full max-w-md flex-col justify-center px-1 pb-[max(1rem,env(safe-area-inset-bottom))]'>
-            <div className='fp-surface space-y-5 rounded-lg border p-6 text-center'>
+            <div className='aegisone-surface space-y-5 rounded-lg border p-6 text-center'>
                 <div
                     className={cn(
                         'animate-qr-pop mx-auto flex h-16 w-16 items-center justify-center rounded-full',
@@ -235,7 +235,7 @@ export function QrApprovePrompt({
                     <p className='text-muted-foreground mx-auto max-w-xs text-sm leading-relaxed'>{subtitle}</p>
                 </div>
 
-                <div className='fp-surface space-y-4 rounded-lg border p-4 sm:p-5'>
+                <div className='aegisone-surface space-y-4 rounded-lg border p-4 sm:p-5'>
                     {error ? (
                         <p className='text-destructive animate-fade-in text-center text-sm' role='alert'>
                             {error}

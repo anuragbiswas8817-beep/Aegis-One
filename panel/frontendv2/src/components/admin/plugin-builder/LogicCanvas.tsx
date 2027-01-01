@@ -1,10 +1,10 @@
 'use client';
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -40,8 +40,8 @@ import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { Maximize2, Minimize2 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { cn } from '@/lib/utils';
 import type { BuilderCatalog, GraphNodeCatalogItem, LogicGraph, PluginSpec } from '@/lib/plugin-builder';
 import { uniqueId } from '@/lib/plugin-builder';
@@ -148,7 +148,7 @@ export function LogicCanvas({
         >
             {!hideGraphChrome ? (
                 <>
-                    <div className='fp-surface space-y-3 rounded-lg border p-3'>
+                    <div className='aegisone-surface space-y-3 rounded-lg border p-3'>
                         <div>
                             <p className='text-sm font-semibold'>
                                 {t('admin.dev.plugin_builder.logic.board_help_title')}
@@ -164,7 +164,7 @@ export function LogicCanvas({
                                 variant='outline'
                                 onClick={() =>
                                     addEventGraph(
-                                        'featherpanel:server:created',
+                                        'aegisone:server:created',
                                         t('admin.dev.plugin_builder.logic.quick_server_created'),
                                     )
                                 }
@@ -178,7 +178,7 @@ export function LogicCanvas({
                                 variant='outline'
                                 onClick={() =>
                                     addEventGraph(
-                                        'featherpanel:server:power:action',
+                                        'aegisone:server:power:action',
                                         t('admin.dev.plugin_builder.logic.quick_power'),
                                     )
                                 }
@@ -192,7 +192,7 @@ export function LogicCanvas({
                                 variant='outline'
                                 onClick={() =>
                                     addEventGraph(
-                                        'featherpanel:user:created',
+                                        'aegisone:user:created',
                                         t('admin.dev.plugin_builder.logic.quick_user_created'),
                                     )
                                 }
@@ -362,7 +362,7 @@ function GraphEditor({
                 {
                     ...connection,
                     id: `e_${connection.source}_${connection.sourceHandle}_${connection.target}_${connection.targetHandle}`,
-                    className: srcExec ? 'fp-exec-edge' : 'fp-data-edge',
+                    className: srcExec ? 'aegisone-exec-edge' : 'aegisone-data-edge',
                 },
                 edges,
             );
@@ -377,7 +377,7 @@ function GraphEditor({
         const id = newNodeId(fromFlowNodes(nodes));
         const fields: Record<string, unknown> =
             type === 'panel_event'
-                ? { event: 'featherpanel:server:created' }
+                ? { event: 'aegisone:server:created' }
                 : type === 'emit_event'
                   ? { event: 'plugin.my-event' }
                   : {};
@@ -401,7 +401,7 @@ function GraphEditor({
 
     const onDrop = (event: DragEvent) => {
         event.preventDefault();
-        const type = event.dataTransfer.getData('application/fp-graph-node');
+        const type = event.dataTransfer.getData('application/aegisone-graph-node');
         if (!type) return;
         addNode(type, screenToFlowPosition({ x: event.clientX, y: event.clientY }));
     };
@@ -515,7 +515,7 @@ function GraphEditor({
         >
             <div
                 className={cn(
-                    'fp-surface-inset space-y-3 overflow-auto rounded-lg border p-3',
+                    'aegisone-surface-inset space-y-3 overflow-auto rounded-lg border p-3',
                     fullscreen ? 'max-h-none' : 'max-h-[640px]',
                 )}
             >
@@ -550,7 +550,7 @@ function GraphEditor({
                                 type='button'
                                 draggable
                                 onDragStart={(event) =>
-                                    event.dataTransfer.setData('application/fp-graph-node', item.id)
+                                    event.dataTransfer.setData('application/aegisone-graph-node', item.id)
                                 }
                                 onClick={() =>
                                     addNode(item.id, { x: 120 + nodes.length * 16, y: 80 + nodes.length * 24 })
@@ -590,7 +590,7 @@ function GraphEditor({
                     nodeTypes={nodeTypes}
                     fitView
                     proOptions={{ hideAttribution: true }}
-                    className='fp-logic-flow'
+                    className='aegisone-logic-flow'
                 >
                     <Background gap={20} size={1} />
                     <MiniMap pannable zoomable className='!bg-card !border-border' />
@@ -599,7 +599,7 @@ function GraphEditor({
             </div>
             <div
                 className={cn(
-                    'fp-surface-inset space-y-3 overflow-auto rounded-lg border p-3',
+                    'aegisone-surface-inset space-y-3 overflow-auto rounded-lg border p-3',
                     fullscreen ? 'max-h-none' : '',
                 )}
             >
@@ -730,7 +730,7 @@ function NodeInspector({
                                 {t('admin.dev.plugin_builder.logic.fields.graph_id')}
                             </span>
                             <select
-                                className='fp-field w-full'
+                                className='aegisone-field w-full'
                                 value={String(fields.graph_id ?? '')}
                                 onChange={(event) => onChange({ ...fields, graph_id: event.target.value })}
                                 data-testid='plugin-builder-call-graph-id'
@@ -759,14 +759,14 @@ function NodeInspector({
                                     : t('admin.dev.plugin_builder.logic.fields.event')}
                             </span>
                             <select
-                                className='fp-field w-full'
+                                className='aegisone-field w-full'
                                 value={known.has(eventValue) ? eventValue : eventValue ? '__custom__' : ''}
                                 onChange={(event) => {
                                     const next = event.target.value;
                                     onChange({
                                         ...fields,
                                         event:
-                                            next === '__custom__' ? eventValue || 'featherpanel:server:created' : next,
+                                            next === '__custom__' ? eventValue || 'aegisone:server:created' : next,
                                     });
                                 }}
                                 data-testid={
@@ -800,7 +800,7 @@ function NodeInspector({
                                 <Input
                                     className='mt-1'
                                     value={eventValue}
-                                    placeholder='featherpanel:server:created'
+                                    placeholder='aegisone:server:created'
                                     onChange={(event) => onChange({ ...fields, event: event.target.value })}
                                 />
                             ) : null}
@@ -883,7 +883,7 @@ function LogicNodeView({ data, selected }: NodeProps<FlowNode>) {
                     type='target'
                     position={Position.Left}
                     id={pin.id}
-                    className={cn(pin.kind === 'exec' ? 'fp-exec-handle' : 'fp-data-handle')}
+                    className={cn(pin.kind === 'exec' ? 'aegisone-exec-handle' : 'aegisone-data-handle')}
                     style={{ top: 36 + index * 14 }}
                     title={pin.id}
                 />
@@ -894,7 +894,7 @@ function LogicNodeView({ data, selected }: NodeProps<FlowNode>) {
                     type='source'
                     position={Position.Right}
                     id={pin.id}
-                    className={cn(pin.kind === 'exec' ? 'fp-exec-handle' : 'fp-data-handle')}
+                    className={cn(pin.kind === 'exec' ? 'aegisone-exec-handle' : 'aegisone-data-handle')}
                     style={{ top: 36 + index * 14 }}
                     title={pin.id}
                 />
@@ -911,9 +911,9 @@ function friendlyCatalogEventLabel(item: { id: string; label?: string; name?: st
             .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
             .replace(/^\w/, (char) => char.toUpperCase());
     }
-    if (item.id.startsWith('featherpanel:')) {
+    if (item.id.startsWith('aegisone:')) {
         return item.id
-            .replace(/^featherpanel:/, '')
+            .replace(/^aegisone:/, '')
             .split(':')
             .join(' ')
             .replace(/^\w/, (char) => char.toUpperCase());
@@ -958,7 +958,7 @@ function toFlowEdges(edges: LogicGraph['edges']): FlowEdge[] {
         target: edge.target,
         sourceHandle: edge.sourceHandle,
         targetHandle: edge.targetHandle,
-        className: isExecHandle(edge.sourceHandle) ? 'fp-exec-edge' : 'fp-data-edge',
+        className: isExecHandle(edge.sourceHandle) ? 'aegisone-exec-edge' : 'aegisone-data-edge',
     }));
 }
 

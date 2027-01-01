@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,11 +25,21 @@ use App\Config\ConfigInterface;
  */
 class LogHelper
 {
-    /** MythicalSystems Paste API (mclo.gs-compatible). */
-    public const PASTE_API_BASE = 'https://pastes.mythicalsystems.org';
+    /**
+     * Paste API base (mclo.gs-compatible), from $AEGISONE_PASTE_URL.
+     * Empty = public paste uploads disabled (log upload stays local).
+     */
+    public static function pasteApiBase(): string
+    {
+        return rtrim(trim((string) (getenv('AEGISONE_PASTE_URL') ?: '')), '/');
+    }
 
-    /** Web viewer host (paste.*, not pastes.*). */
-    public const PASTE_VIEWER_BASE = 'https://paste.mythicalsystems.org';
+    /** Web viewer base, from $AEGISONE_PASTE_VIEWER_URL (falls back to the API base). */
+    public static function pasteViewerBase(): string
+    {
+        $viewer = rtrim(trim((string) (getenv('AEGISONE_PASTE_VIEWER_URL') ?: '')), '/');
+        return $viewer !== '' ? $viewer : self::pasteApiBase();
+    }
 
     private const MAX_PASTE_BYTES = 10485760; // 10 MiB
     private const MAX_PASTE_LINES = 25000;
@@ -47,7 +57,7 @@ class LogHelper
 
         switch ($type) {
             case 'web':
-                return $logDir . 'featherpanel-web.fplog';
+                return $logDir . 'aegisone-web.fplog';
             case 'app':
                 return $logDir . 'App.fplog';
             case 'mail':
@@ -69,7 +79,7 @@ class LogHelper
 
                 return $logDir . 'runner.fplog';
             default:
-                return $logDir . 'featherpanel-web.fplog';
+                return $logDir . 'aegisone-web.fplog';
         }
     }
 
@@ -137,14 +147,14 @@ class LogHelper
     /**
      * Upload log content to MythicalSystems Paste API.
      * Prefers linked Mythic Cloud (team paste quota) when available, otherwise
-     * posts anonymously to pastes.mythicalsystems.org (mclo.gs-compatible).
+     * posts anonymously to the configured paste API ($AEGISONE_PASTE_URL, mclo.gs-compatible).
      *
      * @param string $content Log content to upload
      * @param string $source Source name (domain / software)
      *
      * @return array Upload result with 'success', 'url', 'raw', 'id' or 'error'
      */
-    public static function uploadPaste(string $content, string $source = 'featherpanel'): array
+    public static function uploadPaste(string $content, string $source = 'aegisone'): array
     {
         $content = self::truncateForPaste($content);
 
@@ -220,11 +230,11 @@ class LogHelper
     {
         try {
             $config = App::getInstance(true)->getConfig();
-            if (($config->getSetting(ConfigInterface::FEATHERCLOUD_PASTES_ENABLED, 'true') ?? 'true') !== 'true') {
+            if (($config->getSetting(ConfigInterface::AEGISONECLOUD_PASTES_ENABLED, 'true') ?? 'true') !== 'true') {
                 return null;
             }
 
-            $client = new \App\Services\FeatherCloud\FeatherCloudClient();
+            $client = new \App\Services\AegisOneCloud\AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return null;
             }
@@ -243,12 +253,20 @@ class LogHelper
     }
 
     /**
-     * Anonymous / API-key paste upload via pastes.mythicalsystems.org.
+     * Anonymous / API-key paste upload via the configured paste API.
      *
      * @return array{success: bool, id?: string, url?: string, raw?: string, token?: string, error?: string}
      */
     private static function uploadToPublicPasteApi(string $content, string $source): array
     {
+        $apiBase = self::pasteApiBase();
+        if ($apiBase === '') {
+            return [
+                'success' => false,
+                'error' => 'Log upload is disabled (set AEGISONE_PASTE_URL to enable it)',
+            ];
+        }
+
         try {
             $payload = json_encode([
                 'content' => $content,
@@ -262,7 +280,7 @@ class LogHelper
                 ];
             }
 
-            $ch = curl_init(self::PASTE_API_BASE . '/log');
+            $ch = curl_init($apiBase . '/log');
             if ($ch === false) {
                 return [
                     'success' => false,
@@ -308,7 +326,7 @@ class LogHelper
                 ];
             }
 
-            return self::normalizePasteResponse($data, self::PASTE_API_BASE);
+            return self::normalizePasteResponse($data, $apiBase);
         } catch (\Throwable $e) {
             return [
                 'success' => false,
@@ -336,7 +354,7 @@ class LogHelper
         $result = [
             'success' => true,
             'id' => $id,
-            'url' => (string) ($data['url'] ?? (self::PASTE_VIEWER_BASE . '/p/' . $id)),
+            'url' => (string) ($data['url'] ?? (self::pasteViewerBase() . '/p/' . $id)),
             'raw' => (string) ($data['raw'] ?? ($apiBase . '/raw/' . $id)),
         ];
 

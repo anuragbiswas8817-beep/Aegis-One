@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuthLoginSuccess(): string
     {
-        return 'featherpanel:auth:login:success';
+        return 'aegisone:auth:login:success';
     }
 
     /**
@@ -35,7 +35,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuthLoginFailed(): string
     {
-        return 'featherpanel:auth:login:failed';
+        return 'aegisone:auth:login:failed';
     }
 
     /**
@@ -43,7 +43,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuthLogout(): string
     {
-        return 'featherpanel:auth:logout';
+        return 'aegisone:auth:logout';
     }
 
     /**
@@ -51,7 +51,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuthRegisterSuccess(): string
     {
-        return 'featherpanel:auth:register:success';
+        return 'aegisone:auth:register:success';
     }
 
     /**
@@ -59,7 +59,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuthForgotPassword(): string
     {
-        return 'featherpanel:auth:forgot:password';
+        return 'aegisone:auth:forgot:password';
     }
 
     /**
@@ -67,7 +67,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuthResetPasswordSuccess(): string
     {
-        return 'featherpanel:auth:reset:password:success';
+        return 'aegisone:auth:reset:password:success';
     }
 
     /**
@@ -75,7 +75,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuth2FASetup(): string
     {
-        return 'featherpanel:auth:2fa:setup';
+        return 'aegisone:auth:2fa:setup';
     }
 
     /**
@@ -83,7 +83,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuth2FAEnabled(): string
     {
-        return 'featherpanel:auth:2fa:enabled';
+        return 'aegisone:auth:2fa:enabled';
     }
 
     /**
@@ -91,7 +91,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuth2FAVerified(): string
     {
-        return 'featherpanel:auth:2fa:verified';
+        return 'aegisone:auth:2fa:verified';
     }
 
     /**
@@ -99,7 +99,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuth2FAFailed(): string
     {
-        return 'featherpanel:auth:2fa:failed';
+        return 'aegisone:auth:2fa:failed';
     }
 
     /**
@@ -107,7 +107,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuthPasswordChanged(): string
     {
-        return 'featherpanel:auth:password:changed';
+        return 'aegisone:auth:password:changed';
     }
 
     /**
@@ -115,7 +115,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuthEmailChanged(): string
     {
-        return 'featherpanel:auth:email:changed';
+        return 'aegisone:auth:email:changed';
     }
 
     /**
@@ -123,7 +123,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuthAccountLocked(): string
     {
-        return 'featherpanel:auth:account:locked';
+        return 'aegisone:auth:account:locked';
     }
 
     /**
@@ -131,7 +131,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuthAccountUnlocked(): string
     {
-        return 'featherpanel:auth:account:unlocked';
+        return 'aegisone:auth:account:unlocked';
     }
 
     /**
@@ -139,7 +139,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuthRegistrationFailed(): string
     {
-        return 'featherpanel:auth:registration:failed';
+        return 'aegisone:auth:registration:failed';
     }
 
     /**
@@ -147,7 +147,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuthPasswordResetFailed(): string
     {
-        return 'featherpanel:auth:password:reset:failed';
+        return 'aegisone:auth:password:reset:failed';
     }
 
     /**
@@ -155,7 +155,7 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuthForgotPasswordFailed(): string
     {
-        return 'featherpanel:auth:forgot:password:failed';
+        return 'aegisone:auth:forgot:password:failed';
     }
 
     /**
@@ -163,6 +163,6 @@ class AuthEvent implements PluginEvent
      */
     public static function onAuthEmailLoginCodeRequested(): string
     {
-        return 'featherpanel:auth:email:login:code:requested';
+        return 'aegisone:auth:email:login:code:requested';
     }
 }

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,7 +31,7 @@ class NodeBackupDestination
     /** @var list<string> */
     public const TYPES = [self::TYPE_SFTP, self::TYPE_S3];
 
-    private static string $table = 'featherpanel_node_backup_destinations';
+    private static string $table = 'aegisone_node_backup_destinations';
 
     /**
      * @param array<string, mixed> $data

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -64,32 +64,32 @@ class PrometheusTextTest extends TestCase
     public function testHelpEscapesBackslashAndNewlineInRender(): void
     {
         $out = new PrometheusText();
-        $out->gauge('fp_help', "line1\nline2\\tail", 1);
+        $out->gauge('aegisone_help', "line1\nline2\\tail", 1);
         $text = $out->render();
 
-        $this->assertStringContainsString("# HELP fp_help line1\\nline2\\\\tail\n", $text);
-        $this->assertStringContainsString("# TYPE fp_help gauge\nfp_help 1\n", $text);
+        $this->assertStringContainsString("# HELP aegisone_help line1\\nline2\\\\tail\n", $text);
+        $this->assertStringContainsString("# TYPE aegisone_help gauge\naegisone_help 1\n", $text);
     }
 
     public function testAddWithSuffixPreservesFamilyType(): void
     {
         $out = new PrometheusText();
-        $out->add('fp_custom', 'untyped', 'Custom.', 9, ['k' => 'v'], '_extra');
+        $out->add('aegisone_custom', 'untyped', 'Custom.', 9, ['k' => 'v'], '_extra');
         $text = $out->render();
 
-        $this->assertStringContainsString('# TYPE fp_custom untyped', $text);
-        $this->assertStringContainsString('fp_custom_extra{k="v"} 9', $text);
+        $this->assertStringContainsString('# TYPE aegisone_custom untyped', $text);
+        $this->assertStringContainsString('aegisone_custom_extra{k="v"} 9', $text);
     }
 
     public function testHistogramMissingBucketCountsDefaultToZero(): void
     {
         $out = new PrometheusText();
-        $out->histogram('fp_h', 'H.', [0.5], [], 0.0);
+        $out->histogram('aegisone_h', 'H.', [0.5], [], 0.0);
         $text = $out->render();
 
-        $this->assertStringContainsString('fp_h_bucket{le="0.5"} 0', $text);
-        $this->assertStringContainsString('fp_h_bucket{le="+Inf"} 0', $text);
-        $this->assertStringContainsString('fp_h_sum 0', $text);
-        $this->assertStringContainsString('fp_h_count 0', $text);
+        $this->assertStringContainsString('aegisone_h_bucket{le="0.5"} 0', $text);
+        $this->assertStringContainsString('aegisone_h_bucket{le="+Inf"} 0', $text);
+        $this->assertStringContainsString('aegisone_h_sum 0', $text);
+        $this->assertStringContainsString('aegisone_h_count 0', $text);
     }
 }

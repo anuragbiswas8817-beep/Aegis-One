@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,9 +30,9 @@ class Mount
 
     /** @var string[] Disallowed host source paths */
     public static array $invalidSourcePaths = [
-        '/etc/featherpanel',
+        '/etc/aegisone',
         '/etc/pelican',
-        '/var/lib/featherpanel/volumes',
+        '/var/lib/aegisone/volumes',
         '/var/lib/pelican/volumes',
         '/var/lib/pterodactyl/volumes',
         '/etc/pterodactyl',
@@ -44,9 +44,9 @@ class Mount
         '/home/container',
     ];
 
-    private static string $table = 'featherpanel_mounts';
+    private static string $table = 'aegisone_mounts';
 
-    private static string $pivot = 'featherpanel_mountables';
+    private static string $pivot = 'aegisone_mountables';
 
     /**
      * Canonical bind-mount path: backslashes to '/', collapsed slashes, resolved . and ..

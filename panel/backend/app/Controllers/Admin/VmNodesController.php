@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,11 +27,11 @@ use App\Chat\VmTemplate;
 use App\Helpers\ApiResponse;
 use OpenApi\Attributes as OA;
 use App\Services\Vm\IsoLibrary;
-use App\Helpers\FeatherTailClient;
+use App\Helpers\AegisOneTailClient;
 use App\Services\Vm\VmInstanceUtil;
 use App\CloudFlare\CloudFlareRealIP;
 use App\Services\NodeVisibilityService;
-use App\Helpers\FeatherTailCapabilities;
+use App\Helpers\AegisOneTailCapabilities;
 use App\Plugins\Events\Events\VdsNodeEvent;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -60,9 +60,9 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'storage_iso_user', type: 'string', description: 'Proxmox storage for user-uploaded ISOs'),
         new OA\Property(property: 'storage_iso_allowed', type: 'string', description: 'Comma-separated ISO storages users may mount from (empty = all)'),
         new OA\Property(property: 'rescue_iso', type: 'string', description: 'Proxmox volid of the rescue ISO for this node'),
-        new OA\Property(property: 'feathertail_enabled', type: 'integer', description: 'Whether FeatherTail agent integration is enabled (0/1)'),
-        new OA\Property(property: 'feathertail_url', type: 'string', description: 'FeatherTail agent base URL (e.g. http://node:8686)'),
-        new OA\Property(property: 'feathertail_tls_no_verify', type: 'integer', description: 'Skip TLS verification when calling FeatherTail (0/1)'),
+        new OA\Property(property: 'aegisonetail_enabled', type: 'integer', description: 'Whether AegisOneTail agent integration is enabled (0/1)'),
+        new OA\Property(property: 'aegisonetail_url', type: 'string', description: 'AegisOneTail agent base URL (e.g. http://node:8686)'),
+        new OA\Property(property: 'aegisonetail_tls_no_verify', type: 'integer', description: 'Skip TLS verification when calling AegisOneTail (0/1)'),
         new OA\Property(property: 'created_at', type: 'string', format: 'date-time', description: 'Creation timestamp'),
         new OA\Property(property: 'updated_at', type: 'string', format: 'date-time', description: 'Last update timestamp'),
     ]
@@ -105,9 +105,9 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'storage_iso_user', type: 'string', nullable: true, description: 'Proxmox storage for user-uploaded ISOs'),
         new OA\Property(property: 'storage_iso_allowed', type: 'string', nullable: true, description: 'Comma-separated ISO storages users may mount from'),
         new OA\Property(property: 'rescue_iso', type: 'string', nullable: true, description: 'Proxmox volid of the rescue ISO'),
-        new OA\Property(property: 'feathertail_enabled', type: 'integer', nullable: true, description: 'Enable FeatherTail agent integration'),
-        new OA\Property(property: 'feathertail_url', type: 'string', nullable: true, description: 'FeatherTail agent base URL'),
-        new OA\Property(property: 'feathertail_tls_no_verify', type: 'integer', nullable: true, description: 'Skip TLS verification for FeatherTail'),
+        new OA\Property(property: 'aegisonetail_enabled', type: 'integer', nullable: true, description: 'Enable AegisOneTail agent integration'),
+        new OA\Property(property: 'aegisonetail_url', type: 'string', nullable: true, description: 'AegisOneTail agent base URL'),
+        new OA\Property(property: 'aegisonetail_tls_no_verify', type: 'integer', nullable: true, description: 'Skip TLS verification for AegisOneTail'),
         new OA\Property(property: 'id', type: 'integer', nullable: true, description: 'Optional VM node ID (useful for migrations)'),
     ]
 )]
@@ -134,9 +134,9 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'storage_iso_user', type: 'string', nullable: true, description: 'Proxmox storage for user-uploaded ISOs'),
         new OA\Property(property: 'storage_iso_allowed', type: 'string', nullable: true, description: 'Comma-separated ISO storages users may mount from'),
         new OA\Property(property: 'rescue_iso', type: 'string', nullable: true, description: 'Proxmox volid of the rescue ISO'),
-        new OA\Property(property: 'feathertail_enabled', type: 'integer', nullable: true, description: 'Enable FeatherTail agent integration'),
-        new OA\Property(property: 'feathertail_url', type: 'string', nullable: true, description: 'FeatherTail agent base URL'),
-        new OA\Property(property: 'feathertail_tls_no_verify', type: 'integer', nullable: true, description: 'Skip TLS verification for FeatherTail'),
+        new OA\Property(property: 'aegisonetail_enabled', type: 'integer', nullable: true, description: 'Enable AegisOneTail agent integration'),
+        new OA\Property(property: 'aegisonetail_url', type: 'string', nullable: true, description: 'AegisOneTail agent base URL'),
+        new OA\Property(property: 'aegisonetail_tls_no_verify', type: 'integer', nullable: true, description: 'Skip TLS verification for AegisOneTail'),
     ]
 )]
 class VmNodesController
@@ -1086,7 +1086,7 @@ class VmNodesController
                     new OA\Property(property: 'gateway', type: 'string', nullable: true, description: 'Gateway IP'),
                     new OA\Property(property: 'is_primary', type: 'string', enum: ['true', 'false'], description: 'Mark as primary IP'),
                     new OA\Property(property: 'address_scope', type: 'string', enum: ['public', 'private'], description: 'Public or private address'),
-                    new OA\Property(property: 'assignment_mode', type: 'string', enum: ['static', 'dhcp'], description: 'Static cloud-init or FeatherTail DHCP'),
+                    new OA\Property(property: 'assignment_mode', type: 'string', enum: ['static', 'dhcp'], description: 'Static cloud-init or AegisOneTail DHCP'),
                     new OA\Property(property: 'pve_node', type: 'string', nullable: true, description: 'Proxmox cluster node this IP may be used on (null = any)'),
                     new OA\Property(property: 'notes', type: 'string', nullable: true, description: 'Notes'),
                 ]
@@ -1177,7 +1177,7 @@ class VmNodesController
                     new OA\Property(property: 'gateway', type: 'string', nullable: true, description: 'Gateway IP'),
                     new OA\Property(property: 'is_primary', type: 'string', enum: ['true', 'false'], description: 'Mark as primary IP'),
                     new OA\Property(property: 'address_scope', type: 'string', enum: ['public', 'private'], description: 'Public or private address'),
-                    new OA\Property(property: 'assignment_mode', type: 'string', enum: ['static', 'dhcp'], description: 'Static cloud-init or FeatherTail DHCP'),
+                    new OA\Property(property: 'assignment_mode', type: 'string', enum: ['static', 'dhcp'], description: 'Static cloud-init or AegisOneTail DHCP'),
                     new OA\Property(property: 'pve_node', type: 'string', nullable: true, description: 'Proxmox cluster node this IP may be used on (null = any)'),
                     new OA\Property(property: 'notes', type: 'string', nullable: true, description: 'Notes'),
                 ]
@@ -1697,8 +1697,8 @@ class VmNodesController
 
     #[OA\Get(
         path: '/api/admin/vm-nodes/{id}/setup-command',
-        summary: 'Get FeatherTail setup commands',
-        description: 'Returns APT install and config commands for FeatherTail on this Proxmox node (includes panel-issued token).',
+        summary: 'Get AegisOneTail setup commands',
+        description: 'Returns APT install and config commands for AegisOneTail on this Proxmox node (includes panel-issued token).',
         tags: ['Admin - VM Nodes'],
         parameters: [
             new OA\Parameter(name: 'id', in: 'path', description: 'VM Node ID', required: true, schema: new OA\Schema(type: 'integer')),
@@ -1715,24 +1715,24 @@ class VmNodesController
             return ApiResponse::error('VM node not found', 'VM_NODE_NOT_FOUND', 404);
         }
 
-        $token = trim((string) ($vmNode['feathertail_token'] ?? ''));
+        $token = trim((string) ($vmNode['aegisonetail_token'] ?? ''));
         if ($token === '') {
-            $token = VmNode::generateFeatherTailToken();
-            VmNode::updateVmNodeById($id, ['feathertail_token' => $token]);
+            $token = VmNode::generateAegisOneTailToken();
+            VmNode::updateVmNodeById($id, ['aegisonetail_token' => $token]);
             $vmNode = VmNode::getVmNodeById($id) ?? $vmNode;
-            $token = trim((string) ($vmNode['feathertail_token'] ?? $token));
+            $token = trim((string) ($vmNode['aegisonetail_token'] ?? $token));
         }
 
-        $url = trim((string) ($vmNode['feathertail_url'] ?? ''));
+        $url = trim((string) ($vmNode['aegisonetail_url'] ?? ''));
         if ($url === '') {
-            $url = VmNode::defaultFeatherTailUrl((string) ($vmNode['fqdn'] ?? ''));
-            VmNode::updateVmNodeById($id, ['feathertail_url' => $url]);
-            $vmNode['feathertail_url'] = $url;
+            $url = VmNode::defaultAegisOneTailUrl((string) ($vmNode['fqdn'] ?? ''));
+            VmNode::updateVmNodeById($id, ['aegisonetail_url' => $url]);
+            $vmNode['aegisonetail_url'] = $url;
         }
 
         $bind = '0.0.0.0:8686';
-        $commands = FeatherTailCapabilities::buildSetupCommands($token, $url, $bind);
-        $defaults = FeatherTailCapabilities::defaults();
+        $commands = AegisOneTailCapabilities::buildSetupCommands($token, $url, $bind);
+        $defaults = AegisOneTailCapabilities::defaults();
 
         return ApiResponse::success([
             'install_command' => $commands['install_command'],
@@ -1741,10 +1741,10 @@ class VmNodesController
             'setup_command_display' => $commands['setup_command_display'],
             'config_path_hint' => $commands['config_path_hint'],
             'notes' => $commands['notes'],
-            'feathertail_url' => $url,
-            'feathertail_enabled' => (int) ($vmNode['feathertail_enabled'] ?? 0),
-            'feathertail_tls_no_verify' => (int) ($vmNode['feathertail_tls_no_verify'] ?? 0),
-            'daemon_type' => 'feathertail',
+            'aegisonetail_url' => $url,
+            'aegisonetail_enabled' => (int) ($vmNode['aegisonetail_enabled'] ?? 0),
+            'aegisonetail_tls_no_verify' => (int) ($vmNode['aegisonetail_tls_no_verify'] ?? 0),
+            'daemon_type' => 'aegisonetail',
             'daemon_display_name' => $defaults['display_name'],
             'systemd_unit' => $defaults['systemd_unit'],
             'default_port' => $defaults['default_port'],
@@ -1752,9 +1752,9 @@ class VmNodesController
     }
 
     #[OA\Post(
-        path: '/api/admin/vm-nodes/{id}/feathertail/reset-token',
-        summary: 'Reset FeatherTail agent token',
-        description: 'Regenerates the FeatherTail Bearer token. Re-run the setup command on the Proxmox node afterward.',
+        path: '/api/admin/vm-nodes/{id}/aegisonetail/reset-token',
+        summary: 'Reset AegisOneTail agent token',
+        description: 'Regenerates the AegisOneTail Bearer token. Re-run the setup command on the Proxmox node afterward.',
         tags: ['Admin - VM Nodes'],
         parameters: [
             new OA\Parameter(name: 'id', in: 'path', description: 'VM Node ID', required: true, schema: new OA\Schema(type: 'integer')),
@@ -1764,7 +1764,7 @@ class VmNodesController
             new OA\Response(response: 404, description: 'VM node not found'),
         ]
     )]
-    public function resetFeatherTailToken(Request $request, int $id): Response
+    public function resetAegisOneTailToken(Request $request, int $id): Response
     {
         $admin = $request->attributes->get('user');
         $vmNode = VmNode::getVmNodeById($id);
@@ -1772,31 +1772,31 @@ class VmNodesController
             return ApiResponse::error('VM node not found', 'VM_NODE_NOT_FOUND', 404);
         }
 
-        $token = VmNode::generateFeatherTailToken();
-        $ok = VmNode::updateVmNodeById($id, ['feathertail_token' => $token]);
+        $token = VmNode::generateAegisOneTailToken();
+        $ok = VmNode::updateVmNodeById($id, ['aegisonetail_token' => $token]);
         if (!$ok) {
-            return ApiResponse::error('Failed to reset FeatherTail token', 'FEATHERTAIL_TOKEN_RESET_FAILED', 400);
+            return ApiResponse::error('Failed to reset AegisOneTail token', 'AEGISONETAIL_TOKEN_RESET_FAILED', 400);
         }
 
         $vmNode = VmNode::getVmNodeById($id);
 
         Activity::createActivity([
             'user_uuid' => $admin['uuid'] ?? null,
-            'name' => 'reset_feathertail_token',
-            'context' => 'Reset FeatherTail token for VM node: ' . ($vmNode['name'] ?? $id),
+            'name' => 'reset_aegisonetail_token',
+            'context' => 'Reset AegisOneTail token for VM node: ' . ($vmNode['name'] ?? $id),
             'ip_address' => CloudFlareRealIP::getRealIP(),
         ]);
 
         return ApiResponse::success([
             'vm_node' => VmNode::sanitizeForAdminResponse($vmNode ?? []),
-            'feathertail_token' => $token,
-        ], 'FeatherTail token reset successfully', 200);
+            'aegisonetail_token' => $token,
+        ], 'AegisOneTail token reset successfully', 200);
     }
 
     #[OA\Post(
-        path: '/api/admin/vm-nodes/{id}/feathertail/test',
-        summary: 'Test FeatherTail agent connection',
-        description: 'Calls FeatherTail GET /api/v1/system/health using the stored URL and token.',
+        path: '/api/admin/vm-nodes/{id}/aegisonetail/test',
+        summary: 'Test AegisOneTail agent connection',
+        description: 'Calls AegisOneTail GET /api/v1/system/health using the stored URL and token.',
         tags: ['Admin - VM Nodes'],
         parameters: [
             new OA\Parameter(name: 'id', in: 'path', description: 'VM Node ID', required: true, schema: new OA\Schema(type: 'integer')),
@@ -1806,14 +1806,14 @@ class VmNodesController
             new OA\Response(response: 404, description: 'VM node not found'),
         ]
     )]
-    public function testFeatherTail(Request $request, int $id): Response
+    public function testAegisOneTail(Request $request, int $id): Response
     {
         $vmNode = VmNode::getVmNodeById($id);
         if (!$vmNode) {
             return ApiResponse::error('VM node not found', 'VM_NODE_NOT_FOUND', 404);
         }
 
-        $result = FeatherTailClient::health($vmNode);
+        $result = AegisOneTailClient::health($vmNode);
         $healthy = ($result['status'] ?? '') === 'healthy';
 
         return ApiResponse::success([
@@ -1823,12 +1823,12 @@ class VmNodesController
             'error' => $result['error'],
             'url' => $result['url'],
             'body' => $result['body'],
-        ], $healthy ? 'FeatherTail is reachable' : 'FeatherTail probe failed', $healthy ? 200 : 200);
+        ], $healthy ? 'AegisOneTail is reachable' : 'AegisOneTail probe failed', $healthy ? 200 : 200);
     }
 
     #[OA\Get(
-        path: '/api/admin/vm-nodes/{id}/feathertail/leases',
-        summary: 'List FeatherTail DHCP leases',
+        path: '/api/admin/vm-nodes/{id}/aegisonetail/leases',
+        summary: 'List AegisOneTail DHCP leases',
         tags: ['Admin - VM Nodes'],
         parameters: [
             new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
@@ -1838,18 +1838,18 @@ class VmNodesController
             new OA\Response(response: 404, description: 'VM node not found'),
         ]
     )]
-    public function listFeatherTailLeases(Request $request, int $id): Response
+    public function listAegisOneTailLeases(Request $request, int $id): Response
     {
         $vmNode = VmNode::getVmNodeById($id);
         if (!$vmNode) {
             return ApiResponse::error('VM node not found', 'VM_NODE_NOT_FOUND', 404);
         }
 
-        $result = FeatherTailClient::listLeases($vmNode);
+        $result = AegisOneTailClient::listLeases($vmNode);
         if (($result['status'] ?? '') !== 'healthy') {
             return ApiResponse::error(
-                $result['error'] ?? 'Failed to list FeatherTail leases',
-                'FEATHERTAIL_LEASES_FAILED',
+                $result['error'] ?? 'Failed to list AegisOneTail leases',
+                'AEGISONETAIL_LEASES_FAILED',
                 502,
                 ['http_status' => $result['http_status'], 'body' => $result['body']]
             );
@@ -1857,12 +1857,12 @@ class VmNodesController
 
         $leases = is_array($result['body']['leases'] ?? null) ? $result['body']['leases'] : [];
 
-        return ApiResponse::success(['leases' => $leases], 'FeatherTail leases fetched', 200);
+        return ApiResponse::success(['leases' => $leases], 'AegisOneTail leases fetched', 200);
     }
 
     #[OA\Post(
-        path: '/api/admin/vm-nodes/{id}/feathertail/leases',
-        summary: 'Assign a FeatherTail DHCP lease',
+        path: '/api/admin/vm-nodes/{id}/aegisonetail/leases',
+        summary: 'Assign a AegisOneTail DHCP lease',
         tags: ['Admin - VM Nodes'],
         parameters: [
             new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
@@ -1888,7 +1888,7 @@ class VmNodesController
             new OA\Response(response: 404, description: 'VM node not found'),
         ]
     )]
-    public function assignFeatherTailLease(Request $request, int $id): Response
+    public function assignAegisOneTailLease(Request $request, int $id): Response
     {
         $admin = $request->attributes->get('user');
         $vmNode = VmNode::getVmNodeById($id);
@@ -1922,11 +1922,11 @@ class VmNodesController
             $payload['lease_time_secs'] = (int) $data['lease_time_secs'];
         }
 
-        $result = FeatherTailClient::assignLease($vmNode, $payload);
+        $result = AegisOneTailClient::assignLease($vmNode, $payload);
         if (($result['status'] ?? '') !== 'healthy') {
             return ApiResponse::error(
-                $result['error'] ?? 'Failed to assign FeatherTail lease',
-                'FEATHERTAIL_LEASE_ASSIGN_FAILED',
+                $result['error'] ?? 'Failed to assign AegisOneTail lease',
+                'AEGISONETAIL_LEASE_ASSIGN_FAILED',
                 502,
                 ['http_status' => $result['http_status'], 'body' => $result['body']]
             );
@@ -1934,8 +1934,8 @@ class VmNodesController
 
         Activity::createActivity([
             'user_uuid' => $admin['uuid'] ?? null,
-            'name' => 'assign_feathertail_lease',
-            'context' => 'Assigned FeatherTail lease ' . $ip . ' to VMID ' . $vmid . ' on node ' . ($vmNode['name'] ?? $id),
+            'name' => 'assign_aegisonetail_lease',
+            'context' => 'Assigned AegisOneTail lease ' . $ip . ' to VMID ' . $vmid . ' on node ' . ($vmNode['name'] ?? $id),
             'ip_address' => CloudFlareRealIP::getRealIP(),
         ]);
 
@@ -1943,8 +1943,8 @@ class VmNodesController
     }
 
     #[OA\Delete(
-        path: '/api/admin/vm-nodes/{id}/feathertail/leases/vm/{vmid}',
-        summary: 'Delete FeatherTail DHCP lease by VMID',
+        path: '/api/admin/vm-nodes/{id}/aegisonetail/leases/vm/{vmid}',
+        summary: 'Delete AegisOneTail DHCP lease by VMID',
         tags: ['Admin - VM Nodes'],
         parameters: [
             new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
@@ -1955,7 +1955,7 @@ class VmNodesController
             new OA\Response(response: 404, description: 'VM node not found'),
         ]
     )]
-    public function deleteFeatherTailLease(Request $request, int $id, int $vmid): Response
+    public function deleteAegisOneTailLease(Request $request, int $id, int $vmid): Response
     {
         $admin = $request->attributes->get('user');
         $vmNode = VmNode::getVmNodeById($id);
@@ -1966,11 +1966,11 @@ class VmNodesController
             return ApiResponse::error('Invalid VMID', 'INVALID_VMID', 400);
         }
 
-        $result = FeatherTailClient::deleteLeaseByVmid($vmNode, $vmid);
+        $result = AegisOneTailClient::deleteLeaseByVmid($vmNode, $vmid);
         if (($result['status'] ?? '') !== 'healthy') {
             return ApiResponse::error(
-                $result['error'] ?? 'Failed to delete FeatherTail lease',
-                'FEATHERTAIL_LEASE_DELETE_FAILED',
+                $result['error'] ?? 'Failed to delete AegisOneTail lease',
+                'AEGISONETAIL_LEASE_DELETE_FAILED',
                 502,
                 ['http_status' => $result['http_status'], 'body' => $result['body']]
             );
@@ -1978,8 +1978,8 @@ class VmNodesController
 
         Activity::createActivity([
             'user_uuid' => $admin['uuid'] ?? null,
-            'name' => 'delete_feathertail_lease',
-            'context' => 'Deleted FeatherTail lease for VMID ' . $vmid . ' on node ' . ($vmNode['name'] ?? $id),
+            'name' => 'delete_aegisonetail_lease',
+            'context' => 'Deleted AegisOneTail lease for VMID ' . $vmid . ' on node ' . ($vmNode['name'] ?? $id),
             'ip_address' => CloudFlareRealIP::getRealIP(),
         ]);
 

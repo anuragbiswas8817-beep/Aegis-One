@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,19 +16,19 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { AdminListToolbar } from '@/components/admin/AdminListToolbar';
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { PageCard } from '@/components/featherui/PageCard';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Select } from '@/components/ui/select-native';
 import {
     Dialog,
@@ -39,7 +39,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
-import { Input } from '@/components/featherui/Input';
+import { Input } from '@/components/aegisoneui/Input';
 import { toast } from 'sonner';
 import {
     Sparkles,
@@ -69,7 +69,7 @@ import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { usePersistedListFilters } from '@/hooks/usePersistedListFilters';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import type { SpellVersionStatus } from '@/components/admin/spell-versions/types';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 interface Spell {
     id: number;
@@ -100,7 +100,7 @@ interface Realm {
     name: string;
 }
 
-const SPELLS_LIST_FILTERS_KEY = 'featherpanel_admin_spells_filters_v1';
+const SPELLS_LIST_FILTERS_KEY = 'aegisone_admin_spells_filters_v1';
 const SPELLS_LIST_FILTERS_DEFAULTS = {
     searchQuery: '',
     realmId: '',
@@ -541,7 +541,7 @@ export default function SpellsPage() {
                             </Button>
                         )}
                         {!isReorderMode && (
-                            <Button variant='outline' onClick={() => router.push('/admin/feathercloud/spells')}>
+                            <Button variant='outline' onClick={() => router.push('/admin/aegisonecloud/spells')}>
                                 <CloudDownload className='mr-2 h-4 w-4' />
                                 {t('admin.spells.browse_marketplace')}
                             </Button>
@@ -609,7 +609,7 @@ export default function SpellsPage() {
             ) : isReorderMode ? (
                 <div className='space-y-6'>
                     {hasOrderChanges && (
-                        <div className='text-foreground fp-surface-inset flex items-center gap-2 rounded-lg border p-4 text-sm [&_svg]:text-amber-500'>
+                        <div className='text-foreground aegisone-surface-inset flex items-center gap-2 rounded-lg border p-4 text-sm [&_svg]:text-amber-500'>
                             <AlertCircle className='h-4 w-4' />
                             {t('admin.spells.order.unsaved_changes')}
                         </div>

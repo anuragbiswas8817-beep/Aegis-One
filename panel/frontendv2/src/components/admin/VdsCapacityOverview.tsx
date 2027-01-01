@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
 import { Gauge, Loader2, RefreshCw, Star } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { cn } from '@/lib/utils';
 
 export interface CapacityNode {
@@ -92,7 +92,7 @@ export function VdsCapacityOverview() {
     if (!data || data.nodes.length === 0) return null;
 
     return (
-        <div className='fp-surface space-y-4 rounded-lg border p-4'>
+        <div className='aegisone-surface space-y-4 rounded-lg border p-4'>
             <div className='flex items-start justify-between gap-2'>
                 <div>
                     <p className='flex items-center gap-2 font-semibold'>

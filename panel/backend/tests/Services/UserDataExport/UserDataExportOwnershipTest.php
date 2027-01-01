@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,15 +26,15 @@ use App\Services\UserDataExport\UserDataExportService;
 class UserDataExportOwnershipTest extends TestCase
 {
     private const SCHEMA = [
-        'featherpanel_servers' => ['id', 'owner_id', 'spell_id', 'name'],
-        'featherpanel_server_subusers' => ['id', 'user_id', 'server_id', 'permissions'],
-        'featherpanel_server_backups' => ['id', 'server_id', 'name'],
-        'featherpanel_server_schedules' => ['id', 'server_id', 'name'],
-        'featherpanel_server_databases' => ['id', 'server_id', 'database_host_id'],
-        'featherpanel_vm_instances' => ['id', 'user_uuid'],
-        'featherpanel_vm_subusers' => ['id', 'user_id', 'vm_instance_id'],
-        'featherpanel_webspaces' => ['id', 'owner_id'],
-        'featherpanel_webspace_subusers' => ['id', 'user_id', 'webspace_id'],
+        'aegisone_servers' => ['id', 'owner_id', 'spell_id', 'name'],
+        'aegisone_server_subusers' => ['id', 'user_id', 'server_id', 'permissions'],
+        'aegisone_server_backups' => ['id', 'server_id', 'name'],
+        'aegisone_server_schedules' => ['id', 'server_id', 'name'],
+        'aegisone_server_databases' => ['id', 'server_id', 'database_host_id'],
+        'aegisone_vm_instances' => ['id', 'user_uuid'],
+        'aegisone_vm_subusers' => ['id', 'user_id', 'vm_instance_id'],
+        'aegisone_webspaces' => ['id', 'owner_id'],
+        'aegisone_webspace_subusers' => ['id', 'user_id', 'webspace_id'],
     ];
 
     private UserDataExportService $service;
@@ -63,20 +63,20 @@ class UserDataExportOwnershipTest extends TestCase
         (new \ReflectionProperty(UserDataExportService::class, 'columnCache'))->setValue($this->service, self::SCHEMA);
 
         // User 1 owns the 42-series resources, user 2 owns the 99-series and is a subuser on the 42-series.
-        $this->pdo->exec("INSERT INTO featherpanel_servers VALUES (42, 1, 7, 'victim'), (99, 2, 8, 'own')");
-        $this->pdo->exec("INSERT INTO featherpanel_server_backups VALUES (420, 42, 'victim'), (990, 99, 'own')");
-        $this->pdo->exec("INSERT INTO featherpanel_server_schedules VALUES (421, 42, 'victim'), (991, 99, 'own')");
-        $this->pdo->exec('INSERT INTO featherpanel_server_databases VALUES (422, 42, 5), (992, 99, 6)');
-        $this->pdo->exec("INSERT INTO featherpanel_vm_instances VALUES (42, 'uuid-1'), (99, 'uuid-2')");
-        $this->pdo->exec('INSERT INTO featherpanel_vm_subusers VALUES (1, 2, 42)');
-        $this->pdo->exec('INSERT INTO featherpanel_webspaces VALUES (42, 1), (99, 2)');
-        $this->pdo->exec('INSERT INTO featherpanel_webspace_subusers VALUES (1, 2, 42)');
+        $this->pdo->exec("INSERT INTO aegisone_servers VALUES (42, 1, 7, 'victim'), (99, 2, 8, 'own')");
+        $this->pdo->exec("INSERT INTO aegisone_server_backups VALUES (420, 42, 'victim'), (990, 99, 'own')");
+        $this->pdo->exec("INSERT INTO aegisone_server_schedules VALUES (421, 42, 'victim'), (991, 99, 'own')");
+        $this->pdo->exec('INSERT INTO aegisone_server_databases VALUES (422, 42, 5), (992, 99, 6)');
+        $this->pdo->exec("INSERT INTO aegisone_vm_instances VALUES (42, 'uuid-1'), (99, 'uuid-2')");
+        $this->pdo->exec('INSERT INTO aegisone_vm_subusers VALUES (1, 2, 42)');
+        $this->pdo->exec('INSERT INTO aegisone_webspaces VALUES (42, 1), (99, 2)');
+        $this->pdo->exec('INSERT INTO aegisone_webspace_subusers VALUES (1, 2, 42)');
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('subuserPermissions')]
     public function testSubuserExportContainsOnlyOwnedResources(string $permissions): void
     {
-        $this->pdo->prepare('INSERT INTO featherpanel_server_subusers VALUES (1, 2, 42, ?)')->execute([$permissions]);
+        $this->pdo->prepare('INSERT INTO aegisone_server_subusers VALUES (1, 2, 42, ?)')->execute([$permissions]);
 
         $context = $this->invoke('buildContext', $this->pdo, ['id' => 2, 'uuid' => 'uuid-2'], 1);
 
@@ -89,13 +89,13 @@ class UserDataExportOwnershipTest extends TestCase
         $this->assertSame([8], $context['spell_ids']);
 
         $tables = $this->invoke('collectTableData', $this->pdo, $context);
-        $this->assertSame([99], $this->ids($tables['featherpanel_servers']));
-        $this->assertSame([990], $this->ids($tables['featherpanel_server_backups']));
-        $this->assertSame([99], $this->ids($tables['featherpanel_vm_instances']));
-        $this->assertSame([99], $this->ids($tables['featherpanel_webspaces']));
+        $this->assertSame([99], $this->ids($tables['aegisone_servers']));
+        $this->assertSame([990], $this->ids($tables['aegisone_server_backups']));
+        $this->assertSame([99], $this->ids($tables['aegisone_vm_instances']));
+        $this->assertSame([99], $this->ids($tables['aegisone_webspaces']));
 
         // The requester's own membership row is their data and stays in the export.
-        $this->assertSame([1], $this->ids($tables['featherpanel_server_subusers']));
+        $this->assertSame([1], $this->ids($tables['aegisone_server_subusers']));
     }
 
     public static function subuserPermissions(): array

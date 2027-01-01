@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,9 +17,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useCallback, useMemo, useState } from 'react';
 import { Copy, Loader2, Play, RotateCcw, Search, Trash2, X } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { usePanelApiHistory } from '@/hooks/usePanelApiHistory';
 import { entryToReplayDraft, formatPanelApiBody, type PanelApiHistoryEntry } from '@/lib/panel-api-history';
@@ -271,7 +271,7 @@ export function PanelDebugApiSection() {
             </aside>
 
             <div className='flex min-w-0 flex-1 flex-col gap-4'>
-                <div className='fp-surface rounded-lg border p-3'>
+                <div className='aegisone-surface rounded-lg border p-3'>
                     <p className='text-foreground mb-2 text-xs font-medium'>{t('globalSearch.debug.apiComposer')}</p>
                     <div className='flex flex-wrap items-center gap-2'>
                         <select

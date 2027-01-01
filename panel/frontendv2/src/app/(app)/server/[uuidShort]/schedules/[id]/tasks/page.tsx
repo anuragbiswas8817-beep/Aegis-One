@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { BlockedState } from '@/components/featherui/BlockedState';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
 import * as React from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import axios, { AxiosError } from 'axios';
@@ -23,9 +23,9 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { ListCheck, Plus, Pencil, Trash2, ChevronUp, ChevronDown, AlertTriangle, History } from 'lucide-react';
 
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { Button } from '@/components/featherui/Button';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { Button } from '@/components/aegisoneui/Button';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
@@ -50,8 +50,8 @@ import {
     isProgrammableAction,
     stepDefinition,
 } from '@/components/server/schedule/schedule-steps';
-import { PageLoading } from '@/components/featherui/PageLoading';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import { useQueryDialog } from '@/hooks/useQueryDialog';
 import { TaskFormDialog } from './TaskFormDialog';
@@ -335,7 +335,7 @@ export default function ServerTasksPage() {
             <WidgetRenderer widgets={getWidgets('server-tasks', 'after-header')} />
 
             {!schedulesEnabled && (
-                <div className='fp-surface-inset flex items-center gap-3 rounded-lg border p-4'>
+                <div className='aegisone-surface-inset flex items-center gap-3 rounded-lg border p-4'>
                     <AlertTriangle className='h-5 w-5 text-amber-600 dark:text-amber-400' />
                     <p className='text-foreground text-sm font-medium'>{t('serverSchedules.disabled')}</p>
                 </div>

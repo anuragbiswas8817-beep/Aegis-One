@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,40 +21,40 @@ export type VmsSort = 'name' | 'status' | 'created' | 'updated';
 export function useVmsState() {
     const [selectedLayout, setSelectedLayout] = useState<VmsLayout>(() => {
         if (typeof window === 'undefined') return 'grid';
-        const saved = localStorage.getItem('featherpanel_vms_layout');
+        const saved = localStorage.getItem('aegisone_vms_layout');
         return (saved as VmsLayout) || 'grid';
     });
 
     const [selectedSort, setSelectedSort] = useState<VmsSort>(() => {
         if (typeof window === 'undefined') return 'name';
-        const saved = localStorage.getItem('featherpanel_vms_sort');
+        const saved = localStorage.getItem('aegisone_vms_sort');
         return (saved as VmsSort) || 'name';
     });
 
     const [showOnlyRunning, setShowOnlyRunning] = useState(() => {
         if (typeof window === 'undefined') return false;
-        const saved = localStorage.getItem('featherpanel_vms_running_only');
+        const saved = localStorage.getItem('aegisone_vms_running_only');
         return saved === 'true';
     });
 
     const updateLayout = useCallback((layout: VmsLayout) => {
         setSelectedLayout(layout);
         if (typeof window !== 'undefined') {
-            localStorage.setItem('featherpanel_vms_layout', layout);
+            localStorage.setItem('aegisone_vms_layout', layout);
         }
     }, []);
 
     const updateSort = useCallback((sort: VmsSort) => {
         setSelectedSort(sort);
         if (typeof window !== 'undefined') {
-            localStorage.setItem('featherpanel_vms_sort', sort);
+            localStorage.setItem('aegisone_vms_sort', sort);
         }
     }, []);
 
     const updateShowOnlyRunning = useCallback((show: boolean) => {
         setShowOnlyRunning(show);
         if (typeof window !== 'undefined') {
-            localStorage.setItem('featherpanel_vms_running_only', show ? 'true' : 'false');
+            localStorage.setItem('aegisone_vms_running_only', show ? 'true' : 'false');
         }
     }, []);
 

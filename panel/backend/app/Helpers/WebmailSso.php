@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ namespace App\Helpers;
 
 /**
  * Short-lived signed Roundcube SSO tokens (HMAC + AES-256-GCM password).
- * Compatible with FeatherQuilld node webmail token.php and panel Roundcube token.php.
+ * Compatible with AegisOneQuilld node webmail token.php and panel Roundcube token.php.
  */
 final class WebmailSso
 {

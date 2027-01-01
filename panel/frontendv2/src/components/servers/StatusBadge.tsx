@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -53,7 +53,7 @@ export function StatusBadge({ status, t, label, liveConnected, size = 'sm', titl
                 className={cn(
                     'h-1.5 w-1.5 shrink-0 rounded-full',
                     getStatusDotColor(status),
-                    showLivePulse && 'fp-live-dot',
+                    showLivePulse && 'aegisone-live-dot',
                 )}
                 aria-hidden
             />

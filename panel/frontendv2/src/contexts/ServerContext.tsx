@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -70,7 +70,7 @@ export function ServerProvider({ children, uuidShort, initialServer }: ServerPro
         if (!server) return;
 
         try {
-            const STORAGE_KEY = 'featherpanel_recent_servers_v1';
+            const STORAGE_KEY = 'aegisone_recent_servers_v1';
             type RecentEntry = {
                 uuidShort: string;
                 lastViewedAt: string;

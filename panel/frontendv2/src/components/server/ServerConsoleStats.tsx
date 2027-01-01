@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -166,7 +166,7 @@ function StatCell({
     className,
 }: StatCellProps) {
     return (
-        <div className={cn('flex min-w-0 flex-col border-[var(--fp-surface-border)] pt-3.5', className)}>
+        <div className={cn('flex min-w-0 flex-col border-[var(--aegisone-surface-border)] pt-3.5', className)}>
             <div className='flex min-w-0 items-center justify-between gap-2 px-4'>
                 <span className='text-muted-foreground flex min-w-0 items-center gap-1.5 text-xs font-medium'>
                     <Icon className='h-3.5 w-3.5 shrink-0' aria-hidden />
@@ -277,7 +277,7 @@ export default React.memo(function ServerConsoleStats({
     return (
         <section
             className={cn(
-                'fp-surface grid grid-cols-2 overflow-hidden rounded-lg border',
+                'aegisone-surface grid grid-cols-2 overflow-hidden rounded-lg border',
                 diskIo ? 'lg:grid-cols-5' : 'lg:grid-cols-4',
                 column && 'xl:auto-rows-fr xl:grid-cols-1',
                 className,

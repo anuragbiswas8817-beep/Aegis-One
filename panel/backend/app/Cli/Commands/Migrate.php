@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -40,7 +40,7 @@ class Migrate extends App implements CommandBuilder
      * @var array<string, list<string>>
      */
     private const PLUGIN_IDENTIFIER_ALIASES = [
-        'featherimages' => ['imagehosting'],
+        'aegisoneimages' => ['imagehosting'],
     ];
 
     public static function execute(array $args): void
@@ -102,7 +102,7 @@ class Migrate extends App implements CommandBuilder
             } catch (\Exception $e) {
                 throw new CliException("Migration $identifier failed: " . $e->getMessage(), 0, $e);
             }
-            $pdo->prepare('INSERT INTO featherpanel_migrations (script, migrated) VALUES (:script, :migrated)')
+            $pdo->prepare('INSERT INTO aegisone_migrations (script, migrated) VALUES (:script, :migrated)')
                 ->execute(['script' => $identifier, 'migrated' => 'true']);
             ++$executed;
             Output::success(sprintf('%s (%d ms)', $identifier, 1000 * (microtime(true) - $startedAt)));
@@ -136,8 +136,8 @@ class Migrate extends App implements CommandBuilder
         $pdo = self::connect();
 
         // Remove duplicate settings before the migration that adds a unique key on them.
-        if ($pdo->query("SHOW TABLES LIKE 'featherpanel_settings'")->rowCount() > 0) {
-            $removed = $pdo->exec('DELETE FROM featherpanel_settings WHERE id NOT IN (SELECT id FROM (SELECT MAX(id) as id FROM featherpanel_settings GROUP BY name) as keep_ids);');
+        if ($pdo->query("SHOW TABLES LIKE 'aegisone_settings'")->rowCount() > 0) {
+            $removed = $pdo->exec('DELETE FROM aegisone_settings WHERE id NOT IN (SELECT id FROM (SELECT MAX(id) as id FROM aegisone_settings GROUP BY name) as keep_ids);');
             if ($removed > 0) {
                 Output::line("Removed $removed duplicate settings.");
             }
@@ -160,8 +160,8 @@ class Migrate extends App implements CommandBuilder
     private static function status(): void
     {
         $pdo = self::connect();
-        $done = $pdo->query("SHOW TABLES LIKE 'featherpanel_migrations'")->rowCount() > 0
-            ? $pdo->query("SELECT script FROM featherpanel_migrations WHERE migrated = 'true'")->fetchAll(\PDO::FETCH_COLUMN)
+        $done = $pdo->query("SHOW TABLES LIKE 'aegisone_migrations'")->rowCount() > 0
+            ? $pdo->query("SELECT script FROM aegisone_migrations WHERE migrated = 'true'")->fetchAll(\PDO::FETCH_COLUMN)
             : [];
         $pending = [];
         foreach (self::collectMigrationFiles(self::getMigrationDirectories()) as $migration) {
@@ -214,7 +214,7 @@ class Migrate extends App implements CommandBuilder
     private static function repairDatabaseGrants(\PDO $pdo): void
     {
         try {
-            $stmt = $pdo->prepare("SELECT 1 FROM featherpanel_migrations WHERE migrated = 'true' AND script = ? LIMIT 1");
+            $stmt = $pdo->prepare("SELECT 1 FROM aegisone_migrations WHERE migrated = 'true' AND script = ? LIMIT 1");
             $stmt->execute([DatabaseGrantRepair::MARKER]);
             if ($stmt->fetchColumn() !== false) {
                 return;
@@ -229,7 +229,7 @@ class Migrate extends App implements CommandBuilder
             Output::line("Database grants: {$result['updated']} updated, {$result['unchanged']} unchanged, " . ($result['skipped'] + $result['failed']) . ' pending.');
 
             if ($result['complete']) {
-                $insert = $pdo->prepare('INSERT INTO featherpanel_migrations (script, migrated) VALUES (:script, :migrated)');
+                $insert = $pdo->prepare('INSERT INTO aegisone_migrations (script, migrated) VALUES (:script, :migrated)');
                 $insert->execute(['script' => DatabaseGrantRepair::MARKER, 'migrated' => 'true']);
             } else {
                 Output::warning('Some database hosts could not be updated, this step runs again on the next migrate');
@@ -253,7 +253,7 @@ class Migrate extends App implements CommandBuilder
 
     private static function getMigrationSQL(): string
     {
-        return "CREATE TABLE IF NOT EXISTS `featherpanel_migrations` (
+        return "CREATE TABLE IF NOT EXISTS `aegisone_migrations` (
             `id` INT NOT NULL AUTO_INCREMENT COMMENT 'The id of the migration!',
             `script` TEXT NOT NULL COMMENT 'The script to be migrated!',
             `migrated` ENUM('true','false') NOT NULL DEFAULT 'true' COMMENT 'Did we migrate this already?',
@@ -313,7 +313,7 @@ class Migrate extends App implements CommandBuilder
         $candidates = self::knownIdentifiers($scriptIdentifier, $addonName, $migrationName);
         $placeholders = implode(', ', array_fill(0, count($candidates), '?'));
         $stmt = $pdo->prepare(
-            "SELECT script FROM featherpanel_migrations WHERE migrated = 'true' AND script IN ({$placeholders}) LIMIT 1"
+            "SELECT script FROM aegisone_migrations WHERE migrated = 'true' AND script IN ({$placeholders}) LIMIT 1"
         );
         $stmt->execute($candidates);
         $matchedScript = $stmt->fetchColumn();
@@ -325,14 +325,14 @@ class Migrate extends App implements CommandBuilder
         // Normalize legacy rows to the current addon identifier so future runs stay clean.
         if ($matchedScript !== $scriptIdentifier) {
             $existsStmt = $pdo->prepare(
-                "SELECT COUNT(*) FROM featherpanel_migrations WHERE script = :script AND migrated = 'true'"
+                "SELECT COUNT(*) FROM aegisone_migrations WHERE script = :script AND migrated = 'true'"
             );
             $existsStmt->execute(['script' => $scriptIdentifier]);
             if ((int) $existsStmt->fetchColumn() > 0) {
-                $delete = $pdo->prepare('DELETE FROM featherpanel_migrations WHERE script = :old_script');
+                $delete = $pdo->prepare('DELETE FROM aegisone_migrations WHERE script = :old_script');
                 $delete->execute(['old_script' => $matchedScript]);
             } else {
-                $update = $pdo->prepare('UPDATE featherpanel_migrations SET script = :new_script WHERE script = :old_script');
+                $update = $pdo->prepare('UPDATE aegisone_migrations SET script = :new_script WHERE script = :old_script');
                 $update->execute([
                     'new_script' => $scriptIdentifier,
                     'old_script' => $matchedScript,

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,8 +18,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useMemo, useState } from 'react';
 import { CheckCheck, ChevronDown, Search, XCircle } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/utils';
 import { API_KEY_AREA_CATEGORY, API_KEY_AREA_LABELS, type GrantableCategory } from '@/lib/api-keys';
@@ -136,7 +136,7 @@ export function ApiKeyPermissionPicker({
                         const count = values.filter((v) => selectedSet.has(v)).length;
                         const isOpen = searching || expanded.has(group.category);
                         return (
-                            <div key={group.category} className='fp-surface overflow-hidden rounded-lg border'>
+                            <div key={group.category} className='aegisone-surface overflow-hidden rounded-lg border'>
                                 <div className='flex items-center gap-2 px-3 py-2'>
                                     <button
                                         type='button'

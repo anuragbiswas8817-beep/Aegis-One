@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,8 +18,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { ShieldCheck, ArrowRight } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSession } from '@/contexts/SessionContext';
@@ -68,7 +68,7 @@ export default function VerifyTwoFactorForm() {
             return;
         }
 
-        const challenge = typeof window !== 'undefined' ? sessionStorage.getItem('fp_2fa_challenge') || '' : '';
+        const challenge = typeof window !== 'undefined' ? sessionStorage.getItem('aegisone_2fa_challenge') || '' : '';
 
         setLoading(true);
 
@@ -82,7 +82,7 @@ export default function VerifyTwoFactorForm() {
             if (response.data && response.data.success) {
                 setSuccess(t('common.success'));
                 try {
-                    sessionStorage.removeItem('fp_2fa_challenge');
+                    sessionStorage.removeItem('aegisone_2fa_challenge');
                 } catch {
                     /* ignore */
                 }

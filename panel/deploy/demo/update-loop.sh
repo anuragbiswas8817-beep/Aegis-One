@@ -36,7 +36,7 @@ prune_disk() {
 	docker volume prune -f >/dev/null 2>&1 || true
 }
 
-log "FeatherPanel demo updater starting (interval: ${INTERVAL}s)."
+log "AegisOne demo updater starting (interval: ${INTERVAL}s)."
 
 # First cycle after a short delay so initial seed can finish.
 sleep 120

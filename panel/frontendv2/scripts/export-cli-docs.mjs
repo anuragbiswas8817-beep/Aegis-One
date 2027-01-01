@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -31,14 +31,14 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const COMMANDS_DIR = path.join(__dirname, '../../backend/app/Cli/Commands');
-const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasfeatherpanel');
+const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasaegisone');
 const CLI_DOCS_DIR = path.join(PUBLIC_DOCS_DIR, 'cli');
 
 const GLOBAL_FLAGS = [
     {
         flag: '--skip-path-check',
         description:
-            'Skip CWD validation. Required in CI and some container contexts where cwd is not /var/www/featherpanel or /var/www/html.',
+            'Skip CWD validation. Required in CI and some container contexts where cwd is not /var/www/aegisone or /var/www/html.',
     },
     {
         flag: '--no-colors',
@@ -50,7 +50,7 @@ const GLOBAL_FLAGS = [
     },
     {
         flag: '--no-prefix',
-        description: 'Omit the [FeatherPanel] prefix on each output line.',
+        description: 'Omit the [AegisOne] prefix on each output line.',
     },
 ];
 
@@ -104,9 +104,9 @@ function parseCommandFile(filePath) {
         })),
         source: path.relative(path.join(__dirname, '../..'), filePath).replace(/\\/g, '/'),
         invoke: {
-            production: `featherpanel ${name}`,
-            docker: `docker exec -it featherpanel_backend php cli ${name}`,
-            source_dev: `cd /var/www/featherpanel/backend && php cli ${name}`,
+            production: `aegisone ${name}`,
+            docker: `docker exec -it aegisone_backend php cli ${name}`,
+            source_dev: `cd /var/www/aegisone/backend && php cli ${name}`,
         },
     };
 }
@@ -122,51 +122,51 @@ function collectCommands() {
 }
 
 function usageGuideMarkdown(commands) {
-    return `# FeatherPanel CLI - how to run in production
+    return `# AegisOne CLI - how to run in production
 
-FeatherPanel’s CLI lives in \`backend/cli\` and is invoked as \`php cli <command>\` inside the backend container.
+AegisOne’s CLI lives in \`backend/cli\` and is invoked as \`php cli <command>\` inside the backend container.
 
 ## Production (recommended)
 
 After Docker install, the installer creates a global wrapper:
 
 \`\`\`bash
-featherpanel help
-featherpanel migrate
-featherpanel settings
-featherpanel users
-featherpanel saas listusers 20
+aegisone help
+aegisone migrate
+aegisone settings
+aegisone users
+aegisone saas listusers 20
 \`\`\`
 
-\`featherpanel\` is installed at \`/usr/local/bin/featherpanel\` and runs:
+\`aegisone\` is installed at \`/usr/local/bin/aegisone\` and runs:
 
 \`\`\`bash
-docker exec -it featherpanel_backend php cli <args…>
+docker exec -it aegisone_backend php cli <args…>
 \`\`\`
 
 Special wrapper command:
 
 \`\`\`bash
-featherpanel run-script   # downloads and runs the public installer (get.featherpanel.com)
+aegisone run-script   # downloads and runs the public installer (GitHub: anuragbiswas8817-beep/Aegis-One)
 \`\`\`
 
 ## Docker (explicit)
 
 \`\`\`bash
-docker exec -it featherpanel_backend php cli help
-docker exec -it featherpanel_backend php cli migrate
-docker exec -i featherpanel_backend php cli saas listsettings   # non-TTY / scripts
+docker exec -it aegisone_backend php cli help
+docker exec -it aegisone_backend php cli migrate
+docker exec -i aegisone_backend php cli saas listsettings   # non-TTY / scripts
 \`\`\`
 
 ## Source / development installs
 
 \`\`\`bash
-cd /var/www/featherpanel/backend
+cd /var/www/aegisone/backend
 php cli help
 php cli migrate --skip-path-check
 \`\`\`
 
-Valid working directories when path checks are enabled: \`/var/www/featherpanel\`, \`/var/www/html\`, \`/var/www/featherpanel/backend\`.
+Valid working directories when path checks are enabled: \`/var/www/aegisone\`, \`/var/www/html\`, \`/var/www/aegisone/backend\`.
 
 ## Global flags
 
@@ -176,7 +176,7 @@ ${GLOBAL_FLAGS.map((f) => `| \`${f.flag}\` | ${f.description} |`).join('\n')}
 
 ## Plugin commands
 
-Plugins may add commands under \`backend/storage/addons/<Plugin>/Commands/\`. They are discovered by class name (same as built-ins) and show under the Plugins section of \`featherpanel help\`.
+Plugins may add commands under \`backend/storage/addons/<Plugin>/Commands/\`. They are discovered by class name (same as built-ins) and show under the Plugins section of \`aegisone help\`.
 
 ## Built-in commands (${commands.length})
 
@@ -185,7 +185,7 @@ ${commands
         const subs = c.subcommands.length
             ? c.subcommands.map((s) => `  - \`${c.name} ${s.name}\`: ${s.description}`).join('\n')
             : '  - _(no subcommands - run the command directly)_';
-        return `### \`${c.name}\`\n\n${c.description}\n\n\`\`\`bash\nfeatherpanel ${c.name}\n\`\`\`\n\n${subs}`;
+        return `### \`${c.name}\`\n\n${c.description}\n\n\`\`\`bash\naegisone ${c.name}\n\`\`\`\n\n${subs}`;
     })
     .join('\n\n')}
 
@@ -193,20 +193,20 @@ ${commands
 
 | Goal | Command |
 | --- | --- |
-| List all commands | \`featherpanel help\` |
-| Apply DB migrations | \`featherpanel migrate\` |
-| Full-screen UI | \`featherpanel tui\` (or \`users\`, \`servers\`, \`vds\`, \`webspaces\`, \`nodes\`, \`roles\`, \`settings\`) |
-| Create a user | \`featherpanel users create\` (asks for what you leave out) |
-| Scripted user create | \`featherpanel users create --username=… --email=… --first-name=… --last-name=… --random-password --json\` |
-| Suspend a server | \`featherpanel servers suspend <server> --reason=…\` |
-| Check the panel and every node | \`featherpanel health\` |
-| Test one node | \`featherpanel nodes health game:1\` |
-| Read a node log | \`featherpanel nodes logs game:1\` |
-| Get/set a setting key | \`featherpanel saas getsetting <key>\` / \`setsetting <key> <value>\` |
-| Upload logs for support | \`featherpanel logs\` |
-| DB snapshots | \`featherpanel snapshots list\` |
-| Run cron jobs once | \`featherpanel cron\` |
-| Seed WebPlates | \`featherpanel seedWebPlates\` |
+| List all commands | \`aegisone help\` |
+| Apply DB migrations | \`aegisone migrate\` |
+| Full-screen UI | \`aegisone tui\` (or \`users\`, \`servers\`, \`vds\`, \`webspaces\`, \`nodes\`, \`roles\`, \`settings\`) |
+| Create a user | \`aegisone users create\` (asks for what you leave out) |
+| Scripted user create | \`aegisone users create --username=… --email=… --first-name=… --last-name=… --random-password --json\` |
+| Suspend a server | \`aegisone servers suspend <server> --reason=…\` |
+| Check the panel and every node | \`aegisone health\` |
+| Test one node | \`aegisone nodes health game:1\` |
+| Read a node log | \`aegisone nodes logs game:1\` |
+| Get/set a setting key | \`aegisone saas getsetting <key>\` / \`setsetting <key> <value>\` |
+| Upload logs for support | \`aegisone logs\` |
+| DB snapshots | \`aegisone snapshots list\` |
+| Run cron jobs once | \`aegisone cron\` |
+| Seed WebPlates | \`aegisone seedWebPlates\` |
 
 Setting keys and categories: [../settings/index.md](../settings/index.md).
 Installer: [../installer/index.md](../installer/index.md).
@@ -255,7 +255,7 @@ function indexMarkdown(commands) {
         )
         .join('\n');
 
-    return `# FeatherPanel CLI commands
+    return `# AegisOne CLI commands
 
 Total: **${commands.length}** built-in commands.
 
@@ -274,16 +274,16 @@ function generateListPage(commands) {
             const subs = cmd.subcommands.length
                 ? cmd.subcommands
                       .slice(0, 4)
-                      .map((s) => `<span class="fp-badge">${escapeHtml(s.name)}</span>`)
+                      .map((s) => `<span class="aegisone-badge">${escapeHtml(s.name)}</span>`)
                       .join(' ')
-                : '<span class="fp-muted">no subcommands</span>';
-            return `<li class="fp-item" data-fp-search-item data-fp-search-text="${escapeHtml(
+                : '<span class="aegisone-muted">no subcommands</span>';
+            return `<li class="aegisone-item" data-aegisone-search-item data-aegisone-search-text="${escapeHtml(
                 `${cmd.name} ${cmd.description} ${cmd.subcommands.map((s) => s.name).join(' ')}`,
             )}">
   <a href="${DOCS_BASE}/cli/${cmd.name}.html"><h2><code>${escapeHtml(cmd.name)}</code></h2></a>
-  <p class="fp-muted">${escapeHtml(cmd.description)}</p>
-  <div class="fp-meta">${subs}</div>
-  <div class="fp-formats">
+  <p class="aegisone-muted">${escapeHtml(cmd.description)}</p>
+  <div class="aegisone-meta">${subs}</div>
+  <div class="aegisone-formats">
     <a href="${DOCS_BASE}/cli/${cmd.name}.md">Markdown</a>
     <a href="${DOCS_BASE}/cli/${cmd.name}.json">JSON</a>
   </div>
@@ -294,7 +294,7 @@ function generateListPage(commands) {
     const body = `${hero({
         title: 'CLI commands',
         subtitle:
-            'Every built-in FeatherPanel CLI command. In production use featherpanel &lt;command&gt; (docker exec wrapper).',
+            'Every built-in AegisOne CLI command. In production use aegisone &lt;command&gt; (docker exec wrapper).',
         badges: [`${commands.length} commands`, `${GLOBAL_FLAGS.length} global flags`],
         formats: [
             { href: `${DOCS_BASE}/cli/usage.md`, label: 'usage.md' },
@@ -302,16 +302,16 @@ function generateListPage(commands) {
             { href: `${DOCS_BASE}/cli/all.json`, label: 'all.json' },
         ],
     })}
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>Production quick start</h2>
-  <pre><code>featherpanel help
-featherpanel migrate
-docker exec -it featherpanel_backend php cli help</code></pre>
-  <p class="fp-muted">Full guide: <a href="${DOCS_BASE}/view.html?doc=cli/usage.md">cli/usage.md</a></p>
+  <pre><code>aegisone help
+aegisone migrate
+docker exec -it aegisone_backend php cli help</code></pre>
+  <p class="aegisone-muted">Full guide: <a href="${DOCS_BASE}/view.html?doc=cli/usage.md">cli/usage.md</a></p>
 </section>
-<input class="fp-search" type="search" placeholder="Filter CLI commands…" data-fp-search />
-<p class="fp-muted fp-hidden" data-fp-search-empty>No commands match.</p>
-<ul class="fp-list">
+<input class="aegisone-search" type="search" placeholder="Filter CLI commands…" data-aegisone-search />
+<p class="aegisone-muted aegisone-hidden" data-aegisone-search-empty>No commands match.</p>
+<ul class="aegisone-list">
 ${items}
 </ul>`;
 
@@ -328,9 +328,9 @@ function generateDetailPage(cmd) {
         ? cmd.subcommands
               .map((s) => `<li><code>${escapeHtml(s.name)}</code> - ${escapeHtml(s.description)}</li>`)
               .join('\n')
-        : '<li class="fp-muted">No subcommands</li>';
+        : '<li class="aegisone-muted">No subcommands</li>';
 
-    const body = `<a class="fp-back" href="${DOCS_BASE}/cli/">&larr; All CLI commands</a>
+    const body = `<a class="aegisone-back" href="${DOCS_BASE}/cli/">&larr; All CLI commands</a>
 ${hero({
     title: `<code>${escapeHtml(cmd.name)}</code>`,
     subtitle: escapeHtml(cmd.description),
@@ -339,13 +339,13 @@ ${hero({
         { href: `${DOCS_BASE}/cli/${cmd.name}.json`, label: 'JSON' },
     ],
 })}
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>Invoke</h2>
   <pre><code>${escapeHtml(cmd.invoke.production)}
 ${escapeHtml(cmd.invoke.docker)}
 ${escapeHtml(cmd.invoke.source_dev)}</code></pre>
 </section>
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>Subcommands</h2>
   <ul>${subs}</ul>
 </section>`;
@@ -366,7 +366,7 @@ writeText(path.join(CLI_DOCS_DIR, 'index.html'), generateListPage(commands));
 writeMarkdown(path.join(CLI_DOCS_DIR, 'index.md'), indexMarkdown(commands));
 writeMarkdown(path.join(CLI_DOCS_DIR, 'usage.md'), usageGuideMarkdown(commands));
 writeJson(path.join(CLI_DOCS_DIR, 'index.json'), {
-    type: 'featherpanel.cli.index',
+    type: 'aegisone.cli.index',
     total: commands.length,
     global_flags: GLOBAL_FLAGS,
     commands: commands.map((c) => ({
@@ -376,11 +376,11 @@ writeJson(path.join(CLI_DOCS_DIR, 'index.json'), {
     })),
 });
 writeJson(path.join(CLI_DOCS_DIR, 'all.json'), {
-    type: 'featherpanel.cli.all',
+    type: 'aegisone.cli.all',
     generated_at: new Date().toISOString(),
     global_flags: GLOBAL_FLAGS,
-    production_wrapper: 'featherpanel',
-    docker_container: 'featherpanel_backend',
+    production_wrapper: 'aegisone',
+    docker_container: 'aegisone_backend',
     entrypoint: 'php cli',
     commands,
 });
@@ -388,7 +388,7 @@ writeJson(path.join(CLI_DOCS_DIR, 'all.json'), {
 commands.forEach((cmd) => {
     writeText(path.join(CLI_DOCS_DIR, `${cmd.name}.html`), generateDetailPage(cmd));
     writeJson(path.join(CLI_DOCS_DIR, `${cmd.name}.json`), {
-        type: 'featherpanel.cli.command',
+        type: 'aegisone.cli.command',
         ...cmd,
     });
     writeMarkdown(path.join(CLI_DOCS_DIR, `${cmd.name}.md`), commandMarkdown(cmd));

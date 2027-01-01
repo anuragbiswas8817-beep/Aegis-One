@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -58,7 +58,7 @@ import {
     type ConsolePresetMenuGroup,
     type ConsolePresetTemplate,
 } from '@/components/server/consolePresetRules';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -352,7 +352,7 @@ function FilterSettingsPanel({
             ) : (
                 <div className='custom-scrollbar max-h-[min(24rem,55dvh)] space-y-3 overflow-y-auto pr-1 sm:max-h-72'>
                     {filters.map((rule) => (
-                        <div key={rule.id} className='fp-surface space-y-2.5 rounded-lg border p-4'>
+                        <div key={rule.id} className='aegisone-surface space-y-2.5 rounded-lg border p-4'>
                             {rule.presetId && (
                                 <div className='flex flex-wrap items-center gap-2'>
                                     <span className='bg-primary/12 text-muted-foreground inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium'>
@@ -532,16 +532,16 @@ interface ServerTerminalProps {
     onStatsBesideChange?: (beside: boolean) => void;
     subtitle?: string;
     /**
-     * `glass` = translucent FeatherOS console (soft mono, no card chrome).
+     * `glass` = translucent AegisOneOS console (soft mono, no card chrome).
      * The panel server page keeps `default`.
      */
     appearance?: 'default' | 'glass';
-    /** Palette for the glass appearance; follows the FeatherOS theme. */
+    /** Palette for the glass appearance; follows the AegisOneOS theme. */
     glassTone?: 'dark' | 'light';
 }
 
 const GLASS_TERMINAL_FONT =
-    '"FP Mono", "SF Mono", Menlo, Monaco, ui-monospace, "Cascadia Mono", "Courier New", monospace';
+    '"AegisOne Mono", "SF Mono", Menlo, Monaco, ui-monospace, "Cascadia Mono", "Courier New", monospace';
 
 const GLASS_TERMINAL_THEME = {
     background: '#00000000',
@@ -654,7 +654,7 @@ const ServerTerminal = React.forwardRef<ServerTerminalRef, ServerTerminalProps>(
         } | null>(null);
         const [showScrollButton, setShowScrollButton] = useState(false);
         const [autoScroll, setAutoScroll] = useState(() => {
-            const saved = localStorage.getItem('featherpanel_terminal_autoscroll');
+            const saved = localStorage.getItem('aegisone_terminal_autoscroll');
             return saved !== null ? saved === 'true' : true;
         });
         const [commandHistory, setCommandHistory] = useState<string[]>([]);
@@ -694,7 +694,7 @@ const ServerTerminal = React.forwardRef<ServerTerminalRef, ServerTerminalProps>(
 
         /**
          * Slightly lifted vs `--card` (dark: card 9% vs secondary 15%) so logs are not pure black
-         * while staying in the same design tokens as the rest of FeatherPanel.
+         * while staying in the same design tokens as the rest of AegisOne.
          */
         const terminalBufferBackground = useCallback(() => {
             return hslFromVar('--secondary', 'hsl(0 0% 15%)');
@@ -754,7 +754,7 @@ const ServerTerminal = React.forwardRef<ServerTerminalRef, ServerTerminalProps>(
         }, []);
 
         useEffect(() => {
-            const savedHistory = localStorage.getItem('featherpanel_terminal_history');
+            const savedHistory = localStorage.getItem('aegisone_terminal_history');
             if (savedHistory) {
                 try {
                     setCommandHistory(JSON.parse(savedHistory));
@@ -765,7 +765,7 @@ const ServerTerminal = React.forwardRef<ServerTerminalRef, ServerTerminalProps>(
         }, []);
 
         useEffect(() => {
-            localStorage.setItem('featherpanel_terminal_autoscroll', String(autoScroll));
+            localStorage.setItem('aegisone_terminal_autoscroll', String(autoScroll));
             if (autoScroll) {
                 followOutputRef.current = true;
                 terminalInstanceRef.current?.scrollToBottom();
@@ -775,7 +775,7 @@ const ServerTerminal = React.forwardRef<ServerTerminalRef, ServerTerminalProps>(
         const saveToHistory = (cmd: string) => {
             const newHistory = [cmd, ...commandHistory.filter((c) => c !== cmd)].slice(0, 50);
             setCommandHistory(newHistory);
-            localStorage.setItem('featherpanel_terminal_history', JSON.stringify(newHistory));
+            localStorage.setItem('aegisone_terminal_history', JSON.stringify(newHistory));
         };
 
         const maybeFollowOutput = useCallback(() => {
@@ -964,7 +964,7 @@ const ServerTerminal = React.forwardRef<ServerTerminalRef, ServerTerminalProps>(
             });
             // The canvas renderer never asks for the web font itself: load it, then re-measure cells.
             void document.fonts
-                ?.load('13px "FP Mono"')
+                ?.load('13px "AegisOne Mono"')
                 .then(() => {
                     if (terminalInstanceRef.current !== terminal) return;
                     applyTerminalTheme(terminal);
@@ -1338,7 +1338,7 @@ const ServerTerminal = React.forwardRef<ServerTerminalRef, ServerTerminalProps>(
                                     className={cn(
                                         'h-2 w-2 shrink-0 rounded-full',
                                         serverStatus === 'running'
-                                            ? 'fp-live-dot bg-emerald-500'
+                                            ? 'aegisone-live-dot bg-emerald-500'
                                             : serverStatus === 'starting' || serverStatus === 'stopping'
                                               ? 'bg-amber-500'
                                               : 'bg-muted-foreground/50',
@@ -1751,7 +1751,7 @@ const ServerTerminal = React.forwardRef<ServerTerminalRef, ServerTerminalProps>(
                                     )}
                                     <div
                                         className={cn(
-                                            'fp-surface-inset focus-within:border-primary/50 focus-within:bg-background/60 focus-within:ring-primary/15 focus-within:shadow-primary/10 flex h-9 w-full items-center gap-2 rounded-lg border px-2.5 transition-all focus-within:shadow-lg focus-within:ring-2',
+                                            'aegisone-surface-inset focus-within:border-primary/50 focus-within:bg-background/60 focus-within:ring-primary/15 focus-within:shadow-primary/10 flex h-9 w-full items-center gap-2 rounded-lg border px-2.5 transition-all focus-within:shadow-lg focus-within:ring-2',
                                             !canSend && 'opacity-60',
                                             suggestionMenu &&
                                                 suggestionMenu.suggestions.length > 0 &&
@@ -1895,7 +1895,7 @@ const ServerTerminal = React.forwardRef<ServerTerminalRef, ServerTerminalProps>(
                                                 }
                                                 placeholder={
                                                     isGlass
-                                                        ? t('featheros.terminal.command_placeholder', {
+                                                        ? t('aegisoneos.terminal.command_placeholder', {
                                                               defaultValue: 'Command…',
                                                           })
                                                         : t('servers.console.terminal.placeholder')
@@ -1944,7 +1944,7 @@ const ServerTerminal = React.forwardRef<ServerTerminalRef, ServerTerminalProps>(
                                 </div>
                             )}
                             {canSendCommands && !canSend && (
-                                <div className='text-foreground fp-surface-inset flex w-full min-w-0 items-start gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-medium [&_svg]:text-amber-500'>
+                                <div className='text-foreground aegisone-surface-inset flex w-full min-w-0 items-start gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-medium [&_svg]:text-amber-500'>
                                     <AlertCircle className='mt-0.5 h-3.5 w-3.5 shrink-0' aria-hidden />
                                     <span className='min-w-0 leading-snug'>
                                         {t('servers.console.terminal.server_running_required')}

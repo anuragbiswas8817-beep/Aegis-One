@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,11 +17,11 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import Link from 'next/link';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { UserCircle, Search } from 'lucide-react';
 import { TabProps, Location, Node, SelectedEntities } from './types';
 import { Sensitive } from '@/components/common/Sensitive';
@@ -87,7 +87,7 @@ export function DetailsTab({
                         </div>
                     </div>
 
-                    <div className='fp-surface-inset flex items-center justify-between gap-4 rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset flex items-center justify-between gap-4 rounded-lg border p-4'>
                         <div className='space-y-0.5'>
                             <Label className='flex items-center gap-2'>
                                 {t('admin.system_resources.server_toggle')}
@@ -113,7 +113,7 @@ export function DetailsTab({
                                 <div
                                     role='button'
                                     tabIndex={0}
-                                    className='fp-surface-inset focus-visible:ring-ring flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+                                    className='aegisone-surface-inset focus-visible:ring-ring flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
                                     onClick={openOwnerModal}
                                     onKeyDown={(e) => {
                                         if (e.key === 'Enter' || e.key === ' ') {
@@ -191,7 +191,7 @@ export function DetailsTab({
                     </div>
 
                     <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-                        <div className='fp-surface-inset flex items-center justify-between rounded-lg border p-4'>
+                        <div className='aegisone-surface-inset flex items-center justify-between rounded-lg border p-4'>
                             <div className='space-y-0.5'>
                                 <Label>{t('admin.servers.form.skip_scripts')}</Label>
                                 <p className='text-muted-foreground text-xs'>
@@ -204,7 +204,7 @@ export function DetailsTab({
                             />
                         </div>
 
-                        <div className='fp-surface-inset flex items-center justify-between rounded-lg border p-4'>
+                        <div className='aegisone-surface-inset flex items-center justify-between rounded-lg border p-4'>
                             <div className='space-y-0.5'>
                                 <Label>{t('admin.servers.edit.details.skip_zerotrust')}</Label>
                                 <p className='text-muted-foreground text-xs'>
@@ -217,7 +217,7 @@ export function DetailsTab({
                             />
                         </div>
 
-                        <div className='fp-surface-inset flex items-center justify-between rounded-lg border p-4 md:col-span-2'>
+                        <div className='aegisone-surface-inset flex items-center justify-between rounded-lg border p-4 md:col-span-2'>
                             <div className='space-y-0.5'>
                                 <Label>{t('admin.servers.edit.details.show_on_status')}</Label>
                                 <p className='text-muted-foreground text-xs'>
@@ -230,7 +230,7 @@ export function DetailsTab({
                             />
                         </div>
 
-                        <div className='fp-surface-inset flex items-center justify-between rounded-lg border p-4'>
+                        <div className='aegisone-surface-inset flex items-center justify-between rounded-lg border p-4'>
                             <div className='space-y-0.5'>
                                 <Label>{t('admin.servers.edit.details.auto_start')}</Label>
                                 <p className='text-muted-foreground text-xs'>
@@ -243,7 +243,7 @@ export function DetailsTab({
                             />
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-4'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-4'>
                             <Label>{t('admin.servers.edit.details.auto_start_delay')}</Label>
                             <Input
                                 type='number'
@@ -272,11 +272,11 @@ export function DetailsTab({
                 description={t('admin.servers.edit.details.location_node_help')}
             >
                 <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
-                    <div className='fp-surface-inset rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset rounded-lg border p-4'>
                         <Label className='text-muted-foreground text-xs'>{t('admin.servers.form.location')}</Label>
                         <p className='mt-1 font-medium'>{location?.name || t('common.unknown')}</p>
                     </div>
-                    <div className='fp-surface-inset rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset rounded-lg border p-4'>
                         <Label className='text-muted-foreground text-xs'>{t('admin.servers.form.node')}</Label>
                         <p className='mt-1 font-medium'>{node?.name || t('common.unknown')}</p>
                         {node?.fqdn && (

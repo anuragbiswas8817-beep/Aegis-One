@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,12 +21,12 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import api from '@/lib/api';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { SimplePieChart, SimpleBarChart } from '@/components/admin/analytics/SharedCharts';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Box, Layers, Image as ImageIcon, ExternalLink, ShieldAlert, Mail, Variable, GitBranch } from 'lucide-react';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 
 interface ContentDashboard {
     realms: { total_realms: number; with_spells: number; with_servers: number; empty_realms: number };
@@ -120,7 +120,7 @@ export default function ContentAnalyticsPage() {
                         subtitle={t('admin.analytics.content.realms')}
                         description={t('admin.analytics.content.with_spells', { count: String(realms.with_spells) })}
                         icon={Box}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                     <ResourceCard
                         title={String(spells.total_spells)}
@@ -130,7 +130,7 @@ export default function ContentAnalyticsPage() {
                             unused: String(spells.unused),
                         })}
                         icon={Layers}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                     <ResourceCard
                         title={String(spells.with_variables)}
@@ -139,14 +139,14 @@ export default function ContentAnalyticsPage() {
                             count: String(spells.privileged_scripts),
                         })}
                         icon={ShieldAlert}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                     <ResourceCard
                         title={String(spells.using_config_inheritance)}
                         subtitle={t('admin.analytics.content.config_inheritance')}
                         description={t('admin.analytics.content.config_inheritance_desc')}
                         icon={GitBranch}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                     <ResourceCard
                         title={String(variables.total_variables)}
@@ -155,28 +155,28 @@ export default function ContentAnalyticsPage() {
                             avg: String(variables.avg_per_spell),
                         })}
                         icon={Variable}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                     <ResourceCard
                         title={String(data.images.total_images)}
                         subtitle={t('admin.analytics.content.images')}
                         description={t('admin.analytics.content.library')}
                         icon={ImageIcon}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                     <ResourceCard
                         title={String(redirects.total_links)}
                         subtitle={t('admin.analytics.content.redirects')}
                         description={t('admin.analytics.content.active_links')}
                         icon={ExternalLink}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                     <ResourceCard
                         title={String(data.mail_templates.total_templates)}
                         subtitle={t('admin.analytics.content.mail_templates')}
                         description={t('admin.analytics.content.notification_templates')}
                         icon={Mail}
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                     />
                 </div>
 
@@ -220,7 +220,7 @@ export default function ContentAnalyticsPage() {
                     />
                 </div>
 
-                <Card className='fp-surface border'>
+                <Card className='aegisone-surface border'>
                     <CardHeader>
                         <CardTitle>{t('admin.analytics.content.recent_links')}</CardTitle>
                         <CardDescription>{t('admin.analytics.content.recent_links_desc')}</CardDescription>
@@ -231,7 +231,7 @@ export default function ContentAnalyticsPage() {
                                 {redirects.recent_links.map((link) => (
                                     <li
                                         key={link.slug}
-                                        className='fp-surface-inset flex min-w-0 items-center gap-3 rounded-lg border px-3 py-2'
+                                        className='aegisone-surface-inset flex min-w-0 items-center gap-3 rounded-lg border px-3 py-2'
                                     >
                                         <ExternalLink className='text-muted-foreground h-4 w-4 shrink-0' aria-hidden />
                                         <span className='min-w-0 flex-1'>

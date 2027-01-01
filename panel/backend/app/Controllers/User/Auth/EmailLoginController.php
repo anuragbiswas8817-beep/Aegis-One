@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -185,7 +185,7 @@ class EmailLoginController
         $code = str_pad((string) random_int(100000, 999999), 6, '0', STR_PAD_LEFT);
         $expiresAt = date('Y-m-d H:i:s', strtotime('+10 minutes'));
 
-        // Store code in database (requires featherpanel_users.email_login_* columns from migrations)
+        // Store code in database (requires aegisone_users.email_login_* columns from migrations)
         if (
             !User::updateUser($userInfo['uuid'], [
                 'email_login_code' => $code,
@@ -200,7 +200,7 @@ class EmailLoginController
         }
 
         // Send email
-        $appName = $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
+        $appName = $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
         $appUrl = $config->getSetting(ConfigInterface::APP_URL, '');
         $appSupportUrl = $config->getSetting(ConfigInterface::APP_SUPPORT_URL, '');
 

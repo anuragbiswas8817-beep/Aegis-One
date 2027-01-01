@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,10 +27,10 @@ class ObservabilityConfigTest extends TestCase
 {
     protected function tearDown(): void
     {
-        unset($_ENV['FEATHERPANEL_LOG_FORMAT'], $_SERVER['FEATHERPANEL_LOG_FORMAT'], $_ENV['FEATHERPANEL_LOG_JSON_TARGET'], $_SERVER['FEATHERPANEL_LOG_JSON_TARGET']);
+        unset($_ENV['AEGISONE_LOG_FORMAT'], $_SERVER['AEGISONE_LOG_FORMAT'], $_ENV['AEGISONE_LOG_JSON_TARGET'], $_SERVER['AEGISONE_LOG_JSON_TARGET']);
 
-        putenv('FEATHERPANEL_LOG_FORMAT');
-        putenv('FEATHERPANEL_LOG_JSON_TARGET');
+        putenv('AEGISONE_LOG_FORMAT');
+        putenv('AEGISONE_LOG_JSON_TARGET');
         ObservabilityConfig::reset();
         parent::tearDown();
     }
@@ -107,14 +107,14 @@ class ObservabilityConfigTest extends TestCase
 
     public function testEnvironmentOverridesJsonLogging(): void
     {
-        $_ENV['FEATHERPANEL_LOG_FORMAT'] = 'json';
-        $_ENV['FEATHERPANEL_LOG_JSON_TARGET'] = 'both';
+        $_ENV['AEGISONE_LOG_FORMAT'] = 'json';
+        $_ENV['AEGISONE_LOG_JSON_TARGET'] = 'both';
 
         $cfg = ObservabilityConfig::normalize([], false);
         $this->assertTrue($cfg['log_json_enabled']);
         $this->assertSame('both', $cfg['log_json_target']);
 
-        $_ENV['FEATHERPANEL_LOG_JSON_TARGET'] = 'not-a-target';
+        $_ENV['AEGISONE_LOG_JSON_TARGET'] = 'not-a-target';
         $cfg = ObservabilityConfig::normalize([
             ObservabilityConfig::LOG_JSON_TARGET => 'stderr',
         ], false);

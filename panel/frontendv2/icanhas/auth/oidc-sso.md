@@ -1,6 +1,6 @@
 # OIDC login
 
-Browser SSO into FeatherPanel. Not the same as [API-key OAuth2](../api/oauth2.md).
+Browser SSO into AegisOne. Not the same as [API-key OAuth2](../api/oauth2.md).
 
 Providers are rows in the database (Admin → OIDC providers). Legacy single-provider settings still exist in config, but login loads providers by UUID.
 

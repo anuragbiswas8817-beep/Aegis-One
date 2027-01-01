@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class LogViewerEvent implements PluginEvent
      */
     public static function onLogViewed(): string
     {
-        return 'featherpanel:admin:log_viewer:viewed';
+        return 'aegisone:admin:log_viewer:viewed';
     }
 
     /**
@@ -35,7 +35,7 @@ class LogViewerEvent implements PluginEvent
      */
     public static function onLogCleared(): string
     {
-        return 'featherpanel:admin:log_viewer:cleared';
+        return 'aegisone:admin:log_viewer:cleared';
     }
 
     /**
@@ -43,7 +43,7 @@ class LogViewerEvent implements PluginEvent
      */
     public static function onLogsUploaded(): string
     {
-        return 'featherpanel:admin:log_viewer:uploaded';
+        return 'aegisone:admin:log_viewer:uploaded';
     }
 
     // Log Viewer Error Events
@@ -52,6 +52,6 @@ class LogViewerEvent implements PluginEvent
      */
     public static function onLogViewerError(): string
     {
-        return 'featherpanel:admin:log_viewer:error';
+        return 'aegisone:admin:log_viewer:error';
     }
 }

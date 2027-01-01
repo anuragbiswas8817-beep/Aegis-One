@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -32,9 +32,9 @@ export function MobileBottomNav({ pathname, onMenuClick }: { pathname: string; o
     return (
         <nav
             aria-label={t('navbar.bottom_nav.label')}
-            className='fp-bottom-nav fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:hidden'
+            className='aegisone-bottom-nav fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:hidden'
         >
-            <div className='fp-chrome-surface border-border/60 mx-auto flex max-w-md items-stretch justify-around rounded-lg border p-1 shadow-[0_-8px_30px_-16px_hsl(var(--fp-shadow)/0.35)]'>
+            <div className='aegisone-chrome-surface border-border/60 mx-auto flex max-w-md items-stretch justify-around rounded-lg border p-1 shadow-[0_-8px_30px_-16px_hsl(var(--aegisone-shadow)/0.35)]'>
                 {items.map((item) => {
                     const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);
                     return (

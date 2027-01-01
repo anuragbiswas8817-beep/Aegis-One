@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,13 +21,13 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import api from '@/lib/api';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { SimplePieChart } from '@/components/admin/analytics/SharedCharts';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Mail, CheckCircle, XCircle, Activity, Bot, KeyRound, ShieldCheck, UserCircle } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 
 interface MailQueueStats {
     total_queued: number;
@@ -126,28 +126,28 @@ export default function SystemAnalyticsPage() {
                                     today: String(stats.today ?? 0),
                                 })}
                                 icon={Mail}
-                                className='fp-surface border'
+                                className='aegisone-surface border'
                             />
                             <ResourceCard
                                 title={stats.total_sent.toString()}
                                 subtitle={t('admin.analytics.system.sent')}
                                 description={t('admin.analytics.system.delivered')}
                                 icon={CheckCircle}
-                                className='fp-surface border'
+                                className='aegisone-surface border'
                             />
                             <ResourceCard
                                 title={stats.total_failed.toString()}
                                 subtitle={t('admin.analytics.system.failed')}
                                 description={t('admin.analytics.system.errors')}
                                 icon={XCircle}
-                                className='fp-surface border'
+                                className='aegisone-surface border'
                             />
                             <ResourceCard
                                 title={`${stats.success_rate}%`}
                                 subtitle={t('admin.analytics.system.success_rate')}
                                 description={t('admin.analytics.system.delivery_rate')}
                                 icon={Activity}
-                                className='fp-surface border'
+                                className='aegisone-surface border'
                             />
                         </div>
 
@@ -160,7 +160,7 @@ export default function SystemAnalyticsPage() {
                                         count: featureStats.chatbot_messages.toString(),
                                     })}
                                     icon={Bot}
-                                    className='fp-surface border'
+                                    className='aegisone-surface border'
                                 />
                                 <ResourceCard
                                     title={featureStats.chatbot_active_users_30d.toString()}
@@ -169,7 +169,7 @@ export default function SystemAnalyticsPage() {
                                         count: featureStats.avg_messages_per_conversation.toString(),
                                     })}
                                     icon={UserCircle}
-                                    className='fp-surface border'
+                                    className='aegisone-surface border'
                                 />
                                 <ResourceCard
                                     title={featureStats.api_clients.toString()}
@@ -179,7 +179,7 @@ export default function SystemAnalyticsPage() {
                                         pending: String(featureStats.oauth2_pending_authorizations ?? 0),
                                     })}
                                     icon={KeyRound}
-                                    className='fp-surface border'
+                                    className='aegisone-surface border'
                                 />
                                 <ResourceCard
                                     title={featureStats.oidc_enabled_providers.toString()}
@@ -188,7 +188,7 @@ export default function SystemAnalyticsPage() {
                                         total: String(featureStats.oidc_providers ?? 0),
                                     })}
                                     icon={ShieldCheck}
-                                    className='fp-surface border'
+                                    className='aegisone-surface border'
                                 />
                             </div>
                         )}
@@ -206,7 +206,7 @@ export default function SystemAnalyticsPage() {
                                 />
                             </div>
 
-                            <Card className='fp-surface border md:col-span-2'>
+                            <Card className='aegisone-surface border md:col-span-2'>
                                 <CardHeader>
                                     <CardTitle>{t('admin.analytics.system.recent_activity')}</CardTitle>
                                     <CardDescription>

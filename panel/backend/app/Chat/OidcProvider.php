@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,11 +18,11 @@
 namespace App\Chat;
 
 /**
- * OIDC provider model for CRUD operations on the featherpanel_oidc_providers table.
+ * OIDC provider model for CRUD operations on the aegisone_oidc_providers table.
  */
 class OidcProvider
 {
-    private static string $table = 'featherpanel_oidc_providers';
+    private static string $table = 'aegisone_oidc_providers';
 
     /**
      * Create a new OIDC provider.

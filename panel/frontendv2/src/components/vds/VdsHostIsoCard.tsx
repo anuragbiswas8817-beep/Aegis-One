@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { Loader2, Server } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { VdsIsoDialog } from '@/components/vds/VdsIsoDialog';
 import { useTranslation } from '@/contexts/TranslationContext';
@@ -111,7 +111,7 @@ export function VdsHostIsoCard({ vmId, features, canSettings, onChanged }: VdsHo
                                 {t('vds.settings.iso.loading')}
                             </div>
                         ) : mountedIso ? (
-                            <div className='fp-surface-inset flex flex-col gap-1 rounded-lg border px-3 py-2'>
+                            <div className='aegisone-surface-inset flex flex-col gap-1 rounded-lg border px-3 py-2'>
                                 <div className='truncate font-mono text-sm font-semibold'>
                                     {mountedIso.filename ?? mountedIso.volid}
                                 </div>

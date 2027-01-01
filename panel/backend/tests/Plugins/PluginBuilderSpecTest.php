@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -379,7 +379,7 @@ class PluginBuilderSpecTest extends TestCase
                 'version' => '1.0.0',
                 'flags' => ['hasEvents'],
                 'target' => 'v1.5.6',
-                'icon' => 'https://github.com/featherpanel-com.png',
+                'icon' => 'https://github.com/aegisone-com.png',
                 'dependencies' => [],
                 'requiredConfigs' => [],
             ],

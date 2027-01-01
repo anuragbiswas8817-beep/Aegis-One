@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -42,10 +42,10 @@ import { triggerSignedUrlDownload } from '@/lib/trigger-signed-download';
 import type { FileObject } from '@/types/server';
 import { DEFAULT_DB_DIRECTORY } from '@/components/server/backup/backup-payload';
 
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogTitle, DialogDescription, DialogHeader, DialogFooter } from '@/components/ui/dialog';
 import {
@@ -306,7 +306,7 @@ export function DatabaseDumpsPanel({ uuidShort, directory = DEFAULT_DB_DIRECTORY
             </div>
 
             {(canDelete || canDownload) && filtered.length > 0 && (
-                <div className='fp-surface-solid flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3'>
+                <div className='aegisone-surface-solid flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3'>
                     <div className='flex items-center gap-3'>
                         <Checkbox
                             checked={allSelected}

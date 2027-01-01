@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ import {
     DialogFooter,
     DialogDescription,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Label } from '@/components/ui/label';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { filesApi } from '@/lib/files-api';
@@ -166,7 +166,7 @@ export function FileTransferDialog({
                         </div>
                         <div className='space-y-2'>
                             <Label className='text-sm font-medium'>{t('files.transfer.mode')}</Label>
-                            <div className='fp-surface-inset flex gap-1 rounded-lg border p-1'>
+                            <div className='aegisone-surface-inset flex gap-1 rounded-lg border p-1'>
                                 {(['copy', 'move'] as const).map((m) => (
                                     <button
                                         key={m}
@@ -187,8 +187,8 @@ export function FileTransferDialog({
                         </div>
                         <div className='space-y-2'>
                             <Label className='text-sm font-medium'>{t('files.transfer.destination')}</Label>
-                            <div className='fp-surface-inset rounded-lg border'>
-                                <div className='flex items-center gap-2 border-b border-[var(--fp-surface-border)] px-3 py-2 font-mono text-xs'>
+                            <div className='aegisone-surface-inset rounded-lg border'>
+                                <div className='flex items-center gap-2 border-b border-[var(--aegisone-surface-border)] px-3 py-2 font-mono text-xs'>
                                     {parent !== null && (
                                         <button
                                             type='button'

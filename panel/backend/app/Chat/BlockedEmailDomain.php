@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ use App\Helpers\BlockedEmailDomainImportUrlValidator;
  */
 class BlockedEmailDomain
 {
-    private static string $table = 'featherpanel_blocked_email_domains';
+    private static string $table = 'aegisone_blocked_email_domains';
 
     /** Bundled disposable-domain lines (domains_mx.txt) for admin “import preset”. */
     public static function presetFilePath(): string
@@ -206,7 +206,7 @@ class BlockedEmailDomain
                 'http_errors' => false,
                 'allow_redirects' => false,
                 'headers' => [
-                    'User-Agent' => 'FeatherPanel-BlockedEmailDomainImport/1.0',
+                    'User-Agent' => 'AegisOne-BlockedEmailDomainImport/1.0',
                     'Accept' => 'text/plain,text/*,*/*;q=0.8',
                 ],
             ]);

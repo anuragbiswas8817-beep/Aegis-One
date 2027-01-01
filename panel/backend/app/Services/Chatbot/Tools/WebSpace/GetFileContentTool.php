@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@
 namespace App\Services\Chatbot\Tools\WebSpace;
 
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Services\Chatbot\Tools\ToolInterface;
 
 class GetFileContentTool implements ToolInterface
@@ -36,7 +36,7 @@ class GetFileContentTool implements ToolInterface
         if ($file === '') {
             return ['success' => false, 'error' => 'file path is required.'];
         }
-        $daemon = FeatherQuilldClient::getWebSpaceFileContents($access['webNode'], $access['uuid'], $file);
+        $daemon = AegisOneQuilldClient::getWebSpaceFileContents($access['webNode'], $access['uuid'], $file);
         if (!$daemon['ok']) {
             return ['success' => false, 'error' => $daemon['error'] ?? 'Failed to read file'];
         }

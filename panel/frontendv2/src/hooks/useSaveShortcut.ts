@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useEffect, useRef } from 'react';
 
-export const SAVE_SHORTCUT_ATTR = 'data-fp-save-shortcut';
+export const SAVE_SHORTCUT_ATTR = 'data-aegisone-save-shortcut';
 
 export type SaveShortcutOptions = {
     /** When false, the shortcut is not registered. Default true. */
@@ -121,8 +121,8 @@ function clickSaveButton(button: HTMLButtonElement | HTMLInputElement): boolean 
  * Resolve and trigger the best save target currently on screen:
  * 1) form containing the focused element
  * 2) form inside an open dialog/sheet overlay
- * 3) first visible page form with data-fp-save-shortcut
- * 4) button with data-fp-save-shortcut (page-header saves, etc.)
+ * 3) first visible page form with data-aegisone-save-shortcut
+ * 4) button with data-aegisone-save-shortcut (page-header saves, etc.)
  */
 export function triggerSaveShortcutTarget(root?: ParentNode | Document | null): boolean {
     const scope: ParentNode | Document = root ?? document;

@@ -1,12 +1,12 @@
 {
-	"name": "@featherpanel/mcp",
+	"name": "@aegisone/mcp",
 	"version": "1.4.0",
-	"description": "FeatherPanel MCP server - manage game servers, webspaces, and VDS from Claude, Cursor, and other MCP clients",
+	"description": "AegisOne MCP server - manage game servers, webspaces, and VDS from Claude, Cursor, and other MCP clients",
 	"type": "module",
 	"main": "dist/index.js",
 	"packageManager": "pnpm@12.31.0",
 	"bin": {
-		"featherpanel-mcp": "dist/stdio.js"
+		"aegisone-mcp": "dist/stdio.js"
 	},
 	"scripts": {
 		"dev": "tsx watch src/index.ts",
@@ -21,7 +21,7 @@
 		"node": ">=20"
 	},
 	"keywords": [
-		"featherpanel",
+		"aegisone",
 		"mcp",
 		"model-context-protocol"
 	],

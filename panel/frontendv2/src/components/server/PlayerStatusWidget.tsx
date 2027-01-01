@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -104,7 +104,7 @@ export default function PlayerStatusWidget({ uuidShort, pollingInterval = 30000 
     };
 
     return (
-        <div className='fp-surface rounded-lg border p-6'>
+        <div className='aegisone-surface rounded-lg border p-6'>
             {/* Header */}
             <div className='mb-4 flex items-center justify-between'>
                 <h3 className='text-muted-foreground flex items-center gap-2 text-sm font-medium'>

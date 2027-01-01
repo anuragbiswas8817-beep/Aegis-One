@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -50,13 +50,37 @@ class WingsUrlHelper
      */
     public static function buildBaseUrl(string $scheme, string $host, int $port, bool $behindProxy = false): string
     {
-        $host = rtrim($host, '/');
+        $host = self::formatHost($host);
 
         if ($behindProxy) {
             return "{$scheme}://{$host}";
         }
 
         return "{$scheme}://{$host}:{$port}";
+    }
+
+    /**
+     * Format a host for use in a URL authority: strip any scheme/path the
+     * caller may have included and bracket IPv6 literals, so
+     * "2001:db8::1" becomes "[2001:db8::1]" instead of the ambiguous
+     * "2001:db8::1:8080". Node FQDNs are stored unbracketed.
+     */
+    public static function formatHost(string $host): string
+    {
+        $host = trim($host);
+        if (str_contains($host, '://')) {
+            $host = (string) parse_url($host, PHP_URL_HOST);
+        }
+        $host = trim(rtrim($host, '/'));
+        if ($host !== '' && $host[0] === '[') {
+            return $host;
+        }
+        // "host:port" was already given explicitly; leave it untouched.
+        if (preg_match('/^[^:\[\]]+:\d+$/', $host) === 1) {
+            return $host;
+        }
+
+        return str_contains($host, ':') ? '[' . $host . ']' : $host;
     }
 
     /**

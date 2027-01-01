@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -329,7 +329,7 @@ class LogViewerController
     #[OA\Post(
         path: '/api/admin/log-viewer/upload',
         summary: 'Upload logs to MythicalSystems Paste',
-        description: 'Upload recent web and app logs to pastes.mythicalsystems.org and get shareable URLs. Requires ADMIN_ROOT permissions.',
+        description: 'Upload recent web and app logs to the configured paste service (AEGISONE_PASTE_URL) and get shareable URLs. Requires ADMIN_ROOT permissions.',
         tags: ['Admin - Log Viewer'],
         responses: [
             new OA\Response(
@@ -444,7 +444,7 @@ class LogViewerController
                 $webContent = $truncateContent(
                     LogHelper::readLastLines($webLogFile, $lineLimit),
                 );
-                $results['web'] = LogHelper::uploadPaste($webContent, 'featherpanel-web');
+                $results['web'] = LogHelper::uploadPaste($webContent, 'aegisone-web');
             } else {
                 // Do not fail the whole upload if web logs are missing - this is expected on some setups.
                 $results['web'] = [
@@ -459,7 +459,7 @@ class LogViewerController
                 $appContent = $truncateContent(
                     LogHelper::readLastLines($appLogFile, $lineLimit),
                 );
-                $results['app'] = LogHelper::uploadPaste($appContent, 'featherpanel-app');
+                $results['app'] = LogHelper::uploadPaste($appContent, 'aegisone-app');
             } else {
                 $results['app'] = [
                     'success' => false,
@@ -473,7 +473,7 @@ class LogViewerController
                 $mailContent = $truncateContent(
                     LogHelper::readLastLines($mailLogFile, $lineLimit),
                 );
-                $results['mail'] = LogHelper::uploadPaste($mailContent, 'featherpanel-mail');
+                $results['mail'] = LogHelper::uploadPaste($mailContent, 'aegisone-mail');
             } else {
                 $results['mail'] = [
                     'success' => false,
@@ -487,7 +487,7 @@ class LogViewerController
                 $runnerContent = $truncateContent(
                     LogHelper::readLastLines($runnerLogFile, $lineLimit),
                 );
-                $results['runner'] = LogHelper::uploadPaste($runnerContent, 'featherpanel-runner');
+                $results['runner'] = LogHelper::uploadPaste($runnerContent, 'aegisone-runner');
             } else {
                 $results['runner'] = [
                     'success' => false,

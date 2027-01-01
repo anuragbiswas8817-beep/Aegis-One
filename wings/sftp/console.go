@@ -12,12 +12,12 @@ import (
 	"github.com/apex/log"
 	"golang.org/x/crypto/ssh"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/environment/docker"
-	"github.com/mythicalltd/featherwings/internal/models"
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment/docker"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/models"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 // Same permission keys as router/websocket.
@@ -28,10 +28,10 @@ const (
 	permissionSendPowerRestart = "control.restart"
 )
 
-const sshConsoleMetaPrefix = ".featherwings"
+const sshConsoleMetaPrefix = ".aegisonewings"
 const sshConsoleShortPrefix = ".fw"
 
-// ErrSSHConsoleDisconnect is returned when the user runs a daemon quit command (e.g. .featherwings exit).
+// ErrSSHConsoleDisconnect is returned when the user runs a daemon quit command (e.g. .aegisonewings exit).
 var ErrSSHConsoleDisconnect = errors.New("ssh console: disconnect requested")
 
 // sshChannelOut serializes every Write to the SSH channel (log stream + echo + prompts).

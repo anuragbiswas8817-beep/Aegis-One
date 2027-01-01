@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -58,9 +58,9 @@ class WebAppController
         $config = App::getInstance(true)->getConfig();
         $enabled = $config->getSetting(ConfigInterface::APP_PWA_ENABLED, 'false') === 'true';
 
-        $appName = trim((string) $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'));
+        $appName = trim((string) $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'));
         if ($appName === '') {
-            $appName = 'FeatherPanel';
+            $appName = 'AegisOne';
         }
 
         $shortName = trim((string) $config->getSetting(ConfigInterface::APP_PWA_SHORT_NAME, ''));

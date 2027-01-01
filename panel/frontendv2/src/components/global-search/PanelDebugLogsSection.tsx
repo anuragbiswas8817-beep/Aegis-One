@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,8 +18,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { Copy, ExternalLink, Loader2, RefreshCw, Search, UploadCloud, X } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { adminSettingsApi } from '@/lib/admin-settings-api';
 import { copyToClipboard, cn } from '@/lib/utils';
@@ -282,7 +282,7 @@ export function PanelDebugLogsSection({ enabled }: { enabled: boolean }) {
                     </p>
                 ) : null}
 
-                <div className='fp-surface-inset rounded-lg border p-3'>
+                <div className='aegisone-surface-inset rounded-lg border p-3'>
                     <div className='mb-2 flex flex-wrap items-center justify-between gap-2'>
                         <p className='text-foreground text-xs font-medium'>
                             {t('globalSearch.debug.uploadAllTypesTitle')}

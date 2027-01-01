@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,8 +20,8 @@ import axios from 'axios';
 import { toast } from 'sonner';
 import { ShieldCheck, RefreshCw, FlaskConical, Play } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import { Select } from '@/components/ui/select-native';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -76,7 +76,7 @@ const toneClass: Record<Tone, string> = {
     ok: 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-400',
     warn: 'bg-amber-500/10 border-amber-500/25 text-amber-700 dark:text-amber-400',
     error: 'bg-red-500/10 border-red-500/25 text-red-700 dark:text-red-400',
-    muted: 'border-[var(--fp-surface-border)] bg-muted/40 text-muted-foreground',
+    muted: 'border-[var(--aegisone-surface-border)] bg-muted/40 text-muted-foreground',
 };
 
 function Pill({ tone, children }: { tone: Tone; children: React.ReactNode }) {
@@ -183,7 +183,7 @@ export function AllocationFirewallCard({ nodeId, form, setForm }: AllocationFire
         >
             <div className='space-y-6'>
                 <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
-                    <div className='flex items-start justify-between gap-4 rounded-lg border border-[var(--fp-surface-border)] p-4'>
+                    <div className='flex items-start justify-between gap-4 rounded-lg border border-[var(--aegisone-surface-border)] p-4'>
                         <div className='space-y-1'>
                             <Label htmlFor='allocation-firewall-enabled' className='text-sm font-medium'>
                                 {t('admin.node.allocation_firewall.enabled')}
@@ -222,7 +222,7 @@ export function AllocationFirewallCard({ nodeId, form, setForm }: AllocationFire
 
                 {pendingSave ? <Pill tone='warn'>{t('admin.node.allocation_firewall.save_to_apply')}</Pill> : null}
 
-                <div className='space-y-4 border-t border-[var(--fp-surface-border)] pt-6'>
+                <div className='space-y-4 border-t border-[var(--aegisone-surface-border)] pt-6'>
                     <div className='flex flex-wrap items-center justify-between gap-3'>
                         <h4 className='text-sm font-semibold'>{t('admin.node.allocation_firewall.status_title')}</h4>
                         <div className='flex flex-wrap gap-2'>
@@ -303,7 +303,7 @@ export function AllocationFirewallCard({ nodeId, form, setForm }: AllocationFire
                                     {status.families.map((f) => (
                                         <div
                                             key={f.family}
-                                            className='space-y-2 rounded-lg border border-[var(--fp-surface-border)] p-4'
+                                            className='space-y-2 rounded-lg border border-[var(--aegisone-surface-border)] p-4'
                                         >
                                             <div className='flex items-center justify-between gap-2'>
                                                 <span className='font-mono text-sm font-semibold'>{f.chain}</span>
@@ -353,7 +353,7 @@ export function AllocationFirewallCard({ nodeId, form, setForm }: AllocationFire
                     )}
 
                     {plan ? (
-                        <div className='space-y-3 rounded-lg border border-[var(--fp-surface-border)] p-4'>
+                        <div className='space-y-3 rounded-lg border border-[var(--aegisone-surface-border)] p-4'>
                             <div className='flex items-center justify-between gap-2'>
                                 <h5 className='text-sm font-semibold'>
                                     {t('admin.node.allocation_firewall.plan_title')}

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,18 +24,18 @@ use OpenApi\Attributes as OA;
 use App\Config\ConfigInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Services\FeatherCloud\FeatherCloudException;
-use App\Services\FeatherCloud\MythicTranslationsClient;
+use App\Services\AegisOneCloud\AegisOneCloudException;
+use App\Services\AegisOneCloud\MythicTranslationsClient;
 
 class MythicTranslationsController
 {
-    #[OA\Get(path: '/api/admin/cloud/translations/projects', summary: 'List Mythic translation projects', tags: ['Admin - FeatherCloud Translations'])]
+    #[OA\Get(path: '/api/admin/cloud/translations/projects', summary: 'List Mythic translation projects', tags: ['Admin - AegisOneCloud Translations'])]
     public function listProjects(Request $request): Response
     {
         return $this->proxy(static fn (MythicTranslationsClient $client): array => $client->listProjects(), 'Translation projects retrieved');
     }
 
-    #[OA\Get(path: '/api/admin/cloud/translations/projects/{slug}', summary: 'Get Mythic translation project', tags: ['Admin - FeatherCloud Translations'])]
+    #[OA\Get(path: '/api/admin/cloud/translations/projects/{slug}', summary: 'Get Mythic translation project', tags: ['Admin - AegisOneCloud Translations'])]
     public function getProject(Request $request, string $slug): Response
     {
         return $this->proxy(
@@ -44,7 +44,7 @@ class MythicTranslationsController
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/translations/projects/{slug}/locales', summary: 'List project locales', tags: ['Admin - FeatherCloud Translations'])]
+    #[OA\Get(path: '/api/admin/cloud/translations/projects/{slug}/locales', summary: 'List project locales', tags: ['Admin - AegisOneCloud Translations'])]
     public function listLocales(Request $request, string $slug): Response
     {
         return $this->proxy(
@@ -53,7 +53,7 @@ class MythicTranslationsController
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/translations/projects/{slug}/locales/{locale}', summary: 'Preview locale JSON', tags: ['Admin - FeatherCloud Translations'])]
+    #[OA\Get(path: '/api/admin/cloud/translations/projects/{slug}/locales/{locale}', summary: 'Preview locale JSON', tags: ['Admin - AegisOneCloud Translations'])]
     public function getLocale(Request $request, string $slug, string $locale): Response
     {
         if (!$this->isValidLocale($locale)) {
@@ -69,7 +69,7 @@ class MythicTranslationsController
     #[OA\Get(
         path: '/api/admin/cloud/translations/projects/{slug}/locales/{locale}/download',
         summary: 'Download locale JSON file stream',
-        tags: ['Admin - FeatherCloud Translations']
+        tags: ['Admin - AegisOneCloud Translations']
     )]
     public function downloadLocale(Request $request, string $slug, string $locale): Response
     {
@@ -85,7 +85,7 @@ class MythicTranslationsController
             $response->headers->set('Content-Disposition', 'attachment; filename="' . $locale . '.json"');
 
             return $response;
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             return ApiResponse::error($e->getMessage(), $e->getErrorCode(), $e->getHttpStatusCode());
         } catch (\Throwable $e) {
             return ApiResponse::error('Failed to download locale: ' . $e->getMessage(), 'INTERNAL_ERROR', 500);
@@ -95,7 +95,7 @@ class MythicTranslationsController
     #[OA\Post(
         path: '/api/admin/cloud/translations/projects/{slug}/locales/{locale}/install',
         summary: 'Download Mythic locale and install into panel translations',
-        tags: ['Admin - FeatherCloud Translations']
+        tags: ['Admin - AegisOneCloud Translations']
     )]
     public function installLocale(Request $request, string $slug, string $locale): Response
     {
@@ -167,7 +167,7 @@ class MythicTranslationsController
                 'size' => $written,
                 'path' => $fileCode . '.json',
             ], 'Translation locale installed successfully', 200);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             return ApiResponse::error($e->getMessage(), $e->getErrorCode(), $e->getHttpStatusCode());
         } catch (\Throwable $e) {
             App::getInstance(true)->getLogger()->error('Mythic translation install failed: ' . $e->getMessage());
@@ -176,11 +176,11 @@ class MythicTranslationsController
         }
     }
 
-    #[OA\Get(path: '/api/admin/cloud/translations/settings', summary: 'Get Mythic translations client settings', tags: ['Admin - FeatherCloud Translations'])]
+    #[OA\Get(path: '/api/admin/cloud/translations/settings', summary: 'Get Mythic translations client settings', tags: ['Admin - AegisOneCloud Translations'])]
     public function getSettings(Request $request): Response
     {
         $config = App::getInstance(true)->getConfig();
-        $project = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_TRANSLATE_PROJECT, '') ?? ''));
+        $project = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_TRANSLATE_PROJECT, '') ?? ''));
 
         return ApiResponse::success([
             'base_url' => MythicTranslationsClient::resolveBaseUrl(),
@@ -202,7 +202,7 @@ class MythicTranslationsController
             $data = $callback(new MythicTranslationsClient());
 
             return ApiResponse::success($data, $successMessage, 200);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             $status = $e->getHttpStatusCode();
             if ($status === 401) {
                 $status = 503;

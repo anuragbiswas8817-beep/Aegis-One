@@ -18,7 +18,7 @@ backend/storage/addons/{identifier}/
 4. Namespace `App\Addons\{identifier}`
 5. Implements `AppPlugin`
 
-## `.fpa` packages
+## `.aegisone` packages
 
 Password-protected ZIP used by marketplace / upload install.
 

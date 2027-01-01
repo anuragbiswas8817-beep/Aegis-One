@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ import axios from 'axios';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
 import { Loader2, UserPlus } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { formatApiDate } from '@/lib/dateUtils';
@@ -63,7 +63,7 @@ export default function SubuserInvitePage() {
 
     return (
         <div className='mx-auto max-w-lg py-12'>
-            <div className='fp-surface space-y-5 rounded-lg border p-6'>
+            <div className='aegisone-surface space-y-5 rounded-lg border p-6'>
                 <div className='flex items-center gap-3'>
                     <UserPlus className='text-primary h-6 w-6' />
                     <h1 className='text-xl font-semibold'>{t('serverSubusers.invites.acceptTitle')}</h1>

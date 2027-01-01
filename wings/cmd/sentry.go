@@ -7,8 +7,8 @@ import (
 	"github.com/apex/log"
 	"github.com/getsentry/sentry-go"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 // initSentry configures the Sentry SDK for GlitchTip (or any Sentry-compatible
@@ -30,7 +30,7 @@ func initSentry() {
 	err := sentry.Init(sentry.ClientOptions{
 		Dsn:              cfg.Dsn,
 		Environment:      cfg.Environment,
-		Release:          "featherwings@" + system.Version,
+		Release:          "aegisonewings@" + system.Version,
 		ServerName:       config.Get().Uuid,
 		TracesSampleRate: sampleRate,
 	})

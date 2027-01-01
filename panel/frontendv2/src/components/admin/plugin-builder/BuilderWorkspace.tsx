@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -33,8 +33,8 @@ import {
 } from 'lucide-react';
 import './builder-studio.css';
 import { toast } from 'sonner';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useDeveloperMode } from '@/hooks/useDeveloperMode';
@@ -292,7 +292,7 @@ export function BuilderWorkspace({
             const response = await axios.post('/api/admin/plugin-builder/export', { spec }, { responseType: 'blob' });
             const disposition = String(response.headers['content-disposition'] ?? '');
             const match = disposition.match(/filename="([^"]+)"/);
-            const filename = match?.[1] ?? `${spec.meta.identifier || 'plugin'}.fpa`;
+            const filename = match?.[1] ?? `${spec.meta.identifier || 'plugin'}.aegisone`;
             const url = URL.createObjectURL(response.data as Blob);
             const link = document.createElement('a');
             link.href = url;
@@ -411,12 +411,12 @@ export function BuilderWorkspace({
         settings: <ArchitecturePanel spec={spec} catalog={catalog} onChange={updateSpec} />,
         ship:
             variant === 'studio' ? (
-                <div className='fp-builder-ship'>
-                    <div className='fp-builder-ship__bar'>
+                <div className='aegisone-builder-ship'>
+                    <div className='aegisone-builder-ship__bar'>
                         <p>{t('admin.builder.ship.description')}</p>
                         <button
                             type='button'
-                            className='fp-builder-toolbtn'
+                            className='aegisone-builder-toolbtn'
                             disabled={busy}
                             onClick={() => void generate(true)}
                             data-testid='plugin-builder-generate'
@@ -426,7 +426,7 @@ export function BuilderWorkspace({
                         </button>
                         <button
                             type='button'
-                            className='fp-builder-toolbtn'
+                            className='aegisone-builder-toolbtn'
                             disabled={busy}
                             onClick={() => void exportPlugin()}
                             data-testid='plugin-builder-export'
@@ -436,7 +436,7 @@ export function BuilderWorkspace({
                         </button>
                         <button
                             type='button'
-                            className='fp-builder-toolbtn fp-builder-toolbtn--accent'
+                            className='aegisone-builder-toolbtn aegisone-builder-toolbtn--accent'
                             disabled={busy}
                             onClick={() => void install(confirmOverwrite)}
                             data-testid='plugin-builder-install'
@@ -451,7 +451,7 @@ export function BuilderWorkspace({
                 </div>
             ) : (
                 <div className='space-y-4'>
-                    <div className='fp-surface-inset flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4'>
                         <div>
                             <p className='text-sm font-semibold'>{t('admin.builder.ship.title')}</p>
                             <p className='text-muted-foreground text-sm'>{t('admin.builder.ship.description')}</p>
@@ -476,12 +476,12 @@ export function BuilderWorkspace({
             <div className='flex h-full min-h-0 flex-1 flex-col' data-testid='builder-studio-workspace'>
                 {studioChrome}
                 {tipCopy && (
-                    <div className='fp-builder-tip' data-testid='builder-studio-tip'>
+                    <div className='aegisone-builder-tip' data-testid='builder-studio-tip'>
                         <strong>{tipStep}/3</strong>
                         <span>{tipCopy}</span>
                         <button
                             type='button'
-                            className='fp-builder-toolbtn'
+                            className='aegisone-builder-toolbtn'
                             onClick={() => {
                                 if (tipStep >= 3) {
                                     onTipStepChange?.(0);
@@ -498,7 +498,7 @@ export function BuilderWorkspace({
                     </div>
                 )}
                 {errors.length > 0 && (
-                    <div className='fp-builder-errors'>
+                    <div className='aegisone-builder-errors'>
                         <ul>
                             {errors.map((error) => (
                                 <li key={error}>{error}</li>
@@ -507,12 +507,12 @@ export function BuilderWorkspace({
                     </div>
                 )}
                 <div className='flex min-h-0 flex-1'>
-                    <aside className='fp-builder-modes'>
+                    <aside className='aegisone-builder-modes'>
                         {stages.map((item) => (
                             <button
                                 key={item.id}
                                 type='button'
-                                className={cn('fp-builder-mode', stage === item.id && 'is-active')}
+                                className={cn('aegisone-builder-mode', stage === item.id && 'is-active')}
                                 onClick={() => onStageChange?.(item.id)}
                                 data-testid={`builder-studio-stage-${item.id}`}
                                 title={item.label}
@@ -524,7 +524,7 @@ export function BuilderWorkspace({
                         <div className='mt-auto space-y-1'>
                             <button
                                 type='button'
-                                className='fp-builder-mode'
+                                className='aegisone-builder-mode'
                                 onClick={() => setGalleryOpen(true)}
                                 data-testid='builder-studio-templates'
                                 title={t('admin.dev.plugin_builder.actions.templates')}
@@ -534,7 +534,7 @@ export function BuilderWorkspace({
                             </button>
                             <button
                                 type='button'
-                                className={cn('fp-builder-mode', previewOpen && 'is-active')}
+                                className={cn('aegisone-builder-mode', previewOpen && 'is-active')}
                                 onClick={() => {
                                     setPreviewOpen((v) => !v);
                                 }}
@@ -546,11 +546,11 @@ export function BuilderWorkspace({
                             </button>
                         </div>
                     </aside>
-                    <div className='fp-builder-viewport relative'>
-                        <div className='fp-builder-split'>
-                            <div className='fp-builder-split__main'>{stagePanels[stage]}</div>
+                    <div className='aegisone-builder-viewport relative'>
+                        <div className='aegisone-builder-split'>
+                            <div className='aegisone-builder-split__main'>{stagePanels[stage]}</div>
                             {previewOpen && (
-                                <div className='fp-builder-preview-pane'>
+                                <div className='aegisone-builder-preview-pane'>
                                     <LivePreview
                                         html={previewHtml}
                                         loading={previewLoading}
@@ -573,7 +573,7 @@ export function BuilderWorkspace({
                         />
                     </div>
                 </div>
-                <div className='fp-builder-statusbar'>{studioStatus}</div>
+                <div className='aegisone-builder-statusbar'>{studioStatus}</div>
             </div>
         );
     }

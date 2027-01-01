@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,14 +19,14 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type Compon
 import { createPortal } from 'react-dom';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Bell, Compass, LayoutGrid, LayoutDashboard, Server, UserRound, X } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSession } from '@/contexts/SessionContext';
 import { parseApiDate } from '@/lib/dateUtils';
 import { cn } from '@/lib/utils';
 
 /** Synced through the UI preference sync (see lib/ui-prefs-sync.ts) so the tour shows once per account. */
-export const ONBOARDING_TOUR_KEY = 'featherpanel_onboarding_tour';
+export const ONBOARDING_TOUR_KEY = 'aegisone_onboarding_tour';
 /** Only accounts younger than this get the tour automatically; everyone can start it from the account menu. */
 const AUTO_START_MAX_AGE_DAYS = 14;
 
@@ -153,7 +153,7 @@ export function OnboardingTour() {
     const pad = 6;
 
     return createPortal(
-        <div className='fixed inset-0 z-[90]' role='dialog' aria-modal='true' aria-labelledby='fp-tour-title'>
+        <div className='fixed inset-0 z-[90]' role='dialog' aria-modal='true' aria-labelledby='aegisone-tour-title'>
             {rect ? (
                 <div
                     aria-hidden
@@ -167,18 +167,18 @@ export function OnboardingTour() {
                     }}
                 />
             ) : (
-                <div aria-hidden className='fp-scrim absolute inset-0' />
+                <div aria-hidden className='aegisone-scrim absolute inset-0' />
             )}
 
             <div
                 className={cn(
-                    'fp-menu-surface absolute rounded-lg border p-5 shadow-sm',
+                    'aegisone-menu-surface absolute rounded-lg border p-5 shadow-sm',
                     !rect && 'top-1/2 left-1/2 w-[min(24rem,calc(100vw-1.5rem))] -translate-x-1/2 -translate-y-1/2',
                 )}
                 style={cardStyle}
             >
                 <div className='flex items-start gap-3'>
-                    <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                    <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                         <step.icon className='h-5 w-5' />
                     </div>
                     <div className='min-w-0 flex-1'>
@@ -188,7 +188,7 @@ export function OnboardingTour() {
                                 total: String(STEPS.length),
                             })}
                         </p>
-                        <h2 id='fp-tour-title' className='mt-0.5 font-semibold'>
+                        <h2 id='aegisone-tour-title' className='mt-0.5 font-semibold'>
                             {t(TITLES[step.id])}
                         </h2>
                     </div>

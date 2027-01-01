@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
  */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,8 +22,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { use, useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { WebSpacePageHeader as PageHeader } from '@/components/webspace/WebSpacePageHeader';
-import { Button } from '@/components/featherui/Button';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { Button } from '@/components/aegisoneui/Button';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useWebSpacePermissions } from '@/hooks/useWebSpacePermissions';

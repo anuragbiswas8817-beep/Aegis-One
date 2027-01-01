@@ -1,6 +1,6 @@
 -- Add VM suspension email templates
 INSERT INTO
-	`featherpanel_mail_templates` (
+	`aegisone_mail_templates` (
 		`name`,
 		`subject`,
 		`body`,

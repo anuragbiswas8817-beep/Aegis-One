@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -91,7 +91,7 @@ export default function AuthShell({ children }: { children: ReactNode }) {
                 <div aria-hidden className='pointer-events-none absolute inset-0 overflow-hidden'>
                     <div className='animate-auth-blob-1 bg-primary/25 dark:bg-primary/20 absolute -top-40 -left-32 h-[30rem] w-[30rem] rounded-full blur-3xl will-change-transform motion-reduce:animate-none' />
                     <div className='animate-auth-blob-2 bg-primary/15 absolute -right-40 -bottom-48 h-[34rem] w-[34rem] rounded-full blur-3xl will-change-transform motion-reduce:animate-none' />
-                    <div className='fp-auth-grid absolute inset-0' />
+                    <div className='aegisone-auth-grid absolute inset-0' />
                 </div>
             ) : null}
 
@@ -107,7 +107,7 @@ export default function AuthShell({ children }: { children: ReactNode }) {
                         {brand}
                         <div className='max-w-sm space-y-6'>
                             {asideImage ? (
-                                <div className='fp-surface overflow-hidden rounded-lg border'>
+                                <div className='aegisone-surface overflow-hidden rounded-lg border'>
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img src={asideImage} alt='' className='aspect-[16/9] w-full object-cover' />
                                 </div>
@@ -152,9 +152,9 @@ export default function AuthShell({ children }: { children: ReactNode }) {
                     <div className='flex flex-1 flex-col justify-start sm:justify-center'>
                         <div className='relative isolate mx-auto w-full max-w-sm md:max-w-[44rem]'>
                             {showSpotlight ? (
-                                <div className='fp-surface mb-5 rounded-lg border p-5'>
+                                <div className='aegisone-surface mb-5 rounded-lg border p-5'>
                                     <div className='flex items-start gap-3'>
-                                        <span className='fp-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-md'>
+                                        <span className='aegisone-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-md'>
                                             <Server className='h-4 w-4' />
                                         </span>
                                         <div className='min-w-0'>

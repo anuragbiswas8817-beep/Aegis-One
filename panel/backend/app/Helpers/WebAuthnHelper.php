@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -86,8 +86,8 @@ final class WebAuthnHelper
     public static function getRpEntity(): PublicKeyCredentialRpEntity
     {
         // PublicKeyCredentialRpEntity::create(string $name, ?string $id) first is display name, second is RP id (hostname).
-        $displayName = App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
-        $displayName = is_string($displayName) && $displayName !== '' ? $displayName : 'FeatherPanel';
+        $displayName = App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
+        $displayName = is_string($displayName) && $displayName !== '' ? $displayName : 'AegisOne';
 
         return PublicKeyCredentialRpEntity::create($displayName, self::getRpId());
     }
@@ -142,7 +142,7 @@ final class WebAuthnHelper
     }
 
     /**
-     * @param array<string, mixed> $row from featherpanel_user_passkeys
+     * @param array<string, mixed> $row from aegisone_user_passkeys
      */
     public static function credentialRecordFromRow(array $row): CredentialRecord
     {

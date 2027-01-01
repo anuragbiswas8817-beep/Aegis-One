@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,9 +24,9 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { MailCategory } from '@/lib/mail-templates';
 import Permissions from '@/lib/permissions';
-import { Button } from '@/components/featherui/Button';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { Button } from '@/components/aegisoneui/Button';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 
@@ -128,7 +128,7 @@ export function MailDeliveryPanel() {
                                 </Button>
                             )}
                         </div>
-                        <div className='fp-surface divide-border divide-y rounded-lg border'>
+                        <div className='aegisone-surface divide-border divide-y rounded-lg border'>
                             {types.map((type) => {
                                 const id = `mail-type-${type.key}`;
                                 const notes = [

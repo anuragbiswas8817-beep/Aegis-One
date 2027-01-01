@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,13 +20,13 @@ export type BuilderTheme = 'light' | 'dark';
 /** Isolate a preview or canvas so it can follow (or override) the panel theme via CSS variables. */
 export function builderThemeProps(theme: BuilderTheme): {
     className: string;
-    'data-fp-theme': BuilderTheme;
+    'data-aegisone-theme': BuilderTheme;
     'data-fos-theme': BuilderTheme;
     style: { colorScheme: BuilderTheme };
 } {
     return {
         className: cn(theme),
-        'data-fp-theme': theme,
+        'data-aegisone-theme': theme,
         'data-fos-theme': theme,
         style: { colorScheme: theme },
     };

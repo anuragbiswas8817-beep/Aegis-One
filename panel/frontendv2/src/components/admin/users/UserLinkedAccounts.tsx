@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,8 +17,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import type { ComponentType, ReactNode } from 'react';
 import { KeyRound, Link2, Mail, ShieldCheck, Trash2, UserCheck } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { PageCard } from '@/components/featherui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { Sensitive } from '@/components/common/Sensitive';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
@@ -37,7 +37,7 @@ function Block({
     children: ReactNode;
 }) {
     return (
-        <div className='fp-surface-inset min-w-0 space-y-1.5 rounded-lg border p-3'>
+        <div className='aegisone-surface-inset min-w-0 space-y-1.5 rounded-lg border p-3'>
             <div className='flex min-w-0 items-center justify-between gap-2'>
                 <h3 className='text-muted-foreground flex min-w-0 items-center gap-1.5 text-xs font-medium'>
                     <Icon className='h-3.5 w-3.5 shrink-0' />
@@ -202,7 +202,7 @@ export function UserLinkedAccounts({
                     <h3 className='text-muted-foreground text-xs font-medium'>
                         {t('admin.users.edit.linked.sso_identities')}
                     </h3>
-                    <ul className='divide-y divide-[var(--fp-surface-border)] rounded-lg border border-[var(--fp-surface-border)] text-sm'>
+                    <ul className='divide-y divide-[var(--aegisone-surface-border)] rounded-lg border border-[var(--aegisone-surface-border)] text-sm'>
                         {identities.map((identity) => (
                             <li
                                 key={`${identity.provider}-${identity.email ?? ''}-${identity.created_at ?? ''}`}

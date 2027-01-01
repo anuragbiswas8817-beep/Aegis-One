@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,12 +18,12 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { SshxSupportTab } from '@/components/admin/SshxSupportTab';
 import { BookOpen, LifeBuoy, MessageSquare, Terminal, UploadCloud } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 
 type SupportTab = 'sshx' | 'resources';
 
@@ -82,7 +82,7 @@ export default function AdminSupportPage() {
                             icon={MessageSquare}
                         >
                             <Button variant='outline' asChild>
-                                <a href='https://discord.mythical.systems' target='_blank' rel='noopener noreferrer'>
+                                <a href='https://github.com/anuragbiswas8817-beep/Aegis-One/issues' target='_blank' rel='noopener noreferrer'>
                                     {t('admin.support.resources.open_discord')}
                                 </a>
                             </Button>
@@ -95,7 +95,7 @@ export default function AdminSupportPage() {
                             className='lg:col-span-2'
                         >
                             <Button variant='outline' asChild>
-                                <a href='https://docs.featherpanel.com' target='_blank' rel='noopener noreferrer'>
+                                <a href='https://docs.aegisone.com' target='_blank' rel='noopener noreferrer'>
                                     {t('admin.support.resources.open_docs')}
                                 </a>
                             </Button>

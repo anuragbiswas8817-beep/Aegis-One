@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -40,12 +40,12 @@ import {
     MonitorSmartphone,
     Globe,
 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Select } from '@/components/ui/select-native';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -85,7 +85,7 @@ import { useSettings } from '@/contexts/SettingsContext';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
 import { formatDateTimeInTz, formatRelativeTime } from '@/lib/dateUtils';
 import { RoleBadge } from '@/components/RoleBadge';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 import { Sensitive } from '@/components/common/Sensitive';
 import { NodeVisibilityEditor } from '@/components/admin/NodeVisibilityEditor';
@@ -792,7 +792,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
             <div className='grid grid-cols-1 gap-4 lg:grid-cols-3'>
                 <div className='min-w-0 space-y-4 lg:col-span-2'>
                     <PageCard compact title={t('admin.users.edit.form.title')} icon={User}>
-                        <form onSubmit={handleSubmit} className='space-y-4' data-fp-save-shortcut>
+                        <form onSubmit={handleSubmit} className='space-y-4' data-aegisone-save-shortcut>
                             <div className='grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2'>
                                 <div>
                                     <FieldLabel htmlFor='edit-username' label={t('admin.users.edit.form.username')} />
@@ -810,7 +810,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                                     <Input
                                         id='edit-email'
                                         type='email'
-                                        data-fp-sensitive=''
+                                        data-aegisone-sensitive=''
                                         value={editForm.email}
                                         onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
                                         placeholder={t('admin.users.create.form.email_placeholder')}
@@ -912,7 +912,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                                     />
                                 </div>
                             </div>
-                            <div className='flex justify-end border-t border-[var(--fp-surface-border)] pt-3'>
+                            <div className='flex justify-end border-t border-[var(--aegisone-surface-border)] pt-3'>
                                 <Button type='submit' size='sm' disabled={submitting}>
                                     {submitting ? (
                                         <>
@@ -1004,7 +1004,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                         <div className='overflow-x-auto'>
                             <table className='w-full text-sm'>
                                 <thead>
-                                    <tr className='border-b border-[var(--fp-surface-border)] text-left'>
+                                    <tr className='border-b border-[var(--aegisone-surface-border)] text-left'>
                                         <th className='text-muted-foreground px-3 py-2 font-medium'>
                                             {t('admin.users.edit.servers.name')}
                                         </th>
@@ -1030,7 +1030,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                                         ownedServers.map((server) => (
                                             <tr
                                                 key={server.id}
-                                                className='hover:bg-foreground/[0.04] border-b border-[var(--fp-surface-border)] transition-colors last:border-0'
+                                                className='hover:bg-foreground/[0.04] border-b border-[var(--aegisone-surface-border)] transition-colors last:border-0'
                                             >
                                                 <td className='px-3 py-2'>
                                                     <div className='font-medium'>{server.name}</div>
@@ -1086,7 +1086,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                         <div className='overflow-x-auto'>
                             <table className='w-full text-sm'>
                                 <thead>
-                                    <tr className='border-b border-[var(--fp-surface-border)] text-left'>
+                                    <tr className='border-b border-[var(--aegisone-surface-border)] text-left'>
                                         <th className='text-muted-foreground px-3 py-2 font-medium'>
                                             {t('admin.users.edit.activities.name')}
                                         </th>
@@ -1112,7 +1112,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                                         user.activities.map((activity, index) => (
                                             <tr
                                                 key={index}
-                                                className='hover:bg-foreground/[0.04] border-b border-[var(--fp-surface-border)] transition-colors last:border-0'
+                                                className='hover:bg-foreground/[0.04] border-b border-[var(--aegisone-surface-border)] transition-colors last:border-0'
                                             >
                                                 <td className='px-3 py-2 font-medium'>{activity.name}</td>
                                                 <td className='text-muted-foreground px-3 py-2'>{activity.context}</td>
@@ -1153,7 +1153,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                             {t('admin.users.edit.potential_alts.description')}
                         </p>
                         {altSourceIps.length > 0 && (
-                            <div className='fp-surface-inset mb-3 rounded-lg border p-3'>
+                            <div className='aegisone-surface-inset mb-3 rounded-lg border p-3'>
                                 <p className='text-muted-foreground mb-2 text-xs font-medium'>
                                     {t('admin.users.edit.potential_alts.source_ips')}
                                 </p>
@@ -1167,7 +1167,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                             </div>
                         )}
                         {altSourceDevices.length > 0 && (
-                            <div className='fp-surface-inset mb-3 rounded-lg border p-3'>
+                            <div className='aegisone-surface-inset mb-3 rounded-lg border p-3'>
                                 <p className='text-muted-foreground mb-2 text-xs font-medium'>
                                     {t('admin.users.edit.potential_alts.source_devices')}
                                 </p>
@@ -1183,7 +1183,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                         <div className='overflow-x-auto'>
                             <table className='w-full text-sm'>
                                 <thead>
-                                    <tr className='border-b border-[var(--fp-surface-border)] text-left'>
+                                    <tr className='border-b border-[var(--aegisone-surface-border)] text-left'>
                                         <th className='text-muted-foreground px-3 py-2 font-medium'>
                                             {t('admin.users.edit.potential_alts.user')}
                                         </th>
@@ -1215,7 +1215,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                                         potentialAlts.map((alt) => (
                                             <tr
                                                 key={alt.uuid}
-                                                className='hover:bg-foreground/[0.04] border-b border-[var(--fp-surface-border)] transition-colors last:border-0'
+                                                className='hover:bg-foreground/[0.04] border-b border-[var(--aegisone-surface-border)] transition-colors last:border-0'
                                             >
                                                 <td className='px-3 py-2'>
                                                     <div className='flex items-center gap-3'>
@@ -1363,7 +1363,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                         <div className='overflow-x-auto'>
                             <table className='w-full text-sm'>
                                 <thead>
-                                    <tr className='border-b border-[var(--fp-surface-border)] text-left'>
+                                    <tr className='border-b border-[var(--aegisone-surface-border)] text-left'>
                                         <th className='text-muted-foreground px-3 py-2 font-medium'>
                                             {t('admin.users.edit.vds.hostname', { defaultValue: 'Hostname' })}
                                         </th>
@@ -1394,7 +1394,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                                         ownedVms.map((vm) => (
                                             <tr
                                                 key={vm.id}
-                                                className='hover:bg-foreground/[0.04] border-b border-[var(--fp-surface-border)] transition-colors last:border-0'
+                                                className='hover:bg-foreground/[0.04] border-b border-[var(--aegisone-surface-border)] transition-colors last:border-0'
                                             >
                                                 <td className='px-3 py-2'>
                                                     <div className='font-medium'>{vm.hostname || `VM #${vm.id}`}</div>
@@ -1470,7 +1470,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                         <div className='overflow-x-auto'>
                             <table className='w-full text-sm'>
                                 <thead>
-                                    <tr className='border-b border-[var(--fp-surface-border)] text-left'>
+                                    <tr className='border-b border-[var(--aegisone-surface-border)] text-left'>
                                         <th className='text-muted-foreground px-3 py-2 font-medium'>
                                             {t('admin.users.edit.webspaces.name')}
                                         </th>
@@ -1511,7 +1511,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                                         ownedWebSpaces.map((space) => (
                                             <tr
                                                 key={space.uuid}
-                                                className='border-b border-[var(--fp-surface-border)] last:border-0'
+                                                className='border-b border-[var(--aegisone-surface-border)] last:border-0'
                                             >
                                                 <td className='px-3 py-2'>
                                                     <div className='font-medium'>{space.name}</div>
@@ -1560,7 +1560,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                         <div className='overflow-x-auto'>
                             <table className='w-full text-sm'>
                                 <thead>
-                                    <tr className='border-b border-[var(--fp-surface-border)] text-left'>
+                                    <tr className='border-b border-[var(--aegisone-surface-border)] text-left'>
                                         <th className='text-muted-foreground px-3 py-2 font-medium'>
                                             {t('admin.users.edit.mails.subject')}
                                         </th>
@@ -1586,7 +1586,7 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                                         user.mails.map((mail) => (
                                             <tr
                                                 key={mail.id}
-                                                className='hover:bg-foreground/[0.04] border-b border-[var(--fp-surface-border)] transition-colors last:border-0'
+                                                className='hover:bg-foreground/[0.04] border-b border-[var(--aegisone-surface-border)] transition-colors last:border-0'
                                             >
                                                 <td className='px-3 py-2 font-medium'>{mail.subject}</td>
                                                 <td className='px-3 py-2'>
@@ -1671,14 +1671,14 @@ export default function UserEditPage({ params }: { params: Promise<{ uuid: strin
                         </DialogDescription>
                     </DialogHeader>
 
-                    <form onSubmit={handleSendEmail} className='mt-2 space-y-4' data-fp-save-shortcut>
+                    <form onSubmit={handleSendEmail} className='mt-2 space-y-4' data-aegisone-save-shortcut>
                         <div>
                             <Label htmlFor='send-email-recipient'>
                                 {t('admin.users.edit.actions.email.to', { defaultValue: 'To' })}
                             </Label>
                             <Input
                                 id='send-email-recipient'
-                                data-fp-sensitive=''
+                                data-aegisone-sensitive=''
                                 value={user.email || ''}
                                 readOnly
                                 className='mt-2'

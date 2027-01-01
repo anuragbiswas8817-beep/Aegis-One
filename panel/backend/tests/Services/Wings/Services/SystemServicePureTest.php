@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,11 +28,11 @@ use App\Services\Wings\Exceptions\WingsRequestException;
  */
 class SystemServicePureTest extends TestCase
 {
-    public function testIsFeatherWingsSystemShape(): void
+    public function testIsAegisOneWingsSystemShape(): void
     {
-        $this->assertTrue(SystemService::isFeatherWingsSystemShape(['system' => ['memory_bytes' => 1]]));
-        $this->assertFalse(SystemService::isFeatherWingsSystemShape(['architecture' => 'amd64']));
-        $this->assertFalse(SystemService::isFeatherWingsSystemShape(['system' => 'not-array']));
+        $this->assertTrue(SystemService::isAegisOneWingsSystemShape(['system' => ['memory_bytes' => 1]]));
+        $this->assertFalse(SystemService::isAegisOneWingsSystemShape(['architecture' => 'amd64']));
+        $this->assertFalse(SystemService::isAegisOneWingsSystemShape(['system' => 'not-array']));
     }
 
     public function testEmptyUtilizationMergesOverrides(): void

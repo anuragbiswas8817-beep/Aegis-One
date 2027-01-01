@@ -1,10 +1,10 @@
 /*
  * Create user inline (admin server owner picker).
  *
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,8 +21,8 @@ import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select-native';
 import { SheetFooter } from '@/components/ui/sheet';
@@ -134,7 +134,7 @@ export function OwnerCreateForm({ onCreated, onCancel, showFooter = true }: Owne
                     <Input
                         id='owner-create-email'
                         type='email'
-                        data-fp-sensitive=''
+                        data-aegisone-sensitive=''
                         value={form.email}
                         onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
                         placeholder={t('admin.users.create.form.email_placeholder')}
@@ -199,7 +199,7 @@ export function OwnerCreateForm({ onCreated, onCancel, showFooter = true }: Owne
                         type='button'
                         onClick={() => void handleSubmit()}
                         loading={submitting}
-                        data-fp-save-shortcut
+                        data-aegisone-save-shortcut
                     >
                         {t('admin.users.create.submit')}
                     </Button>

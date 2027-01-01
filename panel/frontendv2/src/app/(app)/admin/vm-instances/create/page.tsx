@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,12 +20,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { SizeInput } from '@/components/featherui/SizeInput';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { SizeInput } from '@/components/aegisoneui/SizeInput';
 import { Label } from '@/components/ui/label';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { StepIndicator } from '@/components/ui/step-indicator';
 import { SettingToggleCard } from '@/components/admin/SettingToggleCard';
 import { toast } from 'sonner';
@@ -796,10 +796,10 @@ export default function VmInstancesCreatePage() {
             <WidgetRenderer widgets={getWidgets('admin-vm-instances-create', 'after-header')} />
 
             {infraGate.status === 'blocked' && (
-                <div className='fp-surface mt-6 rounded-lg border'>
+                <div className='aegisone-surface mt-6 rounded-lg border'>
                     <div className='flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6'>
                         <div className='flex min-w-0 flex-1 gap-3'>
-                            <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
+                            <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
                                 <AlertTriangle className='h-4 w-4' aria-hidden />
                             </div>
                             <div className='min-w-0 space-y-1'>
@@ -853,7 +853,7 @@ export default function VmInstancesCreatePage() {
                 </div>
             )}
 
-            <div className='fp-surface mt-6 mb-6 rounded-lg border px-4 py-3.5'>
+            <div className='aegisone-surface mt-6 mb-6 rounded-lg border px-4 py-3.5'>
                 <StepIndicator steps={wizardSteps} currentStep={currentStep} onStepClick={setCurrentStep} />
                 {loadingPlans && (
                     <p className='text-muted-foreground mt-4 flex items-center gap-2 text-sm'>
@@ -863,7 +863,7 @@ export default function VmInstancesCreatePage() {
                 )}
             </div>
 
-            <form onSubmit={handleFormSubmit} className='min-h-[400px]' data-fp-save-shortcut>
+            <form onSubmit={handleFormSubmit} className='min-h-[400px]' data-aegisone-save-shortcut>
                 {currentStep === 1 && (
                     <div className='space-y-8'>
                         <PageCard
@@ -927,7 +927,7 @@ export default function VmInstancesCreatePage() {
                                                             setTemplatePickerOpen(true);
                                                         }
                                                     }}
-                                                    className='fp-surface-inset focus-visible:ring-ring flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+                                                    className='aegisone-surface-inset focus-visible:ring-ring flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
                                                 >
                                                     {selectedTemplate ? (
                                                         <div className='min-w-0'>
@@ -966,7 +966,7 @@ export default function VmInstancesCreatePage() {
                                             )}
                                         </div>
                                         {noFreeIpsAvailable && (
-                                            <div className='fp-surface-inset rounded-lg border p-4'>
+                                            <div className='aegisone-surface-inset rounded-lg border p-4'>
                                                 <p className='text-foreground text-sm font-medium'>
                                                     {t('admin.vmInstances.no_free_ips')}
                                                 </p>
@@ -1114,7 +1114,7 @@ export default function VmInstancesCreatePage() {
                                         {networks.map((row, index) => (
                                             <div
                                                 key={row.key}
-                                                className='fp-surface-inset flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center'
+                                                className='aegisone-surface-inset flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center'
                                             >
                                                 <div className='min-w-24'>
                                                     <div className='font-mono text-sm font-semibold'>{row.key}</div>
@@ -1134,7 +1134,7 @@ export default function VmInstancesCreatePage() {
                                                             openIpPickerForRow(row.key, 'browse');
                                                         }
                                                     }}
-                                                    className='fp-surface-inset focus-visible:ring-ring flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+                                                    className='aegisone-surface-inset focus-visible:ring-ring flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
                                                 >
                                                     {row.vm_ip_id != null ? (
                                                         <div className='min-w-0'>
@@ -1455,7 +1455,7 @@ export default function VmInstancesCreatePage() {
                     </p>
                 )}
 
-                <div className='fp-surface mt-8 flex items-center justify-between rounded-lg border p-6'>
+                <div className='aegisone-surface mt-8 flex items-center justify-between rounded-lg border p-6'>
                     <Button
                         type='button'
                         variant='outline'
@@ -1491,7 +1491,7 @@ export default function VmInstancesCreatePage() {
                             disabled={!canCreate || submitting || wizardBlockedByInfra || wizardNavWaitingInfra}
                             loading={submitting}
                             className='gap-2'
-                            data-fp-save-shortcut
+                            data-aegisone-save-shortcut
                         >
                             {submitting ? (
                                 <>{t('admin.vmInstances.creating_clone')}</>

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -54,7 +54,7 @@ import {
     Users,
 } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 
 interface Tip {
     icon: ComponentType<{ className?: string }>;
@@ -132,13 +132,13 @@ const PAGE_TIPS: Record<string, Tip[]> = {
             body: 'admin.tips.pterodactyl_importer.t2_body',
         },
     ],
-    featherzerotrust: [
+    aegisonezerotrust: [
         {
             icon: ShieldCheck,
-            title: 'admin.tips.featherzerotrust.t1_title',
-            body: 'admin.tips.featherzerotrust.t1_body',
+            title: 'admin.tips.aegisonezerotrust.t1_title',
+            body: 'admin.tips.aegisonezerotrust.t1_body',
         },
-        { icon: Info, title: 'admin.tips.featherzerotrust.t2_title', body: 'admin.tips.featherzerotrust.t2_body' },
+        { icon: Info, title: 'admin.tips.aegisonezerotrust.t2_title', body: 'admin.tips.aegisonezerotrust.t2_body' },
     ],
     'ai-agent': [
         { icon: Bot, title: 'admin.tips.ai_agent.t1_title', body: 'admin.tips.ai_agent.t1_body' },

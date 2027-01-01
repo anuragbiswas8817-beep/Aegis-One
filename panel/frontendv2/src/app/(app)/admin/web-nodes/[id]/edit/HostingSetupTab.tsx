@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
  */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,8 +21,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import Link from 'next/link';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import { WebSpaceInfrastructurePanel } from '@/components/webspace/WebSpaceInfrastructurePanel';
 import { WebSpaceHostingMaturityPanel } from '@/components/webspace/WebSpaceHostingMaturityPanel';
 import { WebSpaceHostingSetupWizard } from '@/components/webspace/WebSpaceHostingSetupWizard';

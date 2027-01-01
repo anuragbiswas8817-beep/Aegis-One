@@ -1,13 +1,13 @@
 using System.Net.NetworkInformation;
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Flows;
-using FeatherCli.Installer.Platform;
-using FeatherCli.Installer.Services;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Flows;
+using AegisOneCli.Installer.Platform;
+using AegisOneCli.Installer.Services;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherCli.Installer.Tui.Pages;
+namespace AegisOneCli.Installer.Tui.Pages;
 
 public sealed class AccessPage(AppState app) : TuiPage(app)
 {
@@ -37,8 +37,8 @@ public sealed class AccessPage(AppState app) : TuiPage(app)
 
     public override IRenderable Render(RenderContext ctx)
     {
-        string Svc(bool active, bool site) => site ? active ? "[green]running · FeatherPanel site present[/]" : "[red]stopped[/] [grey]· site present[/]"
-            : active ? "[grey]running · no FeatherPanel site[/]" : "[grey]—[/]";
+        string Svc(bool active, bool site) => site ? active ? "[green]running · AegisOne site present[/]" : "[red]stopped[/] [grey]· site present[/]"
+            : active ? "[grey]running · no AegisOne site[/]" : "[grey]—[/]";
         var web = Draw.KeyValues(
             ("domain", _domain != null ? $"[bold]{Markup.Escape(_domain)}[/]" : "[grey]none configured[/]"),
             ("nginx", Svc(_nginx, _nginxSite)),
@@ -217,7 +217,7 @@ public sealed class BackupsPage(AppState app) : TuiPage(app)
         return grid;
     }
 
-    /// <summary>"backup  2026-12-13 03:00" from featherpanel_backup_20261213_030000.tar.gz; the full name is in the detail pane.</summary>
+    /// <summary>"backup  2026-12-13 03:00" from aegisone_backup_20261213_030000.tar.gz; the full name is in the detail pane.</summary>
     private static string Label(ArchiveFile f)
     {
         var m = System.Text.RegularExpressions.Regex.Match(f.Name, @"_(backup|migration)_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})");
@@ -281,7 +281,7 @@ public sealed class BackupsPage(AppState app) : TuiPage(app)
                 if (d.Info.TryGetValue(key, out var v) && v.Length > 0) rows.Add((key.ToLowerInvariant(), Plain(v)));
             if (ArchiveInspector.IsPanel(f))
             {
-                var vols = d.Volumes.Select(v => v.StartsWith("featherpanel_") ? v["featherpanel_".Length..] : v).ToList();
+                var vols = d.Volumes.Select(v => v.StartsWith("aegisone_") ? v["aegisone_".Length..] : v).ToList();
                 var db = vols.Any(v => v.Contains("mariadb"));
                 rows.Add(("volumes", vols.Count == 0 ? "[red]none[/]" : Plain(string.Join(", ", vols))));
                 rows.Add(("includes", $"{(db ? "[green]database[/]" : "[red]no database[/]")} · {(d.HasConfig ? "[green]compose + .env[/]" : "[yellow]no config[/]")}"));
@@ -355,7 +355,7 @@ public sealed class DatabasesPage(AppState app) : TuiPage(app)
         _active = _service != null && await Shell.ServiceActiveAsync(_service);
         var conf = RemoteDatabaseService.ConfigFile();
         _bind = conf == null ? null : System.Text.RegularExpressions.Regex.Match(await File.ReadAllTextAsync(conf), @"(?m)^\s*bind-address\s*=\s*(\S+)").Groups[1].Value;
-        _worker = _active && (await Shell.RunAsync("mysql", new[] { "-N", "-e", "SELECT COUNT(*) FROM mysql.user WHERE user='featherworker'" })).Output.Trim() is "1" or "2";
+        _worker = _active && (await Shell.RunAsync("mysql", new[] { "-N", "-e", "SELECT COUNT(*) FROM mysql.user WHERE user='aegisoneworker'" })).Output.Trim() is "1" or "2";
     }
 
     public override int? ItemAt(IReadOnlyList<string> lines, int y)
@@ -404,7 +404,7 @@ public sealed class DatabasesPage(AppState app) : TuiPage(app)
         }
 
         if (_service != null)
-            parts.Add(new Markup($"[grey]on the host:[/] {_service} {Draw.State(_active, "running", "stopped")} [grey]· bind {Markup.Escape(string.IsNullOrEmpty(_bind) ? "localhost" : _bind)} · featherworker {(_worker ? "exists" : "not created")}[/]"));
+            parts.Add(new Markup($"[grey]on the host:[/] {_service} {Draw.State(_active, "running", "stopped")} [grey]· bind {Markup.Escape(string.IsNullOrEmpty(_bind) ? "localhost" : _bind)} · aegisoneworker {(_worker ? "exists" : "not created")}[/]"));
         parts.Add(new Markup("[grey]Add each one under[/] Admin → Database Hosts [grey]in the panel. Select a row and press[/] " + Draw.Cap("v") + " [grey]for its login.[/]"));
         return new Rows(parts);
     }
@@ -432,7 +432,7 @@ public sealed class DatabasesPage(AppState app) : TuiPage(app)
                 }, Danger: true));
             }
             list.Add(new('n', "New database host…", Ops.DatabaseHostAsync, "MariaDB · MySQL · Postgres · Mongo · ClickHouse · Redis"));
-            list.Add(new('m', _worker ? "Host MariaDB: new featherworker password" : "Use MariaDB on the host instead", Ops.RemoteDatabaseAsync, "apt, no Docker"));
+            list.Add(new('m', _worker ? "Host MariaDB: new aegisoneworker password" : "Use MariaDB on the host instead", Ops.RemoteDatabaseAsync, "apt, no Docker"));
             return list;
         }
     }
@@ -442,7 +442,7 @@ public sealed class SettingsPage(AppState app) : TuiPage(app)
 {
     public override string Title => "Settings";
     public override string Icon => "✦";
-    public override string Subtitle => ".featherpanel.conf";
+    public override string Subtitle => ".aegisone.conf";
 
     private string? _nextUpdate, _nextBackup;
 

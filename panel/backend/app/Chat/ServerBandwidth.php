@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ namespace App\Chat;
 use App\App;
 
 /**
- * Daily network traffic per game server, as counted by FeatherWings. One row per
+ * Daily network traffic per game server, as counted by AegisOneWings. One row per
  * server, UTC day and reporting node (a transferred server has rows on both
  * nodes for the day of the move). Rows stay after a server is deleted so node
  * and panel totals stay correct, and are pruned after RETENTION_DAYS.
@@ -29,8 +29,8 @@ class ServerBandwidth
 {
     public const RETENTION_DAYS = 400;
 
-    private static string $table = 'featherpanel_server_bandwidth';
-    private static string $alerts = 'featherpanel_server_bandwidth_alerts';
+    private static string $table = 'aegisone_server_bandwidth';
+    private static string $alerts = 'aegisone_server_bandwidth_alerts';
 
     /**
      * Store the daily totals reported by a node. Wings reports the full total of
@@ -187,7 +187,7 @@ class ServerBandwidth
         try {
             $stmt = Database::getPdoConnection()->prepare(
                 'SELECT b.node_id, n.name AS node_name, SUM(b.rx_bytes) AS rx, SUM(b.tx_bytes) AS tx FROM ' . self::$table . ' b'
-                . ' LEFT JOIN featherpanel_nodes n ON n.id = b.node_id WHERE b.day >= :f' . $filter . ' GROUP BY b.node_id, n.name ORDER BY (SUM(b.rx_bytes) + SUM(b.tx_bytes)) DESC'
+                . ' LEFT JOIN aegisone_nodes n ON n.id = b.node_id WHERE b.day >= :f' . $filter . ' GROUP BY b.node_id, n.name ORDER BY (SUM(b.rx_bytes) + SUM(b.tx_bytes)) DESC'
             );
             $stmt->execute($params);
 
@@ -223,7 +223,7 @@ class ServerBandwidth
         try {
             $stmt = Database::getPdoConnection()->prepare(
                 'SELECT b.server_id, s.uuidShort AS uuid_short, s.name, s.node_id, SUM(b.rx_bytes) AS rx, SUM(b.tx_bytes) AS tx FROM ' . self::$table . ' b'
-                . ' LEFT JOIN featherpanel_servers s ON s.id = b.server_id WHERE ' . $where
+                . ' LEFT JOIN aegisone_servers s ON s.id = b.server_id WHERE ' . $where
                 . ' GROUP BY b.server_id, s.uuidShort, s.name, s.node_id ORDER BY (SUM(b.rx_bytes) + SUM(b.tx_bytes)) DESC LIMIT ' . $limit
             );
             $stmt->execute($params);

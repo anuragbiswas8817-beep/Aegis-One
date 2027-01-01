@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,9 +17,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { Children, useMemo, useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select-native';
 import { Switch } from '@/components/ui/switch';
@@ -136,24 +136,24 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
         <Tabs
             value={section}
             onValueChange={(value) => setSection(value as ArchSection)}
-            className='fp-arch'
+            className='aegisone-arch'
             data-testid='plugin-builder-architecture'
         >
-            <aside className='fp-arch-nav' aria-label={t('admin.dev.plugin_builder.architecture.nav_hint')}>
+            <aside className='aegisone-arch-nav' aria-label={t('admin.dev.plugin_builder.architecture.nav_hint')}>
                 {navGroups.map((group) => (
-                    <div key={group.id} className='fp-arch-nav__group'>
-                        <div className='fp-arch-nav__label'>{group.label}</div>
+                    <div key={group.id} className='aegisone-arch-nav__group'>
+                        <div className='aegisone-arch-nav__label'>{group.label}</div>
                         {group.items.map((item) => (
                             <button
                                 key={item.id}
                                 type='button'
-                                className={`fp-arch-nav__item${section === item.id ? 'is-active' : ''}`}
+                                className={`aegisone-arch-nav__item${section === item.id ? 'is-active' : ''}`}
                                 onClick={() => setSection(item.id)}
                                 data-testid={`plugin-builder-arch-${item.id}`}
                             >
                                 <span>{item.label}</span>
                                 {typeof item.count === 'number' && item.count > 0 ? (
-                                    <span className='fp-arch-nav__count'>{item.count}</span>
+                                    <span className='aegisone-arch-nav__count'>{item.count}</span>
                                 ) : null}
                             </button>
                         ))}
@@ -161,8 +161,8 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                 ))}
             </aside>
 
-            <div className='fp-arch-body'>
-                <TabsContent value='meta' className='fp-arch-panel mt-0 space-y-4'>
+            <div className='aegisone-arch-body'>
+                <TabsContent value='meta' className='aegisone-arch-panel mt-0 space-y-4'>
                     <div className='grid gap-4 md:grid-cols-2'>
                         <Field label={t('admin.dev.plugin_builder.fields.identifier')}>
                             <Input
@@ -188,7 +188,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                                 type='url'
                                 value={meta.icon}
                                 onChange={(e) => onChange({ ...spec, meta: { ...meta, icon: e.target.value } })}
-                                placeholder='https://github.com/featherpanel-com.png'
+                                placeholder='https://github.com/aegisone-com.png'
                                 data-testid='plugin-builder-icon'
                             />
                         </Field>
@@ -248,7 +248,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                                 return (
                                     <label
                                         key={flag.id}
-                                        className='fp-surface-inset flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm'
+                                        className='aegisone-surface-inset flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm'
                                     >
                                         <input
                                             type='checkbox'
@@ -296,7 +296,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                         {spec.settings.map((setting, index) => (
                             <div
                                 key={`${setting.name}-${index}`}
-                                className='fp-surface grid gap-3 rounded-lg border p-3 md:grid-cols-2'
+                                className='aegisone-surface grid gap-3 rounded-lg border p-3 md:grid-cols-2'
                             >
                                 <Field label={t('admin.dev.plugin_builder.fields.name')}>
                                     <Input
@@ -554,7 +554,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                 </TabsContent>
 
                 <TabsContent value='events' className='space-y-6'>
-                    <div className='fp-surface space-y-3 rounded-lg border p-4'>
+                    <div className='aegisone-surface space-y-3 rounded-lg border p-4'>
                         <h3 className='text-sm font-semibold'>
                             {t('admin.dev.plugin_builder.architecture.events_help_title')}
                         </h3>
@@ -565,19 +565,19 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                             {(
                                 [
                                     {
-                                        id: 'featherpanel:server:created',
+                                        id: 'aegisone:server:created',
                                         label: t('admin.dev.plugin_builder.architecture.quick_server_created'),
                                     },
                                     {
-                                        id: 'featherpanel:server:power:action',
+                                        id: 'aegisone:server:power:action',
                                         label: t('admin.dev.plugin_builder.architecture.quick_server_power'),
                                     },
                                     {
-                                        id: 'featherpanel:server:delete',
+                                        id: 'aegisone:server:delete',
                                         label: t('admin.dev.plugin_builder.architecture.quick_server_deleted'),
                                     },
                                     {
-                                        id: 'featherpanel:user:created',
+                                        id: 'aegisone:user:created',
                                         label: t('admin.dev.plugin_builder.architecture.quick_user_created'),
                                     },
                                 ] as const
@@ -634,7 +634,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                                             spec.events.map((item) => item.id),
                                         ),
                                         event:
-                                            findCatalogEventId(catalog, 'featherpanel:server:created') ??
+                                            findCatalogEventId(catalog, 'aegisone:server:created') ??
                                             (spec.custom_events ?? [])[0]?.id ??
                                             catalog?.events[0]?.id ??
                                             'onMailSent',
@@ -665,7 +665,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                         ))}
                     </ListEditor>
 
-                    <details className='fp-surface rounded-lg border p-4'>
+                    <details className='aegisone-surface rounded-lg border p-4'>
                         <summary className='cursor-pointer text-sm font-semibold'>
                             {t('admin.dev.plugin_builder.architecture.custom_events_advanced')}
                         </summary>
@@ -695,7 +695,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                             }
                         >
                             {(spec.custom_events ?? []).map((custom, index) => (
-                                <div key={`${custom.id}-${index}`} className='fp-arch-card space-y-3'>
+                                <div key={`${custom.id}-${index}`} className='aegisone-arch-card space-y-3'>
                                     <div className='grid gap-3 md:grid-cols-2'>
                                         <Field
                                             label={t('admin.dev.plugin_builder.fields.event_id')}
@@ -777,7 +777,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                         }
                     >
                         {spec.crons.map((cron, index) => (
-                            <div key={`${cron.id}-${index}`} className='fp-arch-card space-y-3'>
+                            <div key={`${cron.id}-${index}`} className='aegisone-arch-card space-y-3'>
                                 <div className='grid gap-3 md:grid-cols-2'>
                                     <Field label={t('admin.dev.plugin_builder.fields.id')}>
                                         <Input
@@ -981,7 +981,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                         {spec.hooks.map((hook, index) => (
                             <div
                                 key={`hook-${index}`}
-                                className='fp-arch-card space-y-3'
+                                className='aegisone-arch-card space-y-3'
                                 data-testid='plugin-builder-hook'
                             >
                                 <div className='grid gap-3 md:grid-cols-2'>
@@ -1147,7 +1147,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                         {spec.mail_templates.map((mail, index) => (
                             <div
                                 key={`mail-${index}`}
-                                className='fp-arch-card space-y-3'
+                                className='aegisone-arch-card space-y-3'
                                 data-testid='plugin-builder-mail'
                             >
                                 <div className='grid gap-3 md:grid-cols-2'>
@@ -1213,7 +1213,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                     </ListEditor>
                 </TabsContent>
                 <TabsContent value='assets'>
-                    <div className='fp-surface space-y-4 rounded-lg border p-4' data-testid='plugin-builder-assets'>
+                    <div className='aegisone-surface space-y-4 rounded-lg border p-4' data-testid='plugin-builder-assets'>
                         <Field label={t('admin.dev.plugin_builder.fields.css')}>
                             <Textarea
                                 className='min-h-40 font-mono text-sm'
@@ -1234,7 +1234,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                 </TabsContent>
 
                 <TabsContent value='frontend' className='mt-0 space-y-4'>
-                    <div className='fp-arch-panel space-y-4' data-testid='plugin-builder-frontend'>
+                    <div className='aegisone-arch-panel space-y-4' data-testid='plugin-builder-frontend'>
                         <Field label={t('admin.dev.plugin_builder.fields.frontend_mode')}>
                             <Select
                                 value={spec.frontend?.mode ?? 'html'}
@@ -1253,8 +1253,8 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                             {t('admin.dev.plugin_builder.fields.frontend_mode_hint')}
                         </p>
                     </div>
-                    <div className='fp-arch-panel space-y-4' data-testid='plugin-builder-theme'>
-                        <div className='fp-arch-panel__title'>{t('admin.dev.plugin_builder.architecture.theme')}</div>
+                    <div className='aegisone-arch-panel space-y-4' data-testid='plugin-builder-theme'>
+                        <div className='aegisone-arch-panel__title'>{t('admin.dev.plugin_builder.architecture.theme')}</div>
                         <div className='flex items-center justify-between gap-3'>
                             <Label>{t('admin.dev.plugin_builder.fields.theme_enabled')}</Label>
                             <Switch
@@ -1329,11 +1329,11 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                         }
                     >
                         {(spec.middleware ?? []).map((item, index) => (
-                            <div key={`mw-${index}`} className='fp-arch-card space-y-3'>
+                            <div key={`mw-${index}`} className='aegisone-arch-card space-y-3'>
                                 <div className='flex justify-end'>
                                     <button
                                         type='button'
-                                        className='fp-builder-toolbtn fp-builder-toolbtn--ghost'
+                                        className='aegisone-builder-toolbtn aegisone-builder-toolbtn--ghost'
                                         aria-label={t('admin.dev.plugin_builder.actions.remove')}
                                         onClick={() => removeAt(spec, onChange, 'middleware', index)}
                                     >
@@ -1403,7 +1403,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                         }
                     >
                         {(spec.commands ?? []).map((item, index) => (
-                            <div key={`cmd-${index}`} className='fp-arch-card space-y-3'>
+                            <div key={`cmd-${index}`} className='aegisone-arch-card space-y-3'>
                                 <div className='flex justify-end'>
                                     <Button
                                         aria-label={t('common.delete')}
@@ -1545,7 +1545,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                                             'pwr',
                                             (spec.power_actions ?? []).map((item) => item.id),
                                         ),
-                                        target: 'fp:server:power',
+                                        target: 'aegisone:server:power',
                                         cancel_message: 'Kill this server?',
                                         when: 'kill',
                                     },
@@ -1554,7 +1554,7 @@ export function ArchitecturePanel({ spec, catalog, onChange }: ArchitecturePanel
                         }
                     >
                         {(spec.power_actions ?? []).map((item, index) => (
-                            <div key={`pwr-${index}`} className='fp-arch-card space-y-3'>
+                            <div key={`pwr-${index}`} className='aegisone-arch-card space-y-3'>
                                 <div className='flex justify-end'>
                                     <Button
                                         aria-label={t('common.delete')}
@@ -1657,18 +1657,18 @@ function ListEditor({
     const { t } = useTranslation();
     const hasItems = Children.toArray(children).some(Boolean);
     return (
-        <div className='fp-arch-section'>
-            <div className='fp-arch-section__head'>
+        <div className='aegisone-arch-section'>
+            <div className='aegisone-arch-section__head'>
                 <div className='min-w-0 space-y-0.5'>
-                    <h3 className='fp-arch-section__title'>{title}</h3>
-                    {description ? <p className='fp-arch-section__hint'>{description}</p> : null}
+                    <h3 className='aegisone-arch-section__title'>{title}</h3>
+                    {description ? <p className='aegisone-arch-section__hint'>{description}</p> : null}
                 </div>
-                <button type='button' className='fp-builder-toolbtn' onClick={onAdd}>
+                <button type='button' className='aegisone-builder-toolbtn' onClick={onAdd}>
                     <Plus className='h-3.5 w-3.5' />
                     {addLabel ?? t('admin.dev.plugin_builder.actions.add')}
                 </button>
             </div>
-            <div className='fp-arch-section__body'>{hasItems ? children : empty}</div>
+            <div className='aegisone-arch-section__body'>{hasItems ? children : empty}</div>
         </div>
     );
 }
@@ -1691,8 +1691,8 @@ function friendlyEventGroup(group?: string): string {
 function friendlyEventLabel(item: { id: string; label?: string; name?: string; group?: string }): string {
     const method = item.label?.match(/::(\w+)\(\)/)?.[1];
     if (method) return humanizeCamel(method);
-    if (item.id.startsWith('featherpanel:')) {
-        return humanizeCamel(item.id.replace(/^featherpanel:/, ''));
+    if (item.id.startsWith('aegisone:')) {
+        return humanizeCamel(item.id.replace(/^aegisone:/, ''));
     }
     return item.label ?? item.name ?? humanizeCamel(item.id);
 }
@@ -1733,7 +1733,7 @@ function PermissionList({
         <ListEditor
             title={title}
             description={description}
-            empty={emptyHint ? <p className='fp-arch-empty'>{emptyHint}</p> : null}
+            empty={emptyHint ? <p className='aegisone-arch-empty'>{emptyHint}</p> : null}
             onAdd={() =>
                 onChange([
                     ...items,
@@ -1750,7 +1750,7 @@ function PermissionList({
             }
         >
             {items.map((item, index) => (
-                <div key={`${item.name}-${index}`} className='fp-arch-row'>
+                <div key={`${item.name}-${index}`} className='aegisone-arch-row'>
                     <Field label={t('admin.dev.plugin_builder.fields.name')}>
                         <Input
                             value={item.name}
@@ -1785,7 +1785,7 @@ function PermissionList({
                     </Field>
                     <button
                         type='button'
-                        className='fp-builder-toolbtn fp-builder-toolbtn--ghost fp-arch-row__remove'
+                        className='aegisone-builder-toolbtn aegisone-builder-toolbtn--ghost aegisone-arch-row__remove'
                         aria-label={t('admin.dev.plugin_builder.actions.remove')}
                         onClick={() => onChange(items.filter((_, i) => i !== index))}
                     >
@@ -1878,7 +1878,7 @@ function RouteCard({
             : JSON.stringify(route.config.json ?? { ok: true }, null, 2);
     const selectedKeys = Array.isArray(route.config.keys) ? (route.config.keys as string[]) : [];
     return (
-        <div className='fp-arch-card space-y-3'>
+        <div className='aegisone-arch-card space-y-3'>
             <div className='grid gap-3 md:grid-cols-2'>
                 <Field label={t('admin.dev.plugin_builder.fields.id')}>
                     <Input value={route.id} onChange={(e) => onChange({ ...route, id: e.target.value })} />
@@ -1990,7 +1990,7 @@ function RouteCard({
                             return (
                                 <label
                                     key={setting.name}
-                                    className='fp-surface-inset flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm'
+                                    className='aegisone-surface-inset flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm'
                                 >
                                     <input
                                         type='checkbox'
@@ -2073,7 +2073,7 @@ function TableCard({
 }) {
     const { t } = useTranslation();
     return (
-        <div className='fp-arch-card space-y-3'>
+        <div className='aegisone-arch-card space-y-3'>
             <Field label={t('admin.dev.plugin_builder.fields.name')}>
                 <Input value={table.name} onChange={(e) => onChange({ ...table, name: e.target.value })} />
             </Field>
@@ -2187,7 +2187,7 @@ function EventListenerCard({
         : event.event;
 
     return (
-        <div className='fp-surface space-y-4 rounded-lg border p-4' data-testid='plugin-builder-listener-card'>
+        <div className='aegisone-surface space-y-4 rounded-lg border p-4' data-testid='plugin-builder-listener-card'>
             <div className='flex items-start justify-between gap-3'>
                 <div className='min-w-0'>
                     <p className='text-muted-foreground text-xs font-medium'>

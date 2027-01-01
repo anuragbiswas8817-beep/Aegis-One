@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class LocationsEvent implements PluginEvent
      */
     public static function onLocationsRetrieved(): string
     {
-        return 'featherpanel:admin:locations:retrieved';
+        return 'aegisone:admin:locations:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class LocationsEvent implements PluginEvent
      */
     public static function onLocationRetrieved(): string
     {
-        return 'featherpanel:admin:locations:location:retrieved';
+        return 'aegisone:admin:locations:location:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class LocationsEvent implements PluginEvent
      */
     public static function onLocationCreated(): string
     {
-        return 'featherpanel:admin:locations:location:created';
+        return 'aegisone:admin:locations:location:created';
     }
 
     /**
@@ -51,7 +51,7 @@ class LocationsEvent implements PluginEvent
      */
     public static function onLocationUpdated(): string
     {
-        return 'featherpanel:admin:locations:location:updated';
+        return 'aegisone:admin:locations:location:updated';
     }
 
     /**
@@ -59,7 +59,7 @@ class LocationsEvent implements PluginEvent
      */
     public static function onLocationDeleted(): string
     {
-        return 'featherpanel:admin:locations:location:deleted';
+        return 'aegisone:admin:locations:location:deleted';
     }
 
     // Locations Error Events
@@ -68,7 +68,7 @@ class LocationsEvent implements PluginEvent
      */
     public static function onLocationsError(): string
     {
-        return 'featherpanel:admin:locations:error';
+        return 'aegisone:admin:locations:error';
     }
 
     /**
@@ -76,6 +76,6 @@ class LocationsEvent implements PluginEvent
      */
     public static function onLocationNotFound(): string
     {
-        return 'featherpanel:admin:locations:location:not:found';
+        return 'aegisone:admin:locations:location:not:found';
     }
 }

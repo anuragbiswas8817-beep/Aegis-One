@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -96,7 +96,7 @@ export function QuickStatsWidget({ stats, loading }: QuickStatsWidgetProps) {
     // One strip of numbers with hairline dividers: no icon tiles, glows or lift on hover.
     return (
         <div
-            className={cn('fp-surface grid overflow-hidden rounded-lg border', STAT_GRID[items.length] ?? STAT_GRID[6])}
+            className={cn('aegisone-surface grid overflow-hidden rounded-lg border', STAT_GRID[items.length] ?? STAT_GRID[6])}
         >
             {items.map((item, index) => (
                 <Link
@@ -104,12 +104,12 @@ export function QuickStatsWidget({ stats, loading }: QuickStatsWidgetProps) {
                     href={item.href}
                     className={cn(
                         // Hairline dividers drawn to the top and left; the container clips the outer edges.
-                        'group hover:bg-foreground/[0.02] relative flex min-w-0 items-center gap-3 px-4 py-3 shadow-[-1px_-1px_0_0_var(--fp-surface-border)] transition-colors',
+                        'group hover:bg-foreground/[0.02] relative flex min-w-0 items-center gap-3 px-4 py-3 shadow-[-1px_-1px_0_0_var(--aegisone-surface-border)] transition-colors',
                         // An odd tile left over in the two column phone grid takes the whole row.
                         items.length % 2 === 1 && index === items.length - 1 && 'col-span-2 sm:col-span-1',
                     )}
                 >
-                    <span className='fp-surface-inset text-muted-foreground group-hover:text-foreground flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors'>
+                    <span className='aegisone-surface-inset text-muted-foreground group-hover:text-foreground flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors'>
                         <item.icon className='h-4 w-4' aria-hidden />
                     </span>
                     <span className='min-w-0'>

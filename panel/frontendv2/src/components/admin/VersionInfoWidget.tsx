@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -31,8 +31,8 @@ import {
     GitBranch,
     type LucideIcon,
 } from 'lucide-react';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import Link from 'next/link';
 import { ReleaseNotesPanel } from './ReleaseNotesPanel';
 import { IntegrityCheckDialog } from './IntegrityCheckDialog';
@@ -45,9 +45,9 @@ import { toast } from 'sonner';
 import { formatApiDate } from '@/lib/dateUtils';
 import type { PanelBuildInfo } from '@/hooks/useAdminDashboard';
 
-const UPDATE_PROGRESS_STORAGE_KEY = 'featherpanel:update_in_progress';
+const UPDATE_PROGRESS_STORAGE_KEY = 'aegisone:update_in_progress';
 const UPDATE_PROGRESS_TTL_MS = 10 * 60 * 1000;
-const REPOSITORY_URL = 'https://github.com/MythicalLTD/FeatherPanel';
+const REPOSITORY_URL = 'https://github.com/anuragbiswas8817-beep/Aegis-One';
 
 interface VersionDetails {
     version: string;
@@ -132,7 +132,7 @@ export function VersionInfoWidget({ version, loading }: VersionInfoWidgetProps) 
           ? {
                 version: settingsVersion,
                 type: 'Stable',
-                release_name: 'FeatherPanel',
+                release_name: 'AegisOne',
             }
           : null;
     const latest = version?.latest;
@@ -310,7 +310,7 @@ export function VersionInfoWidget({ version, loading }: VersionInfoWidgetProps) 
                 version?.current_listed_on_update_server === false &&
                 Boolean(current?.version) ? (
                     <div
-                        className='text-foreground fp-surface-inset flex items-start gap-3 rounded-lg border p-3 md:rounded-lg md:p-4 [&_svg]:text-amber-500'
+                        className='text-foreground aegisone-surface-inset flex items-start gap-3 rounded-lg border p-3 md:rounded-lg md:p-4 [&_svg]:text-amber-500'
                         role='status'
                     >
                         <AlertTriangle className='mt-0.5 h-5 w-5 shrink-0' aria-hidden />
@@ -342,7 +342,7 @@ export function VersionInfoWidget({ version, loading }: VersionInfoWidgetProps) 
                             </div>
                         )
                     ) : (
-                        <div className='fp-surface-inset flex flex-col gap-3 rounded-lg border p-3'>
+                        <div className='aegisone-surface-inset flex flex-col gap-3 rounded-lg border p-3'>
                             <div className='flex items-center justify-between gap-3'>
                                 <div className='flex items-center gap-3'>
                                     <Download className='h-4 w-4 shrink-0 text-amber-500' />
@@ -437,7 +437,7 @@ export function VersionInfoWidget({ version, loading }: VersionInfoWidgetProps) 
                                 href={
                                     (version?.update_available ? latest?.github_html_url : current?.github_html_url) ||
                                     version?.project?.github_url ||
-                                    'https://github.com/MythicaLTD/FeatherPanel'
+                                    'https://github.com/MythicaLTD/AegisOne'
                                 }
                                 target='_blank'
                                 rel='noopener noreferrer'
@@ -448,7 +448,7 @@ export function VersionInfoWidget({ version, loading }: VersionInfoWidgetProps) 
                             </a>
                         )}
                         <a
-                            href='https://featherpanel.com'
+                            href='https://aegisone.com'
                             target='_blank'
                             rel='noopener noreferrer'
                             className='border-border hover:bg-foreground/[0.04] flex h-8 items-center justify-center gap-2 rounded-md border px-3 text-xs font-medium transition-colors'
@@ -469,9 +469,9 @@ export function VersionInfoWidget({ version, loading }: VersionInfoWidgetProps) 
             <IntegrityCheckDialog open={integrityOpen} onOpenChange={setIntegrityOpen} />
 
             {showUpdateModal && !updateInProgress && (
-                <div className='fp-scrim fixed inset-0 z-50 flex items-center justify-center p-4'>
+                <div className='aegisone-scrim fixed inset-0 z-50 flex items-center justify-center p-4'>
                     <div className='bg-background border-border animate-in fade-in zoom-in-95 w-full max-w-xl rounded-lg border shadow-sm duration-300 md:rounded-lg'>
-                        <div className='fp-surface border border-b p-4 md:p-6'>
+                        <div className='aegisone-surface border border-b p-4 md:p-6'>
                             <h2 className='text-lg font-semibold md:text-2xl'>
                                 {t('admin.settings.docker_update.confirm_modal.title')}
                             </h2>
@@ -494,9 +494,9 @@ export function VersionInfoWidget({ version, loading }: VersionInfoWidgetProps) 
             )}
 
             {showUpdateModal && updateInProgress && (
-                <div className='fp-scrim fixed inset-0 z-50 flex items-center justify-center p-4'>
+                <div className='aegisone-scrim fixed inset-0 z-50 flex items-center justify-center p-4'>
                     <div className='bg-background border-border animate-in fade-in zoom-in-95 w-full max-w-xl rounded-lg border shadow-sm duration-300 md:rounded-lg'>
-                        <div className='fp-surface flex items-center justify-between border border-b p-4 md:p-6'>
+                        <div className='aegisone-surface flex items-center justify-between border border-b p-4 md:p-6'>
                             <div>
                                 <h2 className='text-lg font-semibold md:text-2xl'>
                                     {t('admin.settings.docker_update.progress_modal.title')}
@@ -574,7 +574,7 @@ function NightlyStatus({ nightly, source }: NightlyStatusProps) {
         nightly && nightly.status !== 'latest' && nightly.status !== 'unknown' ? nightly.compare_url : null;
 
     return (
-        <div className='fp-surface-inset flex items-start gap-3 rounded-lg border p-3' role='status'>
+        <div className='aegisone-surface-inset flex items-start gap-3 rounded-lg border p-3' role='status'>
             <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${iconClass}`} aria-hidden />
             <div className='min-w-0 space-y-1'>
                 <p className='text-xs font-medium'>{title}</p>

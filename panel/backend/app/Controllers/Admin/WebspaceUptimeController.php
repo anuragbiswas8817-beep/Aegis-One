@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -43,10 +43,10 @@ class WebspaceUptimeController
             $scope = $allowed === [] ? '1 = 0' : 'w.web_node_id IN (' . implode(',', array_map('intval', $allowed)) . ')';
         }
         $state = "COALESCE(u.state, 'unknown')";
-        $from = ' FROM featherpanel_webspaces w
-            JOIN featherpanel_web_nodes n ON n.id = w.web_node_id
-            LEFT JOIN featherpanel_webspace_uptime u ON u.webspace_id = w.id
-            LEFT JOIN featherpanel_web_node_health h ON h.web_node_id = w.web_node_id
+        $from = ' FROM aegisone_webspaces w
+            JOIN aegisone_web_nodes n ON n.id = w.web_node_id
+            LEFT JOIN aegisone_webspace_uptime u ON u.webspace_id = w.id
+            LEFT JOIN aegisone_web_node_health h ON h.web_node_id = w.web_node_id
             WHERE ' . $scope;
 
         $summary = array_fill_keys(WebspaceUptimeService::STATES, 0);
@@ -128,7 +128,7 @@ class WebspaceUptimeController
         $rows = $pdo->query(
             'SELECT webspace_id, SUM(IF(' . $recent . ', up_checks, 0)) AS up7, SUM(IF(' . $recent . ', down_checks, 0)) AS down7,
                 SUM(up_checks) AS up30, SUM(down_checks) AS down30
-             FROM featherpanel_webspace_uptime_daily
+             FROM aegisone_webspace_uptime_daily
              WHERE day > CURRENT_DATE - INTERVAL 30 DAY AND webspace_id IN (' . implode(',', $ids) . ') GROUP BY webspace_id'
         )->fetchAll(\PDO::FETCH_ASSOC);
         $out = [];

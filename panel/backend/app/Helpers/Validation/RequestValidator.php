@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -42,7 +42,7 @@ use Symfony\Component\HttpFoundation\Response;
  * with surrounding whitespace trimmed from strings, except password-like fields.
  *
  * Every Laravel rule that does not need a database works (exists/unique do not: keep those
- * lookups in the controller). FeatherPanel adds: hostname, host, port, no_control_chars,
+ * lookups in the controller). AegisOne adds: hostname, host, port, no_control_chars,
  * single_line and max_bytes:N (byte length, for TEXT columns).
  */
 final class RequestValidator

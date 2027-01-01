@@ -1,12 +1,12 @@
 using System.CommandLine;
 using Microsoft.Extensions.DependencyInjection;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
-using FeatherCli.Core.Models;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
+using AegisOneCli.Core.Models;
 using Spectre.Console;
-using ServerModel = FeatherCli.Core.Models.Server;
+using ServerModel = AegisOneCli.Core.Models.Server;
 
-namespace FeatherCli.Commands.Server.Commands;
+namespace AegisOneCli.Commands.Server.Commands;
 
 public class ServerLogsCommand : BaseServerCommand
 {
@@ -15,14 +15,14 @@ public class ServerLogsCommand : BaseServerCommand
         var logsCommand = new Command("logs", "View server logs");
         var logsUuidOption = new Option<string?>("--uuid", "Server UUID or short UUID (will prompt if not provided)");
         var logsLinesOption = new Option<int>("--lines", () => 50, "Number of lines to display (default: 50)");
-        var logsUploadOption = new Option<bool>("--upload", "Upload logs to pastes.mythicalsystems.org and get shareable URL");
+        var logsUploadOption = new Option<bool>("--upload", "Upload logs to the configured paste service (AEGISONE_PASTE_URL) and get shareable URL");
         logsCommand.AddOption(logsUuidOption);
         logsCommand.AddOption(logsLinesOption);
         logsCommand.AddOption(logsUploadOption);
         
         logsCommand.SetHandler(async (string? uuid, int lines, bool upload) =>
         {
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
 
             if (!await ValidateConfigurationAsync(configManager, apiClient))
@@ -133,13 +133,13 @@ public class ServerLogsCommand : BaseServerCommand
     {
         var installLogsCommand = new Command("install-logs", "View server installation logs");
         var installLogsUuidOption = new Option<string?>("--uuid", "Server UUID or short UUID (will prompt if not provided)");
-        var installLogsUploadOption = new Option<bool>("--upload", "Upload installation logs to pastes.mythicalsystems.org and get shareable URL");
+        var installLogsUploadOption = new Option<bool>("--upload", "Upload installation logs to the configured paste service (AEGISONE_PASTE_URL) and get shareable URL");
         installLogsCommand.AddOption(installLogsUuidOption);
         installLogsCommand.AddOption(installLogsUploadOption);
         
         installLogsCommand.SetHandler(async (string? uuid, bool upload) =>
         {
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
 
             if (!await ValidateConfigurationAsync(configManager, apiClient))

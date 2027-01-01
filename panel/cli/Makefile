@@ -1,15 +1,15 @@
 # ===========================================================================
-# FeatherCli Release Build Script (Linux Makefile)
+# AegisOneCli Release Build Script (Linux Makefile)
 # ===========================================================================
-# This script builds FeatherCli for multiple Linux architectures,
+# This script builds AegisOneCli for multiple Linux architectures,
 # and packages them with proper naming and metadata.
 # ===========================================================================
 
 # === CONFIGURATION ===
-PROJECT            ?= FeatherCli.csproj
+PROJECT            ?= AegisOneCli.csproj
 OUTPUT_DIR         ?= publish
 CONFIG             ?= Release
-APP_NAME           ?= FeatherCli
+APP_NAME           ?= AegisOneCli
 VERSION            ?= 1.0.0
 DATE_FMT           = $(shell date +%Y-%m-%d)
 BUILD_TIME         = $(shell date +%H:%M:%S)
@@ -36,7 +36,7 @@ all: info clean build summary
 info:
 	@echo ""
 	@echo "=================================================================="
-	@echo "  FeatherCli Release Builder v$(VERSION)"
+	@echo "  AegisOneCli Release Builder v$(VERSION)"
 	@echo "=================================================================="
 	@echo "  Building:   $(APP_NAME) v$(VERSION)"
 	@echo "  Date:       $(DATE_FMT)"
@@ -125,7 +125,7 @@ summary:
 	echo "  BUILD SUMMARY"; \
 	echo "=================================================================="; \
 	BUILD_INFO="$(OUTPUT_DIR)/build-info.txt"; \
-	echo "FeatherCli Build Information" > $$BUILD_INFO; \
+	echo "AegisOneCli Build Information" > $$BUILD_INFO; \
 	echo "=================================" >> $$BUILD_INFO; \
 	echo "Version: $(VERSION)" >> $$BUILD_INFO; \
 	echo "Build Date: $(DATE_FMT)" >> $$BUILD_INFO; \
@@ -204,4 +204,4 @@ summary:
 
 
 test: check-dotnet
-	dotnet test tests/FeatherCli.Tests
+	dotnet test tests/AegisOneCli.Tests

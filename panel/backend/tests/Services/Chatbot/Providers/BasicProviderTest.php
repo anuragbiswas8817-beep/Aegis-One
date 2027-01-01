@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -54,7 +54,7 @@ final class BasicProviderTest extends TestCase
         $this->assertArrayHasKey('response', $result);
         $this->assertArrayHasKey('model', $result);
         $this->assertArrayHasKey('usage', $result);
-        $this->assertSame('FeatherPanel AI', $result['model']);
+        $this->assertSame('AegisOne AI', $result['model']);
         $this->assertStringContainsStringIgnoringCase($needle, $result['response']);
         $this->assertArrayHasKey('total_tokens', $result['usage']);
     }

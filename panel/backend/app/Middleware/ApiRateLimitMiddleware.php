@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -36,7 +36,7 @@ use Symfony\Component\HttpFoundation\Response;
  * Rate limits as `global-api-user` and `global-api-guest` and can be changed
  * or switched off there like any route limit.
  *
- * Never counted: Wings and FeatherQuilld daemon callbacks, webhooks, health
+ * Never counted: Wings and AegisOneQuilld daemon callbacks, webhooks, health
  * probes and the metrics endpoint, CORS preflights, the public bootstrap
  * endpoints the frontend server renders with (settings, translations, plugin
  * assets) and loopback callers (the Next.js server talking to the backend).
@@ -64,7 +64,7 @@ class ApiRateLimitMiddleware implements MiddlewareInterface
 
     private const EXEMPT_MIDDLEWARE = [
         WingsMiddleware::class,
-        FeatherQuilldMiddleware::class,
+        AegisOneQuilldMiddleware::class,
     ];
 
     private static bool $defaultsEnsured = false;

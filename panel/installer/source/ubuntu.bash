@@ -1,5 +1,5 @@
 #!/bin/bash
-# LEGACY: only installer/install.bash still runs this. FeatherCli installs, updates and removes
+# LEGACY: only installer/install.bash still runs this. AegisOneCli installs, updates and removes
 # source installs natively (cli/Installer/Services/SourcePanelService.cs); change both until install.bash is retired.
 
 set -euo pipefail

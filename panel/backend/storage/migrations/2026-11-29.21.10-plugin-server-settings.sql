@@ -1,5 +1,5 @@
 -- Per-server plugin settings (conf.yml fields with scope: server).
-CREATE TABLE IF NOT EXISTS `featherpanel_addons_server_settings` (
+CREATE TABLE IF NOT EXISTS `aegisone_addons_server_settings` (
     `id` INT NOT NULL AUTO_INCREMENT,
     `identifier` VARCHAR(64) NOT NULL,
     `server_uuid` VARCHAR(36) NOT NULL,

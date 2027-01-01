@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,16 +21,16 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorCode, getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import axios from 'axios';
 import { ArrowLeft, UserPlus, RefreshCw, Eye, EyeOff, Wand2, Copy } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select-native';
 import { toast } from 'sonner';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 
 interface AvailableRole {
@@ -249,12 +249,12 @@ export default function CreateUserPage() {
                 icon={UserPlus}
                 className='max-w-3xl'
             >
-                <form onSubmit={handleCreateUser} noValidate className='space-y-6' data-fp-save-shortcut>
+                <form onSubmit={handleCreateUser} noValidate className='space-y-6' data-aegisone-save-shortcut>
                     <Input
                         id={FIELD_IDS.email}
                         type='email'
                         autoComplete='off'
-                        data-fp-sensitive=''
+                        data-aegisone-sensitive=''
                         label={t('admin.users.create.form.email')}
                         description={t('admin.users.create.form.email_hint')}
                         value={createForm.email}

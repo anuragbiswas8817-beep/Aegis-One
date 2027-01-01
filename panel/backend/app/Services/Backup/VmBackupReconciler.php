@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ final class VmBackupReconciler
     public static function reconcileInstance(int $instanceId): void
     {
         $db = Database::getPdoConnection();
-        $query = $db->prepare("SELECT * FROM featherpanel_vm_tasks WHERE instance_id = :id AND task_type = 'backup' AND status IN ('pending', 'running') AND updated_at < :cutoff ORDER BY created_at LIMIT 3");
+        $query = $db->prepare("SELECT * FROM aegisone_vm_tasks WHERE instance_id = :id AND task_type = 'backup' AND status IN ('pending', 'running') AND updated_at < :cutoff ORDER BY created_at LIMIT 3");
         $query->execute(['id' => $instanceId, 'cutoff' => gmdate('Y-m-d H:i:s', time() - 30)]);
         foreach ($query->fetchAll(\PDO::FETCH_ASSOC) as $task) {
             self::reconcile($task);
@@ -47,7 +47,7 @@ final class VmBackupReconciler
             return $task;
         }
         // Avoid overlapping browser polls repeatedly querying the same node task.
-        $claim = Database::getPdoConnection()->prepare("UPDATE featherpanel_vm_tasks SET updated_at = :now WHERE task_id = :task AND status IN ('pending', 'running') AND updated_at <= :cutoff");
+        $claim = Database::getPdoConnection()->prepare("UPDATE aegisone_vm_tasks SET updated_at = :now WHERE task_id = :task AND status IN ('pending', 'running') AND updated_at <= :cutoff");
         $claim->execute(['now' => gmdate('Y-m-d H:i:s'), 'task' => $task['task_id'], 'cutoff' => gmdate('Y-m-d H:i:s', time() - 30)]);
         if ($claim->rowCount() !== 1) {
             return VmTask::getByTaskId($task['task_id']) ?? $task;
@@ -83,7 +83,7 @@ final class VmBackupReconciler
     /** Explicit stale recovery is separate from automatic node reconciliation. */
     public static function deleteFailedPlaceholder(int $instanceId, int $backupId): bool
     {
-        $q = Database::getPdoConnection()->prepare("DELETE FROM featherpanel_vm_instance_backups WHERE id = :id AND vm_instance_id = :instance AND status = 'failed' AND (volid = '' OR volid = 'pending')");
+        $q = Database::getPdoConnection()->prepare("DELETE FROM aegisone_vm_instance_backups WHERE id = :id AND vm_instance_id = :instance AND status = 'failed' AND (volid = '' OR volid = 'pending')");
         $q->execute(['id' => $backupId, 'instance' => $instanceId]);
 
         return $q->rowCount() === 1;
@@ -92,13 +92,13 @@ final class VmBackupReconciler
     public static function recoverBackup(int $instanceId, int $backupId): string
     {
         $db = Database::getPdoConnection();
-        $q = $db->prepare('SELECT * FROM featherpanel_vm_instance_backups WHERE id = :id AND vm_instance_id = :instance');
+        $q = $db->prepare('SELECT * FROM aegisone_vm_instance_backups WHERE id = :id AND vm_instance_id = :instance');
         $q->execute(['id' => $backupId, 'instance' => $instanceId]);
         $backup = $q->fetch(\PDO::FETCH_ASSOC);
         if (!$backup || !self::isStale($backup)) {
             return 'BACKUP_NOT_STALE';
         }
-        $q = $db->prepare("SELECT * FROM featherpanel_vm_tasks WHERE instance_id = :instance AND task_type = 'backup' AND status IN ('pending', 'running')");
+        $q = $db->prepare("SELECT * FROM aegisone_vm_tasks WHERE instance_id = :instance AND task_type = 'backup' AND status IN ('pending', 'running')");
         $q->execute(['instance' => $instanceId]);
         $tasks = [];
         foreach ($q->fetchAll(\PDO::FETCH_ASSOC) as $task) {
@@ -121,7 +121,7 @@ final class VmBackupReconciler
         }
         $db->beginTransaction();
         try {
-            $q = $db->prepare("UPDATE featherpanel_vm_instance_backups SET status = 'failed' WHERE id = :id AND vm_instance_id = :instance AND (status IN ('pending', 'running') OR (status = 'completed' AND (volid = '' OR volid = 'pending'))) AND created_at <= :cutoff");
+            $q = $db->prepare("UPDATE aegisone_vm_instance_backups SET status = 'failed' WHERE id = :id AND vm_instance_id = :instance AND (status IN ('pending', 'running') OR (status = 'completed' AND (volid = '' OR volid = 'pending'))) AND created_at <= :cutoff");
             $q->execute(['id' => $backupId, 'instance' => $instanceId, 'cutoff' => gmdate('Y-m-d H:i:s', time() - 86400)]);
             if ($q->rowCount() !== 1) {
                 $db->rollBack();
@@ -129,7 +129,7 @@ final class VmBackupReconciler
                 return 'BACKUP_STATUS_CHANGED';
             }
             foreach ($tasks as $task) {
-                $q = $db->prepare("UPDATE featherpanel_vm_tasks SET status = 'failed', error = 'Explicitly marked interrupted by user', updated_at = :now WHERE task_id = :task AND instance_id = :instance AND status IN ('pending', 'running')");
+                $q = $db->prepare("UPDATE aegisone_vm_tasks SET status = 'failed', error = 'Explicitly marked interrupted by user', updated_at = :now WHERE task_id = :task AND instance_id = :instance AND status IN ('pending', 'running')");
                 $q->execute(['now' => gmdate('Y-m-d H:i:s'), 'task' => $task['task_id'], 'instance' => $instanceId]);
             }
             $db->commit();
@@ -177,26 +177,26 @@ final class VmBackupReconciler
         $meta = json_decode($task['data'] ?? '{}', true) ?: [];
         $db->beginTransaction();
         try {
-            $update = $db->prepare("UPDATE featherpanel_vm_tasks SET status = :status, error = :error, updated_at = :now WHERE task_id = :task AND instance_id = :instance AND task_type = 'backup' AND status IN ('pending', 'running')");
+            $update = $db->prepare("UPDATE aegisone_vm_tasks SET status = :status, error = :error, updated_at = :now WHERE task_id = :task AND instance_id = :instance AND task_type = 'backup' AND status IN ('pending', 'running')");
             $update->execute(['status' => $archive ? 'completed' : 'failed', 'error' => $archive ? null : $exitStatus, 'now' => gmdate('Y-m-d H:i:s'), 'task' => $task['task_id'], 'instance' => $task['instance_id']]);
             if ($update->rowCount() === 1) {
                 $backupId = (int) ($meta['backup_id'] ?? 0);
                 if ($archive) {
                     // Only repair the record associated with this task, never another backup.
-                    $q = $db->prepare("UPDATE featherpanel_vm_instance_backups SET status = 'completed', storage = :storage, volid = :volid, size_bytes = :size, ctime = :ctime, format = :format WHERE id = :id AND vm_instance_id = :instance");
+                    $q = $db->prepare("UPDATE aegisone_vm_instance_backups SET status = 'completed', storage = :storage, volid = :volid, size_bytes = :size, ctime = :ctime, format = :format WHERE id = :id AND vm_instance_id = :instance");
                     $q->execute(['storage' => $archive['storage'], 'volid' => $archive['volid'], 'size' => (int) ($archive['size'] ?? 0), 'ctime' => (int) ($archive['ctime'] ?? 0), 'format' => $archive['format'] ?? null, 'id' => $backupId, 'instance' => $task['instance_id']]);
                     if ($backupId > 0 && $q->rowCount() !== 1) {
                         throw new \RuntimeException('Owned backup record missing or changed');
                     }
                     if ($backupId === 0) {
-                        $insert = $db->prepare("INSERT INTO featherpanel_vm_instance_backups (vm_instance_id, vmid, storage, volid, size_bytes, ctime, format, status) VALUES (:instance, :vmid, :storage, :volid, :size, :ctime, :format, 'completed')");
+                        $insert = $db->prepare("INSERT INTO aegisone_vm_instance_backups (vm_instance_id, vmid, storage, volid, size_bytes, ctime, format, status) VALUES (:instance, :vmid, :storage, :volid, :size, :ctime, :format, 'completed')");
                         $insert->execute(['instance' => $task['instance_id'], 'vmid' => $task['vmid'], 'storage' => $archive['storage'], 'volid' => $archive['volid'], 'size' => (int) ($archive['size'] ?? 0), 'ctime' => (int) ($archive['ctime'] ?? 0), 'format' => $archive['format'] ?? null]);
                         $meta['backup_id'] = (int) $db->lastInsertId();
-                        $q = $db->prepare('UPDATE featherpanel_vm_tasks SET data = :data WHERE task_id = :task');
+                        $q = $db->prepare('UPDATE aegisone_vm_tasks SET data = :data WHERE task_id = :task');
                         $q->execute(['data' => json_encode($meta), 'task' => $task['task_id']]);
                     }
                 } elseif ($backupId > 0) {
-                    $q = $db->prepare("UPDATE featherpanel_vm_instance_backups SET status = 'failed' WHERE id = :id AND vm_instance_id = :instance AND status IN ('pending', 'running')");
+                    $q = $db->prepare("UPDATE aegisone_vm_instance_backups SET status = 'failed' WHERE id = :id AND vm_instance_id = :instance AND status IN ('pending', 'running')");
                     $q->execute(['id' => $backupId, 'instance' => $task['instance_id']]);
                 }
             }

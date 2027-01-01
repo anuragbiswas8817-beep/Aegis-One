@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ use App\Cache\Cache;
 
 class UserDevice
 {
-    private static string $table = 'featherpanel_user_devices';
+    private static string $table = 'aegisone_user_devices';
 
     /**
      * @return string[]
@@ -78,7 +78,7 @@ class UserDevice
         $sql = 'SELECT u.uuid, u.username, u.email, u.avatar, u.banned, u.first_ip, u.last_ip, u.last_seen, u.role_id,
                        ud.device_hash AS shared_device
                 FROM ' . self::$table . ' ud
-                INNER JOIN featherpanel_users u ON u.uuid = ud.user_uuid
+                INNER JOIN aegisone_users u ON u.uuid = ud.user_uuid
                 WHERE ud.device_hash IN (' . $placeholders . ') AND u.uuid != ?';
         $params = array_merge($deviceHashes, [$excludeUserUuid]);
         $stmt = $pdo->prepare($sql);
@@ -104,7 +104,7 @@ class UserDevice
         $sql = 'SELECT u.uuid, u.username, u.email, u.avatar, u.banned, u.first_ip, u.last_ip, u.last_seen, u.role_id,
                        ud.signal_hash AS shared_device
                 FROM ' . self::$table . ' ud
-                INNER JOIN featherpanel_users u ON u.uuid = ud.user_uuid
+                INNER JOIN aegisone_users u ON u.uuid = ud.user_uuid
                 WHERE ud.signal_hash IN (' . $placeholders . ') AND u.uuid != ?';
         $params = array_merge($signalHashes, [$excludeUserUuid]);
         $stmt = $pdo->prepare($sql);
@@ -115,7 +115,7 @@ class UserDevice
 
     public static function hashClientToken(string $clientToken): string
     {
-        return hash('sha256', 'fp-ui:' . strtolower(trim($clientToken)));
+        return hash('sha256', 'aegisone-ui:' . strtolower(trim($clientToken)));
     }
 
     public static function countDistinctUsersByDeviceHash(string $deviceHash): int
@@ -148,7 +148,7 @@ class UserDevice
         $stmt = $pdo->prepare(
             'SELECT u.uuid, u.username, u.email, MIN(ud.first_seen) AS device_first_seen
              FROM ' . self::$table . ' ud
-             INNER JOIN featherpanel_users u ON u.uuid = ud.user_uuid
+             INNER JOIN aegisone_users u ON u.uuid = ud.user_uuid
              WHERE ud.device_hash = :device_hash
              GROUP BY u.uuid, u.username, u.email
              ORDER BY device_first_seen ASC

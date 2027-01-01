@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ class WebSpaceDaemonSync
     /**
      * Daemon reported the WebSpace UUID is unknown (never created / wiped locally).
      *
-     * @param array<string, mixed> $daemon FeatherQuilldClient response
+     * @param array<string, mixed> $daemon AegisOneQuilldClient response
      */
     public static function isMissingOnDaemon(array $daemon): bool
     {
@@ -60,12 +60,12 @@ class WebSpaceDaemonSync
         bool $startOnCompletion = true,
         bool $skipScripts = false,
     ): array {
-        $sync = FeatherQuilldClient::syncWebSpace($webNode, $uuid);
+        $sync = AegisOneQuilldClient::syncWebSpace($webNode, $uuid);
         if ($sync['ok'] || !self::isMissingOnDaemon($sync)) {
             return $sync;
         }
 
-        $create = FeatherQuilldClient::createWebSpace($webNode, $uuid, $startOnCompletion, $skipScripts);
+        $create = AegisOneQuilldClient::createWebSpace($webNode, $uuid, $startOnCompletion, $skipScripts);
         if ($create['ok']) {
             $create['created'] = true;
         }
@@ -86,12 +86,12 @@ class WebSpaceDaemonSync
         bool $wipeFiles = true,
         bool $startOnCompletion = false,
     ): array {
-        $reinstall = FeatherQuilldClient::reinstallWebSpace($webNode, $uuid, $wipeFiles, $startOnCompletion);
+        $reinstall = AegisOneQuilldClient::reinstallWebSpace($webNode, $uuid, $wipeFiles, $startOnCompletion);
         if ($reinstall['ok'] || !self::isMissingOnDaemon($reinstall)) {
             return $reinstall;
         }
 
-        $create = FeatherQuilldClient::createWebSpace($webNode, $uuid, $startOnCompletion, false);
+        $create = AegisOneQuilldClient::createWebSpace($webNode, $uuid, $startOnCompletion, false);
         if ($create['ok']) {
             $create['created'] = true;
         }
@@ -100,7 +100,7 @@ class WebSpaceDaemonSync
     }
 
     /**
-     * Sync panel WebSpace settings to FeatherQuilld and optionally recreate runtime when image changed.
+     * Sync panel WebSpace settings to AegisOneQuilld and optionally recreate runtime when image changed.
      *
      * @param array<string, mixed> $webNode
      * @param array<string, mixed> $space hydrated webspace row
@@ -144,7 +144,7 @@ class WebSpaceDaemonSync
         }
 
         if ($needRecreate) {
-            $recreate = FeatherQuilldClient::recreateRuntime($webNode, (string) $space['uuid']);
+            $recreate = AegisOneQuilldClient::recreateRuntime($webNode, (string) $space['uuid']);
             if (!$recreate['ok']) {
                 return [
                     'ok' => false,

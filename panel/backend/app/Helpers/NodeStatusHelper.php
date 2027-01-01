@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -163,7 +163,7 @@ class NodeStatusHelper
 
             $reason = $outcome['reason'] ?? null;
 
-            // FeatherWings /utilization may be missing - try Calagopus /stats first.
+            // AegisOneWings /utilization may be missing - try Calagopus /stats first.
             if ($reason instanceof WingsRequestException && (int) $reason->getCode() === 404 && isset($clients[$nodeId])) {
                 $startedAt[$nodeId] = microtime(true);
                 $fallbackPromises[$nodeId] = $clients[$nodeId]->getConnection()->getAsync('/api/system/stats');

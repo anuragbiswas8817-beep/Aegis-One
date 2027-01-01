@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class Location
 
     /** @var list<string> */
     public const CREATE_FIELDS = ['name', 'description', 'flag_code', 'latitude', 'longitude', 'type'];
-    private static string $table = 'featherpanel_locations';
+    private static string $table = 'aegisone_locations';
 
     /**
      * Build the insert row for create() without touching the database.

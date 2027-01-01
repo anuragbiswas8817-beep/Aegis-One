@@ -2,7 +2,7 @@ using System.Text;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherCli.Installer.Ui;
+namespace AegisOneCli.Installer.Ui;
 
 /// <summary>Thrown when someone presses Esc in a prompt; the caller abandons the action.</summary>
 public sealed class PromptCancelledException() : OperationCanceledException("Cancelled");
@@ -18,7 +18,7 @@ internal static class Widgets
 
     private static int Width => Math.Clamp(AnsiConsole.Profile.Width - 2, 40, 96);
 
-    private static bool Still => Environment.GetEnvironmentVariable("FEATHERCLI_NO_ANIMATION") != null;
+    private static bool Still => Environment.GetEnvironmentVariable("AEGISONECLI_NO_ANIMATION") != null;
     private static double Phase => Still ? 0 : Environment.TickCount64 / 2500.0;
 
     private static Panel Box(string title, IRenderable body, string keys, Color border) =>
@@ -173,7 +173,7 @@ internal static class Widgets
                     : $"  {Markup.Escape(c.Label)}{hint}").Overflow(Overflow.Ellipsis));
             }
             if (visible.Count > top + MaxVisible) rows.Add(new Markup($"[grey]  ↓ {visible.Count - top - MaxVisible} more[/]"));
-            return Box($"[bold]{Markup.Escape(title)}[/]", new Rows(rows), (Environment.GetEnvironmentVariable("FEATHERCLI_NO_MOUSE") != "1" ? "click or " : "") + "↑↓ move · ⏎ choose · type to filter · esc cancel", Theme.Accent);
+            return Box($"[bold]{Markup.Escape(title)}[/]", new Rows(rows), (Environment.GetEnvironmentVariable("AEGISONECLI_NO_MOUSE") != "1" ? "click or " : "") + "↑↓ move · ⏎ choose · type to filter · esc cancel", Theme.Accent);
         }
 
         Loop(Render, key =>

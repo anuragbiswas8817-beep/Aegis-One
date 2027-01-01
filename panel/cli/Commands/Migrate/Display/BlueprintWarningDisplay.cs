@@ -1,6 +1,6 @@
 using Spectre.Console;
 
-namespace FeatherCli.Commands.Migrate.Display;
+namespace AegisOneCli.Commands.Migrate.Display;
 
 public class BlueprintWarningDisplay
 {

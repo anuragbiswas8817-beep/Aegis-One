@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,12 +20,12 @@ namespace App\Chat;
 use App\App;
 
 /**
- * WebSpace model - FeatherQuilld hosted workspaces (panel-owned; daemon pulls config).
+ * WebSpace model - AegisOneQuilld hosted workspaces (panel-owned; daemon pulls config).
  * Templates are WebPlates - never Spells.
  */
 class WebSpace
 {
-    private static string $table = 'featherpanel_webspaces';
+    private static string $table = 'aegisone_webspaces';
 
     /** @var array<int, string> */
     private static array $allowedFields = [
@@ -258,9 +258,9 @@ class WebSpace
             'SELECT w.*, p.name AS webplate_name, p.runtime AS webplate_runtime, n.name AS web_node_name,
                 u.username AS owner_username, u.uuid AS owner_uuid, u.email AS owner_email
             FROM ' . self::$table . ' w
-            LEFT JOIN featherpanel_webplates p ON p.id = w.webplate_id
-            LEFT JOIN featherpanel_web_nodes n ON n.id = w.web_node_id
-            LEFT JOIN featherpanel_users u ON u.id = w.owner_id
+            LEFT JOIN aegisone_webplates p ON p.id = w.webplate_id
+            LEFT JOIN aegisone_web_nodes n ON n.id = w.web_node_id
+            LEFT JOIN aegisone_users u ON u.id = w.owner_id
             WHERE w.webplate_id = :plate
             ORDER BY w.id DESC'
         );
@@ -284,9 +284,9 @@ class WebSpace
             'SELECT w.*, p.name AS webplate_name, p.runtime AS webplate_runtime, n.name AS web_node_name,
                 u.username AS owner_username, u.uuid AS owner_uuid, u.email AS owner_email
             FROM ' . self::$table . ' w
-            LEFT JOIN featherpanel_webplates p ON p.id = w.webplate_id
-            LEFT JOIN featherpanel_web_nodes n ON n.id = w.web_node_id
-            LEFT JOIN featherpanel_users u ON u.id = w.owner_id
+            LEFT JOIN aegisone_webplates p ON p.id = w.webplate_id
+            LEFT JOIN aegisone_web_nodes n ON n.id = w.web_node_id
+            LEFT JOIN aegisone_users u ON u.id = w.owner_id
             WHERE w.web_node_id = :node
             ORDER BY w.id DESC'
         );
@@ -315,9 +315,9 @@ class WebSpace
         $sql = 'SELECT w.*, p.name AS webplate_name, p.runtime AS webplate_runtime, n.name AS web_node_name,
                 u.username AS owner_username, u.uuid AS owner_uuid, u.email AS owner_email
             FROM ' . self::$table . ' w
-            LEFT JOIN featherpanel_webplates p ON p.id = w.webplate_id
-            LEFT JOIN featherpanel_web_nodes n ON n.id = w.web_node_id
-            LEFT JOIN featherpanel_users u ON u.id = w.owner_id';
+            LEFT JOIN aegisone_webplates p ON p.id = w.webplate_id
+            LEFT JOIN aegisone_web_nodes n ON n.id = w.web_node_id
+            LEFT JOIN aegisone_users u ON u.id = w.owner_id';
         $params = [];
         $where = [];
         if ($search !== null && trim($search) !== '') {
@@ -367,9 +367,9 @@ class WebSpace
     {
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT COUNT(*) FROM ' . self::$table . ' w
-            LEFT JOIN featherpanel_webplates p ON p.id = w.webplate_id
-            LEFT JOIN featherpanel_web_nodes n ON n.id = w.web_node_id
-            LEFT JOIN featherpanel_users u ON u.id = w.owner_id';
+            LEFT JOIN aegisone_webplates p ON p.id = w.webplate_id
+            LEFT JOIN aegisone_web_nodes n ON n.id = w.web_node_id
+            LEFT JOIN aegisone_users u ON u.id = w.owner_id';
         $params = [];
         $where = [];
         if ($search !== null && trim($search) !== '') {
@@ -533,7 +533,7 @@ class WebSpace
 
         if (isset($fields['domains']) && !isset($fields['domain_routes']) && is_array($fields['domains'])) {
             // A flat `domains` PATCH must update the authoritative routes table
-            // too - otherwise the JSON column and featherpanel_webspace_domains
+            // too - otherwise the JSON column and aegisone_webspace_domains
             // silently desync and the daemon never learns the new domains.
             // Existing route metadata (type, redirect_target, document_root) is
             // preserved; new domains become aliases.
@@ -723,8 +723,8 @@ class WebSpace
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT w.*, n.name AS web_node_name, p.name AS webplate_name, p.runtime AS webplate_runtime
             FROM ' . self::$table . ' w
-            LEFT JOIN featherpanel_web_nodes n ON n.id = w.web_node_id
-            LEFT JOIN featherpanel_webplates p ON p.id = w.webplate_id
+            LEFT JOIN aegisone_web_nodes n ON n.id = w.web_node_id
+            LEFT JOIN aegisone_webplates p ON p.id = w.webplate_id
             WHERE w.owner_id = :owner
             ORDER BY w.id DESC';
         $stmt = $pdo->prepare($sql);
@@ -770,8 +770,8 @@ class WebSpace
 
         $sql = 'SELECT w.*, n.name AS web_node_name, p.name AS webplate_name, p.runtime AS webplate_runtime
             FROM ' . self::$table . ' w
-            LEFT JOIN featherpanel_web_nodes n ON n.id = w.web_node_id
-            LEFT JOIN featherpanel_webplates p ON p.id = w.webplate_id
+            LEFT JOIN aegisone_web_nodes n ON n.id = w.web_node_id
+            LEFT JOIN aegisone_webplates p ON p.id = w.webplate_id
             WHERE w.id IN (' . implode(', ', $placeholders) . ')
             ORDER BY w.id DESC';
         $stmt = $pdo->prepare($sql);
@@ -794,7 +794,7 @@ class WebSpace
     }
 
     /**
-     * Daemon-facing config payload (pulled by FeatherQuilld).
+     * Daemon-facing config payload (pulled by AegisOneQuilld).
      *
      * @param array<string, mixed> $row hydrated webspace
      *
@@ -891,8 +891,8 @@ class WebSpace
         $sql = 'SELECT w.*, p.name AS webplate_name, p.runtime AS webplate_runtime, p.startup AS webplate_startup,
                 u.username AS owner_username, u.uuid AS owner_uuid, u.email AS owner_email
             FROM ' . self::$table . ' w
-            LEFT JOIN featherpanel_webplates p ON p.id = w.webplate_id
-            LEFT JOIN featherpanel_users u ON u.id = w.owner_id
+            LEFT JOIN aegisone_webplates p ON p.id = w.webplate_id
+            LEFT JOIN aegisone_users u ON u.id = w.owner_id
             WHERE ' . $where . ' LIMIT 1';
         $stmt = $pdo->prepare($sql);
         $stmt->execute($params);

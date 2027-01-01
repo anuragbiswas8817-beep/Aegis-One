@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ import { useTranslation } from '@/contexts/TranslationContext';
 
 const SECRET_PHRASE = 'iamasecurityhacker';
 const FLAG_KEY = 'iamahacker';
-const FLAG_KEY_ALT = 'fp_iamahacker';
+const FLAG_KEY_ALT = 'aegisone_iamahacker';
 const COOKIE_NAME = 'iamahacker';
 const COOKIE_MAX_AGE = 365 * 24 * 60 * 60; // 1 year
 
@@ -31,7 +31,7 @@ function setHackerFlagEverywhere() {
         sessionStorage.setItem(FLAG_KEY, 'true');
         sessionStorage.setItem(FLAG_KEY_ALT, 'true');
         document.cookie = `${COOKIE_NAME}=true; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
-        document.cookie = `fp_${COOKIE_NAME}=true; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
+        document.cookie = `aegisone_${COOKIE_NAME}=true; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
         if (
             typeof window !== 'undefined' &&
             (window as unknown as { __iamahacker?: string }).__iamahacker === undefined
@@ -50,7 +50,7 @@ function isHackerFlagSet(): boolean {
         if (localStorage.getItem(FLAG_KEY_ALT) === 'true') return true;
         if (sessionStorage.getItem(FLAG_KEY) === 'true') return true;
         if (sessionStorage.getItem(FLAG_KEY_ALT) === 'true') return true;
-        if (document.cookie.includes(`${COOKIE_NAME}=true`) || document.cookie.includes(`fp_${COOKIE_NAME}=true`))
+        if (document.cookie.includes(`${COOKIE_NAME}=true`) || document.cookie.includes(`aegisone_${COOKIE_NAME}=true`))
             return true;
         if ((window as unknown as { __iamahacker?: string }).__iamahacker === 'true') return true;
     } catch {

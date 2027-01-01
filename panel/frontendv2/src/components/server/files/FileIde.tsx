@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -33,7 +33,7 @@ import { useFileEditorEngine } from '@/hooks/useFileEditorEngine';
 import { FileTextEditor } from '@/components/server/files/FileTextEditor';
 import { isFileNotFoundError } from '@/lib/files-api';
 import { isBinaryLikeFileName } from '@/lib/binary-like-file-names';
-import { isHiddenServerEntry } from '@/lib/feather-trash';
+import { isHiddenServerEntry } from '@/lib/aegisone-trash';
 import type { FileObject } from '@/types/server';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { useSaveShortcut } from '@/hooks/useSaveShortcut';
@@ -41,7 +41,7 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { toast } from 'sonner';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 
 function joinPath(directory: string, name: string): string {
@@ -343,7 +343,7 @@ export function FileIde({
 
     return (
         <div className='bg-background flex h-full min-h-0 flex-col gap-3 p-4'>
-            <div className='fp-surface flex items-center justify-between rounded-lg border px-4 py-2'>
+            <div className='aegisone-surface flex items-center justify-between rounded-lg border px-4 py-2'>
                 <div className='flex items-center gap-3'>
                     <div className='bg-primary/20 border-primary/40 flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border'>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -374,7 +374,7 @@ export function FileIde({
 
             <div className='flex min-h-0 flex-1 flex-col gap-3 md:flex-row md:gap-4'>
                 {/* Sidebar file tree */}
-                <aside className='fp-surface flex h-[35%] w-full shrink-0 flex-col overflow-hidden rounded-lg border md:h-auto md:w-64'>
+                <aside className='aegisone-surface flex h-[35%] w-full shrink-0 flex-col overflow-hidden rounded-lg border md:h-auto md:w-64'>
                     <div className='border-border/50 flex items-center justify-between border-b px-3 py-2'>
                         <div className='flex items-center gap-2'>
                             <Folder className='text-primary h-4 w-4' />
@@ -401,7 +401,7 @@ export function FileIde({
                                 e.preventDefault();
                                 e.stopPropagation();
                                 const raw =
-                                    e.dataTransfer?.getData('application/x-feather-file') ||
+                                    e.dataTransfer?.getData('application/x-aegisone-file') ||
                                     e.dataTransfer?.getData('text/plain');
                                 if (!raw) return;
                                 try {
@@ -556,7 +556,7 @@ export function FileIde({
                             }
 
                             const raw =
-                                e.dataTransfer?.getData('application/x-feather-file') ||
+                                e.dataTransfer?.getData('application/x-aegisone-file') ||
                                 e.dataTransfer?.getData('text/plain');
                             if (!raw) return;
                             try {
@@ -720,7 +720,7 @@ export function FileIde({
                                                             name: file.name,
                                                             isFile: file.isFile,
                                                         });
-                                                        e.dataTransfer?.setData('application/x-feather-file', payload);
+                                                        e.dataTransfer?.setData('application/x-aegisone-file', payload);
                                                         e.dataTransfer?.setData('text/plain', payload);
                                                     }}
                                                     onDragOver={(e) => {
@@ -765,7 +765,7 @@ export function FileIde({
                                                         }
 
                                                         const raw =
-                                                            e.dataTransfer?.getData('application/x-feather-file') ||
+                                                            e.dataTransfer?.getData('application/x-aegisone-file') ||
                                                             e.dataTransfer?.getData('text/plain');
                                                         if (!raw) return;
                                                         try {
@@ -960,10 +960,10 @@ export function FileIde({
                 </aside>
 
                 {/* Editor area */}
-                <section className='fp-surface flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border'>
+                <section className='aegisone-surface flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border'>
                     <div className='border-border/40 bg-muted/30 flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 md:px-4 md:py-3'>
                         <div className='flex items-center gap-3'>
-                            <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg border'>
+                            <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg border'>
                                 <FileText className='h-4 w-4' />
                             </div>
                             <div className='flex flex-col'>

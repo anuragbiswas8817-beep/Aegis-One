@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -106,7 +106,7 @@ class WebspaceUptimeServiceTest extends TestCase
             (new WebspaceUptimeService())->evaluate();
         }
         $this->assertSame([], $this->alerts());
-        $this->assertSame(1, (int) $this->pdo->query('SELECT down_checks FROM featherpanel_webspace_uptime_daily WHERE webspace_id = ' . $this->siteId)->fetchColumn());
+        $this->assertSame(1, (int) $this->pdo->query('SELECT down_checks FROM aegisone_webspace_uptime_daily WHERE webspace_id = ' . $this->siteId)->fetchColumn());
     }
 
     public function testStoppingASiteOnPurposeClosesItsAlertAndDoesNotCount(): void
@@ -141,7 +141,7 @@ class WebspaceUptimeServiceTest extends TestCase
         for ($i = 0; $i < 3; ++$i) {
             $this->check(['ok' => false, 'error' => 'timeout']);
         }
-        $this->pdo->exec('DELETE FROM featherpanel_webspaces WHERE id = ' . $this->siteId);
+        $this->pdo->exec('DELETE FROM aegisone_webspaces WHERE id = ' . $this->siteId);
         $this->check(['ok' => false, 'error' => 'timeout']);
         $this->assertSame('resolved', $this->alerts()[0][1]);
     }
@@ -161,12 +161,12 @@ class WebspaceUptimeServiceTest extends TestCase
         for ($i = 0; $i < 3; ++$i) {
             $this->check(['ok' => false, 'error' => 'timeout']);
         }
-        $id = (int) $this->pdo->query('SELECT MAX(id) FROM featherpanel_node_alerts')->fetchColumn();
+        $id = (int) $this->pdo->query('SELECT MAX(id) FROM aegisone_node_alerts')->fetchColumn();
         $history = fn (): array => array_column(json_decode((string) (new NodeAlertsController())->history($this->request())->getContent(), true)['data']['items'], 'id');
         $this->assertContains($id, $history());
 
         $role = $this->insert('roles', ['name' => 'uptime-none', 'display_name' => 'none', 'color' => '#fff']);
-        $this->pdo->exec('UPDATE featherpanel_users SET role_id = ' . $role . ' WHERE id = ' . $this->adminId);
+        $this->pdo->exec('UPDATE aegisone_users SET role_id = ' . $role . ' WHERE id = ' . $this->adminId);
         $this->insert('permissions', ['role_id' => $role, 'permission' => 'admin.nodes.view']);
         $this->assertNotContains($id, $history());
         $this->assertSame(404, (new NodeAlertsController())->resolve($this->request(), $id)->getStatusCode());
@@ -187,7 +187,7 @@ class WebspaceUptimeServiceTest extends TestCase
     private function request(array $query = []): Request
     {
         $request = new Request($query);
-        $request->attributes->set('user', $this->pdo->query('SELECT * FROM featherpanel_users WHERE id = ' . $this->adminId)->fetch(\PDO::FETCH_ASSOC));
+        $request->attributes->set('user', $this->pdo->query('SELECT * FROM aegisone_users WHERE id = ' . $this->adminId)->fetch(\PDO::FETCH_ASSOC));
 
         return $request;
     }
@@ -199,12 +199,12 @@ class WebspaceUptimeServiceTest extends TestCase
 
     private function alerts(): array
     {
-        return $this->pdo->query('SELECT type, status, message FROM featherpanel_node_alerts WHERE web_node_id = ' . $this->nodeId . ' ORDER BY id')->fetchAll(\PDO::FETCH_NUM);
+        return $this->pdo->query('SELECT type, status, message FROM aegisone_node_alerts WHERE web_node_id = ' . $this->nodeId . ' ORDER BY id')->fetchAll(\PDO::FETCH_NUM);
     }
 
     private function inbox(): array
     {
-        $rows = $this->pdo->query('SELECT data FROM featherpanel_user_notifications WHERE user_id = ' . $this->adminId . ' ORDER BY id')->fetchAll(\PDO::FETCH_COLUMN);
+        $rows = $this->pdo->query('SELECT data FROM aegisone_user_notifications WHERE user_id = ' . $this->adminId . ' ORDER BY id')->fetchAll(\PDO::FETCH_COLUMN);
 
         return array_map(static fn (string $row): string => json_decode($row, true)['state'], $rows);
     }
@@ -212,7 +212,7 @@ class WebspaceUptimeServiceTest extends TestCase
     private function insert(string $table, array $row): int
     {
         $columns = array_keys($row);
-        $this->pdo->prepare('INSERT INTO featherpanel_' . $table . ' (`' . implode('`, `', $columns) . '`) VALUES (:' . implode(', :', $columns) . ')')->execute($row);
+        $this->pdo->prepare('INSERT INTO aegisone_' . $table . ' (`' . implode('`, `', $columns) . '`) VALUES (:' . implode(', :', $columns) . ')')->execute($row);
 
         return (int) $this->pdo->lastInsertId();
     }

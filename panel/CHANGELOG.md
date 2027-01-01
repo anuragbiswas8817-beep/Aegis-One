@@ -1,11 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Changed (rebrand to AegisOne)
+
+- The product was renamed from FeatherPanel to **AegisOne**, and Wings from FeatherWings to **AegisOneWings**. Sub-brand suffixes are preserved, e.g. FeatherOS → AegisOneOS, FeatherCloud → AegisOneCloud, FeatherZeroTrust → AegisOneZeroTrust, FeatherQuilld → AegisOneQuilld, FeatherTail → AegisOneTail, FeatherCli → AegisOneCli.
+- **Breaking for existing installs:** environment variables (`FEATHERPANEL_*`/`FEATHER_*` → `AEGISONE_*`, installer `FP_*` → `AEGISONE_*`), database tables/columns/settings keys, HTTP headers (`X-AegisOne-*`, `X-AegisOne-UI-*`), plugin API (`FP_ACTIONS`/`FP_EVENTS` → `AEGISONE_*`, `fp:` events → `aegisone:`, `fp-` CSS classes → `aegisone-`, `.fpa` packages → `.aegisone`, permission files `.fpperm` → `.aegisoneperm`), Docker image/service names and domains were renamed to match. Fresh installs are unaffected; see the rebrand mapping in the repository root `README.md` before upgrading an existing deployment.
+- New emblem logo (repository `assets/logo.png`) replaces the feather artwork everywhere — default panel/PWA logo (`/logo.png`, `/assets/logo.png`), favicons and Apple touch icon, Wings packaging icons and the installer banner.
+
 ## v1.6.1 STABLE
 
 ### Added
 - **Terminal UI:** `php cli tui` opens a full-screen UI (built with php-tui) for users, servers, VDS, webspaces, nodes, roles and settings, with panel health on the first tab.
 - **More CLI commands:** `users`, `servers`, `vds`, `webspaces`, `nodes`, `roles`, `locations`, `apikeys`, `activity`, `settings`, `cache` and `info` have scriptable subcommands, most lists with `--json`, and exit with code 1 on failure.
-- **Health checks from the CLI:** `php cli health` tests the panel, the async runner and every node. `nodes health` and `nodes logs` work for game (Wings), VDS (Proxmox) and web hosting (FeatherQuilld) nodes.
+- **Health checks from the CLI:** `php cli health` tests the panel, the async runner and every node. `nodes health` and `nodes logs` work for game (Wings), VDS (Proxmox) and web hosting (AegisOneQuilld) nodes.
 - `logs show` prints the panel logs without uploading them, `migrate status` lists pending migrations and `plugins list` shows the last problem of each plugin.
 - **Temporary bans and suspensions:** user bans and server or VDS suspensions can get an end date (1 hour to 30 days, or a custom date) and are lifted automatically when it is reached. A server whose own expiry date has passed stays suspended.
 - **Choose which emails are sent:** Admin → Mail templates → Sending turns single types of email off for the whole panel, such as server crash, backup or ticket emails. Panel, Discord and push notifications still arrive, and emails needed to sign in or confirm an action are always sent.
@@ -13,7 +21,7 @@
 - **Web hosting settings:** Admin → Settings has a Web hosting section to choose whether users may switch templates (on by default) and change the startup command (off by default).
 - **Website uptime:** web nodes check their sites, and Admin → WebSpaces → Uptime lists the state and the uptime of the last 7 and 30 days. Admins are alerted after a set number of failed checks and again when the site recovers.
 - **VPN and proxy detection:** Admin → Settings → Security can block registration and sign-in from VPN, proxy and Tor addresses (off by default). Addresses are checked with proxycheck.io (default), VPNDetection (needs a free API key), IP2Location.io or an offline IP2Proxy database that can be updated daily, trusted addresses can be allowed and full administrators can always sign in.
-- **IDE for web hosting:** the WebSpace file manager and editor have the same **Open in IDE** option as game servers, and the FeatherOS file manager can open the IDE for servers and WebSpaces.
+- **IDE for web hosting:** the WebSpace file manager and editor have the same **Open in IDE** option as game servers, and the AegisOneOS file manager can open the IDE for servers and WebSpaces.
 - **WebSpace power controls:** start, restart and stop are in the sidebar on every page of a WebSpace.
 
 ### Improved
@@ -52,7 +60,7 @@
 - Server creation can pick the least loaded node automatically. by @nayskutzu
 - A new server can be created from a kept backup. by @nayskutzu
 - Spells keep a version history with update preview, pin and rollback. by @nayskutzu
-- Nodes get an optional **Allocation firewall** card that opens the host firewall for allocations assigned to a server (FeatherWings only).
+- Nodes get an optional **Allocation firewall** card that opens the host firewall for allocations assigned to a server (AegisOneWings only).
 - Node visibility: a role or an admin can be limited to selected Wings, VM and web nodes; nodes outside the selection, and the servers, allocations and database hosts tied to them, are no longer listed or reachable for that admin. (#560) by @Vider06
 - Servers and VDS can be marked as **System**: owned by the panel instead of a user, managed only by admins, with a System badge and filter in the admin lists. by @nayskutzu
 - Default roles can be deleted, with anti-lockout safeguards (last role, own role, last admin.root role, registration default, moving assigned users) and permission hierarchy checks for role changes. by @nayskutzu
@@ -62,7 +70,7 @@
 - Feature flags (Admin → Settings → Servers, all on by default): node viewer tabs, node daemon health, node diagnostics, node system logs, user node viewer (status page), database table browser, file history, live collaborative editing, command snippets, crash history, teams and server groups. A disabled feature is hidden in the UI and its API answers `FEATURE_DISABLED`. by @nayskutzu
 - Server databases get a table browser (for users who may see the database password), dashboard server groups are saved to the account, admins can map OAuth / OIDC claims to roles and retry failed backup deletions in bulk, and new password hashes use Argon2id (existing bcrypt passwords keep working and upgrade on sign-in). by @nayskutzu
 - Servers get a **Crash history** page (latest 100 crashes with exit code, out of memory badge and console log) and per-server crash settings that inherit from the spell, subusers can get hidden file patterns, and admins can pass host devices such as `/dev/net/tun` into servers from **Admin → Devices**. by @nayskutzu
-- **Private networks** (FeatherProxy): an encrypted WireGuard mesh between FeatherWings nodes with private Docker networks, internal DNS (`<alias>.<network>.internal`), allow/deny rules and L4 proxies with optional PROXY protocol v2. Admins enable nodes and manage networks under **Admin → Private networks**; users and teams (new `team.networks.manage` permission) can run their own networks, servers join from their settings page or automatically through spell configurations. Needs the FeatherProxy agent on the node; nothing changes until a node is enabled. by @nayskutzu
+- **Private networks** (AegisOneProxy): an encrypted WireGuard mesh between AegisOneWings nodes with private Docker networks, internal DNS (`<alias>.<network>.internal`), allow/deny rules and L4 proxies with optional PROXY protocol v2. Admins enable nodes and manage networks under **Admin → Private networks**; users and teams (new `team.networks.manage` permission) can run their own networks, servers join from their settings page or automatically through spell configurations. Needs the AegisOneProxy agent on the node; nothing changes until a node is enabled. by @nayskutzu
 - Mailkube can deliver panel mail through its HTTP API in the async runner, or through the new Mailkube (SMTP) preset. by @walidtra
 
 ### Improved
@@ -104,7 +112,7 @@
 - Plugin Builder page designer: a visual canvas of shadcn components with data binding to routes or logic graphs, a native in-panel preview, and device widths. by @nayskutzu
 - Plugin Builder logic graphs: a node canvas with if/else, loops, data nodes and actions, plus a test run that shows each step. by @nayskutzu
 - Broken plugins are skipped automatically so core pages and `/api/system/settings` keep working, with health details and a retry action in Admin → Plugins. by @nayskutzu
-- Visual drag-and-drop Plugin Builder in Admin → Dev → Plugins, with live preview, install, and .fpa export. by @nayskutzu
+- Visual drag-and-drop Plugin Builder in Admin → Dev → Plugins, with live preview, install, and .aegisone export. by @nayskutzu
 - Plugin iframe SDK, enable/disable, pending-migration runner, clean uninstall, and custom plugin permissions. by @nayskutzu
 - Plugin event filters, safer listeners, select and per-server settings, and Admin plugin health diagnostics. by @nayskutzu
 - Plugin settings, health diagnostics, and event filter follow-ups. by @nayskutzu
@@ -202,7 +210,7 @@
 - Admin Proxmox host firewall on VDS nodes. by @nayskutzu
 - Extra VNC keys on the embedded VDS console. by @nayskutzu
 - Granular admin permissions for nodes, web, VDS, mail/DNS, packages, audit. by @nayskutzu
-- Source installer FeatherTail / Proxmox host agent path. by @nayskutzu
+- Source installer AegisOneTail / Proxmox host agent path. by @nayskutzu
 - Bring-your-own backup storage (S3, Google Drive, Dropbox, OneDrive, SFTP, WebDAV). by @nayskutzu
 - Working S3 multipart backups with presigned uploads. by @nayskutzu
 - Resumable chunked uploads for server and WebSpace files. by @nayskutzu
@@ -214,8 +222,8 @@
 - Crash detection with last console lines; per-server auto-restart toggle. (#361) by @nayskutzu
 - Subuser invite links with permission presets. (#362) by @nayskutzu
 - Reset alt detection for all users. (#342) by @nayskutzu
-- FeatherOS native server window and close animation. (#343–#344) by @nayskutzu
-- FeatherWings node options: fail install on error, CPU shares, key push, disk I/O. (#363) by @nayskutzu
+- AegisOneOS native server window and close animation. (#343–#344) by @nayskutzu
+- AegisOneWings node options: fail install on error, CPU shares, key push, disk I/O. (#363) by @nayskutzu
 - Server transfers restore power state on the new node. by @nayskutzu
 - Premium clarified as optional donation; Hack Club HCB donation card. (#370) by @nayskutzu
 - Plugin conf.yml defaults / required settings. (#365) by @nayskutzu
@@ -242,16 +250,16 @@
 ### Fixed
 - Async runner glibc mismatch on Debian Trixie. by @nayskutzu
 - Spell editor, sessions, node status, and file manager mobile layout. by @nayskutzu
-- FeatherOS icon overlap; audit log date filters. by @nayskutzu
+- AegisOneOS icon overlap; audit log date filters. by @nayskutzu
 - Node alerts no longer skip out-of-order failed backups. by @nayskutzu
 - WebSpace console 404 spam; Users permission empty state. by @nayskutzu
 - Backup storage counts, Dropbox hash verify, SFTP host key UX. by @nayskutzu
 - Domain-in-use returns 409; migrations stop on any failed statement. by @nayskutzu
 - Web hosting permission and WAF validation hardening. by @nayskutzu
 - Container OOM / double cron; alt detection IP links. (#338, #342) by @nayskutzu
-- Setup wizard translations; FeatherOS menu / console / sidebar bugs. by @nayskutzu
+- Setup wizard translations; AegisOneOS menu / console / sidebar bugs. by @nayskutzu
 - Crash detection and Wings auto-start / auto-restart settings. (#361) by @nayskutzu
-- FeatherOS theme preference; plugin CLI / Cron loading. (#365) by @nayskutzu
+- AegisOneOS theme preference; plugin CLI / Cron loading. (#365) by @nayskutzu
 - VDS VNC proxy on all setups; Admin WebSpace domains sync. (#408) by @Devority
 
 ### Security
@@ -261,7 +269,7 @@
 - Secrets redacted from panel logs. by @nayskutzu
 - Policy-required 2FA cannot be turned off in account settings. by @nayskutzu
 - Audit CSV formula injection fixed; literal search wildcards. by @nayskutzu
-- FeatherOS trash access check enforced. by @nayskutzu
+- AegisOneOS trash access check enforced. by @nayskutzu
 - Discord / OAuth hand-off tokens bound to the finishing browser. by @nayskutzu
 - Full-server backups check storage destination ownership. by @nayskutzu
 - OAuth state cookie + lifecycle hook SSRF hardening. by @nayskutzu
@@ -315,13 +323,13 @@
 
 - Banned IPs list no longer nests inside itself on desktop (which pushed the table into the wrong columns when there were multiple bans), and long IPv6 addresses wrap inside the name column instead of overflowing. by @nayskutzu
 - First-install setup wizard: **Add a node** / **View nodes** no longer bounce back to `/setup` (SetupGate required defer before leaving for admin). Skipping the infrastructure step now completes setup the same way **Finish** does, so done-step links work. by @nayskutzu
-- FeatherOS desktop widgets: **Edit Widgets** stays on until **Done**; leaving the widgets panel with the mouse no longer exits edit mode. by @nayskutzu
+- AegisOneOS desktop widgets: **Edit Widgets** stays on until **Done**; leaving the widgets panel with the mouse no longer exits edit mode. by @nayskutzu
 
 ## v1.5.0 STABLE
 
 ### Added
 
-- Added FeatherOS, a browser desktop workspace for managing servers, files, notes, transfers, backups, databases, logs, schedules, terminals, settings, and other panel tools from one place. by @nayskutzu
+- Added AegisOneOS, a browser desktop workspace for managing servers, files, notes, transfers, backups, databases, logs, schedules, terminals, settings, and other panel tools from one place. by @nayskutzu
 - Added a redesigned user dashboard with a greeting hero, server overview, customizable widgets, arrange mode, saved layout preferences, 24-hour resource history, sparklines, trends, and an improved responsive layout. by @nayskutzu
 - Added admin KPI analytics with date ranges, growth, capacity, top consumers, and infrastructure/server/user views. by @nayskutzu
 - Added an admin audit log with searchable activity history and detailed records for administrative actions. by @nayskutzu
@@ -337,9 +345,9 @@
 - Added shared admin table layouts and redesigns across users, servers, nodes, roles, API keys, tickets, plugins, mail, knowledgebase, databases, updates, and remaining admin pages. by @nayskutzu
 - Added admin breadcrumbs, section-aware command palette entries, helpful empty states, node setup checklists, and improved server creation defaults and review flow.  by @nayskutzu
 - FrankenPHP worker mode is now the default for `/api/*`: the backend boots once per worker and serves requests from memory (about 2x the throughput and half the latency of classic mode in our benchmark). Chatbot streams and downloads run in a separate small pool; phpMyAdmin, webmail and addon PHP files stay classic. Plugin installs/removals and `.env` changes restart the workers automatically. Set `FRANKENPHP_WORKER=false` to go back to classic mode. Also new: `/api/system/health` for container health checks, a bounded web `memory_limit` (`PHP_MEMORY_LIMIT`, default 512M) and FrankenPHP thread limits (`FRANKENPHP_MAX_THREADS`, `FRANKENPHP_MAX_WAIT_TIME`). by @nayskutzu
-- Live updates: FrankenPHP's built-in Mercure hub pushes server, backup, notification and WebSpace changes to the browser over one event stream per tab (`/api/mercure`), so these pages refresh right away instead of polling every 5-10 seconds. Subscribers get a short-lived token from `POST /api/user/realtime/token` that only covers topics they can access. Keys are generated on first start; set `FEATHERPANEL_MERCURE=off` to turn it off. Without a hub (php-fpm, `php -S`) the pages keep polling as before. by @nayskutzu
+- Live updates: FrankenPHP's built-in Mercure hub pushes server, backup, notification and WebSpace changes to the browser over one event stream per tab (`/api/mercure`), so these pages refresh right away instead of polling every 5-10 seconds. Subscribers get a short-lived token from `POST /api/user/realtime/token` that only covers topics they can access. Keys are generated on first start; set `AEGISONE_MERCURE=off` to turn it off. Without a hub (php-fpm, `php -S`) the pages keep polling as before. by @nayskutzu
 - Faster API: the compiled route table is cached on disk and the routes are only built when it is stale (about 3.2 ms to 0.6 ms per boot), the admin user and server lists no longer run a query per row (211 to 6 and 410 to 10 queries for 50 rows, about 4x and 5x the throughput), new indexes for the activity, server activity and backup lists, one shared database connection per request, `zend.assertions` off and faster response compression (zstd, brotli level 4). by @nayskutzu
-- Source installer and updater: the backend now runs on FrankenPHP (worker mode, Mercure, OPcache) as the `featherpanel-backend` service on `127.0.0.1:8721` behind nginx, installed from the official FrankenPHP packages with all extensions FeatherPanel uses. Updates move existing nginx + php-fpm installs over automatically and roll back if FrankenPHP does not start (`FEATHERPANEL_BACKEND=fpm` keeps php-fpm). Settings live in `/etc/featherpanel/backend.env`. by @nayskutzu
+- Source installer and updater: the backend now runs on FrankenPHP (worker mode, Mercure, OPcache) as the `aegisone-backend` service on `127.0.0.1:8721` behind nginx, installed from the official FrankenPHP packages with all extensions AegisOne uses. Updates move existing nginx + php-fpm installs over automatically and roll back if FrankenPHP does not start (`AEGISONE_BACKEND=fpm` keeps php-fpm). Settings live in `/etc/aegisone/backend.env`. by @nayskutzu
 - Privacy mode: one switch in the top bar, the user menu and Preferences hides IP addresses, ports, hostnames, emails, API keys, SFTP details, database credentials, node addresses and Wings tokens across the user and admin areas. Hidden values show `••••••••` and can be revealed with a click; sensitive inputs are masked until focused. It is stored per account and replaces the hide-IP switch from #258, so accounts that already hid IPs keep it on and the admin default still applies. by @nayskutzu
 - Unsaved changes bar (Discard / Save with a leave-page warning) on every full-page form with a save button: admin users, nodes, spells, roles, webplates, VDS and web nodes, knowledgebase articles, plugin settings and plugin editor, backup schedules and Wings backup policies/destinations, rate limits, AI agent settings, and their create pages; server and webspace schedules and tasks, server database creation, webspace settings and VDS hardware settings. Forms in side panels and dialogs (locations, realms, mail templates, notifications, translations, database hosts, subuser permissions) keep their own Save button and now ask before closing with edits. The server creation wizard warns before leaving. by @nayskutzu
 - New `user.api_keys.create` role permission: lets a role create personal API keys (including MCP keys) when "Allow users to create API keys" is turned off panel-wide. by @nayskutzu
@@ -365,7 +373,7 @@
 - Aurora background handles WebGL context loss/restore, pauses in hidden tabs, respects reduced motion and frees its context on unmount. by @nayskutzu
 - Service worker ignores non-GET, cross-origin, API and non-http(s) requests instead of failing them, and is no longer registered in development. by @nayskutzu
 - Background and banner images only accept http(s), relative, `data:image` and `blob:` URLs, so pasted `file:///` paths no longer trigger browser security errors. by @nayskutzu
-- Web node setup no longer suggests invalid `bash -s -- featherquilld`. Panel install command now uses `FP_COMPONENT=featherquilld` like Wings. Installer accepts `--quilld-install-only` and positional `featherquilld`. Args are validated before any apt work. Early unconditional `apt upgrade`/`purge`/`autoremove` was removed. Cleanup is opt-in via `--system-cleanup`. by @nayskutzu
+- Web node setup no longer suggests invalid `bash -s -- aegisonequilld`. Panel install command now uses `AEGISONE_COMPONENT=aegisonequilld` like Wings. Installer accepts `--quilld-install-only` and positional `aegisonequilld`. Args are validated before any apt work. Early unconditional `apt upgrade`/`purge`/`autoremove` was removed. Cleanup is opt-in via `--system-cleanup`. by @nayskutzu
 - WebSpace `/sync` and `/reinstall` create on the daemon when it returns 404. Failed first pushes (e.g. `daemon_sync_failed`) can be retried without DELETE + recreate. by @nayskutzu
 - Task updates no longer accept `sequence_id`. Reordering stays on the sequence endpoint. by @nayskutzu
 - Addon packages fail closed when ZipArchive cannot validate entries. by @nayskutzu
@@ -392,13 +400,13 @@
 
 ### Improved 
 
-- FeatherOS Terminal now fits saved windows inside the available viewport, starts at a more useful compact size, and uses a single flat macOS-style surface instead of a card nested inside another bordered window. by @nayskutzu
+- AegisOneOS Terminal now fits saved windows inside the available viewport, starts at a more useful compact size, and uses a single flat macOS-style surface instead of a card nested inside another bordered window. by @nayskutzu
 - The Code Editor can now open a persisted workspace folder from the taskbar welcome screen: choose a server and directory, browse its files in Explorer, and open them into tabs without starting from “No file open.” by @nayskutzu
 - Dock magnification was toned down to a more natural 1.32× maximum. The Code Editor now opens with a VS Code-inspired welcome workspace, activity bar, Explorer panel, file-opening flow, and multi-file workspace guidance. by @nayskutzu
-- Dock magnification now scales only an icon overlay inside a fixed hit slot, so the navbar footprint stays unchanged. FeatherOS app icons were simplified from glossy gradients to a consistent flat color-and-glyph system. by @nayskutzu
+- Dock magnification now scales only an icon overlay inside a fixed hit slot, so the navbar footprint stays unchanged. AegisOneOS app icons were simplified from glossy gradients to a consistent flat color-and-glyph system. by @nayskutzu
 - Refined dock magnification so the dock keeps its normal footprint while the hovered icon scales above the bar and stays in front of neighboring icons. by @nayskutzu
-- FeatherOS Code Editor now includes a workspace explorer, multi-file tabs, dirty-file indicators, Save All, refreshable folder contents, and a fuller Monaco workspace experience. FeatherOS Terminal now uses a macOS-style chrome with traffic-light controls and a darker terminal surface. by @nayskutzu
-- FeatherOS dock magnification now scales icons inside fixed slots so hovering no longer resizes or shifts the whole dock. Finder now has visible multi-selection with Ctrl/Cmd-click, Shift-range selection, Select All/None, and bulk copy, cut, and delete actions. by @nayskutzu
+- AegisOneOS Code Editor now includes a workspace explorer, multi-file tabs, dirty-file indicators, Save All, refreshable folder contents, and a fuller Monaco workspace experience. AegisOneOS Terminal now uses a macOS-style chrome with traffic-light controls and a darker terminal surface. by @nayskutzu
+- AegisOneOS dock magnification now scales icons inside fixed slots so hovering no longer resizes or shifts the whole dock. Finder now has visible multi-selection with Ctrl/Cmd-click, Shift-range selection, Select All/None, and bulk copy, cut, and delete actions. by @nayskutzu
 - Expanded auth customization with four visual presets (Aurora, Glass, Minimal, Contrast) that can be combined with the selectable login templates. by @nayskutzu
 - Added admin-selectable login templates: split, centered, and spotlight layouts, with safe fallback to the split template for existing installations. Removed generic server start/stop copy from the login marketing panel. by @nayskutzu
 - Security Settings now use a clearer status overview for 2FA, active devices, and passkeys, with better grouping and responsive card hierarchy. Login copy was also rewritten to be concise and product-specific instead of generic marketing text. by @nayskutzu
@@ -420,15 +428,15 @@
 
 ### Added
 
-- Forms, sheets, dialogs, and page save actions across the panel support **Ctrl+S** / **⌘S** (mark with `data-fp-save-shortcut` or use `useSaveShortcut`). by @nayskutzu
+- Forms, sheets, dialogs, and page save actions across the panel support **Ctrl+S** / **⌘S** (mark with `data-aegisone-save-shortcut` or use `useSaveShortcut`). by @nayskutzu
 - Admin **backup schedules** for game servers: target specific servers, all servers on a node, or the whole panel; cron timing with timezone; run history; manual run; failure notifications. Reuses per-server backup limits/FIFO and each node’s default Wings backup adapter. by @nayskutzu
 - SMTP settings now include a dedicated **STARTTLS** encryption option (plus **None**), so providers like Brevo on port 587 can be configured correctly; the async mail runner maps `starttls`/`tls` to STARTTLS and `ssl` to SMTPS. by @nayskutzu
-- FeatherPanel **MCP OAuth 2.1** (DCR + PKCE + refresh) so Claude.ai custom connectors can **Connect** with panel sign-in / API-key consent; static Bearer / `x-api-key` headers still work. by @nayskutzu
+- AegisOne **MCP OAuth 2.1** (DCR + PKCE + refresh) so Claude.ai custom connectors can **Connect** with panel sign-in / API-key consent; static Bearer / `x-api-key` headers still work. by @nayskutzu
 - Added so that the server status column from the database is a source of truth for the server status. by @nayskutzu
 - Widgets are now a part of the customization system. by @nayskutzu
 - Added full support for progressive web apps (PWA). by @nayskutzu
 - QR Code login was added to the panel for easy access to the panel. by @nayskutzu
-- Plugins can now add WebSpace sidebar pages, widgets, and listen to WebSpace events (`featherpanel:webspace:*`), matching server and VDS plugin integration. by @nayskutzu
+- Plugins can now add WebSpace sidebar pages, widgets, and listen to WebSpace events (`aegisone:webspace:*`), matching server and VDS plugin integration. by @nayskutzu
 - WebSpaces now appear in the dashboard Resources list (with a WebSpaces filter) and use the left sidebar for navigation like servers and VDS. by @nayskutzu
 - The user WebSpaces list now matches the servers/VMs list UI (search, sort, grid/list). Self-service “Order WebSpace” was removed; admins provision WebSpaces. by @nayskutzu
 - Server **lifecycle hooks**: Discord webhook steps resolve container environment placeholders (e.g. `{{env.SERVER_PORT}}`, `{{env.YOUR_VAR}}`) in content, username, and embeds when the webhook is sent. by @nayskutzu
@@ -440,11 +448,11 @@
 - WebHosting was now added to the panel. by @nayskutzu
 - Database backups was added to the panel. by @nayskutzu
 - Backups now support the ability to dump the database to a folder. by @nayskutzu
-- New type of serve backup added `FeatherBackup` witch is a backup that dumps all the files and the database of the server including metadata and more. by @nayskutzu
+- New type of serve backup added `AegisOneBackup` witch is a backup that dumps all the files and the database of the server including metadata and more. by @nayskutzu
 - More types of animated backgrounds were added. by @nayskutzu
 - More types of fonts were added. by @nayskutzu
 - A custom search system was added that can query and find results for everything in the panel! by @nayskutzu
-- A handy debug menu for developers to debug the panel was added. It can be accessed by opening the search bar and typing `##icanhasfeatherpanel`. by @nayskutzu
+- A handy debug menu for developers to debug the panel was added. It can be accessed by opening the search bar and typing `##icanhasaegisone`. by @nayskutzu
 - Brand new sidebar design that really is floating alongside a new Dockbar design. That can be customized with a lot of different styles. with LTR and RTL support. by @nayskutzu
 - Support for custom color schemes was added. So now users can chose their own colors for the panel. by @nayskutzu
 - Support for more icons engines were added. So now you can chose from lucide, tabler, react-icons, and more. by @nayskutzu
@@ -491,7 +499,7 @@
 - Security: block admin privilege escalation via UsersController::update() (role/2FA/session fields require ADMIN_ROOT) and stop leaking daemon tokens from node list/detail responses; harden Node::searchNodes() sort allowlist. by @Crackhead-gsk
 - WebSpace schedule create/update no longer deadlocks MySQL (transaction used a second PDO connection) or hangs the UI waiting on daemon sync. by @nayskutzu
 - Fixed: Missing authorization in ServerUserController::updateServer allowed a low-privilege subuser to perform server reinstalls, wipe files, and change the server egg/spell without the proper subuser permissions. by @nayskutzu
-- Fixed: FeatherCloud OAuth2 callback previously ran without middleware and skipped the conditional identity check, allowing a single unauthenticated POST to overwrite Mythic-credential integration keys. by @nayskutzu
+- Fixed: AegisOneCloud OAuth2 callback previously ran without middleware and skipped the conditional identity check, allowing a single unauthenticated POST to overwrite Mythic-credential integration keys. by @nayskutzu
 - Multiple text validation issues were fixed. by @nayskutzu
 - Fixed an issue where the Schedules tab was incorrectly hidden when the `server_allow_schedules` setting was unset; it now defaults to visible as intended. by @nayskutzu
 - Fixed: Schedule creation no longer fails with a 500 error when `is_active` is submitted as a boolean; boolean values are handled correctly.
@@ -504,7 +512,7 @@
 ### Added
 
 - Server console Network and Disk I/O cards show all-time totals (in/out and read/write since container start), with a clearer breakdown under the live rates. by @nayskutzu
-- **FeatherPanel Premium:** hide the panel version badge in the sidebar (toggle under Premium customization). by @nayskutzu
+- **AegisOne Premium:** hide the panel version badge in the sidebar (toggle under Premium customization). by @nayskutzu
 - Support for Calagopus Wings as a Wings alternative. by @nayskutzu
 - File manager “VS Code” action opens a clearer dialog that explains the Calagopus extension requirement and links to the Visual Studio Marketplace and Open VSX install pages. by @nayskutzu
 
@@ -529,14 +537,14 @@
 
 ### Fixed
 
-- File manager uploads no longer proxy the entire file through PHP. The panel issues a signed Wings upload URL and the browser uploads multipart directly to the node (same pattern as downloads), fixing small-file failures caused by panel/proxy timeouts, body size limits, and the default 30s Wings Guzzle timeout. Upload errors from Wings are now shown in the queue instead of a generic save failure. Multi-file and folder uploads correctly chain after each file (previously the queue lock could stop after the first file). Direct Wings uploads use a bare axios client so panel `X-FP-UI-*` headers are not sent (those headers broke CORS preflight). by @nayskutzu
+- File manager uploads no longer proxy the entire file through PHP. The panel issues a signed Wings upload URL and the browser uploads multipart directly to the node (same pattern as downloads), fixing small-file failures caused by panel/proxy timeouts, body size limits, and the default 30s Wings Guzzle timeout. Upload errors from Wings are now shown in the queue instead of a generic save failure. Multi-file and folder uploads correctly chain after each file (previously the queue lock could stop after the first file). Direct Wings uploads use a bare axios client so panel `X-AEGISONE-UI-*` headers are not sent (those headers broke CORS preflight). by @nayskutzu
 - Frontend Docker/dev builds no longer fail on Google Fonts 404s or CSS `url()` font resolution. Inter and Nunito are loaded via `next/font/local` from `src/fonts/`. by @nayskutzu
 - Missing translations were added. by @nayskutzu
 - Editing a file and clicking Cancel/back now returns to the folder you were in instead of the server root. by @nayskutzu
 - File manager and backup downloads no longer use `window.open` after an async signed-URL request (popup blockers silently blocked downloads); they use a hidden iframe so Wings `Content-Disposition: attachment` downloads start reliably. by @nayskutzu
 - File download signed JWTs now include `user_uuid`, matching Wings revocation checks. Missing that claim made Wings return 404 on `/download/file` so clicks appeared to do nothing. by @nayskutzu
 - Deleting a firewall rule no longer shows a false error when the rule was actually removed (delete now returns 200 with a JSON body instead of 204). by @nayskutzu
-- Ticket priorities now sort by severity level (Low → Medium → High) instead of alphabetically (High → Low → Medium). Admins can also reorder priorities. (FeatherPanel#125) by @nayskutzu
+- Ticket priorities now sort by severity level (Low → Medium → High) instead of alphabetically (High → Low → Medium). Admins can also reorder priorities. (AegisOne#125) by @nayskutzu
 - Installing phpMyAdmin no longer fails with `Failed to delete directory: .../public/pma` when that path is a Docker volume mount - the installer clears and writes into the mount instead of trying to remove it. by @nayskutzu
 - Marketplace/plugin updates no longer wipe addon `Storage/` uploads (e.g. Digital File Store product images and downloadable files). Existing Storage is backed up and restored during plugin reinstall. by @nayskutzu
 
@@ -559,9 +567,9 @@
 
 ### Added
 
-- **FeatherPanel Premium** entitlement from Mythic by @nayskutzu
+- **AegisOne Premium** entitlement from Mythic by @nayskutzu
 - **Share files via temp uploads** from the server file manager. by @nayskutzu
-- Admin **Force Reconcile** for Docker/containerd desync (FeatherPanel#199): Actions tab shows live Wings runtime health and can call Wings `POST /api/servers/{uuid}/reconcile`. Panel accepts Wings process state `error`, badges/labels it as Runtime Error, and allows Start from `error` like offline.
+- Admin **Force Reconcile** for Docker/containerd desync (AegisOne#199): Actions tab shows live Wings runtime health and can call Wings `POST /api/servers/{uuid}/reconcile`. Panel accepts Wings process state `error`, badges/labels it as Runtime Error, and allows Start from `error` like offline.
 - Allocation **notes** are shown in node allocation lists, admin server allocation lists, and allocation pickers so admins can document port usage (e.g. Velocity, Dynmap, Geyser) without overloading IP Alias. by @nayskutzu
 
 ### Fixed
@@ -593,7 +601,7 @@
 
 ### Added
 
-- Optional **Wings Remote URL** (`wings_remote_url`) under Admin → Settings → App so FeatherWings can call the panel via a DNS-only hostname when Cloudflare Prenayskutzu / Under Attack Mode blocks daemon traffic to App URL (fixes SFTP “wrong password” when Maximize Security is on). Re-fetch node config after changing. by @nayskutzu
+- Optional **Wings Remote URL** (`wings_remote_url`) under Admin → Settings → App so AegisOneWings can call the panel via a DNS-only hostname when Cloudflare Prenayskutzu / Under Attack Mode blocks daemon traffic to App URL (fixes SFTP “wrong password” when Maximize Security is on). Re-fetch node config after changing. by @nayskutzu
 - Mythic Cloud (Panels API) integration updates: OAuth link via `https://my.mythicalsystems.org/oauth2`, Panel API client defaulting to `https://panels.mythicalsystems.org` (configurable / `panels-dev`), handshake + finish routes, marketplace/eggs/pastes/issues client surfaces, and admin issue reporter. by @nayskutzu
 - User self-service **account deletion** with admin-configurable verification (2FA and/or email OTP) and deletion modes (instant, delayed with cancellable grace period, or after active services expire). by @nayskutzu
 - **Proxmox Backup Server (PBS)** destination for Docker server backups: when Wings has `system.backups.pbs` enabled, new backups stream via `proxmox-backup-client` (pxar) instead of local tar.gz - no zip/archive on the Wings backup folder, with PBS chunk deduplication. Restore/delete use PBS snapshots; file download is disabled for PBS backups. by @nayskutzu
@@ -621,7 +629,7 @@
 ### Fixed
 
 - Cloudflare Under Attack Mode / challenge HTML no longer clears the panel session or empties permissions (admin appearing as a normal user, owned-server access errors, console JWT failures). by @nayskutzu
-- Marketplace/cloud `.fpa` installs failing with `ADDON_EXTRACT_FAILED`: Mythic packages use AES-256 (PKZIP 5.1) while Info-ZIP `unzip` only supports ZipCrypto - extraction now uses PHP `ZipArchive` (with unzip fallback). by @nayskutzu
+- Marketplace/cloud `.aegisone` installs failing with `ADDON_EXTRACT_FAILED`: Mythic packages use AES-256 (PKZIP 5.1) while Info-ZIP `unzip` only supports ZipCrypto - extraction now uses PHP `ZipArchive` (with unzip fallback). by @nayskutzu
 - Admin area stats were not loading correctly. by @nayskutzu
 - Fixed the issue with unlimited backup limit. by @nayskutzu
 - Issues related to port allocation were fixed. by @nayskutzu
@@ -731,13 +739,13 @@
 ### Improved
 
 - Introduced a unified themes context for plugins, enabling seamless support for both dark and light modes. by @nayskutzu
-- Improved enforcement and consistency of theming options throughout FeatherPanel, resulting in a much more polished appearance. by @nayskutzu
+- Improved enforcement and consistency of theming options throughout AegisOne, resulting in a much more polished appearance. by @nayskutzu
 - Enhanced the user interface on light mode devices, ensuring optimal readability and eliminating issues like white text appearing on white backgrounds. by @nayskutzu
 - Refined navigation bar for a smoother, more polished experience. by @nayskutzu
 - Standardized captcha-related API error codes and messages (e.g. captcha token required / validation failed) across login, registration, password reset, email login, LDAP, and session update flows. by @nayskutzu
 - Removed support for reForge Captcha invisible and managed widget modes; the panel only supports checkbox and image, with legacy invisible/managed settings coerced to checkbox in the UI. by @nayskutzu
 - Admin-facing copy for reForge Captcha now consistently uses the product name reForge Captcha (labels, descriptions, and provider dropdown text). by @nayskutzu
-- Mail templates page now supports the FeatherIDE code editor for editing mail templates. by @nayskutzu
+- Mail templates page now supports the AegisOneIDE code editor for editing mail templates. by @nayskutzu
 - Admin page rendering now won't get leaked to users (design only) or won't flash them. by @nayskutzu
 
 ### Added
@@ -746,11 +754,11 @@
 - Added the ability to easily reorder articles by dragging and changing their positions within the list. by @nayskutzu
 - Introduced passwordless authentication via secure email code logins, allowing users to sign in using a 6-digit code delivered directly to their inbox. by @nayskutzu
 - The category sidebar is now hidden for users who do not have access to any servers or VDS instances, either as an owner or subuser, resulting in a cleaner and more relevant navigation experience. by @nayskutzu
-- Added passkey authentication to FeatherPanel for a faster, more seamless login experience. by @nayskutzu
+- Added passkey authentication to AegisOne for a faster, more seamless login experience. by @nayskutzu
 - Introduced a configurable captcha provider (Cloudflare Turnstile, hCaptcha, Google reCAPTCHA including v3, Friendly Captcha, and reForge Captcha) with a shared `CaptchaHelper` on the backend and a unified `Captcha` widget on authentication-sensitive forms. by @nayskutzu
 - Extended admin security settings with provider-specific keys, reCAPTCHA version and v3 options, Friendly Captcha fields, and reForge Captcha site key, secret, widget type (checkbox or image), theme, size, language, and minimum verify score. by @nayskutzu
 - Captcha provider select options in the admin settings UI now show human-readable labels (including reForge Captcha for the reforge provider value). by @nayskutzu
-- FeatherPanel now prompts users without an existing Discord account to easily create one, streamlining the integration process. by @nayskutzu
+- AegisOne now prompts users without an existing Discord account to easily create one, streamlining the integration process. by @nayskutzu
 - Added advanced dependency injection and automatic detection for plugin installations, preventing unexpected issues and ensuring smooth, reliable plugin setup. by @nayskutzu
 
 ### Fixed
@@ -760,13 +768,13 @@
 - Fixed panel logins failing with `INVALID_ACCOUNT_TOKEN` when a user row had a missing or empty `remember_token` by generating and persisting a token during login completion (and the same for two-factor completion). by @nayskutzu
 - Fixed session refresh after login by loading `/user/session` through the credentialed API client, enabling global `axios` credentials for cookie-based auth, and blocking native HTML form navigation on the login page so third-party captcha scripts cannot trigger a GET navigation that drops the session cookie. by @nayskutzu
 - Fixed TypeScript checking for captcha script loaders by accounting for the non-standard `complete` property on `HTMLScriptElement` in Chromium-based browsers. by @nayskutzu
-- Fixed the Lock and Image Fit features aren't working properly in featherpanel by @nayskutzu
+- Fixed the Lock and Image Fit features aren't working properly in aegisone by @nayskutzu
 
 ## v1.3.7 STABLE
 
 ### Added
 
-- Integrated MalwareBazaar as an additional hash database source for Feather Zero Trust, enabling automated import of the latest threat intelligence. by @nayskutzu
+- Integrated MalwareBazaar as an additional hash database source for AegisOne Zero Trust, enabling automated import of the latest threat intelligence. by @nayskutzu
 - Server **lifecycle hooks**: configurable pre-start and pre-stop pipelines (container commands, Discord webhooks with multi-embed builder and preview, HTTP requests). by @nayskutzu
 - Enhanced OAuth2 configuration by displaying the authorization URL, allowing users to easily identify and verify their OCID endpoint. by @nayskutzu
 - Introduced UUID-based response for /admin/api/users when creating a new user, aligning with other API endpoints that rely on UUID identifiers. by @nayskutzu
@@ -779,7 +787,7 @@
 - Significantly streamlined and enhanced the server creation workflow for a faster, smoother, and more intuitive experience. by @nayskutzu
 - Significantly streamlined and enhanced the vds creation workflow for a faster, smoother, and more intuitive experience. by @nayskutzu
 - Added a Redis notification system to reload settings across all services when settings are updated. by @nayskutzu
-- Addon installations are now preserved during FeatherPanel updates, ensuring your enhancements remain intact after every upgrade. by @nayskutzu
+- Addon installations are now preserved during AegisOne updates, ensuring your enhancements remain intact after every upgrade. by @nayskutzu
 - The chatbot can now and will now work with the VDS pages by @nayskutzu
 - Added support to get the file hash of a file in the file manager. by @nayskutzu
 - Added BIG query support to the file manager. So you can search for files by name or content. by @nayskutzu
@@ -801,7 +809,7 @@
 - Added confirmation dialog for the dangerous "Kill" action with a "Don't ask me again" option to prevent accidental server termination that could corrupt files. by @nayskutzu
 - Made the kill button less prominent (ghost variant) to further reduce accidental clicks. by @nayskutzu
 - Completely reimagined the admin sidebar user experience for enhanced usability and navigation. by @nayskutzu
-- Completely removed the FeatherPanel partner showcases from the UI for a cleaner user experience. by @nayskutzu
+- Completely removed the AegisOne partner showcases from the UI for a cleaner user experience. by @nayskutzu
 - You can now seamlessly create a new location while creating a node-no more jumping between steps or prerequisites, making your setup process much easier. by @nayskutzu
 - The admin area button now intelligently adapts its destination: on a server page, it directs you to the relevant server or VDS edit page; on the dashboard, it takes you to the main admin area. Additionally, while in the admin section, the admin area button is hidden for a cleaner interface. by @nayskutzu
 - Brand new log file rotation and cleanup system that ensures log files are rotated and old logs are cleaned up automatically, freeing up disk space and keeping logs organized. by @nayskutzu
@@ -849,7 +857,7 @@
 - Improved user experience when creating a VDS: if no IPs are available, a clear warning is now displayed instead of leaving the user with no feedback. by @nayskutzu
 - Fixed ticket detail sidebars occasionally showing an invalid "Last Updated" date (1/1/1970) by adding safe date handling and fallbacks. by @nayskutzu
 - Fixed knowledgebase category icons not loading on some installations by correcting the upload/storage path resolution for KB-specific attachments. by @nayskutzu
-- Resolved an issue where FeatherIDE incorrectly allowed editing of `.jar` files, ensuring binary archives are no longer opened in the text editor. by @nayskutzu
+- Resolved an issue where AegisOneIDE incorrectly allowed editing of `.jar` files, ensuring binary archives are no longer opened in the text editor. by @nayskutzu
 - Fixed an issue where the "Send Test Email" function in Mail Templates ignored the entered recipient address and always sent emails to the main admin instead. Test emails are now correctly delivered to the specified address.
 
 ### Improved
@@ -873,13 +881,13 @@
 
 - Added a new admin setting to hide IP addresses across server activity logs and account activity views, masking them as `***.***.***.***` for improved privacy. by @nayskutzu
 - Crushed those pesky bugs blocking seamless VM ISO mounting for images larger than 1GB-run your massive ISOs with blana bomba smoothness! by @nayskutzu
-- Introduced comprehensive mounts support to FeatherPanel, empowering flexible volume management and unlocking new deployment possibilities. by @nayskutzu
+- Introduced comprehensive mounts support to AegisOne, empowering flexible volume management and unlocking new deployment possibilities. by @nayskutzu
 - Implemented an advanced rotation scheme featuring FIFO (First-In, First-Out) logic, also known as Rolling Backup Retention, delivering reliable and automated backup management for your servers. by @nayskutzu
 - Unleashed API key sign-in: authenticate seamlessly with either API public or private keys-flexibility and security both ways. by @nayskutzu
 - Enhanced API key security with robust access controls and advanced IP restriction support, ensuring even greater protection for your integrations. by @nayskutzu
 - Introduced the Favorite Servers feature: effortlessly mark your most-used servers for instant access and seamless management from your dashboard. by @nayskutzu
 - Introduced the Storage Sense feature: effortlessly analyze and manage old log data with automated cleanup and retention controls for optimal performance and storage efficiency. by @nayskutzu
-- Introduced a convenient new button for seamless management of your FeatherPanel local storage-giving you greater control and visibility right from the panel. by @nayskutzu
+- Introduced a convenient new button for seamless management of your AegisOne local storage-giving you greater control and visibility right from the panel. by @nayskutzu
 - Introduced robust file integrity checks, empowering users to effortlessly identify and address anomalies or unexpected changes in their files. by @nayskutzu
 - You can now create realms directly from the Install Spell window, streamlining your workflow with no need to leave the install process. by @nayskutzu
 
@@ -966,7 +974,7 @@
 
 ### Improved
 
-- Transitioned FeatherPanel documentation to a fully compiled format, resulting in significantly improved performance and faster access times. by @nayskutzu
+- Transitioned AegisOne documentation to a fully compiled format, resulting in significantly improved performance and faster access times. by @nayskutzu
 - The server name now appears in the navbar when viewing any server page, so users always see which server they are on. by @nayskutzu
 - Previous/Next page controls are now shown at the top of every paginated list across. by @nayskutzu
 - Resolved an issue where updating environment variables was not functioning correctly. by @nayskutzu
@@ -974,7 +982,7 @@
 - Significantly enhanced the logs uploading process for increased reliability and performance. by @nayskutzu
 - One-click mass plugin installation-no more waiting through endless refreshes. by @nayskutzu
 - The node name is now prominently displayed on the server console page for improved clarity. by @nayskutzu
-- Seamless folder upload is now supported in FeatherPanel, allowing users to upload entire directories with a single action. by @nayskutzu
+- Seamless folder upload is now supported in AegisOne, allowing users to upload entire directories with a single action. by @nayskutzu
 
 ### Added
 
@@ -991,7 +999,7 @@
 - Introduced advanced filtering options on both the servers and users pages, enabling a more powerful and intuitive search experience. by @nayskutzu
 - Introduced bulk power controls for servers, allowing administrators and clients to perform mass start, stop, and restart actions effortlessly. by @nayskutzu
 - Launched a powerful new integrated development environment (IDE) for seamless and efficient server file management! by @nayskutzu
-- Expanded font support throughout FeatherPanel, introducing additional typeface options and updating the default system font for a refreshed look and improved readability. by @nayskutzu
+- Expanded font support throughout AegisOne, introducing additional typeface options and updating the default system font for a refreshed look and improved readability. by @nayskutzu
 
 ### Fixed
 
@@ -1058,7 +1066,7 @@
 ### Fixed
 
 - Resolved an issue affecting the database host selection modal on the server's databases page for a smoother, more reliable user experience. by @nayskutzu
-- Fixed the API documentation button so it now functions correctly and directs users to the intended icanhasfeatherpanel endpoint. by @nayskutzu
+- Fixed the API documentation button so it now functions correctly and directs users to the intended icanhasaegisone endpoint. by @nayskutzu
 - Resolved an issue where interacting with the file manager's context menu would unintentionally open files-context menu actions now work as intended. by @nayskutzu
 - Fixed an issue where Control + C and copying server console output did not work as expected. You can now reliably copy from the console! by @nayskutzu
 - Fixed an issue where selecting multiple files or folders incorrectly showed a download button that hasn’t worked since the Wings migration-this button now functions as expected, ensuring a smoother file management experience. by @nayskutzu
@@ -1113,8 +1121,8 @@
 - The API documentation has been significantly enhanced with detailed versioning and additional metadata, offering clearer and more accurate information. by @nayskutzu
 - Plugin Widgets now intelligently detect and adapt to their initialization page, enabling more context-aware behavior and seamless integration. by @nayskutzu
 - Added a streamlined option to automatically reinstall any plugins removed during a panel update, eliminating the need for manual reinstallation. by @nayskutzu
-- You can now seamlessly download premium plugins directly, once your panel is linked to your FeatherCloud account. by @nayskutzu
-- Seamless FeatherCloud OAuth2 integration now available-securely link your panel to the cloud in just a few clicks! by @nayskutzu
+- You can now seamlessly download premium plugins directly, once your panel is linked to your AegisOneCloud account. by @nayskutzu
+- Seamless AegisOneCloud OAuth2 integration now available-securely link your panel to the cloud in just a few clicks! by @nayskutzu
 
 ### Improved
 
@@ -1169,7 +1177,7 @@
 - Powerful Wings modules support: create custom modules for Wings and seamlessly manage them through integrated admin pages in the panel. by @nayskutzu
 - Introduced robust "Always Online" server support-now featuring customizable MOTD and kick messages for a seamless, uninterrupted player experience. by @nayskutzu
 - Introduced a powerful and intuitive firewall manager for servers, easily enabled through the settings area, providing enhanced security and effortless control. by @nayskutzu
-- Seamless phpMyAdmin integration: effortlessly install, upgrade, and access phpMyAdmin directly through FeatherPanel for powerful database management. by @nayskutzu
+- Seamless phpMyAdmin integration: effortlessly install, upgrade, and access phpMyAdmin directly through AegisOne for powerful database management. by @nayskutzu
 - Introduced an intuitive allocation template for creating new allocations, making the process faster and easier than ever! by @nayskutzu
 - Powerful custom CSS and JavaScript injection: admins can now easily inject their own CSS and JS through the settings panel for deep customization and tailored user experiences. by @nayskutzu
 - Introduced an automated update checker for nodes, ensuring you always stay informed about the latest available updates. by @nayskutzu
@@ -1184,13 +1192,13 @@
 - Introduced fully public knowledgebases, allowing anyone to access helpful documentation and resources without needing to log in. by @nayskutzu
 - Introduced fully public status pages, allowing anyone to view real-time server and system status without logging in. by @nayskutzu
 - Added a user-friendly cookies consent banner to ensure compliance with EU regulations and provide greater transparency for panel visitors. by @nayskutzu
-- Introduced an elegant and informative loading screen that appears while FeatherPanel is starting up, ensuring users are greeted with a polished experience even before the panel is fully ready. by @nayskutzu
+- Introduced an elegant and informative loading screen that appears while AegisOne is starting up, ensuring users are greeted with a polished experience even before the panel is fully ready. by @nayskutzu
 
 ### Improved
 
 - No more frustrating page refreshes after failed captcha attempts-requests to captcha-protected endpoints are now automatically retried for a seamless experience! by @nayskutzu
 - Revamped node management interface: each node now has its own dedicated page for an improved and more intuitive management experience. by @nayskutzu
-- Log uploads now use the FeatherPanel API instead of mclogs, providing a more seamless and integrated experience. by @nayskutzu
+- Log uploads now use the AegisOne API instead of mclogs, providing a more seamless and integrated experience. by @nayskutzu
 - Bulk deletion of allocations now offers the flexibility to target and remove allocations from a specific subnet, empowering more precise management. by @nayskutzu
 - Developer plugin creation has been completely revamped, now offering a streamlined and intuitive experience for effortless management and customization. by @nayskutzu
 - Optimized mail sending: the system now processes only pending emails, significantly improving efficiency and performance! by @nayskutzu
@@ -1205,7 +1213,7 @@
 - The Pterodactyl importer page has been significantly improved-it now reliably displays your actual API key for seamless integration! by @nayskutzu
 - Enhanced the Pterodactyl importer page with clear, user-friendly labels for improved navigation and ease of use. by @nayskutzu
 - Resolved various mobile UI issues on the server resources page for a smoother, more polished user experience. by @nayskutzu
-- Resolved longstanding issues with server transfers in FeatherPanel: transfers are now fully functional and reliable. by @nayskutzu
+- Resolved longstanding issues with server transfers in AegisOne: transfers are now fully functional and reliable. by @nayskutzu
 - Resolved a query error that occurred when a database host was associated with active servers. by @nayskutzu
 - Resolved an issue preventing EULA and egg/spell features from functioning correctly-these are now properly included in server requests, restoring expected functionality. by @nayskutzu
 - Fixed an issue where role names and colors were not properly displayed on the frontend; these are now shown as intended. by @nayskutzu
@@ -1224,12 +1232,12 @@
 - Introduced a new feature allowing administrators to restrict user access to the client API for enhanced security and control. by @nayskutzu
 - Implemented API documentation caching for significantly faster load times in production environments. by @nayskutzu
 - Enhanced server locations with vibrant country flags for a fresh, modern look! by @nayskutzu
-- Introduced a built-in Knowledgebase, allowing users to easily access essential documentation directly within FeatherPanel-no need for third-party solutions! by @nayskutzu
+- Introduced a built-in Knowledgebase, allowing users to easily access essential documentation directly within AegisOne-no need for third-party solutions! by @nayskutzu
 - Introduced a sleek and informative Status Page for users! When enabled, it provides real-time insights into node statuses and other key system information, enhancing transparency and monitoring. by @nayskutzu
 - Introduced seamless SSO authentication support, enabling integration with WHMCS and other external platforms for a unified login experience. by @nayskutzu
 - Rolled out a comprehensive, user-friendly ticket system packed with advanced features and thoughtful enhancements for a seamless support experience. by @nayskutzu
 - Plugins can now create custom sidebar groups for server actions, allowing enhanced organization and grouping of plugin-related features directly in the server sidebar. by @nayskutzu
-- Introduced 15 stunning new base color themes for the FeatherPanel UI, allowing you to effortlessly personalize your experience with vibrant, modern palettes. by @nayskutzu
+- Introduced 15 stunning new base color themes for the AegisOne UI, allowing you to effortlessly personalize your experience with vibrant, modern palettes. by @nayskutzu
 - Added comprehensive plugin event support for database snapshot operations (create, restore, delete, download), enabling plugins to hook into database management workflows. by @nayskutzu
 - Added plugin event support for cloud plugin installation, allowing plugins to react to marketplace plugin installations and updates. by @nayskutzu
 - Implemented comprehensive activity tracking for database snapshot operations (create, restore, delete, download) to provide detailed audit logs for administrative actions. by @nayskutzu
@@ -1237,7 +1245,7 @@
 
 ### Updated
 
-- Native support for PHP 8.5! FeatherPanel is now fully compatible with the latest PHP release, ensuring optimal performance and future-proofing your deployments. by @nayskutzu
+- Native support for PHP 8.5! AegisOne is now fully compatible with the latest PHP release, ensuring optimal performance and future-proofing your deployments. by @nayskutzu
 
 ## v1.0.5 BETA
 
@@ -1250,7 +1258,7 @@
 
 ### Added
 
-- Added seamless integration with Perplexity AI, allowing you to use advanced AI-powered chat capabilities right within FeatherPanel.
+- Added seamless integration with Perplexity AI, allowing you to use advanced AI-powered chat capabilities right within AegisOne.
 - Refactored the Zero Trust system for greater clarity and user-friendliness, making security features easier to understand and configure for beginners. by @nayskutzu
 - Introduced powerful database snapshot tools, empowering developers to easily create and restore database snapshots, streamlining the process of reverting changes during development. by @nayskutzu
 - Added support for standalone database hosts that operate independently of a node host, streamlining migrations from Pterodactyl and enhancing deployment flexibility. by @nayskutzu
@@ -1264,7 +1272,7 @@
 ### Improved
 
 - Relocated the export plugin functionality to the Developer Plugin SDK page, ensuring only developers can export plugins and preventing unintended or unauthorized sharing. by @nayskutzu
-- Moved the online spells directory into the FeatherPanel Marketplace for improved visibility and easier access. by @nayskutzu
+- Moved the online spells directory into the AegisOne Marketplace for improved visibility and easier access. by @nayskutzu
 - Added dedicated admin sidebar routes for Zero Trust Security and Thread Intelligence Server (TIS), making these advanced protections and analytics easier to access for administrators. by @nayskutzu
 - Enhanced installer UI with automatic screen clearing between menus for a cleaner, more professional appearance. by @nayskutzu
 - Improved Cloudflare Tunnel configuration - the installer now properly merges ingress rules instead of overwriting them, allowing multiple hostnames to coexist on the same tunnel without conflicts. by @nayskutzu
@@ -1277,12 +1285,12 @@
 
 - Allow compression of files in the right click context menu. by @puttydotexe
 - Introduced a brand new Marketplace hub, allowing you to easily choose between installing spells, plugins, or AI agents, all from one unified area. by @nayskutzu
-- Empower users with complete theme customization easily personalize the entire look and feel of FeatherPanel to match your unique style! by @nayskutzu
+- Empower users with complete theme customization easily personalize the entire look and feel of AegisOne to match your unique style! by @nayskutzu
 - Unleash your creativity with full Accent Color customization-easily personalize the app’s primary color scheme to reflect your individual style! by @nayskutzu
 - Introduced a sleek and consistent custom scrollbar for both side panels and the entire app, elevating the overall user experience. by @nayskutzu
-- Added an automated FeatherTrust scan report button to the FeatherZero Trust page, enabling instant access to security scan reports with a single click! by @nayskutzu
-- Introduced FeatherAI, an intelligent AI-powered chatbot assistant built into FeatherPanel, enabling users to get instant help, perform actions, and receive expert guidance right within the app. by @nayskutzu
-- Added global `featherpanel` CLI command that wraps `docker exec -it featherpanel_backend php cli` with all arguments, making it easy to run CLI commands system-wide (e.g., `featherpanel help`, `featherpanel users list`). The command is automatically installed during Panel installation and updated during Panel updates. by @nayskutzu
+- Added an automated AegisOneTrust scan report button to the AegisOneZero Trust page, enabling instant access to security scan reports with a single click! by @nayskutzu
+- Introduced AegisOneAI, an intelligent AI-powered chatbot assistant built into AegisOne, enabling users to get instant help, perform actions, and receive expert guidance right within the app. by @nayskutzu
+- Added global `aegisone` CLI command that wraps `docker exec -it aegisone_backend php cli` with all arguments, making it easy to run CLI commands system-wide (e.g., `aegisone help`, `aegisone users list`). The command is automatically installed during Panel installation and updated during Panel updates. by @nayskutzu
 - Unified access method selection menu - users now see all options (Cloudflare Tunnel, Nginx, Apache, Direct Access) in a single menu instead of multiple prompts, providing a cleaner and more intuitive installation experience. by @nayskutzu
 - Automatic SSL certificate setup during initial installation - when selecting Nginx or Apache, users can now create SSL certificates immediately and have the reverse proxy automatically configured with HTTPS, eliminating the need to manually configure SSL later. by @nayskutzu
 - Smart Cloudflare Tunnel management - tunnels now use unique names based on hostname to prevent conflicts when installing on multiple servers. The installer intelligently detects existing tunnels and offers to reuse them or create new ones, preventing accidental overwrites. by @nayskutzu
@@ -1310,8 +1318,8 @@
 
 - Removed the "Set Primary" button from the server edit page to prevent user confusion and streamline the allocation management experience. by @nayskutzu
 - Removed the "Create Node" option from the Locations page, as it was just a legacy placeholder left over from the original panel build. by @nayskutzu
-- Retired the legacy "FeatherCli" in anticipation of an all-new, much faster and more powerful CLI tool that will be released in a dedicated repository! by @nayskutzu
-- Cleaned up outdated FeatherPanel SEO metadata to ensure a cleaner user experience and eliminate unnecessary empty branding. by @nayskutzu
+- Retired the legacy "AegisOneCli" in anticipation of an all-new, much faster and more powerful CLI tool that will be released in a dedicated repository! by @nayskutzu
+- Cleaned up outdated AegisOne SEO metadata to ensure a cleaner user experience and eliminate unnecessary empty branding. by @nayskutzu
 
 ### Fixed
 
@@ -1329,12 +1337,12 @@
 - The migration interface in the admin panel now fully supports executing migrations provided by plugins, enabling streamlined database updates for all installed plugins! by @nayskutzu
 - Added support for specifying public IPv4 and IPv6 addresses on nodes, enhancing subdomain manager functionality and enabling broader networking capabilities. by @nayskutzu
 - Significantly expanded plugin widget customization options power users and plugin developers can now personalize widgets to their heart's content! by @nayskutzu
-- Added FeatherCloud handshake support, allowing seamless and secure linking of your panel to a FeatherCloud account! by @nayskutzu
-- Introduced FeatherPanel Zero Trust Security: servers are now automatically scanned for malware and threats, enhancing protection and peace of mind! by @nayskutzu
-- FeatherPanel Thread Intelligence Server (TIS): introduces advanced real-time malware and threat detection, empowering your panel with cutting-edge active protection and intelligent security analytics for all managed servers. Powerd by FeatherWings TIS and FeatherCloud TIS! by @nayskutzu
-- Added support for a FeatherPanel plugin export ignore file, allowing you to exclude packages and third-party dependencies that are used during plugin development but should not be included in the final exported plugin. by @nayskutzu
+- Added AegisOneCloud handshake support, allowing seamless and secure linking of your panel to a AegisOneCloud account! by @nayskutzu
+- Introduced AegisOne Zero Trust Security: servers are now automatically scanned for malware and threats, enhancing protection and peace of mind! by @nayskutzu
+- AegisOne Thread Intelligence Server (TIS): introduces advanced real-time malware and threat detection, empowering your panel with cutting-edge active protection and intelligent security analytics for all managed servers. Powerd by AegisOneWings TIS and AegisOneCloud TIS! by @nayskutzu
+- Added support for a AegisOne plugin export ignore file, allowing you to exclude packages and third-party dependencies that are used during plugin development but should not be included in the final exported plugin. by @nayskutzu
 - Add nayskutzu pointer to non-disabled buttons to improve UI clarity. by @puttydotexe
-- Introduced context-aware tooltips for various admin actions throughout FeatherPanel menus, providing clearer guidance and an improved user experience! by @nayskutzu
+- Introduced context-aware tooltips for various admin actions throughout AegisOne menus, providing clearer guidance and an improved user experience! by @nayskutzu
 - Two-factor setup now redirects to the intended page after successful verification (short delay for UX). by @puttydotexe
 - OTP input updated to allow numeric entry with autocomplete for easier entry on devices. by @puttydotexe
 - Brand new plugin marketplace system with powerful update support! The marketplace now offers advanced search and filtering options (search by tags, verified status, sorting, and more), making it much easier to discover exactly what you need. The system now enforces compatibility and permission checks, preventing users from installing plugins that are incompatible with their panel version or missing required dependencies, for a safer and smoother experience. by @nayskutzu
@@ -1364,7 +1372,7 @@
 - Added the ability to retrieve comprehensive system diagnostics directly from the admin panel for easier troubleshooting and insight.
 - You can now seamlessly update Wings directly from the admin panel, making upgrades faster and easier than ever before!
 - Added full Wings terminal integration-execute system commands directly on your Wings server from the panel!
-- The panel now updates itself automatically whenever FeatherPanel is restarted this ensures you’re always running the latest version without manual intervention. This feature can be disabled in your docker-compose.yml if desired.
+- The panel now updates itself automatically whenever AegisOne is restarted this ensures you’re always running the latest version without manual intervention. This feature can be disabled in your docker-compose.yml if desired.
 
 ### Fixed
 
@@ -1430,7 +1438,7 @@
 ### Added
 
 - Added a helpful reminder dialog to discourage the use of Ctrl+R or F5 to refresh, encouraging users to use built-in refresh options for a smoother experience.
-- Added telemetry to FeatherPanel to better understand which features are used most and to guide future feature development.
+- Added telemetry to AegisOne to better understand which features are used most and to guide future feature development.
 - Added seamless Discord integration: you can now link your account to Discord and log in using your Discord credentials for a faster, more convenient sign-in experience.
 - Added the ability for users to disable (remove) two-factor authentication (2FA) from their account settings if they have previously enabled it, making recovery and device transitions easier.
 - When opening the console for a running server, you’ll now automatically see the most recent server logs for a smoother and more informative experience!
@@ -1522,7 +1530,7 @@
 - Updated action button styles in the allocations interface to outline, secondary, and destructive variants for clearer visual hierarchy.
 - Standardized icon sizing across actions for consistent appearance.
 - Adjusted button labels and tooltips (including "Confirm Delete") and preserved health/loading-disabled behaviors for gated actions.
-- Updated the FeatherPanel version display format in the authentication message to remove the "v" prefix from the version number.
+- Updated the AegisOne version display format in the authentication message to remove the "v" prefix from the version number.
 - Added widget border customization. Each widget can independently toggle borders on or off. Borders are enabled by default, providing flexible control over your widget appearance and workspace personalization.
 - The search filter is now reset/cleared when changing directories, preventing stale filters for file manager.
 - Migrated multiple context menus across the application to a new library for improved consistency and reliability.
@@ -1660,10 +1668,10 @@
 - Added full support for PostgreSQL databases, enabling seamless integration and management alongside MySQL and MariaDB.
 - Added support for users to upload their server and install logs to mclo.gs for easy sharing and diagnostics.
 - Added support for unique request IDs (`REQUEST_ID`) throughout backend and frontend responses for improved traceability of API calls, debugging, and support. All API responses now include a `request_id` field, and logs/diagnostics reference this value where possible.
-- Added a new `saas` CLI command to enable FeatherPanel SaaS reselling capabilities, allowing users to manage hosted reselling operations via the command line.
+- Added a new `saas` CLI command to enable AegisOne SaaS reselling capabilities, allowing users to manage hosted reselling operations via the command line.
 - Added new `--no-colors` CLI flag: Disables colored output in all CLI command responses for improved accessibility and easier log parsing.
 - Added new `--clean-output` CLI flag: Strips out decorative lines, bars, and extra formatting from CLI output, making results easier to parse for automation tools and scripts.
-- Added new `--no-prefix` CLI flag: Outputs raw command responses without the FeatherPanel CLI prefix, allowing for cleaner and more script-friendly output in automated workflows.
+- Added new `--no-prefix` CLI flag: Outputs raw command responses without the AegisOne CLI prefix, allowing for cleaner and more script-friendly output in automated workflows.
 - Added dynamic page titles support throughout the frontend. Page titles now automatically reflect the current section, improving navigation and accessibility.
 - Added support for dynamic page favicons throughout the frontend. Favicons now update automatically based on application settings and changes.
 - Added a new `allocations` field to the server editing UI and API, enabling users to assign and customize ports for their servers directly during server management.
@@ -1726,7 +1734,7 @@
 ### Added
 
 - Complete redesign of the admin dashboard with a modular widget system
-- Versioning system for featherpanel!
+- Versioning system for aegisone!
 - Added a dark logo option for support for fully white mode and dark mode!
 - Added a method so you can upload logs from the settings page. This allows admins to easily upload web and app logs to mclo.gs directly from the Settings UI for support and troubleshooting.
 
@@ -1744,7 +1752,7 @@
 - Modern placeholders (e.g., {{server.build.default.port}}, {{server.build.default.ip}}, {{server.build.memory}}) are now automatically replaced with actual server values.
 - Legacy placeholders (e.g., {{server.build.env.SERVER_PORT}}, {{env.SERVER_PORT}}, {{server.build.env.SERVER_IP}}, {{env.SERVER_IP}}, {{server.build.env.SERVER_MEMORY}}, {{env.SERVER_MEMORY}}) are also replaced with the correct values for compatibility.
 - Legacy Docker interface placeholder {{config.docker.interface}} is now converted to {{config.docker.network.interface}} and passed through for Wings to handle, matching Pterodactyl's behavior.
-- Replaced remaining instances of "Pterodactyl Wings" branding in the panel with FeatherPanel terminology
+- Replaced remaining instances of "Pterodactyl Wings" branding in the panel with AegisOne terminology
 - Fixed an issue where renaming files or folders could trigger PHP warnings about undefined array keys "path" and "new_name" in ServerFilesController.php.
 - Fixed an issue where creating an archive could result in thousands of unnecessary archives being created instead of a single one.
 - Fixed a bug where, during server creation and editing, it was possible to select allocations that were already in use. The system now prevents selection of used allocations up front, instead of only showing an error after submission.

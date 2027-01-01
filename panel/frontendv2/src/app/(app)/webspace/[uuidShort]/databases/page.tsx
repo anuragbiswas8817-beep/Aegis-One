@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams, useRouter, usePathname } from 'next/navigation';
 import axios from 'axios';
@@ -37,16 +37,16 @@ import {
     Globe,
     ShieldAlert,
 } from 'lucide-react';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { useClientPagination } from '@/hooks/useClientPagination';
 import { WebSpacePageHeader as PageHeader } from '@/components/webspace/WebSpacePageHeader';
 import { WebSpacePageTips } from '@/components/webspace/WebSpacePageTips';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { DataTable, RowActionsMenu } from '@/components/featherui/DataTable';
-import { StatBand, type StatBandItem } from '@/components/featherui/StatBand';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { DataTable, RowActionsMenu } from '@/components/aegisoneui/DataTable';
+import { StatBand, type StatBandItem } from '@/components/aegisoneui/StatBand';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogTitle, DialogDescription, DialogHeader, DialogFooter } from '@/components/ui/dialog';
 import { useWebSpacePermissions } from '@/hooks/useWebSpacePermissions';
@@ -164,7 +164,7 @@ export default function WebSpaceDatabasesPage() {
 
     const openViewDatabase = (db: DatabaseRow) => {
         setViewingDatabase(db);
-        const remembered = localStorage.getItem('featherpanel-remember-sensitive-info') === 'true';
+        const remembered = localStorage.getItem('aegisone-remember-sensitive-info') === 'true';
         if (remembered) {
             setShowPassword(true);
             setViewDialogOpen(true);
@@ -175,7 +175,7 @@ export default function WebSpaceDatabasesPage() {
 
     const confirmSensitiveWarning = () => {
         if (rememberSensitiveChoice) {
-            localStorage.setItem('featherpanel-remember-sensitive-info', 'true');
+            localStorage.setItem('aegisone-remember-sensitive-info', 'true');
         }
         setShowPassword(rememberSensitiveChoice);
         setSensitiveWarningOpen(false);
@@ -398,7 +398,7 @@ export default function WebSpaceDatabasesPage() {
                                         header: t('serverDatabases.databaseName'),
                                         cell: (db) => (
                                             <div className='flex min-w-0 items-center gap-3'>
-                                                <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                                                <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                                                     <DatabaseIcon className='h-4 w-4' />
                                                 </span>
                                                 <div className='min-w-0'>
@@ -526,7 +526,7 @@ export default function WebSpaceDatabasesPage() {
                             <DialogDescription>{t('serverDatabases.sensitiveInfoDescription')}</DialogDescription>
                         </DialogHeader>
                         <div
-                            className='fp-surface group hover:bg-accent/50 mx-1 flex cursor-pointer items-center gap-4 rounded-lg border p-5 transition-all'
+                            className='aegisone-surface group hover:bg-accent/50 mx-1 flex cursor-pointer items-center gap-4 rounded-lg border p-5 transition-all'
                             onClick={() => setRememberSensitiveChoice(!rememberSensitiveChoice)}
                         >
                             <Checkbox
@@ -563,7 +563,7 @@ export default function WebSpaceDatabasesPage() {
                         <div className='space-y-6 p-2'>
                             <DialogHeader>
                                 <div className='flex items-center gap-4'>
-                                    <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                                    <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                                         <DatabaseIcon className='h-4 w-4' />
                                     </div>
                                     <div className='space-y-0.5'>
@@ -575,7 +575,7 @@ export default function WebSpaceDatabasesPage() {
                                 </div>
                             </DialogHeader>
                             <div className='space-y-6 px-1'>
-                                <div className='fp-surface-inset space-y-4 rounded-lg border p-4'>
+                                <div className='aegisone-surface-inset space-y-4 rounded-lg border p-4'>
                                     <h3 className='text-primary/60 flex items-center gap-2 text-xs font-semibold'>
                                         {t('serverDatabases.connectionDetails')}
                                     </h3>
@@ -618,7 +618,7 @@ export default function WebSpaceDatabasesPage() {
                                         ))}
                                     </div>
                                 </div>
-                                <div className='fp-surface-inset space-y-4 rounded-lg border p-4'>
+                                <div className='aegisone-surface-inset space-y-4 rounded-lg border p-4'>
                                     <h3 className='text-primary/60 flex items-center gap-2 text-xs font-semibold'>
                                         {t('serverDatabases.loginCredentials')}
                                     </h3>
@@ -691,7 +691,7 @@ export default function WebSpaceDatabasesPage() {
                                 <Button
                                     variant='ghost'
                                     onClick={() => {
-                                        localStorage.removeItem('featherpanel-remember-sensitive-info');
+                                        localStorage.removeItem('aegisone-remember-sensitive-info');
                                         toast.success(t('serverDatabases.rememberedChoiceCleared'));
                                     }}
                                     className='text-xs font-semibold opacity-40 transition-opacity hover:opacity-100 sm:mr-auto'

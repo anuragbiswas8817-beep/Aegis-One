@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class PluginManagerEvent implements PluginEvent
      */
     public static function onPluginCreated(): string
     {
-        return 'featherpanel:admin:plugin_manager:plugin:created';
+        return 'aegisone:admin:plugin_manager:plugin:created';
     }
 
     /**
@@ -35,7 +35,7 @@ class PluginManagerEvent implements PluginEvent
      */
     public static function onPluginUpdated(): string
     {
-        return 'featherpanel:admin:plugin_manager:plugin:updated';
+        return 'aegisone:admin:plugin_manager:plugin:updated';
     }
 
     /**
@@ -43,7 +43,7 @@ class PluginManagerEvent implements PluginEvent
      */
     public static function onPluginSettingsUpdated(): string
     {
-        return 'featherpanel:admin:plugin_manager:settings:updated';
+        return 'aegisone:admin:plugin_manager:settings:updated';
     }
 
     /**
@@ -51,7 +51,7 @@ class PluginManagerEvent implements PluginEvent
      */
     public static function onPluginFileCreated(): string
     {
-        return 'featherpanel:admin:plugin_manager:file:created';
+        return 'aegisone:admin:plugin_manager:file:created';
     }
 
     // Plugin Manager Error Events
@@ -60,6 +60,6 @@ class PluginManagerEvent implements PluginEvent
      */
     public static function onPluginManagerError(): string
     {
-        return 'featherpanel:admin:plugin_manager:error';
+        return 'aegisone:admin:plugin_manager:error';
     }
 }

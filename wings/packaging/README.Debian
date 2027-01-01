@@ -1,7 +1,7 @@
-FeatherWings for Debian
+AegisOneWings for Debian
 =======================
 
-FeatherWings is the server control plane for FeatherPanel. It runs as a
+AegisOneWings is the server control plane for AegisOne. It runs as a
 systemd service, manages game servers inside Docker, and exposes an HTTP API
 and built-in SFTP server for the panel.
 
@@ -12,23 +12,23 @@ Quick start
 
    https://docs.docker.com/engine/install/
 
-2. Configure FeatherWings:
+2. Configure AegisOneWings:
 
-       sudo featherwings configure
+       sudo aegisonewings configure
 
 3. Enable and start the service:
 
-       sudo systemctl enable --now featherwings
+       sudo systemctl enable --now aegisonewings
 
-Configuration lives in `/etc/featherpanel/config.yml`. The binary is installed
-to `/usr/local/bin/featherwings`; a `wings` symlink is created for compatibility
+Configuration lives in `/etc/aegisone/config.yml`. The binary is installed
+to `/usr/local/bin/aegisonewings`; a `wings` symlink is created for compatibility
 with older scripts.
 
 Error reporting (GlitchTip / Sentry)
 ------------------------------------
 
-FeatherWings ships with GlitchTip error reporting enabled. Override or disable
-it in `/etc/featherpanel/config.yml`:
+AegisOneWings ships with GlitchTip error reporting enabled. Override or disable
+it in `/etc/aegisone/config.yml`:
 
     sentry:
       enabled: true
@@ -41,8 +41,8 @@ Set `enabled: false` or clear `dsn` to turn reporting off.
 Channels
 --------
 
-- `featherwings` — stable releases (GitHub `v*` tags)
-- `featherwings-dev` — per-commit builds from `main`
+- `aegisonewings` — stable releases (GitHub `v*` tags)
+- `aegisonewings-dev` — per-commit builds from `main`
 
 These packages conflict with each other and cannot be installed together.
 Switch channels with apt (the other package is replaced automatically).
@@ -52,22 +52,22 @@ Upgrades
 
 Existing configuration is preserved on upgrade. After installing a new version:
 
-       sudo apt-get install --only-upgrade featherwings
+       sudo apt-get install --only-upgrade aegisonewings
        # or
-       sudo apt-get install --only-upgrade featherwings-dev
+       sudo apt-get install --only-upgrade aegisonewings-dev
 
 Node backups
 ------------
 
 Whole-node archives (volumes / full / user backups) can be created with:
 
-       sudo featherwings node-backup create --mode volumes
+       sudo aegisonewings node-backup create --mode volumes
 
-Archives are stored under `/var/lib/featherpanel/wings_backup` by default.
-See `docs/node-backups.md` and the FeatherPanel installer Wings Backup Manager.
+Archives are stored under `/var/lib/aegisone/wings_backup` by default.
+See `docs/node-backups.md` and the AegisOne installer Wings Backup Manager.
 
 Support
 -------
 
-Homepage: https://github.com/mythicalltd/featherwings
-Issues:   https://github.com/mythicalltd/featherwings/issues
+Homepage: https://github.com/anuragbiswas8817-beep/Aegis-One/wings
+Issues:   https://github.com/anuragbiswas8817-beep/Aegis-One/wings/issues

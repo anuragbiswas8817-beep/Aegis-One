@@ -22,7 +22,7 @@ func TestBuildConfigureNodeRequest(t *testing.T) {
 		DaemonListen: 8443,
 		DaemonSFTP:   2022,
 		FastDLPort:   80,
-		DaemonBase:   "/var/lib/featherpanel/volumes",
+		DaemonBase:   "/var/lib/aegisone/volumes",
 	})
 
 	if req.Name != "node-1" || req.LocationID != 3 || req.Public != 1 || req.BehindProxy != 1 {
@@ -31,7 +31,7 @@ func TestBuildConfigureNodeRequest(t *testing.T) {
 	if req.PublicIPv4 == nil || *req.PublicIPv4 != ipv4 {
 		t.Fatalf("unexpected public ipv4: %+v", req.PublicIPv4)
 	}
-	if req.DaemonType != "featherwings" {
+	if req.DaemonType != "aegisonewings" {
 		t.Fatalf("unexpected daemon type: %q", req.DaemonType)
 	}
 }

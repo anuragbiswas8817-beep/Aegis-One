@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -124,7 +124,7 @@ class Saas extends App implements CommandBuilder
 
     private static function showHelp(): void
     {
-        self::$cliApp->send(self::$cliApp->color1 . '&l=== FeatherPanel SaaS Helper ===');
+        self::$cliApp->send(self::$cliApp->color1 . '&l=== AegisOne SaaS Helper ===');
         self::$cliApp->send('');
         self::$cliApp->send(self::$cliApp->color3 . 'Available Commands:');
         self::$cliApp->send('');
@@ -526,7 +526,7 @@ class Saas extends App implements CommandBuilder
     {
         if (count($args) < 4) {
             self::$cliApp->send('&cUsage: saas setsetting <key> <value>');
-            self::$cliApp->send(self::$cliApp->color3 . 'Example: saas setsetting APP_NAME "FeatherPanel"');
+            self::$cliApp->send(self::$cliApp->color3 . 'Example: saas setsetting APP_NAME "AegisOne"');
 
             return;
         }

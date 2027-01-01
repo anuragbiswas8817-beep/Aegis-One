@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,11 +18,11 @@ import path from 'node:path';
 import { test, expect, ok, fail } from './support/fixtures';
 
 function screenshotPath(name: string): string {
-    const preferred = '/workspace/fp-plugin-isolation-shots';
+    const preferred = '/workspace/aegisone-plugin-isolation-shots';
     if (existsSync(preferred)) {
         return path.join(preferred, name);
     }
-    const fallback = path.join(process.cwd(), 'test-results', 'fp-plugin-isolation-shots');
+    const fallback = path.join(process.cwd(), 'test-results', 'aegisone-plugin-isolation-shots');
     mkdirSync(fallback, { recursive: true });
     return path.join(fallback, name);
 }

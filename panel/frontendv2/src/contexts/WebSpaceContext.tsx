@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
  */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -83,7 +83,7 @@ export function WebSpaceProvider({ children, uuidShort, initialWebSpace }: WebSp
         if (typeof window === 'undefined' || !uuidShort || !webspace) return;
 
         try {
-            const STORAGE_KEY = 'featherpanel_recent_webspaces_v1';
+            const STORAGE_KEY = 'aegisone_recent_webspaces_v1';
             type RecentEntry = {
                 uuidShort: string;
                 lastViewedAt: string;
