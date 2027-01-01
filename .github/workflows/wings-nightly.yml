@@ -63,8 +63,8 @@ jobs:
           set -euo pipefail
 
           if [ -z "${NEXUS_USERNAME}" ] || [ -z "${NEXUS_PASSWORD}" ]; then
-            echo "NEXUS_USERNAME and NEXUS_PASSWORD secrets must be configured"
-            exit 1
+            echo "Nexus credentials are not configured; skipping APT upload."
+            exit 0
           fi
 
           shopt -s nullglob
