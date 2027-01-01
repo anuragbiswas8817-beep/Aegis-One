@@ -38,7 +38,7 @@ jobs:
         env:
           PACKAGE_CHANNEL: dev
           ARCHES: amd64 arm64 armhf
-        run: bash scripts/build-deb.sh
+        run: bash scripts/build-deb.sh 2>&1 | tee /tmp/cli-build.log
 
       - name: Publish Windows/macOS binaries
         working-directory: panel/cli
@@ -47,11 +47,16 @@ jobs:
         run: |
           VERSION="$(cat dist/.deb-version)"
           VERSION="${VERSION/\~/-}"
-          VERSION="$VERSION" bash scripts/publish-binaries.sh
+          VERSION="$VERSION" bash scripts/publish-binaries.sh 2>&1 | tee -a /tmp/cli-build.log
 
       - name: Write update manifest
         working-directory: panel/cli
-        run: bash scripts/write-update-manifest.sh dev "$(cat dist/.deb-version)" "$GITHUB_SHA"
+        run: bash scripts/write-update-manifest.sh dev "$(cat dist/.deb-version)" "$GITHUB_SHA" 2>&1 | tee -a /tmp/cli-build.log
+
+      - name: Surface CLI build errors
+        if: failure()
+        run: |
+          grep -nEi "error|failed|fatal|exception|denied|not found|no such file" /tmp/cli-build.log 2>/dev/null | tail -n 25 | sed 's/^/::error::/' || true
 
       - name: Upload AegisOneCLI artifacts
         uses: actions/upload-artifact@v4
@@ -160,9 +165,15 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build
-        run: pnpm build:next
+        run: pnpm build:next 2>&1 | tee /tmp/frontend-build.log
         env:
           NEXT_TELEMETRY_DISABLED: 1
+          NODE_OPTIONS: --max-old-space-size=8192
+
+      - name: Surface build errors
+        if: failure()
+        run: |
+          grep -nEi "failed|error|fatal|out of memory|heap" /tmp/frontend-build.log 2>/dev/null | tail -n 25 | sed 's/^/::error::/' || true
 
       - name: Package frontend.zip
         run: |

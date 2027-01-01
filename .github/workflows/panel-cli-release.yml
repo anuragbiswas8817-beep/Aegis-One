@@ -69,17 +69,22 @@ jobs:
           ARCHES: amd64 arm64 armhf
         run: |
           if [ "$VERSION" = latest ]; then unset VERSION; fi
-          bash scripts/build-deb.sh
+          bash scripts/build-deb.sh 2>&1 | tee /tmp/cli-build.log
 
       - name: Publish Windows/macOS binaries
         working-directory: panel/cli
         env:
           PACKAGE_CHANNEL: prod
-        run: VERSION="$(cat dist/.deb-version)" bash scripts/publish-binaries.sh
+        run: VERSION="$(cat dist/.deb-version)" bash scripts/publish-binaries.sh 2>&1 | tee -a /tmp/cli-build.log
 
       - name: Write update manifest
         working-directory: panel/cli
-        run: bash scripts/write-update-manifest.sh stable "$(cat dist/.deb-version)" "$(git rev-parse HEAD)"
+        run: bash scripts/write-update-manifest.sh stable "$(cat dist/.deb-version)" "$(git rev-parse HEAD)" 2>&1 | tee -a /tmp/cli-build.log
+
+      - name: Surface CLI build errors
+        if: failure()
+        run: |
+          grep -nEi "error|failed|fatal|exception|denied|not found|no such file" /tmp/cli-build.log 2>/dev/null | tail -n 25 | sed 's/^/::error::/' || true
 
       - name: Upload GitHub Release assets
         uses: softprops/action-gh-release@v2
