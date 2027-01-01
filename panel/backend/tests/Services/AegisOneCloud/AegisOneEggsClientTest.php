@@ -30,8 +30,8 @@ class AegisOneEggsClientTest extends TestCase
 
     public function testDefaultProdAndDevBaseUrlConstants(): void
     {
-        $this->assertSame('https://eggs.aegisone.org', AegisOneEggsClient::DEFAULT_PROD_BASE_URL);
-        $this->assertSame('https://eggs-dev.aegisone.org', AegisOneEggsClient::DEFAULT_DEV_BASE_URL);
+        $this->assertSame('https://eggs.mythicalsystems.org', AegisOneEggsClient::DEFAULT_PROD_BASE_URL);
+        $this->assertSame('https://eggs-dev.mythicalsystems.org', AegisOneEggsClient::DEFAULT_DEV_BASE_URL);
     }
 
     public function testEggResourcePathEncodesIdAndSuffix(): void

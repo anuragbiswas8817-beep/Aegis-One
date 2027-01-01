@@ -487,7 +487,7 @@ interface ConfigInterface
     public const AEGISONECLOUD_AUTHORIZER_NAME = 'aegisonecloud_authorizer_name';
     public const AEGISONECLOUD_MARKETPLACE_ENABLED = 'aegisonecloud_marketplace_enabled';
     public const AEGISONECLOUD_EGGS_ENABLED = 'aegisonecloud_eggs_enabled';
-    /** AegisOne Eggs API base (prod: https://eggs.aegisone.org, dev: https://eggs-dev.aegisone.org) */
+    /** AegisOne Eggs API base (prod: https://eggs.mythicalsystems.org, dev: https://eggs-dev.mythicalsystems.org) */
     public const AEGISONECLOUD_EGGS_BASE_URL = 'aegisonecloud_eggs_base_url';
     public const AEGISONECLOUD_PASTES_ENABLED = 'aegisonecloud_pastes_enabled';
     public const AEGISONECLOUD_ISSUES_ENABLED = 'aegisonecloud_issues_enabled';

@@ -24,7 +24,8 @@ use App\Helpers\DemoCloudHelper;
 use GuzzleHttp\Exception\RequestException;
 
 /**
- * Public HTTP client for AegisOne Egg Catalog API (eggs.aegisone.org).
+ * Public HTTP client for the upstream Egg Catalog API (eggs.mythicalsystems.org).
+ * The catalog is served by MythicalSystems; everything else is AegisOne.
  *
  * Read routes do NOT use CloudApiResponse. Prefer this host for catalog/download/list-reviews.
  * Egg review writes stay on AegisOneCloudClient (panels.aegisone.org).
@@ -33,8 +34,8 @@ use GuzzleHttp\Exception\RequestException;
  */
 class AegisOneEggsClient
 {
-    public const DEFAULT_PROD_BASE_URL = 'https://eggs.aegisone.org';
-    public const DEFAULT_DEV_BASE_URL = 'https://eggs-dev.aegisone.org';
+    public const DEFAULT_PROD_BASE_URL = 'https://eggs.mythicalsystems.org';
+    public const DEFAULT_DEV_BASE_URL = 'https://eggs-dev.mythicalsystems.org';
 
     private Client $client;
     private string $baseUrl;
