@@ -1,0 +1,23 @@
+[Unit]
+Description=FeatherQuilld Web Node Daemon
+Documentation=https://github.com/mythicalltd/featherquilld
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+ConditionPathExists=/etc/featherquilld/config.yml
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/etc/featherquilld
+ExecStart=/usr/local/bin/featherquilld --config /etc/featherquilld/config.yml
+Restart=on-failure
+RestartSec=5
+StartLimitInterval=180
+StartLimitBurst=30
+Environment=DOTNET_ENVIRONMENT=Production
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
