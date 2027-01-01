@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - "v*"
+      - "wings-v*" # wings releases are tagged wings-vX.Y.Z
   release:
     types: [published]
   workflow_dispatch:
@@ -47,14 +48,16 @@ jobs:
         env:
           REF: ${{ github.ref }}
         run: |
-          if [[ ! "${REF}" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+          if [[ ! "${REF}" =~ ^refs/tags/(wings-)?v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
             echo "Invalid release tag format: ${REF}" >&2
             exit 1
           fi
 
       - name: Set deb version
         id: deb_version
-        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+        run: |
+          VERSION="${GITHUB_REF_NAME#wings-}"
+          echo "version=${VERSION#v}" >> "$GITHUB_OUTPUT"
 
       - name: Build release binaries and .deb packages
         env:
@@ -91,6 +94,13 @@ jobs:
         run: |
           TAG="${REF#refs/tags/}"
           sed -n "/^## ${TAG}/,/^## /{/^## /b;p}" CHANGELOG.md > ./RELEASE_CHANGELOG
+          if [ ! -s ./RELEASE_CHANGELOG ]; then
+            TAG2="v${TAG#wings-v}"
+            sed -n "/^## ${TAG2}/,/^## /{/^## /b;p}" CHANGELOG.md > ./RELEASE_CHANGELOG
+          fi
+          if [ ! -s ./RELEASE_CHANGELOG ]; then
+            echo "AegisOneWings ${TAG}" > ./RELEASE_CHANGELOG
+          fi
 
       - name: Create checksum and add to changelog
         run: |
@@ -106,7 +116,8 @@ jobs:
           REF: ${{ github.ref }}
         run: |
           TAG="${REF#refs/tags/}"
-          VERSION="${REF#refs/tags/v}"
+          VERSION="${REF#refs/tags/wings-}"
+          VERSION="${VERSION#v}"
           BRANCH="release/${TAG}"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
@@ -134,7 +145,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          draft: true
+          draft: false # publish immediately: installers discover the newest wings-v* release carrying the binary asset
           prerelease: ${{ contains(github.ref, 'rc') || contains(github.ref, 'beta') || contains(github.ref, 'alpha') }}
           body_path: wings/RELEASE_CHANGELOG
 
