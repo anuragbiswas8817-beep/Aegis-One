@@ -61,12 +61,30 @@ ensure_nfpm() {
     return 0
   fi
 
-  echo "nfpm not found; installing from Goreleaser apt repo..."
   if ! command -v sudo >/dev/null 2>&1; then
     echo "nfpm is required. Install it from https://nfpm.goreleaser.com/install/" >&2
     exit 1
   fi
 
+  # Preferred: download the .deb straight from GitHub releases (no apt-repo
+  # dependency; the Goreleaser apt repo can fail apt-get update on newer
+  # Ubuntu runners, which aborted this script under set -e).
+  local arch asset_url
+  arch="$(dpkg --print-architecture 2>/dev/null || uname -m)"
+  case "$arch" in
+    x86_64) arch="amd64" ;;
+    aarch64) arch="arm64" ;;
+  esac
+  echo "nfpm not found; downloading latest release package for ${arch}..."
+  asset_url="$(curl -fsSL https://api.github.com/repos/goreleaser/nfpm/releases/latest 2>/dev/null | grep -o "https://[^\"]*_linux_${arch}\.deb" | head -n1 || true)"
+  if [ -n "$asset_url" ] && curl -fsSL -o /tmp/nfpm.deb "$asset_url" 2>/dev/null; then
+    sudo dpkg -i /tmp/nfpm.deb >/dev/null 2>&1 || sudo apt-get install -f -y >/dev/null 2>&1 || true
+    if command -v nfpm >/dev/null 2>&1; then
+      return 0
+    fi
+  fi
+
+  echo "Falling back to Goreleaser apt repo..."
   echo 'deb [trusted=yes] https://repo.goreleaser.com/apt/ /' | sudo tee /etc/apt/sources.list.d/goreleaser.list >/dev/null
   sudo apt-get update
   sudo apt-get install -y nfpm
