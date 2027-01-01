@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -79,7 +79,7 @@ class TicketAdminNotifier
         }
 
         $appName = $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
-        $appUrl = rtrim($config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'), '/');
+        $appUrl = rtrim($config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com'), '/');
         $supportUrl = $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues');
 
         $roleIds = Permission::getRoleIdsWithPermission(Permissions::ADMIN_TICKETS_VIEW);

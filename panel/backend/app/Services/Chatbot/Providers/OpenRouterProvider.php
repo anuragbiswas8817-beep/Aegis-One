@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -63,7 +63,7 @@ class OpenRouterProvider implements ProviderInterface
                 'headers' => [
                     'Content-Type' => 'application/json',
                     'Authorization' => 'Bearer ' . $this->apiKey,
-                    'HTTP-Referer' => 'https://aegisone.mythical.systems',
+                    'HTTP-Referer' => 'https://aegisone.example.com',
                     'X-Title' => 'AegisOne',
                 ],
                 'json' => $payload,

@@ -120,7 +120,7 @@ func DefaultConfig() *Config {
 				ProtocolVersion:         0,                                                    // Use from state config
 				MinecraftVersion:        "",                                                   // Use from state config
 				FaviconEnabled:          true,                                                 // Enable favicon by default
-				FaviconURL:              "https://cdn.mythical.systems/aegisone/logo.png", // Default favicon URL
+				FaviconURL:              "https://cdn.example.com/aegisone/logo.png", // Default favicon URL
 				ShowAsUnhealthy:         true,                                                 // Don't respond to ping to show as unhealthy
 			},
 			Bedrock: BedrockConfig{

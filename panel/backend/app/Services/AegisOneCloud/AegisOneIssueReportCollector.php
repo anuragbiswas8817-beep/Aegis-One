@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -28,16 +28,16 @@ use App\Helpers\WingsUrlHelper;
 use App\Helpers\DaemonCapabilities;
 
 /**
- * Collects environment diagnostics + panel/node logs for Mythic issue reports.
+ * Collects environment diagnostics + panel/node logs for AegisOne issue reports.
  *
- * Mythic schema (panels.mythicalsystems.org): diagnostics scalars are strings;
+ * AegisOne schema (panels.aegisone.org): diagnostics scalars are strings;
  * install_type is an enum; plugins/extensions are newline-separated strings.
  */
-class MythicIssueReportCollector
+class AegisOneIssueReportCollector
 {
     public const PROJECT = 'aegisone';
 
-    /** @see \App\Support\IssueDiagnostics::INSTALL_TYPES on Mythic */
+    /** @see \App\Support\IssueDiagnostics::INSTALL_TYPES on AegisOne */
     public const INSTALL_TYPES = [
         'docker',
         'bare_metal',
@@ -105,7 +105,7 @@ class MythicIssueReportCollector
     }
 
     /**
-     * Merge collected data into a Mythic createIssue body.
+     * Merge collected data into a AegisOne createIssue body.
      *
      * @param array<string, mixed> $payload
      * @param array{
@@ -119,7 +119,7 @@ class MythicIssueReportCollector
      */
     public function mergeIntoPayload(array $payload, array $collected): array
     {
-        $payload['diagnostics'] = self::normalizeDiagnosticsForMythic($collected['diagnostics']);
+        $payload['diagnostics'] = self::normalizeDiagnosticsForAegisOne($collected['diagnostics']);
 
         $logsSummary = trim((string) ($collected['logs_summary'] ?? ''));
         if ($logsSummary !== '') {
@@ -134,7 +134,7 @@ class MythicIssueReportCollector
     }
 
     /**
-     * Detect install type for Mythic's install_type enum.
+     * Detect install type for AegisOne's install_type enum.
      */
     public static function detectInstallType(): string
     {
@@ -156,14 +156,14 @@ class MythicIssueReportCollector
     }
 
     /**
-     * Mythic validates diagnostics as strings (plugins/extensions are strings, not arrays).
+     * AegisOne validates diagnostics as strings (plugins/extensions are strings, not arrays).
      * install_type must be one of INSTALL_TYPES.
      *
      * @param array<string, mixed> $diagnostics
      *
      * @return array<string, string>
      */
-    public static function normalizeDiagnosticsForMythic(array $diagnostics): array
+    public static function normalizeDiagnosticsForAegisOne(array $diagnostics): array
     {
         $pluginsLines = [];
         $rawPlugins = $diagnostics['plugins'] ?? '';
@@ -232,10 +232,10 @@ class MythicIssueReportCollector
             'os' => $clamp($stringOrEmpty($diagnostics['os'] ?? PHP_OS_FAMILY), 120),
             'install_type' => $installType,
             'install_location' => $clamp($stringOrEmpty($diagnostics['install_location'] ?? ''), 255),
-            // Mythic schema: these MUST be strings (not integers).
+            // AegisOne schema: these MUST be strings (not integers).
             'user_count' => $clamp($stringOrEmpty($diagnostics['user_count'] ?? '0'), 50),
             'server_count' => $clamp($stringOrEmpty($diagnostics['server_count'] ?? '0'), 50),
-            // Mythic schema: plugins/extensions are newline-separated strings, not arrays.
+            // AegisOne schema: plugins/extensions are newline-separated strings, not arrays.
             'plugins' => $clamp(implode("\n", $pluginsLines), 5000),
             'extensions' => $clamp(implode("\n", $extensionLines), 5000),
             'steps' => $clamp($stringOrEmpty($diagnostics['steps'] ?? ''), 10000),
@@ -292,7 +292,7 @@ class MythicIssueReportCollector
             'os' => PHP_OS_FAMILY,
             'os_detail' => php_uname('s') . ' ' . php_uname('r'),
             'install_type' => self::detectInstallType(),
-            // Mythic treats this as install URL / hostname (not a filesystem path).
+            // AegisOne treats this as install URL / hostname (not a filesystem path).
             'install_location' => $appUrl !== '' ? $appUrl : dirname(__DIR__, 4),
             'app_url' => $appUrl,
             'timezone' => date_default_timezone_get(),
@@ -355,7 +355,7 @@ class MythicIssueReportCollector
             $nodes = Node::getAllNodes();
         } catch (\Throwable $e) {
             App::getInstance(true)->getLogger()->warning(
-                'Mythic issue collector: failed to list nodes: ' . $e->getMessage()
+                'AegisOne issue collector: failed to list nodes: ' . $e->getMessage()
             );
 
             return [];
@@ -425,7 +425,7 @@ class MythicIssueReportCollector
             } catch (\Throwable $e) {
                 $entry['error'] = $e->getMessage();
                 App::getInstance(true)->getLogger()->warning(
-                    "Mythic issue collector: node {$nodeId} diagnostics failed: " . $e->getMessage()
+                    "AegisOne issue collector: node {$nodeId} diagnostics failed: " . $e->getMessage()
                 );
             }
 

@@ -1,7 +1,7 @@
 # Aggregate telemetry
 
 When the administrator enables telemetry, the cron worker sends `telemetry.daily`
-to `https://dynhost.mythical.systems/api/send`, using website ID
+to `https://dynhost.example.com/api/send`, using website ID
 `71281b01-8c95-4fac-9f58-6d68aac179d7`. Successful reports run once every 24 hours;
 failed attempts retry after one hour. A database lease prevents concurrent workers
 from sending the same scheduled report.

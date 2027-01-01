@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -73,7 +73,7 @@ export default function CloudManagementFinishPage() {
 
             const publicIdentityKey = param(searchParams, 'public_identity_key', 'panel_public_key');
             const privateKey = param(searchParams, 'private_key', 'panel_private_key');
-            const mythicUserId = param(searchParams, 'mythic_user_id', 'user_uuid', 'authorizer_user_id', 'user_id');
+            const aegisoneUserId = param(searchParams, 'aegisone_user_id', 'user_uuid', 'authorizer_user_id', 'user_id');
             const teamUuid = param(searchParams, 'team_uuid', 'team');
             const cloudApiKey = param(searchParams, 'cloud_api_key');
             const cloudApiSecret = param(searchParams, 'cloud_api_secret');
@@ -85,15 +85,15 @@ export default function CloudManagementFinishPage() {
             const optionalKeys: Array<[string, string | null]> = [
                 ['public_identity_key', publicIdentityKey],
                 ['private_key', privateKey],
-                ['mythic_user_id', mythicUserId],
+                ['aegisone_user_id', aegisoneUserId],
                 ['user_uuid', param(searchParams, 'user_uuid')],
                 ['team_uuid', teamUuid],
                 ['cloud_api_key', cloudApiKey],
                 ['cloud_api_secret', cloudApiSecret],
                 ['cloud_id', param(searchParams, 'cloud_id')],
                 ['cloud_name', param(searchParams, 'cloud_name')],
-                ['mythic_user_email', param(searchParams, 'mythic_user_email')],
-                ['mythic_user_name', param(searchParams, 'mythic_user_name')],
+                ['aegisone_user_email', param(searchParams, 'aegisone_user_email')],
+                ['aegisone_user_name', param(searchParams, 'aegisone_user_name')],
                 ['team_name', param(searchParams, 'team_name')],
                 ['team_slug', param(searchParams, 'team_slug')],
                 ['aegisone_url', param(searchParams, 'aegisone_url')],
@@ -109,8 +109,8 @@ export default function CloudManagementFinishPage() {
                 }
             }
 
-            // Mythic requires these for a successful link. Do not treat "success" alone as done.
-            if (!body.public_identity_key || !body.private_key || !body.mythic_user_id || !body.team_uuid) {
+            // AegisOne requires these for a successful link. Do not treat "success" alone as done.
+            if (!body.public_identity_key || !body.private_key || !body.aegisone_user_id || !body.team_uuid) {
                 setPhase('error');
                 setError(t('admin.cloud_management.finish.missing_params'));
                 return;

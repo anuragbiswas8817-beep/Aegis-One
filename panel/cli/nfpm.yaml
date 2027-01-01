@@ -4,8 +4,8 @@ platform: linux
 version: "${NFPM_VERSION}"
 section: admin
 priority: optional
-maintainer: MythicalSystems <support@mythicalsystems.org>
-vendor: MythicalSystems
+maintainer: AegisOne <support@aegisone.org>
+vendor: AegisOne
 description: |-
   AegisOneCli — AegisOne command-line client and Pterodactyl/Pelican migration agent.
 homepage: https://github.com/anuragbiswas8817-beep/Aegis-One

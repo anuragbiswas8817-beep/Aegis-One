@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -783,12 +783,12 @@ class SessionController
             $baseUrl = App::getInstance(true)->getBaseUrl();
 
             // Use base URL for localhost/detection, or APP_URL if it's valid and not default
-            if (empty($appUrl) || strpos($appUrl, 'aegisone.mythical.systems') !== false) {
+            if (empty($appUrl) || strpos($appUrl, 'aegisone.example.com') !== false) {
                 $appUrl = $baseUrl;
             }
 
             if (empty($appUrl)) {
-                $appUrl = 'https://aegisone.mythical.systems';
+                $appUrl = 'https://aegisone.example.com';
             }
 
             $avatarUrl = rtrim($appUrl, '/') . '/attachments/avatars/' . $filename;

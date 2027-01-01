@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -104,7 +104,7 @@ class PluginDependenciesTest extends TestCase
     {
         $config = [
             'plugin' => [
-                'dependencies' => ['composer=mythicalsystems/missing-' . uniqid()],
+                'dependencies' => ['composer=aegisone/missing-' . uniqid()],
             ],
         ];
         $unmet = PluginDependencies::getUnmetDependencies($config);

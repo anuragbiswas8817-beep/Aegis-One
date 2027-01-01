@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -24,7 +24,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Mythic → panel auth using stored cloud_api_key / cloud_api_secret (ACCESS_*).
+ * AegisOne → panel auth using stored cloud_api_key / cloud_api_secret (ACCESS_*).
  *
  * Accepts either header pair:
  *   X-Panel-Public-Key / X-Panel-Private-Key
@@ -46,7 +46,7 @@ class PanelAccessMiddleware implements MiddlewareInterface
 
         if ($accessPublic === '' || $accessPrivate === '') {
             return ApiResponse::error(
-                'Mythic cloud_api_key/secret are not configured on this panel. Complete OAuth finish first.',
+                'AegisOne cloud_api_key/secret are not configured on this panel. Complete OAuth finish first.',
                 'CLOUD_REMOTE_CREDENTIALS_MISSING',
                 503
             );
@@ -57,7 +57,7 @@ class PanelAccessMiddleware implements MiddlewareInterface
 
         if ($incomingPublic === null || $incomingPrivate === null) {
             return ApiResponse::error(
-                'Missing Mythic→panel credentials (X-Panel-Public-Key / X-Panel-Private-Key or X-Api-Key / X-Api-Secret).',
+                'Missing AegisOne→panel credentials (X-Panel-Public-Key / X-Panel-Private-Key or X-Api-Key / X-Api-Secret).',
                 'CLOUD_REMOTE_CREDENTIALS_REQUIRED',
                 401
             );
@@ -65,7 +65,7 @@ class PanelAccessMiddleware implements MiddlewareInterface
 
         if (!hash_equals($accessPublic, $incomingPublic) || !hash_equals($accessPrivate, $incomingPrivate)) {
             return ApiResponse::error(
-                'Invalid Mythic→panel credentials.',
+                'Invalid AegisOne→panel credentials.',
                 'CLOUD_REMOTE_CREDENTIALS_INVALID',
                 403
             );
@@ -73,7 +73,7 @@ class PanelAccessMiddleware implements MiddlewareInterface
 
         $request->attributes->set('aegisonecloud_access_public_key', $accessPublic);
         $request->attributes->set('aegisonecloud_access_private_key', $accessPrivate);
-        $request->attributes->set('aegisonecloud_mythic_authenticated', true);
+        $request->attributes->set('aegisonecloud_aegisone_authenticated', true);
 
         return $next($request);
     }

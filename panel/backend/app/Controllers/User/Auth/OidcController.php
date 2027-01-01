@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -243,7 +243,7 @@ class OidcController
             return $this->oidcErrorRedirect('oidc_invalid_id_token', $isLinkFlow);
         }
 
-        // FP-6: verify the signature against the JWKS of the issuer (and the
+        // verify the signature against the JWKS of the issuer (and the
         // exp/iat/nbf claims) before the claims are used at all. If the token
         // cannot be checked (no jwks_uri, unsupported algorithm, JWKS down) the
         // login keeps working like before, but the fact that the signature stayed
@@ -291,7 +291,7 @@ class OidcController
             return $this->oidcErrorRedirect('oidc_invalid_audience', $isLinkFlow);
         }
 
-        // FP-16: the nonce that was sent with the authorization request must come
+        // the nonce that was sent with the authorization request must come
         // back unchanged, otherwise an id_token (e.g. one observed earlier) is
         // being replayed against this state.
         $expectedNonce = isset($cached['nonce']) && is_string($cached['nonce']) ? $cached['nonce'] : '';

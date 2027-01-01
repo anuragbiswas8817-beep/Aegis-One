@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -27,11 +27,11 @@ use Symfony\Component\HttpFoundation\Response;
     title: 'AegisOne API Documentation',
     version: APP_VERSION,
     description: 'The AegisOne API is a RESTful API that allows you to manage your AegisOne server and resources.',
-    termsOfService: 'https://mythical.systems/terms',
+    termsOfService: 'https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE',
     contact: new OA\Contact(
-        name: 'MythicalSystems',
-        url: 'https://mythical.systems',
-        email: 'support@mythical.systems'
+        name: 'AegisOne',
+        url: 'https://github.com/anuragbiswas8817-beep/Aegis-One',
+        email: 'support@example.com'
     ),
     license: new OA\License(
         name: 'MIT',
@@ -158,9 +158,9 @@ class ApiDocs
                         'version' => APP_VERSION,
                         'description' => 'The AegisOne API is a RESTful API that allows you to manage your AegisOne server and resources.',
                         'contact' => [
-                            'name' => 'MythicalSystems',
-                            'url' => 'https://mythical.systems',
-                            'email' => 'support@mythical.systems',
+                            'name' => 'AegisOne',
+                            'url' => 'https://github.com/anuragbiswas8817-beep/Aegis-One',
+                            'email' => 'support@example.com',
                         ],
                         'license' => [
                             'name' => 'MIT',

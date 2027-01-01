@@ -27,7 +27,7 @@ func TestBuildDomainDNSReportNoServerIP(t *testing.T) {
 }
 
 func TestDNSRecordHostLabel(t *testing.T) {
-	if got := dnsRecordHostLabel("cacapipi.mythical.systems"); got != "cacapipi" {
+	if got := dnsRecordHostLabel("cacapipi.example.com"); got != "cacapipi" {
 		t.Fatalf("unexpected host label: %q", got)
 	}
 }

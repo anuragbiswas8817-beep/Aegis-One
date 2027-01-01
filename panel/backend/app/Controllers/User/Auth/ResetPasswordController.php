@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -141,7 +141,7 @@ class ResetPasswordController
                         ]
                     );
                 }
-                // Invalidate the stale token so it can't be retried later. FP-18:
+                // Invalidate the stale token so it can't be retried later.
                 // an address that is not verified must stay unverified.
                 User::updateUser($userInfo['uuid'], [
                     'mail_verify' => PasswordResetTokenHelper::mailVerifyAfterReset($resetLookup['state']),
@@ -217,7 +217,7 @@ class ResetPasswordController
         $app = App::getInstance(true);
         try {
             $token = $request->query->get('token');
-            // FP-17: only a fingerprint of the reset token goes into the log.
+            // only a fingerprint of the reset token goes into the log.
             $app->getLogger()->info(
                 'Validating password reset token (' . self::tokenFingerprint(is_string($token) ? $token : '')
                 . ') - IP: ' . CloudFlareRealIP::getRealIP()
@@ -248,7 +248,7 @@ class ResetPasswordController
     }
 
     /**
-     * Locate the account a password reset token belongs to (FP-17/FP-18).
+     * Locate the account a password reset token belongs to.
      *
      * Tokens issued before the "fpreset:" prefix was introduced are stored in
      * plain form (state "legacy") and keep working; new tokens are stored as

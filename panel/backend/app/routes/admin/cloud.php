@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -447,13 +447,13 @@ return function (RouteCollection $routes): void {
         ['DELETE'],
     );
 
-    // Mythic Translations (public upstream no panel keys)
+    // AegisOne Translations (public upstream no panel keys)
     App::getInstance(true)->registerAdminRoute(
         $routes,
         'admin-cloud-translations-settings',
         '/api/admin/cloud/translations/settings',
         static function (Request $request) {
-            return (new \App\Controllers\Admin\MythicTranslationsController())->getSettings($request);
+            return (new \App\Controllers\Admin\AegisOneTranslationsController())->getSettings($request);
         },
         Permissions::ADMIN_ROOT,
     );
@@ -463,7 +463,7 @@ return function (RouteCollection $routes): void {
         'admin-cloud-translations-projects',
         '/api/admin/cloud/translations/projects',
         static function (Request $request) {
-            return (new \App\Controllers\Admin\MythicTranslationsController())->listProjects($request);
+            return (new \App\Controllers\Admin\AegisOneTranslationsController())->listProjects($request);
         },
         Permissions::ADMIN_ROOT,
     );
@@ -473,7 +473,7 @@ return function (RouteCollection $routes): void {
         'admin-cloud-translations-project',
         '/api/admin/cloud/translations/projects/{slug}',
         static function (Request $request, array $args) {
-            return (new \App\Controllers\Admin\MythicTranslationsController())->getProject($request, (string) ($args['slug'] ?? ''));
+            return (new \App\Controllers\Admin\AegisOneTranslationsController())->getProject($request, (string) ($args['slug'] ?? ''));
         },
         Permissions::ADMIN_ROOT,
     );
@@ -483,7 +483,7 @@ return function (RouteCollection $routes): void {
         'admin-cloud-translations-locales',
         '/api/admin/cloud/translations/projects/{slug}/locales',
         static function (Request $request, array $args) {
-            return (new \App\Controllers\Admin\MythicTranslationsController())->listLocales($request, (string) ($args['slug'] ?? ''));
+            return (new \App\Controllers\Admin\AegisOneTranslationsController())->listLocales($request, (string) ($args['slug'] ?? ''));
         },
         Permissions::ADMIN_ROOT,
     );
@@ -493,7 +493,7 @@ return function (RouteCollection $routes): void {
         'admin-cloud-translations-locale-get',
         '/api/admin/cloud/translations/projects/{slug}/locales/{locale}',
         static function (Request $request, array $args) {
-            return (new \App\Controllers\Admin\MythicTranslationsController())->getLocale(
+            return (new \App\Controllers\Admin\AegisOneTranslationsController())->getLocale(
                 $request,
                 (string) ($args['slug'] ?? ''),
                 (string) ($args['locale'] ?? '')
@@ -507,7 +507,7 @@ return function (RouteCollection $routes): void {
         'admin-cloud-translations-locale-download',
         '/api/admin/cloud/translations/projects/{slug}/locales/{locale}/download',
         static function (Request $request, array $args) {
-            return (new \App\Controllers\Admin\MythicTranslationsController())->downloadLocale(
+            return (new \App\Controllers\Admin\AegisOneTranslationsController())->downloadLocale(
                 $request,
                 (string) ($args['slug'] ?? ''),
                 (string) ($args['locale'] ?? '')
@@ -521,7 +521,7 @@ return function (RouteCollection $routes): void {
         'admin-cloud-translations-locale-install',
         '/api/admin/cloud/translations/projects/{slug}/locales/{locale}/install',
         static function (Request $request, array $args) {
-            return (new \App\Controllers\Admin\MythicTranslationsController())->installLocale(
+            return (new \App\Controllers\Admin\AegisOneTranslationsController())->installLocale(
                 $request,
                 (string) ($args['slug'] ?? ''),
                 (string) ($args['locale'] ?? '')

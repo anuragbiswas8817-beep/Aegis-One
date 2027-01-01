@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -30,7 +30,7 @@ const SECTIONS = [
         href: '/admin/aegisonecloud/products',
         icon: Puzzle,
         title: 'admin.marketplace.index.plugins.title',
-        description: 'ui.admin.aegisonecloud.marketplace.teamMythicMarketplaceProductsReleasesFpa',
+        description: 'ui.admin.aegisonecloud.marketplace.teamAegisOneMarketplaceProductsReleasesFpa',
         badge: 'admin.marketplace.index.plugins.available',
     },
     {

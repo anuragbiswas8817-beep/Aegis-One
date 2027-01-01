@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -302,7 +302,7 @@ class VdsManager
                 'email' => $user['email'],
                 'subject' => sprintf($subject, $appName),
                 'app_name' => $appName,
-                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
+                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com'),
                 'first_name' => $user['first_name'],
                 'last_name' => $user['last_name'],
                 'username' => $user['username'],

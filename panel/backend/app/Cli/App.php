@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -188,7 +188,7 @@ class App extends Utils\MinecraftColorCodeSupport
 
         // Strip timestamp and replace vite/VITE with App
         $output = preg_replace('/\d{1,2}:\d{2}:\d{2}\s[AP]M\s\[vite\]\s/', '[App] ', $output);
-        $output = str_replace(['vite', 'VITE'], ['mythicalcompiler', 'MythicalCompiler'], $output);
+        $output = str_replace(['vite', 'VITE'], ['aegisonecompiler', 'AegisOneCompiler'], $output);
 
         // Handle different log levels with colors
         if (stripos($output, '[DEBUG]') !== false || stripos($output, 'debug') !== false) {

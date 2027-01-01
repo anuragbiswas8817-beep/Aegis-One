@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -20,7 +20,7 @@ namespace App\Helpers;
 use App\Cache\Cache;
 
 /**
- * Verifies an OIDC `id_token` (FP-6).
+ * Verifies an OIDC `id_token` .
  *
  * The signature is checked against the JWKS of the issuer (discovery document ->
  * `jwks_uri`, JWKS is cached) plus `exp`/`iat`/`nbf` with a small leeway. If the
@@ -150,7 +150,7 @@ final class OidcIdTokenVerifier
 
     /**
      * Compare the nonce that was sent in the authorization request with the one in
-     * the id_token (FP-16). Returns true when the login may continue.
+     * the id_token . Returns true when the login may continue.
      */
     public static function nonceMatches(?string $expectedNonce, ?string $tokenNonce): bool
     {

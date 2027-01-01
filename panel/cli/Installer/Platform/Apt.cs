@@ -46,12 +46,12 @@ public static class Apt
     public static async Task RemoveAsync(string package, Action<string>? onLine = null)
         => await Shell.RunAsync("apt-get", new[] { "remove", "-y", package }, onLine, Shell.AptEnv);
 
-    /// <summary>Adds apt.mythicalsystems.org (Wings, Quilld, Tail, AegisOneCLI packages).</summary>
-    public static async Task EnsureMythicalRepoAsync(Action<string>? onLine = null)
+    /// <summary>Adds apt.aegisone.org (Wings, Quilld, Tail, AegisOneCLI packages).</summary>
+    public static async Task EnsureAegisOneRepoAsync(Action<string>? onLine = null)
     {
-        const string repo = "https://apt.mythicalsystems.org/repository/MythicalSystems/";
-        const string keyring = "/etc/apt/keyrings/mythicalsystems.gpg";
-        const string list = "/etc/apt/sources.list.d/mythicalsystems.list";
+        const string repo = "https://apt.aegisone.org/repository/AegisOne/";
+        const string keyring = "/etc/apt/keyrings/aegisone.gpg";
+        const string list = "/etc/apt/sources.list.d/aegisone.list";
         const UnixFileMode readable = UnixFileMode.UserRead | UnixFileMode.UserWrite |
             UnixFileMode.GroupRead | UnixFileMode.OtherRead;
 
@@ -70,7 +70,7 @@ public static class Apt
             line == $"{repo} stable main Packages {arch}" || line == $"{httpRepo} stable main Packages {arch}");
         if (configured)
         {
-            const string message = "Using the existing MythicalSystems APT repository.";
+            const string message = "Using the existing AegisOne APT repository.";
             InstallLog.Info(message);
             onLine?.Invoke(message);
         }
@@ -85,9 +85,9 @@ public static class Apt
             try
             {
                 var key = await Shell.BashAsync(
-                    $"set -o pipefail; curl -fsSL https://apt.mythicalsystems.org/repository/keys/public.gpg | gpg --batch --dearmor > {tempKey}",
+                    $"set -o pipefail; curl -fsSL https://apt.aegisone.org/repository/keys/public.gpg | gpg --batch --dearmor > {tempKey}",
                     onLine);
-                if (!key.Ok) throw new InstallerException("Could not import the MythicalSystems APT key.");
+                if (!key.Ok) throw new InstallerException("Could not import the AegisOne APT key.");
                 Unix.Chmod(tempKey, readable);
                 File.Move(tempKey, keyring, overwrite: true);
             }

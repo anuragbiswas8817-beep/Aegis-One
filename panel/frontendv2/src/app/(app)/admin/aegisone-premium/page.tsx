@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -213,7 +213,7 @@ export default function AegisOnePremiumPage() {
     const freeActive = Boolean(premium?.free_claim?.active);
     const paidActive = premium?.paid_active ?? (active && !freeActive);
     const linked = Boolean(data?.linked);
-    const manageUrl = premium?.manage_url || 'https://my.mythicalsystems.org/clouds';
+    const manageUrl = premium?.manage_url || 'https://my.aegisone.org/clouds';
 
     return (
         <div className='space-y-6 md:space-y-8'>
@@ -298,7 +298,7 @@ export default function AegisOnePremiumPage() {
                                         onClick={() => window.open(manageUrl, '_blank', 'noopener,noreferrer')}
                                     >
                                         <ExternalLink className='mr-2 h-4 w-4' />
-                                        {t('admin.aegisone_premium.manage_on_mythic')}
+                                        {t('admin.aegisone_premium.manage_on_aegisone')}
                                     </Button>
                                 </div>
                             ) : freeActive ? (

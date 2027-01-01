@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -23,16 +23,16 @@ use OpenApi\Attributes as OA;
 use App\Config\ConfigInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Services\AegisOneCloud\MythicEggsClient;
+use App\Services\AegisOneCloud\AegisOneEggsClient;
 use App\Services\AegisOneCloud\AegisOneCloudClient;
 use App\Services\AegisOneCloud\AegisOnePremium;
-use App\Services\AegisOneCloud\MythicMemberResolver;
+use App\Services\AegisOneCloud\AegisOneMemberResolver;
 use App\Services\AegisOneCloud\AegisOneCloudException;
-use App\Services\AegisOneCloud\MythicIssueReportCollector;
+use App\Services\AegisOneCloud\AegisOneIssueReportCollector;
 
 class CloudDataController
 {
-    #[OA\Get(path: '/api/admin/cloud/data/summary', summary: 'Get Mythic Cloud summary', tags: ['Admin - AegisOneCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/summary', summary: 'Get AegisOne Cloud summary', tags: ['Admin - AegisOneCloud'])]
     public function getSummary(Request $request): Response
     {
         return $this->proxy(static function (AegisOneCloudClient $client): array {
@@ -49,7 +49,7 @@ class CloudDataController
         }, 'Cloud summary retrieved successfully');
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/cloud', summary: 'Get Mythic cloud connection details', tags: ['Admin - AegisOneCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/cloud', summary: 'Get AegisOne cloud connection details', tags: ['Admin - AegisOneCloud'])]
     public function getCloud(Request $request): Response
     {
         return $this->proxy(static fn (AegisOneCloudClient $client): array => $client->getCloud(), 'Cloud details retrieved successfully');
@@ -85,7 +85,7 @@ class CloudDataController
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/store', summary: 'Mythic marketplace store catalog', tags: ['Admin - AegisOneCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/store', summary: 'AegisOne marketplace store catalog', tags: ['Admin - AegisOneCloud'])]
     public function getStore(Request $request): Response
     {
         if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_MARKETPLACE_ENABLED)) {
@@ -117,7 +117,7 @@ class CloudDataController
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/store/products/{slug}', summary: 'Mythic store product detail', tags: ['Admin - AegisOneCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/store/products/{slug}', summary: 'AegisOne store product detail', tags: ['Admin - AegisOneCloud'])]
     public function getStoreProduct(Request $request, string $slug): Response
     {
         if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_MARKETPLACE_ENABLED)) {
@@ -264,7 +264,7 @@ class CloudDataController
             $client = new AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return ApiResponse::error(
-                    'Mythic Cloud credentials are not configured. Link your panel in Cloud Management.',
+                    'AegisOne Cloud credentials are not configured. Link your panel in Cloud Management.',
                     'CLOUD_CREDENTIALS_NOT_CONFIGURED',
                     503
                 );
@@ -346,7 +346,7 @@ class CloudDataController
             $client = new AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return ApiResponse::error(
-                    'Mythic Cloud credentials are not configured. Link your panel in Cloud Management.',
+                    'AegisOne Cloud credentials are not configured. Link your panel in Cloud Management.',
                     'CLOUD_CREDENTIALS_NOT_CONFIGURED',
                     503
                 );
@@ -361,7 +361,7 @@ class CloudDataController
         } catch (AegisOneCloudException $e) {
             if ($e->getErrorCode() === 'CREDENTIALS_NOT_CONFIGURED') {
                 return ApiResponse::error(
-                    'Mythic Cloud credentials are not configured. Link your panel in Cloud Management.',
+                    'AegisOne Cloud credentials are not configured. Link your panel in Cloud Management.',
                     'CLOUD_CREDENTIALS_NOT_CONFIGURED',
                     503
                 );
@@ -373,7 +373,7 @@ class CloudDataController
         }
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/eggs', summary: 'List Mythic egg catalog', tags: ['Admin - AegisOneCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/eggs', summary: 'List AegisOne egg catalog', tags: ['Admin - AegisOneCloud'])]
     public function listEggs(Request $request): Response
     {
         if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED)) {
@@ -391,7 +391,7 @@ class CloudDataController
         ], static fn ($v) => $v !== null && $v !== '');
 
         try {
-            $eggs = new MythicEggsClient();
+            $eggs = new AegisOneEggsClient();
             $payload = $eggs->listEggs($query);
 
             return ApiResponse::success($payload, 'Eggs retrieved successfully', 200);
@@ -402,7 +402,7 @@ class CloudDataController
         }
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/eggs/{id}', summary: 'Get Mythic egg detail', tags: ['Admin - AegisOneCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/eggs/{id}', summary: 'Get AegisOne egg detail', tags: ['Admin - AegisOneCloud'])]
     public function getEgg(Request $request, string $id): Response
     {
         if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED)) {
@@ -410,7 +410,7 @@ class CloudDataController
         }
 
         try {
-            $eggs = new MythicEggsClient();
+            $eggs = new AegisOneEggsClient();
             $payload = $eggs->getEgg($id);
 
             return ApiResponse::success($payload, 'Egg retrieved successfully', 200);
@@ -421,7 +421,7 @@ class CloudDataController
         }
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/eggs/{id}/download', summary: 'Download Mythic egg JSON', tags: ['Admin - AegisOneCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/eggs/{id}/download', summary: 'Download AegisOne egg JSON', tags: ['Admin - AegisOneCloud'])]
     public function downloadEgg(Request $request, string $id): Response
     {
         try {
@@ -429,7 +429,7 @@ class CloudDataController
                 return ApiResponse::error('Eggs module is disabled', 'CLOUD_MODULE_DISABLED', 403);
             }
 
-            $eggs = new MythicEggsClient();
+            $eggs = new AegisOneEggsClient();
             $content = $eggs->downloadEgg($id);
             $response = new Response($content, 200);
             $response->headers->set('Content-Type', 'application/json');
@@ -452,7 +452,7 @@ class CloudDataController
 
         try {
             // Prefer eggs host for public list (camelCase meta, no CloudApiResponse).
-            $eggs = new MythicEggsClient();
+            $eggs = new AegisOneEggsClient();
             $payload = $eggs->getEggReviews($id);
 
             return ApiResponse::success($payload, 'Egg reviews retrieved successfully', 200);
@@ -518,7 +518,7 @@ class CloudDataController
         );
     }
 
-    #[OA\Post(path: '/api/admin/cloud/data/pastes', summary: 'Create Mythic paste/log', tags: ['Admin - AegisOneCloud'])]
+    #[OA\Post(path: '/api/admin/cloud/data/pastes', summary: 'Create AegisOne paste/log', tags: ['Admin - AegisOneCloud'])]
     public function createPaste(Request $request): Response
     {
         if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_PASTES_ENABLED)) {
@@ -536,7 +536,7 @@ class CloudDataController
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/pastes/{id}', summary: 'Get Mythic paste metadata', tags: ['Admin - AegisOneCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/pastes/{id}', summary: 'Get AegisOne paste metadata', tags: ['Admin - AegisOneCloud'])]
     public function getPaste(Request $request, string $id): Response
     {
         if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_PASTES_ENABLED)) {
@@ -550,7 +550,7 @@ class CloudDataController
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/issues/projects', summary: 'List Mythic issue projects', tags: ['Admin - AegisOneCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/issues/projects', summary: 'List AegisOne issue projects', tags: ['Admin - AegisOneCloud'])]
     public function listIssueProjects(Request $request): Response
     {
         if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_ISSUES_ENABLED)) {
@@ -563,7 +563,7 @@ class CloudDataController
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/issues/{project}', summary: 'List Mythic issues', tags: ['Admin - AegisOneCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/issues/{project}', summary: 'List AegisOne issues', tags: ['Admin - AegisOneCloud'])]
     public function listIssues(Request $request, string $project): Response
     {
         if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_ISSUES_ENABLED)) {
@@ -582,7 +582,7 @@ class CloudDataController
         );
     }
 
-    #[OA\Post(path: '/api/admin/cloud/data/issues/{project}', summary: 'Create Mythic issue with diagnostics', tags: ['Admin - AegisOneCloud'])]
+    #[OA\Post(path: '/api/admin/cloud/data/issues/{project}', summary: 'Create AegisOne issue with diagnostics', tags: ['Admin - AegisOneCloud'])]
     public function createIssue(Request $request, string $project): Response
     {
         if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_ISSUES_ENABLED)) {
@@ -594,8 +594,8 @@ class CloudDataController
             return ApiResponse::error('Invalid JSON payload provided.', 'INVALID_JSON_PAYLOAD', 400);
         }
 
-        // AegisOne always reports against the aegisone Mythic project.
-        $project = MythicIssueReportCollector::PROJECT;
+        // AegisOne always reports against the aegisone AegisOne project.
+        $project = AegisOneIssueReportCollector::PROJECT;
 
         $title = trim((string) ($payload['title'] ?? ''));
         if ($title === '') {
@@ -609,12 +609,12 @@ class CloudDataController
         if ($autoCollect) {
             @set_time_limit(180);
             try {
-                $collector = new MythicIssueReportCollector();
+                $collector = new AegisOneIssueReportCollector();
                 $collected = $collector->collect($payload, $includeNodes, $includePanelLogs);
                 $payload = $collector->mergeIntoPayload($payload, $collected);
             } catch (\Throwable $e) {
                 App::getInstance(true)->getLogger()->warning(
-                    'Mythic issue auto-diagnostics failed: ' . $e->getMessage()
+                    'AegisOne issue auto-diagnostics failed: ' . $e->getMessage()
                 );
                 // Still send the issue with whatever diagnostics we can assemble.
                 if (!isset($payload['diagnostics']) || !is_array($payload['diagnostics'])) {
@@ -627,9 +627,9 @@ class CloudDataController
 
         unset($payload['auto_collect'], $payload['include_node_diagnostics'], $payload['include_panel_logs']);
 
-        // Mythic rejects non-string plugins/extensions/counts and invalid install_type always normalize.
+        // AegisOne rejects non-string plugins/extensions/counts and invalid install_type always normalize.
         if (isset($payload['diagnostics']) && is_array($payload['diagnostics'])) {
-            $payload['diagnostics'] = MythicIssueReportCollector::normalizeDiagnosticsForMythic($payload['diagnostics']);
+            $payload['diagnostics'] = AegisOneIssueReportCollector::normalizeDiagnosticsForAegisOne($payload['diagnostics']);
         }
         if (isset($payload['logs']) && !is_string($payload['logs'])) {
             $payload['logs'] = is_scalar($payload['logs']) ? (string) $payload['logs'] : json_encode($payload['logs']);
@@ -650,7 +650,7 @@ class CloudDataController
     )]
     public function reportIssue(Request $request): Response
     {
-        return $this->createIssue($request, MythicIssueReportCollector::PROJECT);
+        return $this->createIssue($request, AegisOneIssueReportCollector::PROJECT);
     }
 
     #[OA\Post(
@@ -690,13 +690,13 @@ class CloudDataController
         $autoCollect = filter_var($payload['auto_collect'] ?? true, FILTER_VALIDATE_BOOLEAN);
         if ($autoCollect) {
             try {
-                $collector = new MythicIssueReportCollector();
+                $collector = new AegisOneIssueReportCollector();
                 $collected = $collector->collect($payload, false, false);
                 $merged = $collector->mergeIntoPayload(['body' => $body, 'diagnostics' => []], $collected);
                 $body = trim((string) ($merged['body'] ?? $body));
             } catch (\Throwable $e) {
                 App::getInstance(true)->getLogger()->warning(
-                    'Mythic suggestion env collect failed: ' . $e->getMessage()
+                    'AegisOne suggestion env collect failed: ' . $e->getMessage()
                 );
             }
         }
@@ -705,7 +705,7 @@ class CloudDataController
             return ApiResponse::error('Body is required', 'BODY_REQUIRED', 400);
         }
 
-        $project = MythicIssueReportCollector::PROJECT;
+        $project = AegisOneIssueReportCollector::PROJECT;
         $suggestionPayload = [
             'title' => $title,
             'body' => $body,
@@ -719,7 +719,7 @@ class CloudDataController
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/issues/{project}/{number}', summary: 'Get Mythic issue', tags: ['Admin - AegisOneCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/issues/{project}/{number}', summary: 'Get AegisOne issue', tags: ['Admin - AegisOneCloud'])]
     public function getIssue(Request $request, string $project, string $number): Response
     {
         if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_ISSUES_ENABLED)) {
@@ -732,7 +732,7 @@ class CloudDataController
         );
     }
 
-    #[OA\Post(path: '/api/admin/cloud/data/issues/{project}/{number}/comments', summary: 'Comment on Mythic issue', tags: ['Admin - AegisOneCloud'])]
+    #[OA\Post(path: '/api/admin/cloud/data/issues/{project}/{number}/comments', summary: 'Comment on AegisOne issue', tags: ['Admin - AegisOneCloud'])]
     public function commentOnIssue(Request $request, string $project, string $number): Response
     {
         if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_ISSUES_ENABLED)) {
@@ -761,7 +761,7 @@ class CloudDataController
             $client = new AegisOneCloudClient();
             if ($requireAuth && !$client->isConfigured()) {
                 return ApiResponse::error(
-                    'Mythic Cloud credentials are not configured. Link your panel in Cloud Management.',
+                    'AegisOne Cloud credentials are not configured. Link your panel in Cloud Management.',
                     'CLOUD_CREDENTIALS_NOT_CONFIGURED',
                     503
                 );
@@ -779,7 +779,7 @@ class CloudDataController
 
     private function clientWithMember(AegisOneCloudClient $client, ?Request $request = null): AegisOneCloudClient
     {
-        $mapped = MythicMemberResolver::resolveFromRequest($request);
+        $mapped = AegisOneMemberResolver::resolveFromRequest($request);
 
         return $mapped !== null ? $client->withMemberUserUuid($mapped) : $client;
     }
@@ -813,12 +813,12 @@ class CloudDataController
 
         $appUrl = (string) (App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_URL, '') ?? '');
 
-        return MythicIssueReportCollector::normalizeDiagnosticsForMythic(array_merge([
+        return AegisOneIssueReportCollector::normalizeDiagnosticsForAegisOne(array_merge([
             'version' => defined('APP_VERSION') ? (string) APP_VERSION : '',
             'php_version' => PHP_VERSION,
             'database' => 'mysql',
             'os' => PHP_OS_FAMILY,
-            'install_type' => MythicIssueReportCollector::detectInstallType(),
+            'install_type' => AegisOneIssueReportCollector::detectInstallType(),
             'install_location' => $appUrl !== '' ? $appUrl : dirname(__DIR__, 3),
             'user_count' => $userCount,
             'server_count' => $serverCount,
@@ -844,12 +844,12 @@ class CloudDataController
 
         $message = match ($code) {
             'PANEL_DOWNLOADS_DISABLED' => 'Panel downloads are disabled for this product.',
-            'ACCESS_DENIED' => 'Access denied for this Mythic marketplace action.',
-            'INVALID_USER_UUID' => 'Missing or invalid Mythic user id for this panel user. Re-link Cloud Connections.',
-            'USER_NOT_TEAM_MEMBER' => 'This panel user is not a member of the linked Mythic team.',
-            'MEMBER_UUID_REQUIRED' => 'Your panel user is not mapped to a Mythic team member. Re-link Cloud Connections with a matching email.',
-            'CREDENTIALS_NOT_CONFIGURED' => 'Mythic Cloud credentials are not configured. Link your panel in Cloud Management.',
-            'REVIEW_NOT_FOUND' => 'No review found for this Mythic team member.',
+            'ACCESS_DENIED' => 'Access denied for this AegisOne marketplace action.',
+            'INVALID_USER_UUID' => 'Missing or invalid AegisOne user id for this panel user. Re-link Cloud Connections.',
+            'USER_NOT_TEAM_MEMBER' => 'This panel user is not a member of the linked AegisOne team.',
+            'MEMBER_UUID_REQUIRED' => 'Your panel user is not mapped to a AegisOne team member. Re-link Cloud Connections with a matching email.',
+            'CREDENTIALS_NOT_CONFIGURED' => 'AegisOne Cloud credentials are not configured. Link your panel in Cloud Management.',
+            'REVIEW_NOT_FOUND' => 'No review found for this AegisOne team member.',
             default => $message,
         };
 

@@ -1,1 +1,1 @@
-ALTER TABLE `aegisone_spells` ADD COLUMN `banner` VARCHAR(255) NOT NULL DEFAULT 'https://cdn.mythical.systems/mc.jpg';
+ALTER TABLE `aegisone_spells` ADD COLUMN `banner` VARCHAR(255) NOT NULL DEFAULT 'https://cdn.example.com/mc.jpg';

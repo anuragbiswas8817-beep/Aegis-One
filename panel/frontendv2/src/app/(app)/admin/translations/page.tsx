@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -343,7 +343,7 @@ export default function TranslationsPage() {
                                 <DropdownMenuItem
                                     onClick={() =>
                                         window.open(
-                                            'https://translate.mythicalsystems.org/aegisone',
+                                            'https://translate.aegisone.org/aegisone',
                                             '_blank',
                                             'noopener,noreferrer',
                                         )
@@ -354,7 +354,7 @@ export default function TranslationsPage() {
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => router.push('/admin/aegisonecloud/translations')}>
                                     <Globe className='mr-2 h-4 w-4' />
-                                    {t('ui.admin.translations.mythicTranslateInstall')}
+                                    {t('ui.admin.translations.aegisoneTranslateInstall')}
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>

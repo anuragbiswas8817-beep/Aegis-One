@@ -1,4 +1,4 @@
--- Reset Mythic/AegisOneCloud link state after panel identity drift bugs.
+-- Reset AegisOne/AegisOneCloud link state after panel identity drift bugs.
 -- This intentionally wipes only connection-specific state so panels re-link cleanly
 -- after upgrading, while preserving feature flags and custom endpoint URLs.
 
@@ -12,7 +12,7 @@ WHERE `name` IN (
 	'aegisonecloud_cloud_last_rotated',
 	'aegisonecloud_member_user_uuid',
 	'aegisonecloud_team_uuid',
-	'aegisonecloud_authorizer_mythic_user_id',
+	'aegisonecloud_authorizer_aegisone_user_id',
 	'aegisonecloud_authorizer_aegisone_uuid',
 	'aegisonecloud_member_map',
 	'aegisonecloud_linked_at',

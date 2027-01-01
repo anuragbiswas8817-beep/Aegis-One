@@ -30,7 +30,7 @@ Unblock-File .\Install-AegisOneCLI.ps1
 
 The installer puts both commands in your user PATH. No administrator access is required.
 
-### Debian or Ubuntu with the MythicalSystems APT repository
+### Debian or Ubuntu with the AegisOne APT repository
 
 ```bash
 sudo apt install aegisonecli aegisonecli-dev
@@ -103,7 +103,7 @@ installs AegisOneCLI and starts `aegisonecli install`.
 
 ### Daemons, terms and mouse
 
-- `aegisonecli install quilld | proxy | nest | tail` install AegisOneQuilld, AegisOneProxy (WireGuard network between Wings nodes), AegisOneNest (an isolated database container per server) and AegisOneTail from the MythicalSystems apt repository. `--only` skips the setup step. Unattended: `AEGISONE_PROXY_CONFIG=/path/config.yml`, `AEGISONE_NEST_PUBLIC_HOST=db.example.com`, `AEGISONE_<NAME>_CHANNEL=stable|nightly`.
+- `aegisonecli install quilld | proxy | nest | tail` install AegisOneQuilld, AegisOneProxy (WireGuard network between Wings nodes), AegisOneNest (an isolated database container per server) and AegisOneTail from the AegisOne apt repository. `--only` skips the setup step. Unattended: `AEGISONE_PROXY_CONFIG=/path/config.yml`, `AEGISONE_NEST_PUBLIC_HOST=db.example.com`, `AEGISONE_<NAME>_CHANNEL=stable|nightly`.
 - Before the first install the installer asks you to accept the [Terms of Service](https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE), [Privacy Policy](https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE), [EULA](https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE) and the [AegisOne license (AGPL-3.0)](https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE), once per server. Pick **Read them here** to read all four inside the terminal: they are fetched live as plain text from the GitHub repository, with ↑↓/PgUp/PgDn/Home/End or the mouse wheel to scroll, ←→ or `1`–`4` to switch documents and `q` to go back. The decision is remembered in `~/.config/aegisonecli/terms-accepted` as well as `.aegisone.conf` (uninstall keeps both), so you are not asked again. Settings → `t` opens the same reader any time. Without a terminal set `AEGISONE_ACCEPT_TERMS=yes` (answers file: `accept_terms: yes`).
 - The control center and the prompts take mouse clicks: sections, list rows, actions and buttons; the wheel scrolls and rows light up on hover. Hold Shift to select text, or set `AEGISONECLI_NO_MOUSE=1`.
 

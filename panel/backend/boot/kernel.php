@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -22,11 +22,11 @@ use App\Plugins\Events\PluginEvent;
  * This file is part of App.
  * Please view the LICENSE file that was distributed with this source code.
  *
- * # MythicalSystems License v2.0
+ * # AegisOne License v2.0
  *
- * ## Copyright (c) 2021-2025 MythicalSystems and Cassian Gherman
+ * ## Copyright (c) 2021-2025 AegisOne and Cassian Gherman
  *
- * Breaking any of the following rules will result in a permanent ban from the MythicalSystems community and all of its services.
+ * Breaking any of the following rules will result in a permanent ban from the AegisOne community and all of its services.
  */
 
 try {

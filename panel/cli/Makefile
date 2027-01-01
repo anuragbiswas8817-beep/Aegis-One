@@ -13,7 +13,7 @@ APP_NAME           ?= AegisOneCli
 VERSION            ?= 1.0.0
 DATE_FMT           = $(shell date +%Y-%m-%d)
 BUILD_TIME         = $(shell date +%H:%M:%S)
-PUBLISHER          ?= MythicalSystems
+PUBLISHER          ?= AegisOne
 
 # === CODE SIGNING (NOT AUTOMATED IN THIS SCRIPT) ===
 SIGN_CERT          ?=

@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -71,7 +71,7 @@ export function PanelBrandingFooter({ appName, className, align = 'center' }: Pa
                         rel='noopener noreferrer'
                         className='hover:text-foreground underline-offset-4 transition-colors hover:underline'
                     >
-                        {t('branding.copyright', { company: 'MythicalSystems' })}
+                        {t('branding.copyright', { company: 'AegisOne' })}
                     </a>
                 </p>
             ) : null}

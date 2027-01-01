@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -29,7 +29,7 @@ class ComposerDependenciesTest extends TestCase
 
     public function testUnknownPackageIsNotInstalled(): void
     {
-        $this->assertFalse(ComposerDependencies::isInstalled('mythicalsystems/does-not-exist-' . uniqid()));
+        $this->assertFalse(ComposerDependencies::isInstalled('aegisone/does-not-exist-' . uniqid()));
     }
 
     public function testImplementsDependenciesContract(): void

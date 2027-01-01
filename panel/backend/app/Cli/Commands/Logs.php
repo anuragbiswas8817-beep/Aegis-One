@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -47,7 +47,7 @@ class Logs extends App implements CommandBuilder
     {
         return [
             'show' => 'Print the end of a log: logs show [app|web|mail|runner] [--lines=100] [--search=text]',
-            'upload' => 'Upload the app and web logs to MythicalSystems Paste, anyone with the link can read them (default)',
+            'upload' => 'Upload the app and web logs to AegisOne Paste, anyone with the link can read them (default)',
         ];
     }
 

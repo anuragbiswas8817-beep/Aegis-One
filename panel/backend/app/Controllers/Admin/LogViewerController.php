@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -328,7 +328,7 @@ class LogViewerController
 
     #[OA\Post(
         path: '/api/admin/log-viewer/upload',
-        summary: 'Upload logs to MythicalSystems Paste',
+        summary: 'Upload logs to AegisOne Paste',
         description: 'Upload recent web and app logs to the configured paste service (AEGISONE_PASTE_URL) and get shareable URLs. Requires ADMIN_ROOT permissions.',
         tags: ['Admin - Log Viewer'],
         responses: [

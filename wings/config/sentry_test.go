@@ -13,7 +13,7 @@ func TestSentryDefaults(t *testing.T) {
 	if !c.Sentry.Enabled {
 		t.Fatal("expected sentry.enabled default true")
 	}
-	wantDSN := "https://293bbc3bca1d4f7b92d27e04fdda3fa8@error.mythical.systems/4"
+	wantDSN := "https://293bbc3bca1d4f7b92d27e04fdda3fa8@error.example.com/4"
 	if c.Sentry.Dsn != wantDSN {
 		t.Fatalf("dsn = %q, want %q", c.Sentry.Dsn, wantDSN)
 	}

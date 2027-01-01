@@ -2,7 +2,7 @@
 
 ### Changed (rebrand to AegisOneWings)
 
-- Wings was renamed from FeatherWings to **AegisOneWings**: Go module `github.com/anuragbiswas8817-beep/Aegis-One/wings`, systemd unit and APT package `aegisonewings` (`aegisonewings-dev` for nightly), config under `/etc/aegisone/`, desktop/icon id `org.mythicalsystems.AegisOneWings`, and the internal proxy package `aegisoneproxy`. The new emblem logo in `packaging/icons/` replaces the feather artwork. This is a breaking rename for existing nodes (unit name, package name, config paths and panel↔node headers changed); see the rebrand mapping in the repository root `README.md`.
+- Wings now ships as **AegisOneWings**: Go module `github.com/anuragbiswas8817-beep/Aegis-One/wings`, systemd unit and APT package `aegisonewings` (`aegisonewings-dev` for nightly), config under `/etc/aegisone/`, desktop/icon id `org.aegisone.AegisOneWings`, and the internal proxy package `aegisoneproxy`. The new emblem logo in `packaging/icons/` replaces the previous artwork. This is a breaking rename for existing nodes (unit name, package name, config paths and panel↔node headers changed); see the rebrand mapping in the repository root `README.md`.
 
 ### Added
 
@@ -268,7 +268,7 @@
 
 ### Improved
 
-- Diagnostics uploads now use the MythicalSystems pastes API (`https://pastes.mythicalsystems.org/log`) with JSON payloads
+- Diagnostics uploads now use the AegisOne pastes API (`https://pastes.aegisone.org/log`) with JSON payloads
 - Upstream with pelican/upstream! (JWT scope security for download, upload, transfer, websocket, and backup tokens)
 - Upstream with pelican/upstream! (64 MB max config file parse size to prevent OOM from oversized configs)
 - Upstream with pelican/upstream! (conditional block I/O weight only when cgroup supports io.weight)

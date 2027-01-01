@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -48,7 +48,7 @@ class PublicConfig extends ConfigFactory
         return [
             // App settings
             ConfigInterface::APP_NAME => 'AegisOne',
-            ConfigInterface::APP_URL => 'https://aegisone.mythical.systems',
+            ConfigInterface::APP_URL => 'https://aegisone.example.com',
             ConfigInterface::APP_DEVELOPER_MODE => 'false',
             ConfigInterface::APP_TIMEZONE => 'UTC',
             ConfigInterface::APP_LOGO_WHITE => 'https://github.com/aegisone-com.png',

@@ -44,7 +44,7 @@ body:
     description: |
       Run the following command to collect logs on your system.
       Panel: `docker exec aegisone_backend php cli logs`
-    placeholder: "https://api.mythical.systems/logs/123456&plain"
+    placeholder: "https://api.example.com/logs/123456&plain"
     render: bash
   validations:
     required: false

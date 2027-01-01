@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -48,7 +48,7 @@ import {
     Loader2,
     Trash2,
 } from 'lucide-react';
-import { StarDisplay, StarRatingInput, mythicCloudErrorMessage } from '@/app/(app)/admin/aegisonecloud/products/_shared';
+import { StarDisplay, StarRatingInput, aegisoneCloudErrorMessage } from '@/app/(app)/admin/aegisonecloud/products/_shared';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
@@ -232,7 +232,7 @@ export default function SpellsPage() {
         try {
             const id = eggIdFor(spell);
             const response = await axios.get(`/api/admin/cloud/data/eggs/${encodeURIComponent(id)}/reviews`);
-            // Panel wraps Mythic eggs host payload: { data: Review[], meta: { averageRating, reviewCount } }
+            // Panel wraps AegisOne eggs host payload: { data: Review[], meta: { averageRating, reviewCount } }
             const payload = response.data?.data;
             const list = Array.isArray(payload?.data)
                 ? payload.data
@@ -250,7 +250,7 @@ export default function SpellsPage() {
                 reviewCount: Number.isFinite(reviewCount) ? reviewCount : undefined,
             });
         } catch (err) {
-            toast.error(mythicCloudErrorMessage(err, t('admin.marketplace.spells.toasts.review_load_failed'), t));
+            toast.error(aegisoneCloudErrorMessage(err, t('admin.marketplace.spells.toasts.review_load_failed'), t));
         } finally {
             setReviewsLoading(false);
         }
@@ -267,7 +267,7 @@ export default function SpellsPage() {
             toast.success(t('admin.marketplace.spells.toasts.review_saved'));
             await openReviews(reviewSpell);
         } catch (err) {
-            toast.error(mythicCloudErrorMessage(err, t('admin.marketplace.spells.toasts.review_save_failed'), t));
+            toast.error(aegisoneCloudErrorMessage(err, t('admin.marketplace.spells.toasts.review_save_failed'), t));
         } finally {
             setSavingReview(false);
         }
@@ -281,7 +281,7 @@ export default function SpellsPage() {
             toast.success(t('admin.marketplace.spells.toasts.review_deleted'));
             await openReviews(reviewSpell);
         } catch (err) {
-            toast.error(mythicCloudErrorMessage(err, t('admin.marketplace.spells.toasts.review_delete_failed'), t));
+            toast.error(aegisoneCloudErrorMessage(err, t('admin.marketplace.spells.toasts.review_delete_failed'), t));
         } finally {
             setSavingReview(false);
         }
@@ -305,7 +305,7 @@ export default function SpellsPage() {
             URL.revokeObjectURL(url);
             toast.success(t('admin.marketplace.spells.toasts.egg_downloaded'));
         } catch (err) {
-            toast.error(mythicCloudErrorMessage(err, t('admin.marketplace.spells.toasts.egg_download_failed'), t));
+            toast.error(aegisoneCloudErrorMessage(err, t('admin.marketplace.spells.toasts.egg_download_failed'), t));
         } finally {
             setDownloadingEggId(null);
         }
@@ -475,7 +475,7 @@ export default function SpellsPage() {
                         aria-label={t('admin.marketplace.spells.aria.channel')}
                     >
                         <option value=''>{t('ui.admin.aegisonecloud.spells.allChannels')}</option>
-                        <option value='mythicalsystems'>Mythic</option>
+                        <option value='aegisone'>AegisOne</option>
                         <option value='pterodactyl'>Pterodactyl</option>
                     </select>
                     <select
@@ -971,7 +971,7 @@ export default function SpellsPage() {
                                         </span>
                                     </p>
                                     <p className='text-muted-foreground text-xs'>
-                                        {t('ui.admin.aegisonecloud.spells.communityRatingOnMythic')}
+                                        {t('ui.admin.aegisonecloud.spells.communityRatingOnAegisOne')}
                                     </p>
                                 </div>
                             </div>

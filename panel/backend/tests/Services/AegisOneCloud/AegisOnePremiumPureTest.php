@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -50,11 +50,11 @@ class AegisOnePremiumPureTest extends TestCase
         $this->assertArrayNotHasKey('not_a_feature', $features);
     }
 
-    public function testFreeClaimConstantsAndMythicBase(): void
+    public function testFreeClaimConstantsAndAegisOneBase(): void
     {
         $this->assertSame(['star', 'share'], AegisOnePremium::FREE_CLAIM_METHODS);
         $this->assertSame(30 * 24 * 60 * 60, AegisOnePremium::FREE_CLAIM_SECONDS);
         $this->assertSame(7 * 24 * 60 * 60, AegisOnePremium::CACHE_GRACE_SECONDS);
-        $this->assertSame('https://my.mythicalsystems.org', AegisOnePremium::MYTHIC_APP_BASE);
+        $this->assertSame('https://my.aegisone.org', AegisOnePremium::AEGISONE_APP_BASE);
     }
 }

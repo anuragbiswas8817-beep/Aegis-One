@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -89,7 +89,7 @@ export default function AdminDashboardPage() {
     }, [fetchWidgets]);
 
     useEffect(() => {
-        const defaultUrl = 'https://aegisone.mythical.systems';
+        const defaultUrl = 'https://aegisone.example.com';
         const isDefault = settings?.app_url === defaultUrl;
         const isDismissed = localStorage.getItem('app-url-warning-dismissed');
 

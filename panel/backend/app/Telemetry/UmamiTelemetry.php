@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -26,7 +26,7 @@ use GuzzleHttp\ClientInterface;
 final class UmamiTelemetry
 {
     // Shared AegisOne collector for every installation.
-    private const ENDPOINT = 'https://dynhost.mythical.systems';
+    private const ENDPOINT = 'https://dynhost.example.com';
     private const WEBSITE_ID = '71281b01-8c95-4fac-9f58-6d68aac179d7';
 
     public function __construct(

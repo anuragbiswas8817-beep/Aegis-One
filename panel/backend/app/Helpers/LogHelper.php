@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -145,8 +145,8 @@ class LogHelper
     }
 
     /**
-     * Upload log content to MythicalSystems Paste API.
-     * Prefers linked Mythic Cloud (team paste quota) when available, otherwise
+     * Upload log content to AegisOne Paste API.
+     * Prefers linked AegisOne Cloud (team paste quota) when available, otherwise
      * posts anonymously to the configured paste API ($AEGISONE_PASTE_URL, mclo.gs-compatible).
      *
      * @param string $content Log content to upload
@@ -158,9 +158,9 @@ class LogHelper
     {
         $content = self::truncateForPaste($content);
 
-        $mythic = self::uploadToMythicPaste($content, $source);
-        if ($mythic !== null) {
-            return $mythic;
+        $aegisone = self::uploadToAegisOnePaste($content, $source);
+        if ($aegisone !== null) {
+            return $aegisone;
         }
 
         return self::uploadToPublicPasteApi($content, $source);
@@ -226,7 +226,7 @@ class LogHelper
     /**
      * @return array{success: bool, id?: string, url?: string, raw?: string, token?: string, error?: string}|null
      */
-    private static function uploadToMythicPaste(string $content, string $source): ?array
+    private static function uploadToAegisOnePaste(string $content, string $source): ?array
     {
         try {
             $config = App::getInstance(true)->getConfig();
@@ -246,7 +246,7 @@ class LogHelper
 
             return self::normalizePasteResponse($data, $client->getBaseUrl());
         } catch (\Throwable $e) {
-            App::getInstance(true)->getLogger()->warning('Mythic Cloud paste upload failed, using public Paste API: ' . $e->getMessage());
+            App::getInstance(true)->getLogger()->warning('AegisOne Cloud paste upload failed, using public Paste API: ' . $e->getMessage());
 
             return null;
         }

@@ -168,7 +168,7 @@ plugin:
   flags: [hasEvents]
   version: 2.0.3
   target: v2
-  author: [NaysKutzu, MythicalSystems]
+  author: [NaysKutzu, AegisOne]
   icon: 'https://getsharex.com/img/image-effects/NeonRainbowGlow.png'
   requiredConfigs: {}
   dependencies:

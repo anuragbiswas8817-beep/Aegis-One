@@ -4,7 +4,7 @@ CREATE TABLE
 		`name` VARCHAR(255) NOT NULL,
 		`description` TEXT,
 		`logo` VARCHAR(255) DEFAULT "https://github.com/aegisone-com.png",
-		`author` VARCHAR(255) DEFAULT "support@mythical.systems",
+		`author` VARCHAR(255) DEFAULT "support@example.com",
 		`created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 		`updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 		PRIMARY KEY (`id`)

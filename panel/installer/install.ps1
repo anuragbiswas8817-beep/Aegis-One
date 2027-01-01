@@ -253,7 +253,7 @@ function Show-Banner {
 ║                                                        ║
 ╚════════════════════════════════════════════════════════╝
 
-  Website:  www.mythical.systems
+  Website:  www.example.com
   Github:   github.com/anuragbiswas8817-beep/Aegis-One
   Discord:  github.com/anuragbiswas8817-beep/Aegis-One/issues
   Docs:     github.com/anuragbiswas8817-beep/Aegis-One

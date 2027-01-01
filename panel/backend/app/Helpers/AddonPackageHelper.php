@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -20,7 +20,7 @@ namespace App\Helpers;
 /**
  * Extract password-protected .aegisone addon packages.
  *
- * Marketplace packages from Mythic are re-encrypted with AES-256 (PKZIP 5.1).
+ * Marketplace packages from AegisOne are re-encrypted with AES-256 (PKZIP 5.1).
  * Info-ZIP `unzip` only supports traditional ZipCrypto (PKZIP ≤ 4.6), so extraction
  * must use PHP ZipArchive (libzip), which handles both AES and ZipCrypto.
  */

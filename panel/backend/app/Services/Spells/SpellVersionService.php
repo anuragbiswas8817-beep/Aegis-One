@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -27,7 +27,7 @@ use App\Config\ConfigInterface;
 use App\Helpers\SafeUrlFetcher;
 use App\Services\Placement\PlacementLock;
 use App\Controllers\Admin\SpellsController;
-use App\Services\AegisOneCloud\MythicEggsClient;
+use App\Services\AegisOneCloud\AegisOneEggsClient;
 
 /**
  * Version history, update checks, safe updates, pinning and rollback for spells.
@@ -547,7 +547,7 @@ class SpellVersionService
             $hash = $meta['hash'];
             $version = $meta['version'];
             try {
-                $content = (new MythicEggsClient())->downloadEgg($source['identifier']);
+                $content = (new AegisOneEggsClient())->downloadEgg($source['identifier']);
             } catch (\Throwable $e) {
                 throw new SpellVersionException('Could not download the egg from AegisOneCloud: ' . $e->getMessage(), 'SPELL_UPSTREAM_FETCH_FAILED', 502, $e);
             }
@@ -857,7 +857,7 @@ class SpellVersionService
             throw new SpellVersionException('AegisOneCloud eggs are turned off in the settings.', 'AEGISONECLOUD_EGGS_DISABLED', 400);
         }
         try {
-            $egg = (new MythicEggsClient())->getEgg($identifier)['data'];
+            $egg = (new AegisOneEggsClient())->getEgg($identifier)['data'];
         } catch (\Throwable $e) {
             throw new SpellVersionException('Could not reach AegisOneCloud for egg ' . $identifier . ': ' . $e->getMessage(), 'SPELL_UPSTREAM_FETCH_FAILED', 502, $e);
         }

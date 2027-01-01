@@ -1401,7 +1401,7 @@ function ensure_redirect_links(): void
         ['Support', 'support', '/tickets'],
         ['API', 'api', 'https://aegisone.com/docs/api'],
         ['Changelog', 'changelog', 'https://aegisone.com/changelog'],
-        ['Careers', 'jobs', 'https://mythical.systems'],
+        ['Careers', 'jobs', 'https://github.com/anuragbiswas8817-beep/Aegis-One'],
     ];
     $now = date('Y-m-d H:i:s');
     foreach ($links as [$name, $slug, $url]) {
@@ -1546,11 +1546,11 @@ function ensure_mail_templates(): void
 function ensure_demo_images(): void
 {
     $images = [
-        ['Demo Logo', 'https://cdn.mythical.systems/aegisone/logo.png'],
-        ['Demo Banner', 'https://cdn.mythical.systems/aegisone/logo.png'],
-        ['Spell Placeholder', 'https://cdn.mythical.systems/aegisone/logo.png'],
-        ['Node Icon', 'https://cdn.mythical.systems/aegisone/logo.png'],
-        ['Webspace Hero', 'https://cdn.mythical.systems/aegisone/logo.png'],
+        ['Demo Logo', 'https://cdn.example.com/aegisone/logo.png'],
+        ['Demo Banner', 'https://cdn.example.com/aegisone/logo.png'],
+        ['Spell Placeholder', 'https://cdn.example.com/aegisone/logo.png'],
+        ['Node Icon', 'https://cdn.example.com/aegisone/logo.png'],
+        ['Webspace Hero', 'https://cdn.example.com/aegisone/logo.png'],
     ];
     foreach ($images as [$name, $url]) {
         if (Image::getByName($name) !== null) {

@@ -67,8 +67,8 @@ jobs:
       - name: Upload development packages to Nexus
         working-directory: panel/cli
         env:
-          NEXUS_HOST: https://apt.mythicalsystems.org
-          NEXUS_REPOSITORY: MythicalSystems
+          NEXUS_HOST: https://apt.aegisone.org
+          NEXUS_REPOSITORY: AegisOne
           NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
           NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
         run: |

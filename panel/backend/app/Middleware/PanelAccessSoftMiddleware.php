@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -24,9 +24,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Soft Mythic→panel auth for public endpoints Mythic probes (e.g. GET /api/system/settings).
+ * Soft AegisOne→panel auth for public endpoints AegisOne probes (e.g. GET /api/system/settings).
  *
- * - No Mythic credentials headers → allow (panel UI / public consumers).
+ * - No AegisOne credentials headers → allow (panel UI / public consumers).
  * - Credentials present → must match stored cloud_api_key / cloud_api_secret.
  */
 class PanelAccessSoftMiddleware implements MiddlewareInterface
@@ -42,7 +42,7 @@ class PanelAccessSoftMiddleware implements MiddlewareInterface
         // One half present without the other is always invalid.
         if ($incomingPublic === null || $incomingPrivate === null) {
             return ApiResponse::error(
-                'Incomplete Mythic→panel credentials.',
+                'Incomplete AegisOne→panel credentials.',
                 'CLOUD_REMOTE_CREDENTIALS_REQUIRED',
                 401
             );
@@ -54,7 +54,7 @@ class PanelAccessSoftMiddleware implements MiddlewareInterface
 
         if ($accessPublic === '' || $accessPrivate === '') {
             return ApiResponse::error(
-                'Mythic cloud_api_key/secret are not configured on this panel. Complete OAuth finish first.',
+                'AegisOne cloud_api_key/secret are not configured on this panel. Complete OAuth finish first.',
                 'CLOUD_REMOTE_CREDENTIALS_MISSING',
                 503
             );
@@ -62,13 +62,13 @@ class PanelAccessSoftMiddleware implements MiddlewareInterface
 
         if (!hash_equals($accessPublic, $incomingPublic) || !hash_equals($accessPrivate, $incomingPrivate)) {
             return ApiResponse::error(
-                'Invalid Mythic→panel credentials.',
+                'Invalid AegisOne→panel credentials.',
                 'CLOUD_REMOTE_CREDENTIALS_INVALID',
                 403
             );
         }
 
-        $request->attributes->set('aegisonecloud_mythic_authenticated', true);
+        $request->attributes->set('aegisonecloud_aegisone_authenticated', true);
 
         return $next($request);
     }

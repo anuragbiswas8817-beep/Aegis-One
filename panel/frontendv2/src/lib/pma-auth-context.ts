@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -50,7 +50,7 @@ type TranslateFn = (key: string, params?: Record<string, string>) => string;
 
 function sanitizePmaAppUrl(url: string): string {
     const trimmed = (url || '').trim();
-    if (!trimmed || trimmed.includes('aegisone.mythical.systems')) {
+    if (!trimmed || trimmed.includes('aegisone.example.com')) {
         return '/';
     }
     return trimmed;

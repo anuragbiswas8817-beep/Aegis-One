@@ -7,7 +7,7 @@ namespace AegisOneQuilld.Utils.Config.Sentry;
 public class SentryConfig
 {
     public const string DefaultDsn =
-        "https://468820fa14494a48a8c3e518972572b0@error.mythical.systems/5";
+        "https://468820fa14494a48a8c3e518972572b0@error.example.com/5";
 
     /// <summary>When true and <see cref="Dsn"/> is set, the SDK is initialized at daemon start.</summary>
     public bool Enabled { get; set; } = true;

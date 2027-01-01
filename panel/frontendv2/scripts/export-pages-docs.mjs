@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -478,7 +478,7 @@ function enrichDescription(page, headerDescription) {
         return 'Developer tools: view and stream panel application logs.';
     }
     if (page.route === '/admin/aegisonecloud/plugins') {
-        return 'Mythic / AegisOneCloud plugin catalog - browse and install store plugins.';
+        return 'AegisOne / AegisOneCloud plugin catalog - browse and install store plugins.';
     }
     if (page.route.startsWith('/admin/aegisonecloud/products/')) {
         return 'AegisOneCloud product detail page for a store listing (slug param).';

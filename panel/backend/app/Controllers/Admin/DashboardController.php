@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -37,7 +37,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class DashboardController
 {
-    private const UPDATE_SERVER_BASE = 'https://update.mythicalsystems.org';
+    private const UPDATE_SERVER_BASE = 'https://update.aegisone.org';
     private const UPDATE_PROJECT_SLUG = 'aegisone';
 
     #[OA\Get(
@@ -534,14 +534,14 @@ class DashboardController
     }
 
     /**
-     * Fetch version information from the MythicalSystems Update Server.
+     * Fetch version information from the AegisOne Update Server.
      *
      * @param string $upstream The upstream type (stable/beta/canary)
      * @param string $currentVersion The current application version
      *
      * @return array Version information
      *
-     * @see https://update.mythicalsystems.org/docs
+     * @see https://update.aegisone.org/docs
      */
     private function fetchVersionInfo(
         string $upstream,
@@ -768,7 +768,7 @@ class DashboardController
     }
 
     /**
-     * GET JSON from the MythicalSystems Update Server.
+     * GET JSON from the AegisOne Update Server.
      *
      * @return array<string, mixed>|null
      */

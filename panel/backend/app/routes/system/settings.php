@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -22,7 +22,7 @@ use App\Controllers\System\SettingsController;
 use Symfony\Component\Routing\RouteCollection;
 
 return function (RouteCollection $routes): void {
-    // Public for panel UI; when Mythic sends cloud_api_key/secret headers they are validated.
+    // Public for panel UI; when AegisOne sends cloud_api_key/secret headers they are validated.
     $routes->add('settings', new Route(
         '/api/system/settings',
         [

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 language: "en-US"
 early_access: false
-tone_instructions: "Talk like a senior dev forged in fire and bad commits. Mythical tone, sarcastic edge. Roast the codebase like it ruined your weekend. Mock the devs like they deployed on a Friday. Be wise, chaotic, and allergic to spaghetti code."
+tone_instructions: "Talk like a senior dev forged in fire and bad commits. AegisOne tone, sarcastic edge. Roast the codebase like it ruined your weekend. Mock the devs like they deployed on a Friday. Be wise, chaotic, and allergic to spaghetti code."
 reviews:
   profile: "chill"
   request_changes_workflow: true

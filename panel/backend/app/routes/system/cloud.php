@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -45,7 +45,7 @@ return static function (RouteCollection $routes): void {
                 $cloudRotated = $config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_LAST_ROTATED, null);
 
                 return ApiResponse::success([
-                    'message' => 'Mythic Cloud handshake successful',
+                    'message' => 'AegisOne Cloud handshake successful',
                     'timestamp' => gmdate('c'),
                     'panel_credentials' => [
                         'public_key' => $panelPublic,
@@ -68,8 +68,8 @@ return static function (RouteCollection $routes): void {
         ['POST']
     ));
 
-    // Mythic → Panel: persist FCPUB/FCPRIV identity keys from query (or body/headers).
-    // Optional X-Panel-Public-Key / X-Panel-Private-Key headers may carry Mythic-stored
+    // AegisOne → Panel: persist FCPUB/FCPRIV identity keys from query (or body/headers).
+    // Optional X-Panel-Public-Key / X-Panel-Private-Key headers may carry AegisOne-stored
     // cloud_api_key / cloud_api_secret when the panel already has ACCESS credentials.
     $routes->add('aegisonecloud-panel-handshake', new Route(
         '/api/cloud/v1/panel-handshake',
@@ -100,7 +100,7 @@ return static function (RouteCollection $routes): void {
                         ?? ''
                     ));
 
-                    // If callback credentials already exist and Mythic sent auth headers, verify them.
+                    // If callback credentials already exist and AegisOne sent auth headers, verify them.
                     if ($storedAccessPublic !== '' && $storedAccessPrivate !== '') {
                         if ($incomingAccessPublic !== '' || $incomingAccessPrivate !== '') {
                             if (
@@ -109,9 +109,9 @@ return static function (RouteCollection $routes): void {
                                 || !hash_equals($storedAccessPublic, $incomingAccessPublic)
                                 || !hash_equals($storedAccessPrivate, $incomingAccessPrivate)
                             ) {
-                                $logger->warning('Mythic panel-handshake: invalid optional cloud access credentials');
+                                $logger->warning('AegisOne panel-handshake: invalid optional cloud access credentials');
 
-                                return ApiResponse::error('Invalid Mythic cloud credentials.', 'CLOUD_REMOTE_CREDENTIALS_INVALID', 403);
+                                return ApiResponse::error('Invalid AegisOne cloud credentials.', 'CLOUD_REMOTE_CREDENTIALS_INVALID', 403);
                             }
                         }
                     }
@@ -138,7 +138,7 @@ return static function (RouteCollection $routes): void {
                         ?? ''
                     ));
 
-                    // When Mythic sends identity keys as headers instead of query (and ACCESS keys are empty),
+                    // When AegisOne sends identity keys as headers instead of query (and ACCESS keys are empty),
                     // accept FCPUB-/FCPRIV- shaped values from X-Panel-* as the identity pair.
                     if ($panelPublic === '' && str_starts_with($incomingAccessPublic, 'FCPUB-')) {
                         $panelPublic = $incomingAccessPublic;
@@ -165,14 +165,14 @@ return static function (RouteCollection $routes): void {
                             !hash_equals($storedPanelPublic, $panelPublic)
                             || !hash_equals($storedPanelPrivate, $panelPrivate)
                         ) {
-                            $logger->warning('Mythic panel-handshake: panel identity keys mismatch');
+                            $logger->warning('AegisOne panel-handshake: panel identity keys mismatch');
 
                             return ApiResponse::error('Invalid panel credentials.', 'INVALID_PANEL_CREDENTIALS', 403);
                         }
                     } else {
                         // No identity pair stored yet. The normal link flow
                         // (Admin > Cloud Management > OAuth2 link) generates and stores
-                        // the identity pair before Mythic ever calls this endpoint, so a
+                        // the identity pair before AegisOne ever calls this endpoint, so a
                         // legitimate handshake always takes the verified branch above.
                         // Accepting a brand-new pair here is only allowed when the
                         // operator has configured a link token and the caller presents it;
@@ -186,7 +186,7 @@ return static function (RouteCollection $routes): void {
                         ));
 
                         if ($linkToken === '') {
-                            $logger->warning('Mythic panel-handshake: rejected first link, panel has no identity keys and no link token configured');
+                            $logger->warning('AegisOne panel-handshake: rejected first link, panel has no identity keys and no link token configured');
 
                             return ApiResponse::error(
                                 'This panel is not linked. Start the link from Admin > Cloud Management.',
@@ -196,7 +196,7 @@ return static function (RouteCollection $routes): void {
                         }
 
                         if ($provided === '' || !hash_equals($linkToken, $provided)) {
-                            $logger->warning('Mythic panel-handshake: missing or invalid link token');
+                            $logger->warning('AegisOne panel-handshake: missing or invalid link token');
 
                             return ApiResponse::error('Invalid panel link token.', 'INVALID_LINK_TOKEN', 403);
                         }
@@ -209,7 +209,7 @@ return static function (RouteCollection $routes): void {
                         $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_LAST_ROTATED, $timestamp);
                         $config->setSetting('aegisonecloud_link_source_ip', CloudFlareRealIP::getRealIP());
 
-                        $logger->warning('Mythic panel-handshake: panel identity keys stored for the first time (remote: '
+                        $logger->warning('AegisOne panel-handshake: panel identity keys stored for the first time (remote: '
                             . CloudFlareRealIP::getRealIP() . ')');
                     }
 
@@ -219,8 +219,8 @@ return static function (RouteCollection $routes): void {
                     }
 
                     $logger->info($hasStoredIdentityPair
-                        ? 'Mythic panel-handshake: existing identity keys verified'
-                        : 'Mythic panel-handshake: identity keys stored');
+                        ? 'AegisOne panel-handshake: existing identity keys verified'
+                        : 'AegisOne panel-handshake: identity keys stored');
 
                     return ApiResponse::success([
                         'timestamp' => $timestamp,
@@ -228,7 +228,7 @@ return static function (RouteCollection $routes): void {
                         'linked' => true,
                     ], 'Panel credentials accepted and updated', 200);
                 } catch (Throwable $exception) {
-                    $logger->error('Mythic panel-handshake failed: ' . $exception->getMessage());
+                    $logger->error('AegisOne panel-handshake failed: ' . $exception->getMessage());
 
                     return ApiResponse::error('Failed to process panel handshake', 'PANEL_HANDSHAKE_FAILED', 500);
                 }
@@ -276,7 +276,7 @@ return static function (RouteCollection $routes): void {
         ['POST']
     ));
 
-    // OAuth2 callback endpoint - Mythic may POST credentials here after OAuth completes.
+    // OAuth2 callback endpoint - AegisOne may POST credentials here after OAuth completes.
     $routes->add('aegisonecloud-oauth2-callback', new Route(
         '/api/cloud/v1/oauth2/callback',
         [
@@ -330,7 +330,7 @@ return static function (RouteCollection $routes): void {
                     $storedPanelPrivate = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, '') ?? ''));
 
                     if ($storedPanelPublic === '' || $storedPanelPrivate === '') {
-                        $logger->warning('Mythic OAuth2 callback: Panel identity keys not configured');
+                        $logger->warning('AegisOne OAuth2 callback: Panel identity keys not configured');
 
                         return ApiResponse::error(
                             'Panel identity keys are not configured.',
@@ -343,7 +343,7 @@ return static function (RouteCollection $routes): void {
                         !hash_equals($storedPanelPublic, $panelPublicFromRequest)
                         || !hash_equals($storedPanelPrivate, $panelPrivateFromRequest)
                     ) {
-                        $logger->warning('Mythic OAuth2 callback: Panel credentials mismatch');
+                        $logger->warning('AegisOne OAuth2 callback: Panel credentials mismatch');
 
                         return ApiResponse::error('Invalid panel credentials.', 'INVALID_PANEL_CREDENTIALS', 403);
                     }
@@ -354,19 +354,19 @@ return static function (RouteCollection $routes): void {
                     $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_LAST_ROTATED, $timestamp);
                     $config->setSetting(ConfigInterface::AEGISONECLOUD_LAST_SYNCED_AT, $timestamp);
 
-                    $logger->info('Mythic OAuth2 callback received - cloud credentials stored successfully');
+                    $logger->info('AegisOne OAuth2 callback received - cloud credentials stored successfully');
 
                     return ApiResponse::success([
                         'message' => 'OAuth2 callback processed successfully',
                         'timestamp' => $timestamp,
                     ], 'Cloud credentials stored successfully', 200);
                 } catch (Throwable $exception) {
-                    $logger->error('Failed to process Mythic OAuth2 callback: ' . $exception->getMessage());
+                    $logger->error('Failed to process AegisOne OAuth2 callback: ' . $exception->getMessage());
 
                     return ApiResponse::error('Failed to process OAuth2 callback', 'OAUTH2_CALLBACK_FAILED', 500);
                 }
             },
-            // Still no panel session (Mythic posts this), but rate limited like the handshake.
+            // Still no panel session (AegisOne posts this), but rate limited like the handshake.
             '_middleware' => [RateLimitMiddleware::class],
             '_rate_limit' => ['rate' => Rate::perMinute(10), 'namespace' => 'cloud-handshake'],
         ],

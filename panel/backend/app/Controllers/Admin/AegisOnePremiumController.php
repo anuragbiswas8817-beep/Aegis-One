@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -26,7 +26,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use App\Services\AegisOneCloud\AegisOneCloudClient;
 use App\Services\AegisOneCloud\AegisOnePremium;
-use App\Services\AegisOneCloud\MythicMemberResolver;
+use App\Services\AegisOneCloud\AegisOneMemberResolver;
 use App\Services\AegisOneCloud\AegisOneCloudException;
 
 class AegisOnePremiumController
@@ -168,8 +168,8 @@ class AegisOnePremiumController
         $linkedAt = $config->getSetting(ConfigInterface::AEGISONECLOUD_LINKED_AT, null);
         $hasIdentity = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, '') ?? '')) !== ''
             && trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, '') ?? '')) !== '';
-        $mythicUserId = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_MYTHIC_USER_ID, '') ?? ''));
-        $linked = $hasIdentity && ($linkedAt || ($teamUuid !== '' && $mythicUserId !== ''));
+        $aegisoneUserId = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_AEGISONE_USER_ID, '') ?? ''));
+        $linked = $hasIdentity && ($linkedAt || ($teamUuid !== '' && $aegisoneUserId !== ''));
 
         $premium = AegisOnePremium::statusPayload();
 
@@ -188,7 +188,7 @@ class AegisOnePremiumController
                     (string) ($config->getSetting(ConfigInterface::SIDEBAR_NAVIGATION_CONFIG, '') ?? '')
                 ),
             ],
-            'current_user_mapped' => MythicMemberResolver::resolveFromRequest($request) !== null,
+            'current_user_mapped' => AegisOneMemberResolver::resolveFromRequest($request) !== null,
         ];
     }
 
@@ -199,22 +199,22 @@ class AegisOnePremiumController
             // Not linked / no keys: keep grace cache if still valid (e.g. temporary config glitch).
             // Intentional disconnect already called clear().
             AegisOnePremium::retainOnUpstreamFailure(
-                new AegisOneCloudException('Mythic Panel API credentials are not configured', 'CREDENTIALS_NOT_CONFIGURED', 503)
+                new AegisOneCloudException('AegisOne Panel API credentials are not configured', 'CREDENTIALS_NOT_CONFIGURED', 503)
             );
 
             return;
         }
 
         try {
-            $mythicUserId = MythicMemberResolver::resolveFromRequest($request);
-            if ($mythicUserId === null || $mythicUserId === '') {
-                $mythicUserId = trim((string) (App::getInstance(true)->getConfig()->getSetting(
-                    ConfigInterface::AEGISONECLOUD_AUTHORIZER_MYTHIC_USER_ID,
+            $aegisoneUserId = AegisOneMemberResolver::resolveFromRequest($request);
+            if ($aegisoneUserId === null || $aegisoneUserId === '') {
+                $aegisoneUserId = trim((string) (App::getInstance(true)->getConfig()->getSetting(
+                    ConfigInterface::AEGISONECLOUD_AUTHORIZER_AEGISONE_USER_ID,
                     ''
                 ) ?? ''));
             }
-            if ($mythicUserId !== '') {
-                $client = $client->withMemberUserUuid($mythicUserId);
+            if ($aegisoneUserId !== '') {
+                $client = $client->withMemberUserUuid($aegisoneUserId);
             }
 
             $summary = $client->getSummary();

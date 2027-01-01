@@ -25,13 +25,13 @@ func TestBuildConfigureOAuthConsentURL(t *testing.T) {
 	}
 
 	junkURL, err := buildConfigureOAuthConsentURL(
-		"https://testingpanel.mythical.systems/admin/nodes/8/edit?tab=wings",
+		"https://testingpanel.example.com/admin/nodes/8/edit?tab=wings",
 		"http://212.87.213.118:37155/callback",
 	)
 	if err != nil {
 		t.Fatalf("buildConfigureOAuthConsentURL() with junk path error = %v", err)
 	}
-	if !strings.HasPrefix(junkURL, "https://testingpanel.mythical.systems/dashboard/account/oauth2/api/new?") {
+	if !strings.HasPrefix(junkURL, "https://testingpanel.example.com/dashboard/account/oauth2/api/new?") {
 		t.Fatalf("unexpected consent URL with pasted path: %q", junkURL)
 	}
 	if strings.Contains(junkURL, "admin/nodes") {

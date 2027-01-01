@@ -17,7 +17,7 @@ fi
 
 VERSION="${VERSION#v}"
 TAG="v${VERSION}"
-MAINTAINER="${DEB_MAINTAINER:-MythicalSystems <support@mythicalsystems.org>}"
+MAINTAINER="${DEB_MAINTAINER:-AegisOne <support@aegisone.org>}"
 METAINFO="${ROOT}/packaging/aegisonewings.metainfo.xml"
 CHANGELOG_YAML="${ROOT}/packaging/changelog.yaml"
 CHANGELOG_MD="${ROOT}/CHANGELOG.md"
@@ -101,17 +101,17 @@ mapfile -t note_lines < <(printf '%s\n' "${notes}")
   cat <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="service">
-  <id>org.mythicalsystems.AegisOneWings</id>
+  <id>org.aegisone.AegisOneWings</id>
   <name>AegisOneWings</name>
   <summary>Server control plane for AegisOne</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
-  <developer_name>MythicalSystems</developer_name>
+  <developer_name>AegisOne</developer_name>
   <launchable type="service-name">aegisonewings.service</launchable>
   <url type="homepage">https://github.com/anuragbiswas8817-beep/Aegis-One/wings</url>
   <url type="bugtracker">https://github.com/anuragbiswas8817-beep/Aegis-One/wings/issues</url>
   <url type="vcs-browser">https://github.com/anuragbiswas8817-beep/Aegis-One/wings</url>
-  <icon type="local">org.mythicalsystems.AegisOneWings</icon>
+  <icon type="local">org.aegisone.AegisOneWings</icon>
   <categories>
     <category>System</category>
   </categories>

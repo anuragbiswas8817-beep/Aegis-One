@@ -99,7 +99,7 @@ plugin:
     version: 1.0.0
     target: v3
     author: [You]
-    icon: 'https://cdn.mythical.systems/aegisone/logo.png'
+    icon: 'https://cdn.example.com/aegisone/logo.png'
     requiredConfigs: []
     dependencies: [php=8.5]
 ```

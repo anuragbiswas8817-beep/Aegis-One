@@ -320,7 +320,7 @@ func TestNormalizePanelURL(t *testing.T) {
 		"https://panel.example.com///":                                              "https://panel.example.com",
 		"https://panel.example.com/admin/nodes/8/edit?tab=wings":                    "https://panel.example.com",
 		"http://212.87.213.118:8721/api/remote/config":                            "http://212.87.213.118:8721",
-		"https://testingpanel.mythical.systems/dashboard/account/oauth2/api/new?x=1": "https://testingpanel.mythical.systems",
+		"https://testingpanel.example.com/dashboard/account/oauth2/api/new?x=1": "https://testingpanel.example.com",
 	}
 	for input, want := range tests {
 		if got := NormalizePanelURL(input); got != want {

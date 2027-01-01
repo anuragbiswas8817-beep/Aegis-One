@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -59,7 +59,7 @@ import {
     isAegisOnePlugin,
     isPluginInstalled,
     isProductFree,
-    mythicCloudErrorMessage,
+    aegisoneCloudErrorMessage,
     parseBlobError,
     pluginIdentifier,
     productSlug,
@@ -68,7 +68,7 @@ import {
     storeLatestVersion,
 } from './_shared';
 
-export default function MythicProductsPage() {
+export default function AegisOneProductsPage() {
     const router = useRouter();
     const { t } = useTranslation();
     const [loading, setLoading] = useState(true);
@@ -115,7 +115,7 @@ export default function MythicProductsPage() {
                     return;
                 }
             }
-            toast.error(mythicCloudErrorMessage(err, t('admin.marketplace.plugins.loading_error'), t));
+            toast.error(aegisoneCloudErrorMessage(err, t('admin.marketplace.plugins.loading_error'), t));
         } finally {
             setLoading(false);
         }

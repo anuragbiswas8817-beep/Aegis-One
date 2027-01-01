@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -160,7 +160,7 @@ class ForgotPasswordController
         }
         $resetToken = PasswordResetTokenHelper::issueToken();
 
-        // FP-18: the reset token lives in the same column that the login evaluates
+        // the reset token lives in the same column that the login evaluates
         // as "email verified" flag. It is stored with the "fpreset:" prefix so it is
         // never taken for an email verification token, and so a completed reset can
         // keep an unverified address unverified.
@@ -168,7 +168,7 @@ class ForgotPasswordController
 
         if (User::updateUser($userInfo['uuid'], ['mail_verify' => $storedMailVerify])) {
             // Queue reset email asynchronously (MailQueue) - do not wait for SMTP.
-            $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
+            $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com');
             if (!preg_match('#^https?://#i', $appUrl)) {
                 $appUrl = 'https://' . ltrim($appUrl, '/');
             }
@@ -178,7 +178,7 @@ class ForgotPasswordController
                 'email' => $userInfo['email'],
                 'subject' => 'Reset Password Request',
                 'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
-                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
+                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com'),
                 'first_name' => $userInfo['first_name'],
                 'last_name' => $userInfo['last_name'],
                 'username' => $userInfo['username'],

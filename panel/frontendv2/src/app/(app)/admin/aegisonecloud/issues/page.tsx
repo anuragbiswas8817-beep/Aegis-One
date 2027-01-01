@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -28,7 +28,7 @@ import { Textarea } from '@/components/aegisoneui/Textarea';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 
-export default function MythicIssuesPage() {
+export default function AegisOneIssuesPage() {
     const router = useRouter();
     const { t } = useTranslation();
     const [title, setTitle] = useState('');

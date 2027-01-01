@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -24,7 +24,7 @@ final class UmamiValidationHelpersTest extends TestCase
 {
     public function testValidEndpointAcceptsPlainHttpHttpsUrls(): void
     {
-        self::assertTrue(UmamiTelemetry::validEndpoint('https://dynhost.mythical.systems'));
+        self::assertTrue(UmamiTelemetry::validEndpoint('https://dynhost.example.com'));
         self::assertTrue(UmamiTelemetry::validEndpoint('http://collector.example'));
         self::assertTrue(UmamiTelemetry::validEndpoint('https://example.com/path'));
     }

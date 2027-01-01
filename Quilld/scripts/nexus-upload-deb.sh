@@ -18,8 +18,8 @@ if [[ -z "${NEXUS_USERNAME:-}" || -z "${NEXUS_PASSWORD:-}" ]]; then
   exit 1
 fi
 
-NEXUS_HOST="${NEXUS_HOST:-https://apt.mythicalsystems.org}"
-NEXUS_REPOSITORY="${NEXUS_REPOSITORY:-MythicalSystems}"
+NEXUS_HOST="${NEXUS_HOST:-https://apt.aegisone.org}"
+NEXUS_REPOSITORY="${NEXUS_REPOSITORY:-AegisOne}"
 NEXUS_BASE="${NEXUS_BASE:-${NEXUS_HOST}/repository/${NEXUS_REPOSITORY}}"
 NEXUS_MAX_RETRIES="${NEXUS_MAX_RETRIES:-5}"
 NEXUS_RETRY_DELAY="${NEXUS_RETRY_DELAY:-15}"

@@ -344,7 +344,7 @@ AegisOne is licensed under the **[GNU Affero General Public License v3.0](../LIC
 
 <div align="center">
 
-<sub>Made with ❤️ by <a href="https://mythical.systems"><strong>Mythical Systems</strong></a></sub>
+<sub>Made with ❤️ by <a href="https://github.com/anuragbiswas8817-beep/Aegis-One"><strong>AegisOne</strong></a></sub>
 
 <br /><br />
 

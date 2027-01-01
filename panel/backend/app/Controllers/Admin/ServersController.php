@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -1508,7 +1508,7 @@ class ServersController
 
         try {
             $allocation = Allocation::getAllocationById($data['allocation_id']);
-            $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
+            $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com');
             $createdServer = Server::getServerById((int) $serverId);
             $uuidShort = is_array($createdServer) ? (string) ($createdServer['uuidShort'] ?? '') : '';
             if ($user !== null) {
@@ -2637,7 +2637,7 @@ class ServersController
                     'email' => $user['email'],
                     'subject' => 'Server deleted on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
                     'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
-                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
+                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com'),
                     'first_name' => $user['first_name'],
                     'last_name' => $user['last_name'],
                     'username' => $user['username'],
@@ -2768,7 +2768,7 @@ class ServersController
                     'email' => $user['email'],
                     'subject' => 'Server deleted on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
                     'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
-                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
+                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com'),
                     'first_name' => $user['first_name'],
                     'last_name' => $user['last_name'],
                     'username' => $user['username'],
@@ -3165,7 +3165,7 @@ class ServersController
         ]);
 
         try {
-            $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
+            $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com');
             if ($user !== null) {
                 ServerBanned::send([
                     'email' => $user['email'],
@@ -3381,7 +3381,7 @@ class ServersController
         ]);
 
         try {
-            $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
+            $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com');
             $restoredAt = date('Y-m-d H:i');
             if ($user !== null) {
                 ServerUnbanned::send([
