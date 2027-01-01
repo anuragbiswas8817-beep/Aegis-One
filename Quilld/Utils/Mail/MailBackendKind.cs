@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// Supported mail stack backends. Default stays <see cref="DockerMailserver"/>

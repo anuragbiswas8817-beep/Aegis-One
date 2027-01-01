@@ -1,9 +1,9 @@
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.Remote;
-using FeatherQuilld.Utils.Sftp;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Remote;
+using AegisOneQuilld.Utils.Sftp;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>Resolves panel SFTP auth into a rooted filesystem path for WebSpace file access.</summary>
 public static class WebSpaceAccessRoot

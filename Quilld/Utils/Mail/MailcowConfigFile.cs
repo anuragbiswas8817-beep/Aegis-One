@@ -1,6 +1,6 @@
-using FeatherQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Config.System;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// mailcow.conf plumbing, kept side-effect free so the rules are unit testable:
@@ -213,7 +213,7 @@ public static class MailcowConfigFile
 
         var lines = new List<string>
         {
-            "# Written by FeatherQuilld (mailcow's generate_config.sh was not found in the checkout).",
+            "# Written by AegisOneQuilld (mailcow's generate_config.sh was not found in the checkout).",
             "# Delete this file and re-run the mailcow package install after a fresh checkout to get",
             "# mailcow's own defaults for any key that is missing here.",
         };

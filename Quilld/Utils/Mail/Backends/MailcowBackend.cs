@@ -1,7 +1,7 @@
-using FeatherQuilld.Plugins.Events;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AegisOneQuilld.Plugins.Events;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// mailcow: dockerized backend. Domains, mailboxes, aliases, DKIM and the

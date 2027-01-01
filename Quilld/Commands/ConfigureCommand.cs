@@ -1,10 +1,10 @@
 using System.Text;
-using FeatherQuilld.Utils;
-using FeatherQuilld.Utils.Config;
-using FeatherQuilld.Utils.Remote;
-using FeatherQuilld.Utils.Startup;
+using AegisOneQuilld.Utils;
+using AegisOneQuilld.Utils.Config;
+using AegisOneQuilld.Utils.Remote;
+using AegisOneQuilld.Utils.Startup;
 
-namespace FeatherQuilld.Commands;
+namespace AegisOneQuilld.Commands;
 
 /// <summary>
 /// Interactive and flag-driven node setup: join-data, manual credentials, systemd service.
@@ -22,21 +22,21 @@ public static class ConfigureCommand
         {
             var configPath = GetOptionValue(args, "--config")
                              ?? GetOptionValue(args, "-c")
-                             ?? Environment.GetEnvironmentVariable("FEATHERQUILLD_CONFIG")
+                             ?? Environment.GetEnvironmentVariable("AEGISONEQUILLD_CONFIG")
                              ?? Config.DefaultPath();
 
             var joinData = GetOptionValue(args, "--join-data")
-                           ?? Environment.GetEnvironmentVariable("FEATHERQUILLD_JOIN_DATA");
+                           ?? Environment.GetEnvironmentVariable("AEGISONEQUILLD_JOIN_DATA");
 
             var oauthOptions = new ConfigureOAuthOptions
             {
                 PanelUrl = GetOptionValue(args, "--panel-url")
-                           ?? Environment.GetEnvironmentVariable("FEATHERQUILLD_PANEL_URL"),
+                           ?? Environment.GetEnvironmentVariable("AEGISONEQUILLD_PANEL_URL"),
                 NodeIp = GetOptionValue(args, "--node-ip")
-                         ?? Environment.GetEnvironmentVariable("FEATHERQUILLD_NODE_IP"),
+                         ?? Environment.GetEnvironmentVariable("AEGISONEQUILLD_NODE_IP"),
                 // Legacy alias: --callback-host was the OAuth callback IP; now only sets node IP.
                 CallbackHost = GetOptionValue(args, "--callback-host")
-                               ?? Environment.GetEnvironmentVariable("FEATHERQUILLD_CALLBACK_HOST"),
+                               ?? Environment.GetEnvironmentVariable("AEGISONEQUILLD_CALLBACK_HOST"),
                 AllowInsecure = HasFlag(args, "--allow-insecure"),
                 KeepOAuthKey = HasFlag(args, "--keep-oauth-key"),
                 NodeName = GetOptionValue(args, "--node-name"),
@@ -139,7 +139,7 @@ public static class ConfigureCommand
                     joinConfig.Save();
                     return StepOk($"&aSaved&r &8→&r &f{joinConfig.FilePath}&r");
                 })
-                .Step("Connecting to FeatherPanel", _ =>
+                .Step("Connecting to AegisOne", _ =>
                     StepOk(
                         $"&7Config &f{joinConfig!.Remote.ConfigUrl}&r",
                         $"&7Health &f{joinConfig.Remote.HealthUrl}&r",

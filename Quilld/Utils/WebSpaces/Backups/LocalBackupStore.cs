@@ -1,7 +1,7 @@
 using System.Text.Json;
-using FeatherQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Config.System;
 
-namespace FeatherQuilld.Utils.WebSpaces.Backups;
+namespace AegisOneQuilld.Utils.WebSpaces.Backups;
 
 /// <summary>Stores backups as <c>{BackupDirectory}/{uuid}/{backupUuid}.tar.gz</c> plus optional meta JSON.</summary>
 public sealed class LocalBackupStore : IBackupObjectStore

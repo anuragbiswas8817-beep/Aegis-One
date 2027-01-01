@@ -1,8 +1,8 @@
 using System.Security.Cryptography.X509Certificates;
-using FeatherQuilld.Utils.Config.Api;
+using AegisOneQuilld.Utils.Config.Api;
 using IoPath = System.IO.Path;
 
-namespace FeatherQuilld.Utils.Startup;
+namespace AegisOneQuilld.Utils.Startup;
 
 /// <summary>Loads the daemon API TLS certificate from PEM or PKCS#12 (PFX) paths.</summary>
 public static class ApiSslCertificate

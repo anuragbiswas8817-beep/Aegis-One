@@ -1,8 +1,8 @@
 using System.Text;
-using FeatherQuilld.Utils.IO;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AegisOneQuilld.Utils.IO;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// Builds docker-mailserver Sieve vacation scripts and resolves install paths.

@@ -3,8 +3,8 @@ set -e
 
 case "${1:-}" in
   upgrade|install)
-    if systemctl is-active --quiet featherquilld.service 2>/dev/null; then
-      systemctl stop featherquilld.service || true
+    if systemctl is-active --quiet aegisonequilld.service 2>/dev/null; then
+      systemctl stop aegisonequilld.service || true
     fi
     ;;
 esac

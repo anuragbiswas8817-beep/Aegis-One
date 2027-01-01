@@ -3,9 +3,9 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
-using FeatherQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.WebSpaces;
 
-namespace FeatherQuilld.Utils.Proxy;
+namespace AegisOneQuilld.Utils.Proxy;
 
 /// <summary>
 /// Dashboard numbers for one WebSpace's firewall.

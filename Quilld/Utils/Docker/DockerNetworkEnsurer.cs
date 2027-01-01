@@ -1,10 +1,10 @@
 using Docker.DotNet;
 using Docker.DotNet.Models;
-using FeatherQuilld.Utils.Config.Docker;
-using FeatherQuilld.Utils.Logger;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Config.Docker;
+using AegisOneQuilld.Utils.Logger;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.Docker;
+namespace AegisOneQuilld.Utils.Docker;
 
 /// <summary>Ensures the configured Docker user-defined network exists before runtime containers start.</summary>
 public static class DockerNetworkEnsurer

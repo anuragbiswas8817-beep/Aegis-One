@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace FeatherQuilld.Utils.SystemInfo;
+namespace AegisOneQuilld.Utils.SystemInfo;
 
 /// <summary>Live host CPU / memory / disk / load samples (Linux-first, Wings-compatible).</summary>
 public sealed class HostMetricsSampler

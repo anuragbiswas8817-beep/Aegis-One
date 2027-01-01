@@ -1,37 +1,37 @@
 using System.Reflection;
 using System.Runtime.Loader;
-using FeatherQuilld.Plugins.Abstractions;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Plugins.Host;
-using FeatherQuilld.Plugins.Metadata;
-using FeatherQuilld.Plugins.Routing;
-using FeatherQuilld.Utils.Plugins.Events;
-using FeatherQuilld.Utils.Plugins.Host;
-using FeatherQuilld.Utils.Plugins.Routing;
-using FeatherQuilld.Utils.Config.System;
-using FeatherQuilld.Utils.Services;
-using FeatherQuilld.Utils.Startup;
-using FeatherQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Plugins.Abstractions;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Plugins.Host;
+using AegisOneQuilld.Plugins.Metadata;
+using AegisOneQuilld.Plugins.Routing;
+using AegisOneQuilld.Utils.Plugins.Events;
+using AegisOneQuilld.Utils.Plugins.Host;
+using AegisOneQuilld.Utils.Plugins.Routing;
+using AegisOneQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Services;
+using AegisOneQuilld.Utils.Startup;
+using AegisOneQuilld.Utils.WebSpaces;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.NamingConventions;
-using ConfigModel = FeatherQuilld.Utils.Config.Config;
-using HostLogger = FeatherQuilld.Utils.Logger.Logger;
-using LoggerTypes = FeatherQuilld.Utils.Logger.LoggerTypes;
-using PluginContext = FeatherQuilld.Plugins.Context.PluginContext;
-using PluginMetadata = FeatherQuilld.Plugins.Metadata.PluginMetadata;
+using ConfigModel = AegisOneQuilld.Utils.Config.Config;
+using HostLogger = AegisOneQuilld.Utils.Logger.Logger;
+using LoggerTypes = AegisOneQuilld.Utils.Logger.LoggerTypes;
+using PluginContext = AegisOneQuilld.Plugins.Context.PluginContext;
+using PluginMetadata = AegisOneQuilld.Plugins.Metadata.PluginMetadata;
 
-namespace FeatherQuilld.Utils.Plugins;
+namespace AegisOneQuilld.Utils.Plugins;
 
 /// <summary>Discovers, verifies, loads, and wires plugins from per-plugin folders.</summary>
 public sealed class PluginManager
 {
     private static readonly HashSet<string> SkippedAssemblies = new(StringComparer.OrdinalIgnoreCase)
     {
-        "FeatherQuilld.Plugins",
+        "AegisOneQuilld.Plugins",
     };
 
     private readonly ConfigModel _config;
@@ -560,7 +560,7 @@ public sealed class PluginManager
 
         protected override Assembly? Load(AssemblyName assemblyName)
         {
-            if (assemblyName.Name is "FeatherQuilld.Plugins" or "FeatherQuilld.PluginSdk")
+            if (assemblyName.Name is "AegisOneQuilld.Plugins" or "AegisOneQuilld.PluginSdk")
                 return typeof(IPlugin).Assembly;
 
             var path = _resolver.ResolveAssemblyToPath(assemblyName);

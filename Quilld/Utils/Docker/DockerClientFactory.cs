@@ -1,7 +1,7 @@
 using Docker.DotNet;
-using FeatherQuilld.Utils.Config.Docker;
+using AegisOneQuilld.Utils.Config.Docker;
 
-namespace FeatherQuilld.Utils.Docker;
+namespace AegisOneQuilld.Utils.Docker;
 
 /// <summary>Creates Docker clients against the host socket.</summary>
 public static class DockerClientFactory

@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace FeatherQuilld.Utils.Sftp;
+namespace AegisOneQuilld.Utils.Sftp;
 
 /// <summary>
 /// Per-connection authentication attempt accounting for the embedded SSH server.

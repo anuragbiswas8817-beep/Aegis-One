@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace FeatherQuilld.Utils.Proxy.ImageOptimizer;
+namespace AegisOneQuilld.Utils.Proxy.ImageOptimizer;
 
 /// <summary>
 /// On-disk cache of converted images: <c>{root}/{webspace}/{path-hash[0..2]}/{path-hash}/{variant-hash}.{ext}</c>.

@@ -1,6 +1,6 @@
-using FeatherQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Config.System;
 
-namespace FeatherQuilld.Utils.WebSpaces.Backups;
+namespace AegisOneQuilld.Utils.WebSpaces.Backups;
 
 internal static class BackupTempPaths
 {

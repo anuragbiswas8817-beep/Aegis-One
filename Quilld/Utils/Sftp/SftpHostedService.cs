@@ -11,16 +11,16 @@ using d0x2a.EmbeddedSsh.HostKeys;
 using d0x2a.EmbeddedSsh.Protocol.Messages;
 using FxSsh;
 using FxSsh.Services;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.Remote;
-using FeatherQuilld.Utils.WebSpaces;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Remote;
+using AegisOneQuilld.Utils.WebSpaces;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 using EmbeddedSshServer = d0x2a.EmbeddedSsh.SshServer;
 using FxSshServer = FxSsh.SshServer;
 
-namespace FeatherQuilld.Utils.Sftp;
+namespace AegisOneQuilld.Utils.Sftp;
 
 /// <summary>
 /// In-process SSH/SFTP server. Uses FxSsh for <c>ssh-rsa</c> host keys and
@@ -220,7 +220,7 @@ public sealed class SftpHostedService : IHostedService, IDisposable
     private void StartFxSshRsa(SftpHostKeys.HostKeyMaterial material)
     {
         var keyXml = File.ReadAllText(material.PrivateKeyPath);
-        var info = new StartingInfo(IPAddress.Any, _config.Sftp.Port, "SSH-2.0-FeatherQuilld");
+        var info = new StartingInfo(IPAddress.Any, _config.Sftp.Port, "SSH-2.0-AegisOneQuilld");
         _fxServer = new FxSshServer(info);
         _fxServer.AddHostKey(SftpHostKeys.AlgoRsa, keyXml);
         _fxServer.ConnectionAccepted += OnFxConnectionAccepted;
@@ -234,7 +234,7 @@ public sealed class SftpHostedService : IHostedService, IDisposable
         var hostKey = Ed25519HostKey.FromOpenSshFile(material.PrivateKeyPath);
         var options = new SshServerOptions
         {
-            ServerVersion = "SSH-2.0-FeatherQuilld",
+            ServerVersion = "SSH-2.0-AegisOneQuilld",
             Authenticator = new PanelSftpAuthenticator(this),
             ChannelRequestHandler = HandleEmbeddedChannelRequestAsync,
             // Library MaxAuthAttempts counts every auth request (none/pubkey/password);
@@ -350,7 +350,7 @@ public sealed class SftpHostedService : IHostedService, IDisposable
         if (!string.Equals(name, "sftp", StringComparison.OrdinalIgnoreCase))
             return ValueTask.FromResult(false);
 
-        channel.Environment["featherquilld.subsystem"] = "sftp";
+        channel.Environment["aegisonequilld.subsystem"] = "sftp";
         return ValueTask.FromResult(true);
     }
 
@@ -434,7 +434,7 @@ public sealed class SftpHostedService : IHostedService, IDisposable
     private static bool IsSftpChannel(SshChannel channel)
     {
         if (channel.Environment is not null
-            && channel.Environment.TryGetValue("featherquilld.subsystem", out var sub)
+            && channel.Environment.TryGetValue("aegisonequilld.subsystem", out var sub)
             && string.Equals(sub, "sftp", StringComparison.OrdinalIgnoreCase))
         {
             return true;

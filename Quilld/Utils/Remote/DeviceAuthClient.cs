@@ -3,15 +3,15 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace FeatherQuilld.Utils.Remote;
+namespace AegisOneQuilld.Utils.Remote;
 
 /// <summary>
-/// FeatherPanel OAuth2 device authorization (no callback URL).
+/// AegisOne OAuth2 device authorization (no callback URL).
 /// Starts a grant, then polls until the user approves in the panel UI.
 /// </summary>
 public sealed class DeviceAuthClient : IDisposable
 {
-    public const string DefaultAppName = "FeatherQuilld";
+    public const string DefaultAppName = "AegisOneQuilld";
     public const int DefaultExpiresInSeconds = 900;
     public const int DefaultPollIntervalSeconds = 5;
     public const int MaxPollIntervalSeconds = 60;
@@ -187,7 +187,7 @@ public sealed class DeviceAuthClient : IDisposable
                 case "access_denied":
                     throw new DeviceAuthException(
                         "access_denied",
-                        envelope.ErrorMessage ?? envelope.Message ?? "Authorization denied on FeatherPanel.");
+                        envelope.ErrorMessage ?? envelope.Message ?? "Authorization denied on AegisOne.");
 
                 case "expired_token":
                     throw new DeviceAuthException(
@@ -239,7 +239,7 @@ public sealed class DeviceAuthClient : IDisposable
             Message = ReadStringish(root, "message"),
             ErrorMessage = ReadStringish(root, "error_message"),
             ErrorCode = ReadStringish(root, "error_code"),
-            // FeatherPanel often returns "error": false (bool) on success — never call GetString() blindly.
+            // AegisOne often returns "error": false (bool) on success — never call GetString() blindly.
             Error = ReadErrorCode(root),
             Data = root.TryGetProperty("data", out var d) ? d.Clone() : default,
         };

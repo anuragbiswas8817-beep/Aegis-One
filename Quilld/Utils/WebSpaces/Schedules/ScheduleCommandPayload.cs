@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace FeatherQuilld.Utils.WebSpaces.Schedules;
+namespace AegisOneQuilld.Utils.WebSpaces.Schedules;
 
 /// <summary>
 /// Parses schedule task payloads for <c>command</c> actions.

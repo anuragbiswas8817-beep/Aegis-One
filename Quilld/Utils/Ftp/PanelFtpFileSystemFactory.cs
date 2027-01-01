@@ -2,11 +2,11 @@ using FubarDev.FtpServer;
 using FubarDev.FtpServer.BackgroundTransfer;
 using FubarDev.FtpServer.FileSystem;
 using FubarDev.FtpServer.FileSystem.DotNet;
-using FeatherQuilld.Plugins.Events;
+using AegisOneQuilld.Plugins.Events;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace FeatherQuilld.Utils.Ftp;
+namespace AegisOneQuilld.Utils.Ftp;
 
 internal sealed class PanelFtpFileSystemFactory : IFileSystemClassFactory
 {

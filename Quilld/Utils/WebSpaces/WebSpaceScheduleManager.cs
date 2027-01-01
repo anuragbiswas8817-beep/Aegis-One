@@ -1,11 +1,11 @@
 using System.Net;
 using Cronos;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.Remote;
-using FeatherQuilld.Utils.WebSpaces.Malware;
-using FeatherQuilld.Utils.WebSpaces.Schedules;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.Remote;
+using AegisOneQuilld.Utils.WebSpaces.Malware;
+using AegisOneQuilld.Utils.WebSpaces.Schedules;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 public sealed class WebSpaceScheduleManager(
     WebSpaceStore spaces,

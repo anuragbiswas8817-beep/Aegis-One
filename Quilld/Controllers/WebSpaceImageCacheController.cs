@@ -1,11 +1,11 @@
 using System.Text.Json.Serialization;
-using FeatherQuilld.Utils.Proxy.ImageOptimizer;
-using FeatherQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.Proxy.ImageOptimizer;
+using AegisOneQuilld.Utils.WebSpaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
-namespace FeatherQuilld.Controllers;
+namespace AegisOneQuilld.Controllers;
 
 /// <summary>Image optimization status and cache purge for one WebSpace.</summary>
 [Tags("WebSpaces")]

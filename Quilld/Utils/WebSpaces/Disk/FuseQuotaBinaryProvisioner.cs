@@ -1,10 +1,10 @@
 using System.Net.Http.Headers;
 using System.Runtime.InteropServices;
-using FeatherQuilld.Utils.Config.System;
-using FeatherQuilld.Utils.Logger;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Logger;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.WebSpaces.Disk;
+namespace AegisOneQuilld.Utils.WebSpaces.Disk;
 
 /// <summary>
 /// Downloads the calagopus/fusequota release binary when disk limiting needs it
@@ -45,10 +45,10 @@ public static class FuseQuotaBinaryProvisioner
     static FuseQuotaBinaryProvisioner()
     {
         Http.DefaultRequestHeaders.UserAgent.Add(
-            new ProductInfoHeaderValue("FeatherQuilld", Startup.StartupBanner.Version));
+            new ProductInfoHeaderValue("AegisOneQuilld", Startup.StartupBanner.Version));
     }
 
-    /// <summary>Cached binary next to the FeatherQuilld executable.</summary>
+    /// <summary>Cached binary next to the AegisOneQuilld executable.</summary>
     public static string CachePath => Path.Combine(AppContext.BaseDirectory, "fusequota");
 
     public static bool ShouldAutoProvision(SystemConfig system) =>

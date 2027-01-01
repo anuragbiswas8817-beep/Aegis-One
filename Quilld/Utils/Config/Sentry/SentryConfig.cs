@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Config.Sentry;
+namespace AegisOneQuilld.Utils.Config.Sentry;
 
 /// <summary>
 /// Error reporting via GlitchTip (Sentry-compatible). Enabled by default;

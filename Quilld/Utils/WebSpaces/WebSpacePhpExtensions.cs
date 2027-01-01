@@ -2,15 +2,15 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>
 /// Curated PHP extension allowlist for stock <c>php:N-apache</c> images (no PECL).
-/// Selection is stored at <c>.featherquilld/php-extensions.json</c> and applied at container start.
+/// Selection is stored at <c>.aegisonequilld/php-extensions.json</c> and applied at container start.
 /// </summary>
 public static class WebSpacePhpExtensions
 {
-    public const string RelativePath = ".featherquilld/php-extensions.json";
+    public const string RelativePath = ".aegisonequilld/php-extensions.json";
 
     /// <summary>Always installed for PHP Apache WebSpaces (unless overridden via JSON <c>baseline</c>).</summary>
     public static readonly IReadOnlyList<string> Baseline = ["mysqli", "pdo_mysql", "opcache"];
@@ -169,7 +169,7 @@ public static class WebSpacePhpExtensions
 
     public static void Write(string dataPath, IEnumerable<string> names, IEnumerable<string>? baseline = null)
     {
-        Directory.CreateDirectory(Path.Combine(dataPath, ".featherquilld"));
+        Directory.CreateDirectory(Path.Combine(dataPath, ".aegisonequilld"));
         var sanitized = Sanitize(names);
         var payload = new PhpExtensionsFile { Extensions = sanitized };
         if (baseline is not null)
@@ -237,7 +237,7 @@ public static class WebSpacePhpExtensions
             configure.AppendLine($"  if ! php_has_ext {ext}; then");
             configure.AppendLine(
                 $"    docker-php-ext-install -j\"$(nproc)\" {ext} >/dev/null 2>&1 || " +
-                $"echo \"featherquilld: warning: failed to install PHP extension {ext}\" >&2");
+                $"echo \"aegisonequilld: warning: failed to install PHP extension {ext}\" >&2");
             configure.AppendLine("  fi");
         }
 
@@ -246,7 +246,7 @@ public static class WebSpacePhpExtensions
             configure.AppendLine($"  if ! php_has_ext {ext}; then");
             configure.AppendLine(
                 $"    pecl install -o -f {ext} >/dev/null 2>&1 && docker-php-ext-enable {ext} || " +
-                $"echo \"featherquilld: warning: failed to install PECL extension {ext}\" >&2");
+                $"echo \"aegisonequilld: warning: failed to install PECL extension {ext}\" >&2");
             configure.AppendLine("  fi");
         }
 
@@ -284,17 +284,17 @@ public static class WebSpacePhpExtensions
               a2enmod rewrite >/dev/null 2>&1 || true
               rm -rf /var/lib/apt/lists/*
             fi
-            ADDONS=/var/www/html/.featherquilld/apache-addons.conf
+            ADDONS=/var/www/html/.aegisonequilld/apache-addons.conf
             if [ -f "$ADDONS" ]; then
-              cp "$ADDONS" /etc/apache2/sites-enabled/zzz-featherquilld-addons.conf
+              cp "$ADDONS" /etc/apache2/sites-enabled/zzz-aegisonequilld-addons.conf
             fi
-            # Log real client IPs behind the FeatherQuilld reverse proxy. The proxy
+            # Log real client IPs behind the AegisOneQuilld reverse proxy. The proxy
             # always sends X-Forwarded-For, but without mod_remoteip Apache logs only
             # the docker-gateway address — breaking per-IP rate limits, WAF rules and
             # any consumer of the access log (security scanners included).
             a2enmod remoteip >/dev/null 2>&1 || true
             printf 'RemoteIPHeader X-Forwarded-For\nRemoteIPInternalProxy 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16\n' \
-              > /etc/apache2/conf-enabled/zzz-featherquilld-remoteip.conf
+              > /etc/apache2/conf-enabled/zzz-aegisonequilld-remoteip.conf
             # Apache/PHP laeuft als www-data (uid 33), der Installer/Uploader aber als root.
             # Ohne chown kann die App nichts schreiben (WordPress kann wp-config.php nicht
             # anlegen, keine Uploads, keine Plugin-/Core-Updates).

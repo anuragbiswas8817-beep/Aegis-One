@@ -9,7 +9,7 @@
       "applicationUrl": "http://localhost:8989",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "FEATHERQUILLD_CONFIG": "config.yml"
+        "AEGISONEQUILLD_CONFIG": "config.yml"
       }
     },
     "https": {
@@ -20,7 +20,7 @@
       "applicationUrl": "https://localhost:8990;http://localhost:8989",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "FEATHERQUILLD_CONFIG": "config.yml"
+        "AEGISONEQUILLD_CONFIG": "config.yml"
       }
     }
   }

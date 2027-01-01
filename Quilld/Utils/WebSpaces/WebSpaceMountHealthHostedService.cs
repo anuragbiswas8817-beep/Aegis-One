@@ -1,8 +1,8 @@
-using FeatherQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Logger;
 using Microsoft.Extensions.Hosting;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>
 /// Periodically verifies that every WebSpace still has a live quota mount and repairs the

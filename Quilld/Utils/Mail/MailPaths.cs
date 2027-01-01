@@ -1,11 +1,11 @@
-using FeatherQuilld.Utils.Config.System;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AegisOneQuilld.Utils.Config.System;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 internal static class MailPaths
 {
-    public const string ContainerName = "featherquilld-mailserver";
+    public const string ContainerName = "aegisonequilld-mailserver";
     public const string ComposeFileName = "docker-compose.yml";
 
     public static string Root(AppConfig config) =>

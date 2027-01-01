@@ -1,7 +1,7 @@
 using System.Text.Json;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// Local bookkeeping for the per-mailbox spam filter switch on mailcow. mailcow
@@ -12,7 +12,7 @@ namespace FeatherQuilld.Utils.Mail;
 internal static class MailcowSpamState
 {
     public static string StatePath(AppConfig config) =>
-        Path.Combine(MailcowPaths.Root(config), "feather-spam-state.json");
+        Path.Combine(MailcowPaths.Root(config), "aegisone-spam-state.json");
 
     public static bool GetEnabled(AppConfig config, string email)
     {

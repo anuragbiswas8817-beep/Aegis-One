@@ -1,8 +1,8 @@
-using FeatherQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.WebSpaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace FeatherQuilld.Controllers;
+namespace AegisOneQuilld.Controllers;
 
 [Tags("Auth")]
 [Authorize]

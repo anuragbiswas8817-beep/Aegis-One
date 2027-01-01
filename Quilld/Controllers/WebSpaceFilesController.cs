@@ -1,11 +1,11 @@
 using System.Text.Json.Serialization;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using FeatherQuilld.Utils.WebSpaces;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AegisOneQuilld.Utils.WebSpaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
-namespace FeatherQuilld.Controllers;
+namespace AegisOneQuilld.Controllers;
 
 [Tags("Files")]
 [Authorize]

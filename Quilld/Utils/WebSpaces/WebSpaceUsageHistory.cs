@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>One utilization sample kept for usage graphs.</summary>
 public sealed record WebSpaceUsageSample(

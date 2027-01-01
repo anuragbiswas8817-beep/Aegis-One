@@ -1,8 +1,8 @@
 using System.Text;
 using System.Text.RegularExpressions;
-using FeatherQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.WebSpaces;
 
-namespace FeatherQuilld.Utils.Proxy;
+namespace AegisOneQuilld.Utils.Proxy;
 
 /// <summary>
 /// Layer-7 firewall directives for one Caddy site block, built from the panel's per-WebSpace settings.

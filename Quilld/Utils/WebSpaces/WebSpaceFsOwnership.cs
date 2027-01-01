@@ -1,9 +1,9 @@
-using FeatherQuilld.Utils.Config.System;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.Native;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Native;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>
 /// Ownership handling for containers whose web server does not run as root.

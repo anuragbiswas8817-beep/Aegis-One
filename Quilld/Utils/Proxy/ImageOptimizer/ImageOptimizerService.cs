@@ -3,16 +3,16 @@ using System.Diagnostics;
 using System.Net;
 using System.Security.Cryptography;
 using System.Text;
-using FeatherQuilld.Utils.Config.System;
-using FeatherQuilld.Utils.IO;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.WebSpaces;
-using FeatherQuilld.Utils.WebSpaces.Disk;
+using AegisOneQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.IO;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.WebSpaces.Disk;
 using Microsoft.AspNetCore.StaticFiles;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.Proxy.ImageOptimizer;
+namespace AegisOneQuilld.Utils.Proxy.ImageOptimizer;
 
 /// <summary>
 /// Loopback HTTP endpoint the reverse proxy sends JPEG/PNG requests to when a WebSpace has image optimization on and

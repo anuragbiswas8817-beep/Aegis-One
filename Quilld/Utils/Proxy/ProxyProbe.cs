@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace FeatherQuilld.Utils.Proxy;
+namespace AegisOneQuilld.Utils.Proxy;
 
 /// <summary>Best-effort detection of reverse-proxy CLI binaries on the host PATH.</summary>
 public static class ProxyProbe

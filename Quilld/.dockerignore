@@ -24,9 +24,9 @@
 # Root docs only — keep extern/*/README.md and LICENSE for ProjectReferences.
 /LICENSE
 /README.md
-featherpanel/
+aegisone/
 wings/
-FeatherWings/
+AegisOneWings/
 fusequota/
 dist/
 packaging/

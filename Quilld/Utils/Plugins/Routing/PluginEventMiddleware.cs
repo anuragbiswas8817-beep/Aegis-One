@@ -1,7 +1,7 @@
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.Plugins.Events;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.Plugins.Events;
 
-namespace FeatherQuilld.Utils.Plugins.Routing;
+namespace AegisOneQuilld.Utils.Plugins.Routing;
 
 /// <summary>
 /// Middleware that emits HTTP events and runs route before/after hooks.

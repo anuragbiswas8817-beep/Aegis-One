@@ -1,9 +1,9 @@
 using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
-using FeatherQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Config.System;
 
-namespace FeatherQuilld.Utils.WebSpaces.Backups;
+namespace AegisOneQuilld.Utils.WebSpaces.Backups;
 
 /// <summary>
 /// Stores each backup as a restic snapshot tagged with webspace/backup UUIDs.
@@ -63,7 +63,7 @@ public sealed class ResticBackupStore : IBackupObjectStore
             localTarGzPath,
             "--tag", $"webspace={webspaceUuid:D}",
             "--tag", $"backup={backupUuid:D}",
-            "--host", "featherquilld",
+            "--host", "aegisonequilld",
         };
         await EnsureRepoAsync(cancellationToken);
         var code = await _run(Binary(), args, Env(), cancellationToken);

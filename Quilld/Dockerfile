@@ -10,12 +10,12 @@ ARG BUILD_CONFIGURATION=Release
 ARG VERSION=0.1.0
 ARG INFORMATIONAL_VERSION=0.1.0
 WORKDIR /src
-COPY ["FeatherQuilld.csproj", "./"]
-COPY ["FeatherQuilld.Plugins/FeatherQuilld.Plugins.csproj", "FeatherQuilld.Plugins/"]
+COPY ["AegisOneQuilld.csproj", "./"]
+COPY ["AegisOneQuilld.Plugins/AegisOneQuilld.Plugins.csproj", "AegisOneQuilld.Plugins/"]
 COPY ["extern/d0x2a.EmbeddedSsh/src/EmbeddedSsh/EmbeddedSsh.csproj", "extern/d0x2a.EmbeddedSsh/src/EmbeddedSsh/"]
-RUN dotnet restore "FeatherQuilld.csproj"
+RUN dotnet restore "AegisOneQuilld.csproj"
 COPY . .
-RUN dotnet publish "./FeatherQuilld.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false \
+RUN dotnet publish "./AegisOneQuilld.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false \
     --no-restore \
     -p:Version=${VERSION} \
     -p:InformationalVersion=${INFORMATIONAL_VERSION}
@@ -23,4 +23,4 @@ RUN dotnet publish "./FeatherQuilld.csproj" -c $BUILD_CONFIGURATION -o /app/publ
 FROM base AS final
 WORKDIR /app
 COPY --from=build /app/publish .
-ENTRYPOINT ["dotnet", "FeatherQuilld.dll"]
+ENTRYPOINT ["dotnet", "AegisOneQuilld.dll"]

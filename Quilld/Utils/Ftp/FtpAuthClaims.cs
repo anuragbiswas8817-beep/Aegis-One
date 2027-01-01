@@ -1,7 +1,7 @@
-namespace FeatherQuilld.Utils.Ftp;
+namespace AegisOneQuilld.Utils.Ftp;
 
 internal static class FtpAuthClaims
 {
-    public const string RootPath = "featherquilld.ftp.root";
-    public const string ReadOnly = "featherquilld.ftp.readonly";
+    public const string RootPath = "aegisonequilld.ftp.root";
+    public const string ReadOnly = "aegisonequilld.ftp.readonly";
 }

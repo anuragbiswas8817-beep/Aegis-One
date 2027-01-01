@@ -4,18 +4,18 @@ using FubarDev.FtpServer;
 using FubarDev.FtpServer.AccountManagement;
 using FubarDev.FtpServer.FileSystem;
 using FubarDev.FtpServer.FileSystem.DotNet;
-using FeatherQuilld.Utils.Config.Ftp;
-using FeatherQuilld.Utils.Remote;
-using FeatherQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.Config.Ftp;
+using AegisOneQuilld.Utils.Remote;
+using AegisOneQuilld.Utils.WebSpaces;
 using Microsoft.Extensions.DependencyInjection;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.Ftp;
+namespace AegisOneQuilld.Utils.Ftp;
 
 public static class FtpServiceCollectionExtensions
 {
-    public static void AddFeatherQuilldFtp(
+    public static void AddAegisOneQuilldFtp(
         this IServiceCollection services,
         AppConfig config,
         AppLogger? logger = null)
@@ -31,7 +31,7 @@ public static class FtpServiceCollectionExtensions
                 sp.GetRequiredService<WebSpaceStore>(),
                 sp.GetRequiredService<IPanelClient>(),
                 logger,
-                sp.GetService<FeatherQuilld.Plugins.Events.IEventBus>(),
+                sp.GetService<AegisOneQuilld.Plugins.Events.IEventBus>(),
                 sp.GetService<WebSpaceUserAccessService>()));
         services.AddSingleton<IAccountDirectoryQuery, PanelFtpAccountDirectoryQuery>();
         services.AddSingleton<IFileSystemClassFactory, PanelFtpFileSystemFactory>();

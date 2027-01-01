@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace FeatherQuilld.Controllers;
+namespace AegisOneQuilld.Controllers;
 
 /// <summary>
 /// Base API controller. All endpoints live under <c>/api</c>.

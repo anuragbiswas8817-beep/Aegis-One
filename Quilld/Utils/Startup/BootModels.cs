@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Startup;
+namespace AegisOneQuilld.Utils.Startup;
 
 public enum BootStepStatus
 {

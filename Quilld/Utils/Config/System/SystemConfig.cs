@@ -1,27 +1,27 @@
 using YamlDotNet.Serialization;
 
-namespace FeatherQuilld.Utils.Config.System;
+namespace AegisOneQuilld.Utils.Config.System;
 
 public class SystemConfig
 {
-    public const string DefaultRootDirectory = "/var/lib/featherquilld";
-    public const string DefaultLogDirectory = "/var/log/featherquilld";
-    public const string DefaultPluginsDirectory = "/var/lib/featherquilld/plugins";
+    public const string DefaultRootDirectory = "/var/lib/aegisonequilld";
+    public const string DefaultLogDirectory = "/var/log/aegisonequilld";
+    public const string DefaultPluginsDirectory = "/var/lib/aegisonequilld/plugins";
 
     public string RootDirectory { get; set; } = DefaultRootDirectory;
     public string LogDirectory { get; set; } = DefaultLogDirectory;
-    public string Data { get; set; } = "/var/lib/featherquilld/volumes";
-    public string Websites { get; set; } = "/var/lib/featherquilld/websites";
-    public string ArchiveDirectory { get; set; } = "/var/lib/featherquilld/archives";
+    public string Data { get; set; } = "/var/lib/aegisonequilld/volumes";
+    public string Websites { get; set; } = "/var/lib/aegisonequilld/websites";
+    public string ArchiveDirectory { get; set; } = "/var/lib/aegisonequilld/archives";
 
     [YamlMember(Alias = "backup_directory")]
-    public string BackupDirectory { get; set; } = "/var/lib/featherquilld/backups";
+    public string BackupDirectory { get; set; } = "/var/lib/aegisonequilld/backups";
 
     public BackupsConfig Backups { get; set; } = new();
 
-    public string TmpDirectory { get; set; } = "/tmp/featherquilld";
-    public string EggsDirectory { get; set; } = "/var/lib/featherquilld/eggs";
-    public string VmountDirectory { get; set; } = "/var/lib/featherquilld/vmounts";
+    public string TmpDirectory { get; set; } = "/tmp/aegisonequilld";
+    public string EggsDirectory { get; set; } = "/var/lib/aegisonequilld/eggs";
+    public string VmountDirectory { get; set; } = "/var/lib/aegisonequilld/vmounts";
     public string FusequotaPath { get; set; } = "fusequota";
 
     /// <summary>
@@ -37,7 +37,7 @@ public class SystemConfig
     public ProxyConfig Proxy { get; set; } = new();
     public DnsConfig Dns { get; set; } = new();
     public MailConfig Mail { get; set; } = new();
-    public string Username { get; set; } = "featherquilld";
+    public string Username { get; set; } = "aegisonequilld";
     public string Timezone { get; set; } = "UTC";
     public SystemUserConfig User { get; set; } = new();
     public int DiskCheckInterval { get; set; } = 150;
@@ -92,7 +92,7 @@ public class ProxyConfig
 
     /// <summary>
     /// Upstream address written into generated proxy configs (Caddy/nginx/Traefik).
-    /// Default <c>127.0.0.1</c> when proxy runs on the same host as FeatherQuilld.
+    /// Default <c>127.0.0.1</c> when proxy runs on the same host as AegisOneQuilld.
     /// </summary>
     [YamlMember(Alias = "backend_host")]
     public string BackendHost { get; set; } = "127.0.0.1";
@@ -220,7 +220,7 @@ public class MailcowConfig
     [YamlMember(Alias = "url")]
     public string Url { get; set; } = "";
 
-    /// <summary>API key with write access. When empty the panel reads <c>feather-api-key</c> next to the compose file.</summary>
+    /// <summary>API key with write access. When empty the panel reads <c>aegisone-api-key</c> next to the compose file.</summary>
     [YamlMember(Alias = "api_key")]
     public string ApiKey { get; set; } = "";
 
@@ -266,7 +266,7 @@ public class SystemUserConfig
     public int Uid { get; set; }
     public int Gid { get; set; }
     public bool MountPasswd { get; set; } = true;
-    public string PasswdFile { get; set; } = "/etc/featherquilld/passwd";
+    public string PasswdFile { get; set; } = "/etc/aegisonequilld/passwd";
 }
 
 public class RootlessConfig
@@ -296,7 +296,7 @@ public class BackupS3Config
 {
     public string Endpoint { get; set; } = "";
     public string Region { get; set; } = "us-east-1";
-    public string Bucket { get; set; } = "featherquilld-backups";
+    public string Bucket { get; set; } = "aegisonequilld-backups";
 
     [YamlMember(Alias = "access_key")]
     public string AccessKey { get; set; } = "";

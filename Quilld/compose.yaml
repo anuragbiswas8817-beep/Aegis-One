@@ -1,6 +1,6 @@
 ﻿services:
-  featherquilld:
-    image: featherquilld
+  aegisonequilld:
+    image: aegisonequilld
     build:
       context: .
       dockerfile: Dockerfile

@@ -1,7 +1,7 @@
 using System.Text.Json;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>Mailing list aliases synced to docker-mailserver postfix-virtual via setup alias.</summary>
 public static class MailListHelper
@@ -153,7 +153,7 @@ public static class MailListHelper
     }
 
     public static string StorePath(AppConfig config) =>
-        Path.Combine(MailPaths.ConfigDir(config), "feather-mailing-lists.json");
+        Path.Combine(MailPaths.ConfigDir(config), "aegisone-mailing-lists.json");
 
     private static string NormalizeAddress(string address)
     {

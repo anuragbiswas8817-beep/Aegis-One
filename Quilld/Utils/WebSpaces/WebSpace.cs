@@ -1,9 +1,9 @@
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
-/// <summary>A hosted workspace on this node. Authoritative data lives on FeatherPanel.</summary>
+/// <summary>A hosted workspace on this node. Authoritative data lives on AegisOne.</summary>
 public sealed class WebSpace
 {
     public Guid Uuid { get; set; }

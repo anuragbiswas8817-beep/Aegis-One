@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.WebSpaces.Schedules;
+namespace AegisOneQuilld.Utils.WebSpaces.Schedules;
 
 public sealed class WebSpaceScheduleTaskDefinition
 {

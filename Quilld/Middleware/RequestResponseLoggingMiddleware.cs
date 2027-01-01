@@ -1,9 +1,9 @@
 using System.Diagnostics;
 using System.Text.RegularExpressions;
-using FeatherQuilld.Utils.Logger;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Logger;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Middleware;
+namespace AegisOneQuilld.Middleware;
 
 /// <summary>
 /// Logs each HTTP request and its response when the app logger has debug enabled.

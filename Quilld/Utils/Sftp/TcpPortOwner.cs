@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace FeatherQuilld.Utils.Sftp;
+namespace AegisOneQuilld.Utils.Sftp;
 
 /// <summary>
 /// Best-effort lookup of which local process is listening on a TCP port (Linux /proc only).
@@ -31,7 +31,7 @@ internal static class TcpPortOwner
                     continue;
 
                 var comm = TryRead(Path.Combine(pidDir, "comm"))?.Trim();
-                var self = pid == Environment.ProcessId ? ", this FeatherQuilld process" : "";
+                var self = pid == Environment.ProcessId ? ", this AegisOneQuilld process" : "";
                 return $"held by pid {pid} ({(string.IsNullOrEmpty(comm) ? "unknown" : comm)}{self})";
             }
 

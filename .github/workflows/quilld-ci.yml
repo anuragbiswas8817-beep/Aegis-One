@@ -1,0 +1,83 @@
+name: AegisOneQuilld
+
+on:
+  push:
+    paths:
+      - 'Quilld/**.cs'
+      - 'Quilld/**.csproj'
+      - 'Quilld/**.sln'
+      - 'Quilld/**.slnx'
+      - 'Quilld/Dockerfile'
+      - 'Quilld/compose.yaml'
+      - 'Quilld/.dockerignore'
+      - '.github/workflows/quilld-ci.yml'
+  pull_request:
+    paths:
+      - 'Quilld/**.cs'
+      - 'Quilld/**.csproj'
+      - 'Quilld/**.sln'
+      - 'Quilld/**.slnx'
+      - 'Quilld/Dockerfile'
+      - 'Quilld/compose.yaml'
+      - 'Quilld/.dockerignore'
+      - '.github/workflows/quilld-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Debug, Release]
+    defaults:
+      run:
+        working-directory: Quilld
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore AegisOneQuilld.slnx
+
+      - name: Build
+        run: dotnet build AegisOneQuilld.slnx --no-restore --configuration ${{ matrix.configuration }}
+
+      - name: Test
+        run: dotnet test AegisOneQuilld.slnx --no-build --configuration ${{ matrix.configuration }} --nologo
+
+  docker-smoke:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Docker buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build daemon image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./Quilld
+          file: ./Quilld/Dockerfile
+          push: false
+          load: true
+          tags: aegisonequilld:latest
+          cache-from: type=gha,scope=aegisonequilld-docker
+          cache-to: type=gha,mode=max,scope=aegisonequilld-docker

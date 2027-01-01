@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// Whitelist validation for mailbox addresses that end up as file-name or

@@ -1,12 +1,12 @@
-using FeatherQuilld.Commands;
-using FeatherQuilld.Utils;
-using FeatherQuilld.Utils.Config;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.Sentry;
-using FeatherQuilld.Utils.Startup;
+using AegisOneQuilld.Commands;
+using AegisOneQuilld.Utils;
+using AegisOneQuilld.Utils.Config;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Sentry;
+using AegisOneQuilld.Utils.Startup;
 using Sentry;
 
-namespace FeatherQuilld;
+namespace AegisOneQuilld;
 
 public static class Program
 {
@@ -19,8 +19,8 @@ public static class Program
         if (IsHelpCommand(args))
         {
             ConfigureSequence.RenderUsage();
-            ColoredConsole.WriteLine("&7Start the daemon:&r  &ffeatherquilld&7 [&b--config&7 path]&r");
-            ColoredConsole.WriteLine("&7Version:&r           &ffeatherquilld --version&r");
+            ColoredConsole.WriteLine("&7Start the daemon:&r  &faegisonequilld&7 [&b--config&7 path]&r");
+            ColoredConsole.WriteLine("&7Version:&r           &faegisonequilld --version&r");
             Environment.Exit(0);
             return;
         }
@@ -148,7 +148,7 @@ public static class Program
     private static void PrintHint(string message)
     {
         Console.Error.WriteLine();
-        ColoredConsole.WriteLine("&c&lFeatherQuilld cannot start&r");
+        ColoredConsole.WriteLine("&c&lAegisOneQuilld cannot start&r");
         Console.Error.WriteLine();
         foreach (var line in message.Replace("\r\n", "\n").Split('\n'))
             ColoredConsole.WriteLine(string.IsNullOrEmpty(line) ? "" : $"&7{line}&r");
@@ -169,5 +169,5 @@ public static class Program
             .SkipWhile(a => a != "--config" && a != "-c")
             .Skip(1)
             .FirstOrDefault()
-        ?? Environment.GetEnvironmentVariable("FEATHERQUILLD_CONFIG");
+        ?? Environment.GetEnvironmentVariable("AEGISONEQUILLD_CONFIG");
 }

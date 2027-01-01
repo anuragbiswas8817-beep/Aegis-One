@@ -1,19 +1,19 @@
-using FeatherQuilld.Utils.Config.System;
-using FeatherQuilld.Utils.Dns;
-using FeatherQuilld.Utils.Docker;
-using FeatherQuilld.Utils.Native;
-using FeatherQuilld.Utils.Proxy;
-using FeatherQuilld.Utils.SystemInfo;
-using FeatherQuilld.Utils.WebSpaces;
-using FeatherQuilld.Utils.WebSpaces.Malware;
-using FeatherQuilld.Utils.Mail;
-using FeatherQuilld.Utils.Ftp;
-using FeatherQuilld.Utils.WebSpaces.Disk;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
-using FeatherQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Dns;
+using AegisOneQuilld.Utils.Docker;
+using AegisOneQuilld.Utils.Native;
+using AegisOneQuilld.Utils.Proxy;
+using AegisOneQuilld.Utils.SystemInfo;
+using AegisOneQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.WebSpaces.Malware;
+using AegisOneQuilld.Utils.Mail;
+using AegisOneQuilld.Utils.Ftp;
+using AegisOneQuilld.Utils.WebSpaces.Disk;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Logger;
 
-namespace FeatherQuilld.Utils.Startup;
+namespace AegisOneQuilld.Utils.Startup;
 
 /// <summary>Boot-time / on-demand checks: paths, disk limiter, WebSpaces, proxy, panel.</summary>
 public static class StartupSelfTest
@@ -149,7 +149,7 @@ public static class StartupSelfTest
     private static DiagnosticCheck CheckWritableProbe(
         string dataPath, AppLogger logger, BootReporter? reporter)
     {
-        var probe = Path.Combine(dataPath, $".featherquilld-write-probe-{Environment.ProcessId}");
+        var probe = Path.Combine(dataPath, $".aegisonequilld-write-probe-{Environment.ProcessId}");
         try
         {
             File.WriteAllText(probe, "ok");

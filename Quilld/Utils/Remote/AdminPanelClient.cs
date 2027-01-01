@@ -3,10 +3,10 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace FeatherQuilld.Utils.Remote;
+namespace AegisOneQuilld.Utils.Remote;
 
 /// <summary>
-/// FeatherPanel admin/user API client authenticated with an OAuth or user API key
+/// AegisOne admin/user API client authenticated with an OAuth or user API key
 /// (not the daemon Bearer token used by <see cref="PanelClient"/>).
 /// </summary>
 public sealed class AdminPanelClient : IDisposable
@@ -132,7 +132,7 @@ public sealed class AdminPanelClient : IDisposable
         return data.Locations ?? [];
     }
 
-    /// <summary>Creates a web location via PUT /api/admin/locations (same shape as FeatherWings, type=web).</summary>
+    /// <summary>Creates a web location via PUT /api/admin/locations (same shape as AegisOneWings, type=web).</summary>
     public async Task<AdminPanelLocation> CreateWebLocationAsync(
         CreateLocationRequest request,
         CancellationToken ct = default)
@@ -196,7 +196,7 @@ public sealed class AdminPanelClient : IDisposable
         if (string.IsNullOrWhiteSpace(request.Scheme))
             request.Scheme = "https";
         if (string.IsNullOrWhiteSpace(request.DaemonBase))
-            request.DaemonBase = "/var/lib/featherquilld";
+            request.DaemonBase = "/var/lib/aegisonequilld";
         if (request.DaemonListen is null or 0)
             request.DaemonListen = 8989;
         if (request.SftpPort is null or 0)
@@ -363,7 +363,7 @@ public sealed class CreateLocationRequest
     [JsonPropertyName("type")]
     public string Type { get; set; } = "web";
 
-    /// <summary>Required by FeatherPanel when creating a web location (alpha feature gate).</summary>
+    /// <summary>Required by AegisOne when creating a web location (alpha feature gate).</summary>
     [JsonPropertyName("webhosting_alpha_accepted")]
     public bool WebhostingAlphaAccepted { get; set; } = true;
 
@@ -382,7 +382,7 @@ public sealed class AdminWebNode
     public string Fqdn { get; set; } = "";
 }
 
-/// <summary>Create payload matching FeatherPanel WebNodeCreate (mixed snake/camel keys).</summary>
+/// <summary>Create payload matching AegisOne WebNodeCreate (mixed snake/camel keys).</summary>
 public sealed class CreateWebNodeRequest
 {
     [JsonPropertyName("name")]

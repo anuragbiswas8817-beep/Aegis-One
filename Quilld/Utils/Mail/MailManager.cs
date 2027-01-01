@@ -1,8 +1,8 @@
 using System.Text.Json;
-using FeatherQuilld.Plugins.Events;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AegisOneQuilld.Plugins.Events;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// Front door for the mail API. Parsing, event hooks and panel side bookkeeping

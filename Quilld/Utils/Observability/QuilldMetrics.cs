@@ -1,21 +1,21 @@
 using System.Diagnostics;
-using FeatherQuilld.Utils.Proxy;
-using FeatherQuilld.Utils.Services;
-using FeatherQuilld.Utils.Startup;
-using FeatherQuilld.Utils.SystemInfo;
-using FeatherQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.Proxy;
+using AegisOneQuilld.Utils.Services;
+using AegisOneQuilld.Utils.Startup;
+using AegisOneQuilld.Utils.SystemInfo;
+using AegisOneQuilld.Utils.WebSpaces;
 using Prometheus;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Observability;
+namespace AegisOneQuilld.Utils.Observability;
 
 /// <summary>
-/// FeatherQuilld domain metrics (prefix <c>featherquilld_</c>). Counters are bumped where the work happens;
+/// AegisOneQuilld domain metrics (prefix <c>aegisonequilld_</c>). Counters are bumped where the work happens;
 /// gauges are refreshed right before every scrape from the live daemon state.
 /// </summary>
 public static class QuilldMetrics
 {
-    private const string Prefix = "featherquilld_";
+    private const string Prefix = "aegisonequilld_";
 
     // ---- counters / histograms (event driven) ---------------------------------------------------------------------
 

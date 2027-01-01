@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Config.Docker;
+namespace AegisOneQuilld.Utils.Config.Docker;
 
 public class DockerConfig
 {
@@ -29,11 +29,11 @@ public class DockerNetworkConfig
 {
     public string Interface { get; set; } = "172.19.0.1";
     public List<string> Dns { get; set; } = ["1.1.1.1", "1.0.0.1"];
-    public string Name { get; set; } = "featherquilld_nw";
+    public string Name { get; set; } = "aegisonequilld_nw";
     public bool Ispn { get; set; }
     public bool Ipv6 { get; set; } = true;
     public string Driver { get; set; } = "bridge";
-    public string NetworkMode { get; set; } = "featherquilld_nw";
+    public string NetworkMode { get; set; } = "aegisonequilld_nw";
     public bool IsInternal { get; set; }
     public bool EnableIcc { get; set; } = true;
     public int NetworkMtu { get; set; } = 1500;

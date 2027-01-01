@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Config.Ftp;
+namespace AegisOneQuilld.Utils.Config.Ftp;
 
 public class FtpConfig
 {

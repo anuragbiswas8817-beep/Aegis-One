@@ -6,7 +6,7 @@ obj/
 /publish/
 native/fqctl/build/
 packaging/changelog.yaml
-packaging/featherquilld.metainfo.xml
+packaging/aegisonequilld.metainfo.xml
 riderModule.iml
 /_ReSharper.Caches/
 logs/
@@ -18,12 +18,12 @@ config.cfg
 *.user
 *.DotSettings.user
 
-# Reference clones only not part of FeatherQuilld
+# Reference clones only not part of AegisOneQuilld
 /wings/
 /fusequota/
-/featherpanel/
+/aegisone/
 id_rsa
 sync.bash
 console.bash
-FeatherWings/
+AegisOneWings/
 console.bash

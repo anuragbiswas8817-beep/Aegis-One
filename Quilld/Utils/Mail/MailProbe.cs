@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using System.Net.Sockets;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>Detects docker-mailserver container health on the host.</summary>
 public static class MailProbe

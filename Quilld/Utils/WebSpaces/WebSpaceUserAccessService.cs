@@ -1,7 +1,7 @@
-using FeatherQuilld.Plugins.Events;
+using AegisOneQuilld.Plugins.Events;
 using System.Collections.Concurrent;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>
 /// Tracks live console permission overrides and revocation cutoffs for WebSpace users,

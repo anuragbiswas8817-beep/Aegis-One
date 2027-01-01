@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.WebSpaces.Backups;
+namespace AegisOneQuilld.Utils.WebSpaces.Backups;
 
 /// <summary>
 /// File stream that deletes its underlying path when disposed (restic/PBS restore temp archives).

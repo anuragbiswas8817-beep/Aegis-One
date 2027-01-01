@@ -2,11 +2,11 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
-using FeatherQuilld.Utils;
-using FeatherQuilld.Utils.Remote;
+using AegisOneQuilld.Utils;
+using AegisOneQuilld.Utils.Remote;
 using Spectre.Console;
 
-namespace FeatherQuilld.Commands;
+namespace AegisOneQuilld.Commands;
 
 /// <summary>Options for OAuth2 device-auth quick setup (panel consent → create web node).</summary>
 public sealed class ConfigureOAuthOptions
@@ -32,7 +32,7 @@ public sealed class ConfigureOAuthOptions
     public string? AcmeEmail { get; init; }
 }
 
-/// <summary>FeatherPanel OAuth2 device-authorization configure flow for FeatherQuilld web nodes.</summary>
+/// <summary>AegisOne OAuth2 device-authorization configure flow for AegisOneQuilld web nodes.</summary>
 public static class ConfigureOAuth
 {
     public static string ResolveJoinData(ConfigureOAuthOptions options)
@@ -51,7 +51,7 @@ public static class ConfigureOAuth
             throw new InvalidOperationException("Panel URL is required.");
 
         AnsiConsole.WriteLine();
-        ColoredConsole.WriteLine("&8Connect FeatherPanel: authorize FeatherQuilld with a one-time device code.&r");
+        ColoredConsole.WriteLine("&8Connect AegisOne: authorize AegisOneQuilld with a one-time device code.&r");
         AnsiConsole.WriteLine();
 
         var credentials = await RunDeviceAuthAsync(panelUrl, options, ct).ConfigureAwait(false);
@@ -116,8 +116,8 @@ public static class ConfigureOAuth
         {
             grant = await device.StartAsync(new DeviceAuthorizationRequest
             {
-                Name = $"FeatherQuilld on {hostname}",
-                Description = "Authorize FeatherQuilld CLI to register this machine as a web hosting node",
+                Name = $"AegisOneQuilld on {hostname}",
+                Description = "Authorize AegisOneQuilld CLI to register this machine as a web hosting node",
                 AppName = DeviceAuthClient.DefaultAppName,
                 AllowedIps = "",
                 AlertCors = "false",
@@ -125,7 +125,7 @@ public static class ConfigureOAuth
         }
         catch (DeviceAuthException ex)
         {
-            throw new InvalidOperationException($"Could not start FeatherPanel device authorization: {ex.Message}", ex);
+            throw new InvalidOperationException($"Could not start AegisOne device authorization: {ex.Message}", ex);
         }
 
         PrintDeviceAuthInstructions(grant);
@@ -192,13 +192,13 @@ public static class ConfigureOAuth
         errorCode.Trim().ToLowerInvariant() switch
         {
             "access_denied" =>
-                "FeatherPanel authorization was denied. Run configure again to retry.",
+                "AegisOne authorization was denied. Run configure again to retry.",
             "expired_token" =>
                 "Device authorization expired. Run configure again to start a new code.",
             "invalid_device_code" =>
                 "Device code was rejected. Run configure again to start a new code.",
             _ =>
-                $"FeatherPanel device authorization failed ({errorCode}). Run configure again to retry.",
+                $"AegisOne device authorization failed ({errorCode}). Run configure again to retry.",
         };
 
     private static async Task<string> ResolveNodeIpAsync(ConfigureOAuthOptions options, CancellationToken ct)
@@ -208,8 +208,8 @@ public static class ConfigureOAuth
             return NormalizeHost(forced);
 
         var envHost = FirstNonEmpty(
-            Environment.GetEnvironmentVariable("FEATHERQUILLD_NODE_IP"),
-            Environment.GetEnvironmentVariable("FEATHERQUILLD_CALLBACK_HOST"));
+            Environment.GetEnvironmentVariable("AEGISONEQUILLD_NODE_IP"),
+            Environment.GetEnvironmentVariable("AEGISONEQUILLD_CALLBACK_HOST"));
         if (!string.IsNullOrWhiteSpace(envHost))
             return NormalizeHost(envHost);
 
@@ -601,9 +601,9 @@ public static class ConfigureOAuth
             DaemonListen = options.DaemonListen is > 0 ? options.DaemonListen : 8989,
             SftpPort = options.SftpPort is > 0 ? options.SftpPort : 2222,
             DaemonBase = string.IsNullOrWhiteSpace(options.DaemonBase)
-                ? "/var/lib/featherquilld"
+                ? "/var/lib/aegisonequilld"
                 : options.DaemonBase.Trim(),
-            Description = $"FeatherQuilld node at {nodeIp}",
+            Description = $"AegisOneQuilld node at {nodeIp}",
             SftpEnabled = true,
         };
     }
@@ -639,7 +639,7 @@ public static class ConfigureOAuth
             {
                 ColoredConsole.WriteLine("&e!&r &7Could not find the temporary OAuth API key on the panel.&r");
                 ColoredConsole.WriteLine(
-                    "&8You can delete it in FeatherPanel → Account → API keys.&r");
+                    "&8You can delete it in AegisOne → Account → API keys.&r");
                 AnsiConsole.WriteLine();
             }
             return;
@@ -653,7 +653,7 @@ public static class ConfigureOAuth
         {
             ColoredConsole.WriteLine("&8Keeping temporary OAuth API key on the panel.&r");
             ColoredConsole.WriteLine(
-                "&8To disconnect later: FeatherPanel → Account → API keys → delete this client.&r");
+                "&8To disconnect later: AegisOne → Account → API keys → delete this client.&r");
             AnsiConsole.WriteLine();
             return;
         }
@@ -668,7 +668,7 @@ public static class ConfigureOAuth
         {
             ColoredConsole.WriteLine($"&e!&r &7Could not delete temporary OAuth API key: {ex.Message}&r");
             ColoredConsole.WriteLine(
-                "&8You can delete it in FeatherPanel → Account → API keys.&r");
+                "&8You can delete it in AegisOne → Account → API keys.&r");
             AnsiConsole.WriteLine();
         }
     }

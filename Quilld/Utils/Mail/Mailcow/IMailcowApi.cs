@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>Outcome of a mailcow API call. <see cref="Raw"/> keeps mailcow's own log text for diagnostics.</summary>
 public sealed record MailcowResult(bool Ok, string Raw = "")

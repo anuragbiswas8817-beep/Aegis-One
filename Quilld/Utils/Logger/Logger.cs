@@ -1,8 +1,8 @@
 using System.IO.Compression;
 using System.Text;
-using FeatherQuilld.Utils;
+using AegisOneQuilld.Utils;
 
-namespace FeatherQuilld.Utils.Logger;
+namespace AegisOneQuilld.Utils.Logger;
 
 /// <summary>
 /// Minecraft-style logger: colored console + <c>logs/latest.log</c>,

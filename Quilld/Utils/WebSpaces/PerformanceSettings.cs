@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>
 /// Per-WebSpace delivery settings pushed by the panel (<c>performance_settings</c>): on-the-fly WebP/AVIF images and

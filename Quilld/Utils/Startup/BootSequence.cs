@@ -1,7 +1,7 @@
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherQuilld.Utils.Startup;
+namespace AegisOneQuilld.Utils.Startup;
 
 /// <summary>
 /// Boot checklist with a framed ready summary.

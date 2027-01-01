@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Auth;
+namespace AegisOneQuilld.Utils.Auth;
 
 /// <summary>Permission strings carried in console JWTs.</summary>
 public static class ConsolePermissions

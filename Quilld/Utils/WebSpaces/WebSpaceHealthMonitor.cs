@@ -3,14 +3,14 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
 using System.Text.Json.Serialization;
-using FeatherQuilld.Utils.Docker;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.Proxy;
+using AegisOneQuilld.Utils.Docker;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Proxy;
 using Microsoft.Extensions.Hosting;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <param name="Ok">Null when the site was not checked: stopped on purpose, suspended, installing, or nothing to probe.</param>
 /// <param name="ContainerState">Null for sites without a container, or when Docker did not answer.</param>
@@ -134,7 +134,7 @@ public sealed class WebSpaceHealthMonitor : BackgroundService
 
         using var request = new HttpRequestMessage(
             HttpMethod.Get, new UriBuilder("http", address.ToString(), space.BackendPort, "/").Uri);
-        request.Headers.TryAddWithoutValidation("User-Agent", "FeatherQuilld-HealthCheck");
+        request.Headers.TryAddWithoutValidation("User-Agent", "AegisOneQuilld-HealthCheck");
         if (space.Domains.FirstOrDefault(WebSpaceValidation.IsValidDomain) is { } domain)
             request.Headers.Host = domain.Trim().TrimEnd('.');
         // Same header the proxy sends; without it many apps only answer with a redirect to https.

@@ -2,9 +2,9 @@ using System.IO.Compression;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace FeatherQuilld.Utils.Logger;
+namespace AegisOneQuilld.Utils.Logger;
 
-/// <summary>Reads FeatherQuilld daemon log files from the configured logs directory.</summary>
+/// <summary>Reads AegisOneQuilld daemon log files from the configured logs directory.</summary>
 public static partial class SystemLogReader
 {
     private const int MaxLines = 5000;

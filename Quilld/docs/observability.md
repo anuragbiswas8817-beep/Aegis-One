@@ -1,6 +1,6 @@
 # Observability: health probes, Prometheus and Grafana
 
-FeatherQuilld exposes:
+AegisOneQuilld exposes:
 
 | Endpoint | Auth | Purpose |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ description, timing and data (paths, free bytes, proxy provider, last reload, pa
 
 ## Configuration
 
-In `/etc/featherquilld/config.yml`, under `api:`:
+In `/etc/aegisonequilld/config.yml`, under `api:`:
 
 ```yaml
 api:
@@ -72,68 +72,68 @@ endpoint and status code), the daemon exports:
 
 | Metric | Type | Labels | Meaning |
 | --- | --- | --- | --- |
-| `featherquilld_build_info` | gauge | `version`, `node` | always 1 |
-| `featherquilld_uptime_seconds` | gauge | | daemon uptime |
-| `featherquilld_maintenance_mode` | gauge | | 1 in maintenance mode |
-| `featherquilld_panel_reachable` | gauge | | 1 when the last panel sync worked |
-| `featherquilld_webspaces` | gauge | | WebSpaces on the node |
-| `featherquilld_webspaces_by_state` | gauge | `state` | running / stopped / starting / stopping |
-| `featherquilld_webspaces_by_status` | gauge | `status` | installed / installing / reinstalling / failed |
-| `featherquilld_webspaces_suspended` | gauge | | suspended WebSpaces |
-| `featherquilld_webspaces_waf_enabled` | gauge | | WebSpaces with the firewall on |
-| `featherquilld_domains` | gauge | | routed domains |
-| `featherquilld_webspace_info` | gauge | `webspace`, `name`, `runtime`, `state`, `status` | always 1 (join on `webspace`) |
-| `featherquilld_webspace_up` | gauge | `webspace` | 1 when running |
-| `featherquilld_webspace_suspended`, `_waf_enabled`, `_domains` | gauge | `webspace` | per WebSpace |
-| `featherquilld_webspace_disk_limit_bytes`, `_memory_limit_bytes`, `_cpu_limit` | gauge | `webspace` | limits (0 = unlimited) |
-| `featherquilld_webspace_bandwidth_used_bytes`, `_bandwidth_limit_bytes` | gauge | `webspace` | bandwidth this period |
-| `featherquilld_proxy_enabled`, `featherquilld_proxy_running` | gauge | `provider` | proxy managed / process running |
-| `featherquilld_proxy_reloads_total` | counter | `provider`, `action` (`reload` / `start`), `result` | proxy reload / start commands |
-| `featherquilld_proxy_reload_duration_seconds` | histogram | `provider`, `action` | reload command duration |
-| `featherquilld_proxy_last_reload_success` | gauge | `provider` | 1 when the last reload worked |
-| `featherquilld_proxy_last_reload_timestamp_seconds` | gauge | `provider` | time of the last reload |
-| `featherquilld_proxy_config_rebuilds_total` | counter | `provider`, `result` | proxy config regenerations |
-| `featherquilld_waf_events_total` | counter | `webspace`, `category`, `action` (`blocked` / `detected`) | firewall events recorded since start |
-| `featherquilld_sftp_auth_failures_total` | counter | | failed SFTP logins |
-| `featherquilld_sftp_lockouts_total` | counter | | SFTP brute-force lockouts |
-| `featherquilld_host_cpu_percent`, `_cpu_threads` | gauge | | host CPU |
-| `featherquilld_host_memory_total_bytes`, `_used_bytes`, `featherquilld_host_swap_*` | gauge | | host memory / swap |
-| `featherquilld_host_load` | gauge | `window` (`1m`, `5m`, `15m`) | load average |
-| `featherquilld_data_disk_total_bytes`, `_free_bytes` | gauge | `path` | disk holding WebSpace data |
+| `aegisonequilld_build_info` | gauge | `version`, `node` | always 1 |
+| `aegisonequilld_uptime_seconds` | gauge | | daemon uptime |
+| `aegisonequilld_maintenance_mode` | gauge | | 1 in maintenance mode |
+| `aegisonequilld_panel_reachable` | gauge | | 1 when the last panel sync worked |
+| `aegisonequilld_webspaces` | gauge | | WebSpaces on the node |
+| `aegisonequilld_webspaces_by_state` | gauge | `state` | running / stopped / starting / stopping |
+| `aegisonequilld_webspaces_by_status` | gauge | `status` | installed / installing / reinstalling / failed |
+| `aegisonequilld_webspaces_suspended` | gauge | | suspended WebSpaces |
+| `aegisonequilld_webspaces_waf_enabled` | gauge | | WebSpaces with the firewall on |
+| `aegisonequilld_domains` | gauge | | routed domains |
+| `aegisonequilld_webspace_info` | gauge | `webspace`, `name`, `runtime`, `state`, `status` | always 1 (join on `webspace`) |
+| `aegisonequilld_webspace_up` | gauge | `webspace` | 1 when running |
+| `aegisonequilld_webspace_suspended`, `_waf_enabled`, `_domains` | gauge | `webspace` | per WebSpace |
+| `aegisonequilld_webspace_disk_limit_bytes`, `_memory_limit_bytes`, `_cpu_limit` | gauge | `webspace` | limits (0 = unlimited) |
+| `aegisonequilld_webspace_bandwidth_used_bytes`, `_bandwidth_limit_bytes` | gauge | `webspace` | bandwidth this period |
+| `aegisonequilld_proxy_enabled`, `aegisonequilld_proxy_running` | gauge | `provider` | proxy managed / process running |
+| `aegisonequilld_proxy_reloads_total` | counter | `provider`, `action` (`reload` / `start`), `result` | proxy reload / start commands |
+| `aegisonequilld_proxy_reload_duration_seconds` | histogram | `provider`, `action` | reload command duration |
+| `aegisonequilld_proxy_last_reload_success` | gauge | `provider` | 1 when the last reload worked |
+| `aegisonequilld_proxy_last_reload_timestamp_seconds` | gauge | `provider` | time of the last reload |
+| `aegisonequilld_proxy_config_rebuilds_total` | counter | `provider`, `result` | proxy config regenerations |
+| `aegisonequilld_waf_events_total` | counter | `webspace`, `category`, `action` (`blocked` / `detected`) | firewall events recorded since start |
+| `aegisonequilld_sftp_auth_failures_total` | counter | | failed SFTP logins |
+| `aegisonequilld_sftp_lockouts_total` | counter | | SFTP brute-force lockouts |
+| `aegisonequilld_host_cpu_percent`, `_cpu_threads` | gauge | | host CPU |
+| `aegisonequilld_host_memory_total_bytes`, `_used_bytes`, `aegisonequilld_host_swap_*` | gauge | | host memory / swap |
+| `aegisonequilld_host_load` | gauge | `window` (`1m`, `5m`, `15m`) | load average |
+| `aegisonequilld_data_disk_total_bytes`, `_free_bytes` | gauge | `path` | disk holding WebSpace data |
 
 Firewall events are counted when the daemon folds new access / audit log lines into a WebSpace's firewall history
 (the same data as the panel's firewall dashboard), so they show up with that delay.
 
 ## Prometheus
 
-1. Set a scrape token and (optionally) a dedicated port, then restart: `systemctl restart featherquilld`.
-2. Put the token in a file only Prometheus can read, e.g. `/etc/prometheus/featherquilld.token`.
+1. Set a scrape token and (optionally) a dedicated port, then restart: `systemctl restart aegisonequilld`.
+2. Put the token in a file only Prometheus can read, e.g. `/etc/prometheus/aegisonequilld.token`.
 3. Add a job like [`contrib/prometheus/prometheus.yml`](../contrib/prometheus/prometheus.yml):
 
 ```yaml
 scrape_configs:
-  - job_name: featherquilld
+  - job_name: aegisonequilld
     metrics_path: /metrics
     authorization:
       type: Bearer
-      credentials_file: /etc/prometheus/featherquilld.token
+      credentials_file: /etc/prometheus/aegisonequilld.token
     static_configs:
       - targets: ['node1.example.com:9464']
 ```
 
 Example alerts (proxy down, reload failing, panel unreachable, disk low, failed installs, firewall spikes, SFTP brute
-force) are in [`contrib/prometheus/featherquilld-alerts.yml`](../contrib/prometheus/featherquilld-alerts.yml).
+force) are in [`contrib/prometheus/aegisonequilld-alerts.yml`](../contrib/prometheus/aegisonequilld-alerts.yml).
 
 Quick check from the node:
 
 ```sh
-curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:9464/metrics | grep ^featherquilld_
+curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:9464/metrics | grep ^aegisonequilld_
 curl -s http://127.0.0.1:9464/health/ready
 ```
 
 ## Grafana
 
-Import [`contrib/grafana/featherquilld.json`](../contrib/grafana/featherquilld.json) (Dashboards → New → Import) and pick
+Import [`contrib/grafana/aegisonequilld.json`](../contrib/grafana/aegisonequilld.json) (Dashboards → New → Import) and pick
 your Prometheus data source. It has node status, WebSpaces, reverse proxy & firewall, host and daemon runtime rows,
 filterable by `job` and `instance`.
 

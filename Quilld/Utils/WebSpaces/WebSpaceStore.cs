@@ -2,17 +2,17 @@ using System.Collections.Concurrent;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.Config.System;
-using FeatherQuilld.Utils.Docker;
-using FeatherQuilld.Utils.Proxy;
-using FeatherQuilld.Utils.Remote;
-using FeatherQuilld.Utils.WebSpaces.Disk;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
-using FeatherQuilld.Utils.Logger;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Docker;
+using AegisOneQuilld.Utils.Proxy;
+using AegisOneQuilld.Utils.Remote;
+using AegisOneQuilld.Utils.WebSpaces.Disk;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Logger;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>
 /// WebSpace registry. Create is Wings-style: panel POSTs uuid, daemon pulls config/install from panel.
@@ -1003,7 +1003,7 @@ public sealed class WebSpaceStore : IWebSpaceFsAccess
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
                     ".local", "share", "caddy", "certificates"),
                 "/var/lib/caddy/.local/share/caddy/certificates",
-                "/var/lib/featherquilld/caddy/certificates",
+                "/var/lib/aegisonequilld/caddy/certificates",
             };
 
             foreach (var root in candidates)

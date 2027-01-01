@@ -1,12 +1,12 @@
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.Mail;
-using FeatherQuilld.Utils.Proxy;
-using FeatherQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.Mail;
+using AegisOneQuilld.Utils.Proxy;
+using AegisOneQuilld.Utils.WebSpaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Controllers;
+namespace AegisOneQuilld.Controllers;
 
 [Tags("Mail")]
 [Authorize]

@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Prometheus;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Observability;
+namespace AegisOneQuilld.Utils.Observability;
 
 /// <summary>Wires health probes and the Prometheus endpoint into the daemon host.</summary>
 public static class ObservabilitySetup
@@ -11,7 +11,7 @@ public static class ObservabilitySetup
     public const string LiveTag = "live";
     public const string ReadyTag = "ready";
 
-    public static void AddFeatherQuilldObservability(this IServiceCollection services, AppConfig config)
+    public static void AddAegisOneQuilldObservability(this IServiceCollection services, AppConfig config)
     {
         var timeout = TimeSpan.FromSeconds(5);
         services.AddHealthChecks()
@@ -31,10 +31,10 @@ public static class ObservabilitySetup
             : null;
 
     /// <summary>Access guard; must run before authentication.</summary>
-    public static void UseFeatherQuilldObservabilityGuard(this WebApplication app) =>
+    public static void UseAegisOneQuilldObservabilityGuard(this WebApplication app) =>
         app.UseMiddleware<ObservabilityAccessMiddleware>();
 
-    public static void MapFeatherQuilldObservability(this WebApplication app, AppConfig config)
+    public static void MapAegisOneQuilldObservability(this WebApplication app, AppConfig config)
     {
         if (config.Api.Health.Enabled)
         {

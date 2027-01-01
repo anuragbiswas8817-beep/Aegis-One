@@ -1,6 +1,6 @@
 # fqctl
 
-Tiny privileged filesystem helper for FeatherQuilld. Replaces ad-hoc
+Tiny privileged filesystem helper for AegisOneQuilld. Replaces ad-hoc
 `umount -l` / `chown -R` shells with stable argv and exit codes so the
 daemon can later drop full root and keep only this binary setuid /
 capability-scoped.
@@ -33,5 +33,5 @@ make -C native/fqctl install   # → bins/fqctl
 make build-fqctl
 ```
 
-Override path with `system.fqctl_path` or `FQCTL_BIN`. When missing, FeatherQuilld
+Override path with `system.fqctl_path` or `FQCTL_BIN`. When missing, AegisOneQuilld
 falls back to system `umount` / `chown`.

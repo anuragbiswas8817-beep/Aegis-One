@@ -2,7 +2,7 @@ using FubarDev.FtpServer;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-namespace FeatherQuilld.Utils.Ftp;
+namespace AegisOneQuilld.Utils.Ftp;
 
 /// <summary>Wraps <see cref="IFtpServerHost"/> as an <see cref="IHostedService"/>.</summary>
 internal sealed class FtpServerHostedService : IHostedService

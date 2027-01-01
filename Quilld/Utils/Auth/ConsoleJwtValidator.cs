@@ -1,11 +1,11 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.WebSpaces;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.WebSpaces;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Auth;
+namespace AegisOneQuilld.Utils.Auth;
 
 /// <summary>
 /// Validates panel-issued WebSpace console JWTs (HS256, kid = TokenId, secret = Token).

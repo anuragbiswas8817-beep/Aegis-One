@@ -1,0 +1,26 @@
+complete -c aegisonequilld -c quilld -f
+
+complete -c aegisonequilld -c quilld -n __fish_use_subcommand -a configure -d 'Interactive wizard (OAuth / join-data)'
+complete -c aegisonequilld -c quilld -n __fish_use_subcommand -a help -d 'Show usage'
+complete -c aegisonequilld -c quilld -n __fish_use_subcommand -a version -d 'Print version'
+
+complete -c aegisonequilld -c quilld -s h -l help -d 'Show usage'
+complete -c aegisonequilld -c quilld -s v -l version -d 'Print version'
+complete -c aegisonequilld -c quilld -s c -l config -r -d 'Config file'
+
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l join-data -d 'Join YAML from AegisOne'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l panel-url -d 'Panel URL for OAuth device-code setup'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l node-ip -d 'This machine public IP for the web node'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l callback-host -d 'Deprecated alias for --node-ip'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l allow-insecure -d 'Allow insecure TLS to the panel'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l keep-oauth-key -d 'Keep the temporary OAuth API key'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l node-name -d 'Web node name'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l node-fqdn -d 'Web node FQDN'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l location-id -d 'Web location id'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l daemon-listen -d 'Daemon listen port'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l sftp-port -d 'SFTP port'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l daemon-base -d 'Daemon data directory'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l install-service -d 'Install the systemd unit'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l no-service -d 'Skip systemd setup'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -l override -d 'Replace an existing config'
+complete -c aegisonequilld -c quilld -n '__fish_seen_subcommand_from configure' -s q -l quiet -d 'Non-interactive / quiet'

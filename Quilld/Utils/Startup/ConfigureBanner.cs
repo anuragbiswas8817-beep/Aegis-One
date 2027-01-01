@@ -1,16 +1,16 @@
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherQuilld.Utils.Startup;
+namespace AegisOneQuilld.Utils.Startup;
 
 /// <summary>
-/// Animated header shown during <c>featherquilld configure</c>.
+/// Animated header shown during <c>aegisonequilld configure</c>.
 /// </summary>
 public static class ConfigureBanner
 {
     private const string Teal = "#2DD4BF";
     private const string Ink = "#F4F4F5";
-    private const string Tagline = "Joining web node to FeatherPanel…";
+    private const string Tagline = "Joining web node to AegisOne…";
 
     public static void Print(bool quiet = false)
     {

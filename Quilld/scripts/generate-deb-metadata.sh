@@ -16,14 +16,14 @@ fi
 VERSION="${VERSION#v}"
 TAG="v${VERSION%%~*}"
 MAINTAINER="${DEB_MAINTAINER:-MythicalSystems <support@mythicalsystems.org>}"
-METAINFO="${ROOT}/packaging/featherquilld.metainfo.xml"
+METAINFO="${ROOT}/packaging/aegisonequilld.metainfo.xml"
 CHANGELOG_YAML="${ROOT}/packaging/changelog.yaml"
 CHANGELOG_MD="${ROOT}/CHANGELOG.md"
 
 extract_release_notes() {
   local notes=""
   if [[ ! -f "${CHANGELOG_MD}" ]]; then
-    notes="FeatherQuilld ${VERSION}"
+    notes="AegisOneQuilld ${VERSION}"
     printf '%s' "${notes}"
     return 0
   fi
@@ -49,7 +49,7 @@ extract_release_notes() {
   )"
 
   if [[ -z "${notes}" ]]; then
-    notes="FeatherQuilld ${VERSION}"
+    notes="AegisOneQuilld ${VERSION}"
   fi
 
   printf '%s' "${notes}"
@@ -96,35 +96,35 @@ mapfile -t note_lines < <(printf '%s\n' "${notes}")
   cat <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="service">
-  <id>org.mythicalsystems.FeatherQuilld</id>
-  <name>FeatherQuilld</name>
-  <summary>Web hosting node daemon for FeatherPanel</summary>
+  <id>org.mythicalsystems.AegisOneQuilld</id>
+  <name>AegisOneQuilld</name>
+  <summary>Web hosting node daemon for AegisOne</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
   <developer_name>MythicalSystems</developer_name>
-  <launchable type="service-name">featherquilld.service</launchable>
-  <url type="homepage">https://github.com/mythicalltd/featherquilld</url>
-  <url type="bugtracker">https://github.com/mythicalltd/featherquilld/issues</url>
-  <url type="vcs-browser">https://github.com/mythicalltd/featherquilld</url>
+  <launchable type="service-name">aegisonequilld.service</launchable>
+  <url type="homepage">https://github.com/anuragbiswas8817-beep/Aegis-One</url>
+  <url type="bugtracker">https://github.com/anuragbiswas8817-beep/Aegis-One/issues</url>
+  <url type="vcs-browser">https://github.com/anuragbiswas8817-beep/Aegis-One</url>
   <categories>
     <category>System</category>
   </categories>
   <keywords>
-    <keyword>featherpanel</keyword>
+    <keyword>aegisone</keyword>
     <keyword>web-hosting</keyword>
     <keyword>quilld</keyword>
   </keywords>
   <description>
     <p>
-      FeatherQuilld is FeatherPanel&apos;s web hosting node daemon. It manages
+      AegisOneQuilld is AegisOne&apos;s web hosting node daemon. It manages
       WebSpaces, reverse proxy, SFTP/FTP, and exposes an HTTP API for the panel.
     </p>
     <p>Features include:</p>
     <ul>
       <li>WebSpace lifecycle management</li>
       <li>HTTP API and built-in SFTP/FTP access</li>
-      <li>Interactive first-run configuration via <code>featherquilld configure</code></li>
-      <li>OAuth2 device-code quick setup with FeatherPanel</li>
+      <li>Interactive first-run configuration via <code>aegisonequilld configure</code></li>
+      <li>OAuth2 device-code quick setup with AegisOne</li>
       <li>systemd service integration for production deployments</li>
     </ul>
   </description>

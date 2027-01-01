@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Services;
+namespace AegisOneQuilld.Utils.Services;
 
 /// <summary>
 /// Tracks daemon runtime state for health probes and maintenance mode.

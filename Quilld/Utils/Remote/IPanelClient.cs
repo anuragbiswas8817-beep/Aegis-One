@@ -1,9 +1,9 @@
-using FeatherQuilld.Utils.Sftp;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AegisOneQuilld.Utils.Sftp;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Remote;
+namespace AegisOneQuilld.Utils.Remote;
 
-/// <summary>HTTP client seam for FeatherPanel quilld-remote API routes.</summary>
+/// <summary>HTTP client seam for AegisOne quilld-remote API routes.</summary>
 public interface IPanelClient
 {
     Task<AppConfig> FetchRuntimeConfigAsync(CancellationToken cancellationToken = default);

@@ -1,8 +1,8 @@
 using System.Security.Cryptography;
 using System.Text;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 public sealed class WebSpaceUploadTokenPayload
 {

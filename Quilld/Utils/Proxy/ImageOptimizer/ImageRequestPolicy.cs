@@ -2,7 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace FeatherQuilld.Utils.Proxy.ImageOptimizer;
+namespace AegisOneQuilld.Utils.Proxy.ImageOptimizer;
 
 public enum ImageOutputFormat
 {

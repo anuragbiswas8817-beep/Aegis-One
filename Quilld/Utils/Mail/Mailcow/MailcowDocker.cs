@@ -1,7 +1,7 @@
 using System.Diagnostics;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// Runs commands inside mailcow containers. mailcow spreads its stack over many

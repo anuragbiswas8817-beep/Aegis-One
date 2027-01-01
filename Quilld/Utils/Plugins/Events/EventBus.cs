@@ -1,6 +1,6 @@
-using FeatherQuilld.Plugins.Events;
+using AegisOneQuilld.Plugins.Events;
 
-namespace FeatherQuilld.Utils.Plugins.Events;
+namespace AegisOneQuilld.Utils.Plugins.Events;
 
 /// <summary>Priority-ordered event bus with cancel/replace semantics.</summary>
 public sealed class EventBus : IEventBus

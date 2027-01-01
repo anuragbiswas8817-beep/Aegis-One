@@ -1,13 +1,13 @@
 using System.Collections.Concurrent;
 using Docker.DotNet;
 using Docker.DotNet.Models;
-using FeatherQuilld.Utils.Config.Docker;
-using FeatherQuilld.Utils.Docker;
-using FeatherQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Config.Docker;
+using AegisOneQuilld.Utils.Docker;
+using AegisOneQuilld.Utils.Logger;
 using Newtonsoft.Json;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 public sealed record WebSpaceUtilizationResponse(
     Guid Uuid,

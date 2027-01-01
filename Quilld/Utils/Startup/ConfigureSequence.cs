@@ -1,8 +1,8 @@
-using FeatherQuilld.Utils;
+using AegisOneQuilld.Utils;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherQuilld.Utils.Startup;
+namespace AegisOneQuilld.Utils.Startup;
 
 /// <summary>
 /// Animated configure checklist with Minecraft-style detail lines.
@@ -164,15 +164,15 @@ public sealed class ConfigureSequence
     {
         AnsiConsole.WriteLine();
         ColoredConsole.WriteLine("&e&lUsage:&r");
-        ColoredConsole.WriteLine("  &7featherquilld configure&r                              &8Interactive wizard (OAuth / join-data)&r");
-        ColoredConsole.WriteLine("  &7featherquilld configure &b--join-data &f<base64>&r      &8From FeatherPanel&r");
-        ColoredConsole.WriteLine("  &7featherquilld configure &b--panel-url &f<url>&r         &8OAuth device-code setup&r");
-        ColoredConsole.WriteLine("  &7featherquilld configure &b--node-ip &f<ip>&r            &8This machine's public IP&r");
-        ColoredConsole.WriteLine("  &7featherquilld configure &b--location-id &f<id>&r        &8Existing web location (or create interactively)&r");
-        ColoredConsole.WriteLine("  &7featherquilld configure &b--behind-proxy&r              &8Node behind Cloudflare/nginx/Caddy&r");
-        ColoredConsole.WriteLine("  &7featherquilld configure &b--install-service&r           &8Auto-install systemd&r");
-        ColoredConsole.WriteLine("  &7featherquilld configure &b--no-service&r                &8Skip systemd setup&r");
-        ColoredConsole.WriteLine("  &7featherquilld configure &b--override&r                  &8Replace existing config&r");
+        ColoredConsole.WriteLine("  &7aegisonequilld configure&r                              &8Interactive wizard (OAuth / join-data)&r");
+        ColoredConsole.WriteLine("  &7aegisonequilld configure &b--join-data &f<base64>&r      &8From AegisOne&r");
+        ColoredConsole.WriteLine("  &7aegisonequilld configure &b--panel-url &f<url>&r         &8OAuth device-code setup&r");
+        ColoredConsole.WriteLine("  &7aegisonequilld configure &b--node-ip &f<ip>&r            &8This machine's public IP&r");
+        ColoredConsole.WriteLine("  &7aegisonequilld configure &b--location-id &f<id>&r        &8Existing web location (or create interactively)&r");
+        ColoredConsole.WriteLine("  &7aegisonequilld configure &b--behind-proxy&r              &8Node behind Cloudflare/nginx/Caddy&r");
+        ColoredConsole.WriteLine("  &7aegisonequilld configure &b--install-service&r           &8Auto-install systemd&r");
+        ColoredConsole.WriteLine("  &7aegisonequilld configure &b--no-service&r                &8Skip systemd setup&r");
+        ColoredConsole.WriteLine("  &7aegisonequilld configure &b--override&r                  &8Replace existing config&r");
         AnsiConsole.WriteLine();
     }
 
@@ -273,14 +273,14 @@ public sealed class ConfigureSequence
         else if (!summary.ServiceSkipped)
         {
             rows.Add(new Markup(ColoredConsole.ToMarkup(
-                "&7service &8not installed&r &8— &7run &fsudo featherquilld configure --install-service&r")));
+                "&7service &8not installed&r &8— &7run &fsudo aegisonequilld configure --install-service&r")));
         }
 
         rows.Add(new Text(""));
         rows.Add(new Markup(ColoredConsole.ToMarkup(
             summary.ServiceStarted
-                ? "&8Daemon is live &fsystemctl status featherquilld&r"
-                : "&8Start the daemon: &fsystemctl start featherquilld&r &8(or &ffeatherquilld&8 for foreground)&r")));
+                ? "&8Daemon is live &fsystemctl status aegisonequilld&r"
+                : "&8Start the daemon: &fsystemctl start aegisonequilld&r &8(or &faegisonequilld&8 for foreground)&r")));
 
         return new Panel(new Rows(rows))
             .Header($"[bold {Teal}] ready [/]", Justify.Center)

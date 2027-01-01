@@ -3,20 +3,20 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Docker.DotNet;
 using Docker.DotNet.Models;
-using FeatherQuilld.Utils.Config.Docker;
-using FeatherQuilld.Utils.Docker;
-using FeatherQuilld.Utils.Logger;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Config.Docker;
+using AegisOneQuilld.Utils.Docker;
+using AegisOneQuilld.Utils.Logger;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>
 /// Optional per-WebSpace Redis sidecar (<c>redis:alpine</c>) + connection metadata under
-/// <c>.featherquilld/redis.json</c>. PHP reaches it as hostname <c>redis</c> via Docker link/alias.
+/// <c>.aegisonequilld/redis.json</c>. PHP reaches it as hostname <c>redis</c> via Docker link/alias.
 /// </summary>
 public static class WebSpaceRedisAddon
 {
-    public const string RelativePath = ".featherquilld/redis.json";
+    public const string RelativePath = ".aegisonequilld/redis.json";
     public const string Image = "redis:alpine";
     public const string HostnameAlias = "redis";
 
@@ -50,7 +50,7 @@ public static class WebSpaceRedisAddon
 
     public static void Write(string dataPath, RedisAddonConfig config)
     {
-        Directory.CreateDirectory(Path.Combine(dataPath, ".featherquilld"));
+        Directory.CreateDirectory(Path.Combine(dataPath, ".aegisonequilld"));
         if (string.IsNullOrWhiteSpace(config.Password))
             config.Password = GeneratePassword();
         config.Host = HostnameAlias;

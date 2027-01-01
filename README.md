@@ -18,6 +18,7 @@ Upstream copyright and licence notices are unchanged.
 | --- | --- |
 | `panel/` | The **AegisOne** panel — PHP backend (`panel/backend`), Next.js frontend (`panel/frontendv2`), the `AegisOneCli` installer/CLI (`panel/cli`), the MCP server (`panel/mcp`, `@aegisone/mcp`), the async runner (`panel/runner`) and the installer scripts (`panel/installer`, `panel/deploy`). |
 | `wings/` | **AegisOneWings** — the Go node daemon (module `github.com/anuragbiswas8817-beep/Aegis-One/wings`): HTTP + SFTP API, Docker-backed server lifecycle, backups and metrics. See [`wings/README.md`](wings/README.md) for installation. |
+| `Quilld/` | **AegisOneQuilld** — the C#/.NET web-hosting node daemon (WebSpaces, reverse proxy, SFTP/FTP, mail): HTTP API for the panel's web nodes. See [`Quilld/README.md`](Quilld/README.md) for installation. |
 | `assets/` | AegisOne logo (`logo.svg`, `logo.png`). |
 
 Component names inside the panel keep their suffixes under the new brand, e.g.
@@ -84,7 +85,8 @@ scripts are fetched raw from the repo, panel images from
 `ghcr.io/anuragbiswas8817-beep/aegisone-*`, and the Wings binary from the
 repo's GitHub releases (`wings_linux_amd64` / `wings_linux_arm64`). Publishing
 workflows live in the repo-root `.github/workflows/` (`panel-docker-release`,
-`panel-nightly`, `wings-release`, `wings-nightly`) — tag `v*` to publish.
+`panel-nightly`, `wings-release`, `wings-nightly`, `quilld-ci`, `quilld-nightly`,
+`quilld-release`) — tag `v*` to publish.
 
 From a clone you can also install entirely offline/from LAN files:
 

@@ -3,10 +3,10 @@ using System.Text;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherQuilld.Utils.Startup;
+namespace AegisOneQuilld.Utils.Startup;
 
 /// <summary>
-/// FeatherWings-inspired startup banner: animated FIGlet monogram with a teal
+/// AegisOneWings-inspired startup banner: animated FIGlet monogram with a teal
 /// gradient sweep, typewriter tagline, and framed metadata panel.
 /// </summary>
 public static class StartupBanner
@@ -14,7 +14,7 @@ public static class StartupBanner
     private const string Teal = "#2DD4BF";
     private const string Ink = "#F4F4F5";
 
-    private const string Tagline = "Light as a feather, sharp as a quill.";
+    private const string Tagline = "Sharp as a quill, guarded by AegisOne.";
 
     public static string Version { get; } =
         typeof(StartupBanner).Assembly
@@ -106,7 +106,7 @@ public static class StartupBanner
         if (showMeta)
         {
             rows.Add(new Text(""));
-            rows.Add(Align.Center(new Markup($"[grey]© {DateTime.UtcNow.Year} FeatherQuilld[/]")));
+            rows.Add(Align.Center(new Markup($"[grey]© {DateTime.UtcNow.Year} AegisOneQuilld[/]")));
         }
 
         return new Panel(new Rows(rows))

@@ -3,7 +3,7 @@ using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 
-namespace FeatherQuilld.Utils.Dns;
+namespace AegisOneQuilld.Utils.Dns;
 
 /// <summary>Pure helpers for the PowerDNS host package install (config text, port 53 conflicts, schema lookup).</summary>
 public static class PowerDnsInstallConfig

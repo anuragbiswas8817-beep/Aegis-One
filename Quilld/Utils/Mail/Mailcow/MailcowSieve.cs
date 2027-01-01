@@ -1,7 +1,7 @@
 using System.Text;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// Per-mailbox autoresponder for mailcow. mailcow's REST API has no vacation
@@ -13,7 +13,7 @@ namespace FeatherQuilld.Utils.Mail;
 public static class MailcowSieve
 {
     /// <summary>Sieve script name the panel owns per mailbox.</summary>
-    public const string ScriptName = "feather-autorespond";
+    public const string ScriptName = "aegisone-autorespond";
 
     /// <summary>Builds the vacation script. Kept public so tests can assert on the exact script.</summary>
     public static string BuildAutorespondScript(string subject, string body, string email)
@@ -23,7 +23,7 @@ public static class MailcowSieve
         var sb = new StringBuilder();
         sb.AppendLine("require [\"vacation\", \"variables\"];");
         sb.AppendLine();
-        sb.AppendLine("# managed by FeatherQuilld - do not edit manually");
+        sb.AppendLine("# managed by AegisOneQuilld - do not edit manually");
         sb.AppendLine("# :matches (\":contains\") keeps the autoresponder from replying to");
         sb.AppendLine("# list/automated mail, which is what most providers expect.");
         sb.AppendLine("if not exists [\"list-id\", \"list-help\", \"list-unsubscribe\"] {");

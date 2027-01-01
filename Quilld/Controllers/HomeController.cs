@@ -1,10 +1,10 @@
-using FeatherQuilld.Utils.Config;
-using FeatherQuilld.Utils.Startup;
-using FeatherQuilld.Utils.Web;
+using AegisOneQuilld.Utils.Config;
+using AegisOneQuilld.Utils.Startup;
+using AegisOneQuilld.Utils.Web;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace FeatherQuilld.Controllers;
+namespace AegisOneQuilld.Controllers;
 
 /// <summary>
 /// Root landing page for the daemon HTTP surface.

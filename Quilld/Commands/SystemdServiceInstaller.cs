@@ -1,9 +1,9 @@
 using System.Diagnostics;
 using System.Text;
-using FeatherQuilld.Utils;
-using FeatherQuilld.Utils.Config;
+using AegisOneQuilld.Utils;
+using AegisOneQuilld.Utils.Config;
 
-namespace FeatherQuilld.Commands;
+namespace AegisOneQuilld.Commands;
 
 public sealed class ServiceInstallResult
 {
@@ -15,13 +15,13 @@ public sealed class ServiceInstallResult
 }
 
 /// <summary>
-/// Installs and enables the <c>featherquilld</c> systemd unit on Linux.
+/// Installs and enables the <c>aegisonequilld</c> systemd unit on Linux.
 /// </summary>
 public static class SystemdServiceInstaller
 {
-    public const string ServiceName = "featherquilld";
-    public const string UnitFileName = "featherquilld.service";
-    public const string DefaultUnitPath = "/etc/systemd/system/featherquilld.service";
+    public const string ServiceName = "aegisonequilld";
+    public const string UnitFileName = "aegisonequilld.service";
+    public const string DefaultUnitPath = "/etc/systemd/system/aegisonequilld.service";
 
     public static bool CanInstall() =>
         OperatingSystem.IsLinux() && RootPrivileges.IsRoot();
@@ -49,7 +49,7 @@ public static class SystemdServiceInstaller
         {
             return new ServiceInstallResult
             {
-                Message = "Could not locate featherquilld binary. Publish first: dotnet publish -c Release -o /usr/local/lib/featherquilld",
+                Message = "Could not locate aegisonequilld binary. Publish first: dotnet publish -c Release -o /usr/local/lib/aegisonequilld",
             };
         }
 
@@ -79,7 +79,7 @@ public static class SystemdServiceInstaller
             UnitPath = unitPath,
             Message = started
                 ? "Service installed and started."
-                : "Service installed check journalctl -u featherquilld.",
+                : "Service installed check journalctl -u aegisonequilld.",
         };
     }
 
@@ -92,22 +92,22 @@ public static class SystemdServiceInstaller
                 return Path.GetFullPath(processPath);
         }
 
-        foreach (var name in new[] { "featherquilld", "FeatherQuilld" })
+        foreach (var name in new[] { "aegisonequilld", "AegisOneQuilld" })
         {
             var published = Path.Combine(AppContext.BaseDirectory, name);
             if (File.Exists(published))
                 return Path.GetFullPath(published);
         }
 
-        return FindOnPath("featherquilld") ?? FindOnPath("quilld") ?? FindOnPath("FeatherQuilld");
+        return FindOnPath("aegisonequilld") ?? FindOnPath("quilld") ?? FindOnPath("AegisOneQuilld");
     }
 
     private static string BuildUnitFile(string executable, string configPath)
     {
         var sb = new StringBuilder();
         sb.AppendLine("[Unit]");
-        sb.AppendLine("Description=FeatherQuilld Web Node Daemon");
-        sb.AppendLine("Documentation=https://github.com/mythicalltd/featherquilld");
+        sb.AppendLine("Description=AegisOneQuilld Web Node Daemon");
+        sb.AppendLine("Documentation=https://github.com/anuragbiswas8817-beep/Aegis-One");
         sb.AppendLine("After=docker.service network-online.target");
         sb.AppendLine("Wants=network-online.target");
         sb.AppendLine("Requires=docker.service");
@@ -115,7 +115,7 @@ public static class SystemdServiceInstaller
         sb.AppendLine("[Service]");
         sb.AppendLine("Type=simple");
         sb.AppendLine("User=root");
-        sb.AppendLine("WorkingDirectory=/etc/featherquilld");
+        sb.AppendLine("WorkingDirectory=/etc/aegisonequilld");
         sb.AppendLine($"ExecStart={Quote(executable)} --config {Quote(configPath)}");
         sb.AppendLine("Restart=on-failure");
         sb.AppendLine("RestartSec=5");

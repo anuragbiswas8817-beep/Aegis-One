@@ -1,9 +1,9 @@
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.WebSpaces;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.WebSpaces;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.Proxy;
+namespace AegisOneQuilld.Utils.Proxy;
 
 /// <summary>Persists daily proxy access-log summaries so analytics can span more than the live log file, and notices OWASP rule updates.</summary>
 public sealed class ProxyLogRetentionHostedService(

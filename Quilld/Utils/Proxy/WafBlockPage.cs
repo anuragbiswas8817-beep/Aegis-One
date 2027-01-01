@@ -1,7 +1,7 @@
 using System.Text;
-using FeatherQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.WebSpaces;
 
-namespace FeatherQuilld.Utils.Proxy;
+namespace AegisOneQuilld.Utils.Proxy;
 
 /// <summary>
 /// Renders and stores the customer's block page.

@@ -47,7 +47,7 @@ interface VersionStatus {
 
 const DEFAULT_OPTIONS = {
     repoOwner: 'anuragbiswas8817-beep',
-    repoName: 'aegisonequilld',
+    repoName: 'Aegis-One',
     downloadUrl: 'https://github.com/anuragbiswas8817-beep/Aegis-Onequilld/releases/latest/download/aegisonequilld',
 };
 

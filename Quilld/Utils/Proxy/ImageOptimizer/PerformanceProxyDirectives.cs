@@ -1,8 +1,8 @@
 using System.Globalization;
 using System.Text;
-using FeatherQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.WebSpaces;
 
-namespace FeatherQuilld.Utils.Proxy.ImageOptimizer;
+namespace AegisOneQuilld.Utils.Proxy.ImageOptimizer;
 
 /// <summary>
 /// Caddyfile / nginx snippets for the per-WebSpace performance settings. Nothing is emitted for a site that has

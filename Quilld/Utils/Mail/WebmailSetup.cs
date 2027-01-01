@@ -1,8 +1,8 @@
 using System.Security.Cryptography;
 using System.Text;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>Compose, SSO secret, and Roundcube token.php for node webmail.</summary>
 public static class WebmailSetup
@@ -88,7 +88,7 @@ public static class WebmailSetup
         "https://" + NormalizeHostname(hostname);
 
     /// <summary>
-    /// Roundcube SSO entrypoint: verifies a short-lived HMAC token minted by FeatherPanel,
+    /// Roundcube SSO entrypoint: verifies a short-lived HMAC token minted by AegisOne,
     /// then logs into IMAP. Does not accept plaintext pass= query params.
     /// </summary>
     public const string TokenPhpSource = """
@@ -120,8 +120,8 @@ public static class WebmailSetup
         }
 
         [$payloadB64, $sigB64] = explode('.', $token, 2);
-        $payloadRaw = feather_webmail_b64url_decode($payloadB64);
-        $sigRaw = feather_webmail_b64url_decode($sigB64);
+        $payloadRaw = aegisone_webmail_b64url_decode($payloadB64);
+        $sigRaw = aegisone_webmail_b64url_decode($sigB64);
         if ($payloadRaw === null || $sigRaw === null) {
             http_response_code(400);
             header('Content-Type: text/plain; charset=utf-8');
@@ -159,7 +159,7 @@ public static class WebmailSetup
         $port = (int) ($data['o'] ?? 993);
         $enc = strtolower((string) ($data['e'] ?? 'ssl'));
 
-        $pass = feather_webmail_decrypt_pass($passEnc, $secret);
+        $pass = aegisone_webmail_decrypt_pass($passEnc, $secret);
         if ($user === '' || $pass === null || $host === '') {
             http_response_code(400);
             header('Content-Type: text/plain; charset=utf-8');
@@ -189,7 +189,7 @@ public static class WebmailSetup
         $rcmail->config->set('default_port', $port > 0 ? $port : 993);
 
         if ($rcmail->login($user, $pass, $imapHost, true)) {
-            $rcmail->session->set('auth_type', 'feather_sso');
+            $rcmail->session->set('auth_type', 'aegisone_sso');
             header('Location: ./?_task=mail');
             exit;
         }
@@ -199,7 +199,7 @@ public static class WebmailSetup
         echo '<!DOCTYPE html><html><body><p>Webmail login failed. Check IMAP host credentials.</p>';
         echo '<p><a href="./">Try Roundcube login</a></p></body></html>';
 
-        function feather_webmail_b64url_decode(string $data): ?string
+        function aegisone_webmail_b64url_decode(string $data): ?string
         {
             $remainder = strlen($data) % 4;
             if ($remainder) {
@@ -209,9 +209,9 @@ public static class WebmailSetup
             return $raw === false ? null : $raw;
         }
 
-        function feather_webmail_decrypt_pass(string $blob, string $secret): ?string
+        function aegisone_webmail_decrypt_pass(string $blob, string $secret): ?string
         {
-            $raw = feather_webmail_b64url_decode($blob);
+            $raw = aegisone_webmail_b64url_decode($blob);
             if ($raw === null || strlen($raw) < 29) {
                 return null;
             }

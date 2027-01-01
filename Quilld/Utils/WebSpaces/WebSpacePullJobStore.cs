@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using System.Text.Json;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 public sealed class WebSpacePullJob
 {
@@ -198,7 +198,7 @@ public sealed class WebSpacePullJobStore
     }
 
     private string IndexPath(Guid uuid) =>
-        Path.Combine(_spaces.EffectiveFsPath(uuid), ".featherquilld", "pull-jobs.json");
+        Path.Combine(_spaces.EffectiveFsPath(uuid), ".aegisonequilld", "pull-jobs.json");
 
     private sealed class PullJobRecord
     {

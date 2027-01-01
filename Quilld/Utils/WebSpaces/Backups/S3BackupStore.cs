@@ -4,9 +4,9 @@ using Amazon;
 using Amazon.Runtime;
 using Amazon.S3;
 using Amazon.S3.Model;
-using FeatherQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Config.System;
 
-namespace FeatherQuilld.Utils.WebSpaces.Backups;
+namespace AegisOneQuilld.Utils.WebSpaces.Backups;
 
 /// <summary>S3-compatible object store with a local sidecar index under BackupDirectory.</summary>
 public sealed class S3BackupStore : IBackupObjectStore, IDisposable

@@ -1,7 +1,7 @@
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using FeatherQuilld.Plugins.Events;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AegisOneQuilld.Plugins.Events;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>Creates the backend selected by <c>system.mail.backend</c>.</summary>
 public static class MailBackendFactory

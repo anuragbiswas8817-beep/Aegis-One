@@ -1,17 +1,17 @@
-using FeatherQuilld.Utils.Config.Api;
-using FeatherQuilld.Utils.Config.Docker;
-using FeatherQuilld.Utils.Config.Remote;
-using FeatherQuilld.Utils.Config.Ftp;
-using FeatherQuilld.Utils.Config.Sentry;
-using FeatherQuilld.Utils.Config.Sftp;
-using FeatherQuilld.Utils.Config.System;
-using FeatherQuilld.Utils.Plugins;
+using AegisOneQuilld.Utils.Config.Api;
+using AegisOneQuilld.Utils.Config.Docker;
+using AegisOneQuilld.Utils.Config.Remote;
+using AegisOneQuilld.Utils.Config.Ftp;
+using AegisOneQuilld.Utils.Config.Sentry;
+using AegisOneQuilld.Utils.Config.Sftp;
+using AegisOneQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Plugins;
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.NamingConventions;
 using IoPath = System.IO.Path;
 using RandomNumberGenerator = System.Security.Cryptography.RandomNumberGenerator;
 
-namespace FeatherQuilld.Utils.Config;
+namespace AegisOneQuilld.Utils.Config;
 
 public class Config
 {
@@ -20,14 +20,14 @@ public class Config
     /// <summary>
     /// Placeholder baked into older auto-generated configs. Not a joined node.
     /// </summary>
-    public const string PlaceholderPanelUrl = "https://panel.mythical.systems";
+    public const string PlaceholderPanelUrl = "https://panel.example.com";
 
     [YamlIgnore]
     public string FilePath { get; set; } = DefaultPath();
 
     public bool Debug { get; set; }
     public bool Quiet { get; set; }
-    public string AppName { get; set; } = "FeatherQuilld";
+    public string AppName { get; set; } = "AegisOneQuilld";
     public Guid Uuid { get; set; } = Guid.NewGuid();
     public string TokenId { get; set; } = GenerateToken(16);
     public string Token { get; set; } = GenerateToken(64);
@@ -44,11 +44,11 @@ public class Config
     public string BearerToken => $"{TokenId}.{Token}";
 
     public static string DefaultPath() =>
-        IoPath.Combine("/etc/featherquilld", DefaultFileName);
+        IoPath.Combine("/etc/aegisonequilld", DefaultFileName);
 
     /// <summary>
     /// Loads config from disk. The system path is never auto-created a missing
-    /// <c>/etc/featherquilld/config.yml</c> means the node is not joined yet.
+    /// <c>/etc/aegisonequilld/config.yml</c> means the node is not joined yet.
     /// An explicit <c>--config</c> path outside /etc may still be created for local/dev.
     /// </summary>
     public static Config Load(string? filePath = null)
@@ -356,7 +356,7 @@ public class Config
         {
             if (Directory.Exists(path))
             {
-                var probe = IoPath.Combine(path, $".featherquilld-write-{Guid.NewGuid():N}");
+                var probe = IoPath.Combine(path, $".aegisonequilld-write-{Guid.NewGuid():N}");
                 Directory.CreateDirectory(probe);
                 Directory.Delete(probe);
                 return true;

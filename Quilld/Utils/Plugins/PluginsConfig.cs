@@ -1,6 +1,6 @@
-namespace FeatherQuilld.Utils.Plugins;
+namespace AegisOneQuilld.Utils.Plugins;
 
-using FeatherQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Config.System;
 
 public class PluginsConfig
 {

@@ -1,11 +1,11 @@
-using FeatherQuilld.Plugins.Abstractions;
-using FeatherQuilld.Plugins.Context;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Plugins.Metadata;
+using AegisOneQuilld.Plugins.Abstractions;
+using AegisOneQuilld.Plugins.Context;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Plugins.Metadata;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
-namespace FeatherQuilld.Plugins.Hello;
+namespace AegisOneQuilld.Plugins.Hello;
 
 /// <summary>Sample plugin demonstrating routes, events, settings, Host API, and lifecycle.</summary>
 public sealed class HelloPlugin : IPlugin, IPluginLifecycle
@@ -18,7 +18,7 @@ public sealed class HelloPlugin : IPlugin, IPluginLifecycle
         Name = "Hello Plugin",
         Version = "0.3.0",
         Description = "Sample plugin: routes, hooks, settings, Host API, Cancel/Replace demos.",
-        Author = "FeatherQuilld",
+        Author = "AegisOneQuilld",
         MinHostVersion = "0.1.0",
         Capabilities =
         [

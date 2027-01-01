@@ -1,6 +1,6 @@
 using FxSsh.Services;
 
-namespace FeatherQuilld.Utils.Sftp;
+namespace AegisOneQuilld.Utils.Sftp;
 
 internal sealed class FxSshTransportChannel : ISftpTransportChannel
 {

@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Sftp;
+namespace AegisOneQuilld.Utils.Sftp;
 
 /// <summary>Minimal byte channel used by <see cref="RootedSftpSession"/>.</summary>
 public interface ISftpTransportChannel

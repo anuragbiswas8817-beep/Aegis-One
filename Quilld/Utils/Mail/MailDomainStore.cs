@@ -1,6 +1,6 @@
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// Local domain tracking shared by all backends. Neither docker-mailserver
@@ -13,7 +13,7 @@ internal static class MailDomainStore
     public static string DockerMailserverPath(AppConfig config) => MailPaths.DomainsFile(config);
 
     public static string MailcowPath(AppConfig config) =>
-        Path.Combine(MailcowPaths.Root(config), "feather-domains.txt");
+        Path.Combine(MailcowPaths.Root(config), "aegisone-domains.txt");
 
     public static IReadOnlyList<string> List(string path)
     {

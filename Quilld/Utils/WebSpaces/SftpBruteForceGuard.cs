@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>
 /// In-process brute-force protection for SFTP/FTP logins, keyed per username.

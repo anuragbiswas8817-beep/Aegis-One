@@ -1,10 +1,10 @@
 using System.Text.RegularExpressions;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Plugins.Routing;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Plugins.Routing;
 using Microsoft.AspNetCore.Http;
-using SdkRouteBuilder = FeatherQuilld.Plugins.Routing.RouteBuilder;
+using SdkRouteBuilder = AegisOneQuilld.Plugins.Routing.RouteBuilder;
 
-namespace FeatherQuilld.Utils.Plugins.Routing;
+namespace AegisOneQuilld.Utils.Plugins.Routing;
 
 /// <summary>Collects plugin routes and route hooks until the HTTP pipeline is built.</summary>
 public sealed class RouteRegistry : IRouteRegistry

@@ -1,10 +1,10 @@
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.Dns;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.Dns;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Controllers;
+namespace AegisOneQuilld.Controllers;
 
 [Tags("DNS")]
 [Authorize]

@@ -1,9 +1,9 @@
-using FeatherQuilld.Utils.Config.Ftp;
-using FeatherQuilld.Utils.Logger;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Config.Ftp;
+using AegisOneQuilld.Utils.Logger;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.Ftp;
+namespace AegisOneQuilld.Utils.Ftp;
 
 /// <summary>No-op hosted service when FTP is disabled; logs status when enabled via <see cref="FtpServiceCollectionExtensions"/>.</summary>
 public sealed class FtpHostedService : IHostedService

@@ -1,13 +1,13 @@
 using System.Text;
 using Docker.DotNet;
 using Docker.DotNet.Models;
-using FeatherQuilld.Utils.Config.Docker;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.Remote;
-using FeatherQuilld.Utils.WebSpaces;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Config.Docker;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Remote;
+using AegisOneQuilld.Utils.WebSpaces;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.Docker;
+namespace AegisOneQuilld.Utils.Docker;
 
 /// <summary>Wings-style install container: binds data dir + runs plate install script.</summary>
 public sealed class WebSpaceInstaller

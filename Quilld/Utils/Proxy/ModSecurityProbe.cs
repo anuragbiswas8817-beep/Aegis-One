@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace FeatherQuilld.Utils.Proxy;
+namespace AegisOneQuilld.Utils.Proxy;
 
 /// <summary>Detects host ModSecurity + OWASP CRS for nginx WAF emission.</summary>
 public static class ModSecurityProbe

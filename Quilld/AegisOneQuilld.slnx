@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/plugins/">
+    <Project Path="plugins/Hello/Hello.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="compose.yaml" />
+  </Folder>
+  <Folder Name="/extern/">
+    <Project Path="extern/d0x2a.EmbeddedSsh/src/EmbeddedSsh/EmbeddedSsh.csproj" />
+  </Folder>
+  <Project Path="AegisOneQuilld.Plugins/AegisOneQuilld.Plugins.csproj" />
+  <Project Path="AegisOneQuilld.csproj" />
+  <Project Path="AegisOneQuilld.Tests/AegisOneQuilld.Tests.csproj" />
+</Solution>

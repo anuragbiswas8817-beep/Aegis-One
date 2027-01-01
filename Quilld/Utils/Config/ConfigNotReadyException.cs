@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Config;
+namespace AegisOneQuilld.Utils.Config;
 
 /// <summary>
 /// Thrown when the daemon cannot use the system layout (typically a non-root user
@@ -9,13 +9,13 @@ public sealed class ConfigNotReadyException : Exception
 {
     public const string Hint =
         """
-        FeatherQuilld is not set up for this user.
+        AegisOneQuilld is not set up for this user.
 
-        The daemon will not start until this machine is joined to FeatherPanel
+        The daemon will not start until this machine is joined to AegisOne
         as root (Docker, bind-mounts, and system paths):
 
           sudo quilld configure
-          sudo systemctl enable --now featherquilld
+          sudo systemctl enable --now aegisonequilld
         """;
 
     public ConfigNotReadyException()

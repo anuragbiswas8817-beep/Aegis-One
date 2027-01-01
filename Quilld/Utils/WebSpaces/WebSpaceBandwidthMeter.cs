@@ -1,9 +1,9 @@
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.Proxy;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Proxy;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>Meters monthly HTTP egress from proxy access logs and enforces quota at the edge.</summary>
 public sealed class WebSpaceBandwidthMeter

@@ -1,9 +1,9 @@
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.WebSpaces;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.WebSpaces;
 
-namespace FeatherQuilld.Utils.Proxy;
+namespace AegisOneQuilld.Utils.Proxy;
 
 /// <summary>
 /// Periodically renews Let's Encrypt certificates for SSL-enabled WebSpaces before they expire.

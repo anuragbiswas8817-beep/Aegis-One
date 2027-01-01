@@ -1,9 +1,9 @@
 using System.Collections.Concurrent;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 public enum TransferPhase
 {
@@ -39,7 +39,7 @@ public sealed class TransferProgressService
 
     public TransferProgressService(AppConfig? config = null)
     {
-        var root = config?.System.RootDirectory ?? "/var/lib/featherquilld";
+        var root = config?.System.RootDirectory ?? "/var/lib/aegisonequilld";
         _jobsDir = Path.Combine(root, "jobs", "transfers");
         Directory.CreateDirectory(_jobsDir);
         RecoverFromDisk();

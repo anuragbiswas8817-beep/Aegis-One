@@ -2,12 +2,12 @@ using System.Collections.Concurrent;
 using System.Text;
 using Docker.DotNet;
 using Docker.DotNet.Models;
-using FeatherQuilld.Utils.Config.Docker;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.WebSpaces;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Config.Docker;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.WebSpaces;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.Docker;
+namespace AegisOneQuilld.Utils.Docker;
 
 /// <summary>Runtime Docker container for non-static WebSpaces.</summary>
 public sealed class WebSpaceRuntime : IDisposable
@@ -640,7 +640,7 @@ public sealed class WebSpaceRuntime : IDisposable
         if (string.Equals(space.Runtime, "php", StringComparison.OrdinalIgnoreCase))
         {
             WebSpaceSiteFiles.EnsurePhpIni(dataPath);
-            binds.Add($"{WebSpaceSiteFiles.PhpIniHostPath(dataPath)}:/usr/local/etc/php/conf.d/zz-featherquilld.ini:ro");
+            binds.Add($"{WebSpaceSiteFiles.PhpIniHostPath(dataPath)}:/usr/local/etc/php/conf.d/zz-aegisonequilld.ini:ro");
         }
 
         var hostConfig = new HostConfig

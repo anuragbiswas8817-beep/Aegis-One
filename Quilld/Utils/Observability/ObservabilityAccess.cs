@@ -1,10 +1,10 @@
 using System.Net;
 using System.Security.Cryptography;
 using System.Text;
-using FeatherQuilld.Utils.Config.Api;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AegisOneQuilld.Utils.Config.Api;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Observability;
+namespace AegisOneQuilld.Utils.Observability;
 
 /// <summary>Access rules for the metrics and health endpoints.</summary>
 public static class ObservabilityAccess

@@ -1,6 +1,6 @@
-using FeatherQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.WebSpaces;
 
-namespace FeatherQuilld.Utils.Proxy;
+namespace AegisOneQuilld.Utils.Proxy;
 
 /// <summary>HTTP access/error logs written by generated Caddy/nginx configs.</summary>
 public static class ProxyAccessLogs

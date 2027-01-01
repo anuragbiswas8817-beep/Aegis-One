@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.IO;
+namespace AegisOneQuilld.Utils.IO;
 
 /// <summary>
 /// Path confinement under a filesystem root (WebSpace files / SFTP parity).

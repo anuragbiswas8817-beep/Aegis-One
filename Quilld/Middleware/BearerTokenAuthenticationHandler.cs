@@ -2,11 +2,11 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Encodings.Web;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.Options;
 
-namespace FeatherQuilld.Middleware;
+namespace AegisOneQuilld.Middleware;
 
 /// <summary>
 /// Panel → node auth: validates <c>Authorization: Bearer {token_id}.{token}</c>

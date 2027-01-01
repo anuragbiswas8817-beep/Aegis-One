@@ -3,18 +3,18 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 using System.Text.RegularExpressions;
-using FeatherQuilld.Utils;
-using FeatherQuilld.Utils.Startup;
+using AegisOneQuilld.Utils;
+using AegisOneQuilld.Utils.Startup;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherQuilld.Commands;
+namespace AegisOneQuilld.Commands;
 
 /// <summary>Let's Encrypt certificate issued (or found) for a web node FQDN.</summary>
 public sealed record NodeTlsCertificate(string Domain, string CertPath, string KeyPath);
 
 /// <summary>
-/// FeatherWings-style Certbot flow: animated checklist, interactive port-80 handling,
+/// AegisOneWings-style Certbot flow: animated checklist, interactive port-80 handling,
 /// recovery menu, then restart stopped services.
 /// </summary>
 public static class ConfigureLetsEncrypt
@@ -66,7 +66,7 @@ public static class ConfigureLetsEncrypt
     private const string ManualAuthHook = """
         #!/bin/sh
         set -e
-        WORK_DIR="$FEATHERQUILLD_CERTBOT_WORK"
+        WORK_DIR="$AEGISONEQUILLD_CERTBOT_WORK"
         NAME="_acme-challenge.${CERTBOT_DOMAIN}"
         printf '{"name":"%s","value":"%s"}\n' "$NAME" "${CERTBOT_VALIDATION}" > "$WORK_DIR/challenge.json"
         ELAPSED=0
@@ -123,7 +123,7 @@ public static class ConfigureLetsEncrypt
         AnsiConsole.WriteLine();
         ColoredConsole.WriteLine("&eNo Let's Encrypt certificate was found for this domain.&r");
         ColoredConsole.WriteLine(
-            "&8FeatherQuilld needs a valid certificate when the panel uses HTTPS and this node is not behind a reverse proxy.&r");
+            "&8AegisOneQuilld needs a valid certificate when the panel uses HTTPS and this node is not behind a reverse proxy.&r");
         AnsiConsole.WriteLine();
 
         var generate = AnsiConsole.Confirm(
@@ -480,7 +480,7 @@ public static class ConfigureLetsEncrypt
         reporter.Progress("Starting DNS TXT verification…");
         reporter.Detail("&7Certbot will provide a TXT record to publish&r");
 
-        var workDir = Directory.CreateTempSubdirectory("featherquilld-certbot-").FullName;
+        var workDir = Directory.CreateTempSubdirectory("aegisonequilld-certbot-").FullName;
         try
         {
             var authHook = Path.Combine(workDir, "auth.sh");
@@ -506,7 +506,7 @@ public static class ConfigureLetsEncrypt
                     "-m", email,
                     "--manual-auth-hook", authHook,
                     "--manual-cleanup-hook", cleanupHook);
-                psi.Environment["FEATHERQUILLD_CERTBOT_WORK"] = workDir;
+                psi.Environment["AEGISONEQUILLD_CERTBOT_WORK"] = workDir;
 
                 using var proc = Process.Start(psi)
                                  ?? throw new InvalidOperationException("Failed to start certbot.");
@@ -574,7 +574,7 @@ public static class ConfigureLetsEncrypt
 
             var ready = AnsiConsole.Confirm(
                 ColoredConsole.ToMarkup(
-                    "&7I've added the DNS TXT record&r &8(FeatherQuilld will check public DNS before continuing)&r"),
+                    "&7I've added the DNS TXT record&r &8(AegisOneQuilld will check public DNS before continuing)&r"),
                 false);
             if (ready)
                 return;
@@ -795,7 +795,7 @@ public static class ConfigureLetsEncrypt
             yield return new Markup(ColoredConsole.ToMarkup($"&7services &f{string.Join(", ", units)}&r"));
         yield return new Text("");
         yield return new Markup(ColoredConsole.ToMarkup(
-            "&8Certbot standalone needs port 80. FeatherQuilld can stop these services, get the certificate, then start them again.&r"));
+            "&8Certbot standalone needs port 80. AegisOneQuilld can stop these services, get the certificate, then start them again.&r"));
         if (!string.IsNullOrWhiteSpace(serverIp))
         {
             yield return new Text("");

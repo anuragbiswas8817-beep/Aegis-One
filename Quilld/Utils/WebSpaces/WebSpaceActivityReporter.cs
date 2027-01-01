@@ -1,6 +1,6 @@
-using FeatherQuilld.Utils.Remote;
+using AegisOneQuilld.Utils.Remote;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>Fire-and-forget activity batches to the panel quilld-remote ingest route.</summary>
 public sealed class WebSpaceActivityReporter(IPanelClient panel)

@@ -1,10 +1,10 @@
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 internal static class WebmailPaths
 {
-    public const string ContainerName = "featherquilld-webmail";
+    public const string ContainerName = "aegisonequilld-webmail";
     public const string ComposeFileName = "docker-compose.yml";
     public const string Image = "roundcube/roundcubemail:1.6.9-apache";
     public const int DefaultPort = 8080;

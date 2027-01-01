@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Logger;
+namespace AegisOneQuilld.Utils.Logger;
 
 public enum LoggerLevel
 {

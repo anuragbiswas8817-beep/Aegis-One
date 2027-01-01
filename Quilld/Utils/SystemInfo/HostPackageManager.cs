@@ -5,25 +5,25 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.Dns;
-using FeatherQuilld.Utils.Proxy;
-using FeatherQuilld.Utils.Startup;
-using FeatherQuilld.Utils.WebSpaces.Malware;
-using FeatherQuilld.Utils.Mail;
-using FeatherQuilld.Utils.Config.System;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
-using FeatherQuilld.Utils.Logger;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.Dns;
+using AegisOneQuilld.Utils.Proxy;
+using AegisOneQuilld.Utils.Startup;
+using AegisOneQuilld.Utils.WebSpaces.Malware;
+using AegisOneQuilld.Utils.Mail;
+using AegisOneQuilld.Utils.Config.System;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Logger;
 
-namespace FeatherQuilld.Utils.SystemInfo;
+namespace AegisOneQuilld.Utils.SystemInfo;
 
-/// <summary>Install/remove host packages FeatherQuilld depends on (reverse proxies, Docker).</summary>
+/// <summary>Install/remove host packages AegisOneQuilld depends on (reverse proxies, Docker).</summary>
 public sealed class HostPackageManager
 {
     /// <summary>Mail backend guide shipped with the daemon, linked from the panel's package manager.</summary>
     private const string MailDocsUrl =
-        "https://github.com/MythicalLTD/FeatherQuilld/blob/master/docs/mail-backends.md";
+        "https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/Quilld/docs/mail-backends.md";
 
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromMinutes(5) };
     private static readonly Regex AnsiRegex = new(@"\x1b\[[0-9;]*[A-Za-z]", RegexOptions.Compiled);
@@ -45,7 +45,7 @@ public sealed class HostPackageManager
     static HostPackageManager()
     {
         Http.DefaultRequestHeaders.UserAgent.Add(
-            new ProductInfoHeaderValue("FeatherQuilld", StartupBanner.Version));
+            new ProductInfoHeaderValue("AegisOneQuilld", StartupBanner.Version));
     }
 
     private static readonly string[] ReverseProxyIds = ["caddy", "nginx", "traefik"];
@@ -520,7 +520,7 @@ public sealed class HostPackageManager
                 var path = Path.Combine(dropInDir, name);
                 if (!File.Exists(path))
                     continue;
-                File.Move(path, path + ".disabled-by-featherquilld", overwrite: true);
+                File.Move(path, path + ".disabled-by-aegisonequilld", overwrite: true);
                 logger?.Info(LoggerTypes.Application, $"PowerDNS: disabled {path}");
             }
 
@@ -540,7 +540,7 @@ public sealed class HostPackageManager
             }
 
             await File.WriteAllTextAsync(
-                Path.Combine(dropInDir, "featherquilld.conf"),
+                Path.Combine(dropInDir, "aegisonequilld.conf"),
                 PowerDnsInstallConfig.BuildConfig(apiKey, localAddresses),
                 ct).ConfigureAwait(false);
 
@@ -548,7 +548,7 @@ public sealed class HostPackageManager
             if (dbWarning is not null)
                 warnings.Add(dbWarning);
 
-            var root = Environment.GetEnvironmentVariable("FEATHERQUILLD_ROOT") ?? "/var/lib/featherquilld";
+            var root = Environment.GetEnvironmentVariable("AEGISONEQUILLD_ROOT") ?? "/var/lib/aegisonequilld";
             var keyDir = Path.Combine(root, "dns");
             Directory.CreateDirectory(keyDir);
             await File.WriteAllTextAsync(Path.Combine(keyDir, "powerdns-api-key"), apiKey + "\n", ct).ConfigureAwait(false);
@@ -587,7 +587,7 @@ public sealed class HostPackageManager
         var dir = Path.GetDirectoryName(db)!;
         // Build at a temp path and rename only once the whole schema applied, so a failed run never
         // leaves a half-initialized database at the final path.
-        var tmp = db + ".featherquilld-init";
+        var tmp = db + ".aegisonequilld-init";
         var cmd = $"rm -f '{tmp}' && sqlite3 -bail '{tmp}' < '{schema}' && "
             + $"(chown pdns:pdns '{dir}' '{tmp}' 2>/dev/null || true) && chmod 0640 '{tmp}' && mv -f '{tmp}' '{db}' "
             + $"|| {{ rm -f '{tmp}'; exit 1; }}";
@@ -757,7 +757,7 @@ public sealed class HostPackageManager
     private async Task<HostPackageOperationResult> InstallMailServerAsync(string packageId, AppLogger? logger, CancellationToken ct)
     {
         if (_config is null)
-            return HostPackageOperationResult.Fail("FeatherQuilld config is not available.");
+            return HostPackageOperationResult.Fail("AegisOneQuilld config is not available.");
 
         if (FindOnPath("docker") is null)
             return HostPackageOperationResult.Fail("Install Docker before the mail server package.");
@@ -833,7 +833,7 @@ public sealed class HostPackageManager
     private async Task<HostPackageOperationResult> InstallMailcowAsync(string packageId, AppLogger? logger, CancellationToken ct)
     {
         if (_config is null)
-            return HostPackageOperationResult.Fail("FeatherQuilld config is not available.");
+            return HostPackageOperationResult.Fail("AegisOneQuilld config is not available.");
 
         if (FindOnPath("docker") is null)
             return HostPackageOperationResult.Fail("Install Docker before the mailcow package.");
@@ -878,7 +878,7 @@ public sealed class HostPackageManager
             ? HostPackageOperationResult.Ok(
                 $"mailcow installed (UI/API on https://127.0.0.1:{_config.System.Mail.Mailcow.HttpsPort}, " +
                 "published on loopback because the panel's proxy owns 80/443); " +
-                "the API key lives in mailcow.conf (API_KEY/API_ALLOW_FROM) and feather-api-key — " +
+                "the API key lives in mailcow.conf (API_KEY/API_ALLOW_FROM) and aegisone-api-key — " +
                 "set system.mail.backend: mailcow and /api/mail/* manages the stack, nothing to paste")
             : HostPackageOperationResult.Fail("mailcow compose finished but the containers are not running (check docker compose logs)");
     }
@@ -1019,7 +1019,7 @@ public sealed class HostPackageManager
     private async Task<HostPackageOperationResult> InstallWebmailAsync(string packageId, AppLogger? logger, CancellationToken ct)
     {
         if (_config is null)
-            return HostPackageOperationResult.Fail("FeatherQuilld config is not available.");
+            return HostPackageOperationResult.Fail("AegisOneQuilld config is not available.");
 
         if (FindOnPath("docker") is null)
             return HostPackageOperationResult.Fail("Install Docker before the webmail package.");
@@ -1148,7 +1148,7 @@ public sealed class HostPackageManager
         {
             try
             {
-                var dropIn = "/etc/powerdns/pdns.d/featherquilld.conf";
+                var dropIn = "/etc/powerdns/pdns.d/aegisonequilld.conf";
                 if (File.Exists(dropIn))
                     File.Delete(dropIn);
             }
@@ -1250,7 +1250,7 @@ public sealed class HostPackageManager
         try
         {
             var root = _config?.System.RootDirectory
-                       ?? Environment.GetEnvironmentVariable("FEATHERQUILLD_ROOT")
+                       ?? Environment.GetEnvironmentVariable("AEGISONEQUILLD_ROOT")
                        ?? SystemConfig.DefaultRootDirectory;
             var proxyDir = Path.Combine(root, "proxy");
             Directory.CreateDirectory(proxyDir);
@@ -1275,7 +1275,7 @@ public sealed class HostPackageManager
             {
                 sb.AppendLine();
                 sb.AppendLine("certificatesResolvers:");
-                sb.AppendLine("  featherquilld:");
+                sb.AppendLine("  aegisonequilld:");
                 sb.AppendLine("    acme:");
                 sb.AppendLine($"      email: {acmeEmail}");
                 sb.AppendLine("      storage: /var/lib/traefik/acme.json");
@@ -1316,11 +1316,11 @@ public sealed class HostPackageManager
     {
         try
         {
-            var path = Environment.GetEnvironmentVariable("FEATHERQUILLD_CONFIG") ?? global::FeatherQuilld.Utils.Config.Config.DefaultPath();
+            var path = Environment.GetEnvironmentVariable("AEGISONEQUILLD_CONFIG") ?? global::AegisOneQuilld.Utils.Config.Config.DefaultPath();
             if (!File.Exists(path))
                 return null;
 
-            var config = global::FeatherQuilld.Utils.Config.Config.Load(path);
+            var config = global::AegisOneQuilld.Utils.Config.Config.Load(path);
             return config.System.Proxy.AcmeEmail;
         }
         catch
@@ -1365,7 +1365,7 @@ public sealed class HostPackageManager
         AppLogger? logger,
         CancellationToken ct)
     {
-        var work = Path.Combine(Path.GetTempPath(), "featherquilld-pkg-" + Guid.NewGuid().ToString("N"));
+        var work = Path.Combine(Path.GetTempPath(), "aegisonequilld-pkg-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(work);
 
         try

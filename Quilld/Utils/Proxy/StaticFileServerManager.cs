@@ -1,20 +1,20 @@
 using System.Collections.Concurrent;
-using FeatherQuilld.Plugins.Events;
+using AegisOneQuilld.Plugins.Events;
 using System.Net;
-using FeatherQuilld.Utils.Config.System;
-using FeatherQuilld.Utils.Docker;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.WebSpaces;
-using FeatherQuilld.Utils.WebSpaces.Disk;
+using AegisOneQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Docker;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.WebSpaces.Disk;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.Proxy;
+namespace AegisOneQuilld.Utils.Proxy;
 
 /// <summary>
 /// Loopback static file servers for Traefik-backed static WebSpaces.

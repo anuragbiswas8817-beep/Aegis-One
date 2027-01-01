@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>Feature flags exposed to the panel for WebSpace file manager UI.</summary>
 public static class WebSpaceFileCapabilities

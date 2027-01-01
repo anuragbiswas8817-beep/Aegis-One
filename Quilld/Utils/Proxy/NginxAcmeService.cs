@@ -1,26 +1,26 @@
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
-using FeatherQuilld.Plugins.Events;
+using AegisOneQuilld.Plugins.Events;
 using Certes;
 using Certes.Acme;
 using AuthStatus = Certes.Acme.Resource.AuthorizationStatus;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.Remote;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Remote;
 using IoDirectory = System.IO.Directory;
 
-namespace FeatherQuilld.Utils.Proxy;
+namespace AegisOneQuilld.Utils.Proxy;
 
 /// <summary>
 /// Issues/renews Let's Encrypt certificates for nginx via Certes HTTP-01 or DNS-01 (wildcard).
 /// Challenge files: <c>{RootDirectory}/acme/www/.well-known/acme-challenge/</c>
-/// Certs: <c>/etc/featherquilld/certs/{domain}.crt|.key</c>
+/// Certs: <c>/etc/aegisonequilld/certs/{domain}.crt|.key</c>
 /// </summary>
 public sealed class NginxAcmeService
 {
-    public const string DefaultCertDirectory = "/etc/featherquilld/certs";
+    public const string DefaultCertDirectory = "/etc/aegisonequilld/certs";
 
     private readonly AppConfig _config;
     private readonly AppLogger? _logger;

@@ -1,11 +1,11 @@
-using FeatherQuilld.Utils;
-using FeatherQuilld.Utils.Remote;
+using AegisOneQuilld.Utils;
+using AegisOneQuilld.Utils.Remote;
 using Spectre.Console;
 
-namespace FeatherQuilld.Commands;
+namespace AegisOneQuilld.Commands;
 
 /// <summary>
-/// Spectre.Console prompts styled with FeatherQuilld teal + Minecraft color helpers.
+/// Spectre.Console prompts styled with AegisOneQuilld teal + Minecraft color helpers.
 /// </summary>
 internal static class ConfigurePrompts
 {
@@ -17,9 +17,9 @@ internal static class ConfigurePrompts
         AnsiConsole.WriteLine();
 
         var body = new Rows(
-            new Markup(ColoredConsole.ToMarkup("&b&lWelcome to FeatherQuilld setup&r")),
+            new Markup(ColoredConsole.ToMarkup("&b&lWelcome to AegisOneQuilld setup&r")),
             new Text(""),
-            new Markup(ColoredConsole.ToMarkup("&7Connect this machine to &fFeatherPanel&7 as a web hosting node.&r")),
+            new Markup(ColoredConsole.ToMarkup("&7Connect this machine to &fAegisOne&7 as a web hosting node.&r")),
             new Markup(ColoredConsole.ToMarkup("&8Use &f↑↓&8 to navigate · &fEnter&8 to confirm · &fEsc&8 to go back where supported&r")));
 
         AnsiConsole.Write(new Panel(body)
@@ -46,7 +46,7 @@ internal static class ConfigurePrompts
     {
         AnsiConsole.WriteLine();
         return AnsiConsole.Prompt(
-            new TextPrompt<string>(Mc("&b›&r &7FeatherPanel URL&r"))
+            new TextPrompt<string>(Mc("&b›&r &7AegisOne URL&r"))
                 .PromptStyle(new Style(Color.FromHex(Teal)))
                 .ValidationErrorMessage(Mc("&cEnter a valid http(s) URL.&r"))
                 .Validate(input =>
@@ -163,15 +163,15 @@ internal static class ConfigurePrompts
             DaemonListen = daemonListen,
             SftpPort = sftpPort,
             DaemonBase = string.IsNullOrWhiteSpace(options.DaemonBase)
-                ? "/var/lib/featherquilld"
+                ? "/var/lib/aegisonequilld"
                 : options.DaemonBase.Trim(),
-            Description = $"FeatherQuilld node at {nodeIp}",
+            Description = $"AegisOneQuilld node at {nodeIp}",
             SftpEnabled = true,
         }, tls);
     }
 
     /// <summary>
-    /// Pick an existing web location or create one (same flow as FeatherWings game locations).
+    /// Pick an existing web location or create one (same flow as AegisOneWings game locations).
     /// </summary>
     public static async Task<int> PromptWebLocationAsync(
         AdminPanelClient panel,
@@ -223,7 +223,7 @@ internal static class ConfigurePrompts
     {
         AnsiConsole.WriteLine();
         AnsiConsole.Write(new Panel(new Markup(Mc(
-                "&7Create a web location on FeatherPanel (Admin → Locations).&r\n" +
+                "&7Create a web location on AegisOne (Admin → Locations).&r\n" +
                 "&8Creating one accepts the Web Hosting alpha notice on the panel.&r")))
             .Header("[bold] new location [/]", Justify.Center)
             .Border(BoxBorder.Rounded)
@@ -268,7 +268,7 @@ internal static class ConfigurePrompts
         return location.Id;
     }
 
-    /// <summary>Scheme / FQDN / behind_proxy prompts aligned with FeatherWings configure.</summary>
+    /// <summary>Scheme / FQDN / behind_proxy prompts aligned with AegisOneWings configure.</summary>
     public static (string Scheme, string Fqdn, bool BehindProxy, NodeTlsCertificate? Tls) PromptNodeNetwork(
         string panelUrl,
         string nodeIp,
@@ -376,7 +376,7 @@ internal static class ConfigurePrompts
         AnsiConsole.WriteLine();
         AnsiConsole.Write(new Panel(new Markup(Mc(
                 "&7Copy the &fbase64 join-data&7 string from&r\n" +
-                "&8Admin → Web Nodes → your node → FeatherQuilld tab&r")))
+                "&8Admin → Web Nodes → your node → AegisOneQuilld tab&r")))
             .Header("[bold] join-data [/]", Justify.Center)
             .Border(BoxBorder.Rounded)
             .BorderColor(Color.FromHex(Teal))
@@ -386,7 +386,7 @@ internal static class ConfigurePrompts
         return AnsiConsole.Prompt(
             new TextPrompt<string>(Mc("&b›&r &7Paste join-data&r"))
                 .PromptStyle(new Style(Color.FromHex(Teal)))
-                .ValidationErrorMessage(Mc("&cInvalid join-data expected base64 YAML from FeatherPanel.&r"))
+                .ValidationErrorMessage(Mc("&cInvalid join-data expected base64 YAML from AegisOne.&r"))
                 .Validate(input =>
                 {
                     if (string.IsNullOrWhiteSpace(input))
@@ -448,7 +448,7 @@ internal static class ConfigurePrompts
     {
         AnsiConsole.WriteLine();
         AnsiConsole.Write(new Panel(new Markup(Mc(
-                "&7Install &ffeatherquilld.service&7 so the daemon starts on boot.&r")))
+                "&7Install &faegisonequilld.service&7 so the daemon starts on boot.&r")))
             .Header("[bold] systemd [/]", Justify.Center)
             .Border(BoxBorder.Rounded)
             .BorderColor(Color.FromHex(Teal))
@@ -456,7 +456,7 @@ internal static class ConfigurePrompts
         AnsiConsole.WriteLine();
 
         return AnsiConsole.Confirm(
-            Mc("&7Install and start the &ffeatherquilld&7 systemd service?&r"),
+            Mc("&7Install and start the &faegisonequilld&7 systemd service?&r"),
             defaultValue);
     }
 
@@ -493,7 +493,7 @@ internal static class ConfigurePrompts
             new()
             {
                 Mode = ConfigureInputMode.JoinData,
-                Label = $"[{Teal}]▸[/] [bold {Ink}]Paste join-data[/]      [grey](FeatherPanel admin)[/]",
+                Label = $"[{Teal}]▸[/] [bold {Ink}]Paste join-data[/]      [grey](AegisOne admin)[/]",
             },
             new()
             {

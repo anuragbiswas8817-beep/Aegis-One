@@ -1,9 +1,9 @@
-using FeatherQuilld.Utils.Config.Sentry;
-using FeatherQuilld.Utils.Startup;
+using AegisOneQuilld.Utils.Config.Sentry;
+using AegisOneQuilld.Utils.Startup;
 using Sentry;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Sentry;
+namespace AegisOneQuilld.Utils.Sentry;
 
 /// <summary>Initializes and flushes the GlitchTip / Sentry SDK from node config.</summary>
 public static class SentryBootstrap
@@ -22,7 +22,7 @@ public static class SentryBootstrap
         {
             options.Dsn = sentry.Dsn.Trim();
             options.TracesSampleRate = Math.Clamp(sentry.TracesSampleRate, 0, 1);
-            options.Release = $"featherquilld@{StartupBanner.Version}";
+            options.Release = $"aegisonequilld@{StartupBanner.Version}";
             options.Environment = config.Debug ? "development" : "production";
             options.AutoSessionTracking = true;
             options.SendDefaultPii = false;

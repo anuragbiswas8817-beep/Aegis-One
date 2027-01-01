@@ -1,6 +1,6 @@
 using NetVips;
 
-namespace FeatherQuilld.Utils.Proxy.ImageOptimizer;
+namespace AegisOneQuilld.Utils.Proxy.ImageOptimizer;
 
 public enum TranscodeOutcome
 {

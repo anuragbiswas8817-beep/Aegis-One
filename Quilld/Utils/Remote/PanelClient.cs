@@ -2,10 +2,10 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using FeatherQuilld.Utils.Config.Remote;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AegisOneQuilld.Utils.Config.Remote;
 
-namespace FeatherQuilld.Utils.Remote;
+namespace AegisOneQuilld.Utils.Remote;
 
 public delegate void PanelRequestProgressHandler(PanelRequestProgress progress);
 
@@ -16,7 +16,7 @@ public sealed record PanelRequestProgress(
     string Message);
 
 /// <summary>
-/// HTTP client for FeatherPanel quilld-remote API routes (<c>/api/quilld-remote/*</c>).
+/// HTTP client for AegisOne quilld-remote API routes (<c>/api/quilld-remote/*</c>).
 /// </summary>
 public sealed class PanelClient : IPanelClient
 {
@@ -369,7 +369,7 @@ public sealed class PanelClient : IPanelClient
             HttpStatusCode.Unauthorized =>
                 new HttpRequestException(
                     $"Panel rejected credentials (401) on {path}: {detail}. " +
-                    "Use a web node token (fqld_ prefix) from Admin → Web Nodes → FeatherQuilld.",
+                    "Use a web node token (fqld_ prefix) from Admin → Web Nodes → AegisOneQuilld.",
                     null,
                     statusCode),
 

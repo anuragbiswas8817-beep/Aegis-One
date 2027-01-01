@@ -1,34 +1,34 @@
-FeatherQuilld for Debian
+AegisOneQuilld for Debian
 ========================
 
-FeatherQuilld is the web hosting node daemon for FeatherPanel. It runs as
+AegisOneQuilld is the web hosting node daemon for AegisOne. It runs as
 **root**: Docker, bind-mounts, and paths under
-`/etc/featherquilld` and `/var/lib/featherquilld` require it. Install Docker
+`/etc/aegisonequilld` and `/var/lib/aegisonequilld` require it. Install Docker
 Engine (`docker-ce`) before starting the service.
 
 Quick start
 -----------
 
-1. Configure FeatherQuilld (OAuth device-code setup or paste join-data):
+1. Configure AegisOneQuilld (OAuth device-code setup or paste join-data):
 
-       sudo featherquilld configure
+       sudo aegisonequilld configure
        # or: sudo quilld configure
 
 2. Enable and start the service:
 
-       sudo systemctl enable --now featherquilld
+       sudo systemctl enable --now aegisonequilld
 
-Configuration lives in `/etc/featherquilld/config.yml`. The binary is installed
-to `/usr/local/bin/featherquilld`; a `quilld` symlink is created as a short alias.
+Configuration lives in `/etc/aegisonequilld/config.yml`. The binary is installed
+to `/usr/local/bin/aegisonequilld`; a `quilld` symlink is created as a short alias.
 
-Tab completion for `quilld` and `featherquilld` is installed for bash, zsh, and
+Tab completion for `quilld` and `aegisonequilld` is installed for bash, zsh, and
 fish. Open a new shell (or `source /etc/bash_completion`) after install.
 
 Channels
 --------
 
-- `featherquilld` stable releases (GitHub `v*` tags)
-- `featherquilld-dev` per-commit builds from `main`
+- `aegisonequilld` stable releases (GitHub `v*` tags)
+- `aegisonequilld-dev` per-commit builds from `main`
 
 These packages conflict with each other and cannot be installed together.
 Switch channels with apt (the other package is replaced automatically).
@@ -38,12 +38,12 @@ Upgrades
 
 Existing configuration is preserved on upgrade. After installing a new version:
 
-       sudo apt-get install --only-upgrade featherquilld
+       sudo apt-get install --only-upgrade aegisonequilld
        # or
-       sudo apt-get install --only-upgrade featherquilld-dev
+       sudo apt-get install --only-upgrade aegisonequilld-dev
 
 Support
 -------
 
-Homepage: https://github.com/mythicalltd/featherquilld
-Issues:   https://github.com/mythicalltd/featherquilld/issues
+Homepage: https://github.com/anuragbiswas8817-beep/Aegis-One
+Issues:   https://github.com/anuragbiswas8817-beep/Aegis-One/issues

@@ -1,14 +1,14 @@
 using System.Formats.Tar;
 using System.IO.Compression;
 using System.Security.Cryptography;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.IO;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.WebSpaces.Backups;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.IO;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.WebSpaces.Backups;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>WebSpace tar.gz backups via <see cref="IBackupObjectStore"/> (local or S3).</summary>
 public sealed class WebSpaceBackupService

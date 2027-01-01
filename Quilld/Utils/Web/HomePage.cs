@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace FeatherQuilld.Utils.Web;
+namespace AegisOneQuilld.Utils.Web;
 
 /// <summary>
 /// Root landing page HTML for the daemon HTTP surface.
@@ -187,7 +187,7 @@ public static class HomePage
                     <h1>{{WebUtility.HtmlEncode(appName)}}</h1>
                     <span class="version">v{{WebUtility.HtmlEncode(version)}}</span>
                   </div>
-                  <p class="tagline">Light as a feather, sharp as a quill.</p>
+                  <p class="tagline">Sharp as a quill, guarded by AegisOne.</p>
                   <div class="status">
                     <span class="status-dot"></span>
                     Running

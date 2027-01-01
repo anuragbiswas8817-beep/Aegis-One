@@ -1,15 +1,15 @@
-using FeatherQuilld.Controllers;
-using FeatherQuilld.Middleware;
-using FeatherQuilld.Utils.Config.System;
-using FeatherQuilld.Utils.Ftp;
-using FeatherQuilld.Utils.Observability;
-using FeatherQuilld.Utils.Plugins;
-using FeatherQuilld.Utils.Proxy;
-using FeatherQuilld.Utils.Remote;
-using FeatherQuilld.Utils.Services;
-using FeatherQuilld.Utils.Sentry;
-using FeatherQuilld.Utils.WebSpaces;
-using FeatherQuilld.Utils.WebSpaces.Disk;
+using AegisOneQuilld.Controllers;
+using AegisOneQuilld.Middleware;
+using AegisOneQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Ftp;
+using AegisOneQuilld.Utils.Observability;
+using AegisOneQuilld.Utils.Plugins;
+using AegisOneQuilld.Utils.Proxy;
+using AegisOneQuilld.Utils.Remote;
+using AegisOneQuilld.Utils.Services;
+using AegisOneQuilld.Utils.Sentry;
+using AegisOneQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.WebSpaces.Disk;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -19,11 +19,11 @@ using Prometheus;
 using Scalar.AspNetCore;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading.RateLimiting;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
-using FeatherQuilld.Utils.Logger;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Logger;
 
-namespace FeatherQuilld.Utils.Startup;
+namespace AegisOneQuilld.Utils.Startup;
 
 /// <summary>
 /// Builds the ASP.NET host, loads plugins, and wires the HTTP pipeline.
@@ -239,7 +239,7 @@ public sealed class DaemonHost
                 sp.GetService<AppLogger>(),
                 sp.GetService<Utils.Proxy.NginxAcmeService>(),
                 sp.GetService<StaticFileServerManager>(),
-                sp.GetService<FeatherQuilld.Plugins.Events.IEventBus>(),
+                sp.GetService<AegisOneQuilld.Plugins.Events.IEventBus>(),
                 sp.GetService<WebSpaceWsHub>()));
         builder.Services.AddSingleton<Utils.WebSpaces.IWebSpaceFsAccess>(sp =>
             sp.GetRequiredService<WebSpaceStore>());
@@ -267,7 +267,7 @@ public sealed class DaemonHost
                 sp.GetService<AppLogger>(),
                 sp.GetService<Utils.WebSpaces.Malware.MalwareScanJobProgressService>(),
                 sp.GetService<WebSpaceActivityReporter>(),
-                sp.GetService<FeatherQuilld.Plugins.Events.IEventBus>()));
+                sp.GetService<AegisOneQuilld.Plugins.Events.IEventBus>()));
         builder.Services.AddSingleton<Utils.WebSpaces.WebSpaceUtilizationService>(sp =>
             new Utils.WebSpaces.WebSpaceUtilizationService(
                 sp.GetRequiredService<AppConfig>().Docker,
@@ -315,15 +315,15 @@ public sealed class DaemonHost
         builder.Services.AddSingleton(sp =>
             new Utils.SystemInfo.HostPackageManager(
                 sp.GetService<Utils.SystemInfo.SystemPackageWsHub>(),
-                sp.GetRequiredService<global::FeatherQuilld.Utils.Config.Config>(),
-                sp.GetService<FeatherQuilld.Plugins.Events.IEventBus>()));
+                sp.GetRequiredService<global::AegisOneQuilld.Utils.Config.Config>(),
+                sp.GetService<AegisOneQuilld.Plugins.Events.IEventBus>()));
         builder.Services.AddHostedService<Utils.Sftp.SftpHostedService>();
-        builder.Services.AddFeatherQuilldFtp(config);
+        builder.Services.AddAegisOneQuilldFtp(config);
         builder.Services.AddHostedService<Utils.Ftp.FtpHostedService>();
         builder.Services.AddSingleton<Utils.Proxy.NginxAcmeService>();
         builder.Services.AddHostedService<Utils.Proxy.AcmeRenewalHostedService>();
 
-        builder.Services.AddFeatherQuilldObservability(config);
+        builder.Services.AddAegisOneQuilldObservability(config);
 
         builder.Services.AddRateLimiter(options =>
         {
@@ -450,7 +450,7 @@ public sealed class DaemonHost
                 {
                     Title = $"{config.AppName} API",
                     Version = "v1",
-                    Description = "FeatherQuilld daemon HTTP API.",
+                    Description = "AegisOneQuilld daemon HTTP API.",
                 };
                 return Task.CompletedTask;
             });
@@ -465,7 +465,7 @@ public sealed class DaemonHost
     {
         app.UseForwardedHeaders();
         app.UseExceptionHandler();
-        app.UseFeatherQuilldObservabilityGuard();
+        app.UseAegisOneQuilldObservabilityGuard();
 
         // Match ConfigureLogging: Development or config.debug → per-request traces.
         if (app.Environment.IsDevelopment() || config.Debug)
@@ -487,7 +487,7 @@ public sealed class DaemonHost
         app.UseAuthorization();
 
         app.UseHttpMetrics();
-        app.MapFeatherQuilldObservability(config);
+        app.MapAegisOneQuilldObservability(config);
 
         pluginManager.ConfigurePipeline(app);
 

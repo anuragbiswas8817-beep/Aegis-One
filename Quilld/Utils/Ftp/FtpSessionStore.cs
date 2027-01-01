@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace FeatherQuilld.Utils.Ftp;
+namespace AegisOneQuilld.Utils.Ftp;
 
 internal sealed record FtpSessionContext(
     string RootPath,

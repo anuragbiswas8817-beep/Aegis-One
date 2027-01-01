@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Config.Sftp;
+namespace AegisOneQuilld.Utils.Config.Sftp;
 
 public class SftpConfig
 {

@@ -1,7 +1,7 @@
-using FeatherQuilld.Utils.Config;
-using FeatherQuilld.Utils.Config.Remote;
+using AegisOneQuilld.Utils.Config;
+using AegisOneQuilld.Utils.Config.Remote;
 
-namespace FeatherQuilld.Commands;
+namespace AegisOneQuilld.Commands;
 
 public enum ConfigureInputMode
 {
@@ -49,7 +49,7 @@ public static class ConfigureWizard
             }
 
             throw new InvalidOperationException(
-                "Non-interactive shell detected. Pass --join-data, set FEATHERQUILLD_JOIN_DATA, or use --panel-url with OAuth flags.");
+                "Non-interactive shell detected. Pass --join-data, set AEGISONEQUILLD_JOIN_DATA, or use --panel-url with OAuth flags.");
         }
 
         ConfigurePrompts.WriteWelcome();

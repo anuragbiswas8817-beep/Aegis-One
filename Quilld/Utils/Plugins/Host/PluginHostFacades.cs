@@ -1,7 +1,7 @@
-using FeatherQuilld.Plugins.Host;
-using FeatherQuilld.Plugins.Metadata;
+using AegisOneQuilld.Plugins.Host;
+using AegisOneQuilld.Plugins.Metadata;
 
-namespace FeatherQuilld.Utils.Plugins.Host;
+namespace AegisOneQuilld.Utils.Plugins.Host;
 
 internal sealed class PluginHostFacade : IPluginHost
 {

@@ -2,11 +2,11 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text;
 using FxSsh;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
-using FeatherQuilld.Utils.Logger;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Logger;
 
-namespace FeatherQuilld.Utils.Sftp;
+namespace AegisOneQuilld.Utils.Sftp;
 
 /// <summary>
 /// Generates and resolves SFTP host keys according to <c>sftp.key_algorithm</c>.
@@ -99,7 +99,7 @@ public static class SftpHostKeys
         var psi = new ProcessStartInfo
         {
             FileName = "ssh-keygen",
-            ArgumentList = { "-t", "ed25519", "-f", privatePath, "-N", "", "-q", "-C", "featherquilld-sftp" },
+            ArgumentList = { "-t", "ed25519", "-f", privatePath, "-N", "", "-q", "-C", "aegisonequilld-sftp" },
             RedirectStandardError = true,
             RedirectStandardOutput = true,
             UseShellExecute = false,

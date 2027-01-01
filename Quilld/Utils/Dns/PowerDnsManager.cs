@@ -2,10 +2,10 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using FeatherQuilld.Plugins.Events;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AegisOneQuilld.Plugins.Events;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Dns;
+namespace AegisOneQuilld.Utils.Dns;
 
 public sealed class PowerDnsManager
 {

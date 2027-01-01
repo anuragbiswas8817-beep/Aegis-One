@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc.Routing;
 
-namespace FeatherQuilld.Controllers;
+namespace AegisOneQuilld.Controllers;
 
 /// <summary>
 /// Route attribute for WebSocket endpoints. HTTP/1.1 opens a WebSocket with

@@ -1,8 +1,8 @@
 using System.Net;
 using System.Net.Sockets;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 public static class MailDeliverabilityHelper
 {

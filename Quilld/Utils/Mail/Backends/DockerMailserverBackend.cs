@@ -1,8 +1,8 @@
 using System.Diagnostics;
-using FeatherQuilld.Plugins.Events;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AegisOneQuilld.Plugins.Events;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// docker-mailserver backend (the historic behaviour of MailManager). Mailbox,

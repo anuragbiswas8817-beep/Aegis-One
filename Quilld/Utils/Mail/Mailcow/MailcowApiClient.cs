@@ -1,13 +1,13 @@
 using System.Net.Http.Json;
 using System.Text.Json;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// Thin REST client for mailcow's <c>/api/v1</c> endpoints. Authentication uses
 /// the <c>X-API-Key</c> header; the key comes from <c>system.mail.mailcow.api_key</c>
-/// or from the <c>feather-api-key</c> file next to the compose file.
+/// or from the <c>aegisone-api-key</c> file next to the compose file.
 /// </summary>
 public sealed class MailcowApiClient : IMailcowApi, IDisposable
 {
@@ -94,7 +94,7 @@ public sealed class MailcowApiClient : IMailcowApi, IDisposable
         PostAsync("/api/v1/add/domain", new Dictionary<string, object?>
         {
             ["domain"] = domain,
-            ["description"] = "managed by FeatherQuilld",
+            ["description"] = "managed by AegisOneQuilld",
             ["aliases"] = "400",
             // NOT 0: mailcow's mailbox add rejects everything while count >= mailboxes.
             ["mailboxes"] = _domainMailboxLimit.ToString(),

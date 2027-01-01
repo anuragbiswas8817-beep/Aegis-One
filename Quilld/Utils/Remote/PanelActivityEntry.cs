@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Remote;
+namespace AegisOneQuilld.Utils.Remote;
 
 public sealed record PanelActivityEntry(
     Guid Webspace,

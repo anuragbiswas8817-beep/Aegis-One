@@ -1,6 +1,6 @@
 using d0x2a.EmbeddedSsh.Connection;
 
-namespace FeatherQuilld.Utils.Sftp;
+namespace AegisOneQuilld.Utils.Sftp;
 
 /// <summary>Adapts an EmbeddedSsh channel to <see cref="ISftpTransportChannel"/>.</summary>
 internal sealed class EmbeddedSshTransportChannel : ISftpTransportChannel, IAsyncDisposable

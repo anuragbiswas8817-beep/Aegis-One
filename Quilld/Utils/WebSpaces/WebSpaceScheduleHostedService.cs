@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 public sealed class WebSpaceScheduleHostedService(WebSpaceScheduleManager scheduleManager) : BackgroundService
 {

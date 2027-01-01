@@ -1,7 +1,7 @@
-using FeatherQuilld.Utils.Config.System;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AegisOneQuilld.Utils.Config.System;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// Paths and container names for a mailcow: dockerized installation.
@@ -36,7 +36,7 @@ public static class MailcowPaths
 
     /// <summary>API key used for the panel -> mailcow calls (kept outside mailcow.conf).</summary>
     public static string ApiKeyFile(AppConfig config) =>
-        Path.Combine(Root(config), "feather-api-key");
+        Path.Combine(Root(config), "aegisone-api-key");
 
     public static string DataDir(AppConfig config) =>
         Path.Combine(Root(config), "data");

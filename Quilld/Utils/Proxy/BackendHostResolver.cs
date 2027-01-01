@@ -1,8 +1,8 @@
 using System.Net;
-using FeatherQuilld.Utils.Config.System;
-using FeatherQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.WebSpaces;
 
-namespace FeatherQuilld.Utils.Proxy;
+namespace AegisOneQuilld.Utils.Proxy;
 
 internal static class BackendHostResolver
 {

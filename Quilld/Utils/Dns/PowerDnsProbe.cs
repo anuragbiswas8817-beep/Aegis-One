@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using System.Net.Http.Headers;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Dns;
+namespace AegisOneQuilld.Utils.Dns;
 
 /// <summary>Detects PowerDNS authoritative server + HTTP API on the host.</summary>
 public static class PowerDnsProbe
@@ -35,7 +35,7 @@ public static class PowerDnsProbe
 
     public static string ResolveApiKeyPath(AppConfig? config = null)
     {
-        var root = config?.System.RootDirectory ?? "/var/lib/featherquilld";
+        var root = config?.System.RootDirectory ?? "/var/lib/aegisonequilld";
         return Path.Combine(root, "dns", "powerdns-api-key");
     }
 

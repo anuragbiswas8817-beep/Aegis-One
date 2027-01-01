@@ -1,9 +1,9 @@
 using System.Text;
 using System.Text.RegularExpressions;
-using FeatherQuilld.Utils.WebSpaces;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AegisOneQuilld.Utils.WebSpaces;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 public static class MailDnsHelper
 {

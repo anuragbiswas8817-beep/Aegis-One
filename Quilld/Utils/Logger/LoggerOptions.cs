@@ -1,8 +1,8 @@
-namespace FeatherQuilld.Utils.Logger;
+namespace AegisOneQuilld.Utils.Logger;
 
 public sealed class LoggerOptions
 {
-    public const string SectionName = "FeatherQuilld:Logging";
+    public const string SectionName = "AegisOneQuilld:Logging";
 
     /// <summary>Directory for <c>latest.log</c> and archived <c>*.log.gz</c> files.</summary>
     public string Directory { get; set; } = "logs";

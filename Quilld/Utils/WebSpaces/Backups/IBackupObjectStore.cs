@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.WebSpaces.Backups;
+namespace AegisOneQuilld.Utils.WebSpaces.Backups;
 
 public sealed record BackupObjectInfo(
     Guid Uuid,

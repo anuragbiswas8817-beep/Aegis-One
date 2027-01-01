@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Cors.Infrastructure;
 
-namespace FeatherQuilld.Utils.Startup;
+namespace AegisOneQuilld.Utils.Startup;
 
 /// <summary>Builds the daemon default CORS policy from <c>api.allowed_origins</c>.</summary>
 public static class CorsPolicyConfigurator

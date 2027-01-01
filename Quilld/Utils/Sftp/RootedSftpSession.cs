@@ -1,11 +1,11 @@
 using System.Buffers.Binary;
 using System.Collections.Concurrent;
 using System.Text;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.IO;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.IO;
 using FxSsh.Services;
 
-namespace FeatherQuilld.Utils.Sftp;
+namespace AegisOneQuilld.Utils.Sftp;
 
 /// <summary>
 /// In-process SFTP protocol version 3 subsystem rooted at a filesystem path.

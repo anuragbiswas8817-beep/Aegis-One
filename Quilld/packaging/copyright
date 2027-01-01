@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: FeatherQuilld
+Upstream-Name: AegisOneQuilld
 Upstream-Contact: MythicalSystems <support@mythicalsystems.org>
-Source: https://github.com/mythicalltd/featherquilld
+Source: https://github.com/anuragbiswas8817-beep/Aegis-One
 
 Files: *
 Copyright: MythicalSystems

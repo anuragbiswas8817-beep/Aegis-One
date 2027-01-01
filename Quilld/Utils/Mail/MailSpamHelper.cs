@@ -1,8 +1,8 @@
 using System.Text.Json;
-using FeatherQuilld.Utils.IO;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AegisOneQuilld.Utils.IO;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// Per-mailbox spam filter toggle (Rspamd bypass list). Disabled = bypass spam scoring.
@@ -87,7 +87,7 @@ public static class MailSpamHelper
         Path.Combine(MailPaths.ConfigDir(config), "spam-filter");
 
     public static string BypassMapPath(AppConfig config) =>
-        Path.Combine(MailPaths.ConfigDir(config), "rspamd", "custom", "feather-spam-bypass.map");
+        Path.Combine(MailPaths.ConfigDir(config), "rspamd", "custom", "aegisone-spam-bypass.map");
 
     private static string StatePath(AppConfig config, string email)
     {

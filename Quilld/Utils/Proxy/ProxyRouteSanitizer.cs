@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.RegularExpressions;
 
-namespace FeatherQuilld.Utils.Proxy;
+namespace AegisOneQuilld.Utils.Proxy;
 
 /// <summary>Validates redirect targets and backend hosts before proxy config render.</summary>
 public static partial class ProxyRouteSanitizer

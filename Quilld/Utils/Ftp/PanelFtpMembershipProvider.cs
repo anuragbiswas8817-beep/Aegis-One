@@ -1,13 +1,13 @@
 using System.Security.Claims;
 using FubarDev.FtpServer.AccountManagement;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.Config.Ftp;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.Remote;
-using FeatherQuilld.Utils.WebSpaces;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.Config.Ftp;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Remote;
+using AegisOneQuilld.Utils.WebSpaces;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.Ftp;
+namespace AegisOneQuilld.Utils.Ftp;
 
 internal sealed class PanelFtpMembershipProvider : IMembershipProvider
 {

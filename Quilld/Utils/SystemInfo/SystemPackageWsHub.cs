@@ -3,7 +3,7 @@ using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
 
-namespace FeatherQuilld.Utils.SystemInfo;
+namespace AegisOneQuilld.Utils.SystemInfo;
 
 /// <summary>WebSocket fan-out for host package install/remove output.</summary>
 public sealed class SystemPackageWsHub

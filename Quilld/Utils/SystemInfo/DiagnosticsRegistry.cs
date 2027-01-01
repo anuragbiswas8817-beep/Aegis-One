@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.SystemInfo;
+namespace AegisOneQuilld.Utils.SystemInfo;
 
 /// <summary>Stores boot + on-demand diagnostic check results for the diagnostics API.</summary>
 public sealed class DiagnosticsRegistry

@@ -5,7 +5,7 @@ using FubarDev.FtpServer.AccountManagement;
 using FubarDev.FtpServer.AccountManagement.Directories;
 using FubarDev.FtpServer.FileSystem;
 
-namespace FeatherQuilld.Utils.Ftp;
+namespace AegisOneQuilld.Utils.Ftp;
 
 internal sealed class PanelFtpAccountDirectoryQuery : IAccountDirectoryQuery
 {

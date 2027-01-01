@@ -4,20 +4,20 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using FeatherQuilld.Commands;
-using FeatherQuilld.Utils.Startup;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
-using FeatherQuilld.Utils.Logger;
+using AegisOneQuilld.Commands;
+using AegisOneQuilld.Utils.Startup;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Logger;
 
-namespace FeatherQuilld.Utils.SystemInfo;
+namespace AegisOneQuilld.Utils.SystemInfo;
 
-/// <summary>Download and replace the running FeatherQuilld binary (Linux).</summary>
+/// <summary>Download and replace the running AegisOneQuilld binary (Linux).</summary>
 public sealed class DaemonSelfUpdater
 {
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromMinutes(10) };
 
-    internal const string AllowedOwner = "mythicalltd";
-    internal const string AllowedRepo = "featherquilld";
+    internal const string AllowedOwner = "anuragbiswas8817-beep";
+    internal const string AllowedRepo = "Aegis-One";
 
     private static readonly HashSet<string> AllowedDownloadHosts = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -29,7 +29,7 @@ public sealed class DaemonSelfUpdater
     static DaemonSelfUpdater()
     {
         Http.DefaultRequestHeaders.UserAgent.Add(
-            new ProductInfoHeaderValue("FeatherQuilld", StartupBanner.Version));
+            new ProductInfoHeaderValue("AegisOneQuilld", StartupBanner.Version));
     }
 
     public sealed record SelfUpdateRequest(
@@ -63,7 +63,7 @@ public sealed class DaemonSelfUpdater
 
         var target = SystemdServiceInstaller.ResolveExecutablePath();
         if (string.IsNullOrWhiteSpace(target) || !File.Exists(target))
-            return SelfUpdateResult.Fail("Could not locate the running FeatherQuilld binary.");
+            return SelfUpdateResult.Fail("Could not locate the running AegisOneQuilld binary.");
 
         if (Path.GetFileName(target).Equals("dotnet", StringComparison.OrdinalIgnoreCase))
             return SelfUpdateResult.Fail("Self-update requires a published binary, not dotnet run.");
@@ -96,9 +96,9 @@ public sealed class DaemonSelfUpdater
 
             logger?.Info(LoggerTypes.Application, $"Self-update downloading from {downloadUrl}");
 
-            var tempDir = Path.Combine(Path.GetTempPath(), "featherquilld-update-" + Guid.NewGuid().ToString("N"));
+            var tempDir = Path.Combine(Path.GetTempPath(), "aegisonequilld-update-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(tempDir);
-            var downloadPath = Path.Combine(tempDir, "FeatherQuilld.new");
+            var downloadPath = Path.Combine(tempDir, "AegisOneQuilld.new");
 
             try
             {
@@ -126,8 +126,8 @@ public sealed class DaemonSelfUpdater
                 var restarted = ScheduleReplaceAndRestart(target, stagingPath, logger);
                 return SelfUpdateResult.Ok(
                     restarted
-                        ? "Update staged FeatherQuilld will restart shortly."
-                        : "Update staged restart featherquilld manually to apply.",
+                        ? "Update staged AegisOneQuilld will restart shortly."
+                        : "Update staged restart aegisonequilld manually to apply.",
                     restarted);
             }
             finally
@@ -248,7 +248,7 @@ public sealed class DaemonSelfUpdater
             var lower = name.ToLowerInvariant();
             if (lower.EndsWith(".sha256") || lower.EndsWith(".sha256.txt"))
                 continue;
-            if (!lower.Contains("linux") && !lower.Contains("featherquilld") && !lower.Contains(repo))
+            if (!lower.Contains("linux") && !lower.Contains("aegisonequilld") && !lower.Contains(repo))
                 continue;
 
             var candidateScore = 0;
@@ -256,7 +256,7 @@ public sealed class DaemonSelfUpdater
                 candidateScore += 4;
             if (lower.Contains("linux"))
                 candidateScore += 2;
-            if (lower.Contains(repo) || lower.Contains("featherquilld"))
+            if (lower.Contains(repo) || lower.Contains("aegisonequilld"))
                 candidateScore += 1;
             if (lower.EndsWith(".tar.gz") || lower.EndsWith(".zip"))
                 candidateScore -= 1;
@@ -308,15 +308,15 @@ public sealed class DaemonSelfUpdater
     {
         try
         {
-            var scriptPath = Path.Combine(Path.GetTempPath(), $"featherquilld-restart-{Guid.NewGuid():N}.sh");
+            var scriptPath = Path.Combine(Path.GetTempPath(), $"aegisonequilld-restart-{Guid.NewGuid():N}.sh");
             var script = new StringBuilder();
             script.AppendLine("#!/bin/bash");
             script.AppendLine("set -e");
             script.AppendLine("sleep 2");
             script.AppendLine($"install -m 755 {Quote(stagingPath)} {Quote(target)}");
             script.AppendLine($"rm -f {Quote(stagingPath)}");
-            script.AppendLine("if systemctl is-active --quiet featherquilld 2>/dev/null; then");
-            script.AppendLine("  systemctl restart featherquilld");
+            script.AppendLine("if systemctl is-active --quiet aegisonequilld 2>/dev/null; then");
+            script.AppendLine("  systemctl restart aegisonequilld");
             script.AppendLine("else");
             script.AppendLine($"  nohup {Quote(target)} >/dev/null 2>&1 &");
             script.AppendLine("fi");

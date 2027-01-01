@@ -1,7 +1,7 @@
 using System.Net.Sockets;
-using FeatherQuilld.Utils.Config.Ftp;
+using AegisOneQuilld.Utils.Config.Ftp;
 
-namespace FeatherQuilld.Utils.Ftp;
+namespace AegisOneQuilld.Utils.Ftp;
 
 public static class FtpProbe
 {

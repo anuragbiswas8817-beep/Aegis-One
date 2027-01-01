@@ -1,10 +1,10 @@
 using System.Text.Json.Serialization;
-using FeatherQuilld.Utils.Ftp;
-using FeatherQuilld.Utils.Mail;
-using FeatherQuilld.Utils.Proxy;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AegisOneQuilld.Utils.Ftp;
+using AegisOneQuilld.Utils.Mail;
+using AegisOneQuilld.Utils.Proxy;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.SystemInfo;
+namespace AegisOneQuilld.Utils.SystemInfo;
 
 public static class HostingServicesDiagnostics
 {

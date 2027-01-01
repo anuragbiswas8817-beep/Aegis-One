@@ -2,16 +2,16 @@ using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using FeatherQuilld.Utils.Auth;
-using FeatherQuilld.Utils.Docker;
-using FeatherQuilld.Utils.Proxy;
-using FeatherQuilld.Utils.WebSpaces;
-using FeatherQuilld.Utils.WebSpaces.Malware;
+using AegisOneQuilld.Utils.Auth;
+using AegisOneQuilld.Utils.Docker;
+using AegisOneQuilld.Utils.Proxy;
+using AegisOneQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.WebSpaces.Malware;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
-namespace FeatherQuilld.Controllers;
+namespace AegisOneQuilld.Controllers;
 
 /// <summary>
 /// WebSpaces on this node. Create is Wings-style: panel sends uuid; daemon pulls config/install from panel.

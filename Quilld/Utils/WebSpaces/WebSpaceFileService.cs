@@ -3,14 +3,14 @@ using System.IO.Compression;
 using System.Net;
 using System.Security.Cryptography;
 using System.Text;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.IO;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.IO;
 using SharpCompress.Archives;
 using SharpCompress.Common;
 using SharpCompress.Writers;
 using SharpCompress.Writers.SevenZip;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>Path-confined filesystem ops under a WebSpace EffectiveFsPath (SFTP/CapFilesystem parity).</summary>
 public sealed class WebSpaceFileService
@@ -85,7 +85,7 @@ public sealed class WebSpaceFileService
         };
 
         var client = new HttpClient(handler) { Timeout = DefaultPullTimeout };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("FeatherQuilld/1.0");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("AegisOneQuilld/1.0");
         return client;
     }
 

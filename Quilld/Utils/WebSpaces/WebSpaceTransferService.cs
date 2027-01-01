@@ -1,14 +1,14 @@
 using System.Formats.Tar;
 using System.IO.Compression;
 using System.Net.Http.Headers;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.Docker;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.Remote;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.Docker;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Remote;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
 /// <summary>Outgoing archive push + incoming extract for cross-node WebSpace transfers.</summary>
 public sealed class WebSpaceTransferService

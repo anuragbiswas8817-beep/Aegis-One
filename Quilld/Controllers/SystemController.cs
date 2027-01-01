@@ -1,11 +1,11 @@
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.Config;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.Services;
-using FeatherQuilld.Utils.Startup;
-using FeatherQuilld.Utils.SystemInfo;
-using FeatherQuilld.Utils.WebSpaces;
-using FeatherQuilld.Utils.WebSpaces.Disk;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.Config;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Services;
+using AegisOneQuilld.Utils.Startup;
+using AegisOneQuilld.Utils.SystemInfo;
+using AegisOneQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.WebSpaces.Disk;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net.WebSockets;
@@ -13,7 +13,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace FeatherQuilld.Controllers;
+namespace AegisOneQuilld.Controllers;
 
 /// <summary>Wings-style system / health / stats / diagnostics endpoints.</summary>
 [Tags("System")]
@@ -69,7 +69,7 @@ public sealed class SystemController : ApiControllerBase
                 OsType: snap.OsType)));
     }
 
-    /// <summary>Health probe used by FeatherPanel admin.</summary>
+    /// <summary>Health probe used by AegisOne admin.</summary>
     [HttpGet("health")]
     [Authorize]
     [ProducesResponseType(typeof(DaemonHealthResponse), StatusCodes.Status200OK)]
@@ -349,13 +349,13 @@ public sealed class SystemController : ApiControllerBase
         var current = StartupBanner.Version.Trim().TrimStart('v');
         string? latest = null;
         string? githubError = null;
-        const string owner = "mythicalltd";
-        const string repo = "featherquilld";
+        const string owner = "anuragbiswas8817-beep";
+        const string repo = "Aegis-One";
 
         try
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
-            http.DefaultRequestHeaders.UserAgent.Add(new System.Net.Http.Headers.ProductInfoHeaderValue("FeatherQuilld", StartupBanner.Version));
+            http.DefaultRequestHeaders.UserAgent.Add(new System.Net.Http.Headers.ProductInfoHeaderValue("AegisOneQuilld", StartupBanner.Version));
             using var response = await http.GetAsync(
                 $"https://api.github.com/repos/{owner}/{repo}/releases/latest",
                 cancellationToken).ConfigureAwait(false);
@@ -380,7 +380,7 @@ public sealed class SystemController : ApiControllerBase
             GithubError: githubError));
     }
 
-    /// <summary>Download and replace the running FeatherQuilld binary.</summary>
+    /// <summary>Download and replace the running AegisOneQuilld binary.</summary>
     [HttpPost("self-update")]
     [Authorize]
     [ProducesResponseType(typeof(SelfUpdateResponse), StatusCodes.Status202Accepted)]

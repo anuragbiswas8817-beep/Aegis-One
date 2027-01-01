@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Mail;
+namespace AegisOneQuilld.Utils.Mail;
 
 /// <summary>
 /// Primitives every mail stack has to provide. <see cref="MailManager"/> keeps the

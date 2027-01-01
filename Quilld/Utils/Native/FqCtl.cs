@@ -1,9 +1,9 @@
 using System.Diagnostics;
-using FeatherQuilld.Utils.Config.System;
-using FeatherQuilld.Utils.Logger;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Logger;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
 
-namespace FeatherQuilld.Utils.Native;
+namespace AegisOneQuilld.Utils.Native;
 
 /// <summary>
 /// Exit codes from the <c>fqctl</c> C++ helper. Keep in sync with
@@ -34,7 +34,7 @@ public static class FqCtl
 {
     public const string DefaultBinaryName = "fqctl";
 
-    /// <summary>Cached binary next to the FeatherQuilld executable.</summary>
+    /// <summary>Cached binary next to the AegisOneQuilld executable.</summary>
     public static string CachePath => Path.Combine(AppContext.BaseDirectory, DefaultBinaryName);
 
     public static string ResolveBinaryPath(SystemConfig? system = null) =>

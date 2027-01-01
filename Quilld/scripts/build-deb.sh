@@ -12,7 +12,7 @@ BASE_VERSION="${BASE_VERSION:-}"
 
 if [[ -z "${BASE_VERSION}" ]]; then
   BASE_VERSION="$(
-    grep -oP '(?<=<Version>)[^<]+' FeatherQuilld.csproj 2>/dev/null | head -1 || echo "0.1.0"
+    grep -oP '(?<=<Version>)[^<]+' AegisOneQuilld.csproj 2>/dev/null | head -1 || echo "0.1.0"
   )"
 fi
 
@@ -32,12 +32,12 @@ VERSION="${VERSION#v}"
 
 case "${PACKAGE_CHANNEL}" in
   dev)
-    NFPM_NAME="featherquilld-dev"
-    NFPM_CONFLICT="featherquilld"
+    NFPM_NAME="aegisonequilld-dev"
+    NFPM_CONFLICT="aegisonequilld"
     ;;
   prod|*)
-    NFPM_NAME="featherquilld"
-    NFPM_CONFLICT="featherquilld-dev"
+    NFPM_NAME="aegisonequilld"
+    NFPM_CONFLICT="aegisonequilld-dev"
     ;;
 esac
 
@@ -81,7 +81,7 @@ ensure_nfpm
 
 VERSION="${VERSION}" ./scripts/generate-deb-metadata.sh
 
-echo "Building FeatherQuilld ${VERSION} (${NFPM_NAME}) for: ${ARCHES}"
+echo "Building AegisOneQuilld ${VERSION} (${NFPM_NAME}) for: ${ARCHES}"
 
 : > "${OUT_DIR}/.deb-manifest"
 
@@ -109,7 +109,7 @@ for arch in ${ARCHES}; do
   rm -rf "${publish_dir}"
   mkdir -p "${publish_dir}"
 
-  dotnet publish FeatherQuilld.csproj \
+  dotnet publish AegisOneQuilld.csproj \
     -c "${DOTNET_CONFIGURATION}" \
     -r "${rid}" \
     --self-contained true \
@@ -121,19 +121,19 @@ for arch in ${ARCHES}; do
     -o "${publish_dir}" \
     --nologo
 
-  if [[ -f "${publish_dir}/featherquilld" ]]; then
-    cp -f "${publish_dir}/featherquilld" "${OUT_DIR}/featherquilld"
-  elif [[ -f "${publish_dir}/FeatherQuilld" ]]; then
-    cp -f "${publish_dir}/FeatherQuilld" "${OUT_DIR}/featherquilld"
+  if [[ -f "${publish_dir}/aegisonequilld" ]]; then
+    cp -f "${publish_dir}/aegisonequilld" "${OUT_DIR}/aegisonequilld"
+  elif [[ -f "${publish_dir}/AegisOneQuilld" ]]; then
+    cp -f "${publish_dir}/AegisOneQuilld" "${OUT_DIR}/aegisonequilld"
   else
     echo "Published binary not found in ${publish_dir}" >&2
     ls -la "${publish_dir}" >&2 || true
     exit 1
   fi
-  chmod 755 "${OUT_DIR}/featherquilld"
+  chmod 755 "${OUT_DIR}/aegisonequilld"
 
-  cp -f "${OUT_DIR}/featherquilld" "${OUT_DIR}/featherquilld_linux_${label}"
-  chmod 755 "${OUT_DIR}/featherquilld_linux_${label}"
+  cp -f "${OUT_DIR}/aegisonequilld" "${OUT_DIR}/aegisonequilld_linux_${label}"
+  chmod 755 "${OUT_DIR}/aegisonequilld_linux_${label}"
 
   nfpm_cfg="${OUT_DIR}/nfpm-${arch}.yaml"
   if [[ "${arch}" == "${host_deb_arch}" ]]; then
@@ -165,12 +165,12 @@ echo "${NFPM_NAME}" > "${OUT_DIR}/.deb-package"
 
 echo ""
 echo "Built packages:"
-ls -lh "${OUT_DIR}"/*.deb "${OUT_DIR}"/featherquilld_linux_* 2>/dev/null || true
+ls -lh "${OUT_DIR}"/*.deb "${OUT_DIR}"/aegisonequilld_linux_* 2>/dev/null || true
 
 if command -v sha256sum >/dev/null 2>&1; then
   (
     cd "${OUT_DIR}"
-    sha256sum featherquilld_linux_* *.deb > checksums.txt
+    sha256sum aegisonequilld_linux_* *.deb > checksums.txt
   )
   echo ""
   echo "Checksums written to ${OUT_DIR}/checksums.txt"

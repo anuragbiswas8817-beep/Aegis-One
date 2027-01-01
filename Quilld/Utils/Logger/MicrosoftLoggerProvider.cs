@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging;
 using MsLogLevel = Microsoft.Extensions.Logging.LogLevel;
 
-namespace FeatherQuilld.Utils.Logger;
+namespace AegisOneQuilld.Utils.Logger;
 
 /// <summary>
 /// Forwards <see cref="Microsoft.Extensions.Logging.ILogger"/> into <see cref="Logger"/>.

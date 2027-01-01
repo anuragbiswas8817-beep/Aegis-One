@@ -2,7 +2,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Spectre.Console;
 
-namespace FeatherQuilld.Utils;
+namespace AegisOneQuilld.Utils;
 
 /// <summary>
 /// Minecraft-style <c>&amp;</c> color codes rendered through Spectre.Console.

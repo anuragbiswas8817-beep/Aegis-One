@@ -1,19 +1,19 @@
 # Mail backends (docker-mailserver and mailcow)
 
-FeatherQuilld drives one mail stack per node. Which one is a configuration value, not a
+AegisOneQuilld drives one mail stack per node. Which one is a configuration value, not a
 build decision:
 
 | Backend | `system.mail.backend` | Notes |
 |---------|----------------------|-------|
 | docker-mailserver (default) | `docker-mailserver` (aliases `docker`, `docker-mail-server`, `dms`) | One container, driven through the image's `setup` CLI. Existing installations keep exactly this behaviour. |
-| mailcow: dockerized | `mailcow` (aliases `mailcow-dockerized`, `mailcowdockerized`) | Full stack (~15 containers) driven through mailcow's REST API — either installed by FeatherQuilld on this node or running on another host. |
+| mailcow: dockerized | `mailcow` (aliases `mailcow-dockerized`, `mailcowdockerized`) | Full stack (~15 containers) driven through mailcow's REST API — either installed by AegisOneQuilld on this node or running on another host. |
 
 An unknown value is rejected (`Unsupported mail backend '…'. Valid values for
 system.mail.backend: …`) instead of silently managing the other stack. `/api/mail/*` is
 identical for both backends, so the panel and its WebSpace DNS provisioning do not care which
 stack answers.
 
-## 1. Enable mailcow on this node (FeatherQuilld installs and manages it)
+## 1. Enable mailcow on this node (AegisOneQuilld installs and manages it)
 
 **From the panel:** open the web node, tab *Package manager*, and install the
 `Mail server (mailcow: dockerized)` package — the panel registers the node's mail host for you and
@@ -52,7 +52,7 @@ Steps:
        mailcow:
          # path defaults to <mail data path>/mailcow, url to https://<hostname>:<https_port>
          url: ""                         # empty = the stack installed on this node
-         api_key: ""                     # empty = read the feather-api-key file next to the compose file
+         api_key: ""                     # empty = read the aegisone-api-key file next to the compose file
          http_port: 8080
          https_port: 8443
          skip_acme: true                 # certificates come from the panel's reverse proxy
@@ -92,12 +92,12 @@ Steps:
 
 What the `mailcow` package writes: mailcow owns its configuration, so the installer runs
 mailcow's own `generate_config.sh` non-interactively (`.env` is a symlink to `mailcow.conf` and
-`mailcow.conf.example` no longer exists upstream) and then overrides only the keys FeatherQuilld
+`mailcow.conf.example` no longer exists upstream) and then overrides only the keys AegisOneQuilld
 owns: `MAILCOW_HOSTNAME`, `TZ`, `HTTP_PORT`/`HTTPS_PORT` with loopback binds, `SKIP_LETS_ENCRYPT`
 (per `skip_acme`), `SKIP_CLAMD` on small hosts, `API_KEY`, `API_KEY_READ_ONLY`, `API_ALLOW_FROM`
 and `SKIP_IP_CHECK=y` (the API is reached through the published loopback port, where Docker
 rewrites the source IP to the bridge gateway; the key stays the guard, the port stays private).
-Nothing has to be pasted into the mailcow UI: the same write key is written to `feather-api-key`
+Nothing has to be pasted into the mailcow UI: the same write key is written to `aegisone-api-key`
 next to the compose file and used by the panel. If a checkout has no `generate_config.sh`, a
 documented fallback config is written instead.
 
@@ -111,7 +111,7 @@ system:
     hostname: mail.example.com        # what MX records should point at
     mailcow:
       url: https://mail.other-host.example.com   # the mailcow UI/API you already run
-      api_key: "<write API key>"                 # or leave empty to read <mailcow.path>/feather-api-key (mode 600)
+      api_key: "<write API key>"                 # or leave empty to read <mailcow.path>/aegisone-api-key (mode 600)
       mail_host: mail.other-host.example.com     # MX host when it differs from `hostname`
       insecure_tls: false                        # true if that mailcow still uses its self-signed cert
 ```
@@ -144,7 +144,7 @@ system:
 | `dkim_selector` | `mail` | Selector used when asking the backend for a DKIM key. |
 | `mailcow.path` | `""` | Directory with mailcow's compose file and `data/` (empty = `<mail data path>/mailcow`). |
 | `mailcow.url` | `""` | API base URL; empty derives `https://<hostname>:<https_port>`. |
-| `mailcow.api_key` | `""` | Write API key; empty reads `feather-api-key` next to the compose file. |
+| `mailcow.api_key` | `""` | Write API key; empty reads `aegisone-api-key` next to the compose file. |
 | `mailcow.http_port` / `mailcow.https_port` | `8080` / `8443` | Loopback ports for the mailcow UI/API. Ports are policy - agree them with the operator. |
 | `mailcow.skip_acme` | `true` | Skip mailcow's ACME client because the panel's proxy owns 80/443. |
 | `mailcow.mail_host` | `""` | MX host for a mailcow on another host (falls back to `hostname`). |
@@ -181,6 +181,6 @@ Shipped mail API surface (identical for both backends):
   implementation, so adding a backend does not break other implementers or test fakes.
 * mailcow specifics live in `Utils/Mail/Mailcow/` (API client, compose/conf handling, `doveadm`
   Sieve for autoresponders); paths in `MailcowPaths.cs`.
-* Tests: `FeatherQuilld.Tests/Mail/` (`MailBackendSelectionTests`, `MailcowBackendTests`,
+* Tests: `AegisOneQuilld.Tests/Mail/` (`MailBackendSelectionTests`, `MailcowBackendTests`,
   `MailcowConfigTests`, `MailProbeTests`). mailcow payloads are asserted against a fake
   `IMailcowApi`; anything that needs a live stack is marked in the test name.

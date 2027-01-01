@@ -1,6 +1,6 @@
 using YamlDotNet.Serialization;
 
-namespace FeatherQuilld.Utils.Config.Api;
+namespace AegisOneQuilld.Utils.Config.Api;
 
 public class ApiConfig
 {

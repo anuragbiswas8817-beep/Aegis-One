@@ -1,13 +1,13 @@
 using System.Diagnostics;
 using System.Net.Sockets;
 using System.Text;
-using FeatherQuilld.Utils.Config.System;
-using FeatherQuilld.Utils.Native;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
-using FeatherQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Native;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Utils.Logger;
 
-namespace FeatherQuilld.Utils.WebSpaces.Disk;
+namespace AegisOneQuilld.Utils.WebSpaces.Disk;
 
 /// <summary>
 /// Wings-style FuseQuota limiter: mounts a FUSE passthrough with a hard disk quota
@@ -137,7 +137,7 @@ public sealed class FuseQuotaLimiter
             .ConfigureAwait(false);
         if (string.IsNullOrWhiteSpace(bin) || !File.Exists(bin))
             throw new InvalidOperationException(
-                "fusequota binary is not available. FeatherQuilld downloads it automatically on Linux when disk_limiter_mode is fuse_quota; set system.fusequota_path or FUSEQUOTA_BIN to use a custom binary.");
+                "fusequota binary is not available. AegisOneQuilld downloads it automatically on Linux when disk_limiter_mode is fuse_quota; set system.fusequota_path or FUSEQUOTA_BIN to use a custom binary.");
 
         _logger?.Debug(LoggerTypes.Disk, $"fusequota startup uuid={_webSpaceUuid} bin={bin} limit={_diskLimitBytes}");
 

@@ -1,13 +1,13 @@
-using AppConfig = FeatherQuilld.Utils.Config.Config;
-using AppLogger = FeatherQuilld.Utils.Logger.Logger;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.Logger;
-using FeatherQuilld.Utils.Remote;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
+using AppLogger = AegisOneQuilld.Utils.Logger.Logger;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.Logger;
+using AegisOneQuilld.Utils.Remote;
 
-namespace FeatherQuilld.Utils.Services;
+namespace AegisOneQuilld.Utils.Services;
 
 /// <summary>
-/// Polls FeatherPanel for runtime config and health, reacting to maintenance mode.
+/// Polls AegisOne for runtime config and health, reacting to maintenance mode.
 /// </summary>
 public sealed class PanelSyncService : BackgroundService
 {

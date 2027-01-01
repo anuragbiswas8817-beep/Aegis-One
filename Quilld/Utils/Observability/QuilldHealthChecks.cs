@@ -1,15 +1,15 @@
 using System.Text.Json;
-using FeatherQuilld.Utils.Config.System;
-using FeatherQuilld.Utils.Docker;
-using FeatherQuilld.Utils.Proxy;
-using FeatherQuilld.Utils.Services;
-using FeatherQuilld.Utils.Startup;
-using FeatherQuilld.Utils.WebSpaces;
-using FeatherQuilld.Utils.WebSpaces.Disk;
+using AegisOneQuilld.Utils.Config.System;
+using AegisOneQuilld.Utils.Docker;
+using AegisOneQuilld.Utils.Proxy;
+using AegisOneQuilld.Utils.Services;
+using AegisOneQuilld.Utils.Startup;
+using AegisOneQuilld.Utils.WebSpaces;
+using AegisOneQuilld.Utils.WebSpaces.Disk;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using AppConfig = FeatherQuilld.Utils.Config.Config;
+using AppConfig = AegisOneQuilld.Utils.Config.Config;
 
-namespace FeatherQuilld.Utils.Observability;
+namespace AegisOneQuilld.Utils.Observability;
 
 /// <summary>Maintenance mode (unhealthy, same rule as <c>/api/system/health</c>) and panel reachability (degraded).</summary>
 public sealed class DaemonStateHealthCheck(DaemonState state) : IHealthCheck

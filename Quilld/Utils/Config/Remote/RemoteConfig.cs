@@ -1,4 +1,4 @@
-namespace FeatherQuilld.Utils.Config.Remote;
+namespace AegisOneQuilld.Utils.Config.Remote;
 
 public class RemoteConfig
 {
@@ -13,7 +13,7 @@ public class RemoteConfig
     /// <summary>Panel route for health JSON (<c>/api/quilld-remote/health</c>).</summary>
     public string HealthPath { get; set; } = DefaultHealthPath;
 
-    public string AppName { get; set; } = "FeatherPanel";
+    public string AppName { get; set; } = "AegisOne";
 
     /// <summary>Request timeout in seconds for panel API calls.</summary>
     public int Timeout { get; set; } = 30;

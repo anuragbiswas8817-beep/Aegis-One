@@ -1,14 +1,14 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using FeatherQuilld.Plugins.Events;
-using FeatherQuilld.Utils.IO;
+using AegisOneQuilld.Plugins.Events;
+using AegisOneQuilld.Utils.IO;
 
-namespace FeatherQuilld.Utils.WebSpaces;
+namespace AegisOneQuilld.Utils.WebSpaces;
 
-/// <summary>Soft-delete files into a hidden <c>.featherpanel-trash</c> folder (panel file manager parity).</summary>
+/// <summary>Soft-delete files into a hidden <c>.aegisone-trash</c> folder (panel file manager parity).</summary>
 public sealed class WebSpaceTrashService
 {
-    public const string TrashDirName = ".featherpanel-trash";
+    public const string TrashDirName = ".aegisone-trash";
     private const string MetaFileName = "meta.json";
     private const string ContentDirName = "content";
 
