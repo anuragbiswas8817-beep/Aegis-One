@@ -1,0 +1,32 @@
+# Stage 1 (Build)
+# Run the builder natively on the build host and let Go cross-compile for the
+# target platform, instead of emulating the whole Go toolchain under QEMU.
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine AS builder
+
+RUN apk add --update --no-cache git make
+WORKDIR /app/
+COPY go.mod go.sum /app/
+RUN go mod download
+COPY . /app/
+# Declare build args only where they are used: every RUN after an ARG gets it in
+# its environment, so declaring VERSION (dev-<sha>) earlier would invalidate the
+# cache for apk add / go mod download on every commit.
+ARG VERSION
+ARG TARGETOS
+ARG TARGETARCH
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build \
+    -ldflags="-s -w -X github.com/mythicalltd/featherwings/system.Version=$VERSION" \
+    -v \
+    -trimpath \
+    -o wings \
+    wings.go
+RUN echo "ID=\"distroless\"" > /etc/os-release
+
+# Stage 2 (Final)
+FROM gcr.io/distroless/static:latest
+COPY --from=builder /etc/os-release /etc/os-release
+
+COPY --from=builder /app/wings /usr/bin/
+CMD [ "/usr/bin/wings", "--config", "/etc/featherpanel/config.yml" ]
+
+EXPOSE 8080
