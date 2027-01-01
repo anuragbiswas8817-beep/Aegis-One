@@ -161,6 +161,8 @@ while [[ $# -gt 0 ]]; do
 		echo "  aegisonetail|proxmox    Same as --aegisonetail-install-only"
 		echo "  Env for daemons:       AEGISONE_WINGS_METHOD = apt|direct  AEGISONE_WINGS_CHANNEL = stable|nightly"
 		echo "                         AEGISONE_QUILLD_CHANNEL = stable|nightly  (APT channel; GitHub/source are the defaults)"
+	echo "                         AEGISONE_FORCE_UPDATE = true  (update even when the GitHub check says up to date)"
+	echo "                         AEGISONE_COMPONENT=update-all AEGISONE_ACTION=update  (update Panel & Wings, both)"
 		echo "                         AEGISONE_TAIL_CHANNEL = stable|nightly  (AegisOneTail is APT-only)"
 		echo "                         AEGISONE_CLI_METHOD = apt|direct  AEGISONE_CLI_CHANNEL = stable|nightly"
 		echo "                         AEGISONE_SYSTEM_UPGRADE = yes|no  (optional full apt upgrade at start; default: ask / no if non-interactive)"
@@ -296,6 +298,153 @@ WINGS_VOLUMES_DEFAULT="/var/lib/aegisone/volumes"
 WINGS_BACKUPS_DEFAULT="/var/lib/aegisone/backups"
 CONFIG_FILE="/var/www/aegisone/.aegisone.conf"
 COMPOSE_FILE_PATH="$LOG_DIR/docker-compose.yml"
+
+# --- Installer self-copy (/root/install.bash) + GitHub update checks -------
+# Keep a re-runnable copy of this installer at /root/install.bash. When run
+# via curl|bash there is no script file, so fetch it from GitHub instead.
+aegisone_save_installer_to_root() {
+	local dest="/root/install.bash" tmp abs
+	[ -d /root ] || return 0
+	tmp="${dest}.tmp.$$"
+	if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
+		abs="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/$(basename "${BASH_SOURCE[0]}")"
+		if [ "$abs" = "$dest" ]; then
+			chmod +x "$dest" 2>/dev/null || true
+			return 0
+		fi
+		if cp "${BASH_SOURCE[0]}" "$tmp" 2>/dev/null; then
+			if mv -f "$tmp" "$dest" 2>/dev/null && chmod +x "$dest" 2>/dev/null; then
+				log_info "Installer saved to ${dest} (re-run anytime: ${dest})"
+				return 0
+			fi
+		fi
+		rm -f "$tmp"
+	fi
+	if curl -fsSL -o "$tmp" "$(aegisone_github_raw_url refs/heads/main/panel/installer/install.bash)" 2>/dev/null; then
+		if mv -f "$tmp" "$dest" 2>/dev/null && chmod +x "$dest" 2>/dev/null; then
+			log_info "Installer saved to ${dest} (re-run anytime: ${dest})"
+			return 0
+		fi
+	fi
+	rm -f "$tmp" 2>/dev/null || true
+	return 0
+}
+
+aegisone_extract_semver() {
+	grep -oE 'v?[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?' | head -n1 | sed 's/^v//'
+}
+
+aegisone_version_lt() {
+	local a="$1" b="$2"
+	[ "$a" != "$b" ] || return 1
+	[ "$(printf '%s\n%s\n' "$a" "$b" | sort -V | head -n1)" = "$a" ]
+}
+
+aegisone_force_update() {
+	case "$(printf '%s' "${AEGISONE_FORCE_UPDATE:-}" | tr '[:upper:]' '[:lower:]')" in
+	1 | true | yes | on) return 0 ;;
+	*) return 1 ;;
+	esac
+}
+
+# Detect a reachable local panel URL without requiring a public IPv4:
+# $AEGISONE_PANEL_URL, else public IPv6 (bracketed), else public IPv4, else
+# first local address, else localhost.
+aegisone_detect_local_panel_url() {
+	if [ -n "${AEGISONE_PANEL_URL:-}" ]; then
+		echo "$AEGISONE_PANEL_URL"
+		return 0
+	fi
+	detect_public_ips >/dev/null 2>&1 || true
+	local ip="${PUBLIC_IPV6:-${PUBLIC_IPV4:-}}"
+	if [ -z "$ip" ]; then
+		ip="$(hostname -I 2>/dev/null | awk '{print $1}')"
+	fi
+	ip="$(printf '%s' "$ip" | tr -d '[:space:]')"
+	if [ -n "$ip" ]; then
+		echo "http://$(aegisone_bracket_host "$ip"):${AEGISONE_PANEL_PORT:-4831}"
+	else
+		echo "http://localhost:${AEGISONE_PANEL_PORT:-4831}"
+	fi
+}
+
+aegisone_panel_installed_version() {
+	if [ -f /var/www/aegisone/docker-compose.yml ]; then
+		local tag
+		tag="$(grep -m1 -oE 'aegisone-backend:[^"[:space:]]+' /var/www/aegisone/docker-compose.yml 2>/dev/null | sed 's/.*://' || true)"
+		case "$tag" in
+		dev*) echo "dev"; return 0 ;;
+		"") ;;
+		latest | main) echo "$tag"; return 0 ;;
+		*)
+			printf '%s' "$tag" | aegisone_extract_semver
+			return 0
+			;;
+		esac
+	fi
+	local v=""
+	v="$(get_git_image_tag /var/www/aegisone 2>/dev/null || true)"
+	if [ -n "$v" ]; then
+		printf '%s' "$v"
+		return 0
+	fi
+	if [ -d /var/www/aegisone/.git ]; then
+		git -C /var/www/aegisone describe --tags --abbrev=0 2>/dev/null | aegisone_extract_semver || true
+	fi
+	return 0
+}
+
+aegisone_daemon_installed_version() {
+	local bin="$1" out="" v=""
+	command -v "$bin" >/dev/null 2>&1 || return 0
+	out="$("$bin" --version 2>&1 | head -5)"
+	v="$(printf '%s\n' "$out" | aegisone_extract_semver || true)"
+	if [ -n "$v" ]; then
+		printf '%s' "$v"
+		return 0
+	fi
+	out="$("$bin" version 2>&1 | head -5)"
+	printf '%s\n' "$out" | aegisone_extract_semver || true
+}
+
+# Compare an installed version against the latest GitHub release tag.
+# Sets UPDATE_AVAILABLE / UPDATE_INSTALLED / UPDATE_LATEST. Always returns 0;
+# callers check UPDATE_AVAILABLE. Unknown installed versions and offline
+# check failures default to "update available" (update flows are safe to run).
+check_github_update() {
+	local label="$1" installed="${2:-}"
+	UPDATE_INSTALLED="$installed"
+	UPDATE_LATEST=""
+	UPDATE_AVAILABLE=true
+	if aegisone_force_update; then
+		log_info "${label}: forced update (AEGISONE_FORCE_UPDATE)"
+		return 0
+	fi
+	UPDATE_LATEST="$(get_latest_panel_release_tag 2>/dev/null | sed 's/^v//' || true)"
+	if [ -z "$UPDATE_LATEST" ]; then
+		log_warn "${label}: could not check GitHub for updates (offline?); proceeding with update"
+		return 0
+	fi
+	if [ -z "$installed" ] || [ "$installed" = "unknown" ]; then
+		log_info "${label}: installed version unknown, latest is v${UPDATE_LATEST} - updating"
+		return 0
+	fi
+	case "$installed" in
+	latest | dev | main)
+		log_info "${label}: floating tag (${installed}) tracks latest - updating"
+		;;
+	*)
+		if aegisone_version_lt "$installed" "$UPDATE_LATEST"; then
+			log_info "${label}: update available v${installed} -> v${UPDATE_LATEST}"
+			UPDATE_AVAILABLE=true
+		else
+			log_success "${label}: already up to date (v${installed})"
+			UPDATE_AVAILABLE=false
+		fi
+		;;
+	esac
+	return 0
+}
 
 # --- GitHub / local checkout source ---------------------------------------
 # Canonical upstream for this fork. Override with AEGISONE_GITHUB_OWNER /
@@ -2104,6 +2253,7 @@ show_main_menu() {
 	echo -e "  ${RED}${BOLD}[6]${NC} ${BOLD}AegisOneTail${NC} ${CYAN}Proxmox Host Agent (APT)${NC}"
 	echo -e "  ${MAGENTA}${BOLD}[7]${NC} ${BOLD}AegisOneQuilld Daemon${NC} ${CYAN}WebHosting Daemon${NC}"
 	echo -e "  ${GREEN}${BOLD}[8]${NC} ${BOLD}Configuration${NC} ${CYAN}Settings & Preferences${NC}"
+	echo -e "  ${CYAN}${BOLD}[9]${NC} ${BOLD}Update Panel & Wings${NC} ${CYAN}Both (checks GitHub first, updates only if available)${NC}"
 	echo ""
 	echo -e "  ${BLUE}Tip:${NC} ${YELLOW}Choose ${BOLD}8${NC}${YELLOW} to set defaults like panel port and prefer-dev behavior.${NC}"
 	echo -e "  ${GREEN}Local install:${NC} ${YELLOW}run from a checkout with ${BOLD}--local --local-node${NC}${YELLOW} to install panel + wings and bring a local node online (IPv6/LAN friendly).${NC}"
@@ -4159,6 +4309,13 @@ update_wings() {
 		return 0
 	fi
 
+	if [ "$USE_DEV" != true ] && [ -z "${AEGISONE_DEV:-}" ] && [ -z "${AEGISONE_LOCAL_DIR:-}" ]; then
+		check_github_update "AegisOneWings" "$(aegisone_daemon_installed_version aegisonewings)"
+		if [ "$UPDATE_AVAILABLE" = false ]; then
+			log_success "AegisOneWings is already up to date (v${UPDATE_INSTALLED})."
+			return 0
+		fi
+	fi
 	systemctl stop aegisonewings >/dev/null 2>&1 || true
 	log_info "Updating AegisOneWings binary (GitHub release / local checkout)..."
 	if ! download_wings_binary_from_github; then
@@ -4826,7 +4983,7 @@ install_aegisonequilld() {
 }
 
 run_aegisonequilld_configure_wizard() {
-	local quilld_bin=""
+	local quilld_bin="" panel_url="${1:-}"
 	if command -v aegisonequilld >/dev/null 2>&1; then
 		quilld_bin="aegisonequilld"
 	elif command -v quilld >/dev/null 2>&1; then
@@ -4836,9 +4993,18 @@ run_aegisonequilld_configure_wizard() {
 		return 1
 	fi
 
+	# Local panel URL detection (IPv6/LAN/localhost friendly; no public IPv4 needed)
+	if [ -z "$panel_url" ]; then
+		panel_url="$(aegisone_detect_local_panel_url)"
+	fi
+
 	if [ ! -t 0 ] || [ ! -t 1 ]; then
 		log_info "AegisOneQuilld is installed. Run the setup wizard on this server:"
-		log_info "  ${quilld_bin} configure"
+		if [ -n "$panel_url" ]; then
+			log_info "  ${quilld_bin} configure --panel-url $(printf '%q' "$panel_url")"
+		else
+			log_info "  ${quilld_bin} configure"
+		fi
 		return 0
 	fi
 
@@ -4847,6 +5013,9 @@ run_aegisonequilld_configure_wizard() {
 	echo -e "${BOLD}${CYAN}AegisOneQuilld setup wizard${NC}"
 	draw_hr
 	echo -e "${BLUE}Modes: OAuth quick setup (recommended), paste join-data, or manual credentials.${NC}"
+	if [ -n "$panel_url" ]; then
+		log_info "Detected local panel URL: ${panel_url} (pass --panel-url ${panel_url} to skip choosing it)"
+	fi
 	echo ""
 	run_configure=""
 	prompt "${BOLD}Run ${quilld_bin} configure now?${NC} ${BLUE}(y/n)${NC}: " run_configure
@@ -4905,6 +5074,13 @@ update_aegisonequilld() {
 
 	# Direct/source installs update from GitHub (or rebuild from the checkout).
 	if [ -z "$apt_pkg" ] && [ -x /usr/local/bin/aegisonequilld ]; then
+		if [ "$USE_DEV" != true ] && [ -z "${AEGISONE_DEV:-}" ] && [ -z "${AEGISONE_LOCAL_DIR:-}" ]; then
+			check_github_update "AegisOneQuilld" "$(aegisone_daemon_installed_version aegisonequilld)"
+			if [ "$UPDATE_AVAILABLE" = false ]; then
+				log_success "AegisOneQuilld is already up to date (v${UPDATE_INSTALLED})."
+				return 0
+			fi
+		fi
 		systemctl stop aegisonequilld >/dev/null 2>&1 || true
 		log_info "Updating AegisOneQuilld binary (GitHub release / local checkout)..."
 		if ! download_aegisonequilld_binary_from_github; then
@@ -8203,6 +8379,7 @@ if [ "$CLI_SKIP_OS_CHECK_SET" = true ]; then
 	SKIP_OS_CHECK=true
 fi
 sync_panel_port_env
+aegisone_save_installer_to_root || true
 
 if [ "$REFRESH_DOCKER_UPDATER_ONLY" = true ]; then
 	mkdir -p /var/www/aegisone
@@ -8721,6 +8898,7 @@ if [ -f /etc/os-release ]; then
 	proxmox | aegisonetail | tail) COMPONENT_TYPE="6" ;;
 	aegisonequilld) COMPONENT_TYPE="7" ;;
 	config | configuration) COMPONENT_TYPE="8" ;;
+	update-all | update-both | both | panel-wings-update) COMPONENT_TYPE="9" ;;
 	*) ;;
 	esac
 
@@ -8735,11 +8913,11 @@ if [ -f /etc/os-release ]; then
 	*) ;;
 	esac
 
-	while [[ ! "$COMPONENT_TYPE" =~ ^[1-8]$ ]]; do
+	while [[ ! "$COMPONENT_TYPE" =~ ^[1-9]$ ]]; do
 		show_main_menu
-		prompt "${BOLD}Enter component${NC} ${BLUE}(1/2/3/4/5/6/7/8)${NC}: " COMPONENT_TYPE
-		if [[ ! "$COMPONENT_TYPE" =~ ^[1-8]$ ]]; then
-			echo -e "${RED}Invalid input.${NC} Please enter ${YELLOW}1${NC}, ${YELLOW}2${NC}, ${YELLOW}3${NC}, ${YELLOW}4${NC}, ${YELLOW}5${NC}, ${YELLOW}6${NC}, ${YELLOW}7${NC}, or ${YELLOW}8${NC}."
+		prompt "${BOLD}Enter component${NC} ${BLUE}(1/2/3/4/5/6/7/8/9)${NC}: " COMPONENT_TYPE
+		if [[ ! "$COMPONENT_TYPE" =~ ^[1-9]$ ]]; then
+			echo -e "${RED}Invalid input.${NC} Please enter ${YELLOW}1${NC}, ${YELLOW}2${NC}, ${YELLOW}3${NC}, ${YELLOW}4${NC}, ${YELLOW}5${NC}, ${YELLOW}6${NC}, ${YELLOW}7${NC}, ${YELLOW}8${NC}, or ${YELLOW}9${NC}."
 			sleep 1
 		fi
 	done
@@ -9898,6 +10076,14 @@ if [ -f /etc/os-release ]; then
 		fi
 	elif [ "$COMPONENT_TYPE" = "1" ] && [ "$INST_TYPE" = "3" ]; then
 		# Panel Update
+		# GitHub update check first (skipped for dev/local builds; forced updates always run)
+		if [ "$USE_DEV" != true ] && [ -z "${AEGISONE_DEV:-}" ] && [ -z "${AEGISONE_LOCAL_DIR:-}" ]; then
+			check_github_update "Panel" "$(aegisone_panel_installed_version)"
+			if [ "$UPDATE_AVAILABLE" = false ]; then
+				log_success "Panel is already up to date (v${UPDATE_INSTALLED}). Nothing to do."
+				exit 0
+			fi
+		fi
 		if [ "${PANEL_INSTALL_MODE:-$(get_panel_install_mode)}" = "source" ]; then
 			select_source_release_mode
 			if ! run_source_subscript_from_github "update"; then
@@ -10318,7 +10504,7 @@ if [ -f /etc/os-release ]; then
 		elif [ "${AEGISONE_WINGS_SKIP_CONFIGURE:-}" = "true" ]; then
 			log_info "AegisOneWings binary is ready. Run ${BOLD}aegisonewings configure${NC} on this server to finish setup."
 		else
-			run_aegisonewings_configure_wizard "${AEGISONE_PANEL_URL:-}"
+			run_aegisonewings_configure_wizard "${AEGISONE_PANEL_URL:-$(aegisone_detect_local_panel_url)}"
 		fi
 	elif [ "$COMPONENT_TYPE" = "2" ] && [ "$INST_TYPE" = "2" ]; then
 		# Wings Uninstall
@@ -10549,7 +10735,7 @@ if [ -f /etc/os-release ]; then
 		if install_aegisonequilld; then
 			log_success "AegisOneQuilld install finished. See log at $LOG_FILE"
 			if [ "${AEGISONE_QUILLD_SKIP_CONFIGURE:-}" != "true" ]; then
-				run_aegisonequilld_configure_wizard
+				run_aegisonequilld_configure_wizard "$(aegisone_detect_local_panel_url)"
 			fi
 		else
 			log_error "AegisOneQuilld install failed. See log at $LOG_FILE"
@@ -10577,6 +10763,44 @@ if [ -f /etc/os-release ]; then
 			log_error "AegisOneQuilld update failed. See log at $LOG_FILE"
 			exit 1
 		fi
+	elif [ "$COMPONENT_TYPE" = "9" ]; then
+		# Update Panel & Wings (both): each sub-update checks GitHub first and
+		# only updates when a newer release is available.
+		print_banner
+		log_step "Updating Panel & Wings (checking GitHub for updates)..."
+		_aegisone_updater=""
+		if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
+			_aegisone_updater="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/$(basename "${BASH_SOURCE[0]}")"
+		elif [ -f /root/install.bash ]; then
+			_aegisone_updater="/root/install.bash"
+		fi
+		if [ -z "$_aegisone_updater" ] || [ ! -f "$_aegisone_updater" ]; then
+			log_error "Cannot locate the installer script to run sub-updates."
+			exit 1
+		fi
+		_aegisone_failed=false
+		if is_aegisone_installed; then
+			log_step "Update Panel..."
+			AEGISONE_COMPONENT=panel AEGISONE_ACTION=update bash "$_aegisone_updater" || _aegisone_failed=true
+		else
+			log_warn "Panel is not installed here - skipping panel update."
+		fi
+		if wings_is_installed; then
+			log_step "Update Wings..."
+			AEGISONE_COMPONENT=wings AEGISONE_ACTION=update bash "$_aegisone_updater" || _aegisone_failed=true
+		else
+			log_warn "AegisOneWings is not installed here - skipping wings update."
+		fi
+		# Refresh the /root copy from GitHub so the next run is current.
+		if [ -d /root ] && curl -fsSL -o "/root/install.bash.tmp.$$" "$(aegisone_github_raw_url refs/heads/main/panel/installer/install.bash)" 2>/dev/null; then
+			mv -f "/root/install.bash.tmp.$$" /root/install.bash 2>/dev/null && chmod +x /root/install.bash 2>/dev/null || rm -f "/root/install.bash.tmp.$$"
+		fi
+		if [ "$_aegisone_failed" = true ]; then
+			log_error "Panel & Wings update finished with errors. See log at $LOG_FILE"
+			exit 1
+		fi
+		log_success "Panel & Wings update check complete."
+		exit 0
 	else
 		log_error "Invalid component or operation selected."
 		exit 1
