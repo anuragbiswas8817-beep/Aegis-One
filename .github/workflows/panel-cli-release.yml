@@ -61,7 +61,7 @@ jobs:
           key: aegisonecli-publish-nuget-${{ hashFiles('panel/cli/AegisOneCli.csproj') }}
           restore-keys: aegisonecli-publish-nuget-
 
-      - name: Build binaries and debs
+      - name: Build packages and Linux binaries
         working-directory: panel/cli
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -70,8 +70,16 @@ jobs:
         run: |
           if [ "$VERSION" = latest ]; then unset VERSION; fi
           bash scripts/build-deb.sh
-          VERSION="$(cat dist/.deb-version)" bash scripts/publish-binaries.sh
-          bash scripts/write-update-manifest.sh stable "$(cat dist/.deb-version)" "$(git rev-parse HEAD)"
+
+      - name: Publish Windows/macOS binaries
+        working-directory: panel/cli
+        env:
+          PACKAGE_CHANNEL: prod
+        run: VERSION="$(cat dist/.deb-version)" bash scripts/publish-binaries.sh
+
+      - name: Write update manifest
+        working-directory: panel/cli
+        run: bash scripts/write-update-manifest.sh stable "$(cat dist/.deb-version)" "$(git rev-parse HEAD)"
 
       - name: Upload GitHub Release assets
         uses: softprops/action-gh-release@v2
