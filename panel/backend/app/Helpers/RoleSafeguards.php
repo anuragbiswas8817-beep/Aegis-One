@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -234,7 +234,7 @@ class RoleSafeguards
     /** Number of accounts (in any state) assigned to a role. */
     public static function roleUserCount(int $roleId): int
     {
-        $stmt = Database::getPdoConnection()->prepare('SELECT COUNT(*) FROM featherpanel_users WHERE role_id = :role_id');
+        $stmt = Database::getPdoConnection()->prepare('SELECT COUNT(*) FROM aegisone_users WHERE role_id = :role_id');
         $stmt->execute(['role_id' => $roleId]);
 
         return (int) $stmt->fetchColumn();
@@ -247,7 +247,7 @@ class RoleSafeguards
      */
     public static function userCountsByRole(): array
     {
-        $rows = Database::getPdoConnection()->query('SELECT role_id, COUNT(*) AS total FROM featherpanel_users GROUP BY role_id');
+        $rows = Database::getPdoConnection()->query('SELECT role_id, COUNT(*) AS total FROM aegisone_users GROUP BY role_id');
         $counts = [];
         foreach ($rows ? $rows->fetchAll(\PDO::FETCH_ASSOC) : [] as $row) {
             $counts[(int) $row['role_id']] = (int) $row['total'];
@@ -259,7 +259,7 @@ class RoleSafeguards
     /** @return list<int> ids of roles holding `admin.root` */
     public static function rootRoleIds(): array
     {
-        $stmt = Database::getPdoConnection()->prepare('SELECT DISTINCT role_id FROM featherpanel_permissions WHERE permission = :root');
+        $stmt = Database::getPdoConnection()->prepare('SELECT DISTINCT role_id FROM aegisone_permissions WHERE permission = :root');
         $stmt->execute(['root' => Permissions::ADMIN_ROOT]);
 
         return array_map('intval', $stmt->fetchAll(\PDO::FETCH_COLUMN));
@@ -284,7 +284,7 @@ class RoleSafeguards
             $rolePlaceholders[] = ':r' . $i;
             $params['r' . $i] = (int) $id;
         }
-        $sql = "SELECT COUNT(*) FROM featherpanel_users WHERE banned = 'false' AND deleted = 'false' AND role_id IN (" . implode(',', $rolePlaceholders) . ')';
+        $sql = "SELECT COUNT(*) FROM aegisone_users WHERE banned = 'false' AND deleted = 'false' AND role_id IN (" . implode(',', $rolePlaceholders) . ')';
         if ($excludeUserIds !== []) {
             $userPlaceholders = [];
             foreach (array_values($excludeUserIds) as $i => $id) {

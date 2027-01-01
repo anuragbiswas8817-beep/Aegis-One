@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@
 namespace App\Chat;
 
 /**
- * Team members and pending invitations (featherpanel_team_members).
+ * Team members and pending invitations (aegisone_team_members).
  */
 class TeamMember
 {
@@ -28,7 +28,7 @@ class TeamMember
     /** Pending invitations expire after this many days; the invitee no longer sees them. */
     public const INVITE_TTL_DAYS = 30;
 
-    private static string $table = 'featherpanel_team_members';
+    private static string $table = 'aegisone_team_members';
 
     /**
      * @param list<string>|null $customPermissions
@@ -80,9 +80,9 @@ class TeamMember
                 ' . self::expiredSql('m') . ' AS invite_expired,
                 CASE WHEN m.status = \'invited\' THEN m.created_at + INTERVAL ' . self::INVITE_TTL_DAYS . ' DAY ELSE NULL END AS invite_expires_at
             FROM ' . self::$table . ' m
-            JOIN featherpanel_users u ON u.id = m.user_id
-            LEFT JOIN featherpanel_team_roles r ON r.id = m.role_id
-            LEFT JOIN featherpanel_users ib ON ib.id = m.invited_by
+            JOIN aegisone_users u ON u.id = m.user_id
+            LEFT JOIN aegisone_team_roles r ON r.id = m.role_id
+            LEFT JOIN aegisone_users ib ON ib.id = m.invited_by
             WHERE m.team_id = :team_id
             ORDER BY m.status ASC, COALESCE(r.priority, 0) DESC, u.username ASC';
         $stmt = Database::getPdoConnection()->prepare($sql);
@@ -110,10 +110,10 @@ class TeamMember
                 r.name AS role_name, ib.username AS invited_by_username, o.username AS owner_username,
                 m.created_at + INTERVAL ' . self::INVITE_TTL_DAYS . ' DAY AS expires_at
             FROM ' . self::$table . ' m
-            JOIN featherpanel_teams t ON t.id = m.team_id
-            JOIN featherpanel_users o ON o.id = t.owner_id
-            LEFT JOIN featherpanel_team_roles r ON r.id = m.role_id
-            LEFT JOIN featherpanel_users ib ON ib.id = m.invited_by
+            JOIN aegisone_teams t ON t.id = m.team_id
+            JOIN aegisone_users o ON o.id = t.owner_id
+            LEFT JOIN aegisone_team_roles r ON r.id = m.role_id
+            LEFT JOIN aegisone_users ib ON ib.id = m.invited_by
             WHERE m.user_id = :user_id AND m.status = \'invited\' AND NOT ' . self::expiredSql('m') . '
             ORDER BY m.created_at DESC';
         $stmt = Database::getPdoConnection()->prepare($sql);

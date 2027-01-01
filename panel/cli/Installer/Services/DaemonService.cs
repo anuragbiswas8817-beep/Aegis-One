@@ -1,7 +1,7 @@
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 /// <summary>An APT-packaged MythicalSystems component (stable package + "-dev" nightly package).</summary>
 public sealed record Daemon(
@@ -15,24 +15,24 @@ public sealed record Daemon(
     string[] DataDirs,
     string? ConfigureCommand)
 {
-    public static readonly Daemon Quilld = new("quilld", "FeatherQuilld", "web hosting daemon",
-        "featherquilld", "featherquilld", new[] { "featherquilld", "quilld" },
-        new[] { "/etc/featherquilld" }, new[] { "/var/lib/featherquilld" }, "configure");
+    public static readonly Daemon Quilld = new("quilld", "AegisOneQuilld", "web hosting daemon",
+        "aegisonequilld", "aegisonequilld", new[] { "aegisonequilld", "quilld" },
+        new[] { "/etc/aegisonequilld" }, new[] { "/var/lib/aegisonequilld" }, "configure");
 
-    public static readonly Daemon Tail = new("tail", "FeatherTail", "Proxmox VE host agent",
-        "feathertail", "feathertail", new[] { "feathertail" },
-        new[] { "/etc/feathertail" }, new[] { "/var/lib/feathertail" }, null);
+    public static readonly Daemon Tail = new("tail", "AegisOneTail", "Proxmox VE host agent",
+        "aegisonetail", "aegisonetail", new[] { "aegisonetail" },
+        new[] { "/etc/aegisonetail" }, new[] { "/var/lib/aegisonetail" }, null);
 
-    public static readonly Daemon Proxy = new("proxy", "FeatherProxy", "private WireGuard network between Wings nodes",
-        "featherproxy", "featherproxy", new[] { "featherproxy" },
-        new[] { "/etc/featherproxy" }, Array.Empty<string>(), null);
+    public static readonly Daemon Proxy = new("proxy", "AegisOneProxy", "private WireGuard network between Wings nodes",
+        "aegisoneproxy", "aegisoneproxy", new[] { "aegisoneproxy" },
+        new[] { "/etc/aegisoneproxy" }, Array.Empty<string>(), null);
 
-    public static readonly Daemon Nest = new("nest", "FeatherNest", "isolated database instance per server",
-        "feathernest", "feathernest", new[] { "feathernest" },
-        new[] { "/etc/feathernest" }, new[] { "/var/lib/feathernest" }, null);
+    public static readonly Daemon Nest = new("nest", "AegisOneNest", "isolated database instance per server",
+        "aegisonenest", "aegisonenest", new[] { "aegisonenest" },
+        new[] { "/etc/aegisonenest" }, new[] { "/var/lib/aegisonenest" }, null);
 
-    public static readonly Daemon Cli = new("cli", "FeatherCLI", "this command-line tool",
-        "feathercli", null, new[] { "feathercli", "feathercli-dev" }, Array.Empty<string>(), Array.Empty<string>(), null);
+    public static readonly Daemon Cli = new("cli", "AegisOneCLI", "this command-line tool",
+        "aegisonecli", null, new[] { "aegisonecli", "aegisonecli-dev" }, Array.Empty<string>(), Array.Empty<string>(), null);
 
     public static readonly Daemon[] All = { Quilld, Proxy, Nest, Tail, Cli };
 }
@@ -69,7 +69,7 @@ public static class DaemonService
     {
         if (!Apt.Available) throw new InstallerException($"{d.Title} is distributed through APT and needs Debian/Ubuntu.");
         if (d == Daemon.Tail && !IsProxmoxHost())
-            throw new InstallerException("FeatherTail must run on a Proxmox VE node.", "Run the installer on the Proxmox host itself, not inside a guest.");
+            throw new InstallerException("AegisOneTail must run on a Proxmox VE node.", "Run the installer on the Proxmox host itself, not inside a guest.");
 
         await Apt.EnsureMythicalRepoAsync(log);
         if (d.Unit != null)
@@ -83,9 +83,9 @@ public static class DaemonService
         foreach (var dir in d.ConfigDirs.Concat(d.DataDirs)) Directory.CreateDirectory(dir);
         if (d == Daemon.Quilld)
             foreach (var sub in new[] { "volumes", "websites", "archives", "backups", "proxy" })
-                Directory.CreateDirectory($"/var/lib/featherquilld/{sub}");
+                Directory.CreateDirectory($"/var/lib/aegisonequilld/{sub}");
 
-        // FeatherNest's loop-mounted disk quotas need mkfs.ext4, losetup and resize2fs.
+        // AegisOneNest's loop-mounted disk quotas need mkfs.ext4, losetup and resize2fs.
         if (d == Daemon.Nest) await Apt.EnsureAsync(new[] { "e2fsprogs", "util-linux" }, log);
 
         var pkg = nightly ? d.Package + "-dev" : d.Package;
@@ -96,7 +96,7 @@ public static class DaemonService
         var r = await Shell.RunAsync("apt-get", new[] { "install", "-y", pkg }, log, Shell.AptEnv);
         if (!r.Ok)
             throw new InstallerException($"Could not install {pkg}.",
-                d == Daemon.Tail ? "FeatherTail depends on pve-manager; make sure the Proxmox APT repositories are enabled." : null);
+                d == Daemon.Tail ? "AegisOneTail depends on pve-manager; make sure the Proxmox APT repositories are enabled." : null);
 
         if (d == Daemon.Tail) ConfigureTailFromEnv(log);
         if (d == Daemon.Proxy) PrepareProxyConfig(log);
@@ -140,29 +140,29 @@ public static class DaemonService
         if (removeData) foreach (var dir in d.DataDirs.Where(Directory.Exists)) Directory.Delete(dir, true);
     }
 
-    public const string NestConfig = "/etc/feathernest/config.yml";
+    public const string NestConfig = "/etc/aegisonenest/config.yml";
 
     public static bool NestConfigured() => File.Exists(NestConfig);
 
-    public const string ProxyConfig = "/etc/featherproxy/config.yml";
+    public const string ProxyConfig = "/etc/aegisoneproxy/config.yml";
     public const int ProxyWireGuardPort = 51830;
 
     /// <summary>
-    /// FeatherProxy needs the node's config from the panel (Admin → Private networks → Mesh nodes) before it can
-    /// start. FP_PROXY_CONFIG (a path) installs it directly; otherwise the packaged example is put in place.
+    /// AegisOneProxy needs the node's config from the panel (Admin → Private networks → Mesh nodes) before it can
+    /// start. AEGISONE_PROXY_CONFIG (a path) installs it directly; otherwise the packaged example is put in place.
     /// </summary>
     public static void PrepareProxyConfig(Action<string> log)
     {
-        Directory.CreateDirectory("/etc/featherproxy");
-        var from = InstallerOptions.Env("FP_PROXY_CONFIG");
+        Directory.CreateDirectory("/etc/aegisoneproxy");
+        var from = InstallerOptions.Env("AEGISONE_PROXY_CONFIG");
         if (from != null && File.Exists(from))
         {
             File.Copy(from, ProxyConfig, overwrite: true);
             log($"Installed node config from {from}");
         }
-        else if (!File.Exists(ProxyConfig) && File.Exists("/usr/share/doc/featherproxy/config.example.yml"))
+        else if (!File.Exists(ProxyConfig) && File.Exists("/usr/share/doc/aegisoneproxy/config.example.yml"))
         {
-            File.Copy("/usr/share/doc/featherproxy/config.example.yml", ProxyConfig);
+            File.Copy("/usr/share/doc/aegisoneproxy/config.example.yml", ProxyConfig);
             log("Placed the example config; replace it with the node config from the panel");
         }
         if (File.Exists(ProxyConfig)) Unix.Chmod(ProxyConfig, UnixFileMode.UserRead | UnixFileMode.UserWrite);
@@ -172,21 +172,21 @@ public static class DaemonService
     public static bool ProxyConfigured() =>
         File.Exists(ProxyConfig) && System.Text.RegularExpressions.Regex.IsMatch(File.ReadAllText(ProxyConfig), @"(?m)^\s*node_id:\s*['""]?[\w-]+");
 
-    /// <summary>Writes the panel-issued API token (FP_TAIL_TOKEN / FP_TAIL_BIND) into feathertail.toml.</summary>
+    /// <summary>Writes the panel-issued API token (AEGISONE_TAIL_TOKEN / AEGISONE_TAIL_BIND) into aegisonetail.toml.</summary>
     public static void ConfigureTailFromEnv(Action<string> log, string? token = null, string? bind = null)
     {
-        token ??= InstallerOptions.Env("FP_TAIL_TOKEN");
-        bind ??= InstallerOptions.Env("FP_TAIL_BIND");
+        token ??= InstallerOptions.Env("AEGISONE_TAIL_TOKEN");
+        bind ??= InstallerOptions.Env("AEGISONE_TAIL_BIND");
         if (token == null) return;
-        const string cfg = "/etc/feathertail/feathertail.toml";
-        Directory.CreateDirectory("/etc/feathertail");
-        Directory.CreateDirectory("/var/lib/feathertail");
+        const string cfg = "/etc/aegisonetail/aegisonetail.toml";
+        Directory.CreateDirectory("/etc/aegisonetail");
+        Directory.CreateDirectory("/var/lib/aegisonetail");
 
         if (!File.Exists(cfg))
         {
             File.WriteAllText(cfg, $$"""
                 [daemon]
-                name = "feathertail-proxmox"
+                name = "aegisonetail-proxmox"
                 poll_interval_secs = 15
                 log_level = "info"
 
@@ -205,7 +205,7 @@ public static class DaemonService
                 bind = "0.0.0.0:67"
                 server_ip = "10.0.0.1"
                 lease_time_secs = 86400
-                database_path = "/var/lib/feathertail/dhcp.sqlite3"
+                database_path = "/var/lib/aegisonetail/dhcp.sqlite3"
                 firewall_mode = "off"
                 firewall_allow_macs = []
                 firewall_deny_macs = []
@@ -228,6 +228,6 @@ public static class DaemonService
             File.WriteAllLines(cfg, lines);
         }
         Unix.Chmod(cfg, UnixFileMode.UserRead | UnixFileMode.UserWrite);
-        log("FeatherTail API token written to /etc/feathertail/feathertail.toml");
+        log("AegisOneTail API token written to /etc/aegisonetail/aegisonetail.toml");
     }
 }

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ use App\Helpers\PermissionHelper;
 
 class Role
 {
-    private static string $table = 'featherpanel_roles';
+    private static string $table = 'aegisone_roles';
 
     /**
      * Get the name of the table.
@@ -147,7 +147,7 @@ class Role
 
         $success = $stmt->execute(['id' => $id]);
         if ($success) {
-            $policyDelete = $pdo->prepare("DELETE FROM featherpanel_node_visibility_policies WHERE subject_type = 'role' AND subject_id = :subject_id");
+            $policyDelete = $pdo->prepare("DELETE FROM aegisone_node_visibility_policies WHERE subject_type = 'role' AND subject_id = :subject_id");
             $policyDelete->execute(['subject_id' => (string) $id]);
             PermissionHelper::clearRolePermissionCache($id);
         }

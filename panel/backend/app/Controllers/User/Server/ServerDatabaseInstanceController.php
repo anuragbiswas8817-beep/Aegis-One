@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,16 +24,16 @@ use App\Chat\ServerDatabase;
 use App\Helpers\ApiResponse;
 use App\Chat\DatabaseInstance;
 use App\Helpers\SubuserPermissionChecker;
-use App\Services\FeatherNest\FeatherNestHost;
+use App\Services\AegisOneNest\AegisOneNestHost;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Services\FeatherNest\FeatherNestClient;
-use App\Services\FeatherNest\FeatherNestException;
-use App\Services\FeatherNest\FeatherNestInstances;
+use App\Services\AegisOneNest\AegisOneNestClient;
+use App\Services\AegisOneNest\AegisOneNestException;
+use App\Services\AegisOneNest\AegisOneNestInstances;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
- * Management of server databases that run as dedicated FeatherNest instances:
+ * Management of server databases that run as dedicated AegisOneNest instances:
  * live state, power, password rotation, logs, backups and restore.
  */
 class ServerDatabaseInstanceController
@@ -42,11 +42,11 @@ class ServerDatabaseInstanceController
 
     private const POWER_ACTIONS = ['start', 'stop', 'restart', 'kill'];
 
-    /** @var (callable(array<string, mixed>): FeatherNestClient)|null */
+    /** @var (callable(array<string, mixed>): AegisOneNestClient)|null */
     private $clientFactory;
 
     /**
-     * @param (callable(array<string, mixed>): FeatherNestClient)|null $clientFactory override for tests
+     * @param (callable(array<string, mixed>): AegisOneNestClient)|null $clientFactory override for tests
      */
     public function __construct(?callable $clientFactory = null)
     {
@@ -60,10 +60,10 @@ class ServerDatabaseInstanceController
      */
     public function show(Request $request, array $server, int $databaseId): Response
     {
-        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_READ, function (array $database, array $host, FeatherNestClient $client) use ($request, $server): Response {
+        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_READ, function (array $database, array $host, AegisOneNestClient $client) use ($request, $server): Response {
             $live = $client->getInstance((string) $database['nest_instance_id']);
 
-            return ApiResponse::success(FeatherNestInstances::view($database, $host, $this->canViewPassword($request, $server), $live));
+            return ApiResponse::success(AegisOneNestInstances::view($database, $host, $this->canViewPassword($request, $server), $live));
         });
     }
 
@@ -80,11 +80,11 @@ class ServerDatabaseInstanceController
             return ApiResponse::error('Action must be one of ' . implode(', ', self::POWER_ACTIONS), 'INVALID_POWER_ACTION', 400);
         }
 
-        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_UPDATE, function (array $database, array $host, FeatherNestClient $client) use ($request, $server, $action): Response {
+        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_UPDATE, function (array $database, array $host, AegisOneNestClient $client) use ($request, $server, $action): Response {
             $live = $client->power((string) $database['nest_instance_id'], $action);
             $this->logActivity($request, $server, 'database_instance_power', ['database_id' => (int) $database['id'], 'action' => $action]);
 
-            return ApiResponse::success(FeatherNestInstances::view($database, $host, $this->canViewPassword($request, $server), $live));
+            return ApiResponse::success(AegisOneNestInstances::view($database, $host, $this->canViewPassword($request, $server), $live));
         });
     }
 
@@ -96,14 +96,14 @@ class ServerDatabaseInstanceController
     public function rotatePassword(Request $request, array $server, int $databaseId): Response
     {
         return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_UPDATE, function (array $database, array $host) use ($request, $server): Response {
-            $password = FeatherNestInstances::rotatePassword($database, $host);
+            $password = AegisOneNestInstances::rotatePassword($database, $host);
             $this->logActivity($request, $server, 'database_password_rotated', ['database_id' => (int) $database['id'], 'database_name' => $database['database']]);
             $canView = $this->canViewPassword($request, $server);
             $database['password'] = $password;
 
             return ApiResponse::success([
                 'password' => $canView ? $password : '[REDACTED]',
-                'feathernest' => FeatherNestInstances::view($database, $host, $canView),
+                'aegisonenest' => AegisOneNestInstances::view($database, $host, $canView),
             ], 'Password rotated');
         });
     }
@@ -117,7 +117,7 @@ class ServerDatabaseInstanceController
     {
         $tail = (int) $request->query->get('tail', 200);
 
-        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_READ, function (array $database, array $host, FeatherNestClient $client) use ($tail): Response {
+        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_READ, function (array $database, array $host, AegisOneNestClient $client) use ($tail): Response {
             $raw = $client->logs((string) $database['nest_instance_id'], $tail);
 
             return ApiResponse::success(['lines' => $raw === '' ? [] : explode("\n", rtrim($raw, "\n"))]);
@@ -131,7 +131,7 @@ class ServerDatabaseInstanceController
      */
     public function backups(Request $request, array $server, int $databaseId): Response
     {
-        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_READ, function (array $database, array $host, FeatherNestClient $client): Response {
+        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_READ, function (array $database, array $host, AegisOneNestClient $client): Response {
             return ApiResponse::success(['data' => $client->backups((string) $database['nest_instance_id'])]);
         });
     }
@@ -143,7 +143,7 @@ class ServerDatabaseInstanceController
      */
     public function createBackup(Request $request, array $server, int $databaseId): Response
     {
-        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_UPDATE, function (array $database, array $host, FeatherNestClient $client) use ($request, $server): Response {
+        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_UPDATE, function (array $database, array $host, AegisOneNestClient $client) use ($request, $server): Response {
             $backup = $client->createBackup((string) $database['nest_instance_id']);
             $this->logActivity($request, $server, 'database_backup_created', ['database_id' => (int) $database['id'], 'backup_id' => $backup['id'] ?? null]);
 
@@ -162,7 +162,7 @@ class ServerDatabaseInstanceController
             return ApiResponse::error('Invalid backup ID', 'INVALID_BACKUP_ID', 400);
         }
 
-        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_UPDATE, function (array $database, array $host, FeatherNestClient $client) use ($request, $server, $backupId): Response {
+        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_UPDATE, function (array $database, array $host, AegisOneNestClient $client) use ($request, $server, $backupId): Response {
             $client->deleteBackup((string) $database['nest_instance_id'], $backupId);
             $this->logActivity($request, $server, 'database_backup_deleted', ['database_id' => (int) $database['id'], 'backup_id' => $backupId]);
 
@@ -181,11 +181,11 @@ class ServerDatabaseInstanceController
             return ApiResponse::error('Invalid backup ID', 'INVALID_BACKUP_ID', 400);
         }
 
-        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_UPDATE, function (array $database, array $host, FeatherNestClient $client) use ($request, $server, $backupId): Response {
+        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_UPDATE, function (array $database, array $host, AegisOneNestClient $client) use ($request, $server, $backupId): Response {
             $live = $client->restore((string) $database['nest_instance_id'], $backupId);
             $this->logActivity($request, $server, 'database_backup_restored', ['database_id' => (int) $database['id'], 'backup_id' => $backupId]);
 
-            return ApiResponse::success(FeatherNestInstances::view($database, $host, $this->canViewPassword($request, $server), $live), 'Backup restored');
+            return ApiResponse::success(AegisOneNestInstances::view($database, $host, $this->canViewPassword($request, $server), $live), 'Backup restored');
         });
     }
 
@@ -200,7 +200,7 @@ class ServerDatabaseInstanceController
             return ApiResponse::error('Invalid backup ID', 'INVALID_BACKUP_ID', 400);
         }
 
-        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_UPDATE, function (array $database, array $host, FeatherNestClient $client) use ($request, $server, $backupId): Response {
+        return $this->withInstance($request, $server, $databaseId, SubuserPermissions::DATABASE_UPDATE, function (array $database, array $host, AegisOneNestClient $client) use ($request, $server, $backupId): Response {
             $stream = $client->downloadBackup((string) $database['nest_instance_id'], $backupId);
             $ext = match ((string) $database['nest_engine']) {
                 'redis' => 'rdb.gz',
@@ -226,11 +226,11 @@ class ServerDatabaseInstanceController
     }
 
     /**
-     * Load the server database, check permission, make sure it is a FeatherNest
+     * Load the server database, check permission, make sure it is a AegisOneNest
      * instance, and map node errors to API responses.
      *
      * @param array<string, mixed> $server
-     * @param callable(array<string, mixed>, array<string, mixed>, FeatherNestClient): Response $fn
+     * @param callable(array<string, mixed>, array<string, mixed>, AegisOneNestClient): Response $fn
      */
     private function withInstance(Request $request, array $server, int $databaseId, string $permission, callable $fn): Response
     {
@@ -242,24 +242,24 @@ class ServerDatabaseInstanceController
         if (!$database || (int) $database['server_id'] !== (int) $server['id']) {
             return ApiResponse::error('Database not found', 'DATABASE_NOT_FOUND', 404);
         }
-        if (!FeatherNestInstances::isNestRow($database)) {
-            return ApiResponse::error('This database is not a dedicated instance', 'NOT_A_FEATHERNEST_INSTANCE', 400);
+        if (!AegisOneNestInstances::isNestRow($database)) {
+            return ApiResponse::error('This database is not a dedicated instance', 'NOT_A_AEGISONENEST_INSTANCE', 400);
         }
         $host = DatabaseInstance::getDatabaseById((int) $database['database_host_id']);
-        if (!FeatherNestHost::isFeatherNest($host)) {
+        if (!AegisOneNestHost::isAegisOneNest($host)) {
             return ApiResponse::error('Database host not found', 'DATABASE_HOST_NOT_FOUND', 404);
         }
 
         try {
-            $client = $this->clientFactory !== null ? ($this->clientFactory)($host) : FeatherNestClient::forHost($host, 60);
+            $client = $this->clientFactory !== null ? ($this->clientFactory)($host) : AegisOneNestClient::forHost($host, 60);
 
             return $fn($database, $host, $client);
-        } catch (FeatherNestException $e) {
-            return ApiResponse::error($e->getMessage(), 'FEATHERNEST_ERROR', $e->httpStatus());
+        } catch (AegisOneNestException $e) {
+            return ApiResponse::error($e->getMessage(), 'AEGISONENEST_ERROR', $e->httpStatus());
         } catch (\Throwable $e) {
-            App::getInstance(true)->getLogger()->error('FeatherNest instance action failed: ' . $e->getMessage());
+            App::getInstance(true)->getLogger()->error('AegisOneNest instance action failed: ' . $e->getMessage());
 
-            return ApiResponse::error('The database node returned an unexpected error', 'FEATHERNEST_ERROR', 500);
+            return ApiResponse::error('The database node returned an unexpected error', 'AEGISONENEST_ERROR', 500);
         }
     }
 

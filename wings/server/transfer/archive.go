@@ -12,10 +12,10 @@ import (
 	"strings"
 
 	"github.com/apex/log"
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/internal/progress"
-	"github.com/mythicalltd/featherwings/server/backup"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/internal/progress"
+	"github.com/mythicalltd/aegisonewings/server/backup"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 )
 
 // Archive returns an archive that can be used to stream the contents of the

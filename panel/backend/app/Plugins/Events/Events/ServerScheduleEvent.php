@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class ServerScheduleEvent implements PluginEvent
      */
     public static function onServerScheduleCreated(): string
     {
-        return 'featherpanel:user:server:schedule:created';
+        return 'aegisone:user:server:schedule:created';
     }
 
     /**
@@ -35,7 +35,7 @@ class ServerScheduleEvent implements PluginEvent
      */
     public static function onServerScheduleUpdated(): string
     {
-        return 'featherpanel:user:server:schedule:updated';
+        return 'aegisone:user:server:schedule:updated';
     }
 
     /**
@@ -43,7 +43,7 @@ class ServerScheduleEvent implements PluginEvent
      */
     public static function onServerScheduleDeleted(): string
     {
-        return 'featherpanel:user:server:schedule:deleted';
+        return 'aegisone:user:server:schedule:deleted';
     }
 
     /**
@@ -51,7 +51,7 @@ class ServerScheduleEvent implements PluginEvent
      */
     public static function onServerScheduleTriggered(): string
     {
-        return 'featherpanel:user:server:schedule:triggered';
+        return 'aegisone:user:server:schedule:triggered';
     }
 
     // Error Events
@@ -60,6 +60,6 @@ class ServerScheduleEvent implements PluginEvent
      */
     public static function onServerScheduleError(): string
     {
-        return 'featherpanel:user:server:schedule:error';
+        return 'aegisone:user:server:schedule:error';
     }
 }

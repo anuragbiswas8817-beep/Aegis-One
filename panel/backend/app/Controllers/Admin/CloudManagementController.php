@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,14 +26,14 @@ use App\Helpers\DemoCloudHelper;
 use App\CloudFlare\CloudFlareRealIP;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Services\FeatherCloud\FeatherCloudClient;
-use App\Services\FeatherCloud\FeatherPanelPremium;
+use App\Services\AegisOneCloud\AegisOneCloudClient;
+use App\Services\AegisOneCloud\AegisOnePremium;
 use App\Plugins\Events\Events\CloudManagementEvent;
-use App\Services\FeatherCloud\MythicMemberResolver;
-use App\Services\FeatherCloud\FeatherCloudException;
+use App\Services\AegisOneCloud\MythicMemberResolver;
+use App\Services\AegisOneCloud\AegisOneCloudException;
 
 #[OA\Schema(
-    schema: 'FeatherCloudCredentialPair',
+    schema: 'AegisOneCloudCredentialPair',
     type: 'object',
     properties: [
         new OA\Property(property: 'public_key', type: 'string'),
@@ -48,11 +48,11 @@ use App\Services\FeatherCloud\FeatherCloudException;
     ]
 )]
 #[OA\Schema(
-    schema: 'FeatherCloudCredentials',
+    schema: 'AegisOneCloudCredentials',
     type: 'object',
     properties: [
-        new OA\Property(property: 'panel_credentials', ref: '#/components/schemas/FeatherCloudCredentialPair'),
-        new OA\Property(property: 'cloud_credentials', ref: '#/components/schemas/FeatherCloudCredentialPair'),
+        new OA\Property(property: 'panel_credentials', ref: '#/components/schemas/AegisOneCloudCredentialPair'),
+        new OA\Property(property: 'cloud_credentials', ref: '#/components/schemas/AegisOneCloudCredentialPair'),
     ]
 )]
 class CloudManagementController
@@ -66,14 +66,14 @@ class CloudManagementController
 
     #[OA\Get(
         path: '/api/admin/cloud/credentials',
-        summary: 'Retrieve FeatherCloud access credentials',
-        description: 'Fetch both the panel-issued and FeatherCloud-issued keypairs for integrations.',
-        tags: ['Admin - FeatherCloud'],
+        summary: 'Retrieve AegisOneCloud access credentials',
+        description: 'Fetch both the panel-issued and AegisOneCloud-issued keypairs for integrations.',
+        tags: ['Admin - AegisOneCloud'],
         responses: [
             new OA\Response(
                 response: 200,
                 description: 'Credentials fetched successfully',
-                content: new OA\JsonContent(ref: '#/components/schemas/FeatherCloudCredentials')
+                content: new OA\JsonContent(ref: '#/components/schemas/AegisOneCloudCredentials')
             ),
             new OA\Response(response: 401, description: 'Unauthorized'),
             new OA\Response(response: 403, description: 'Forbidden - Insufficient permissions'),
@@ -87,13 +87,13 @@ class CloudManagementController
 
         $config = $this->app->getConfig();
 
-        $panelPublic = $config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, '');
-        $panelPrivate = $config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, '');
-        $panelRotated = $config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_LAST_ROTATED, null);
+        $panelPublic = $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, '');
+        $panelPrivate = $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, '');
+        $panelRotated = $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_LAST_ROTATED, null);
 
-        $cloudPublic = $config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PUBLIC_KEY, '');
-        $cloudPrivate = $config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PRIVATE_KEY, '');
-        $cloudRotated = $config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_LAST_ROTATED, null);
+        $cloudPublic = $config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, '');
+        $cloudPrivate = $config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, '');
+        $cloudRotated = $config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_LAST_ROTATED, null);
 
         $credentials = [
             'panel_credentials' => [
@@ -125,8 +125,8 @@ class CloudManagementController
     #[OA\Put(
         path: '/api/admin/cloud/credentials/panel',
         summary: 'Store panel-issued credentials',
-        description: 'Save or update the panel-side keypair that FeatherCloud uses when authenticating against the panel.',
-        tags: ['Admin - FeatherCloud'],
+        description: 'Save or update the panel-side keypair that AegisOneCloud uses when authenticating against the panel.',
+        tags: ['Admin - AegisOneCloud'],
         requestBody: new OA\RequestBody(
             required: true,
             content: new OA\JsonContent(
@@ -141,7 +141,7 @@ class CloudManagementController
             new OA\Response(
                 response: 200,
                 description: 'Panel credentials saved successfully',
-                content: new OA\JsonContent(ref: '#/components/schemas/FeatherCloudCredentials')
+                content: new OA\JsonContent(ref: '#/components/schemas/AegisOneCloudCredentials')
             ),
             new OA\Response(response: 400, description: 'Invalid payload'),
             new OA\Response(response: 401, description: 'Unauthorized'),
@@ -170,12 +170,12 @@ class CloudManagementController
         try {
             $timestamp = gmdate('c');
             $config = $this->app->getConfig();
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, $publicKey);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, $privateKey);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_LAST_ROTATED, $timestamp);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, $publicKey);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, $privateKey);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_LAST_ROTATED, $timestamp);
 
             $user = $request->attributes->get('user');
-            $this->logCloudActivity($request, 'set_cloud_panel_credentials', 'Panel-issued FeatherCloud credentials were updated');
+            $this->logCloudActivity($request, 'set_cloud_panel_credentials', 'Panel-issued AegisOneCloud credentials were updated');
 
             // Emit event
             global $eventManager;
@@ -195,7 +195,7 @@ class CloudManagementController
 
             return $this->show($request);
         } catch (\Throwable $exception) {
-            $this->app->getLogger()->error('Failed to store panel FeatherCloud credentials: ' . $exception->getMessage());
+            $this->app->getLogger()->error('Failed to store panel AegisOneCloud credentials: ' . $exception->getMessage());
 
             return ApiResponse::error('Failed to store panel credentials', 'CLOUD_PANEL_CREDENTIALS_FAILED', 500);
         }
@@ -203,9 +203,9 @@ class CloudManagementController
 
     #[OA\Put(
         path: '/api/admin/cloud/credentials/cloud',
-        summary: 'Store FeatherCloud-issued credentials',
-        description: 'Save the keypair that FeatherCloud presents back to the panel for authenticated callbacks.',
-        tags: ['Admin - FeatherCloud'],
+        summary: 'Store AegisOneCloud-issued credentials',
+        description: 'Save the keypair that AegisOneCloud presents back to the panel for authenticated callbacks.',
+        tags: ['Admin - AegisOneCloud'],
         requestBody: new OA\RequestBody(
             required: true,
             content: new OA\JsonContent(
@@ -219,13 +219,13 @@ class CloudManagementController
         responses: [
             new OA\Response(
                 response: 200,
-                description: 'FeatherCloud credentials saved successfully',
-                content: new OA\JsonContent(ref: '#/components/schemas/FeatherCloudCredentials')
+                description: 'AegisOneCloud credentials saved successfully',
+                content: new OA\JsonContent(ref: '#/components/schemas/AegisOneCloudCredentials')
             ),
             new OA\Response(response: 400, description: 'Invalid payload'),
             new OA\Response(response: 401, description: 'Unauthorized'),
             new OA\Response(response: 403, description: 'Forbidden - Insufficient permissions'),
-            new OA\Response(response: 500, description: 'Failed to store FeatherCloud credentials'),
+            new OA\Response(response: 500, description: 'Failed to store AegisOneCloud credentials'),
         ]
     )]
     public function storeCloud(Request $request): Response
@@ -243,18 +243,18 @@ class CloudManagementController
         $privateKey = trim((string) ($payload['private_key'] ?? ''));
 
         if ($publicKey === '' || $privateKey === '') {
-            return ApiResponse::error('FeatherCloud public and private keys are required.', 'MISSING_CLOUD_KEYS', 400);
+            return ApiResponse::error('AegisOneCloud public and private keys are required.', 'MISSING_CLOUD_KEYS', 400);
         }
 
         try {
             $timestamp = gmdate('c');
             $config = $this->app->getConfig();
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PUBLIC_KEY, $publicKey);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PRIVATE_KEY, $privateKey);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_LAST_ROTATED, $timestamp);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, $publicKey);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, $privateKey);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_LAST_ROTATED, $timestamp);
 
             $user = $request->attributes->get('user');
-            $this->logCloudActivity($request, 'set_feathercloud_credentials', 'FeatherCloud-issued credentials were updated');
+            $this->logCloudActivity($request, 'set_aegisonecloud_credentials', 'AegisOneCloud-issued credentials were updated');
 
             // Emit event
             global $eventManager;
@@ -274,22 +274,22 @@ class CloudManagementController
 
             return $this->show($request);
         } catch (\Throwable $exception) {
-            $this->app->getLogger()->error('Failed to store FeatherCloud-issued credentials: ' . $exception->getMessage());
+            $this->app->getLogger()->error('Failed to store AegisOneCloud-issued credentials: ' . $exception->getMessage());
 
-            return ApiResponse::error('Failed to store FeatherCloud credentials', 'CLOUD_FEATHERCLOUD_CREDENTIALS_FAILED', 500);
+            return ApiResponse::error('Failed to store AegisOneCloud credentials', 'CLOUD_AEGISONECLOUD_CREDENTIALS_FAILED', 500);
         }
     }
 
     #[OA\Post(
         path: '/api/admin/cloud/credentials/rotate',
-        summary: 'Rotate FeatherCloud access credentials',
-        description: 'Generate a new panel-issued public/private keypair used by FeatherCloud integrations.',
-        tags: ['Admin - FeatherCloud'],
+        summary: 'Rotate AegisOneCloud access credentials',
+        description: 'Generate a new panel-issued public/private keypair used by AegisOneCloud integrations.',
+        tags: ['Admin - AegisOneCloud'],
         responses: [
             new OA\Response(
                 response: 200,
                 description: 'Credentials rotated successfully',
-                content: new OA\JsonContent(ref: '#/components/schemas/FeatherCloudCredentials')
+                content: new OA\JsonContent(ref: '#/components/schemas/AegisOneCloudCredentials')
             ),
             new OA\Response(response: 401, description: 'Unauthorized'),
             new OA\Response(response: 403, description: 'Forbidden - Insufficient permissions'),
@@ -310,24 +310,24 @@ class CloudManagementController
             $timestamp = gmdate('c');
 
             // Panel identity keys used during OAuth (`public_identity_key` / `private_key`).
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, $publicKey);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, $privateKey);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_LAST_ROTATED, $timestamp);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, $publicKey);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, $privateKey);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_LAST_ROTATED, $timestamp);
 
-            // FeatherCloud-issued API keys must come from OAuth; never substitute random values here
+            // AegisOneCloud-issued API keys must come from OAuth; never substitute random values here
             // Mythic-issued callback keys must come from OAuth; never invent them here.
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PUBLIC_KEY, null);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PRIVATE_KEY, null);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_LAST_ROTATED, null);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_LAST_SYNCED_AT, null);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, null);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, null);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_LAST_ROTATED, null);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_LAST_SYNCED_AT, null);
 
             $user = $request->attributes->get('user');
             MythicMemberResolver::clearLinkState();
-            FeatherPanelPremium::clear();
+            AegisOnePremium::clear();
             $this->logCloudActivity(
                 $request,
                 'rotate_cloud_credentials',
-                'Panel FeatherCloud identity keys rotated; FeatherCloud-issued credentials cleared - OAuth link required again'
+                'Panel AegisOneCloud identity keys rotated; AegisOneCloud-issued credentials cleared - OAuth link required again'
             );
 
             // Emit event
@@ -344,17 +344,17 @@ class CloudManagementController
 
             return $this->show($request);
         } catch (\Throwable $exception) {
-            $this->app->getLogger()->error('Failed to rotate FeatherCloud credentials: ' . $exception->getMessage());
+            $this->app->getLogger()->error('Failed to rotate AegisOneCloud credentials: ' . $exception->getMessage());
 
-            return ApiResponse::error('Failed to rotate FeatherCloud credentials', 'CLOUD_CREDENTIALS_ROTATION_FAILED', 500);
+            return ApiResponse::error('Failed to rotate AegisOneCloud credentials', 'CLOUD_CREDENTIALS_ROTATION_FAILED', 500);
         }
     }
 
     #[OA\Get(
         path: '/api/admin/cloud/oauth2/link',
-        summary: 'Get FeatherCloud OAuth2 link URL',
-        description: 'Generate the OAuth2 link URL for connecting this panel to FeatherCloud. This URL includes all necessary panel information and credentials.',
-        tags: ['Admin - FeatherCloud'],
+        summary: 'Get AegisOneCloud OAuth2 link URL',
+        description: 'Generate the OAuth2 link URL for connecting this panel to AegisOneCloud. This URL includes all necessary panel information and credentials.',
+        tags: ['Admin - AegisOneCloud'],
         responses: [
             new OA\Response(
                 response: 200,
@@ -378,38 +378,38 @@ class CloudManagementController
 
         try {
             $config = $this->app->getConfig();
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_RELINK_PENDING_AT, gmdate('c'));
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_RELINK_PENDING_AT, gmdate('c'));
 
             // Get panel information
-            $panelName = $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
+            $panelName = $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
             // app_url may exist in DB as an empty string, which bypasses the default argument to getSetting()
-            $panelUrl = trim((string) ($config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems') ?? ''));
+            $panelUrl = trim((string) ($config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems') ?? ''));
             if ($panelUrl === '') {
                 $panelUrl = rtrim($request->getSchemeAndHttpHost() . $request->getBasePath(), '/');
             }
             if ($panelUrl === '') {
-                $panelUrl = 'https://featherpanel.mythical.systems';
+                $panelUrl = 'https://aegisone.mythical.systems';
             }
-            $logoUrl = $config->getSetting(ConfigInterface::APP_LOGO_WHITE, 'https://github.com/featherpanel-com.png');
+            $logoUrl = $config->getSetting(ConfigInterface::APP_LOGO_WHITE, 'https://github.com/aegisone-com.png');
 
             // Reuse the existing identity pair for linked panels. Only create a new pair
             // for a truly brand-new connection with no stored identity keys at all.
-            $panelPublic = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, '') ?? ''));
-            $panelPrivate = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, '') ?? ''));
+            $panelPublic = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, '') ?? ''));
+            $panelPrivate = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, '') ?? ''));
 
             if ($panelPublic === '' && $panelPrivate === '') {
                 $panelPublic = 'FCPUB-' . strtoupper(bin2hex(random_bytes(18)));
                 $panelPrivate = 'FCPRIV-' . base64_encode(random_bytes(48));
                 $timestamp = gmdate('c');
 
-                $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, $panelPublic);
-                $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, $panelPrivate);
-                $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_LAST_ROTATED, $timestamp);
+                $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, $panelPublic);
+                $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, $panelPrivate);
+                $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_LAST_ROTATED, $timestamp);
 
                 $this->logCloudActivity(
                     $request,
                     'generate_cloud_panel_credentials',
-                    'Panel-issued FeatherCloud credentials were auto-generated for OAuth2 linking'
+                    'Panel-issued AegisOneCloud credentials were auto-generated for OAuth2 linking'
                 );
             } elseif ($panelPublic === '' || $panelPrivate === '') {
                 return ApiResponse::error(
@@ -421,7 +421,7 @@ class CloudManagementController
 
             // OAuth lives on my.mythicalsystems.org Panel API is panels.mythicalsystems.org
             $callbackUrl = rtrim($panelUrl, '/') . '/admin/cloud-management/finish';
-            $oauth2BaseUrl = FeatherCloudClient::resolveOAuthUrl();
+            $oauth2BaseUrl = AegisOneCloudClient::resolveOAuthUrl();
             $params = [
                 'panel_url' => $panelUrl,
                 'panel_name' => $panelName,
@@ -438,11 +438,11 @@ class CloudManagementController
 
             return ApiResponse::success([
                 'oauth2_url' => $oauth2Url,
-                'api_base_url' => FeatherCloudClient::resolveBaseUrl(),
+                'api_base_url' => AegisOneCloudClient::resolveBaseUrl(),
                 'oauth_base_url' => $oauth2BaseUrl,
             ], 'OAuth2 link URL generated successfully', 200);
         } catch (\Throwable $exception) {
-            $this->app->getLogger()->error('Failed to generate FeatherCloud OAuth2 link URL: ' . $exception->getMessage());
+            $this->app->getLogger()->error('Failed to generate AegisOneCloud OAuth2 link URL: ' . $exception->getMessage());
 
             return ApiResponse::error('Failed to generate OAuth2 link URL', 'OAUTH2_LINK_GENERATION_FAILED', 500);
         }
@@ -450,16 +450,16 @@ class CloudManagementController
 
     #[OA\Post(
         path: '/api/admin/cloud/oauth2/callback',
-        summary: 'Save FeatherCloud OAuth2 callback credentials',
-        description: 'Save the cloud_api_key and cloud_api_secret received from FeatherCloud OAuth2 callback. These credentials are used by the panel to access FeatherCloud services.',
-        tags: ['Admin - FeatherCloud'],
+        summary: 'Save AegisOneCloud OAuth2 callback credentials',
+        description: 'Save the cloud_api_key and cloud_api_secret received from AegisOneCloud OAuth2 callback. These credentials are used by the panel to access AegisOneCloud services.',
+        tags: ['Admin - AegisOneCloud'],
         requestBody: new OA\RequestBody(
             required: true,
             content: new OA\JsonContent(
                 required: ['cloud_api_key', 'cloud_api_secret'],
                 properties: [
-                    new OA\Property(property: 'cloud_api_key', type: 'string', description: 'The cloud API key generated by FeatherCloud'),
-                    new OA\Property(property: 'cloud_api_secret', type: 'string', description: 'The cloud API secret generated by FeatherCloud'),
+                    new OA\Property(property: 'cloud_api_key', type: 'string', description: 'The cloud API key generated by AegisOneCloud'),
+                    new OA\Property(property: 'cloud_api_secret', type: 'string', description: 'The cloud API secret generated by AegisOneCloud'),
                 ]
             )
         ),
@@ -555,9 +555,9 @@ class CloudManagementController
         }
 
         $config = $this->app->getConfig();
-        $storedIdentityPublic = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, '') ?? ''));
-        $storedIdentityPrivate = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, '') ?? ''));
-        $relinkPendingAt = $config->getSetting(ConfigInterface::FEATHERCLOUD_RELINK_PENDING_AT, null);
+        $storedIdentityPublic = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, '') ?? ''));
+        $storedIdentityPrivate = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, '') ?? ''));
+        $relinkPendingAt = $config->getSetting(ConfigInterface::AEGISONECLOUD_RELINK_PENDING_AT, null);
         if ($identityPublic === '') {
             $identityPublic = $storedIdentityPublic;
         }
@@ -599,33 +599,33 @@ class CloudManagementController
                         );
                     }
 
-                    $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, $identityPublic);
-                    $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, $identityPrivate);
-                    $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_LAST_ROTATED, $timestamp);
+                    $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, $identityPublic);
+                    $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, $identityPrivate);
+                    $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_LAST_ROTATED, $timestamp);
                 }
             } else {
-                $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, $identityPublic);
-                $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, $identityPrivate);
-                $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_LAST_ROTATED, $timestamp);
+                $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, $identityPublic);
+                $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, $identityPrivate);
+                $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_LAST_ROTATED, $timestamp);
             }
 
             if ($accessPublic !== '' && $accessPrivate !== '') {
-                $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PUBLIC_KEY, $accessPublic);
-                $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PRIVATE_KEY, $accessPrivate);
-                $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_LAST_ROTATED, $timestamp);
+                $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, $accessPublic);
+                $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, $accessPrivate);
+                $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_LAST_ROTATED, $timestamp);
             }
 
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_LAST_SYNCED_AT, $timestamp);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_LINKED_AT, $timestamp);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_RELINK_PENDING_AT, null);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_LAST_SYNCED_AT, $timestamp);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_LINKED_AT, $timestamp);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_RELINK_PENDING_AT, null);
 
             $user = $request->attributes->get('user');
-            $featherUuid = is_array($user) ? trim((string) ($user['uuid'] ?? '')) : '';
+            $aegisoneUuid = is_array($user) ? trim((string) ($user['uuid'] ?? '')) : '';
 
             MythicMemberResolver::persistLinkIdentity(
                 $teamUuid,
                 $mythicUserId,
-                $featherUuid !== '' ? $featherUuid : null,
+                $aegisoneUuid !== '' ? $aegisoneUuid : null,
                 [
                     'mythic_user_email' => $payload['mythic_user_email'] ?? null,
                     'mythic_user_name' => $payload['mythic_user_name'] ?? null,
@@ -638,11 +638,11 @@ class CloudManagementController
 
             $membersSynced = 0;
             try {
-                $client = new FeatherCloudClient();
+                $client = new AegisOneCloudClient();
                 if ($client->isConfigured()) {
                     $sync = MythicMemberResolver::syncTeamMembers(
                         $client,
-                        $featherUuid !== '' ? $featherUuid : null
+                        $aegisoneUuid !== '' ? $aegisoneUuid : null
                     );
                     $membersSynced = (int) ($sync['synced'] ?? 0);
 
@@ -650,9 +650,9 @@ class CloudManagementController
                         $summaryClient = $mythicUserId !== ''
                             ? $client->withMemberUserUuid($mythicUserId)
                             : $client;
-                        FeatherPanelPremium::persistFromSummary($summaryClient->getSummary());
+                        AegisOnePremium::persistFromSummary($summaryClient->getSummary());
                     } catch (\Throwable $premiumException) {
-                        FeatherPanelPremium::retainOnUpstreamFailure($premiumException);
+                        AegisOnePremium::retainOnUpstreamFailure($premiumException);
                         $this->app->getLogger()->warning(
                             'Mythic OAuth save succeeded but Premium entitlement sync failed: ' . $premiumException->getMessage()
                         );
@@ -698,7 +698,7 @@ class CloudManagementController
                 'access_keys_stored' => $accessPublic !== '' && $accessPrivate !== '',
             ], 'Cloud credentials saved successfully', 200);
         } catch (\Throwable $exception) {
-            $this->app->getLogger()->error('Failed to save FeatherCloud OAuth2 callback credentials: ' . $exception->getMessage());
+            $this->app->getLogger()->error('Failed to save AegisOneCloud OAuth2 callback credentials: ' . $exception->getMessage());
 
             return ApiResponse::error('Failed to save cloud credentials', 'OAUTH2_CALLBACK_SAVE_FAILED', 500);
         }
@@ -708,7 +708,7 @@ class CloudManagementController
         path: '/api/admin/cloud/disconnect',
         summary: 'Disconnect Mythic Cloud link',
         description: 'Fully clear Mythic link state (identity keys, access keys, team, authorizer, member map) so the panel acts as never linked.',
-        tags: ['Admin - FeatherCloud'],
+        tags: ['Admin - AegisOneCloud'],
         requestBody: new OA\RequestBody(
             required: false,
             content: new OA\JsonContent(
@@ -737,16 +737,16 @@ class CloudManagementController
             $config = $this->app->getConfig();
 
             // Full wipe act as if Mythic was never linked.
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PUBLIC_KEY, null);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PRIVATE_KEY, null);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_ACCESS_LAST_ROTATED, null);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, null);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, null);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_CLOUD_LAST_ROTATED, null);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_LAST_SYNCED_AT, null);
-            $config->setSetting(ConfigInterface::FEATHERCLOUD_RELINK_PENDING_AT, null);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, null);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, null);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_LAST_ROTATED, null);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, null);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, null);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_LAST_ROTATED, null);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_LAST_SYNCED_AT, null);
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_RELINK_PENDING_AT, null);
             MythicMemberResolver::clearLinkState();
-            FeatherPanelPremium::clear();
+            AegisOnePremium::clear();
 
             $this->logCloudActivity(
                 $request,
@@ -778,7 +778,7 @@ class CloudManagementController
         path: '/api/admin/cloud/settings',
         summary: 'Update Mythic Cloud client settings',
         description: 'Configure Panel API base URL, OAuth URL, and module flags. Mythic member ids are resolved automatically never collected from admins.',
-        tags: ['Admin - FeatherCloud'],
+        tags: ['Admin - AegisOneCloud'],
         requestBody: new OA\RequestBody(
             required: true,
             content: new OA\JsonContent(
@@ -825,7 +825,7 @@ class CloudManagementController
                 if ($apiBase !== '' && !filter_var($apiBase, FILTER_VALIDATE_URL)) {
                     return ApiResponse::error('Invalid api_base_url', 'INVALID_API_BASE_URL', 400);
                 }
-                $config->setSetting(ConfigInterface::FEATHERCLOUD_API_BASE_URL, $apiBase !== '' ? rtrim($apiBase, '/') : null);
+                $config->setSetting(ConfigInterface::AEGISONECLOUD_API_BASE_URL, $apiBase !== '' ? rtrim($apiBase, '/') : null);
             }
 
             if (array_key_exists('oauth_url', $payload)) {
@@ -833,15 +833,15 @@ class CloudManagementController
                 if ($oauthUrl !== '' && !filter_var($oauthUrl, FILTER_VALIDATE_URL)) {
                     return ApiResponse::error('Invalid oauth_url', 'INVALID_OAUTH_URL', 400);
                 }
-                $config->setSetting(ConfigInterface::FEATHERCLOUD_OAUTH_URL, $oauthUrl !== '' ? rtrim($oauthUrl, '/') : null);
+                $config->setSetting(ConfigInterface::AEGISONECLOUD_OAUTH_URL, $oauthUrl !== '' ? rtrim($oauthUrl, '/') : null);
             }
 
             foreach (
                 [
-                    'marketplace_enabled' => ConfigInterface::FEATHERCLOUD_MARKETPLACE_ENABLED,
-                    'eggs_enabled' => ConfigInterface::FEATHERCLOUD_EGGS_ENABLED,
-                    'pastes_enabled' => ConfigInterface::FEATHERCLOUD_PASTES_ENABLED,
-                    'issues_enabled' => ConfigInterface::FEATHERCLOUD_ISSUES_ENABLED,
+                    'marketplace_enabled' => ConfigInterface::AEGISONECLOUD_MARKETPLACE_ENABLED,
+                    'eggs_enabled' => ConfigInterface::AEGISONECLOUD_EGGS_ENABLED,
+                    'pastes_enabled' => ConfigInterface::AEGISONECLOUD_PASTES_ENABLED,
+                    'issues_enabled' => ConfigInterface::AEGISONECLOUD_ISSUES_ENABLED,
                 ] as $field => $setting
             ) {
                 if (array_key_exists($field, $payload)) {
@@ -860,7 +860,7 @@ class CloudManagementController
     #[OA\Get(
         path: '/api/admin/cloud/settings',
         summary: 'Get Mythic Cloud client settings',
-        tags: ['Admin - FeatherCloud'],
+        tags: ['Admin - AegisOneCloud'],
         responses: [
             new OA\Response(response: 200, description: 'Settings fetched'),
         ]
@@ -883,7 +883,7 @@ class CloudManagementController
     #[OA\Post(
         path: '/api/admin/cloud/members/sync',
         summary: 'Sync Mythic team members for email → id mapping',
-        tags: ['Admin - FeatherCloud'],
+        tags: ['Admin - AegisOneCloud'],
         responses: [
             new OA\Response(response: 200, description: 'Members synced'),
         ]
@@ -895,7 +895,7 @@ class CloudManagementController
         }
 
         try {
-            $client = new FeatherCloudClient();
+            $client = new AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return ApiResponse::error(
                     'Mythic Cloud credentials are not configured. Connect Mythic Cloud first.',
@@ -905,10 +905,10 @@ class CloudManagementController
             }
 
             $user = $request->attributes->get('user');
-            $featherUuid = is_array($user) ? trim((string) ($user['uuid'] ?? '')) : '';
+            $aegisoneUuid = is_array($user) ? trim((string) ($user['uuid'] ?? '')) : '';
             $result = MythicMemberResolver::syncTeamMembers(
                 $client,
-                $featherUuid !== '' ? $featherUuid : null
+                $aegisoneUuid !== '' ? $aegisoneUuid : null
             );
 
             return ApiResponse::success([
@@ -926,7 +926,7 @@ class CloudManagementController
         path: '/api/admin/cloud/sync',
         summary: 'Sync Mythic summary and purchases',
         description: 'Pulls /panel/summary and /panel/products using stored FCPUB/FCPRIV and refreshes local cache.',
-        tags: ['Admin - FeatherCloud']
+        tags: ['Admin - AegisOneCloud']
     )]
     public function syncNow(Request $request): Response
     {
@@ -938,7 +938,7 @@ class CloudManagementController
             $result = \App\Controllers\System\CloudV1Controller::runSync();
 
             return ApiResponse::success($result, 'Cloud sync completed', 200);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             $status = $e->getHttpStatusCode();
             if ($status === 401) {
                 $status = 503;
@@ -959,42 +959,42 @@ class CloudManagementController
     {
         $config = $this->app->getConfig();
         $mappedMythicId = MythicMemberResolver::resolveFromRequest($request);
-        $linkedAt = $config->getSetting(ConfigInterface::FEATHERCLOUD_LINKED_AT, null);
-        $teamUuid = $config->getSetting(ConfigInterface::FEATHERCLOUD_TEAM_UUID, '') ?: null;
-        $mythicUserId = $config->getSetting(ConfigInterface::FEATHERCLOUD_AUTHORIZER_MYTHIC_USER_ID, '') ?: null;
-        $hasIdentity = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, '') ?? '')) !== ''
-            && trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, '') ?? '')) !== '';
-        $hasAccess = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PUBLIC_KEY, '') ?? '')) !== ''
-            && trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PRIVATE_KEY, '') ?? '')) !== '';
+        $linkedAt = $config->getSetting(ConfigInterface::AEGISONECLOUD_LINKED_AT, null);
+        $teamUuid = $config->getSetting(ConfigInterface::AEGISONECLOUD_TEAM_UUID, '') ?: null;
+        $mythicUserId = $config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_MYTHIC_USER_ID, '') ?: null;
+        $hasIdentity = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, '') ?? '')) !== ''
+            && trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, '') ?? '')) !== '';
+        $hasAccess = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, '') ?? '')) !== ''
+            && trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, '') ?? '')) !== '';
         $linked = $hasIdentity && ($linkedAt || ($teamUuid && $mythicUserId));
 
         return [
-            'api_base_url' => FeatherCloudClient::resolveBaseUrl(),
-            'oauth_url' => FeatherCloudClient::resolveOAuthUrl(),
+            'api_base_url' => AegisOneCloudClient::resolveBaseUrl(),
+            'oauth_url' => AegisOneCloudClient::resolveOAuthUrl(),
             'linked' => (bool) $linked,
             'linked_at' => $linkedAt,
             'has_access_keys' => $hasAccess,
             'has_identity_keys' => $hasIdentity,
             'team_uuid' => $teamUuid,
-            'team_name' => $config->getSetting(ConfigInterface::FEATHERCLOUD_TEAM_NAME, '') ?: null,
-            'team_slug' => $config->getSetting(ConfigInterface::FEATHERCLOUD_TEAM_SLUG, '') ?: null,
-            'cloud_id' => $config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_ID, '') ?: null,
-            'cloud_name' => $config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_NAME, '') ?: null,
+            'team_name' => $config->getSetting(ConfigInterface::AEGISONECLOUD_TEAM_NAME, '') ?: null,
+            'team_slug' => $config->getSetting(ConfigInterface::AEGISONECLOUD_TEAM_SLUG, '') ?: null,
+            'cloud_id' => $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_ID, '') ?: null,
+            'cloud_name' => $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_NAME, '') ?: null,
             'mythic_user_id' => $mythicUserId,
-            'mythic_user_email' => $config->getSetting(ConfigInterface::FEATHERCLOUD_AUTHORIZER_EMAIL, '') ?: null,
-            'mythic_user_name' => $config->getSetting(ConfigInterface::FEATHERCLOUD_AUTHORIZER_NAME, '') ?: null,
+            'mythic_user_email' => $config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_EMAIL, '') ?: null,
+            'mythic_user_name' => $config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_NAME, '') ?: null,
             'current_user_mapped' => $mappedMythicId !== null,
             'current_user_mythic_id' => $mappedMythicId,
-            'marketplace_enabled' => ($config->getSetting(ConfigInterface::FEATHERCLOUD_MARKETPLACE_ENABLED, 'true') ?? 'true') === 'true',
-            'eggs_enabled' => ($config->getSetting(ConfigInterface::FEATHERCLOUD_EGGS_ENABLED, 'true') ?? 'true') === 'true',
-            'pastes_enabled' => ($config->getSetting(ConfigInterface::FEATHERCLOUD_PASTES_ENABLED, 'true') ?? 'true') === 'true',
-            'issues_enabled' => ($config->getSetting(ConfigInterface::FEATHERCLOUD_ISSUES_ENABLED, 'true') ?? 'true') === 'true',
-            'last_synced_at' => $config->getSetting(ConfigInterface::FEATHERCLOUD_LAST_SYNCED_AT, null),
-            'premium' => FeatherPanelPremium::statusPayload(),
+            'marketplace_enabled' => ($config->getSetting(ConfigInterface::AEGISONECLOUD_MARKETPLACE_ENABLED, 'true') ?? 'true') === 'true',
+            'eggs_enabled' => ($config->getSetting(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED, 'true') ?? 'true') === 'true',
+            'pastes_enabled' => ($config->getSetting(ConfigInterface::AEGISONECLOUD_PASTES_ENABLED, 'true') ?? 'true') === 'true',
+            'issues_enabled' => ($config->getSetting(ConfigInterface::AEGISONECLOUD_ISSUES_ENABLED, 'true') ?? 'true') === 'true',
+            'last_synced_at' => $config->getSetting(ConfigInterface::AEGISONECLOUD_LAST_SYNCED_AT, null),
+            'premium' => AegisOnePremium::statusPayload(),
             'defaults' => [
-                'api_base_url_prod' => FeatherCloudClient::DEFAULT_PROD_BASE_URL,
-                'api_base_url_dev' => FeatherCloudClient::DEFAULT_DEV_BASE_URL,
-                'oauth_url' => FeatherCloudClient::DEFAULT_OAUTH_URL,
+                'api_base_url_prod' => AegisOneCloudClient::DEFAULT_PROD_BASE_URL,
+                'api_base_url_dev' => AegisOneCloudClient::DEFAULT_DEV_BASE_URL,
+                'oauth_url' => AegisOneCloudClient::DEFAULT_OAUTH_URL,
             ],
         ];
     }

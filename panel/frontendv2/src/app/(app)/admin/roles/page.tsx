@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,12 +24,12 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { useSession } from '@/contexts/SessionContext';
 import { Shield, Plus, Trash2, KeyRound, Copy, Users, Pencil, UserPlus } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { Button } from '@/components/featherui/Button';
-import { DataTable, RowActionsMenu } from '@/components/featherui/DataTable';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { Button } from '@/components/aegisoneui/Button';
+import { DataTable, RowActionsMenu } from '@/components/aegisoneui/DataTable';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
@@ -38,7 +38,7 @@ import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { RoleBadge, RoleIconAvatar } from '@/components/RoleBadge';
 import { type Role } from '@/lib/role-utils';
 import { RoleDeleteDialog } from '@/components/admin/RoleDeleteDialog';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { formatApiDate } from '@/lib/dateUtils';
 
 interface Pagination {
@@ -50,7 +50,7 @@ interface Pagination {
     hasPrev: boolean;
 }
 
-const ROLES_LIST_FILTERS_KEY = 'featherpanel_admin_roles_filters_v1';
+const ROLES_LIST_FILTERS_KEY = 'aegisone_admin_roles_filters_v1';
 const ROLES_LIST_FILTERS_DEFAULTS = {
     searchQuery: '',
     page: 1,

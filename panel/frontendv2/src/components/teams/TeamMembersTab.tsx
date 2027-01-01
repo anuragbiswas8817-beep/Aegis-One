@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,11 +19,11 @@ import { useMemo, useState } from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { Crown, Loader2, Pencil, Search, Send, UserMinus, UserPlus, Users } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/featherui/ResourceCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/aegisoneui/ResourceCard';
 import {
     Dialog,
     DialogContent,

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -38,7 +38,7 @@ export function AuthPageHeader({
             {icon ? (
                 <div
                     className={cn(
-                        'fp-icon-tile mb-2 inline-flex h-9 w-9 items-center justify-center rounded-md [&>svg]:h-5 [&>svg]:w-5',
+                        'aegisone-icon-tile mb-2 inline-flex h-9 w-9 items-center justify-center rounded-md [&>svg]:h-5 [&>svg]:w-5',
                         align === 'center' && 'mx-auto',
                     )}
                 >
@@ -92,7 +92,7 @@ export function AuthAlert({
 }
 
 export function AuthPanel({ children, className }: { children: ReactNode; className?: string }) {
-    return <div className={cn('fp-auth-card', className)}>{children}</div>;
+    return <div className={cn('aegisone-auth-card', className)}>{children}</div>;
 }
 
 export function AuthPage({
@@ -114,9 +114,9 @@ export function AuthPage({
 export function AuthDivider({ label }: { label: string }) {
     return (
         <div className='flex items-center gap-3 py-0.5'>
-            <span className='h-px flex-1 bg-[var(--fp-surface-border)]' aria-hidden />
+            <span className='h-px flex-1 bg-[var(--aegisone-surface-border)]' aria-hidden />
             <span className='text-muted-foreground text-xs'>{label}</span>
-            <span className='h-px flex-1 bg-[var(--fp-surface-border)]' aria-hidden />
+            <span className='h-px flex-1 bg-[var(--aegisone-surface-border)]' aria-hidden />
         </div>
     );
 }
@@ -187,7 +187,7 @@ export function AuthHeroCard({
             <div
                 className={cn(
                     'mx-auto mb-1 flex h-10 w-10 items-center justify-center rounded-md',
-                    tone === 'primary' && 'fp-icon-tile',
+                    tone === 'primary' && 'aegisone-icon-tile',
                     tone === 'discord' && 'bg-[#5865F2]/20 text-[#5865F2]',
                 )}
             >

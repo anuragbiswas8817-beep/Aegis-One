@@ -31,7 +31,7 @@ function buildAsMetadata(req: Request): OAuthMetadata {
     token_endpoint_auth_methods_supported: ["client_secret_post", "none"],
     revocation_endpoint_auth_methods_supported: ["client_secret_post", "none"],
     scopes_supported: SCOPES,
-    service_documentation: "https://github.com/mythicalltd/FeatherPanel",
+    service_documentation: "https://github.com/mythicalltd/AegisOne",
   };
 }
 
@@ -193,7 +193,7 @@ function consentPageHtml(opts: {
         <form method="post" action="/oauth/consent/complete">
           <input type="hidden" name="txn" value="${txn}" />
           <label class="field" for="api_key">API key</label>
-          <input id="api_key" name="api_key" type="password" autocomplete="off" placeholder="fp_…" required />
+          <input id="api_key" name="api_key" type="password" autocomplete="off" placeholder="aegisone_…" required />
           <div class="actions">
             <button class="btn btn-primary" type="submit">Authorize</button>
           </div>

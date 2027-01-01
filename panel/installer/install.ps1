@@ -1,4 +1,4 @@
-# FeatherPanel Windows Installer
+# AegisOne Windows Installer
 # PowerShell installer for Windows with Docker Desktop support
 
 #Requires -Version 5.1
@@ -72,7 +72,7 @@ Write-Host "Running with Administrator privileges..." -ForegroundColor Green
 Write-Host ""
 
 # Script configuration
-$Script:InstallDir = "C:\featherpanel"
+$Script:InstallDir = "C:\aegisone"
 $Script:LogDir = $Script:InstallDir
 $Script:LogFile = Join-Path $Script:LogDir "install.log"
 $Script:BackupDir = Join-Path $Script:InstallDir "backups"
@@ -88,7 +88,7 @@ function Initialize-Logging {
     $timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
     Add-Content -Path $Script:LogFile -Value "========================================"
     Add-Content -Path $Script:LogFile -Value "[START] $timestamp"
-    Add-Content -Path $Script:LogFile -Value "Script: FeatherPanel Windows Installer"
+    Add-Content -Path $Script:LogFile -Value "Script: AegisOne Windows Installer"
 	Add-Content -Path $Script:LogFile -Value "Script Version: 2.0.0"
     Add-Content -Path $Script:LogFile -Value "========================================"
 }
@@ -248,13 +248,13 @@ function Show-Banner {
     Write-Host @"
 ╔════════════════════════════════════════════════════════╗
 ║                                                        ║
-║                    FeatherPanel                       ║
+║                    AegisOne                       ║
 ║              Windows Installation Script               ║
 ║                                                        ║
 ╚════════════════════════════════════════════════════════╝
 
   Website:  www.mythical.systems
-  Github:   github.com/mythicalltd/featherpanel
+  Github:   github.com/mythicalltd/aegisone
   Discord:  discord.mythical.systems
   Docs:     docs.mythical.systems
 
@@ -282,7 +282,7 @@ function Show-PanelMenu {
     Draw-HR
     Write-Host ""
     Write-Host "  [0] Install Panel" -ForegroundColor Green
-    Write-Host "     → Install FeatherPanel web interface using Docker"
+    Write-Host "     → Install AegisOne web interface using Docker"
     Write-Host "     → Choose release type (Stable Release or Development Build)"
     Write-Host ""
     Write-Host "  [1] Uninstall Panel" -ForegroundColor Red
@@ -331,9 +331,9 @@ function Show-CLIMenu {
     Draw-HR
     Write-Host ""
     Write-Host "  [0] Install CLI" -ForegroundColor Green
-    Write-Host "     → Install FeatherPanel CLI tool"
+    Write-Host "     → Install AegisOne CLI tool"
     Write-Host "     → Downloads latest release from GitHub"
-    Write-Host "     → Makes 'feathercli' command available system-wide"
+    Write-Host "     → Makes 'aegisonecli' command available system-wide"
     Write-Host ""
     Write-Host "  [1] Uninstall CLI" -ForegroundColor Red
     Write-Host "     ⚠️  WARNING: This will remove the CLI binary"
@@ -380,8 +380,8 @@ function Update-ComposeForDev {
     }
     
     $content = Get-Content $Script:ComposeFile -Raw
-    $content = $content -replace 'image: ghcr\.io/mythicalltd/featherpanel-backend:[^\s]+', "image: ghcr.io/mythicalltd/featherpanel-backend:$BackendTag"
-    $content = $content -replace 'image: ghcr\.io/mythicalltd/featherpanel-frontend:[^\s]+', "image: ghcr.io/mythicalltd/featherpanel-frontend:$FrontendTag"
+    $content = $content -replace 'image: ghcr\.io/mythicalltd/aegisone-backend:[^\s]+', "image: ghcr.io/mythicalltd/aegisone-backend:$BackendTag"
+    $content = $content -replace 'image: ghcr\.io/mythicalltd/aegisone-frontend:[^\s]+', "image: ghcr.io/mythicalltd/aegisone-frontend:$FrontendTag"
     
     Set-Content -Path $Script:ComposeFile -Value $content -NoNewline
     Write-LogSuccess "docker-compose.yml modified for dev images"
@@ -390,7 +390,7 @@ function Update-ComposeForDev {
 function Test-IsDevInstallation {
     if (Test-Path $Script:ComposeFile) {
         $content = Get-Content $Script:ComposeFile -Raw
-        if ($content -match 'featherpanel-backend:dev') {
+        if ($content -match 'aegisone-backend:dev') {
             return $true
         }
     }
@@ -398,11 +398,11 @@ function Test-IsDevInstallation {
 }
 
 # Get actual Docker volume names
-function Get-FeatherPanelVolumes {
+function Get-AegisOneVolumes {
     $volumes = @()
     
     # Get volumes from running containers
-    $containers = @("featherpanel_mysql", "featherpanel_backend", "featherpanel_redis")
+    $containers = @("aegisone_mysql", "aegisone_backend", "aegisone_redis")
     foreach ($container in $containers) {
         try {
             $inspect = docker inspect $container 2>&1 | ConvertFrom-Json
@@ -423,7 +423,7 @@ function Get-FeatherPanelVolumes {
         try {
             $volumeList = docker volume ls --format "{{.Name}}" 2>&1
             foreach ($vol in $volumeList) {
-                if ($vol -like "featherpanel_*" -and $vol -notin $volumes) {
+                if ($vol -like "aegisone_*" -and $vol -notin $volumes) {
                     $volumes += $vol
                 }
             }
@@ -435,12 +435,12 @@ function Get-FeatherPanelVolumes {
     # Final fallback: Known volume names
     if ($volumes.Count -eq 0) {
         $volumes = @(
-            "featherpanel_mariadb_data",
-            "featherpanel_redis_data",
-            "featherpanel_featherpanel_attachments",
-            "featherpanel_featherpanel_config",
-            "featherpanel_featherpanel_snapshots",
-            "featherpanel_featherpanel_data"
+            "aegisone_mariadb_data",
+            "aegisone_redis_data",
+            "aegisone_aegisone_attachments",
+            "aegisone_aegisone_config",
+            "aegisone_aegisone_snapshots",
+            "aegisone_aegisone_data"
         )
     }
     
@@ -449,10 +449,10 @@ function Get-FeatherPanelVolumes {
 
 # Create backup
 function New-Backup {
-    Write-LogStep "Creating FeatherPanel backup..."
+    Write-LogStep "Creating AegisOne backup..."
     
     if (-not (Test-Path $Script:InstalledMarker)) {
-        Write-LogError "FeatherPanel is not installed. Nothing to backup."
+        Write-LogError "AegisOne is not installed. Nothing to backup."
         return $false
     }
     
@@ -464,14 +464,14 @@ function New-Backup {
             return $false
         }
         
-        $containerNames = $runningContainers -split "`n" | Where-Object { $_ -match "featherpanel" }
-        $hasBackend = $containerNames | Where-Object { $_ -match "featherpanel_backend" }
-        $hasMysql = $containerNames | Where-Object { $_ -match "featherpanel_mysql" }
+        $containerNames = $runningContainers -split "`n" | Where-Object { $_ -match "aegisone" }
+        $hasBackend = $containerNames | Where-Object { $_ -match "aegisone_backend" }
+        $hasMysql = $containerNames | Where-Object { $_ -match "aegisone_mysql" }
         
         if (-not $hasBackend -or -not $hasMysql) {
-            Write-LogError "FeatherPanel containers are not running. Cannot create backup."
+            Write-LogError "AegisOne containers are not running. Cannot create backup."
             Write-LogInfo "Running containers: $($containerNames -join ', ')"
-            Write-LogInfo "Please start FeatherPanel first using: Install Panel"
+            Write-LogInfo "Please start AegisOne first using: Install Panel"
             return $false
         }
         
@@ -496,7 +496,7 @@ function New-Backup {
     
     # Generate backup filename
     $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
-    $backupName = "featherpanel_backup_$timestamp.tar.gz"
+    $backupName = "aegisone_backup_$timestamp.tar.gz"
     $backupPath = Join-Path $Script:BackupDir $backupName
     
     Write-LogInfo "Backup will be saved to: $backupPath"
@@ -506,7 +506,7 @@ function New-Backup {
     
     try {
         # Get volumes
-        $volumes = Get-FeatherPanelVolumes
+        $volumes = Get-AegisOneVolumes
         $volumesDir = Join-Path $tempDir.FullName "volumes"
         New-Item -ItemType Directory -Path $volumesDir -Force | Out-Null
         
@@ -567,13 +567,13 @@ function New-Backup {
         $version = "unknown"
         if (Test-Path $Script:ComposeFile) {
             $composeContent = Get-Content $Script:ComposeFile -Raw
-            if ($composeContent -match 'image: ghcr\.io/mythicalltd/featherpanel-backend:([^\s]+)') {
+            if ($composeContent -match 'image: ghcr\.io/mythicalltd/aegisone-backend:([^\s]+)') {
                 $version = $matches[1]
             }
         }
         
         @"
-FeatherPanel Backup
+AegisOne Backup
 Created: $(Get-Date)
 Backup Name: $backupName
 Version: $version
@@ -605,7 +605,7 @@ Database: Backed up via mariadb_data volume (raw files)
 
 # List backups
 function Get-Backups {
-    Write-LogStep "Listing FeatherPanel backups..."
+    Write-LogStep "Listing AegisOne backups..."
     
     # Ensure backup directory exists
     if (-not (Test-Path $Script:BackupDir)) {
@@ -618,7 +618,7 @@ function Get-Backups {
         }
     }
     
-    $backups = Get-ChildItem -Path $Script:BackupDir -Filter "featherpanel_backup_*.tar.gz" | Sort-Object LastWriteTime -Descending
+    $backups = Get-ChildItem -Path $Script:BackupDir -Filter "aegisone_backup_*.tar.gz" | Sort-Object LastWriteTime -Descending
     
     if ($backups.Count -eq 0) {
         Write-LogWarn "No backups found"
@@ -640,10 +640,10 @@ function Get-Backups {
 
 # Restore backup
 function Restore-Backup {
-    Write-LogStep "Restoring FeatherPanel from backup..."
+    Write-LogStep "Restoring AegisOne from backup..."
     
     if (-not (Test-Path $Script:InstalledMarker)) {
-        Write-LogError "FeatherPanel is not installed. Please install first before restoring."
+        Write-LogError "AegisOne is not installed. Please install first before restoring."
         return $false
     }
     
@@ -658,7 +658,7 @@ function Restore-Backup {
         }
     }
     
-    $backups = Get-ChildItem -Path $Script:BackupDir -Filter "featherpanel_backup_*.tar.gz" | Sort-Object LastWriteTime -Descending
+    $backups = Get-ChildItem -Path $Script:BackupDir -Filter "aegisone_backup_*.tar.gz" | Sort-Object LastWriteTime -Descending
     
     if ($backups.Count -eq 0) {
         Write-LogError "No backups found"
@@ -783,10 +783,10 @@ function Restore-Backup {
 
 # Install Panel
 function Install-Panel {
-    Write-LogStep "Installing FeatherPanel..."
+    Write-LogStep "Installing AegisOne..."
     
     if (Test-Path $Script:InstalledMarker) {
-        Write-LogError "FeatherPanel is already installed. Use Update Panel instead."
+        Write-LogError "AegisOne is already installed. Use Update Panel instead."
         return $false
     }
     
@@ -814,7 +814,7 @@ function Install-Panel {
     
     # Download docker-compose.yml
     Write-LogInfo "Downloading docker-compose.yml..."
-    $composeUrl = "https://raw.githubusercontent.com/MythicalLTD/FeatherPanel/refs/heads/main/docker-compose.yml"
+    $composeUrl = "https://raw.githubusercontent.com/MythicalLTD/AegisOne/refs/heads/main/docker-compose.yml"
     try {
         Invoke-WebRequest -Uri $composeUrl -OutFile $Script:ComposeFile -UseBasicParsing
         Write-LogSuccess "docker-compose.yml downloaded"
@@ -885,8 +885,8 @@ function Install-Panel {
     # Create installed marker
     New-Item -ItemType File -Path $Script:InstalledMarker -Force | Out-Null
     
-    # Install featherpanel command wrapper
-    Install-FeatherPanelCommand | Out-Null
+    # Install aegisone command wrapper
+    Install-AegisOneCommand | Out-Null
     
     Write-LogSuccess "Panel installation completed successfully!"
     if ($useDev) {
@@ -964,14 +964,14 @@ function Install-Panel {
 
 # Uninstall Panel
 function Uninstall-Panel {
-    Write-LogStep "Uninstalling FeatherPanel..."
+    Write-LogStep "Uninstalling AegisOne..."
     
     if (-not (Test-Path $Script:InstalledMarker)) {
-        Write-LogError "FeatherPanel is not installed."
+        Write-LogError "AegisOne is not installed."
         return $false
     }
     
-    $confirm = Read-Host "Are you absolutely sure you want to uninstall FeatherPanel? This will remove all data. (type 'yes' to confirm)"
+    $confirm = Read-Host "Are you absolutely sure you want to uninstall AegisOne? This will remove all data. (type 'yes' to confirm)"
     if ($confirm -ne "yes") {
         Write-Host "Uninstall cancelled." -ForegroundColor Green
         return $false
@@ -991,16 +991,16 @@ function Uninstall-Panel {
         Remove-Item $Script:InstallDir -Recurse -Force -ErrorAction SilentlyContinue
     }
     
-    Write-LogSuccess "FeatherPanel uninstalled successfully"
+    Write-LogSuccess "AegisOne uninstalled successfully"
     return $true
 }
 
 # Update Panel
 function Update-Panel {
-    Write-LogStep "Updating FeatherPanel..."
+    Write-LogStep "Updating AegisOne..."
     
     if (-not (Test-Path $Script:InstalledMarker)) {
-        Write-LogError "FeatherPanel is not installed. Please install first."
+        Write-LogError "AegisOne is not installed. Please install first."
         return $false
     }
     
@@ -1046,7 +1046,7 @@ function Update-Panel {
     
     # Refresh docker-compose.yml
     Write-LogInfo "Refreshing docker-compose.yml..."
-    $composeUrl = "https://raw.githubusercontent.com/MythicalLTD/FeatherPanel/refs/heads/main/docker-compose.yml"
+    $composeUrl = "https://raw.githubusercontent.com/MythicalLTD/AegisOne/refs/heads/main/docker-compose.yml"
     try {
         Invoke-WebRequest -Uri $composeUrl -OutFile $Script:ComposeFile -UseBasicParsing
         Write-LogSuccess "docker-compose.yml refreshed"
@@ -1083,10 +1083,10 @@ function Update-Panel {
     }
     Pop-Location
     
-    # Install/update featherpanel command wrapper
-    Install-FeatherPanelCommand | Out-Null
+    # Install/update aegisone command wrapper
+    Install-AegisOneCommand | Out-Null
     
-    Write-LogSuccess "FeatherPanel updated successfully"
+    Write-LogSuccess "AegisOne updated successfully"
     Write-Host ""
     Draw-HR
     Write-Host "Update Complete" -ForegroundColor Green
@@ -1118,7 +1118,7 @@ function Update-Panel {
 
 # Delete backup
 function Remove-Backup {
-    Write-LogStep "Deleting FeatherPanel backup..."
+    Write-LogStep "Deleting AegisOne backup..."
     
     # Ensure backup directory exists
     if (-not (Test-Path $Script:BackupDir)) {
@@ -1131,7 +1131,7 @@ function Remove-Backup {
         }
     }
     
-    $backups = Get-ChildItem -Path $Script:BackupDir -Filter "featherpanel_backup_*.tar.gz" | Sort-Object LastWriteTime -Descending
+    $backups = Get-ChildItem -Path $Script:BackupDir -Filter "aegisone_backup_*.tar.gz" | Sort-Object LastWriteTime -Descending
     
     if ($backups.Count -eq 0) {
         Write-LogError "No backups found"
@@ -1167,10 +1167,10 @@ function Remove-Backup {
 
 # Export migration
 function Export-Migration {
-    Write-LogStep "Creating migration package for FeatherPanel..."
+    Write-LogStep "Creating migration package for AegisOne..."
     
     if (-not (Test-Path $Script:InstalledMarker)) {
-        Write-LogError "FeatherPanel is not installed. Nothing to export."
+        Write-LogError "AegisOne is not installed. Nothing to export."
         return $false
     }
     
@@ -1182,14 +1182,14 @@ function Export-Migration {
             return $false
         }
         
-        $containerNames = $runningContainers -split "`n" | Where-Object { $_ -match "featherpanel" }
-        $hasBackend = $containerNames | Where-Object { $_ -match "featherpanel_backend" }
-        $hasMysql = $containerNames | Where-Object { $_ -match "featherpanel_mysql" }
+        $containerNames = $runningContainers -split "`n" | Where-Object { $_ -match "aegisone" }
+        $hasBackend = $containerNames | Where-Object { $_ -match "aegisone_backend" }
+        $hasMysql = $containerNames | Where-Object { $_ -match "aegisone_mysql" }
         
         if (-not $hasBackend -or -not $hasMysql) {
-            Write-LogError "FeatherPanel containers are not running. Cannot create migration package."
+            Write-LogError "AegisOne containers are not running. Cannot create migration package."
             Write-LogInfo "Running containers: $($containerNames -join ', ')"
-            Write-LogInfo "Please start FeatherPanel first using: Install Panel"
+            Write-LogInfo "Please start AegisOne first using: Install Panel"
             return $false
         }
         
@@ -1214,7 +1214,7 @@ function Export-Migration {
     
     # Generate migration filename
     $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
-    $migrationName = "featherpanel_migration_$timestamp.tar.gz"
+    $migrationName = "aegisone_migration_$timestamp.tar.gz"
     $migrationPath = Join-Path $Script:MigrationDir $migrationName
     
     Write-LogInfo "Migration package will be saved to: $migrationPath"
@@ -1224,7 +1224,7 @@ function Export-Migration {
     
     try {
         # Export volumes
-        $volumes = Get-FeatherPanelVolumes
+        $volumes = Get-AegisOneVolumes
         $volumesDir = Join-Path $tempDir.FullName "volumes"
         New-Item -ItemType Directory -Path $volumesDir -Force | Out-Null
         
@@ -1284,22 +1284,22 @@ function Export-Migration {
         $version = "unknown"
         if (Test-Path $Script:ComposeFile) {
             $composeContent = Get-Content $Script:ComposeFile -Raw
-            if ($composeContent -match 'image: ghcr\.io/mythicalltd/featherpanel-backend:([^\s]+)') {
+            if ($composeContent -match 'image: ghcr\.io/mythicalltd/aegisone-backend:([^\s]+)') {
                 $version = $matches[1]
             }
         }
         
         @"
-FeatherPanel Migration Package
+AegisOne Migration Package
 Created: $(Get-Date)
 Migration Name: $migrationName
 Source Server: $env:COMPUTERNAME
 Backup Method: Volume-only backup (safest and most reliable)
 
-IMPORTANT: This is a migration package for moving FeatherPanel to another server.
+IMPORTANT: This is a migration package for moving AegisOne to another server.
 To import this package on the destination server:
 1. Transfer this file to the destination server
-2. Launch the FeatherPanel installer and navigate to: Panel > Backup Manager > Import Migration
+2. Launch the AegisOne installer and navigate to: Panel > Backup Manager > Import Migration
 3. Follow the import wizard to complete the migration
 
 This package contains:
@@ -1312,10 +1312,10 @@ This package contains:
         $readmeFile = Join-Path $tempDir.FullName "README_MIGRATION.txt"
         @"
 ========================================
-FeatherPanel Migration Package
+AegisOne Migration Package
 ========================================
 
-This package contains a complete export of your FeatherPanel installation
+This package contains a complete export of your AegisOne installation
 that can be imported on another server.
 
 TRANSFER METHODS:
@@ -1323,7 +1323,7 @@ TRANSFER METHODS:
 Method 1: SCP (Recommended)
 ----------------------------
 On the DESTINATION server, run:
-  scp user@source-server:/path/to/migration/featherpanel_migration_*.tar.gz ./
+  scp user@source-server:/path/to/migration/aegisone_migration_*.tar.gz ./
 
 Method 2: Manual Download
 -------------------------
@@ -1333,22 +1333,22 @@ Method 2: Manual Download
    - Cloud storage (upload from source, download on destination)
 
 2. Transfer to destination server at:
-   /var/www/featherpanel/migrations/ (Linux)
-   C:\featherpanel\migrations\ (Windows)
+   /var/www/aegisone/migrations/ (Linux)
+   C:\aegisone\migrations\ (Windows)
 
 Method 3: rsync
 ---------------
 On the DESTINATION server, run:
-  rsync -avz user@source-server:/path/to/migration/featherpanel_migration_*.tar.gz ./
+  rsync -avz user@source-server:/path/to/migration/aegisone_migration_*.tar.gz ./
 
 IMPORT INSTRUCTIONS:
 --------------------
-1. Ensure FeatherPanel is installed on the destination server
-2. Launch the FeatherPanel installer
+1. Ensure AegisOne is installed on the destination server
+2. Launch the AegisOne installer
 3. Navigate to: Panel > Backup Manager > Import Migration
 4. Follow the import wizard to complete the migration
 
-NOTE: The destination server must have FeatherPanel installed before
+NOTE: The destination server must have AegisOne installed before
 importing this migration package.
 "@ | Out-File -FilePath $readmeFile -Encoding UTF8
         
@@ -1374,8 +1374,8 @@ importing this migration package.
                 Write-Host "Transfer Instructions:" -ForegroundColor Cyan
                 Write-Host ""
                 Write-Host "On the destination server:" -ForegroundColor White
-                Write-Host "  1. Ensure FeatherPanel is installed"
-                Write-Host "  2. Launch the FeatherPanel installer"
+                Write-Host "  1. Ensure AegisOne is installed"
+                Write-Host "  2. Launch the AegisOne installer"
                 Write-Host "  3. Navigate to: Panel > Backup Manager > Import Migration"
                 Write-Host ""
                 Draw-HR
@@ -1395,13 +1395,13 @@ importing this migration package.
 
 # Import migration
 function Import-Migration {
-    Write-LogStep "Importing FeatherPanel migration package..."
+    Write-LogStep "Importing AegisOne migration package..."
     
     # Look for migration packages
     $migrationFiles = @()
     
     if (Test-Path $Script:MigrationDir) {
-        $migrationFiles += Get-ChildItem -Path $Script:MigrationDir -Filter "featherpanel_migration_*.tar.gz" | Sort-Object LastWriteTime -Descending
+        $migrationFiles += Get-ChildItem -Path $Script:MigrationDir -Filter "aegisone_migration_*.tar.gz" | Sort-Object LastWriteTime -Descending
     }
     
     # Also check current directory and common locations
@@ -1413,7 +1413,7 @@ function Import-Migration {
     
     foreach ($location in $additionalLocations) {
         if (Test-Path $location) {
-            $migrationFiles += Get-ChildItem -Path $location -Filter "featherpanel_migration_*.tar.gz" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending
+            $migrationFiles += Get-ChildItem -Path $location -Filter "aegisone_migration_*.tar.gz" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending
         }
     }
     
@@ -1483,12 +1483,12 @@ function Import-Migration {
     $freshInstall = -not (Test-Path $Script:InstalledMarker)
     
     if (-not $freshInstall) {
-        Write-LogInfo "Stopping FeatherPanel containers..."
+        Write-LogInfo "Stopping AegisOne containers..."
         Push-Location $Script:InstallDir
         docker compose down 2>&1 | Out-Null
         Pop-Location
     } else {
-        Write-LogInfo "FeatherPanel not installed. Will install with imported data."
+        Write-LogInfo "AegisOne not installed. Will install with imported data."
         if (-not (Test-Path $Script:InstallDir)) {
             New-Item -ItemType Directory -Path $Script:InstallDir -Force | Out-Null
         }
@@ -1505,7 +1505,7 @@ function Import-Migration {
         
         # Fresh install setup
         if ($freshInstall) {
-            Write-LogInfo "Setting up FeatherPanel..."
+            Write-LogInfo "Setting up AegisOne..."
             
             # Download docker-compose.yml if not in migration
             $composeBackup = Join-Path $tempDir.FullName "config\docker-compose.yml"
@@ -1514,7 +1514,7 @@ function Import-Migration {
                 Write-LogInfo "Using docker-compose.yml from migration package"
             } else {
                 Write-LogInfo "Downloading docker-compose.yml..."
-                $composeUrl = "https://raw.githubusercontent.com/MythicalLTD/FeatherPanel/refs/heads/main/docker-compose.yml"
+                $composeUrl = "https://raw.githubusercontent.com/MythicalLTD/AegisOne/refs/heads/main/docker-compose.yml"
                 try {
                     Invoke-WebRequest -Uri $composeUrl -OutFile $Script:ComposeFile -UseBasicParsing
                     Write-LogSuccess "docker-compose.yml downloaded"
@@ -1582,7 +1582,7 @@ function Import-Migration {
         }
         
         # Start containers
-        Write-LogInfo "Starting FeatherPanel containers..."
+        Write-LogInfo "Starting AegisOne containers..."
         Push-Location $Script:InstallDir
         docker compose up -d 2>&1 | Out-Null
         if ($LASTEXITCODE -ne 0) {
@@ -1623,7 +1623,7 @@ function Import-Migration {
 
 # Install CLI
 function Install-CLI {
-    Write-LogStep "Installing FeatherPanel CLI..."
+    Write-LogStep "Installing AegisOne CLI..."
     
     # Detect Windows architecture
     $arch = $env:PROCESSOR_ARCHITECTURE
@@ -1633,19 +1633,19 @@ function Install-CLI {
         $archName = "arm64"
     } else {
         Write-LogError "Unsupported architecture: $arch"
-        Write-LogInfo "FeatherPanel CLI supports x64 and arm64 only."
+        Write-LogInfo "AegisOne CLI supports x64 and arm64 only."
         return $false
     }
     
     Write-LogInfo "Detected architecture: $arch ($archName)"
     
     # Check if already installed
-    $cliPath = "$env:ProgramFiles\FeatherPanel\feathercli.exe"
-    $cliPathAlt = "$env:ProgramFiles(x86)\FeatherPanel\feathercli.exe"
-    $cliInPath = Get-Command feathercli -ErrorAction SilentlyContinue
+    $cliPath = "$env:ProgramFiles\AegisOne\aegisonecli.exe"
+    $cliPathAlt = "$env:ProgramFiles(x86)\AegisOne\aegisonecli.exe"
+    $cliInPath = Get-Command aegisonecli -ErrorAction SilentlyContinue
     
     if ($cliInPath -or (Test-Path $cliPath) -or (Test-Path $cliPathAlt)) {
-        Write-LogWarn "FeatherPanel CLI appears to be already installed."
+        Write-LogWarn "AegisOne CLI appears to be already installed."
         $reinstall = Read-Host "Do you want to reinstall? (y/n)"
         if ($reinstall -ne "y") {
             Write-Host "Installation cancelled." -ForegroundColor Green
@@ -1654,13 +1654,13 @@ function Install-CLI {
     }
     
     # Download Windows binary
-    $binaryName = "feathercli-win-${archName}.exe"
-    $downloadUrl = "https://github.com/mythicalltd/featherpanel/releases/latest/download/${binaryName}"
+    $binaryName = "aegisonecli-win-${archName}.exe"
+    $downloadUrl = "https://github.com/mythicalltd/aegisone/releases/latest/download/${binaryName}"
     
     Write-LogInfo "Downloading: $binaryName"
     
     # Create installation directory
-    $installPath = "$env:ProgramFiles\FeatherPanel"
+    $installPath = "$env:ProgramFiles\AegisOne"
     if (-not (Test-Path $installPath)) {
         try {
             $null = New-Item -ItemType Directory -Path $installPath -Force -ErrorAction Stop
@@ -1671,7 +1671,7 @@ function Install-CLI {
         }
     }
     
-    $cliExe = Join-Path $installPath "feathercli.exe"
+    $cliExe = Join-Path $installPath "aegisonecli.exe"
     
     try {
         Invoke-WebRequest -Uri $downloadUrl -OutFile $cliExe -UseBasicParsing -ErrorAction Stop
@@ -1684,9 +1684,9 @@ function Install-CLI {
         
         Write-LogSuccess "Downloaded CLI binary: $binaryName"
     } catch {
-        Write-LogError "Failed to download FeatherPanel CLI binary: $_"
+        Write-LogError "Failed to download AegisOne CLI binary: $_"
         Write-LogInfo "Please check the GitHub releases page for available binaries:"
-        Write-LogInfo "https://github.com/mythicalltd/featherpanel/releases"
+        Write-LogInfo "https://github.com/mythicalltd/aegisone/releases"
         return $false
     }
     
@@ -1695,7 +1695,7 @@ function Install-CLI {
     $currentPath = [Environment]::GetEnvironmentVariable("Path", "Machine")
     
     if ($currentPath -notlike "*$pathToAdd*") {
-        Write-LogInfo "Adding FeatherPanel CLI to system PATH..."
+        Write-LogInfo "Adding AegisOne CLI to system PATH..."
         try {
             $newPath = $currentPath + ";" + $pathToAdd
             [Environment]::SetEnvironmentVariable("Path", $newPath, "Machine")
@@ -1709,24 +1709,24 @@ function Install-CLI {
     
     # Verify installation
     Start-Sleep -Seconds 1  # Give PATH time to refresh
-    $cliCommand = Get-Command feathercli -ErrorAction SilentlyContinue
+    $cliCommand = Get-Command aegisonecli -ErrorAction SilentlyContinue
     
     if ($cliCommand -or (Test-Path $cliExe)) {
         try {
             $version = & $cliExe --version 2>&1
             if ($version) {
-                Write-LogSuccess "FeatherPanel CLI installed successfully."
+                Write-LogSuccess "AegisOne CLI installed successfully."
                 Write-LogInfo "Installed version: $version"
             } else {
-                Write-LogSuccess "FeatherPanel CLI installed successfully."
+                Write-LogSuccess "AegisOne CLI installed successfully."
             }
-            Write-LogInfo "You can now use 'feathercli' command from anywhere."
+            Write-LogInfo "You can now use 'aegisonecli' command from anywhere."
             Write-LogInfo "Use cases:"
-            Write-LogInfo "  • Migrate from Pterodactyl to FeatherPanel"
-            Write-LogInfo "  • Server management via CLI using FeatherPanel API"
+            Write-LogInfo "  • Migrate from Pterodactyl to AegisOne"
+            Write-LogInfo "  • Server management via CLI using AegisOne API"
             return $true
         } catch {
-            Write-LogSuccess "FeatherPanel CLI installed successfully."
+            Write-LogSuccess "AegisOne CLI installed successfully."
             Write-LogInfo "Location: $cliExe"
             Write-LogWarn "You may need to restart your terminal for the command to be available."
             return $true
@@ -1741,11 +1741,11 @@ function Install-CLI {
 
 # Uninstall CLI
 function Uninstall-CLI {
-    Write-LogStep "Uninstalling FeatherPanel CLI..."
+    Write-LogStep "Uninstalling AegisOne CLI..."
     
-    $cliPath = "$env:ProgramFiles\FeatherPanel\feathercli.exe"
-    $cliPathAlt = "$env:ProgramFiles(x86)\FeatherPanel\feathercli.exe"
-    $cliInPath = Get-Command feathercli -ErrorAction SilentlyContinue
+    $cliPath = "$env:ProgramFiles\AegisOne\aegisonecli.exe"
+    $cliPathAlt = "$env:ProgramFiles(x86)\AegisOne\aegisonecli.exe"
+    $cliInPath = Get-Command aegisonecli -ErrorAction SilentlyContinue
     
     $found = $false
     
@@ -1760,13 +1760,13 @@ function Uninstall-CLI {
     }
     
     if (-not $found) {
-        Write-LogWarn "FeatherPanel CLI does not appear to be installed."
+        Write-LogWarn "AegisOne CLI does not appear to be installed."
         return $true
     }
     
     try {
         Remove-Item $cliPath -Force -ErrorAction Stop
-        Write-LogSuccess "FeatherPanel CLI uninstalled successfully."
+        Write-LogSuccess "AegisOne CLI uninstalled successfully."
         
         # Try to remove from PATH
         $installDir = Split-Path $cliPath -Parent
@@ -1786,11 +1786,11 @@ function Uninstall-CLI {
 
 # Update CLI
 function Update-CLI {
-    Write-LogStep "Updating FeatherPanel CLI..."
+    Write-LogStep "Updating AegisOne CLI..."
     
-    $cliPath = "$env:ProgramFiles\FeatherPanel\feathercli.exe"
-    $cliPathAlt = "$env:ProgramFiles(x86)\FeatherPanel\feathercli.exe"
-    $cliInPath = Get-Command feathercli -ErrorAction SilentlyContinue
+    $cliPath = "$env:ProgramFiles\AegisOne\aegisonecli.exe"
+    $cliPathAlt = "$env:ProgramFiles(x86)\AegisOne\aegisonecli.exe"
+    $cliInPath = Get-Command aegisonecli -ErrorAction SilentlyContinue
     
     $found = $false
     $currentPath = $null
@@ -1807,7 +1807,7 @@ function Update-CLI {
     }
     
     if (-not $found) {
-        Write-LogError "FeatherPanel CLI is not installed. Please install it first."
+        Write-LogError "AegisOne CLI is not installed. Please install it first."
         return $false
     }
     
@@ -1831,19 +1831,19 @@ function Update-CLI {
         } catch {
             # Version check failed, continue anyway
         }
-        Write-LogSuccess "FeatherPanel CLI updated successfully."
+        Write-LogSuccess "AegisOne CLI updated successfully."
         return $true
     } else {
-        Write-LogError "Failed to update FeatherPanel CLI."
+        Write-LogError "Failed to update AegisOne CLI."
         return $false
     }
 }
 
-# Install featherpanel command wrapper
-function Install-FeatherPanelCommand {
-    Write-LogStep "Installing global 'featherpanel' command..."
+# Install aegisone command wrapper
+function Install-AegisOneCommand {
+    Write-LogStep "Installing global 'aegisone' command..."
     
-    $installPath = "$env:ProgramFiles\FeatherPanel"
+    $installPath = "$env:ProgramFiles\AegisOne"
     if (-not (Test-Path $installPath)) {
         try {
             $null = New-Item -ItemType Directory -Path $installPath -Force -ErrorAction Stop
@@ -1854,10 +1854,10 @@ function Install-FeatherPanelCommand {
     }
     
     # Create PowerShell script
-    $psScriptPath = Join-Path $installPath "featherpanel.ps1"
+    $psScriptPath = Join-Path $installPath "aegisone.ps1"
     $psScriptContent = @'
-# FeatherPanel CLI wrapper
-# Executes commands in the FeatherPanel backend container
+# AegisOne CLI wrapper
+# Executes commands in the AegisOne backend container
 
 param(
     [Parameter(ValueFromRemainingArguments=$true)]
@@ -1866,12 +1866,12 @@ param(
 
 # Handle special "run-script" command
 if ($Arguments.Count -gt 0 -and $Arguments[0] -eq "run-script") {
-    Write-Host "Running featherpanel installer script..." -ForegroundColor Cyan
-    Invoke-WebRequest -Uri "https://get.featherpanel.com/stable.ps1" -UseBasicParsing | Invoke-Expression
+    Write-Host "Running aegisone installer script..." -ForegroundColor Cyan
+    Invoke-WebRequest -Uri "https://get.aegisone.com/stable.ps1" -UseBasicParsing | Invoke-Expression
     exit $LASTEXITCODE
 }
 
-$containerName = "featherpanel_backend"
+$containerName = "aegisone_backend"
 
 # Check if container exists and is running
 $runningContainers = docker ps --format "{{.Names}}" 2>&1
@@ -1883,8 +1883,8 @@ if ($LASTEXITCODE -ne 0) {
 $containerRunning = $runningContainers -split "`n" | Where-Object { $_ -eq $containerName }
 
 if (-not $containerRunning) {
-    Write-Host "Error: FeatherPanel backend container '$containerName' is not running." -ForegroundColor Red
-    Write-Host "Please ensure FeatherPanel is installed and running." -ForegroundColor Yellow
+    Write-Host "Error: AegisOne backend container '$containerName' is not running." -ForegroundColor Red
+    Write-Host "Please ensure AegisOne is installed and running." -ForegroundColor Yellow
     exit 1
 }
 
@@ -1914,10 +1914,10 @@ exit $LASTEXITCODE
     }
     
     # Create batch file wrapper for easier invocation
-    $batPath = Join-Path $installPath "featherpanel.cmd"
+    $batPath = Join-Path $installPath "aegisone.cmd"
     $batContent = @"
 @echo off
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0featherpanel.ps1" %*
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0aegisone.ps1" %*
 "@
     
     try {
@@ -1931,7 +1931,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0featherpanel.ps1" 
     # Add to PATH if not already there
     $currentPath = [Environment]::GetEnvironmentVariable("Path", "Machine")
     if ($currentPath -notlike "*$installPath*") {
-        Write-LogInfo "Adding FeatherPanel to system PATH..."
+        Write-LogInfo "Adding AegisOne to system PATH..."
         try {
             $newPath = $currentPath + ";" + $installPath
             [Environment]::SetEnvironmentVariable("Path", $newPath, "Machine")
@@ -1943,10 +1943,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0featherpanel.ps1" 
         }
     }
     
-    Write-LogSuccess "Global 'featherpanel' command installed successfully."
-    Write-LogInfo "You can now use 'featherpanel <command>' to run CLI commands."
-    Write-LogInfo "Example: featherpanel help"
-    Write-LogInfo "Example: featherpanel run-script (runs installer)"
+    Write-LogSuccess "Global 'aegisone' command installed successfully."
+    Write-LogInfo "You can now use 'aegisone <command>' to run CLI commands."
+    Write-LogInfo "Example: aegisone help"
+    Write-LogInfo "Example: aegisone run-script (runs installer)"
     return $true
 }
 

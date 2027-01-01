@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,9 +15,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import { useState, useEffect, useCallback } from 'react';
 import {
     RefreshCw,
@@ -36,7 +36,7 @@ import { vmsApi, VmInstance, VmPagination } from '@/lib/vms-api';
 import { VmCard } from '@/components/vms/VmCard';
 import { cn } from '@/lib/utils';
 import { HeadlessSelect } from '@/components/ui/headless-select';
-import { Input } from '@/components/featherui/Input';
+import { Input } from '@/components/aegisoneui/Input';
 import { Button } from '@/components/ui/button';
 import { filterChipClass } from '@/components/ui/filter-chip';
 import { getApiErrorMessage } from '@/lib/api-errors';
@@ -156,7 +156,7 @@ export default function VmsPage() {
                     >
                         {t('vms.runningOnly')}
                     </button>
-                    <div className='fp-surface-field flex h-9 items-center rounded-md border p-0.5'>
+                    <div className='aegisone-surface-field flex h-9 items-center rounded-md border p-0.5'>
                         <button
                             type='button'
                             aria-pressed={selectedLayout === 'grid'}

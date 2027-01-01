@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
  */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,9 +23,9 @@ import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { ArrowUpCircle, GitBranch, Globe, RefreshCw, Settings2, Terminal } from 'lucide-react';
@@ -47,8 +47,8 @@ interface VersionStatus {
 
 const DEFAULT_OPTIONS = {
     repoOwner: 'mythicalltd',
-    repoName: 'featherquilld',
-    downloadUrl: 'https://github.com/mythicalltd/featherquilld/releases/latest/download/featherquilld',
+    repoName: 'aegisonequilld',
+    downloadUrl: 'https://github.com/mythicalltd/aegisonequilld/releases/latest/download/aegisonequilld',
 };
 
 export function SelfUpdateTab({ nodeId, currentVersion, onRefresh }: SelfUpdateTabProps) {
@@ -143,7 +143,7 @@ export function SelfUpdateTab({ nodeId, currentVersion, onRefresh }: SelfUpdateT
             <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
                 <PageCard
                     title={t('admin.node.view.self_update.current_version')}
-                    description={t('ui.admin.webNodes.edit.selfUpdateTab.currentlyInstalledFeatherQuilldBinary')}
+                    description={t('ui.admin.webNodes.edit.selfUpdateTab.currentlyInstalledAegisOneQuilldBinary')}
                     icon={Terminal}
                     className='h-full'
                 >

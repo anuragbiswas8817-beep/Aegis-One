@@ -89,8 +89,8 @@ echo -e "${CYAN}[6/6]${NC} Setting app_developer_mode in panel configuration..."
 CLI_PATH=""
 if [ -f "$BACKEND_DIR/cli" ]; then
     CLI_PATH="$BACKEND_DIR/cli"
-elif [ -f "/var/www/featherpanel/backend/cli" ]; then
-    CLI_PATH="/var/www/featherpanel/backend/cli"
+elif [ -f "/var/www/aegisone/backend/cli" ]; then
+    CLI_PATH="/var/www/aegisone/backend/cli"
 fi
 
 if [ -n "$CLI_PATH" ]; then
@@ -109,7 +109,7 @@ echo -e "${CYAN}After authentication, you'll receive a URL to access VS Code rem
 echo -e "${YELLOW}Remember: Only edit files in safe directories!${NC}\n"
 
 # Create PID file directory and set ownership
-PID_DIR="/tmp/featherpanel-dev"
+PID_DIR="/tmp/aegisone-dev"
 mkdir -p "$PID_DIR"
 PID_FILE="$PID_DIR/vscode-tunnel.pid"
 LOG_FILE="$PID_DIR/vscode-tunnel.log"
@@ -250,9 +250,9 @@ echo -e "${YELLOW}The tunnel link will look like:${NC}"
 echo -e "${YELLOW}  https://vscode.dev/tunnel/<tunnel-name>/var/www/html${NC}\n"
 
 echo -e "${CYAN}Useful Commands:${NC}"
-echo -e "${CYAN}  • Check status: ${GREEN}featherpanel developer status${NC}"
+echo -e "${CYAN}  • Check status: ${GREEN}aegisone developer status${NC}"
 echo -e "${CYAN}  • View logs: ${GREEN}tail -f $LOG_FILE${NC}"
-echo -e "${CYAN}  • Stop tunnel: ${GREEN}featherpanel developer stop${NC}\n"
+echo -e "${CYAN}  • Stop tunnel: ${GREEN}aegisone developer stop${NC}\n"
 
 echo -e "${GREEN}✓${NC} Process ID: $FINAL_PID"
 echo -e "${GREEN}✓${NC} Log file: $LOG_FILE"

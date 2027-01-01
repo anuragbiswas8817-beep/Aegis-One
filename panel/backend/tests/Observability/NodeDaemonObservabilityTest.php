@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,38 +31,38 @@ class NodeDaemonObservabilityTest extends TestCase
         go_goroutines 87
         # TYPE process_start_time_seconds gauge
         process_start_time_seconds 1.7e+09
-        # TYPE featherwings_servers gauge
-        featherwings_servers{state="offline"} 1
-        featherwings_servers{state="running"} 2
-        featherwings_servers{state="starting"} 0
-        featherwings_servers{state="stopping"} 0
-        # TYPE featherwings_server_state gauge
-        featherwings_server_state{server="aaaa",state="running"} 1
-        featherwings_server_state{server="aaaa",state="offline"} 0
-        featherwings_server_state{server="bbbb",state="running"} 1
-        featherwings_server_state{server="cccc",state="offline"} 1
-        # TYPE featherwings_server_cpu_absolute_percent gauge
-        featherwings_server_cpu_absolute_percent{server="aaaa"} 12.5
-        featherwings_server_cpu_absolute_percent{server="bbbb"} 40
-        featherwings_server_cpu_absolute_percent{server="cccc"} 0
-        # TYPE featherwings_server_memory_bytes gauge
-        featherwings_server_memory_bytes{server="aaaa"} 1.073741824e+09
-        featherwings_server_memory_bytes{server="bbbb"} 536870912
-        # TYPE featherwings_backups_in_progress gauge
-        featherwings_backups_in_progress 1
-        # TYPE featherwings_backups_total counter
-        featherwings_backups_total{result="failure"} 2
-        featherwings_backups_total{result="success"} 57
-        # TYPE featherwings_transfers_in_progress gauge
-        featherwings_transfers_in_progress{direction="incoming"} 0
-        featherwings_transfers_in_progress{direction="outgoing"} 1
-        # TYPE featherwings_sftp_sessions gauge
-        featherwings_sftp_sessions 3
-        featherwings_sftp_listening 1
-        featherwings_websocket_connections 4
-        featherwings_docker_up 1
-        featherwings_http_requests_total{method="GET",route="/api/servers/:server",status="200"} 10
-        featherwings_http_requests_total{method="GET",route="/api/servers/:server",status="500"} 2
+        # TYPE aegisonewings_servers gauge
+        aegisonewings_servers{state="offline"} 1
+        aegisonewings_servers{state="running"} 2
+        aegisonewings_servers{state="starting"} 0
+        aegisonewings_servers{state="stopping"} 0
+        # TYPE aegisonewings_server_state gauge
+        aegisonewings_server_state{server="aaaa",state="running"} 1
+        aegisonewings_server_state{server="aaaa",state="offline"} 0
+        aegisonewings_server_state{server="bbbb",state="running"} 1
+        aegisonewings_server_state{server="cccc",state="offline"} 1
+        # TYPE aegisonewings_server_cpu_absolute_percent gauge
+        aegisonewings_server_cpu_absolute_percent{server="aaaa"} 12.5
+        aegisonewings_server_cpu_absolute_percent{server="bbbb"} 40
+        aegisonewings_server_cpu_absolute_percent{server="cccc"} 0
+        # TYPE aegisonewings_server_memory_bytes gauge
+        aegisonewings_server_memory_bytes{server="aaaa"} 1.073741824e+09
+        aegisonewings_server_memory_bytes{server="bbbb"} 536870912
+        # TYPE aegisonewings_backups_in_progress gauge
+        aegisonewings_backups_in_progress 1
+        # TYPE aegisonewings_backups_total counter
+        aegisonewings_backups_total{result="failure"} 2
+        aegisonewings_backups_total{result="success"} 57
+        # TYPE aegisonewings_transfers_in_progress gauge
+        aegisonewings_transfers_in_progress{direction="incoming"} 0
+        aegisonewings_transfers_in_progress{direction="outgoing"} 1
+        # TYPE aegisonewings_sftp_sessions gauge
+        aegisonewings_sftp_sessions 3
+        aegisonewings_sftp_listening 1
+        aegisonewings_websocket_connections 4
+        aegisonewings_docker_up 1
+        aegisonewings_http_requests_total{method="GET",route="/api/servers/:server",status="200"} 10
+        aegisonewings_http_requests_total{method="GET",route="/api/servers/:server",status="500"} 2
         TXT;
 
     public function testParserReadsLabelsEscapesAndSpecialValues(): void
@@ -114,28 +114,28 @@ class NodeDaemonObservabilityTest extends TestCase
     public function testQuilldSummary(): void
     {
         $summary = NodeDaemonObservability::summarizeQuilld(PrometheusParser::parse(<<<'TXT'
-            featherquilld_build_info{version="1.0.4",node="n1"} 1
-            featherquilld_uptime_seconds 5000
-            featherquilld_panel_reachable 1
-            featherquilld_webspaces 2
-            featherquilld_webspaces_by_state{state="running"} 1
-            featherquilld_webspaces_by_state{state="stopped"} 1
-            featherquilld_webspace_info{webspace="w1",name="shop",runtime="php",state="running",status="installed"} 1
-            featherquilld_proxy_enabled{provider="caddy"} 1
-            featherquilld_proxy_running{provider="caddy"} 0
-            featherquilld_proxy_last_reload_success{provider="caddy"} 0
-            featherquilld_proxy_reloads_total{provider="caddy",action="reload",result="success"} 4
-            featherquilld_proxy_reloads_total{provider="caddy",action="start",result="success"} 1
-            featherquilld_proxy_reloads_total{provider="caddy",action="reload",result="failure"} 2
-            featherquilld_waf_events_total{webspace="w1",category="sqli",action="blocked"} 10
-            featherquilld_waf_events_total{webspace="w1",category="xss",action="detected"} 3
-            featherquilld_sftp_auth_failures_total 5
-            featherquilld_host_cpu_percent 12.345
-            featherquilld_host_memory_total_bytes 1000
-            featherquilld_host_memory_used_bytes 400
-            featherquilld_host_load{window="1m"} 0.5
-            featherquilld_data_disk_total_bytes{path="/var/lib/featherquilld"} 2000
-            featherquilld_data_disk_free_bytes{path="/var/lib/featherquilld"} 500
+            aegisonequilld_build_info{version="1.0.4",node="n1"} 1
+            aegisonequilld_uptime_seconds 5000
+            aegisonequilld_panel_reachable 1
+            aegisonequilld_webspaces 2
+            aegisonequilld_webspaces_by_state{state="running"} 1
+            aegisonequilld_webspaces_by_state{state="stopped"} 1
+            aegisonequilld_webspace_info{webspace="w1",name="shop",runtime="php",state="running",status="installed"} 1
+            aegisonequilld_proxy_enabled{provider="caddy"} 1
+            aegisonequilld_proxy_running{provider="caddy"} 0
+            aegisonequilld_proxy_last_reload_success{provider="caddy"} 0
+            aegisonequilld_proxy_reloads_total{provider="caddy",action="reload",result="success"} 4
+            aegisonequilld_proxy_reloads_total{provider="caddy",action="start",result="success"} 1
+            aegisonequilld_proxy_reloads_total{provider="caddy",action="reload",result="failure"} 2
+            aegisonequilld_waf_events_total{webspace="w1",category="sqli",action="blocked"} 10
+            aegisonequilld_waf_events_total{webspace="w1",category="xss",action="detected"} 3
+            aegisonequilld_sftp_auth_failures_total 5
+            aegisonequilld_host_cpu_percent 12.345
+            aegisonequilld_host_memory_total_bytes 1000
+            aegisonequilld_host_memory_used_bytes 400
+            aegisonequilld_host_load{window="1m"} 0.5
+            aegisonequilld_data_disk_total_bytes{path="/var/lib/aegisonequilld"} 2000
+            aegisonequilld_data_disk_free_bytes{path="/var/lib/aegisonequilld"} 500
             TXT));
 
         $this->assertSame('1.0.4', $summary['version']);

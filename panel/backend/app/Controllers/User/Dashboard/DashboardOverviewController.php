@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -268,7 +268,7 @@ class DashboardOverviewController
             $placeholders = implode(',', array_fill(0, count($serverIds), '?'));
             $stmt = Database::getPdoConnection()->prepare(
                 'SELECT uuid, server_id, name, bytes, is_successful, is_locked, completed_at, created_at
-                 FROM featherpanel_server_backups
+                 FROM aegisone_server_backups
                  WHERE server_id IN (' . $placeholders . ') AND deleted_at IS NULL
                  ORDER BY COALESCE(completed_at, created_at) DESC
                  LIMIT ' . self::LIST_LIMIT
@@ -311,7 +311,7 @@ class DashboardOverviewController
             $placeholders = implode(',', array_fill(0, count($serverIds), '?'));
             $stmt = Database::getPdoConnection()->prepare(
                 'SELECT id, server_id, name, next_run_at, last_run_at, only_when_online, is_processing
-                 FROM featherpanel_server_schedules
+                 FROM aegisone_server_schedules
                  WHERE server_id IN (' . $placeholders . ') AND is_active = 1 AND next_run_at IS NOT NULL
                  ORDER BY next_run_at ASC
                  LIMIT ' . self::LIST_LIMIT

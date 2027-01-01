@@ -99,15 +99,15 @@ jobs:
           file: ./mcp/Dockerfile
           push: false
           load: true
-          tags: featherpanel-mcp:ci
+          tags: aegisone-mcp:ci
 
       - name: Smoke health endpoint
         run: |
           set -euo pipefail
           docker run -d --name mcp-ci \
-            -e FEATHERPANEL_URL=http://127.0.0.1:9 \
+            -e AEGISONE_URL=http://127.0.0.1:9 \
             -p 3001:3001 \
-            featherpanel-mcp:ci
+            aegisone-mcp:ci
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:3001/health >/dev/null; then
               echo "health ok"

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -49,9 +49,9 @@ import Permissions from '@/lib/permissions';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { formatBytes } from '@/lib/format';
 import { cn } from '@/lib/utils';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Progress } from '@/components/ui/progress';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
@@ -112,7 +112,7 @@ function Stat({
     tone?: 'ok' | 'warn' | 'bad';
 }) {
     return (
-        <div className='fp-surface-inset rounded-lg border p-4'>
+        <div className='aegisone-surface-inset rounded-lg border p-4'>
             <div className='text-muted-foreground flex items-center gap-2 text-xs font-medium'>
                 <Icon className='h-3.5 w-3.5' />
                 <span className='truncate'>{label}</span>
@@ -892,7 +892,7 @@ export function DaemonHealthPanel({ kind, nodeId }: DaemonHealthPanelProps) {
                     </div>
                 </div>
                 {error ? (
-                    <div className='text-foreground fp-surface-inset mt-3 rounded-lg border p-3 text-xs [&_svg]:text-amber-500'>
+                    <div className='text-foreground aegisone-surface-inset mt-3 rounded-lg border p-3 text-xs [&_svg]:text-amber-500'>
                         {error}
                     </div>
                 ) : null}

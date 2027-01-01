@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ const events = [
 ];
 const existing = {
     id: 1,
-    url: 'https://billing.e2e.invalid/hooks/featherpanel',
+    url: 'https://billing.e2e.invalid/hooks/aegisone',
     description: 'Billing sync',
     events: ['*'],
     format: 'json',

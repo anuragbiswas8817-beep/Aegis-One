@@ -1,9 +1,9 @@
 using System.Text.Json;
 using System.IO;
-using FeatherCli.Commands.Migrate.Models;
+using AegisOneCli.Commands.Migrate.Models;
 using Microsoft.Extensions.Logging;
 
-namespace FeatherCli.Commands.Migrate.Services;
+namespace AegisOneCli.Commands.Migrate.Services;
 
 public class MigrationProgressService
 {

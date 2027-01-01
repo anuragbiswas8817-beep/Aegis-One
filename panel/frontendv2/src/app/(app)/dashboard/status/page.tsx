@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -35,22 +35,22 @@ import { toast } from 'sonner';
 
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
-import { PoweredByFeatherPanel } from '@/components/branding/PoweredByFeatherPanel';
+import { PoweredByAegisOne } from '@/components/branding/PoweredByAegisOne';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorCode, getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import { formatMemory, formatDisk } from '@/lib/server-utils';
 import { cn } from '@/lib/utils';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
-import { Input } from '@/components/featherui/Input';
+import { Input } from '@/components/aegisoneui/Input';
 import { NodeServersList, type NodeStatusServer } from '@/components/admin/NodeServersList';
 import { NodesMapDynamic, type NodesMapNode } from '@/components/admin/nodes-map/NodesMapDynamic';
 import { Sensitive } from '@/components/common/Sensitive';
-import { StatBand, type StatBandItem } from '@/components/featherui/StatBand';
-import { StatusDot } from '@/components/featherui/DataTable';
+import { StatBand, type StatBandItem } from '@/components/aegisoneui/StatBand';
+import { StatusDot } from '@/components/aegisoneui/DataTable';
 
 interface NodeEntry {
     id: number;
@@ -154,7 +154,7 @@ function InfraNodesSection({
                 </p>
             </div>
             {list.length > 0 ? (
-                <div className='fp-surface divide-border/40 divide-y overflow-hidden rounded-lg border'>
+                <div className='aegisone-surface divide-border/40 divide-y overflow-hidden rounded-lg border'>
                     {list.map((node) => (
                         <div key={node.id} className='flex items-center justify-between gap-3 p-4'>
                             <div className='min-w-0'>
@@ -182,7 +182,7 @@ function InfraNodesSection({
                     ))}
                 </div>
             ) : (
-                <div className='fp-surface text-muted-foreground rounded-lg border p-6 text-sm'>
+                <div className='aegisone-surface text-muted-foreground rounded-lg border p-6 text-sm'>
                     {t('dashboard.status.noInfraNodes')}
                 </div>
             )}
@@ -499,7 +499,7 @@ export default function StatusPage() {
             <div
                 className={cn(
                     'flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between',
-                    isPublicStatusPage && 'fp-surface rounded-lg border p-5 md:p-6',
+                    isPublicStatusPage && 'aegisone-surface rounded-lg border p-5 md:p-6',
                 )}
             >
                 <div>
@@ -529,7 +529,7 @@ export default function StatusPage() {
             {statusData && totalAll > 0 && (
                 <section
                     className={cn(
-                        'fp-surface flex items-center gap-3 rounded-lg border px-4 py-3.5 sm:px-5',
+                        'aegisone-surface flex items-center gap-3 rounded-lg border px-4 py-3.5 sm:px-5',
                         overall === 'down' && 'border-red-500/30',
                         overall === 'degraded' && 'border-amber-500/30',
                     )}
@@ -584,7 +584,7 @@ export default function StatusPage() {
                     <h2 className='text-lg font-semibold tracking-tight md:text-xl'>
                         {t('dashboard.status.incidents')}
                     </h2>
-                    <div className='fp-surface divide-border/40 divide-y overflow-hidden rounded-lg border'>
+                    <div className='aegisone-surface divide-border/40 divide-y overflow-hidden rounded-lg border'>
                         {statusData?.data?.incidents?.map((incident) => (
                             <div
                                 key={incident.id}
@@ -672,7 +672,7 @@ export default function StatusPage() {
                     <WidgetRenderer widgets={getWidgets('dashboard-status', 'before-node-list')} />
 
                     {/* Node list */}
-                    <div className='fp-surface overflow-hidden rounded-lg border'>
+                    <div className='aegisone-surface overflow-hidden rounded-lg border'>
                         {filteredNodes.length > 0 ? (
                             <div className='divide-border/40 divide-y'>
                                 {filteredNodes.map((node) => {
@@ -705,7 +705,7 @@ export default function StatusPage() {
                                                 <div className='flex flex-col gap-3 p-4 md:flex-row md:items-center md:gap-4 md:p-5'>
                                                     {/* Left: icon + name */}
                                                     <div className='flex min-w-0 flex-1 items-center gap-3'>
-                                                        <div className='fp-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border'>
+                                                        <div className='aegisone-icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border'>
                                                             <ServerIcon className='h-5 w-5' />
                                                         </div>
                                                         <div className='min-w-0 flex-1'>
@@ -865,7 +865,7 @@ export default function StatusPage() {
             <WidgetRenderer widgets={getWidgets('dashboard-status', 'bottom-of-page')} />
 
             <div className='flex justify-center pt-2'>
-                <PoweredByFeatherPanel variant={isPublicStatusPage ? 'footer' : 'inline'} />
+                <PoweredByAegisOne variant={isPublicStatusPage ? 'footer' : 'inline'} />
             </div>
         </div>
     );

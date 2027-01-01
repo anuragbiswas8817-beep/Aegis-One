@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -14,11 +14,11 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Label } from '@/components/ui/label';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Database, Search, MapPin } from 'lucide-react';
 import { Select } from '@/components/ui/select-native';
 import { useMemo } from 'react';
@@ -100,7 +100,7 @@ export function DetailsTab({
                             <div
                                 role='button'
                                 tabIndex={0}
-                                className='fp-surface-inset focus-visible:ring-ring flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+                                className='aegisone-surface-inset focus-visible:ring-ring flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
                                 onClick={openLocationModal}
                                 onKeyDown={(e) => {
                                     if (e.key === 'Enter' || e.key === ' ') {

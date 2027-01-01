@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -50,7 +50,7 @@ final class StalledBackupRecovery
         $now = ($now ?? new \DateTimeImmutable('now'))->setTimezone(new \DateTimeZone('UTC'));
         $cutoff = $now->modify('-' . self::STALE_AFTER_SECONDS . ' seconds')->format('Y-m-d H:i:s');
         $statement = $this->db->prepare(
-            'UPDATE featherpanel_server_backups SET is_successful = 0, is_locked = 0, completed_at = :completed_at, updated_at = :updated_at '
+            'UPDATE aegisone_server_backups SET is_successful = 0, is_locked = 0, completed_at = :completed_at, updated_at = :updated_at '
             . 'WHERE id = :id AND server_id = :server_id AND deleted_at IS NULL AND completed_at IS NULL AND is_successful = 0 AND created_at <= :cutoff'
         );
         $statement->execute([

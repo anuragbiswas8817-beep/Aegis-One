@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,14 +23,14 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
 import { formatRelativeTime } from '@/lib/dateUtils';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { DataTable } from '@/components/featherui/DataTable';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ListPagination } from '@/components/featherui/ListPagination';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { DataTable } from '@/components/aegisoneui/DataTable';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { StatusBadge } from '@/components/servers/StatusBadge';
 
 const STATES = ['down', 'up', 'paused', 'unknown'] as const;

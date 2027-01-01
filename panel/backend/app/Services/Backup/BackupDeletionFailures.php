@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -48,7 +48,7 @@ class BackupDeletionFailures
         $error = trim($error) === '' ? 'Unknown error' : trim($error);
         try {
             $stmt = Database::getPdoConnection()->prepare(
-                'UPDATE featherpanel_server_backups
+                'UPDATE aegisone_server_backups
                  SET delete_failed_at = NOW(), delete_error = :error, delete_attempts = delete_attempts + 1
                  WHERE id = :id AND deleted_at IS NULL'
             );
@@ -64,7 +64,7 @@ class BackupDeletionFailures
     public static function clear(int $backupId): bool
     {
         $stmt = Database::getPdoConnection()->prepare(
-            'UPDATE featherpanel_server_backups SET delete_failed_at = NULL, delete_error = NULL, delete_attempts = 0 WHERE id = :id'
+            'UPDATE aegisone_server_backups SET delete_failed_at = NULL, delete_error = NULL, delete_attempts = 0 WHERE id = :id'
         );
         $stmt->execute(['id' => $backupId]);
 
@@ -79,7 +79,7 @@ class BackupDeletionFailures
     public static function findByUuid(string $uuid): ?array
     {
         $stmt = Database::getPdoConnection()->prepare(
-            'SELECT * FROM featherpanel_server_backups WHERE uuid = :uuid AND deleted_at IS NULL AND delete_failed_at IS NOT NULL LIMIT 1'
+            'SELECT * FROM aegisone_server_backups WHERE uuid = :uuid AND deleted_at IS NULL AND delete_failed_at IS NOT NULL LIMIT 1'
         );
         $stmt->execute(['uuid' => strtolower($uuid)]);
         $row = $stmt->fetch(\PDO::FETCH_ASSOC);
@@ -104,7 +104,7 @@ class BackupDeletionFailures
         [$where, $params] = self::whereClause($allowedNodeIds, $search);
 
         $pdo = Database::getPdoConnection();
-        $count = $pdo->prepare('SELECT COUNT(*) FROM featherpanel_server_backups b LEFT JOIN featherpanel_servers s ON s.id = b.server_id ' . $where);
+        $count = $pdo->prepare('SELECT COUNT(*) FROM aegisone_server_backups b LEFT JOIN aegisone_servers s ON s.id = b.server_id ' . $where);
         $count->execute($params);
         $total = (int) $count->fetchColumn();
 
@@ -112,9 +112,9 @@ class BackupDeletionFailures
                        b.created_at, b.delete_failed_at, b.delete_error, b.delete_attempts,
                        s.name AS server_name, s.uuidShort AS server_uuid_short,
                        n.id AS node_id, n.name AS node_name
-                FROM featherpanel_server_backups b
-                LEFT JOIN featherpanel_servers s ON s.id = b.server_id
-                LEFT JOIN featherpanel_nodes n ON n.id = COALESCE(s.node_id, b.node_id)
+                FROM aegisone_server_backups b
+                LEFT JOIN aegisone_servers s ON s.id = b.server_id
+                LEFT JOIN aegisone_nodes n ON n.id = COALESCE(s.node_id, b.node_id)
                 ' . $where . '
                 ORDER BY b.delete_failed_at DESC, b.id DESC
                 LIMIT ' . $limit . ' OFFSET ' . (($page - 1) * $limit);
@@ -181,7 +181,7 @@ class BackupDeletionFailures
         [$where, $params] = self::whereClause($allowedNodeIds, '');
         $limit = max(1, min(self::MAX_BATCH, $limit));
         $stmt = Database::getPdoConnection()->prepare(
-            'SELECT b.* FROM featherpanel_server_backups b LEFT JOIN featherpanel_servers s ON s.id = b.server_id '
+            'SELECT b.* FROM aegisone_server_backups b LEFT JOIN aegisone_servers s ON s.id = b.server_id '
             . $where . ' ORDER BY b.id ASC LIMIT ' . $limit
         );
         $stmt->execute($params);

@@ -31,7 +31,7 @@ pub async fn process_vm_task(pool: &MySqlPool, task_id: &str, encryption_key: &s
     let _permit = VM_TASK_SLOTS.acquire().await?;
     // The connection owns this lock across awaits and across runner processes.
     let mut connection = sqlx::MySqlConnection::connect_with(pool.connect_options().as_ref()).await?;
-    let lock_name = format!("fp-vm-{}", task_id);
+    let lock_name = format!("aegisone-vm-{}", task_id);
     let acquired: Option<i32> = sqlx::query_scalar("SELECT GET_LOCK(?, 0)")
         .bind(&lock_name).fetch_one(&mut connection).await?;
     if acquired != Some(1) { return Ok(()); }
@@ -47,7 +47,7 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
     // Main processing loop - keep checking until task is completed or failed
     loop {
         // Fetch the task
-        let task_row = sqlx::query("SELECT * FROM featherpanel_vm_tasks WHERE task_id = ?")
+        let task_row = sqlx::query("SELECT * FROM aegisone_vm_tasks WHERE task_id = ?")
             .bind(task_id)
             .fetch_optional(pool)
             .await?;
@@ -75,7 +75,7 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
 
         // Set status to running if it's pending
         if status == "pending" {
-            sqlx::query("UPDATE featherpanel_vm_tasks SET status = 'running' WHERE task_id = ? AND status = 'pending'")
+            sqlx::query("UPDATE aegisone_vm_tasks SET status = 'running' WHERE task_id = ? AND status = 'pending'")
                 .bind(task_id)
                 .execute(pool)
                 .await?;
@@ -84,7 +84,7 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
 
         if task_type == "backup" && !upid.is_empty() {
             let mut transaction = pool.begin().await?;
-            let current = sqlx::query("SELECT data, status FROM featherpanel_vm_tasks WHERE task_id = ? FOR UPDATE")
+            let current = sqlx::query("SELECT data, status FROM aegisone_vm_tasks WHERE task_id = ? FOR UPDATE")
                 .bind(task_id).fetch_one(&mut *transaction).await?;
             let state: String = current.try_get("status")?;
             if state == "completed" || state == "failed" { return Ok(()); }
@@ -93,15 +93,15 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
             if current_meta["backup_id"].as_i64().is_none() {
                 let instance_id: i32 = task.try_get("instance_id")?;
                 let vmid: i32 = task.try_get("vmid")?;
-                let insert = sqlx::query("INSERT INTO featherpanel_vm_instance_backups (vm_instance_id, vmid, storage, volid, size_bytes, ctime, format, status) VALUES (?, ?, 'pending', 'pending', 0, UNIX_TIMESTAMP(), NULL, 'pending')")
+                let insert = sqlx::query("INSERT INTO aegisone_vm_instance_backups (vm_instance_id, vmid, storage, volid, size_bytes, ctime, format, status) VALUES (?, ?, 'pending', 'pending', 0, UNIX_TIMESTAMP(), NULL, 'pending')")
                     .bind(instance_id).bind(vmid).execute(&mut *transaction).await?;
                 current_meta["backup_id"] = json!(insert.last_insert_id());
-                sqlx::query("UPDATE featherpanel_vm_tasks SET data = ? WHERE task_id = ?")
+                sqlx::query("UPDATE aegisone_vm_tasks SET data = ? WHERE task_id = ?")
                     .bind(serde_json::to_string(&current_meta)?).bind(task_id).execute(&mut *transaction).await?;
             }
             transaction.commit().await?;
         }
-        let current_data: String = sqlx::query_scalar("SELECT data FROM featherpanel_vm_tasks WHERE task_id = ?")
+        let current_data: String = sqlx::query_scalar("SELECT data FROM aegisone_vm_tasks WHERE task_id = ?")
             .bind(task_id).fetch_one(pool).await?;
         let meta: Value = serde_json::from_str(&current_data).unwrap_or(json!({}));
 
@@ -110,7 +110,7 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
             let target_node: String = task.try_get("target_node").unwrap_or_default();
             
             // Load node credentials to check task status
-            let node_row = sqlx::query("SELECT * FROM featherpanel_vm_nodes WHERE id = ?")
+            let node_row = sqlx::query("SELECT * FROM aegisone_vm_nodes WHERE id = ?")
                 .bind(vm_node_id)
                 .fetch_optional(pool)
                 .await?;
@@ -168,7 +168,7 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
                                     meta_mut["current_step"] = json!("initial");
                                     meta_mut["awaiting_resize"] = json!(false);
 
-                                    sqlx::query("UPDATE featherpanel_vm_tasks SET status = 'pending', upid = '', vmid = ?, data = ? WHERE task_id = ?")
+                                    sqlx::query("UPDATE aegisone_vm_tasks SET status = 'pending', upid = '', vmid = ?, data = ? WHERE task_id = ?")
                                         .bind(new_vmid)
                                         .bind(serde_json::to_string(&meta_mut)?)
                                         .bind(task_id)
@@ -209,7 +209,7 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
                                     meta_mut["current_step"] = json!("resize");
 
                                     sqlx::query(
-                                        "UPDATE featherpanel_vm_tasks SET status = 'pending', upid = '', data = ? WHERE task_id = ?",
+                                        "UPDATE aegisone_vm_tasks SET status = 'pending', upid = '', data = ? WHERE task_id = ?",
                                     )
                                     .bind(serde_json::to_string(&meta_mut)?)
                                     .bind(task_id)
@@ -228,7 +228,7 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
 
                                 if task_type == "create" {
                                     if let Some(instance_id) = meta["instance_id"].as_i64() {
-                                        let _ = sqlx::query("UPDATE featherpanel_vm_instances SET status = 'provisioning_failed' WHERE id = ?")
+                                        let _ = sqlx::query("UPDATE aegisone_vm_instances SET status = 'provisioning_failed' WHERE id = ?")
                                             .bind(instance_id)
                                             .execute(pool)
                                             .await;
@@ -243,7 +243,7 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
                             // For create tasks, mark VM instance as damaged if it exists
                             if task_type == "create" {
                                 if let Some(instance_id) = meta["instance_id"].as_i64() {
-                                    let _ = sqlx::query("UPDATE featherpanel_vm_instances SET status = 'provisioning_failed' WHERE id = ?")
+                                    let _ = sqlx::query("UPDATE aegisone_vm_instances SET status = 'provisioning_failed' WHERE id = ?")
                                         .bind(instance_id)
                                         .execute(pool)
                                         .await;
@@ -263,7 +263,7 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
                             tokio::time::sleep(tokio::time::Duration::from_secs(1)).await;
                             
                             // Build client for backup handler
-                            let node_row = sqlx::query("SELECT * FROM featherpanel_vm_nodes WHERE id = ?")
+                            let node_row = sqlx::query("SELECT * FROM aegisone_vm_nodes WHERE id = ?")
                                 .bind(vm_node_id)
                                 .fetch_optional(pool)
                                 .await?;
@@ -283,7 +283,7 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
                         }
                         
                         // Clear UPID and continue to next step
-                        sqlx::query("UPDATE featherpanel_vm_tasks SET upid = '' WHERE task_id = ?")
+                        sqlx::query("UPDATE aegisone_vm_tasks SET upid = '' WHERE task_id = ?")
                             .bind(task_id)
                             .execute(pool)
                             .await?;
@@ -306,7 +306,7 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
         }
 
         // Load node credentials
-        let node_row = sqlx::query("SELECT * FROM featherpanel_vm_nodes WHERE id = ?")
+        let node_row = sqlx::query("SELECT * FROM aegisone_vm_nodes WHERE id = ?")
             .bind(vm_node_id)
             .fetch_optional(pool)
             .await?;
@@ -341,7 +341,7 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
                     Err(e) => {
                         // Mark VM instance as damaged if it exists
                         if let Some(instance_id) = meta["instance_id"].as_i64() {
-                            let _ = sqlx::query("UPDATE featherpanel_vm_instances SET status = 'provisioning_failed' WHERE id = ?")
+                            let _ = sqlx::query("UPDATE aegisone_vm_instances SET status = 'provisioning_failed' WHERE id = ?")
                                 .bind(instance_id)
                                 .execute(pool)
                                 .await;
@@ -370,14 +370,14 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
                                 // If we failed before cleanup, the old VM is still there
                                 if current_step == "initial" || current_step == "resize" || current_step == "config" {
                                     warn!("⚠️ Reinstall failed early - old VM {} is still intact", old_vmid);
-                                    let _ = sqlx::query("UPDATE featherpanel_vm_instances SET status = 'stopped' WHERE id = ?")
+                                    let _ = sqlx::query("UPDATE aegisone_vm_instances SET status = 'stopped' WHERE id = ?")
                                         .bind(instance_id)
                                         .execute(pool)
                                         .await;
                                 } else {
                                     // Failed after cleanup - mark as damaged
                                     warn!("⚠️ Reinstall failed after cleanup - VM may be in inconsistent state");
-                                    let _ = sqlx::query("UPDATE featherpanel_vm_instances SET status = 'provisioning_failed' WHERE id = ?")
+                                    let _ = sqlx::query("UPDATE aegisone_vm_instances SET status = 'provisioning_failed' WHERE id = ?")
                                         .bind(instance_id)
                                         .execute(pool)
                                         .await;
@@ -401,7 +401,7 @@ async fn process_vm_task_inner(pool: &MySqlPool, task_id: &str, encryption_key: 
                 
                 // Update VM instance status if available
                 if let Some(instance_id) = meta["instance_id"].as_i64() {
-                    let _ = sqlx::query("UPDATE featherpanel_vm_instances SET status = 'stopped' WHERE id = ?")
+                    let _ = sqlx::query("UPDATE aegisone_vm_instances SET status = 'stopped' WHERE id = ?")
                         .bind(instance_id)
                         .execute(pool)
                         .await;
@@ -501,7 +501,7 @@ async fn handle_power_task(
                     PowerAction::Start => "running",
                     _ => "running",
                 };
-                let _ = sqlx::query("UPDATE featherpanel_vm_instances SET status = ? WHERE id = ?")
+                let _ = sqlx::query("UPDATE aegisone_vm_instances SET status = ? WHERE id = ?")
                     .bind(status_str)
                     .bind(instance_id)
                     .execute(pool)
@@ -541,27 +541,27 @@ async fn handle_delete_task(
     let vm_type = VmType::from_str(vm_type_str);
     let instance_id = meta["instance_id"].as_i64().unwrap_or(0);
 
-    // Drop FeatherTail DHCP lease before destroying the guest (MAC still present).
-    let should_drop_lease = crate::feathertail::meta_uses_dhcp(meta)
-        || crate::feathertail::instance_uses_dhcp_ip(pool, instance_id)
+    // Drop AegisOneTail DHCP lease before destroying the guest (MAC still present).
+    let should_drop_lease = crate::aegisonetail::meta_uses_dhcp(meta)
+        || crate::aegisonetail::instance_uses_dhcp_ip(pool, instance_id)
             .await
             .unwrap_or(false);
     if should_drop_lease && vmid > 0 {
-        match crate::feathertail::load_creds_from_node(node, encryption_key) {
+        match crate::aegisonetail::load_creds_from_node(node, encryption_key) {
             Ok(Some(creds)) => {
-                if let Err(e) = crate::feathertail::delete_lease(&creds, vmid as u32).await {
-                    crate::feathertail::warn_lease_err("delete lease on VM delete", e);
+                if let Err(e) = crate::aegisonetail::delete_lease(&creds, vmid as u32).await {
+                    crate::aegisonetail::warn_lease_err("delete lease on VM delete", e);
                 }
             }
             Ok(None) => {}
-            Err(e) => crate::feathertail::warn_lease_err("load creds on VM delete", e),
+            Err(e) => crate::aegisonetail::warn_lease_err("load creds on VM delete", e),
         }
     }
 
     // Delete all backups for this VM
     if instance_id > 0 {
         info!("🗑️ Checking for backups to delete...");
-        let backups = sqlx::query("SELECT id, volid FROM featherpanel_vm_instance_backups WHERE vm_instance_id = ?")
+        let backups = sqlx::query("SELECT id, volid FROM aegisone_vm_instance_backups WHERE vm_instance_id = ?")
             .bind(instance_id)
             .fetch_all(pool)
             .await?;
@@ -578,7 +578,7 @@ async fn handle_delete_task(
                 }
                 
                 // Delete from database
-                let _ = sqlx::query("DELETE FROM featherpanel_vm_instance_backups WHERE id = ?")
+                let _ = sqlx::query("DELETE FROM aegisone_vm_instance_backups WHERE id = ?")
                     .bind(backup_id)
                     .execute(pool)
                     .await;
@@ -646,7 +646,7 @@ async fn handle_delete_task(
     // Delete from database
     if instance_id > 0 {
         info!("🗑️ Removing VM instance {} from database...", instance_id);
-        sqlx::query("DELETE FROM featherpanel_vm_instances WHERE id = ?")
+        sqlx::query("DELETE FROM aegisone_vm_instances WHERE id = ?")
             .bind(instance_id)
             .execute(pool)
             .await?;
@@ -782,10 +782,10 @@ async fn update_backup_record_completed(
     let format = backup_info["format"].as_str();
     
     let mut transaction = pool.begin().await?;
-    let claim = sqlx::query("UPDATE featherpanel_vm_tasks SET status = 'completed' WHERE task_id = ? AND instance_id = ? AND status IN ('pending', 'running')")
+    let claim = sqlx::query("UPDATE aegisone_vm_tasks SET status = 'completed' WHERE task_id = ? AND instance_id = ? AND status IN ('pending', 'running')")
         .bind(task_id).bind(instance_id).execute(&mut *transaction).await?;
     if claim.rows_affected() == 0 { return Ok(()); }
-    let updated = sqlx::query("UPDATE featherpanel_vm_instance_backups SET status = 'completed', storage = ?, volid = ?, size_bytes = ?, ctime = ?, format = ? WHERE id = ? AND vm_instance_id = ?")
+    let updated = sqlx::query("UPDATE aegisone_vm_instance_backups SET status = 'completed', storage = ?, volid = ?, size_bytes = ?, ctime = ?, format = ? WHERE id = ? AND vm_instance_id = ?")
         .bind(storage).bind(volid).bind(size_bytes).bind(ctime as i32).bind(format).bind(backup_id).bind(instance_id)
         .execute(&mut *transaction).await?;
     if updated.rows_affected() == 0 { anyhow::bail!("Owned backup record missing"); }
@@ -795,7 +795,7 @@ async fn update_backup_record_completed(
 
 async fn mark_failed(pool: &MySqlPool, task_id: &str, error: &str) -> Result<()> {
     let mut transaction = pool.begin().await?;
-    let task = sqlx::query("SELECT data, task_type, instance_id, status FROM featherpanel_vm_tasks WHERE task_id = ? FOR UPDATE")
+    let task = sqlx::query("SELECT data, task_type, instance_id, status FROM aegisone_vm_tasks WHERE task_id = ? FOR UPDATE")
         .bind(task_id).fetch_optional(&mut *transaction).await?;
     if let Some(task) = task {
         let status: String = task.try_get("status")?;
@@ -805,12 +805,12 @@ async fn mark_failed(pool: &MySqlPool, task_id: &str, error: &str) -> Result<()>
         if task.try_get::<String, _>("task_type")? == "backup" {
             if let Some(backup_id) = meta["backup_id"].as_i64() {
                 let instance_id: i32 = task.try_get("instance_id")?;
-                sqlx::query("UPDATE featherpanel_vm_instance_backups SET status = 'failed' WHERE id = ? AND vm_instance_id = ? AND status IN ('pending', 'running')")
+                sqlx::query("UPDATE aegisone_vm_instance_backups SET status = 'failed' WHERE id = ? AND vm_instance_id = ? AND status IN ('pending', 'running')")
                     .bind(backup_id).bind(instance_id).execute(&mut *transaction).await?;
             }
         }
         if let Some(step) = meta["current_step"].as_str() { meta["failed_at_step"] = json!(step); }
-        sqlx::query("UPDATE featherpanel_vm_tasks SET status = 'failed', error = ?, data = ? WHERE task_id = ?")
+        sqlx::query("UPDATE aegisone_vm_tasks SET status = 'failed', error = ?, data = ? WHERE task_id = ?")
             .bind(error).bind(serde_json::to_string(&meta)?).bind(task_id).execute(&mut *transaction).await?;
     }
     transaction.commit().await?;
@@ -819,7 +819,7 @@ async fn mark_failed(pool: &MySqlPool, task_id: &str, error: &str) -> Result<()>
 
 async fn mark_completed(pool: &MySqlPool, task_id: &str) -> Result<()> {
     info!("✅ Task {} completed", task_id);
-    sqlx::query("UPDATE featherpanel_vm_tasks SET status = 'completed' WHERE task_id = ? AND status IN ('pending', 'running')")
+    sqlx::query("UPDATE aegisone_vm_tasks SET status = 'completed' WHERE task_id = ? AND status IN ('pending', 'running')")
         .bind(task_id)
         .execute(pool)
         .await?;

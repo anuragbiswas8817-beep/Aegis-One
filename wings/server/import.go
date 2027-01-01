@@ -13,9 +13,9 @@ import (
 
 	"emperror.dev/errors"
 	"github.com/apex/log"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/remote"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 	"github.com/pkg/sftp"
 	"github.com/secsy/goftp"
 	"golang.org/x/crypto/ssh"

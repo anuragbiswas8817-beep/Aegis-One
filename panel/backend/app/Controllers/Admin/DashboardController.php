@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -38,7 +38,7 @@ use Symfony\Component\HttpFoundation\Response;
 class DashboardController
 {
     private const UPDATE_SERVER_BASE = 'https://update.mythicalsystems.org';
-    private const UPDATE_PROJECT_SLUG = 'featherpanel';
+    private const UPDATE_PROJECT_SLUG = 'aegisone';
 
     #[OA\Get(
         path: '/api/admin/dashboard',
@@ -333,7 +333,7 @@ class DashboardController
                                             property: 'nightly',
                                             type: 'object',
                                             nullable: true,
-                                            description: 'Comparison with the featherpanel-nightly tag; development builds only',
+                                            description: 'Comparison with the aegisone-nightly tag; development builds only',
                                             properties: [
                                                 new OA\Property(property: 'status', type: 'string', enum: ['latest', 'behind', 'ahead', 'diverged', 'unknown']),
                                                 new OA\Property(property: 'commit', type: 'string'),
@@ -517,7 +517,7 @@ class DashboardController
             RouteCache::default()->clear();
 
             // Clear timed tasks because they are not cleared by the cache clear
-            Database::runSQL('TRUNCATE TABLE `featherpanel_timed_tasks`');
+            Database::runSQL('TRUNCATE TABLE `aegisone_timed_tasks`');
 
             return ApiResponse::success(
                 [],
@@ -565,7 +565,7 @@ class DashboardController
             $projectMeta = $this->fetchUpdateServerJson('/' . self::UPDATE_PROJECT_SLUG);
             if (is_array($projectMeta) && !isset($projectMeta['error'])) {
                 $versionInfo['project'] = [
-                    'name' => $projectMeta['name'] ?? 'FeatherPanel',
+                    'name' => $projectMeta['name'] ?? 'AegisOne',
                     'slug' => $projectMeta['slug'] ?? self::UPDATE_PROJECT_SLUG,
                     'description' => $projectMeta['description'] ?? '',
                     'github_url' => $projectMeta['github_url'] ?? null,
@@ -639,7 +639,7 @@ class DashboardController
                 'type' => $type,
                 'release_name' => $type === 'Development'
                     ? 'Development build'
-                    : 'FeatherPanel',
+                    : 'AegisOne',
                 'release_description' => '',
                 'description' => '',
                 'php_version' => $this->formatPhpVersionRange($minPhp, $maxPhp) ?? PHP_VERSION,
@@ -776,7 +776,7 @@ class DashboardController
     {
         $logger = App::getInstance(true)->getLogger();
         $url = self::UPDATE_SERVER_BASE . $path;
-        $userAgent = 'FeatherPanel/' . (defined('APP_VERSION') ? APP_VERSION : 'unknown');
+        $userAgent = 'AegisOne/' . (defined('APP_VERSION') ? APP_VERSION : 'unknown');
 
         $context = stream_context_create([
             'http' => [

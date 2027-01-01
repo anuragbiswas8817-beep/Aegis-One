@@ -12,7 +12,7 @@ import (
 	"emperror.dev/errors"
 	"github.com/apex/log"
 
-	"github.com/mythicalltd/featherwings/internal/ufs"
+	"github.com/mythicalltd/aegisonewings/internal/ufs"
 )
 
 // Checks if the given file or path is in the server's file denylist. If so, an Error

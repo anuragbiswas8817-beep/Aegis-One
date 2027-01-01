@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,14 +20,14 @@ import axios from 'axios';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { Crown, Globe, Loader2, MonitorCog, Plus, RefreshCw, Server, Users } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
-import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/featherui/ResourceCard';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
+import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/aegisoneui/ResourceCard';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import {
     Dialog,
     DialogContent,

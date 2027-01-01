@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class ServerTaskEvent implements PluginEvent
      */
     public static function onServerTaskCreated(): string
     {
-        return 'featherpanel:user:server:task:created';
+        return 'aegisone:user:server:task:created';
     }
 
     /**
@@ -35,7 +35,7 @@ class ServerTaskEvent implements PluginEvent
      */
     public static function onServerTaskUpdated(): string
     {
-        return 'featherpanel:user:server:task:updated';
+        return 'aegisone:user:server:task:updated';
     }
 
     /**
@@ -43,7 +43,7 @@ class ServerTaskEvent implements PluginEvent
      */
     public static function onServerTaskDeleted(): string
     {
-        return 'featherpanel:user:server:task:deleted';
+        return 'aegisone:user:server:task:deleted';
     }
 
     /**
@@ -51,7 +51,7 @@ class ServerTaskEvent implements PluginEvent
      */
     public static function onServerTaskSequenceUpdated(): string
     {
-        return 'featherpanel:user:server:task:sequence:updated';
+        return 'aegisone:user:server:task:sequence:updated';
     }
 
     // Error Events
@@ -60,6 +60,6 @@ class ServerTaskEvent implements PluginEvent
      */
     public static function onServerTaskError(): string
     {
-        return 'featherpanel:user:server:task:error';
+        return 'aegisone:user:server:task:error';
     }
 }

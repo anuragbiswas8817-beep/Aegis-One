@@ -16,9 +16,9 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/server"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/remote"
+	"github.com/mythicalltd/aegisonewings/server"
 )
 
 const pullTestServerUuid = "ffffffff-ffff-4fff-8fff-ffffffffffff"

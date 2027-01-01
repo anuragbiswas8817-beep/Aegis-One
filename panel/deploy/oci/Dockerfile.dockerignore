@@ -1,6 +1,6 @@
 # Docker ignore for OCI build
 # Usage (from repo root):
-#   docker build -f deploy/oci/Dockerfile -t featherpanel-oci .
+#   docker build -f deploy/oci/Dockerfile -t aegisone-oci .
 
 # Git
 .git

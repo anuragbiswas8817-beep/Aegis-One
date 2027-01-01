@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -29,10 +29,10 @@ import {
     rememberPterodactylImporterRequirements,
     type PterodactylImporterVisibility,
 } from '@/hooks/usePterodactylImporterVisibility';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select-native';
 import {
@@ -316,7 +316,7 @@ export default function PterodactylImporterPage() {
             />
 
             {visibility === 'hidden' ? (
-                <div className='fp-surface flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between'>
+                <div className='aegisone-surface flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between'>
                     <div className='flex items-start gap-3'>
                         <Info className='text-primary mt-0.5 h-5 w-5 shrink-0' />
                         <div className='space-y-0.5'>
@@ -340,7 +340,7 @@ export default function PterodactylImporterPage() {
                     </Button>
                 </div>
             ) : visibility === 'auto' && prerequisites && !prerequisites.panel_clean ? (
-                <div className='fp-surface flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between'>
+                <div className='aegisone-surface flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between'>
                     <div className='flex items-start gap-3'>
                         <Info className='text-primary mt-0.5 h-5 w-5 shrink-0' />
                         <div className='space-y-0.5'>
@@ -483,7 +483,7 @@ export default function PterodactylImporterPage() {
                                     ].map((item) => (
                                         <div
                                             key={item.key}
-                                            className='fp-surface-inset hover:bg-card/80 flex items-center justify-between rounded-lg border border-[var(--fp-surface-border)] box-decoration-clone p-3 transition-all'
+                                            className='aegisone-surface-inset hover:bg-card/80 flex items-center justify-between rounded-lg border border-[var(--aegisone-surface-border)] box-decoration-clone p-3 transition-all'
                                         >
                                             <span className='text-sm font-medium'>
                                                 {t(`admin.pterodactyl_importer.prerequisites.items.${item.key}`)}
@@ -501,7 +501,7 @@ export default function PterodactylImporterPage() {
                                         </div>
                                     ))}
 
-                                    <div className='fp-surface-inset hover:bg-card/80 flex items-center justify-between rounded-lg border border-[var(--fp-surface-border)] box-decoration-clone p-3 transition-all sm:col-span-2'>
+                                    <div className='aegisone-surface-inset hover:bg-card/80 flex items-center justify-between rounded-lg border border-[var(--aegisone-surface-border)] box-decoration-clone p-3 transition-all sm:col-span-2'>
                                         <span className='text-sm font-medium'>
                                             {t('admin.pterodactyl_importer.prerequisites.items.panel_status')}
                                         </span>
@@ -544,7 +544,7 @@ export default function PterodactylImporterPage() {
                             >
                                 <div className='border-primary/20 bg-primary/5 rounded-lg border p-4'>
                                     <code className='text-primary-foreground block font-mono text-sm whitespace-pre-wrap'>
-                                        curl -sSL https://get.featherpanel.com/stable.sh | bash
+                                        curl -sSL https://get.aegisone.com/stable.sh | bash
                                     </code>
                                 </div>
                             </PageCard>
@@ -599,20 +599,20 @@ export default function PterodactylImporterPage() {
                                         className='border-primary/20'
                                     >
                                         <div className='space-y-6'>
-                                            <div className='fp-surface-inset rounded-lg border p-4'>
+                                            <div className='aegisone-surface-inset rounded-lg border p-4'>
                                                 <code className='font-mono text-sm text-emerald-400'>
-                                                    feathercli config setup
+                                                    aegisonecli config setup
                                                 </code>
                                             </div>
 
                                             <div className='grid gap-4 sm:grid-cols-2'>
-                                                <div className='fp-surface-inset space-y-1 rounded-lg border p-3'>
+                                                <div className='aegisone-surface-inset space-y-1 rounded-lg border p-3'>
                                                     <span className='text-muted-foreground text-xs font-medium'>
                                                         {t('admin.pterodactyl_importer.cli.step2.panel_url')}
                                                     </span>
                                                     <div className='font-mono text-sm break-all'>{panelUrl}</div>
                                                 </div>
-                                                <div className='fp-surface-inset space-y-1 rounded-lg border p-3'>
+                                                <div className='aegisone-surface-inset space-y-1 rounded-lg border p-3'>
                                                     <span className='text-muted-foreground text-xs font-medium'>
                                                         {t('admin.pterodactyl_importer.cli.step2.api_key')}
                                                     </span>
@@ -629,9 +629,9 @@ export default function PterodactylImporterPage() {
                                                 <p className='text-muted-foreground text-sm'>
                                                     {t('admin.pterodactyl_importer.cli.step4.description')}
                                                 </p>
-                                                <div className='fp-surface-inset rounded-lg border p-4'>
+                                                <div className='aegisone-surface-inset rounded-lg border p-4'>
                                                     <code className='font-mono text-sm text-emerald-400'>
-                                                        feathercli migrate
+                                                        aegisonecli migrate
                                                     </code>
                                                 </div>
                                             </div>
@@ -651,10 +651,10 @@ export default function PterodactylImporterPage() {
                     >
                         <div className='space-y-3'>
                             <a
-                                href='https://docs.mythical.systems/docs/featherpanel/migration'
+                                href='https://docs.mythical.systems/docs/aegisone/migration'
                                 target='_blank'
                                 rel='noopener noreferrer'
-                                className='hover:bg-foreground/[0.04] flex items-center gap-3 rounded-lg border border-transparent p-3 transition-colors hover:border-[var(--fp-surface-border)]'
+                                className='hover:bg-foreground/[0.04] flex items-center gap-3 rounded-lg border border-transparent p-3 transition-colors hover:border-[var(--aegisone-surface-border)]'
                             >
                                 <div className='bg-primary/10 text-primary rounded-lg p-2'>
                                     <BookOpen className='h-5 w-5' />
@@ -673,7 +673,7 @@ export default function PterodactylImporterPage() {
                                 href='https://discord.mythical.systems'
                                 target='_blank'
                                 rel='noopener noreferrer'
-                                className='hover:bg-foreground/[0.04] flex items-center gap-3 rounded-lg border border-transparent p-3 transition-colors hover:border-[var(--fp-surface-border)]'
+                                className='hover:bg-foreground/[0.04] flex items-center gap-3 rounded-lg border border-transparent p-3 transition-colors hover:border-[var(--aegisone-surface-border)]'
                             >
                                 <div className='rounded-lg bg-[#5865F2]/10 p-2 text-[#5865F2]'>
                                     <MessageCircle className='h-5 w-5' />
@@ -737,7 +737,7 @@ export default function PterodactylImporterPage() {
                                 {t('admin.pterodactyl_importer.create_key.help_text')}
                             </p>
                         </div>
-                        <div className='fp-surface-inset rounded-lg border p-3'>
+                        <div className='aegisone-surface-inset rounded-lg border p-3'>
                             <div className='flex items-start gap-2'>
                                 <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0 text-amber-500' />
                                 <div className='text-muted-foreground text-xs'>

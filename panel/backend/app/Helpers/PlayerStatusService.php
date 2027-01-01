@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -289,11 +289,11 @@ class PlayerStatusService
                     r.name AS realm_name,
                     n.fqdn AS node_fqdn,
                     n.public_ip_v4 AS node_public_ip
-                FROM featherpanel_servers s
-                INNER JOIN featherpanel_allocations a ON a.id = s.allocation_id
-                INNER JOIN featherpanel_spells sp ON sp.id = s.spell_id
-                INNER JOIN featherpanel_realms r ON r.id = s.realms_id
-                INNER JOIN featherpanel_nodes n ON n.id = s.node_id
+                FROM aegisone_servers s
+                INNER JOIN aegisone_allocations a ON a.id = s.allocation_id
+                INNER JOIN aegisone_spells sp ON sp.id = s.spell_id
+                INNER JOIN aegisone_realms r ON r.id = s.realms_id
+                INNER JOIN aegisone_nodes n ON n.id = s.node_id
                 WHERE s.uuidShort = :uuidShort
                 LIMIT 1',
                 // Without public_ip_v4
@@ -310,11 +310,11 @@ class PlayerStatusService
                     sp.gamedig_type,
                     r.name AS realm_name,
                     n.fqdn AS node_fqdn
-                FROM featherpanel_servers s
-                INNER JOIN featherpanel_allocations a ON a.id = s.allocation_id
-                INNER JOIN featherpanel_spells sp ON sp.id = s.spell_id
-                INNER JOIN featherpanel_realms r ON r.id = s.realms_id
-                INNER JOIN featherpanel_nodes n ON n.id = s.node_id
+                FROM aegisone_servers s
+                INNER JOIN aegisone_allocations a ON a.id = s.allocation_id
+                INNER JOIN aegisone_spells sp ON sp.id = s.spell_id
+                INNER JOIN aegisone_realms r ON r.id = s.realms_id
+                INNER JOIN aegisone_nodes n ON n.id = s.node_id
                 WHERE s.uuidShort = :uuidShort
                 LIMIT 1',
                 // Without gamedig_type and public_ip_v4
@@ -330,11 +330,11 @@ class PlayerStatusService
                     sp.name AS spell_name,
                     r.name AS realm_name,
                     n.fqdn AS node_fqdn
-                FROM featherpanel_servers s
-                INNER JOIN featherpanel_allocations a ON a.id = s.allocation_id
-                INNER JOIN featherpanel_spells sp ON sp.id = s.spell_id
-                INNER JOIN featherpanel_realms r ON r.id = s.realms_id
-                INNER JOIN featherpanel_nodes n ON n.id = s.node_id
+                FROM aegisone_servers s
+                INNER JOIN aegisone_allocations a ON a.id = s.allocation_id
+                INNER JOIN aegisone_spells sp ON sp.id = s.spell_id
+                INNER JOIN aegisone_realms r ON r.id = s.realms_id
+                INNER JOIN aegisone_nodes n ON n.id = s.node_id
                 WHERE s.uuidShort = :uuidShort
                 LIMIT 1',
             ];
@@ -485,8 +485,8 @@ class PlayerStatusService
         $pdo = Database::getPdoConnection();
         $stmt = $pdo->prepare(
             'SELECT spv.env_variable, sv.variable_value
-            FROM featherpanel_server_variables sv
-            INNER JOIN featherpanel_spell_variables spv ON spv.id = sv.variable_id
+            FROM aegisone_server_variables sv
+            INNER JOIN aegisone_spell_variables spv ON spv.id = sv.variable_id
             WHERE sv.server_id = :server_id'
         );
         $stmt->execute(['server_id' => $serverId]);

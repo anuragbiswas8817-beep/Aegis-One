@@ -1,4 +1,4 @@
-namespace FeatherCli.Commands.Migrate.Models;
+namespace AegisOneCli.Commands.Migrate.Models;
 
 /// <summary>
 /// Pterodactyl v2 replaced nests with tags. Eggs are linked via taggables.

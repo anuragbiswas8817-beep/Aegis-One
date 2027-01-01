@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -247,7 +247,7 @@ export function DashboardCustomizeSheet({
                                     }}
                                     onDragEnd={endDrag}
                                     className={cn(
-                                        'fp-surface relative flex items-center gap-2 rounded-lg border py-1.5 pr-1.5 pl-1',
+                                        'aegisone-surface relative flex items-center gap-2 rounded-lg border py-1.5 pr-1.5 pl-1',
                                         dragId === w.id && 'opacity-40',
                                         dropIndex === i &&
                                             'before:bg-primary before:absolute before:inset-x-2 before:-top-1 before:h-0.5 before:rounded-full',

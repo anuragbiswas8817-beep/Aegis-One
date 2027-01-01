@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_oauth2_api_authorizations` (
+CREATE TABLE IF NOT EXISTS `aegisone_oauth2_api_authorizations` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `user_uuid` CHAR(36) NOT NULL,
     `request_token` VARCHAR(128) NOT NULL,
@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS `featherpanel_oauth2_api_authorizations` (
     KEY `oauth2_api_authorizations_user_uuid_index` (`user_uuid`),
     KEY `oauth2_api_authorizations_status_index` (`status`),
     CONSTRAINT `oauth2_api_authorizations_user_uuid_fk`
-        FOREIGN KEY (`user_uuid`) REFERENCES `featherpanel_users` (`uuid`) ON DELETE CASCADE,
+        FOREIGN KEY (`user_uuid`) REFERENCES `aegisone_users` (`uuid`) ON DELETE CASCADE,
     CONSTRAINT `oauth2_api_authorizations_api_client_id_fk`
-        FOREIGN KEY (`api_client_id`) REFERENCES `featherpanel_apikeys_client` (`id`) ON DELETE SET NULL
+        FOREIGN KEY (`api_client_id`) REFERENCES `aegisone_apikeys_client` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

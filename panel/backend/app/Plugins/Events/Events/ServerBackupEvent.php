@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class ServerBackupEvent implements PluginEvent
      */
     public static function onServerBackupCreated(): string
     {
-        return 'featherpanel:user:server:backup:created';
+        return 'aegisone:user:server:backup:created';
     }
 
     /**
@@ -35,7 +35,7 @@ class ServerBackupEvent implements PluginEvent
      */
     public static function onServerBackupDeleted(): string
     {
-        return 'featherpanel:user:server:backup:deleted';
+        return 'aegisone:user:server:backup:deleted';
     }
 
     /**
@@ -43,7 +43,7 @@ class ServerBackupEvent implements PluginEvent
      */
     public static function onServerBackupDownloaded(): string
     {
-        return 'featherpanel:user:server:backup:downloaded';
+        return 'aegisone:user:server:backup:downloaded';
     }
 
     /**
@@ -51,7 +51,7 @@ class ServerBackupEvent implements PluginEvent
      */
     public static function onServerBackupRestored(): string
     {
-        return 'featherpanel:user:server:backup:restored';
+        return 'aegisone:user:server:backup:restored';
     }
 
     // Error Events
@@ -60,6 +60,6 @@ class ServerBackupEvent implements PluginEvent
      */
     public static function onServerBackupError(): string
     {
-        return 'featherpanel:user:server:backup:error';
+        return 'aegisone:user:server:backup:error';
     }
 }

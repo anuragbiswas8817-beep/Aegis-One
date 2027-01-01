@@ -1,9 +1,9 @@
 using System.Net;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 /// <summary>A legal document fetched for reading in the terminal.</summary>
 public sealed record LegalText(string Title, string? Subtitle, string Body, bool Markdown, string Url, string? Error = null);
@@ -25,7 +25,7 @@ public static class LegalDocs
         try
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
-            http.DefaultRequestHeaders.UserAgent.ParseAdd("feathercli");
+            http.DefaultRequestHeaders.UserAgent.ParseAdd("aegisonecli");
             var url = RawUrl(doc.Url);
             LegalText? result = null;
             if (url == doc.Url)

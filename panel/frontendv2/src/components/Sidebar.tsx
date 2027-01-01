@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -43,11 +43,11 @@ import {
     type SidebarTogglePlacement,
     useSidebarPreferences,
 } from '@/hooks/useSidebarPreferences';
-import { useFeatherOsSidebarShortcut } from '@/hooks/useFeatherOsSidebarShortcut';
+import { useAegisOneOsSidebarShortcut } from '@/hooks/useAegisOneOsSidebarShortcut';
 import { readSidebarCollapsed, subscribeSidebarCollapsed } from '@/lib/sidebarChrome';
 import { getDesktopSidebarPanelClass, getDesktopSidebarShellClass, getSidebarSurfaceClass } from '@/lib/sidebarLayout';
 import { runPluginJs } from '@/lib/run-plugin-js';
-import { PoweredByFeatherPanel } from '@/components/branding/PoweredByFeatherPanel';
+import { PoweredByAegisOne } from '@/components/branding/PoweredByAegisOne';
 import { shouldShowVersion } from '@/lib/branding';
 import { SidebarBottomDock } from '@/components/sidebar/SidebarBottomDock';
 import { SidebarCollapseToggle } from '@/components/sidebar/SidebarCollapseToggle';
@@ -129,7 +129,7 @@ function SidebarContent({
     const sidebarContentRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const saved = localStorage.getItem('featherpanel_collapsed_groups');
+        const saved = localStorage.getItem('aegisone_collapsed_groups');
         if (saved) {
             try {
                 setCollapsedGroups(JSON.parse(saved));
@@ -138,7 +138,7 @@ function SidebarContent({
             }
         }
 
-        const savedSubmenus = localStorage.getItem('featherpanel_collapsed_submenus');
+        const savedSubmenus = localStorage.getItem('aegisone_collapsed_submenus');
         if (savedSubmenus) {
             try {
                 setCollapsedSubmenus(JSON.parse(savedSubmenus));
@@ -190,11 +190,11 @@ function SidebarContent({
             void fetchUnreadTicketCount();
         };
 
-        window.addEventListener('featherpanel:ticket-replied', onTicketReplied);
+        window.addEventListener('aegisone:ticket-replied', onTicketReplied);
         document.addEventListener('visibilitychange', onVisible);
 
         return () => {
-            window.removeEventListener('featherpanel:ticket-replied', onTicketReplied);
+            window.removeEventListener('aegisone:ticket-replied', onTicketReplied);
             document.removeEventListener('visibilitychange', onVisible);
         };
         // Only ticket pages change unread counts, so other navigation doesn't refetch.
@@ -206,7 +206,7 @@ function SidebarContent({
             : [...collapsedGroups, group];
 
         setCollapsedGroups(newCollapsed);
-        localStorage.setItem('featherpanel_collapsed_groups', JSON.stringify(newCollapsed));
+        localStorage.setItem('aegisone_collapsed_groups', JSON.stringify(newCollapsed));
     };
 
     const toggleSubmenu = (itemId: string) => {
@@ -215,7 +215,7 @@ function SidebarContent({
             : [...collapsedSubmenus, itemId];
 
         setCollapsedSubmenus(newCollapsed);
-        localStorage.setItem('featherpanel_collapsed_submenus', JSON.stringify(newCollapsed));
+        localStorage.setItem('aegisone_collapsed_submenus', JSON.stringify(newCollapsed));
     };
 
     const isActive = (href: string) => {
@@ -286,7 +286,7 @@ function SidebarContent({
         (!isBottomDock || sidebarTogglePlacement === 'both');
 
     const gameEnabled = isModuleEnabled(settings, 'game');
-    const { showOsInSidebar } = useFeatherOsSidebarShortcut();
+    const { showOsInSidebar } = useAegisOneOsSidebarShortcut();
     const isDashboardArea = pathname === '/dashboard' || pathname.startsWith('/dashboard/');
     const showOsShortcut = gameEnabled && showOsInSidebar && isDashboardArea;
     const osTitle = `${settings?.app_name || 'Panel'} OS`;
@@ -863,7 +863,7 @@ function SidebarContent({
                                         : 'text-muted-foreground hover:bg-foreground/[0.04] hover:text-foreground rounded-md px-2 py-1.5 text-sm',
                                     isCompact && 'py-1.5',
                                 )}
-                                title={t('featheros.nav_open_hint')}
+                                title={t('aegisoneos.nav_open_hint')}
                             >
                                 <Monitor className='h-4 w-4 shrink-0' aria-hidden />
                                 <span className='min-w-0 flex-1 truncate'>{osTitle}</span>
@@ -903,7 +903,7 @@ function SidebarContent({
                     )}
                     {!collapsed && (
                         <div className={cn(isClassicChrome ? 'p-3 pt-0' : 'p-2 pt-0')}>
-                            <PoweredByFeatherPanel variant='sidebar' className='px-1' />
+                            <PoweredByAegisOne variant='sidebar' className='px-1' />
                         </div>
                     )}
                 </div>
@@ -990,7 +990,7 @@ export default function Sidebar({ mobileOpen, setMobileOpen, pluginFullBleed = f
                         leaveFrom='opacity-100'
                         leaveTo='opacity-0'
                     >
-                        <div className='fp-scrim fixed inset-0' />
+                        <div className='aegisone-scrim fixed inset-0' />
                     </Transition.Child>
 
                     <div
@@ -1096,7 +1096,7 @@ export default function Sidebar({ mobileOpen, setMobileOpen, pluginFullBleed = f
                         dockDisplay,
                         dockSize,
                     })}
-                    data-fp-plugin-sidebar-dock={pluginFullBleed ? '' : undefined}
+                    data-aegisone-plugin-sidebar-dock={pluginFullBleed ? '' : undefined}
                 >
                     <SidebarContent
                         collapsed={collapsed}

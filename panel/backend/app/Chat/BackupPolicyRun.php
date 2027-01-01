@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,8 +22,8 @@ namespace App\Chat;
  */
 class BackupPolicyRun
 {
-    private static string $runsTable = 'featherpanel_backup_policy_runs';
-    private static string $itemsTable = 'featherpanel_backup_policy_run_items';
+    private static string $runsTable = 'aegisone_backup_policy_runs';
+    private static string $itemsTable = 'aegisone_backup_policy_run_items';
 
     public static function createRun(int $policyId, int $serversTotal = 0): int | false
     {
@@ -206,7 +206,7 @@ class BackupPolicyRun
         $stmt = $pdo->prepare(
             'SELECT i.*, s.name AS server_name, s.uuidShort AS server_uuid_short, s.uuid AS server_uuid'
             . ' FROM ' . self::$itemsTable . ' i'
-            . ' LEFT JOIN featherpanel_servers s ON s.id = i.server_id'
+            . ' LEFT JOIN aegisone_servers s ON s.id = i.server_id'
             . ' WHERE i.run_id = :run_id ORDER BY i.id ASC'
         );
         $stmt->execute(['run_id' => $runId]);

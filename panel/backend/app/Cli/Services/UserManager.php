@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,7 +30,7 @@ use App\Helpers\PasswordHasher;
 use App\Helpers\RoleSafeguards;
 use App\Mail\templates\Welcome;
 use App\Cli\Support\CliException;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\EmailDomainValidator;
 use App\Mail\templates\AccountBanned;
 use App\Helpers\ModerationReasonHelper;
@@ -260,7 +260,7 @@ class UserManager
             }
             $node = WebNode::getWebNodeById((int) ($space['web_node_id'] ?? 0));
             if ($node) {
-                FeatherQuilldClient::powerWebSpace($node, $uuid, 'stop');
+                AegisOneQuilldClient::powerWebSpace($node, $uuid, 'stop');
             }
             WebSpace::updateStatus($uuid, 'suspended');
         }
@@ -440,12 +440,12 @@ class UserManager
     {
         try {
             $config = self::app()->getConfig();
-            $appName = (string) $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
+            $appName = (string) $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
             $template::send([
                 'email' => $user['email'],
                 'subject' => sprintf($subject, $appName),
                 'app_name' => $appName,
-                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems'),
+                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
                 'first_name' => $user['first_name'],
                 'last_name' => $user['last_name'],
                 'username' => $user['username'],

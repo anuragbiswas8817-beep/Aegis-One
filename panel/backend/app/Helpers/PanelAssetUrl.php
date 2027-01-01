@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ namespace App\Helpers;
  * Normalizes marketplace / plugin icon URLs.
  *
  * Mythic product icons use absolute CDN hosts (e.g. r2.mythical.systems) and pass through.
- * Legacy api.featherpanel.com icon URLs are EOL and are dropped (return null).
+ * Legacy api.aegisone.com icon URLs are EOL and are dropped (return null).
  */
 class PanelAssetUrl
 {
@@ -38,8 +38,8 @@ class PanelAssetUrl
             return null;
         }
 
-        // api.featherpanel.com is disconnected never rewrite or proxy those URLs.
-        if (stripos($icon, 'api.featherpanel.com') !== false) {
+        // api.aegisone.com is disconnected never rewrite or proxy those URLs.
+        if (stripos($icon, 'api.aegisone.com') !== false) {
             return null;
         }
 

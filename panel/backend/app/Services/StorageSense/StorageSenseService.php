@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -41,7 +41,7 @@ class StorageSenseService
             'chatbot_data',
             'mail_history',
             'admin_notifications',
-            'featherzerotrust_logs',
+            'aegisonezerotrust_logs',
             'sso_expired_tokens',
         ];
     }
@@ -120,63 +120,63 @@ class StorageSenseService
         $blocks = [
             [
                 'id' => 'user_activity',
-                'table' => 'featherpanel_activity',
+                'table' => 'aegisone_activity',
                 'uses_retention_days' => true,
                 'purge_where' => 'created_at < :c',
                 'purge_params' => ['c' => $cutoff],
             ],
             [
                 'id' => 'server_activity',
-                'table' => 'featherpanel_server_activities',
+                'table' => 'aegisone_server_activities',
                 'uses_retention_days' => true,
                 'purge_where' => '`timestamp` < :c',
                 'purge_params' => ['c' => $cutoff],
             ],
             [
                 'id' => 'vm_instance_activity',
-                'table' => 'featherpanel_vm_instance_activities',
+                'table' => 'aegisone_vm_instance_activities',
                 'uses_retention_days' => true,
                 'purge_where' => '`timestamp` < :c',
                 'purge_params' => ['c' => $cutoff],
             ],
             [
                 'id' => 'vm_panel_logs',
-                'table' => 'featherpanel_vm_logs',
+                'table' => 'aegisone_vm_logs',
                 'uses_retention_days' => true,
                 'purge_where' => 'created_at < :c',
                 'purge_params' => ['c' => $cutoff],
             ],
             [
                 'id' => 'chatbot_data',
-                'table' => 'featherpanel_chatbot_conversations',
+                'table' => 'aegisone_chatbot_conversations',
                 'uses_retention_days' => true,
                 'purge_where' => 'updated_at < :c',
                 'purge_params' => ['c' => $cutoff],
             ],
             [
                 'id' => 'mail_history',
-                'table' => 'featherpanel_mail_queue',
+                'table' => 'aegisone_mail_queue',
                 'uses_retention_days' => true,
                 'purge_where' => "status IN ('sent','failed') AND created_at < :c",
                 'purge_params' => ['c' => $cutoff],
             ],
             [
                 'id' => 'admin_notifications',
-                'table' => 'featherpanel_notifications',
+                'table' => 'aegisone_notifications',
                 'uses_retention_days' => true,
                 'purge_where' => 'created_at < :c',
                 'purge_params' => ['c' => $cutoff],
             ],
             [
-                'id' => 'featherzerotrust_logs',
-                'table' => 'featherpanel_featherzerotrust_cron_logs',
+                'id' => 'aegisonezerotrust_logs',
+                'table' => 'aegisone_aegisonezerotrust_cron_logs',
                 'uses_retention_days' => true,
                 'purge_where' => 'started_at < :c',
                 'purge_params' => ['c' => $cutoff],
             ],
             [
                 'id' => 'sso_expired_tokens',
-                'table' => 'featherpanel_sso_tokens',
+                'table' => 'aegisone_sso_tokens',
                 'uses_retention_days' => false,
                 'purge_where' => 'expires_at < UTC_TIMESTAMP()',
                 'purge_params' => [],
@@ -217,56 +217,56 @@ class StorageSenseService
             return match ($target) {
                 'user_activity' => self::purgeIfTable(
                     $pdo,
-                    'featherpanel_activity',
-                    'DELETE FROM featherpanel_activity WHERE created_at < :c',
+                    'aegisone_activity',
+                    'DELETE FROM aegisone_activity WHERE created_at < :c',
                     ['c' => $cutoff],
                 ),
                 'server_activity' => self::purgeIfTable(
                     $pdo,
-                    'featherpanel_server_activities',
-                    'DELETE FROM featherpanel_server_activities WHERE `timestamp` < :c',
+                    'aegisone_server_activities',
+                    'DELETE FROM aegisone_server_activities WHERE `timestamp` < :c',
                     ['c' => $cutoff],
                 ),
                 'vm_instance_activity' => self::purgeIfTable(
                     $pdo,
-                    'featherpanel_vm_instance_activities',
-                    'DELETE FROM featherpanel_vm_instance_activities WHERE `timestamp` < :c',
+                    'aegisone_vm_instance_activities',
+                    'DELETE FROM aegisone_vm_instance_activities WHERE `timestamp` < :c',
                     ['c' => $cutoff],
                 ),
                 'vm_panel_logs' => self::purgeIfTable(
                     $pdo,
-                    'featherpanel_vm_logs',
-                    'DELETE FROM featherpanel_vm_logs WHERE created_at < :c',
+                    'aegisone_vm_logs',
+                    'DELETE FROM aegisone_vm_logs WHERE created_at < :c',
                     ['c' => $cutoff],
                 ),
                 'chatbot_data' => self::purgeIfTable(
                     $pdo,
-                    'featherpanel_chatbot_conversations',
-                    'DELETE FROM featherpanel_chatbot_conversations WHERE updated_at < :c',
+                    'aegisone_chatbot_conversations',
+                    'DELETE FROM aegisone_chatbot_conversations WHERE updated_at < :c',
                     ['c' => $cutoff],
                 ),
                 'mail_history' => self::purgeIfTable(
                     $pdo,
-                    'featherpanel_mail_queue',
-                    "DELETE FROM featherpanel_mail_queue WHERE status IN ('sent','failed') AND created_at < :c",
+                    'aegisone_mail_queue',
+                    "DELETE FROM aegisone_mail_queue WHERE status IN ('sent','failed') AND created_at < :c",
                     ['c' => $cutoff],
                 ),
                 'admin_notifications' => self::purgeIfTable(
                     $pdo,
-                    'featherpanel_notifications',
-                    'DELETE FROM featherpanel_notifications WHERE created_at < :c',
+                    'aegisone_notifications',
+                    'DELETE FROM aegisone_notifications WHERE created_at < :c',
                     ['c' => $cutoff],
                 ),
-                'featherzerotrust_logs' => self::purgeIfTable(
+                'aegisonezerotrust_logs' => self::purgeIfTable(
                     $pdo,
-                    'featherpanel_featherzerotrust_cron_logs',
-                    'DELETE FROM featherpanel_featherzerotrust_cron_logs WHERE started_at < :c',
+                    'aegisone_aegisonezerotrust_cron_logs',
+                    'DELETE FROM aegisone_aegisonezerotrust_cron_logs WHERE started_at < :c',
                     ['c' => $cutoff],
                 ),
                 'sso_expired_tokens' => self::purgeIfTable(
                     $pdo,
-                    'featherpanel_sso_tokens',
-                    'DELETE FROM featherpanel_sso_tokens WHERE expires_at < UTC_TIMESTAMP()',
+                    'aegisone_sso_tokens',
+                    'DELETE FROM aegisone_sso_tokens WHERE expires_at < UTC_TIMESTAMP()',
                     [],
                 ),
                 default => null,

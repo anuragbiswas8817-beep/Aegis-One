@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellsRetrieved(): string
     {
-        return 'featherpanel:admin:spells:retrieved';
+        return 'aegisone:admin:spells:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellRetrieved(): string
     {
-        return 'featherpanel:admin:spells:spell:retrieved';
+        return 'aegisone:admin:spells:spell:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellCreated(): string
     {
-        return 'featherpanel:admin:spells:spell:created';
+        return 'aegisone:admin:spells:spell:created';
     }
 
     /**
@@ -51,7 +51,7 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellUpdated(): string
     {
-        return 'featherpanel:admin:spells:spell:updated';
+        return 'aegisone:admin:spells:spell:updated';
     }
 
     /**
@@ -59,7 +59,7 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellDeleted(): string
     {
-        return 'featherpanel:admin:spells:spell:deleted';
+        return 'aegisone:admin:spells:spell:deleted';
     }
 
     /**
@@ -67,7 +67,7 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellsByRealmRetrieved(): string
     {
-        return 'featherpanel:admin:spells:by:realm:retrieved';
+        return 'aegisone:admin:spells:by:realm:retrieved';
     }
 
     /**
@@ -75,7 +75,7 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellsReordered(): string
     {
-        return 'featherpanel:admin:spells:reordered';
+        return 'aegisone:admin:spells:reordered';
     }
 
     /**
@@ -83,7 +83,7 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellsImported(): string
     {
-        return 'featherpanel:admin:spells:spells:imported';
+        return 'aegisone:admin:spells:spells:imported';
     }
 
     /**
@@ -91,7 +91,7 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellExported(): string
     {
-        return 'featherpanel:admin:spells:spell:exported';
+        return 'aegisone:admin:spells:spell:exported';
     }
 
     // Spell Variables Events
@@ -100,7 +100,7 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellVariablesRetrieved(): string
     {
-        return 'featherpanel:admin:spells:variables:retrieved';
+        return 'aegisone:admin:spells:variables:retrieved';
     }
 
     /**
@@ -108,7 +108,7 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellVariableCreated(): string
     {
-        return 'featherpanel:admin:spells:variable:created';
+        return 'aegisone:admin:spells:variable:created';
     }
 
     /**
@@ -116,7 +116,7 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellVariableUpdated(): string
     {
-        return 'featherpanel:admin:spells:variable:updated';
+        return 'aegisone:admin:spells:variable:updated';
     }
 
     /**
@@ -124,7 +124,7 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellVariableDeleted(): string
     {
-        return 'featherpanel:admin:spells:variable:deleted';
+        return 'aegisone:admin:spells:variable:deleted';
     }
 
     // Spells Error Events
@@ -133,7 +133,7 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellsError(): string
     {
-        return 'featherpanel:admin:spells:error';
+        return 'aegisone:admin:spells:error';
     }
 
     /**
@@ -141,6 +141,6 @@ class SpellsEvent implements PluginEvent
      */
     public static function onSpellNotFound(): string
     {
-        return 'featherpanel:admin:spells:spell:not:found';
+        return 'aegisone:admin:spells:spell:not:found';
     }
 }

@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_node_metrics_settings` (
+CREATE TABLE IF NOT EXISTS `aegisone_node_metrics_settings` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`node_kind` ENUM('wings', 'web') NOT NULL,
 	`node_id` INT(11) NOT NULL,

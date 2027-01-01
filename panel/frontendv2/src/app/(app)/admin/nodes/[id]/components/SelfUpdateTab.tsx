@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,13 +16,13 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import { RefreshCw, ArrowUpCircle, Shield, Info, GitBranch, Globe, Settings2, Terminal } from 'lucide-react';
 import axios from 'axios';
 import { SystemInfoResponse, VersionStatus } from '../types';
 import { toast } from 'sonner';
-import { Input } from '@/components/featherui/Input';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 
@@ -34,8 +34,8 @@ interface SelfUpdateTabProps {
 
 const DEFAULT_OPTIONS = {
     repoOwner: 'mythicalltd',
-    repoName: 'featherwings',
-    downloadUrl: 'https://github.com/mythicalltd/featherwings/releases/latest/download/featherwings',
+    repoName: 'aegisonewings',
+    downloadUrl: 'https://github.com/mythicalltd/aegisonewings/releases/latest/download/aegisonewings',
 };
 
 export function SelfUpdateTab({ nodeId, systemData, onRefresh }: SelfUpdateTabProps) {
@@ -310,7 +310,7 @@ export function SelfUpdateTab({ nodeId, systemData, onRefresh }: SelfUpdateTabPr
                     <div className='border-border/50 space-y-4 border-t pt-6'>
                         <Label className='text-sm font-medium'>{t('admin.node.view.self_update.flags')}</Label>
                         <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
-                            <div className='fp-surface-inset flex items-center justify-between rounded-lg border p-4'>
+                            <div className='aegisone-surface-inset flex items-center justify-between rounded-lg border p-4'>
                                 <div className='space-y-0.5'>
                                     <Label className='text-sm font-semibold'>
                                         {t('admin.node.view.self_update.force')}
@@ -325,7 +325,7 @@ export function SelfUpdateTab({ nodeId, systemData, onRefresh }: SelfUpdateTabPr
                                 />
                             </div>
                             {options.source === 'url' && (
-                                <div className='fp-surface-inset flex items-center justify-between rounded-lg border p-4'>
+                                <div className='aegisone-surface-inset flex items-center justify-between rounded-lg border p-4'>
                                     <div className='space-y-0.5'>
                                         <Label className='text-sm font-semibold'>
                                             {t('admin.node.view.self_update.disable_checksum')}
@@ -372,7 +372,7 @@ export function SelfUpdateTab({ nodeId, systemData, onRefresh }: SelfUpdateTabPr
                         </p>
                     </div>
                 </div>
-                <div className='fp-surface flex items-start gap-4 rounded-lg border p-4'>
+                <div className='aegisone-surface flex items-start gap-4 rounded-lg border p-4'>
                     <div className='h-fit rounded-lg bg-sky-500/20 p-2'>
                         <Info className='h-5 w-5 text-sky-500' />
                     </div>

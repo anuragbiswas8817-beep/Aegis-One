@@ -1,6 +1,6 @@
 -- Admin webhooks: panel events (servers, users, backups, VDS, web hosting) sent to
 -- outside URLs. Deliveries are queued and sent by the cron runner with retries.
-CREATE TABLE IF NOT EXISTS `featherpanel_webhooks` (
+CREATE TABLE IF NOT EXISTS `aegisone_webhooks` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`url` VARCHAR(2048) NOT NULL,
 	`secret` TEXT NOT NULL,
@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS `featherpanel_webhooks` (
 	KEY `webhooks_enabled` (`enabled`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-CREATE TABLE IF NOT EXISTS `featherpanel_webhook_deliveries` (
+CREATE TABLE IF NOT EXISTS `aegisone_webhook_deliveries` (
 	`id` BIGINT(20) NOT NULL AUTO_INCREMENT,
 	`webhook_id` INT(11) NOT NULL,
 	`event_id` CHAR(36) NOT NULL,
@@ -40,5 +40,5 @@ CREATE TABLE IF NOT EXISTS `featherpanel_webhook_deliveries` (
 	KEY `webhook_deliveries_due` (`status`, `next_retry_at`),
 	KEY `webhook_deliveries_webhook` (`webhook_id`, `id`),
 	KEY `webhook_deliveries_created_at` (`created_at`),
-	CONSTRAINT `webhook_deliveries_webhook_fk` FOREIGN KEY (`webhook_id`) REFERENCES `featherpanel_webhooks` (`id`) ON DELETE CASCADE
+	CONSTRAINT `webhook_deliveries_webhook_fk` FOREIGN KEY (`webhook_id`) REFERENCES `aegisone_webhooks` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

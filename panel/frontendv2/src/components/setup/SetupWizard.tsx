@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -44,19 +44,19 @@ import {
     Users,
 } from 'lucide-react';
 import BackgroundWrapper from '@/components/theme/BackgroundWrapper';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { ImageAttachmentField } from '@/components/featherui/ImageAttachmentField';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { ImageAttachmentField } from '@/components/aegisoneui/ImageAttachmentField';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { Switch } from '@/components/ui/switch';
-import { TipCard } from '@/components/featherui/TipCard';
+import { TipCard } from '@/components/aegisoneui/TipCard';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { adminSettingsApi } from '@/lib/admin-settings-api';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { completeSetup, setSetupDeferred, SETUP_STEP_KEY } from '@/lib/setup-wizard';
 import { cn } from '@/lib/utils';
-import { FEATHERPANEL_DONATE_URL } from '@/lib/premium-links';
+import { AEGISONE_DONATE_URL } from '@/lib/premium-links';
 import { usePremiumInactive } from '@/components/admin/DonationNudge';
 import { EmailProviderHint } from '@/components/admin/EmailProviderHint';
 import { applyMailProviderPreset, isApiMailTransport, MAIL_PROVIDER_PRESETS } from '@/lib/mail-providers';
@@ -243,7 +243,7 @@ export function SetupWizard() {
                 setInitial(next);
                 // Fresh installs still carry the placeholder URL; suggest the address the admin is using now.
                 const stored = next.app_url || '';
-                const placeholder = !stored || stored.includes('featherpanel.mythical.systems');
+                const placeholder = !stored || stored.includes('aegisone.mythical.systems');
                 setValues({ ...next, app_url: placeholder ? window.location.origin : stored });
                 setOptions(opts);
             } catch (error) {
@@ -467,9 +467,9 @@ export function SetupWizard() {
     return (
         <BackgroundWrapper>
             <div className='motion-content relative mx-auto flex min-h-svh w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 lg:flex-row lg:items-start lg:gap-8 lg:py-10'>
-                <aside className='fp-surface animate-in fade-in slide-in-from-left-4 shrink-0 rounded-lg border p-4 shadow-sm duration-500 motion-reduce:animate-none sm:p-5 lg:sticky lg:top-8 lg:w-72'>
+                <aside className='aegisone-surface animate-in fade-in slide-in-from-left-4 shrink-0 rounded-lg border p-4 shadow-sm duration-500 motion-reduce:animate-none sm:p-5 lg:sticky lg:top-8 lg:w-72'>
                     <div className='mb-5 flex items-center gap-3'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg p-1.5'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg p-1.5'>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                                 src={logoUrl}
@@ -554,11 +554,11 @@ export function SetupWizard() {
                     </p>
                 </aside>
 
-                <main className='fp-surface animate-in fade-in slide-in-from-bottom-4 min-w-0 flex-1 overflow-hidden rounded-lg border shadow-sm duration-500 motion-reduce:animate-none'>
+                <main className='aegisone-surface animate-in fade-in slide-in-from-bottom-4 min-w-0 flex-1 overflow-hidden rounded-lg border shadow-sm duration-500 motion-reduce:animate-none'>
                     <header className='flex items-start gap-4 border-b p-5 sm:p-7'>
                         <div
                             key={`icon-${step.id}`}
-                            className='fp-icon-tile animate-in zoom-in-75 fade-in flex h-9 w-9 shrink-0 items-center justify-center rounded-lg duration-500 motion-reduce:animate-none'
+                            className='aegisone-icon-tile animate-in zoom-in-75 fade-in flex h-9 w-9 shrink-0 items-center justify-center rounded-lg duration-500 motion-reduce:animate-none'
                         >
                             <step.icon className='h-5 w-5' />
                         </div>
@@ -1048,13 +1048,13 @@ export function SetupWizard() {
 function WelcomeHero({ logoUrl }: { logoUrl: string }) {
     const { t } = useTranslation();
     return (
-        <div className='fp-surface relative overflow-hidden rounded-lg border p-5 sm:p-6'>
+        <div className='aegisone-surface relative overflow-hidden rounded-lg border p-5 sm:p-6'>
             <Sparkles
                 aria-hidden
                 className='text-primary/30 absolute top-4 right-4 h-16 w-16 animate-pulse motion-reduce:animate-none'
             />
             <div className='relative flex items-center gap-4'>
-                <div className='fp-icon-tile animate-in zoom-in-50 flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg p-2 shadow-sm duration-700 motion-reduce:animate-none'>
+                <div className='aegisone-icon-tile animate-in zoom-in-50 flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg p-2 shadow-sm duration-700 motion-reduce:animate-none'>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={logoUrl} alt='' className='h-full w-full object-contain' />
                 </div>
@@ -1089,7 +1089,7 @@ function BrandPreview({ name, url, logo }: { name: string; url: string; logo: st
     return (
         <div className='space-y-2'>
             <p className='text-muted-foreground text-xs font-medium'>{t('setup_wizard.preview.label')}</p>
-            <div className='fp-surface-inset overflow-hidden rounded-lg border shadow-sm'>
+            <div className='aegisone-surface-inset overflow-hidden rounded-lg border shadow-sm'>
                 <div className='bg-muted/30 flex items-center gap-1.5 border-b px-3 py-2'>
                     <span className='h-2 w-2 rounded-full bg-red-400/70' />
                     <span className='h-2 w-2 rounded-full bg-amber-400/70' />
@@ -1101,7 +1101,7 @@ function BrandPreview({ name, url, logo }: { name: string; url: string; logo: st
                 <div className='flex'>
                     <div className='w-full space-y-3 p-3'>
                         <div className='flex items-center gap-2'>
-                            <div className='fp-icon-tile flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg p-1'>
+                            <div className='aegisone-icon-tile flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg p-1'>
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img
                                     key={logo}
@@ -1138,8 +1138,8 @@ function DoneScreen({ premiumInactive }: { premiumInactive: boolean }) {
         { href: '/admin/nodes/create', icon: Server, key: 'node' },
         { href: '/admin/spells', icon: Egg, key: 'spell' },
         { href: '/admin/servers/create', icon: Rocket, key: 'server' },
-        { href: 'https://docs.featherpanel.com', icon: BookOpen, key: 'docs', external: true },
-        { href: '/admin/feathercloud/marketplace', icon: Store, key: 'marketplace' },
+        { href: 'https://docs.aegisone.com', icon: BookOpen, key: 'docs', external: true },
+        { href: '/admin/aegisonecloud/marketplace', icon: Store, key: 'marketplace' },
         { href: '/admin/users', icon: Users, key: 'users' },
         { href: '/admin/settings', icon: Settings, key: 'settings' },
     ];
@@ -1180,7 +1180,7 @@ function DoneScreen({ premiumInactive }: { premiumInactive: boolean }) {
                     <span>
                         {t('setup_wizard.done.support_note')}{' '}
                         <a
-                            href={FEATHERPANEL_DONATE_URL}
+                            href={AEGISONE_DONATE_URL}
                             target='_blank'
                             rel='noopener noreferrer'
                             className='text-primary underline-offset-2 hover:underline'
@@ -1213,7 +1213,7 @@ function ToggleRow({
         <div
             style={delay ? { animationDelay: `${delay}ms` } : undefined}
             className={cn(
-                'fp-surface-inset animate-in fade-in slide-in-from-bottom-2 fill-mode-both rounded-lg border p-4 transition-colors duration-300 motion-reduce:animate-none',
+                'aegisone-surface-inset animate-in fade-in slide-in-from-bottom-2 fill-mode-both rounded-lg border p-4 transition-colors duration-300 motion-reduce:animate-none',
                 checked && 'border-primary/30 bg-primary/[0.04]',
             )}
         >
@@ -1245,12 +1245,12 @@ function TaskCard({
     children?: ReactNode;
 }) {
     return (
-        <div className='fp-surface-inset flex flex-col gap-4 rounded-lg border p-4'>
+        <div className='aegisone-surface-inset flex flex-col gap-4 rounded-lg border p-4'>
             <div className='flex items-start gap-3'>
                 <div
                     className={cn(
                         'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg',
-                        done ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' : 'fp-icon-tile',
+                        done ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' : 'aegisone-icon-tile',
                     )}
                 >
                     {done ? <Check className='h-4 w-4' /> : <Icon className='h-4 w-4' />}
@@ -1289,9 +1289,9 @@ function NextLink({
             target={external ? '_blank' : undefined}
             rel={external ? 'noopener noreferrer' : undefined}
             style={delay ? { animationDelay: `${delay}ms` } : undefined}
-            className='fp-surface-inset group hover:border-primary/30 animate-in fade-in slide-in-from-bottom-2 fill-mode-both flex items-start gap-3 rounded-lg border p-4 transition-all duration-300 motion-reduce:animate-none motion-reduce:hover:translate-y-0'
+            className='aegisone-surface-inset group hover:border-primary/30 animate-in fade-in slide-in-from-bottom-2 fill-mode-both flex items-start gap-3 rounded-lg border p-4 transition-all duration-300 motion-reduce:animate-none motion-reduce:hover:translate-y-0'
         >
-            <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+            <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                 <Icon className='h-4 w-4 transition-transform duration-300' />
             </div>
             <div className='min-w-0 flex-1'>

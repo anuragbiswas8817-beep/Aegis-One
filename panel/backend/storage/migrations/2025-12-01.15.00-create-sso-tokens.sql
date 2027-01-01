@@ -1,5 +1,5 @@
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_sso_tokens` (
+	IF NOT EXISTS `aegisone_sso_tokens` (
 		`id` INT NOT NULL AUTO_INCREMENT,
 		`token` VARCHAR(255) NOT NULL,
 		`user_uuid` CHAR(36) NOT NULL,

@@ -1,10 +1,10 @@
 // Server-related TypeScript interfaces
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -52,7 +52,7 @@ export interface ServerNode {
     sftp_subdomain?: string | null;
     location_id: number;
     location?: ServerLocation;
-    daemon_type?: 'featherwings' | 'wings_rs';
+    daemon_type?: 'aegisonewings' | 'wings_rs';
     /** Static matrix merged with what the daemon reports live on /api/system. */
     capabilities?: Partial<DaemonCapabilitiesMap>;
 }
@@ -276,20 +276,20 @@ export interface Database {
     database_port?: number;
     database_type?: string;
     host_name?: string;
-    /** Set when the database is a dedicated FeatherNest instance. */
-    feathernest?: FeatherNestInstanceView;
+    /** Set when the database is a dedicated AegisOneNest instance. */
+    aegisonenest?: AegisOneNestInstanceView;
 }
 
-export type FeatherNestEngine = 'mariadb' | 'mysql' | 'postgresql' | 'redis' | 'mongodb';
+export type AegisOneNestEngine = 'mariadb' | 'mysql' | 'postgresql' | 'redis' | 'mongodb';
 
-export interface FeatherNestLimits {
+export interface AegisOneNestLimits {
     cpu: number;
     memory: number;
     disk: number;
     pids?: number;
 }
 
-export interface FeatherNestInstanceStats {
+export interface AegisOneNestInstanceStats {
     status: string;
     health: string;
     cpu_percent: number;
@@ -302,23 +302,23 @@ export interface FeatherNestInstanceStats {
     uptime_seconds: number;
 }
 
-export interface FeatherNestInstanceView {
+export interface AegisOneNestInstanceView {
     instance_id: string;
-    engine: FeatherNestEngine;
+    engine: AegisOneNestEngine;
     exposure: 'public' | 'private';
     host: string;
     port: number;
     uri: string;
-    limits: FeatherNestLimits | null;
+    limits: AegisOneNestLimits | null;
     browsable: boolean;
     state?: string | null;
     state_reason?: string | null;
     image?: string | null;
-    stats?: FeatherNestInstanceStats | null;
+    stats?: AegisOneNestInstanceStats | null;
     backups?: number;
 }
 
-export interface FeatherNestBackup {
+export interface AegisOneNestBackup {
     id: string;
     engine: string;
     size: number;
@@ -336,11 +336,11 @@ export interface DatabaseHost {
     database_host: string;
     database_subdomain?: string | null;
     database_port: number;
-    /** Present on FeatherNest nodes: what a server user may pick. */
-    feathernest?: {
-        engines: FeatherNestEngine[];
+    /** Present on AegisOneNest nodes: what a server user may pick. */
+    aegisonenest?: {
+        engines: AegisOneNestEngine[];
         exposure: 'public' | 'private';
-        default_limits: FeatherNestLimits;
+        default_limits: AegisOneNestLimits;
     };
 }
 
@@ -778,7 +778,7 @@ export interface FileObject {
     mimetype: string;
     created_at: string;
     modified_at: string;
-    /** Recursive byte size of directory contents (FeatherWings when directory_sizes is enabled). */
+    /** Recursive byte size of directory contents (AegisOneWings when directory_sizes is enabled). */
     directory_size?: number;
     /** Virtual row in the file manager that opens the trash UI instead of the real folder. */
     isTrashShortcut?: boolean;

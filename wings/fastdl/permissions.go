@@ -9,17 +9,17 @@ import (
 	"emperror.dev/errors"
 	"github.com/apex/log"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/mythicalltd/aegisonewings/config"
 )
 
 // nginxUsers are common Linux users nginx workers run as.
 var nginxUsers = []string{"www-data", "nginx"}
 
-// EnsureNginxAccess adds the nginx worker user to the FeatherPanel system group
+// EnsureNginxAccess adds the nginx worker user to the AegisOne system group
 // and opens the root/data directories so nginx can traverse into server volumes.
 //
 // Without this, FastDL returns 403/404 because volumes are created as 0700
-// owned by the featherpanel user while nginx runs as www-data (or nginx).
+// owned by the aegisone user while nginx runs as www-data (or nginx).
 //
 // Returns true when a user was newly added to the group — the nginx process
 // must be restarted (not only reloaded) for the new membership to apply.
@@ -27,7 +27,7 @@ func EnsureNginxAccess() (membershipChanged bool, err error) {
 	cfg := config.Get()
 	groupName := strings.TrimSpace(cfg.System.Username)
 	if groupName == "" {
-		groupName = "featherpanel"
+		groupName = "aegisone"
 	}
 
 	root := cfg.System.RootDirectory
@@ -42,7 +42,7 @@ func EnsureNginxAccess() (membershipChanged bool, err error) {
 			log.WithError(addErr).WithFields(log.Fields{
 				"user":  nginxUser,
 				"group": groupName,
-			}).Warn("fastdl: failed to add nginx user to featherpanel group")
+			}).Warn("fastdl: failed to add nginx user to aegisone group")
 			continue
 		}
 		if added {
@@ -50,12 +50,12 @@ func EnsureNginxAccess() (membershipChanged bool, err error) {
 			log.WithFields(log.Fields{
 				"user":  nginxUser,
 				"group": groupName,
-			}).Info("fastdl: added nginx user to featherpanel group")
+			}).Info("fastdl: added nginx user to aegisone group")
 		} else {
 			log.WithFields(log.Fields{
 				"user":  nginxUser,
 				"group": groupName,
-			}).Debug("fastdl: nginx user already in featherpanel group")
+			}).Debug("fastdl: nginx user already in aegisone group")
 		}
 	}
 
@@ -97,7 +97,7 @@ func ensureUserInGroup(userName, groupName string) (bool, error) {
 		}
 	}
 
-	// gpasswd -a www-data featherpanel
+	// gpasswd -a www-data aegisone
 	cmd := exec.Command("gpasswd", "-a", userName, groupName)
 	if out, err := cmd.CombinedOutput(); err != nil {
 		// Fallback for Alpine / systems without gpasswd

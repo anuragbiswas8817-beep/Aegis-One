@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,10 +18,10 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { Label } from '@/components/ui/label';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Select } from '@/components/ui/select-native';
@@ -318,7 +318,7 @@ export function TemplatesTab({ nodeId }: TemplatesTabProps) {
                             {t('admin.vdsNodes.templates.create_desc_select')}
                         </p>
                     </SheetHeader>
-                    <form onSubmit={handleCreate} className='mt-6 space-y-4' data-fp-save-shortcut>
+                    <form onSubmit={handleCreate} className='mt-6 space-y-4' data-aegisone-save-shortcut>
                         <div>
                             <Label className='mb-2 block'>{t('admin.vdsNodes.templates.field_select_vm')}</Label>
                             {loadingProxmoxVms ? (

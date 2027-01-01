@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -350,13 +350,13 @@ class SystemService
      * Get complete system information (v2).
      *
      * Normalizes Calagopus wings-rs flat /api/system (+ optional /overview)
-     * into the FeatherWings-shaped payload expected by the admin UI.
+     * into the AegisOneWings-shaped payload expected by the admin UI.
      */
     public function getDetailedSystemInfo(): array
     {
         $info = $this->getSystemInfo('v2');
 
-        return self::isFeatherWingsSystemShape($info)
+        return self::isAegisOneWingsSystemShape($info)
             ? $info
             : $this->normalizeCalagopusSystemInfo($info);
     }
@@ -401,11 +401,11 @@ class SystemService
     }
 
     /**
-     * Whether the payload already matches FeatherWings /api/system?v=2 shape.
+     * Whether the payload already matches AegisOneWings /api/system?v=2 shape.
      *
      * @param array<string, mixed> $systemInfo
      */
-    public static function isFeatherWingsSystemShape(array $systemInfo): bool
+    public static function isAegisOneWingsSystemShape(array $systemInfo): bool
     {
         return isset($systemInfo['system']) && is_array($systemInfo['system']);
     }
@@ -419,7 +419,7 @@ class SystemService
      */
     public static function utilizationFromSystemInfo(array $systemInfo): array
     {
-        // Prefer nested FeatherWings shape; also accept already-normalized payloads.
+        // Prefer nested AegisOneWings shape; also accept already-normalized payloads.
         $memoryTotal = (int) ($systemInfo['system']['memory_bytes'] ?? 0);
 
         // Flat Calagopus /api/system has no memory totals - leave zeros (caller should prefer stats).
@@ -746,7 +746,7 @@ class SystemService
     /**
      * Trigger a Wings self-update.
      *
-     * FeatherWings: POST /api/system/self-update
+     * AegisOneWings: POST /api/system/self-update
      * Calagopus wings-rs: POST /api/system/upgrade (requires url + sha256 + restart command)
      *
      * @param array $options Self-update options payload
@@ -979,7 +979,7 @@ class SystemService
     }
 
     /**
-     * Map Calagopus /api/system (+ optional overview) into FeatherWings system shape.
+     * Map Calagopus /api/system (+ optional overview) into AegisOneWings system shape.
      *
      * @param array<string, mixed> $info Flat Calagopus /api/system body
      *
@@ -1003,7 +1003,7 @@ class SystemService
 
         return [
             'version' => (string) ($overview['version'] ?? $info['version'] ?? ''),
-            // Calagopus does not expose FeatherWings docker detail on /api/system.
+            // Calagopus does not expose AegisOneWings docker detail on /api/system.
             'docker' => [
                 'version' => '',
                 'cgroups' => [

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -83,7 +83,7 @@ export interface Node {
     name: string;
     fqdn: string;
     location_id: number;
-    daemon_type?: 'featherwings' | 'wings_rs';
+    daemon_type?: 'aegisonewings' | 'wings_rs';
     capabilities?: Partial<Record<string, boolean>>;
 }
 

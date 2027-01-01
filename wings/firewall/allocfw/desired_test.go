@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mythicalltd/featherwings/environment"
+	"github.com/mythicalltd/aegisonewings/environment"
 )
 
 func TestDeriveDesired(t *testing.T) {
@@ -59,15 +59,15 @@ func TestDeriveDesiredEmpty(t *testing.T) {
 }
 
 func TestRestorePayload(t *testing.T) {
-	got := string(RestorePayload("FEATHER-ALLOC", []PortRange{
+	got := string(RestorePayload("AEGISONE-ALLOC", []PortRange{
 		{Proto: "tcp", From: 25565, To: 25567},
 		{Proto: "udp", Dest: "203.0.113.5", From: 19132, To: 19132},
 	}))
 	want := strings.Join([]string{
 		"*filter",
-		":FEATHER-ALLOC - [0:0]",
-		"-A FEATHER-ALLOC -p tcp -m conntrack --ctstate DNAT --ctorigdstport 25565:25567 -m comment --comment featherwings-alloc -j ACCEPT",
-		"-A FEATHER-ALLOC -p udp -m conntrack --ctstate DNAT --ctorigdst 203.0.113.5 --ctorigdstport 19132 -m comment --comment featherwings-alloc -j ACCEPT",
+		":AEGISONE-ALLOC - [0:0]",
+		"-A AEGISONE-ALLOC -p tcp -m conntrack --ctstate DNAT --ctorigdstport 25565:25567 -m comment --comment aegisonewings-alloc -j ACCEPT",
+		"-A AEGISONE-ALLOC -p udp -m conntrack --ctstate DNAT --ctorigdst 203.0.113.5 --ctorigdstport 19132 -m comment --comment aegisonewings-alloc -j ACCEPT",
 		"COMMIT",
 		"",
 	}, "\n")
@@ -83,8 +83,8 @@ func TestRestorePayload(t *testing.T) {
 }
 
 func TestRestorePayloadEmptyChain(t *testing.T) {
-	got := string(RestorePayload("FEATHER-ALLOC6", nil))
-	if got != "*filter\n:FEATHER-ALLOC6 - [0:0]\nCOMMIT\n" {
+	got := string(RestorePayload("AEGISONE-ALLOC6", nil))
+	if got != "*filter\n:AEGISONE-ALLOC6 - [0:0]\nCOMMIT\n" {
 		t.Fatalf("unexpected payload %q", got)
 	}
 }
@@ -106,7 +106,7 @@ func TestRuleKeysRoundTrip(t *testing.T) {
 		}
 	}
 	// The listing of iptables-legacy adds a prefix length and quotes comments.
-	rules := parseListing([]byte(`-A C -p tcp -m conntrack --ctstate DNAT --ctorigdst 203.0.113.5/32 --ctorigdstport 80 -m comment --comment "featherwings-alloc" -j ACCEPT`), "C")
+	rules := parseListing([]byte(`-A C -p tcp -m conntrack --ctstate DNAT --ctorigdst 203.0.113.5/32 --ctorigdstport 80 -m comment --comment "aegisonewings-alloc" -j ACCEPT`), "C")
 	keys, ok := ruleKeys(rules[0])
 	if !ok || len(keys) != 1 {
 		t.Fatalf("legacy listing: ok=%v keys=%v", ok, keys)

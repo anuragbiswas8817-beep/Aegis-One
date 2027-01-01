@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ use App\Chat\WebPlate;
 use App\Chat\DatabaseInstance;
 
 /**
- * Aggregates panel + FeatherQuilld readiness for WebSpace provisioning.
+ * Aggregates panel + AegisOneQuilld readiness for WebSpace provisioning.
  */
 class WebSpaceInfrastructureReadiness
 {
@@ -85,7 +85,7 @@ class WebSpaceInfrastructureReadiness
             'web_nodes',
             $webNodeCount > 0 ? 'ok' : 'fail',
             $webNodeCount > 0 ? 'Web node configured' : 'No web nodes configured',
-            $webNodeCount > 0 ? (string) $webNodeCount . ' web node(s)' : 'Add a FeatherQuilld web node first',
+            $webNodeCount > 0 ? (string) $webNodeCount . ' web node(s)' : 'Add a AegisOneQuilld web node first',
             $webNodeCount > 0 ? null : ['label' => 'Create web node', 'href' => '/admin/web-nodes/create'],
         );
 
@@ -127,12 +127,12 @@ class WebSpaceInfrastructureReadiness
                 $databaseHostCount = count(DatabaseInstance::getDatabasesForWebNode($webNodeId));
                 $mailHostCount = count(MailHost::listForWebNode($webNodeId));
 
-                $health = FeatherQuilldProbe::probeHealth($webNode);
+                $health = AegisOneQuilldProbe::probeHealth($webNode);
                 if ($health['status'] !== 'healthy') {
                     $checks[] = self::check(
                         'daemon',
                         'fail',
-                        'FeatherQuilld daemon unreachable',
+                        'AegisOneQuilld daemon unreachable',
                         $health['error'] ?? 'Health probe failed',
                         ['label' => 'Open web node', 'href' => WebNodeAdminUrl::edit($webNodeId, 'diagnostics')],
                     );
@@ -140,11 +140,11 @@ class WebSpaceInfrastructureReadiness
                     $checks[] = self::check(
                         'daemon',
                         'ok',
-                        'FeatherQuilld daemon healthy',
+                        'AegisOneQuilld daemon healthy',
                         (string) ($webNode['fqdn'] ?? ''),
                     );
 
-                    $diag = FeatherQuilldClient::getDiagnostics($webNode);
+                    $diag = AegisOneQuilldClient::getDiagnostics($webNode);
                     if ($diag['ok'] && is_array($diag['body'])) {
                         $daemonPayload = $diag['body'];
                         $proxyProvider = self::extractProxyProvider($diag['body']);
@@ -201,7 +201,7 @@ class WebSpaceInfrastructureReadiness
                     $checks[] = self::check(
                         'behind_proxy',
                         'ok',
-                        'Direct FeatherQuilld access',
+                        'Direct AegisOneQuilld access',
                         'Enable Behind Proxy on the web node if the daemon is only reachable via nginx/Caddy on 443',
                         ['label' => 'Network settings', 'href' => WebNodeAdminUrl::edit($webNodeId, 'network')],
                     );

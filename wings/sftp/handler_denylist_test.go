@@ -8,7 +8,7 @@ import (
 
 	pkgsftp "github.com/pkg/sftp"
 
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 )
 
 // newDenylistTestHandler returns a handler whose server filesystem has the

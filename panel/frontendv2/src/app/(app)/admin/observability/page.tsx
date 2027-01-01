@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -35,13 +35,13 @@ import {
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import { copyToClipboard, formatFileSize } from '@/lib/utils';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { Select } from '@/components/ui/select-native';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
@@ -137,7 +137,7 @@ function toForm(settings: Settings): Form {
 function CodeBlock({ code, onCopy, copyLabel }: { code: string; onCopy: () => void; copyLabel: string }) {
     return (
         <div className='relative'>
-            <pre className='fp-surface-inset rounded-lg border p-3 pr-12 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap'>
+            <pre className='aegisone-surface-inset rounded-lg border p-3 pr-12 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap'>
                 {code}
             </pre>
             <Button
@@ -344,7 +344,7 @@ export default function ObservabilityPage() {
         }
         const lines = [
             'scrape_configs:',
-            '  - job_name: featherpanel',
+            '  - job_name: aegisone',
             '    scrape_interval: 30s',
             '    metrics_path: /api/system/metrics',
             `    scheme: ${scheme}`,
@@ -353,7 +353,7 @@ export default function ObservabilityPage() {
             lines.push(
                 '    authorization:',
                 '      type: Bearer',
-                '      credentials_file: /etc/prometheus/featherpanel.token',
+                '      credentials_file: /etc/prometheus/aegisone.token',
             );
         }
         lines.push('    static_configs:', `      - targets: ['${host}']`);
@@ -376,14 +376,14 @@ export default function ObservabilityPage() {
     const alloyConfig = useMemo(() => {
         if (!data) return '';
         return [
-            'local.file_match "featherpanel" {',
-            `  path_targets = [{ __path__ = "${data.status.json_log_file}", app = "featherpanel" }]`,
+            'local.file_match "aegisone" {',
+            `  path_targets = [{ __path__ = "${data.status.json_log_file}", app = "aegisone" }]`,
             '}',
-            'loki.source.file "featherpanel" {',
-            '  targets    = local.file_match.featherpanel.targets',
-            '  forward_to = [loki.process.featherpanel.receiver]',
+            'loki.source.file "aegisone" {',
+            '  targets    = local.file_match.aegisone.targets',
+            '  forward_to = [loki.process.aegisone.receiver]',
             '}',
-            'loki.process "featherpanel" {',
+            'loki.process "aegisone" {',
             '  stage.json { expressions = { level = "level", request_id = "request_id", route = "route" } }',
             '  stage.labels { values = { level = "" } }',
             '  forward_to = [loki.write.default.receiver]',
@@ -437,7 +437,7 @@ export default function ObservabilityPage() {
             />
 
             {!data.status.redis_available && (
-                <div className='text-foreground fp-surface-inset flex items-start gap-2 rounded-lg border p-3 text-sm [&_svg]:text-amber-500'>
+                <div className='text-foreground aegisone-surface-inset flex items-start gap-2 rounded-lg border p-3 text-sm [&_svg]:text-amber-500'>
                     <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0' />
                     {t('admin.observability.redis_missing')}
                 </div>

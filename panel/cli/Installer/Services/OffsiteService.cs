@@ -1,17 +1,17 @@
 using System.Text.RegularExpressions;
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 /// <summary>
 /// Off-site copies of backups to another server over SSH (rsync, falling back to scp).
-/// Uses its own key (/root/.ssh/featherpanel_backup) so it never depends on an agent or a passphrase.
-/// Settings live in .featherpanel.conf: BACKUP_REMOTE=user@host:/path and BACKUP_REMOTE_PORT.
+/// Uses its own key (/root/.ssh/aegisone_backup) so it never depends on an agent or a passphrase.
+/// Settings live in .aegisone.conf: BACKUP_REMOTE=user@host:/path and BACKUP_REMOTE_PORT.
 /// </summary>
 public static partial class OffsiteService
 {
-    public const string KeyPath = "/root/.ssh/featherpanel_backup";
+    public const string KeyPath = "/root/.ssh/aegisone_backup";
 
     [GeneratedRegex(@"^(?<user>[a-z_][a-z0-9_.-]*)@(?<host>[A-Za-z0-9.:\[\]-]+):(?<path>/[^\s'""]*)$")]
     private static partial Regex TargetPattern();
@@ -23,7 +23,7 @@ public static partial class OffsiteService
     }
 
     public static string? ValidateTarget(string value) =>
-        TargetPattern().IsMatch(value.Trim()) ? null : "Use user@host:/absolute/path, e.g. backup@10.0.0.5:/srv/featherpanel";
+        TargetPattern().IsMatch(value.Trim()) ? null : "Use user@host:/absolute/path, e.g. backup@10.0.0.5:/srv/aegisone";
 
     public static Target? Configured(InstallerConfig config)
     {
@@ -43,7 +43,7 @@ public static partial class OffsiteService
         {
             Directory.CreateDirectory("/root/.ssh");
             Unix.Chmod("/root/.ssh", UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
-            var r = await Shell.RunAsync("ssh-keygen", new[] { "-t", "ed25519", "-N", "", "-f", KeyPath, "-C", $"featherpanel-backup@{Environment.MachineName}" }, log);
+            var r = await Shell.RunAsync("ssh-keygen", new[] { "-t", "ed25519", "-N", "", "-f", KeyPath, "-C", $"aegisone-backup@{Environment.MachineName}" }, log);
             if (!r.Ok) throw new InstallerException("Could not create the SSH key.", "Is openssh-client installed?");
         }
         return (await File.ReadAllTextAsync(KeyPath + ".pub")).Trim();
@@ -52,7 +52,7 @@ public static partial class OffsiteService
     /// <summary>Logs in with the key and checks the folder can be created and written.</summary>
     public static async Task TestAsync(Target t, Action<string> log)
     {
-        var probe = $".featherpanel-write-test-{Environment.ProcessId}";
+        var probe = $".aegisone-write-test-{Environment.ProcessId}";
         var r = await Shell.RunAsync("ssh", SshOptions(t).Concat(new[]
         {
             t.Login, $"mkdir -p '{t.Path}' && touch '{t.Path}/{probe}' && rm -f '{t.Path}/{probe}' && df -h '{t.Path}' | tail -1",
@@ -101,7 +101,7 @@ public static partial class OffsiteService
         if (!s.Ok) throw new InstallerException("Copying the backup off-site failed.", s.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries).LastOrDefault());
     }
 
-    /// <summary>Remote listing for the TUI: names and sizes of featherpanel archives already there.</summary>
+    /// <summary>Remote listing for the TUI: names and sizes of aegisone archives already there.</summary>
     public static async Task<IReadOnlyList<string>> RemoteListAsync(Target t)
     {
         var r = await Shell.RunAsync("ssh", SshOptions(t).Concat(new[] { t.Login, $"ls -1 '{t.Path}' 2>/dev/null | grep -E '\\.tar\\.gz$' || true" }));

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,14 +27,14 @@ use App\Chat\VmInstance;
 use App\Services\Wings\Wings;
 use App\Cli\Support\CliException;
 use App\Services\Proxmox\Proxmox;
-use App\Helpers\FeatherTailClient;
+use App\Helpers\AegisOneTailClient;
 use App\Helpers\DaemonCapabilities;
 use App\Services\Vm\VmInstanceUtil;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Observability\NodeDaemonObservability;
 
 /**
- * Game (Wings), VDS (Proxmox) and web hosting (FeatherQuilld) nodes behind one
+ * Game (Wings), VDS (Proxmox) and web hosting (AegisOneQuilld) nodes behind one
  * interface. A node is addressed as "game:4", "vds:1" or "web:2", or by name.
  * Described nodes never include credentials.
  */
@@ -128,7 +128,7 @@ class NodeFleet
             'software' => match ($type) {
                 'game' => (string) $node['daemon_type'],
                 'vds' => 'proxmox',
-                default => 'featherquilld',
+                default => 'aegisonequilld',
             },
             'workloads' => match ($type) {
                 'game' => Server::getCount(nodeId: $id),
@@ -190,7 +190,7 @@ class NodeFleet
             return array_values(array_column($result['nodes'], 'node'));
         }
         if ($type === 'web') {
-            $body = self::quilld(FeatherQuilldClient::getSystemLogs($node, self::TIMEOUT));
+            $body = self::quilld(AegisOneQuilldClient::getSystemLogs($node, self::TIMEOUT));
 
             return self::fileNames($body);
         }
@@ -223,7 +223,7 @@ class NodeFleet
             ));
         }
         if ($type === 'web') {
-            $body = self::quilld(FeatherQuilldClient::getSystemLogFile($node, (string) $file, $lines, self::TIMEOUT));
+            $body = self::quilld(AegisOneQuilldClient::getSystemLogFile($node, (string) $file, $lines, self::TIMEOUT));
             $content = is_array($body) ? ($body['content'] ?? $body['lines'] ?? $body['data'] ?? '') : $body;
         } elseif ($file !== null) {
             $content = self::wings($node, static fn (Wings $wings): mixed => $wings->getSystem()->getSystemLogFile($file, $lines));
@@ -277,9 +277,9 @@ class NodeFleet
         if ($checks === []) {
             $checks[] = ['name' => 'proxmox', 'status' => 'down', 'message' => 'The API token sees no cluster members, check its permissions'];
         }
-        if (filter_var($node['feathertail_enabled'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
-            $tail = FeatherTailClient::health($node, self::TIMEOUT);
-            $checks[] = ['name' => 'feathertail', 'status' => $tail['error'] === null ? 'ok' : 'down', 'message' => $tail['error']];
+        if (filter_var($node['aegisonetail_enabled'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+            $tail = AegisOneTailClient::health($node, self::TIMEOUT);
+            $checks[] = ['name' => 'aegisonetail', 'status' => $tail['error'] === null ? 'ok' : 'down', 'message' => $tail['error']];
         }
         $states = array_column($checks, 'status');
 

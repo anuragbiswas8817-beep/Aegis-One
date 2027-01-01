@@ -1,9 +1,9 @@
 using System.Diagnostics;
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherCli.Installer.Ui;
+namespace AegisOneCli.Installer.Ui;
 
 public enum StepState { Pending, Running, Done, Skipped, Failed, Warned }
 

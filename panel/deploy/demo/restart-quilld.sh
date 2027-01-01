@@ -1,8 +1,8 @@
 #!/bin/bash
-# Restart the FeatherQuilld container so it reloads config.yml.
+# Restart the AegisOneQuilld container so it reloads config.yml.
 set -euo pipefail
 
-CONTAINER="${DEMO_QUILL_CONTAINER:-featherpanel_demo_quilld}"
+CONTAINER="${DEMO_QUILL_CONTAINER:-aegisone_demo_quilld}"
 SOCK="${DOCKER_SOCK:-/var/run/docker.sock}"
 
 log() {
@@ -14,8 +14,8 @@ if [ ! -S "$SOCK" ]; then
 	exit 0
 fi
 
-if [ ! -f /etc/featherquilld/config.yml ]; then
-	log "WARNING: /etc/featherquilld/config.yml missing; skipping restart."
+if [ ! -f /etc/aegisonequilld/config.yml ]; then
+	log "WARNING: /etc/aegisonequilld/config.yml missing; skipping restart."
 	exit 0
 fi
 

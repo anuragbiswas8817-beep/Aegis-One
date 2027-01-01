@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -26,8 +26,8 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -43,7 +43,7 @@ import {
     clearAllPanelBrowserStorage,
     readPanelBrowserStorage,
     removePanelBrowserStorageKey,
-} from '@/lib/featherpanel-local-storage';
+} from '@/lib/aegisone-local-storage';
 import { ChevronDown, ChevronUp, Copy, Database, RefreshCw, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 

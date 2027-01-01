@@ -4,7 +4,7 @@ import (
 	"math/rand"
 	"time"
 
-	"github.com/mythicalltd/featherwings/cmd"
+	"github.com/mythicalltd/aegisonewings/cmd"
 )
 
 func main() {

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -50,7 +50,7 @@ class VmCapacityController
         $alloc = [];
         $stmt = Database::getPdoConnection()->query('SELECT vm_node_id, COUNT(*) AS instances, COALESCE(SUM(memory), 0) AS memory_mb,
             COALESCE(SUM(cpus * cores), 0) AS vcpus, COALESCE(SUM(disk_gb), 0) AS disk_gb, SUM(suspended = 1) AS suspended
-            FROM featherpanel_vm_instances GROUP BY vm_node_id');
+            FROM aegisone_vm_instances GROUP BY vm_node_id');
         foreach ($stmt ? $stmt->fetchAll(\PDO::FETCH_ASSOC) : [] as $row) {
             $alloc[(int) $row['vm_node_id']] = $row;
         }
@@ -216,7 +216,7 @@ class VmCapacityController
                 }
             }
             if ($node !== (string) $instance['pve_node']) {
-                Database::getPdoConnection()->prepare('UPDATE featherpanel_vm_instances SET pve_node = :n WHERE id = :id')
+                Database::getPdoConnection()->prepare('UPDATE aegisone_vm_instances SET pve_node = :n WHERE id = :id')
                     ->execute(['n' => $node, 'id' => $id]);
                 $this->activity($request, $instance, 'vm:migrate.completed', ['from' => $instance['pve_node'], 'to' => $node]);
             } elseif ($exit !== 'OK') {

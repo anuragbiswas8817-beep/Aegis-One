@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,8 +16,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { activateOnKey } from '@/lib/a11y';
-import { BlockedState } from '@/components/featherui/BlockedState';
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import * as React from 'react';
 import { validateEggVariable } from '@/lib/eggVariableRules';
 import { EggVariableInput } from '@/components/server/EggVariableInput';
@@ -26,7 +26,7 @@ import axios, { AxiosError } from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { Boxes, AlertTriangle, Loader2, Zap, ChevronRight, Check } from 'lucide-react';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
@@ -363,7 +363,7 @@ export default function ServerTransferSpellPage() {
                             variant='default'
                             onClick={handleSave}
                             disabled={currentStep !== 3 || saving || Object.keys(variableErrors).length > 0}
-                            data-fp-save-shortcut
+                            data-aegisone-save-shortcut
                             loading={saving}
                             className='order-1 min-w-0 flex-1 sm:order-2 sm:flex-none'
                         >
@@ -454,12 +454,12 @@ export default function ServerTransferSpellPage() {
                                     key={realm.id}
                                     onClick={() => handleRealmSelect(String(realm.id))}
                                     className={cn(
-                                        'group fp-surface fp-surface-interactive relative w-full rounded-lg border p-5 text-left transition-colors',
+                                        'group aegisone-surface aegisone-surface-interactive relative w-full rounded-lg border p-5 text-left transition-colors',
                                         selectedRealmId === String(realm.id) && 'ring-primary/60 ring-2',
                                     )}
                                 >
                                     <div className='relative z-10 space-y-4'>
-                                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                                             <Boxes className='h-4 w-4' />
                                         </div>
                                         <div>
@@ -492,11 +492,11 @@ export default function ServerTransferSpellPage() {
                                         key={spell.id}
                                         onClick={() => handleSpellSelect(String(spell.id))}
                                         className={cn(
-                                            'group fp-surface fp-surface-interactive flex w-full items-center gap-4 rounded-lg border p-4 text-left transition-colors',
+                                            'group aegisone-surface aegisone-surface-interactive flex w-full items-center gap-4 rounded-lg border p-4 text-left transition-colors',
                                             selectedSpellId === String(spell.id) && 'ring-primary/60 ring-2',
                                         )}
                                     >
-                                        <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
+                                        <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
                                             <Zap
                                                 className={cn(
                                                     'h-4 w-4 transition-colors',
@@ -586,7 +586,7 @@ export default function ServerTransferSpellPage() {
                         </div>
 
                         {targetVariables.length === 0 ? (
-                            <div className='fp-surface text-muted-foreground flex flex-col items-center justify-center space-y-4 rounded-lg border border-dashed py-16 text-center'>
+                            <div className='aegisone-surface text-muted-foreground flex flex-col items-center justify-center space-y-4 rounded-lg border border-dashed py-16 text-center'>
                                 <Zap className='text-muted-foreground/70 h-6 w-6' strokeWidth={1.5} aria-hidden />
                                 <p className='text-muted-foreground text-sm'>
                                     {t('serverStartup.unconfiguredVariables')}
@@ -664,7 +664,7 @@ export default function ServerTransferSpellPage() {
                                 onClick={handleSave}
                                 disabled={saving}
                                 loading={saving}
-                                data-fp-save-shortcut
+                                data-aegisone-save-shortcut
                             >
                                 {saving ? (
                                     t('common.processing')

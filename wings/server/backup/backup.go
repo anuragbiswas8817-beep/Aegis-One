@@ -16,9 +16,9 @@ import (
 	"github.com/mholt/archives"
 	"golang.org/x/sync/errgroup"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/remote"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 )
 
 var format = archives.CompressedArchive{

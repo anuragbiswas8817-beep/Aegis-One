@@ -1,33 +1,33 @@
-FeatherCli for Debian
+AegisOneCli for Debian
 =====================
 
-FeatherCli is the official FeatherPanel CLI and Pterodactyl/Pelican migration agent.
-Stable installs `/usr/local/bin/feathercli`; development installs `/usr/local/bin/feathercli-dev`.
+AegisOneCli is the official AegisOne CLI and Pterodactyl/Pelican migration agent.
+Stable installs `/usr/local/bin/aegisonecli`; development installs `/usr/local/bin/aegisonecli-dev`.
 
 Quick start
 -----------
 
 1. Configure the panel URL and API key:
 
-       feathercli config setup
+       aegisonecli config setup
        # or headless:
-       # feathercli config set api_url https://panel.example.com
-       # feathercli config set api_key YOUR_KEY
+       # aegisonecli config set api_url https://panel.example.com
+       # aegisonecli config set api_key YOUR_KEY
 
 2. Migrate from Pterodactyl/Pelican:
 
-       feathercli migrate --pterodactyl-dir /var/www/pterodactyl
+       aegisonecli migrate --pterodactyl-dir /var/www/pterodactyl
 
 Channels
 --------
 
-- `feathercli` — stable releases (GitHub `v*` tags with the panel)
-- `feathercli-dev` — per-commit / nightly builds
+- `aegisonecli` — stable releases (GitHub `v*` tags with the panel)
+- `aegisonecli-dev` — per-commit / nightly builds
 
 Current packages can be installed together.
 
 Support
 -------
 
-Homepage: https://github.com/mythicalltd/featherpanel
-Issues:   https://github.com/mythicalltd/featherpanel/issues
+Homepage: https://github.com/mythicalltd/aegisone
+Issues:   https://github.com/mythicalltd/aegisone/issues

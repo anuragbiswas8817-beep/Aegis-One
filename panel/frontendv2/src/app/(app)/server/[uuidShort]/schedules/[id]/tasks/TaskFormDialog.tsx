@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,8 +23,8 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
-import { FormDialog, FormField } from '@/components/featherui/FormDialog';
-import { Input } from '@/components/featherui/Input';
+import { FormDialog, FormField } from '@/components/aegisoneui/FormDialog';
+import { Input } from '@/components/aegisoneui/Input';
 import { Switch } from '@/components/ui/switch';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
@@ -279,7 +279,7 @@ export function TaskFormDialog({ uuidShort, scheduleId, open, onOpenChange, task
                         />
                     </FormField>
 
-                    <div className='space-y-3 rounded-lg border border-[var(--fp-surface-border)] p-3 sm:p-4'>
+                    <div className='space-y-3 rounded-lg border border-[var(--aegisone-surface-border)] p-3 sm:p-4'>
                         <span className='block text-sm font-medium'>
                             {form.action === 'backup'
                                 ? t('serverTasks.backupSettings')

@@ -12,12 +12,12 @@ import (
 	"github.com/apex/log"
 	"golang.org/x/crypto/ssh"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/environment/docker"
-	"github.com/mythicalltd/featherwings/internal/models"
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/environment/docker"
+	"github.com/mythicalltd/aegisonewings/internal/models"
+	"github.com/mythicalltd/aegisonewings/server"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 // Same permission keys as router/websocket.
@@ -28,10 +28,10 @@ const (
 	permissionSendPowerRestart = "control.restart"
 )
 
-const sshConsoleMetaPrefix = ".featherwings"
+const sshConsoleMetaPrefix = ".aegisonewings"
 const sshConsoleShortPrefix = ".fw"
 
-// ErrSSHConsoleDisconnect is returned when the user runs a daemon quit command (e.g. .featherwings exit).
+// ErrSSHConsoleDisconnect is returned when the user runs a daemon quit command (e.g. .aegisonewings exit).
 var ErrSSHConsoleDisconnect = errors.New("ssh console: disconnect requested")
 
 // sshChannelOut serializes every Write to the SSH channel (log stream + echo + prompts).

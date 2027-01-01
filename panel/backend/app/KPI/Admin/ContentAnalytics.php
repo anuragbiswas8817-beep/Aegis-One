@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -34,15 +34,15 @@ class ContentAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total realms
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_realms');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_realms');
         $totalRealms = (int) $stmt->fetchColumn();
 
         // Realms with spells
-        $stmt = $pdo->query('SELECT COUNT(DISTINCT realm_id) FROM featherpanel_spells');
+        $stmt = $pdo->query('SELECT COUNT(DISTINCT realm_id) FROM aegisone_spells');
         $realmsWithSpells = (int) $stmt->fetchColumn();
 
         // Realms with servers
-        $stmt = $pdo->query('SELECT COUNT(DISTINCT realms_id) FROM featherpanel_servers');
+        $stmt = $pdo->query('SELECT COUNT(DISTINCT realms_id) FROM aegisone_servers');
         $realmsWithServers = (int) $stmt->fetchColumn();
 
         return [
@@ -67,8 +67,8 @@ class ContentAnalytics
                 r.id as realm_id,
                 r.name as realm_name,
                 COUNT(s.id) as spell_count
-            FROM featherpanel_realms r
-            LEFT JOIN featherpanel_spells s ON r.id = s.realm_id
+            FROM aegisone_realms r
+            LEFT JOIN aegisone_spells s ON r.id = s.realm_id
             GROUP BY r.id, r.name
             ORDER BY spell_count DESC
         ');
@@ -93,23 +93,23 @@ class ContentAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total spells
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_spells');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_spells');
         $totalSpells = (int) $stmt->fetchColumn();
 
         // Spells with servers
-        $stmt = $pdo->query('SELECT COUNT(DISTINCT spell_id) FROM featherpanel_servers');
+        $stmt = $pdo->query('SELECT COUNT(DISTINCT spell_id) FROM aegisone_servers');
         $spellsInUse = (int) $stmt->fetchColumn();
 
         // Spells with variables
-        $stmt = $pdo->query('SELECT COUNT(DISTINCT spell_id) FROM featherpanel_spell_variables');
+        $stmt = $pdo->query('SELECT COUNT(DISTINCT spell_id) FROM aegisone_spell_variables');
         $spellsWithVariables = (int) $stmt->fetchColumn();
 
         // Spells with privileged scripts
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_spells WHERE script_is_privileged = 1');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_spells WHERE script_is_privileged = 1');
         $privilegedScripts = (int) $stmt->fetchColumn();
 
         // Spells using config inheritance
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_spells WHERE config_from IS NOT NULL');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_spells WHERE config_from IS NOT NULL');
         $usingConfigInheritance = (int) $stmt->fetchColumn();
 
         return [
@@ -133,15 +133,15 @@ class ContentAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total spell variables
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_spell_variables');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_spell_variables');
         $totalVariables = (int) $stmt->fetchColumn();
 
         // User viewable variables
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_spell_variables WHERE user_viewable = 1');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_spell_variables WHERE user_viewable = 1');
         $userViewable = (int) $stmt->fetchColumn();
 
         // User editable variables
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_spell_variables WHERE user_editable = 1');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_spell_variables WHERE user_editable = 1');
         $userEditable = (int) $stmt->fetchColumn();
 
         // Average variables per spell
@@ -149,7 +149,7 @@ class ContentAnalytics
             SELECT AVG(var_count) as avg_vars
             FROM (
                 SELECT spell_id, COUNT(*) as var_count
-                FROM featherpanel_spell_variables
+                FROM aegisone_spell_variables
                 GROUP BY spell_id
             ) as counts
         ');
@@ -160,7 +160,7 @@ class ContentAnalytics
             SELECT 
                 field_type,
                 COUNT(*) as count
-            FROM featherpanel_spell_variables
+            FROM aegisone_spell_variables
             GROUP BY field_type
             ORDER BY count DESC
         ');
@@ -189,7 +189,7 @@ class ContentAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total images
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_images');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_images');
         $totalImages = (int) $stmt->fetchColumn();
 
         return [
@@ -206,7 +206,7 @@ class ContentAnalytics
     {
         $pdo = Database::getPdoConnection();
 
-        if (!self::tableExists($pdo, 'featherpanel_redirect_links')) {
+        if (!self::tableExists($pdo, 'aegisone_redirect_links')) {
             return [
                 'total_links' => 0,
                 'recent_links' => [],
@@ -214,13 +214,13 @@ class ContentAnalytics
         }
 
         // Total redirect links
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_redirect_links');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_redirect_links');
         $totalLinks = (int) $stmt->fetchColumn();
 
         // Most recent links
         $stmt = $pdo->query('
             SELECT name, slug, url, created_at
-            FROM featherpanel_redirect_links
+            FROM aegisone_redirect_links
             ORDER BY created_at DESC
             LIMIT 10
         ');
@@ -242,7 +242,7 @@ class ContentAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total templates
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_mail_templates');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_mail_templates');
         $totalTemplates = (int) $stmt->fetchColumn();
 
         return [

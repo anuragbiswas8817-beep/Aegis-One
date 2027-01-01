@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,8 +18,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import * as React from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/utils';
@@ -103,7 +103,7 @@ export function ConditionGroupEditor({
                     return (
                         <div
                             key={index}
-                            className='fp-surface-inset flex flex-col gap-2 rounded-lg border p-3 lg:flex-row lg:items-center'
+                            className='aegisone-surface-inset flex flex-col gap-2 rounded-lg border p-3 lg:flex-row lg:items-center'
                             data-testid='condition-rule'
                         >
                             <span

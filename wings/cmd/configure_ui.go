@@ -9,11 +9,11 @@ import (
 
 	"github.com/charmbracelet/huh"
 	"github.com/charmbracelet/lipgloss"
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
-const configureTagline = "Joining game node to FeatherPanel…"
+const configureTagline = "Joining game node to AegisOne…"
 
 var configureSpinnerFrames = []string{"⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"}
 
@@ -99,11 +99,11 @@ func (ui *configureUI) runSequence(steps []struct {
 
 func (ui *configureUI) renderFinal(summary configureSummary, completed []configureStepResult) {
 	if !ui.enabled {
-		fmt.Printf("Successfully configured FeatherWings → %s\n", summary.ConfigPath)
+		fmt.Printf("Successfully configured AegisOneWings → %s\n", summary.ConfigPath)
 		if summary.Service.Started {
-			fmt.Println("featherwings service is running")
+			fmt.Println("aegisonewings service is running")
 		} else if summary.Service.Installed {
-			fmt.Println("featherwings service installed — run: systemctl start featherwings")
+			fmt.Println("aegisonewings service installed — run: systemctl start aegisonewings")
 		}
 		return
 	}
@@ -132,7 +132,7 @@ func renderConfigureBanner(width int, tagline string) string {
 		Width(width).
 		Align(lipgloss.Center).
 		Render(lipgloss.JoinVertical(lipgloss.Center,
-			lipConfigureTeal().Bold(true).Render("FeatherWings"),
+			lipConfigureTeal().Bold(true).Render("AegisOneWings"),
 			"",
 			lipConfigureMuted().Italic(true).Render(tagline),
 			lipConfigureInk().Render("Configure · panel join flow"),
@@ -172,16 +172,16 @@ func renderConfigureSuccessPanel(width int, summary configureSummary) string {
 	switch {
 	case summary.Service.Started:
 		rows = append(rows, "", lipConfigureOK().Render("service installed · enabled · running"))
-		rows = append(rows, lipConfigureMuted().Render("check status: systemctl status featherwings"))
+		rows = append(rows, lipConfigureMuted().Render("check status: systemctl status aegisonewings"))
 	case summary.Service.Installed:
 		rows = append(rows, "", lipConfigureWarn().Render("service installed — not running yet"))
-		rows = append(rows, lipConfigureMuted().Render("start with: systemctl start featherwings"))
+		rows = append(rows, lipConfigureMuted().Render("start with: systemctl start aegisonewings"))
 	case summary.Service.Skipped:
 		if summary.Service.Message != "" {
 			rows = append(rows, "", lipConfigureMuted().Render(summary.Service.Message))
 		}
 	default:
-		rows = append(rows, "", lipConfigureMuted().Render("start the daemon: systemctl start featherwings"))
+		rows = append(rows, "", lipConfigureMuted().Render("start the daemon: systemctl start aegisonewings"))
 	}
 
 	return lipConfigureFrame().Width(width).Render(
@@ -237,8 +237,8 @@ func promptInstallService(install *bool) error {
 	err := huh.NewForm(
 		huh.NewGroup(
 			huh.NewConfirm().
-				Title("Install the featherwings systemd service?").
-				Description("Writes /etc/systemd/system/featherwings.service, runs daemon-reload, enables on boot, and starts the daemon.").
+				Title("Install the aegisonewings systemd service?").
+				Description("Writes /etc/systemd/system/aegisonewings.service, runs daemon-reload, enables on boot, and starts the daemon.").
 				Value(install),
 		),
 	).Run()
@@ -250,7 +250,7 @@ func promptInstallService(install *bool) error {
 
 func promptConfigureJoinData() (string, error) {
 	if !configureUIEnabled() {
-		return "", fmt.Errorf("missing --join-data (or FEATHERWINGS_JOIN_DATA environment variable)")
+		return "", fmt.Errorf("missing --join-data (or AEGISONEWINGS_JOIN_DATA environment variable)")
 	}
 
 	fmt.Println()
@@ -266,14 +266,14 @@ func promptConfigureJoinData() (string, error) {
 		huh.NewGroup(
 			huh.NewInput().
 				Title("Paste join-data").
-				Description("Base64 bootstrap YAML from FeatherPanel").
+				Description("Base64 bootstrap YAML from AegisOne").
 				Value(&joinData).
 				Validate(func(value string) error {
 					if strings.TrimSpace(value) == "" {
 						return fmt.Errorf("join-data cannot be empty")
 					}
 					if _, err := decodeJoinData(value); err != nil {
-						return fmt.Errorf("invalid join-data — expected base64 YAML from FeatherPanel")
+						return fmt.Errorf("invalid join-data — expected base64 YAML from AegisOne")
 					}
 					return nil
 				}),
@@ -317,9 +317,9 @@ func promptConfigureOverride(configPath string) (bool, error) {
 func promptConfigureMode() (configureMode, error) {
 	fmt.Println()
 	fmt.Println(lipConfigureFrame().Width(72).Render(strings.Join([]string{
-		lipConfigureTeal().Bold(true).Render("Welcome to FeatherWings setup"),
+		lipConfigureTeal().Bold(true).Render("Welcome to AegisOneWings setup"),
 		"",
-		lipConfigureMuted().Render("Connect this machine to FeatherPanel as a game server node."),
+		lipConfigureMuted().Render("Connect this machine to AegisOne as a game server node."),
 	}, "\n")))
 	fmt.Println()
 
@@ -368,7 +368,7 @@ func promptConfigurePanelURL() (string, error) {
 	err := huh.NewForm(
 		huh.NewGroup(
 			huh.NewInput().
-				Title("FeatherPanel URL").
+				Title("AegisOne URL").
 				Description("Base URL only — paths are stripped automatically (e.g. https://panel.example.com)").
 				Placeholder("https://panel.example.com").
 				Value(&panelURL).

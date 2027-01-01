@@ -7,7 +7,7 @@ import (
 	"emperror.dev/errors"
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/featherwings/router/middleware"
+	"github.com/mythicalltd/aegisonewings/router/middleware"
 )
 
 // ModuleInfo represents module information in API responses

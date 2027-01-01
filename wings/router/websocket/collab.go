@@ -3,11 +3,11 @@ package websocket
 import (
 	"emperror.dev/errors"
 
-	"github.com/mythicalltd/featherwings/internal/models"
-	"github.com/mythicalltd/featherwings/router/tokens"
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/server/collab"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/internal/models"
+	"github.com/mythicalltd/aegisonewings/router/tokens"
+	"github.com/mythicalltd/aegisonewings/server"
+	"github.com/mythicalltd/aegisonewings/server/collab"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 )
 
 const ErrMissingPermissionMessage = "missing permission"

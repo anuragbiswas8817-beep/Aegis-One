@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,11 +18,11 @@
 namespace App\Chat;
 
 /**
- * Servers shared with a team (featherpanel_team_servers). The server keeps its owner_id.
+ * Servers shared with a team (aegisone_team_servers). The server keeps its owner_id.
  */
 class TeamServer
 {
-    private static string $table = 'featherpanel_team_servers';
+    private static string $table = 'aegisone_team_servers';
 
     public static function attach(int $teamId, int $serverId, ?int $addedBy): bool
     {
@@ -66,10 +66,10 @@ class TeamServer
         $sql = 'SELECT ts.id AS link_id, ts.created_at AS attached_at, s.id, s.uuid, s.uuidShort, s.name, s.description, s.status,
                 s.suspended, s.owner_id, o.username AS owner_username, n.name AS node_name, ab.username AS added_by_username
             FROM ' . self::$table . ' ts
-            JOIN featherpanel_servers s ON s.id = ts.server_id
-            LEFT JOIN featherpanel_users o ON o.id = s.owner_id
-            LEFT JOIN featherpanel_nodes n ON n.id = s.node_id
-            LEFT JOIN featherpanel_users ab ON ab.id = ts.added_by
+            JOIN aegisone_servers s ON s.id = ts.server_id
+            LEFT JOIN aegisone_users o ON o.id = s.owner_id
+            LEFT JOIN aegisone_nodes n ON n.id = s.node_id
+            LEFT JOIN aegisone_users ab ON ab.id = ts.added_by
             WHERE ts.team_id = :team_id
             ORDER BY s.name ASC';
         $stmt = Database::getPdoConnection()->prepare($sql);

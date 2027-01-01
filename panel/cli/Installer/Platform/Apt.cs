@@ -1,6 +1,6 @@
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Installer.Platform;
+namespace AegisOneCli.Installer.Platform;
 
 public static class Apt
 {
@@ -46,7 +46,7 @@ public static class Apt
     public static async Task RemoveAsync(string package, Action<string>? onLine = null)
         => await Shell.RunAsync("apt-get", new[] { "remove", "-y", package }, onLine, Shell.AptEnv);
 
-    /// <summary>Adds apt.mythicalsystems.org (Wings, Quilld, Tail, FeatherCLI packages).</summary>
+    /// <summary>Adds apt.mythicalsystems.org (Wings, Quilld, Tail, AegisOneCLI packages).</summary>
     public static async Task EnsureMythicalRepoAsync(Action<string>? onLine = null)
     {
         const string repo = "https://apt.mythicalsystems.org/repository/MythicalSystems/";

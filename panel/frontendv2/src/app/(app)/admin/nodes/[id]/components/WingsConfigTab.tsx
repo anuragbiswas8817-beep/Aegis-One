@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,9 +21,9 @@ import { Editor } from '@monaco-editor/react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import { useTheme } from '@/contexts/ThemeContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Settings2, Save, RotateCw, AlertTriangle, Loader2 } from 'lucide-react';
 import { NodeData } from '../types';
@@ -111,7 +111,7 @@ export function WingsConfigTab({ node }: WingsConfigTabProps) {
                             onClick={handleSave}
                             disabled={loading || saving || !isDirty}
 
-                            data-fp-save-shortcut
+                            data-aegisone-save-shortcut
                         >
                             {saving ? (
                                 <Loader2 className='mr-2 h-4 w-4 animate-spin' />
@@ -164,7 +164,7 @@ export function WingsConfigTab({ node }: WingsConfigTabProps) {
                                 </div>
                             </SensitiveBlock>
 
-                            <div className='fp-surface-inset rounded-lg border p-4'>
+                            <div className='aegisone-surface-inset rounded-lg border p-4'>
                                 <div className='flex items-center space-x-3'>
                                     <Checkbox
                                         id='restart-wings'
@@ -190,7 +190,7 @@ export function WingsConfigTab({ node }: WingsConfigTabProps) {
                 </div>
             </PageCard>
 
-            <div className='fp-surface rounded-lg border p-4'>
+            <div className='aegisone-surface rounded-lg border p-4'>
                 <div className='flex items-start gap-4'>
                     <div className='rounded-lg bg-sky-500/10 p-2'>
                         <Settings2 className='h-5 w-5 text-sky-500' />

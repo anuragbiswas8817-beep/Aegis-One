@@ -1,7 +1,7 @@
 /**
- * FeatherPanel MCP OAuth 2.1 provider (DCR + PKCE + refresh).
+ * AegisOne MCP OAuth 2.1 provider (DCR + PKCE + refresh).
  *
- * Consent creates/binds a FeatherPanel API key; issued Bearer tokens map back to that key.
+ * Consent creates/binds a AegisOne API key; issued Bearer tokens map back to that key.
  */
 
 import { randomBytes, randomUUID } from "node:crypto";
@@ -21,7 +21,7 @@ import {
   InvalidGrantError,
   ServerError,
 } from "@modelcontextprotocol/sdk/server/auth/errors.js";
-import { FeatherPanelClient } from "../client.js";
+import { AegisOneClient } from "../client.js";
 import { publicOriginFromRequest } from "./public-url.js";
 import {
   ACCESS_TOKEN_TTL_SEC,
@@ -62,7 +62,7 @@ class ClientsStore implements OAuthRegisteredClientsStore {
   }
 }
 
-export class FeatherPanelOAuthProvider implements OAuthServerProvider {
+export class AegisOneOAuthProvider implements OAuthServerProvider {
   readonly clientsStore: OAuthRegisteredClientsStore;
 
   constructor(private readonly store: OAuthStore = oauthStore) {
@@ -167,12 +167,12 @@ export class FeatherPanelOAuthProvider implements OAuthServerProvider {
   }
 
   async verifyAccessToken(token: string): Promise<AuthInfo> {
-    // Direct FeatherPanel API keys still work as Bearer tokens
-    if (token.startsWith("fp_")) {
+    // Direct AegisOne API keys still work as Bearer tokens
+    if (token.startsWith("aegisone_")) {
       await this.validateApiKey(token);
       return {
         token,
-        clientId: "featherpanel-api-key",
+        clientId: "aegisone-api-key",
         scopes: ["mcp:tools"],
         expiresAt: Math.floor(Date.now() / 1000) + ACCESS_TOKEN_TTL_SEC,
         extra: { apiKey: token },
@@ -260,7 +260,7 @@ export class FeatherPanelOAuthProvider implements OAuthServerProvider {
   }
 
   async validateApiKey(apiKey: string): Promise<void> {
-    const client = new FeatherPanelClient(apiKey);
+    const client = new AegisOneClient(apiKey);
     await client.get("/api/user/session");
   }
 
@@ -297,4 +297,4 @@ export class FeatherPanelOAuthProvider implements OAuthServerProvider {
   }
 }
 
-export const oauthProvider = new FeatherPanelOAuthProvider();
+export const oauthProvider = new AegisOneOAuthProvider();

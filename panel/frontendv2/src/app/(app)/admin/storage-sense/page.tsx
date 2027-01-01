@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,10 +22,10 @@ import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSession } from '@/contexts/SessionContext';
 import Permissions from '@/lib/permissions';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -102,7 +102,7 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
     chatbot_data: Bot,
     mail_history: Mail,
     admin_notifications: Bell,
-    featherzerotrust_logs: Shield,
+    aegisonezerotrust_logs: Shield,
     sso_expired_tokens: KeyRound,
 };
 
@@ -300,7 +300,7 @@ export default function StorageSensePage() {
         sub?: string;
         icon: LucideIcon;
     }) => (
-        <div className='fp-surface flex gap-3 rounded-lg border p-4'>
+        <div className='aegisone-surface flex gap-3 rounded-lg border p-4'>
             <div className='bg-primary/10 text-primary h-fit rounded-lg p-2.5'>
                 <Icon className='h-5 w-5' />
             </div>
@@ -338,7 +338,7 @@ export default function StorageSensePage() {
                 }
             />
 
-            <div className='fp-surface flex gap-3 rounded-lg border px-4 py-3'>
+            <div className='aegisone-surface flex gap-3 rounded-lg border px-4 py-3'>
                 <TriangleAlert className='mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400' />
                 <div className='min-w-0'>
                     <p className='text-foreground text-sm font-medium'>{t('common.warning')}</p>

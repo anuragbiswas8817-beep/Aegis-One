@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ import { useCallback, useEffect, useState, type RefObject } from 'react';
  *
  * Uses the browser Fullscreen API where it exists. Where it does not (iPhone Safari only allows
  * video fullscreen) or the request is refused, falls back to a CSS "pseudo" fullscreen: the
- * element is pinned over the whole viewport (`.fp-pseudo-fullscreen`) and Escape closes it.
+ * element is pinned over the whole viewport (`.aegisone-pseudo-fullscreen`) and Escape closes it.
  * `onChange` runs after every switch so terminals can re-measure their cells.
  */
 export function useElementFullscreen(ref: RefObject<HTMLElement | null>, onChange?: () => void) {
@@ -41,8 +41,8 @@ export function useElementFullscreen(ref: RefObject<HTMLElement | null>, onChang
     useEffect(() => {
         const el = ref.current;
         if (!el) return;
-        el.classList.toggle('fp-pseudo-fullscreen', pseudo);
-        document.documentElement.classList.toggle('fp-has-pseudo-fullscreen', pseudo);
+        el.classList.toggle('aegisone-pseudo-fullscreen', pseudo);
+        document.documentElement.classList.toggle('aegisone-has-pseudo-fullscreen', pseudo);
         requestAnimationFrame(() => onChange?.());
         if (!pseudo) return;
         const onKey = (e: KeyboardEvent) => {
@@ -51,8 +51,8 @@ export function useElementFullscreen(ref: RefObject<HTMLElement | null>, onChang
         window.addEventListener('keydown', onKey);
         return () => {
             window.removeEventListener('keydown', onKey);
-            el.classList.remove('fp-pseudo-fullscreen');
-            document.documentElement.classList.remove('fp-has-pseudo-fullscreen');
+            el.classList.remove('aegisone-pseudo-fullscreen');
+            document.documentElement.classList.remove('aegisone-has-pseudo-fullscreen');
         };
     }, [pseudo, ref, onChange]);
 

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -39,7 +39,7 @@ import {
 } from '@/lib/server-power';
 import { cn } from '@/lib/utils';
 
-const SKIP_KILL_CONFIRM_KEY = 'featherpanel_skip_kill_confirm';
+const SKIP_KILL_CONFIRM_KEY = 'aegisone_skip_kill_confirm';
 
 export interface SidebarServerPowerModel {
     status: string;
@@ -291,7 +291,7 @@ export function SidebarServerPower({
                 )}
                 role='group'
                 aria-label={t('sidebar.server_power.title')}
-                data-fp-sidebar-power=''
+                data-aegisone-sidebar-power=''
             >
                 <span className='flex h-5 w-8 items-center justify-center' {...tooltip(stateTip)} aria-label={stateTip}>
                     <span className={cn('h-2 w-2 rounded-full', statusDotClass(model.status))} aria-hidden />
@@ -310,7 +310,7 @@ export function SidebarServerPower({
             )}
             role='group'
             aria-label={t('sidebar.server_power.title')}
-            data-fp-sidebar-power=''
+            data-aegisone-sidebar-power=''
         >
             <div className='flex items-center justify-between gap-2'>
                 <span className='text-muted-foreground text-xs font-semibold'>{t('sidebar.server_power.title')}</span>

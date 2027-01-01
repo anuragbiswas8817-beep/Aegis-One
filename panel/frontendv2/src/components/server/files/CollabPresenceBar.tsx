@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { AlertTriangle, Loader2, RotateCcw, Save, WifiOff } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import type { FileCollabStatus } from '@/hooks/useFileCollaboration';
 import { collabColorFor, type CollabParticipant } from '@/lib/file-collab';
@@ -58,7 +58,7 @@ export function CollabPresenceBar({
 
     return (
         <div
-            className='fp-surface-inset flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2 text-xs'
+            className='aegisone-surface-inset flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2 text-xs'
             data-testid='collab-bar'
         >
             <div className='flex min-w-0 items-center gap-3'>
@@ -112,7 +112,7 @@ export function CollabPresenceBar({
                 )}
             </div>
             {conflict && (
-                <div className='text-foreground fp-surface-inset flex w-full flex-wrap items-center gap-2 rounded-lg border px-3 py-2 [&_svg]:text-amber-500'>
+                <div className='text-foreground aegisone-surface-inset flex w-full flex-wrap items-center gap-2 rounded-lg border px-3 py-2 [&_svg]:text-amber-500'>
                     <AlertTriangle className='h-4 w-4 shrink-0' />
                     <span className='flex-1'>{t('files.collab.conflict')}</span>
                     <Button size='sm' variant='outline' className='gap-1.5' onClick={onReload}>

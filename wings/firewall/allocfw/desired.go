@@ -13,7 +13,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/mythicalltd/featherwings/environment"
+	"github.com/mythicalltd/aegisonewings/environment"
 )
 
 // Family identifies the IP version a rule applies to.

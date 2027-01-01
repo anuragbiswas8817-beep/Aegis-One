@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -436,15 +436,15 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-vm-nodes-feathertail-reset-token',
-        '/api/admin/vm-nodes/{id}/feathertail/reset-token',
+        'admin-vm-nodes-aegisonetail-reset-token',
+        '/api/admin/vm-nodes/{id}/aegisonetail/reset-token',
         function (Request $request, array $args) {
             $id = $args['id'] ?? null;
             if (!$id || !is_numeric($id)) {
                 return ApiResponse::error('Missing or invalid ID', 'INVALID_ID', 400);
             }
 
-            return (new VmNodesController())->resetFeatherTailToken($request, (int) $id);
+            return (new VmNodesController())->resetAegisOneTailToken($request, (int) $id);
         },
         Permissions::ADMIN_VM_NODES_EDIT,
         ['POST']
@@ -452,15 +452,15 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-vm-nodes-feathertail-test',
-        '/api/admin/vm-nodes/{id}/feathertail/test',
+        'admin-vm-nodes-aegisonetail-test',
+        '/api/admin/vm-nodes/{id}/aegisonetail/test',
         function (Request $request, array $args) {
             $id = $args['id'] ?? null;
             if (!$id || !is_numeric($id)) {
                 return ApiResponse::error('Missing or invalid ID', 'INVALID_ID', 400);
             }
 
-            return (new VmNodesController())->testFeatherTail($request, (int) $id);
+            return (new VmNodesController())->testAegisOneTail($request, (int) $id);
         },
         Permissions::ADMIN_VM_NODES_VIEW,
         ['POST']
@@ -468,15 +468,15 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-vm-nodes-feathertail-leases-list',
-        '/api/admin/vm-nodes/{id}/feathertail/leases',
+        'admin-vm-nodes-aegisonetail-leases-list',
+        '/api/admin/vm-nodes/{id}/aegisonetail/leases',
         function (Request $request, array $args) {
             $id = $args['id'] ?? null;
             if (!$id || !is_numeric($id)) {
                 return ApiResponse::error('Missing or invalid ID', 'INVALID_ID', 400);
             }
 
-            return (new VmNodesController())->listFeatherTailLeases($request, (int) $id);
+            return (new VmNodesController())->listAegisOneTailLeases($request, (int) $id);
         },
         Permissions::ADMIN_VM_NODES_VIEW,
         ['GET']
@@ -484,15 +484,15 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-vm-nodes-feathertail-leases-assign',
-        '/api/admin/vm-nodes/{id}/feathertail/leases',
+        'admin-vm-nodes-aegisonetail-leases-assign',
+        '/api/admin/vm-nodes/{id}/aegisonetail/leases',
         function (Request $request, array $args) {
             $id = $args['id'] ?? null;
             if (!$id || !is_numeric($id)) {
                 return ApiResponse::error('Missing or invalid ID', 'INVALID_ID', 400);
             }
 
-            return (new VmNodesController())->assignFeatherTailLease($request, (int) $id);
+            return (new VmNodesController())->assignAegisOneTailLease($request, (int) $id);
         },
         Permissions::ADMIN_VM_NODES_EDIT,
         ['POST']
@@ -500,8 +500,8 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-vm-nodes-feathertail-leases-delete',
-        '/api/admin/vm-nodes/{id}/feathertail/leases/vm/{vmid}',
+        'admin-vm-nodes-aegisonetail-leases-delete',
+        '/api/admin/vm-nodes/{id}/aegisonetail/leases/vm/{vmid}',
         function (Request $request, array $args) {
             $id = $args['id'] ?? null;
             $vmid = $args['vmid'] ?? null;
@@ -512,7 +512,7 @@ return function (RouteCollection $routes): void {
                 return ApiResponse::error('Missing or invalid VMID', 'INVALID_VMID', 400);
             }
 
-            return (new VmNodesController())->deleteFeatherTailLease($request, (int) $id, (int) $vmid);
+            return (new VmNodesController())->deleteAegisOneTailLease($request, (int) $id, (int) $vmid);
         },
         Permissions::ADMIN_VM_NODES_EDIT,
         ['DELETE']

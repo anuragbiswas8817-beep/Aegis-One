@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -58,7 +58,7 @@ final class UmamiTelemetryStateIntervalsPureTest extends TestCase
     {
         $db = new \PDO('sqlite::memory:');
         $db->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
-        $db->exec('CREATE TABLE featherpanel_telemetry_state (
+        $db->exec('CREATE TABLE aegisone_telemetry_state (
             service TEXT PRIMARY KEY,
             last_attempt INTEGER,
             last_success INTEGER,
@@ -67,7 +67,7 @@ final class UmamiTelemetryStateIntervalsPureTest extends TestCase
             lease_until INTEGER
         )');
         $now = time();
-        $db->exec("INSERT INTO featherpanel_telemetry_state
+        $db->exec("INSERT INTO aegisone_telemetry_state
             (service, last_attempt, last_success, last_result, lease_token, lease_until)
             VALUES ('umami', {$now}, NULL, 'sending', 'tok', " . ($now - 10) . ')');
 

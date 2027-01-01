@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,9 +16,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { SettingToggleCard } from '@/components/admin/SettingToggleCard';
 import { Label } from '@/components/ui/label';
 import { Settings, Search, UserCircle } from 'lucide-react';
@@ -106,7 +106,7 @@ export function Step1CoreDetails({
                                 <div
                                     role='button'
                                     tabIndex={0}
-                                    className='fp-surface-inset focus-visible:ring-ring flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
+                                    className='aegisone-surface-inset focus-visible:ring-ring flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
                                     onClick={openOwnerModal}
                                     onKeyDown={(e) => {
                                         if (e.key === 'Enter' || e.key === ' ') {
@@ -166,7 +166,7 @@ export function Step1CoreDetails({
                         onCheckedChange={(checked) => setFormData((prev) => ({ ...prev, autoStart: checked }))}
                     />
 
-                    <div className='fp-surface-inset space-y-3 rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset space-y-3 rounded-lg border p-4'>
                         <Label>{t('admin.servers.edit.details.auto_start_delay')}</Label>
                         <Input
                             type='number'

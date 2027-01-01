@@ -1,12 +1,16 @@
 ## Unreleased
 
+### Changed (rebrand to AegisOneWings)
+
+- Wings was renamed from FeatherWings to **AegisOneWings**: Go module `github.com/mythicalltd/aegisonewings`, systemd unit and APT package `aegisonewings` (`aegisonewings-dev` for nightly), config under `/etc/aegisone/`, desktop/icon id `org.mythicalsystems.AegisOneWings`, and the internal proxy package `aegisoneproxy`. The new shield logo in `packaging/icons/` replaces the feather artwork. This is a breaking rename for existing nodes (unit name, package name, config paths and panel↔node headers changed); see the rebrand mapping in the repository root `README.md`.
+
 ### Added
 
-- Private networks through FeatherProxy by @nayskutzu, off by default (`featherproxy.enabled`):
-  - When a server container is created (on install and on every start), Wings asks the local FeatherProxy agent for the server's private networks. It adds the agent's `FEATHERPROXY_*` variables (`FEATHERPROXY_IP`, `FEATHERPROXY_HOSTNAME`, `FEATHERPROXY_NETWORK`, `FEATHERPROXY_DNS` and one `FEATHERPROXY_IP_<NETWORK>` per network) and puts the internal resolver first in the container's DNS, then has the agent attach the container with its fixed address before it starts. Servers without networks are created as before.
+- Private networks through AegisOneProxy by @nayskutzu, off by default (`aegisoneproxy.enabled`):
+  - When a server container is created (on install and on every start), Wings asks the local AegisOneProxy agent for the server's private networks. It adds the agent's `AEGISONEPROXY_*` variables (`AEGISONEPROXY_IP`, `AEGISONEPROXY_HOSTNAME`, `AEGISONEPROXY_NETWORK`, `AEGISONEPROXY_DNS` and one `AEGISONEPROXY_IP_<NETWORK>` per network) and puts the internal resolver first in the container's DNS, then has the agent attach the container with its fixed address before it starts. Servers without networks are created as before.
   - Deleting a server asks the agent to detach its container.
-  - `/api/featherproxy/*` lets the Panel reach the agent through Wings with the node token: `GET system`, `topology`, `peers`, `networks`, `proxies` and `servers/:uuid`, `PUT topology`, `POST servers/:uuid/attach` and `DELETE servers/:uuid`. Anything else answers 404; a disabled integration answers 503 and an agent that does not answer 502.
-  - The agent's token is read from its configuration (`featherproxy.config_file`, default `/etc/featherproxy/config.yml`) unless `featherproxy.token` is set. When the agent cannot be reached the server starts without its private networks, or fails to start with `featherproxy.required: true`.
+  - `/api/aegisoneproxy/*` lets the Panel reach the agent through Wings with the node token: `GET system`, `topology`, `peers`, `networks`, `proxies` and `servers/:uuid`, `PUT topology`, `POST servers/:uuid/attach` and `DELETE servers/:uuid`. Anything else answers 404; a disabled integration answers 503 and an agent that does not answer 502.
+  - The agent's token is read from its configuration (`aegisoneproxy.config_file`, default `/etc/aegisoneproxy/config.yml`) unless `aegisoneproxy.token` is set. When the agent cannot be reached the server starts without its private networks, or fails to start with `aegisoneproxy.required: true`.
   - `/api/system` lists `private_networks` while the integration is on and the agent answers (checked at most every 30 seconds).
 - Per-server crash policy (`crash_policy`: auto restart, maximum restarts, window and cooldown) with exit code and out of memory flag in crash state reports, per-user hidden file patterns (`ignored_files` in tokens, SFTP and `ws/permissions`) applied to listings, reads, writes and archives, and host device passthrough (`devices`) mapped to Docker devices; `/api/system` lists `crash_policy`, `user_ignored_files` and `device_passthrough`. by @nayskutzu
 - `restic` and `kopia` backup adapters (`system.backups.restic`, `system.backups.kopia`) with incremental snapshots, ignore and denylist handling, restore, delete and download, reported as `backup_restic`/`backup_kopia` in `/api/system`; and a daemon schedule engine (`/api/servers/:server/schedules`, `daemon_schedules`) with cron, conditions, branching, console and state waits and file steps by @nayskutzu.
@@ -18,14 +22,14 @@
   - Node level websockets authorized with the node token: `/api/servers/utilization/ws` (resource usage of every server), `/api/system/stats/ws` (node utilization) and `/api/system/logs/:file/ws` (a file in the log directory, starting with its last `lines` lines and following new output), plus `GET /api/system/logs` to list the log files. They stop as soon as the client disconnects.
   - `POST /api/servers/:server/ws/permissions` replaces the permissions of a user's open websocket connections without reconnecting, and disconnects users that lose `websocket.connect`; a token issued afterwards uses its own permissions again. `POST /api/permissions/invalidate` drops pushed permissions and reconnects the affected users (`users`, or every user on the `servers` selected), and `revoke_users` works like `/api/deauthorize-user` on every server.
 - Firewall rules derived from allocations by @nayskutzu, off by default (`system.allocation_firewall.enabled`, `backend: auto`):
-  - Every port allocated to a server on the node is accepted for TCP and UDP in the `FEATHER-ALLOC` (IPv4) and `FEATHER-ALLOC6` (IPv6, through ip6tables) chains, reached by one tagged jump from Docker's `DOCKER-USER` chain. The jump goes before the first DROP, REJECT or RETURN there. Rules match the published address and port with conntrack (`--ctstate DNAT --ctorigdst --ctorigdstport`), consecutive ports are merged into ranges, and loopback and Docker interface allocations are skipped.
+  - Every port allocated to a server on the node is accepted for TCP and UDP in the `AEGISONE-ALLOC` (IPv4) and `AEGISONE-ALLOC6` (IPv6, through ip6tables) chains, reached by one tagged jump from Docker's `DOCKER-USER` chain. The jump goes before the first DROP, REJECT or RETURN there. Rules match the published address and port with conntrack (`--ctstate DNAT --ctorigdst --ctorigdstport`), consecutive ports are merged into ranges, and loopback and Docker interface allocations are skipped.
   - The rules only accept traffic: nothing is dropped or rejected and no chain policy changes. They matter on hosts that filter published container ports in `DOCKER-USER`; without such a filter Docker already lets published ports through.
   - The chains are rewritten in one `iptables-restore --noflush` call that only touches our chain. Wings reconciles on boot, when a server is created, deleted, synced or transferred, when the configuration is updated, and every 60 seconds to repair changes made outside Wings. Running it again without changes does nothing.
   - Turning the setting off, or choosing a backend this version cannot use (`nftables`, `ufw`, `firewalld` are reserved), removes the jumps and chains. Families with rules are remembered in `allocation-firewall.json` in the root directory, so a node that never used the feature runs no firewall command.
   - `GET /api/firewall/allocations` shows the backend, active firewall managers (ufw, firewalld), and per family whether the chain and jump exist and match. `POST /api/firewall/allocations/reconcile` applies the rules, or with `dry_run=1` returns the planned changes. `/api/system` lists the `allocation_firewall` feature.
 - Support for creating servers from backups by @nayskutzu:
   - Restores accept `source_server`, the UUID of the server the backup was made of, so a local or PBS backup of another server on this node, including one kept after its server was deleted, can be restored onto a new server. It must be a UUID because it is part of the backup path. Without it the backup is looked up under the restored server, as before.
-  - `DELETE /api/servers/:server?keep_backups=1` leaves the server's local and PBS backups in place, even when `remove_backups_on_server_delete` is on, and answers with the `X-FeatherWings-Backups-Kept: 1` header.
+  - `DELETE /api/servers/:server?keep_backups=1` leaves the server's local and PBS backups in place, even when `remove_backups_on_server_delete` is on, and answers with the `X-AegisOneWings-Backups-Kept: 1` header.
   - New route `DELETE /api/backups/:server/:backup` deletes a kept backup of a server that no longer exists on the node. It answers 404 when the backup is not there and 409 when the server still exists.
   - `/download/backup` serves kept backups when the panel marks the token as `kept`; the server UUID in the token has to be a canonical UUID.
   - The restore status sent to the panel includes the UUID of the restored server, and `/api/system` lists the `backup_restore_from_source` and `keep_backups_on_delete` features.
@@ -122,7 +126,7 @@
   - Egg YAML config files keep their comments, blank lines, key order, indentation and quoting when values are replaced, and are not rewritten at all when nothing changed. Merge keys are written as plain `<<` (no `!!merge` tag), which js-yaml can read. Ported from pelican/wings#234 and the YAML part of pelican/wings#247.
 - Generated nginx server proxy configs forward WebSocket upgrades (`proxy_http_version 1.1`, `Upgrade` and `Connection` headers) and send `X-Forwarded-Proto`, so WebSocket connections work behind the proxy. (#37) by @Crackhead-gsk
 - Container, install and image pull fixes, partly ported from pelican/wings (#41) by @nayskutzu:
-  - `/etc/passwd` is mounted read-only into server containers again when `system.user.mount_passwd` is enabled (default), and a matching `/etc/group` is now generated and mounted too (`system.user.group_file`, default `/etc/featherpanel/group`), so images that look up the container user no longer show "I have no name!". The files are written after the system user is resolved, so they carry the right UID and GID (the container UID and GID in rootless mode), and a custom server mount on `/etc/passwd` or `/etc/group` takes precedence over the generated file.
+  - `/etc/passwd` is mounted read-only into server containers again when `system.user.mount_passwd` is enabled (default), and a matching `/etc/group` is now generated and mounted too (`system.user.group_file`, default `/etc/aegisone/group`), so images that look up the container user no longer show "I have no name!". The files are written after the system user is resolved, so they carry the right UID and GID (the container UID and GID in rootless mode), and a custom server mount on `/etc/passwd` or `/etc/group` takes precedence over the generated file.
   - If the installer container is removed before its output is read (for example by a container prune), the installation log is skipped instead of crashing Wings. A panic during an installation is now reported to the panel as a failed install and no longer stops the daemon. Ported from pelican/wings#254.
   - Image pulls check the Docker pull stream for errors, so a pull that fails part way (missing manifest, registry rate limit) is reported instead of looking successful, and an existing local image is used as a fallback like for other pull errors. The local image is now looked up by reference, so `alpine:latest` also matches `docker.io/library/alpine:latest`. This also applies to installer images. Pull progress in the console shows a progress bar with percentage and sizes. Ported from pelican/wings#248.
   - One invalid `replace` entry in an egg config file no longer disables all of that file's replacements; only the invalid entries are skipped and logged. Ported from pelican/wings#254.
@@ -149,13 +153,13 @@
 
 ### Added
 
-- Dropbox backups send the archive's Dropbox `content_hash` with the completion report, so the panel can verify the stored file by hash and not only by size. Needs FeatherPanel v1.5.3. (#32) by @nayskutzu
+- Dropbox backups send the archive's Dropbox `content_hash` with the completion report, so the panel can verify the stored file by hash and not only by size. Needs AegisOne v1.5.3. (#32) by @nayskutzu
 
 ### Fixed
 
-- Servers restored when Wings boots only auto start when the panel's auto start setting allows it. Needs FeatherPanel v1.5.3. (#19) by @nayskutzu
-- Turning off crash detection for a server applies live; Wings reads the current setting instead of a per server copy, so no Wings restart is needed. Needs FeatherPanel v1.5.3. (#20) by @nayskutzu
-- After a successful incoming transfer the transferring flag is cleared before the panel is told, so the panel can start the server again (FeatherPanel transfer power restore, #368). (#25) by @nayskutzu
+- Servers restored when Wings boots only auto start when the panel's auto start setting allows it. Needs AegisOne v1.5.3. (#19) by @nayskutzu
+- Turning off crash detection for a server applies live; Wings reads the current setting instead of a per server copy, so no Wings restart is needed. Needs AegisOne v1.5.3. (#20) by @nayskutzu
+- After a successful incoming transfer the transferring flag is cleared before the panel is told, so the panel can start the server again (AegisOne transfer power restore, #368). (#25) by @nayskutzu
 - Filesystem errors keep their not-found error code instead of turning into a generic error. (#17)
 - Environment variables that are `null` in the panel return an empty string instead of logging a warning, and `int32` values no longer panic. (#18)
 - Ported security and bug fixes from pterodactyl/wings and pelican/wings: malformed SFTP Setstat requests no longer crash the node (GHSA-p682-235x-522p), `wings.log` is written through the logrotate wrapper, deauthorizing a user revokes their tokens on every server and only closes their own websockets, and CORS preflights send `Access-Control-Allow-Private-Network`. (#21) by @nayskutzu
@@ -171,12 +175,12 @@
 - CPU burst: servers with a CPU limit can bank unused CFS quota and spend it on short spikes without raising their long term limit (`docker.cpu_burst.enabled`, default on, and `docker.cpu_burst.percent`, default 100). Needs Linux 5.14+ and a writable cgroup hierarchy, otherwise it is skipped with one warning. `docker.cpu_period` (default 100000µs) makes the CFS period configurable; quotas scale with it so CPU limits stay the same. Reported to the panel as the `cpu_burst` feature. Ported from pterodactyl/wings@2cc8a10. by @nayskutzu
 
 - `resumable` backup adapter for bring-your-own storage (Google Drive, OneDrive, Dropbox). The panel opens the upload session and Wings uploads in chunks with retries, `Retry-After` support and resume after failures, without getting long-lived provider credentials (it only gets the session URL and, for Dropbox, a short-lived access token). Restores accept optional `headers` and resume dropped downloads with `Range` requests. `/api/system` now returns `features.resumable_backup_upload`. See `docs/resumable-backups.md`. by @nayskutzu
-- Chunked, resumable file uploads (`/upload/chunk`), so uploads work behind Cloudflare's 100 MB request limit and continue after a reload or network drop. See `docs/chunked-uploads.md`. Needs FeatherPanel v1.5.3 or newer. by @nayskutzu
+- Chunked, resumable file uploads (`/upload/chunk`), so uploads work behind Cloudflare's 100 MB request limit and continue after a reload or network drop. See `docs/chunked-uploads.md`. Needs AegisOne v1.5.3 or newer. by @nayskutzu
 - `system.check_install_exit_code`: mark an install as failed when the install script exits with a non-zero code. It is off by default, and then only a warning is logged. (#23) by @nayskutzu
 - `docker.cpu_shares`: CPU weight for containers that have a CPU limit. The default stays 1024; set it to 0 to use the Docker default. (#23) by @nayskutzu
 - S3 backups upload parts concurrently when the panel sends `max_concurrent_uploads`; otherwise they upload one at a time, as before. (#23) by @nayskutzu
 - The compose example mounts `/run/wings`, where the machine-id files are written. (#23) by @nayskutzu
-- `system.check_install_exit_code` and `docker.cpu_shares` can be set per node from FeatherPanel v1.5.3 (Admin, Nodes, Advanced, #363). (#23)
+- `system.check_install_exit_code` and `docker.cpu_shares` can be set per node from AegisOne v1.5.3 (Admin, Nodes, Advanced, #363). (#23)
 
 ## v1.4.1
 
@@ -193,7 +197,7 @@
 - PBS `fingerprint` is not required: leave it empty for Let's Encrypt/ACME (trusted CA); when unset, inherited `PBS_FINGERPRINT` is cleared so renewals are not pinned to a stale cert. by @nayskutzu
 - Handle SSH channels concurrently to fix 40s freeze by `@xgabi86`(pelican/upstream)
 - Server `restart` now force-destroys the container before start so synced launch parameters take effect (previously `Start` could attach to a still-running instance and leave the old command line).
-- Resource stats no longer stick at `0` after Wings re-attaches to an already-running container (e.g. `systemctl restart featherwings` on Docker 29): the Docker stats stream is retried while the process stays active, and runtime reconcile now sets `running` before Attach so polling is not skipped.
+- Resource stats no longer stick at `0` after Wings re-attaches to an already-running container (e.g. `systemctl restart aegisonewings` on Docker 29): the Docker stats stream is retried while the process stays active, and runtime reconcile now sets `running` before Attach so polling is not skipped.
 - Issues with podman reporting 0% CPU usage. by @nayskutzu
 
 ### Added
@@ -229,15 +233,15 @@
 
 - Safer backup restore handling.
 - Token denylist/UserUUid, qouta aware.
-- Docker API hangs no longer leave servers stuck in `starting`/`stopping` forever: inspect/kill/destroy/create paths use deadlines, and `Terminate` polls with per-call timeouts (FeatherPanel#199).
+- Docker API hangs no longer leave servers stuck in `starting`/`stopping` forever: inspect/kill/destroy/create paths use deadlines, and `Terminate` polls with per-call timeouts (AegisOne#199).
 - FastDL nginx `server_name` no longer falls back to the panel URL; it uses `system.fastdl.public_hostname` (node FQDN), then the SSL cert directory name, then `_`.
-- FastDL now adds `www-data`/`nginx` to the `featherpanel` group and `chmod 755` on the root/data directories so nginx can read server volumes.
+- FastDL now adds `www-data`/`nginx` to the `aegisone` group and `chmod 755` on the root/data directories so nginx can read server volumes.
 
 ### Added
 
 - Temp uploads share: `POST/GET/DELETE /api/servers/{server}/files/share` uploads a server file via multipart (init → PUT parts → complete) and returns a public URL + delete key. Large files (≥256 MiB) run as background jobs.
 - Support for darwin/macOS.
-- Runtime reconciliation for Docker/containerd desync: periodic cron compares Wings state to Docker, detects unresponsive inspects and ghost containers (`Running` with pid 0), surfaces `error` state + `runtime` health on the server API, and recovers safely without crash-loop restarts (FeatherPanel#199).
+- Runtime reconciliation for Docker/containerd desync: periodic cron compares Wings state to Docker, detects unresponsive inspects and ghost containers (`Running` with pid 0), surfaces `error` state + `runtime` health on the server API, and recovers safely without crash-loop restarts (AegisOne#199).
 - `POST /api/servers/{server}/reconcile` force-reconcile action for administrators.
 - Config: `docker.runtime_reconciliation` (`enabled`, `interval_seconds`, `inspect_timeout_seconds`, `stuck_stopping_seconds`, `stuck_starting_seconds`, `unresponsive_threshold`, `recovery_cooldown_seconds`).
 - Live file collaboration over the server websocket (Calagopus-compatible Yjs protocol): `file collab subscribe|unsubscribe|update|awareness|save|reload` with sync/participants/saved/conflict/error events, on-disk conflict detection, and `system.file_collaboration` config.
@@ -381,7 +385,7 @@
 * AlwaysOnline Support for Minecraft!
 * Modules support for wings!
 * Added a firewall manager for servers!
-* Changed the logs upload url to featherpanel api!
+* Changed the logs upload url to aegisone api!
 * Introduced robust reverse proxy support, enabling seamless domain-based access and SSL integration for servers.
 * Introduced a powerful server import feature, allowing seamless migration of files from remote SFTP/FTP sources directly into your servers.
 
@@ -393,7 +397,7 @@
 
 ### Fixed
 
-* Fixed an issue that prevented server transfers from working correctly within FeatherPanel.
+* Fixed an issue that prevented server transfers from working correctly within AegisOne.
 
 ## v1.0.8
 
@@ -405,7 +409,7 @@
 
 ### Added
 
-* Native KVM virtualization support added! You can now run full VMs directly inside FeatherPanel. Thanks to @nayskutzu.
+* Native KVM virtualization support added! You can now run full VMs directly inside AegisOne. Thanks to @nayskutzu.
 * Vastly improved configuration editing experience via new API endpoints—enabling seamless and intuitive modification of Wings settings!
 
 ## v1.0.6
@@ -426,7 +430,7 @@
 
 ### Removed
 
-* Removed the configure command to streamline the experience FeatherWings is now even simpler to set up!
+* Removed the configure command to streamline the experience AegisOneWings is now even simpler to set up!
 
 ## v1.0.4
 
@@ -486,7 +490,7 @@
 
 ### Fixed
 * Fixed a bug with unit testings not being okay
-* Follow featherpanel api logic `fp_<key>`
+* Follow aegisone api logic `aegisone_<key>`
 
 ### Added
 * Users can now set ignore_certificate_errors: true in their config file under the api section, which is perfect for development environments with self-signed certificates. The command line flag will still override this setting if provided.

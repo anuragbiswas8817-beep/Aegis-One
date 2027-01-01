@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -59,8 +59,8 @@ class ServerFromBackupTest extends TestCase
     public static function setUpBeforeClass(): void
     {
         $dir = sys_get_temp_dir();
-        self::$logFile = $dir . '/fp-fake-wings-sfb-' . getmypid() . '.log';
-        self::$routerFile = $dir . '/fp-fake-wings-sfb-' . getmypid() . '.php';
+        self::$logFile = $dir . '/aegisone-fake-wings-sfb-' . getmypid() . '.log';
+        self::$routerFile = $dir . '/aegisone-fake-wings-sfb-' . getmypid() . '.php';
         $log = var_export(self::$logFile, true);
         file_put_contents(self::$routerFile, <<<PHP
 <?php
@@ -130,12 +130,12 @@ PHP);
         global $eventManager;
         $eventManager = $this->savedEventManager;
         foreach ($this->cleanup['backups'] as $uuid) {
-            $this->pdo->prepare('DELETE FROM featherpanel_server_backups WHERE uuid = ?')->execute([$uuid]);
+            $this->pdo->prepare('DELETE FROM aegisone_server_backups WHERE uuid = ?')->execute([$uuid]);
         }
         foreach ($this->cleanup['servers'] as $id) {
             Server::hardDeleteServer($id);
         }
-        $tables = ['allocations' => 'featherpanel_allocations', 'nodes' => 'featherpanel_nodes', 'spells' => 'featherpanel_spells', 'realms' => 'featherpanel_realms', 'locations' => 'featherpanel_locations'];
+        $tables = ['allocations' => 'aegisone_allocations', 'nodes' => 'aegisone_nodes', 'spells' => 'aegisone_spells', 'realms' => 'aegisone_realms', 'locations' => 'aegisone_locations'];
         foreach ($tables as $key => $table) {
             foreach ($this->cleanup[$key] as $id) {
                 $this->pdo->prepare('DELETE FROM ' . $table . ' WHERE id = ?')->execute([$id]);

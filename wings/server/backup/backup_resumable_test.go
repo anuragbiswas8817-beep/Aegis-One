@@ -21,7 +21,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mythicalltd/featherwings/remote"
+	"github.com/mythicalltd/aegisonewings/remote"
 )
 
 // fault is injected on the Nth chunk request (1 based).

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ use App\Chat\WebSpaceSchedule;
 use App\Config\ConfigInterface;
 use App\Helpers\WebSpaceGateway;
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\WebSpacePluginEvents;
 use App\Helpers\WebSpaceScheduleTasks;
 use App\Helpers\WebSpaceActivityLogger;
@@ -362,7 +362,7 @@ class WebSpaceScheduleController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::triggerWebSpaceSchedule($webNode, (string) $space['uuid'], $scheduleId);
+        $daemon = AegisOneQuilldClient::triggerWebSpaceSchedule($webNode, (string) $space['uuid'], $scheduleId);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Failed to trigger schedule',
@@ -444,7 +444,7 @@ class WebSpaceScheduleController
         if (!$webNode) {
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
-        $daemon = FeatherQuilldClient::triggerWebSpaceSchedule($webNode, (string) $space['uuid'], (int) $schedule['id']);
+        $daemon = AegisOneQuilldClient::triggerWebSpaceSchedule($webNode, (string) $space['uuid'], (int) $schedule['id']);
         if (!$daemon['ok']) {
             return ApiResponse::error('Failed to trigger the deploy', 'DAEMON_TRIGGER_FAILED', 502);
         }
@@ -471,7 +471,7 @@ class WebSpaceScheduleController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::abortWebSpaceSchedules($webNode, (string) $space['uuid']);
+        $daemon = AegisOneQuilldClient::abortWebSpaceSchedules($webNode, (string) $space['uuid']);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Failed to abort schedule',
@@ -560,7 +560,7 @@ class WebSpaceScheduleController
     }
 
     /**
-     * Push schedule config to FeatherQuilld. Failures are logged but do not fail the
+     * Push schedule config to AegisOneQuilld. Failures are logged but do not fail the
      * panel mutation - otherwise a slow/unreachable daemon hangs the UI (HTTP 499 /
      * proxy socket hang up) after the DB write already succeeded.
      *
@@ -573,7 +573,7 @@ class WebSpaceScheduleController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::syncWebSpaceSchedules($webNode, (string) $space['uuid']);
+        $daemon = AegisOneQuilldClient::syncWebSpaceSchedules($webNode, (string) $space['uuid']);
         if (!$daemon['ok']) {
             App::getInstance(true)->getLogger()->warning(
                 'WebSpace schedule daemon sync failed for ' . ($space['uuidShort'] ?? $space['uuid'] ?? '?') .

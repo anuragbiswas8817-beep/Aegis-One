@@ -1,9 +1,9 @@
 using System.Net;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 /// <summary>
 /// Talks to the panel's HTTP API on the local port, as the browser would: the session cookie from register or
@@ -25,7 +25,7 @@ public sealed class PanelApi : IDisposable
         {
             Timeout = TimeSpan.FromSeconds(30),
         };
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("feathercli");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("aegisonecli");
         _http.DefaultRequestHeaders.Accept.ParseAdd("application/json");
     }
 
@@ -145,7 +145,7 @@ public sealed class PanelApi : IDisposable
 /// </summary>
 public static class PanelDb
 {
-    public const string Container = "featherpanel_mysql";
+    public const string Container = "aegisone_mysql";
 
     public static async Task<string?> QueryAsync(string sql, CancellationToken ct = default)
     {
@@ -156,7 +156,7 @@ public static class PanelDb
             var r = await Shell.RunAsync("docker", new[]
             {
                 "exec", Container, "sh", "-c",
-                "mariadb -uroot -p\"$MARIADB_ROOT_PASSWORD\" \"${MARIADB_DATABASE:-featherpanel}\" -N -B -e \"$0\"", sql,
+                "mariadb -uroot -p\"$MARIADB_ROOT_PASSWORD\" \"${MARIADB_DATABASE:-aegisone}\" -N -B -e \"$0\"", sql,
             }, ct: cts.Token);
             return r.Ok ? r.Output.Trim() : null;
         }
@@ -173,15 +173,15 @@ public static class PanelDb
     {
         const string sql =
             "SELECT " +
-            "(SELECT COUNT(*) FROM featherpanel_users WHERE deleted='false')," +
-            "(SELECT COUNT(*) FROM featherpanel_servers)," +
-            "(SELECT COUNT(*) FROM featherpanel_servers WHERE status='running')," +
-            "(SELECT COUNT(*) FROM featherpanel_nodes)," +
-            "(SELECT COUNT(*) FROM featherpanel_locations)," +
-            "(SELECT COUNT(*) FROM featherpanel_databases)," +
-            "(SELECT value FROM featherpanel_settings WHERE name='app_name' ORDER BY id DESC LIMIT 1)," +
-            "(SELECT value FROM featherpanel_settings WHERE name='app_url' ORDER BY id DESC LIMIT 1)," +
-            "(SELECT value FROM featherpanel_settings WHERE name='setup_completed' ORDER BY id DESC LIMIT 1)," +
+            "(SELECT COUNT(*) FROM aegisone_users WHERE deleted='false')," +
+            "(SELECT COUNT(*) FROM aegisone_servers)," +
+            "(SELECT COUNT(*) FROM aegisone_servers WHERE status='running')," +
+            "(SELECT COUNT(*) FROM aegisone_nodes)," +
+            "(SELECT COUNT(*) FROM aegisone_locations)," +
+            "(SELECT COUNT(*) FROM aegisone_databases)," +
+            "(SELECT value FROM aegisone_settings WHERE name='app_name' ORDER BY id DESC LIMIT 1)," +
+            "(SELECT value FROM aegisone_settings WHERE name='app_url' ORDER BY id DESC LIMIT 1)," +
+            "(SELECT value FROM aegisone_settings WHERE name='setup_completed' ORDER BY id DESC LIMIT 1)," +
             "(SELECT COALESCE(SUM(data_length+index_length),0) FROM information_schema.tables WHERE table_schema=DATABASE())";
         var line = await QueryAsync(sql, ct);
         return line == null ? null : ParseCounts(line);

@@ -1,10 +1,10 @@
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
-using FeatherCli.Installer.Services;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
+using AegisOneCli.Installer.Services;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 
-namespace FeatherCli.Installer.Flows;
+namespace AegisOneCli.Installer.Flows;
 
 public enum AccessMethod { Nginx, Apache, Direct, CloudflareTunnel }
 
@@ -26,18 +26,18 @@ public static class PanelFlow
     {
         while (true)
         {
-            Banner.Section("FeatherPanel");
+            Banner.Section("AegisOne");
             var source = SourcePanelService.Mode() == "source";
             var installed = DockerPanelService.IsInstalled || source;
             var choices = new List<Choice<Action>>();
             if (!installed)
             {
-                choices.Add(new(Action.Install, "Install FeatherPanel", "(Docker)"));
+                choices.Add(new(Action.Install, "Install AegisOne", "(Docker)"));
                 choices.Add(new(Action.InstallSource, "Install from source", "(PHP + Node on the host; advanced)"));
             }
             if (installed)
             {
-                choices.Add(new(Action.Update, "Update FeatherPanel", source ? "(pull the source and rebuild)" : "(pull new images and restart)"));
+                choices.Add(new(Action.Update, "Update AegisOne", source ? "(pull the source and rebuild)" : "(pull new images and restart)"));
                 if (!source) choices.Add(new(Action.Status, "Status"));
                 choices.Add(source ? new(Action.InstallSource, "Reinstall / repair", "(source)") : new(Action.Install, "Reinstall / repair"));
                 choices.Add(new(Action.Uninstall, "Uninstall", source ? "(source)" : "(bash installer)"));
@@ -73,12 +73,12 @@ public static class PanelFlow
 
         if (!o.SkipSystemUpdate)
         {
-            var env = InstallerOptions.Env("FP_SYSTEM_UPGRADE")?.ToLowerInvariant();
+            var env = InstallerOptions.Env("AEGISONE_SYSTEM_UPGRADE")?.ToLowerInvariant();
             plan.UpgradeSystem = env is "yes" or "y" or "true" or "1" ||
                                  (env == null && Ask.Confirm("Run apt upgrade first? New CVEs land every week; strongly recommended", true));
         }
 
-        if (!o.UseDev && InstallerOptions.Env("FP_DEV") == null && Theme.Interactive)
+        if (!o.UseDev && InstallerOptions.Env("AEGISONE_DEV") == null && Theme.Interactive)
         {
             o.UseDev = Ask.Select("Release channel", new List<Choice<bool>>
             {
@@ -88,7 +88,7 @@ public static class PanelFlow
             if (o.UseDev) o.DevBranch = Ask.Text("Branch", "develop");
         }
 
-        plan.Access = InstallerOptions.Env("FP_ACCESS_METHOD") switch
+        plan.Access = InstallerOptions.Env("AEGISONE_ACCESS_METHOD") switch
         {
             "1" => AccessMethod.CloudflareTunnel,
             "2" => AccessMethod.Nginx,
@@ -104,7 +104,7 @@ public static class PanelFlow
         };
         if (plan.Access == AccessMethod.CloudflareTunnel)
         {
-            plan.Domain = InstallerOptions.Env("FP_HOSTNAME") ?? EnvFile.Get("CF_HOSTNAME");
+            plan.Domain = InstallerOptions.Env("AEGISONE_HOSTNAME") ?? EnvFile.Get("CF_HOSTNAME");
             return plan;
         }
 
@@ -115,11 +115,11 @@ public static class PanelFlow
             return plan;
         }
 
-        plan.Domain = InstallerOptions.Env("FP_DOMAIN") ?? Ask.Text("Panel domain (e.g. panel.example.com)", validate: Ask.Domain);
-        var sslEnv = InstallerOptions.Env("FP_SSL")?.ToLowerInvariant();
+        plan.Domain = InstallerOptions.Env("AEGISONE_DOMAIN") ?? Ask.Text("Panel domain (e.g. panel.example.com)", validate: Ask.Domain);
+        var sslEnv = InstallerOptions.Env("AEGISONE_SSL")?.ToLowerInvariant();
         plan.Ssl = sslEnv != null ? sslEnv is "y" or "yes" or "true" or "1" : Ask.Confirm("Get a free Let's Encrypt certificate (HTTPS)?", true);
         if (plan.Ssl)
-            plan.Email = InstallerOptions.Env("FP_EMAIL") ?? Ask.Text("Email for certificate expiry notices", $"admin@{plan.Domain}", Ask.Email);
+            plan.Email = InstallerOptions.Env("AEGISONE_EMAIL") ?? Ask.Text("Email for certificate expiry notices", $"admin@{plan.Domain}", Ask.Email);
         return plan;
     }
 
@@ -145,18 +145,18 @@ public static class PanelFlow
 
     public static async Task<bool> InstallAsync(SystemInfo sys, InstallerOptions o, InstallerConfig config, PanelPlan? plan)
     {
-        if (!SystemFlow.VirtualizationOk(sys, o, "FeatherPanel")) return false;
+        if (!SystemFlow.VirtualizationOk(sys, o, "AegisOne")) return false;
         if (DockerPanelService.IsInstalled && !o.SkipInstallCheck && plan == null)
         {
             AnsiConsole.Write(new Panel(new Markup(
-                    "FeatherPanel already looks installed here:\n" +
+                    "AegisOne already looks installed here:\n" +
                     (File.Exists(InstallerPaths.InstalledMarker) ? "  [green]✓[/] installation marker\n" : "") +
                     (File.Exists(InstallerPaths.ComposeFile) ? "  [green]✓[/] docker-compose.yml\n" : "") +
                     "[grey](--skip-install-check to skip this question)[/]"))
                 .Header("[yellow] already installed [/]").BorderColor(Theme.Warn).Border(BoxBorder.Rounded));
             if (!Theme.Interactive || o.Unattended)
             {
-                AnsiConsole.MarkupLine("Nothing changed. Update with: [bold]feathercli install update[/]");
+                AnsiConsole.MarkupLine("Nothing changed. Update with: [bold]aegisonecli install update[/]");
                 return false;
             }
             var choice = Ask.Select("What would you like to do?", new List<Choice<int>>
@@ -200,7 +200,7 @@ public static class PanelFlow
             steps.Add(new InstallStep("Register QEMU emulation", ctx => DockerPanelService.SetupQemuAsync(ctx.Log)));
         steps.AddRange(new[]
         {
-            new InstallStep("Prepare /var/www/featherpanel", ctx =>
+            new InstallStep("Prepare /var/www/aegisone", ctx =>
             {
                 Directory.CreateDirectory(InstallerPaths.BackupDir);
                 DockerPanelService.EnsureUpdaterToken(ctx.Log);
@@ -253,12 +253,12 @@ public static class PanelFlow
             }
             catch (Exception ex)
             {
-                ctx.Warn($"'featherpanel' shell command not installed: {ex.Message}");
+                ctx.Warn($"'aegisone' shell command not installed: {ex.Message}");
             }
         }));
 
         Banner.Section("Installing");
-        var runner = new StepRunner("Installing FeatherPanel", steps);
+        var runner = new StepRunner("Installing AegisOne", steps);
         if (!await runner.RunAsync()) return false;
 
         if (plan.Access == AccessMethod.CloudflareTunnel)
@@ -278,7 +278,7 @@ public static class PanelFlow
         }
         catch (PromptCancelledException)
         {
-            AnsiConsole.MarkupLine("[grey]Setup skipped. Run it any time with:[/] feathercli install setup");
+            AnsiConsole.MarkupLine("[grey]Setup skipped. Run it any time with:[/] aegisonecli install setup");
         }
         await ShowDoneAsync(plan, sslIssued, url, setup);
         return true;
@@ -319,14 +319,14 @@ public static class PanelFlow
     {
         var responds = await DockerPanelService.PanelRespondsAsync(plan.Port);
         var body = new Rows(
-            new Markup($"[bold]{Theme.GradientText("FeatherPanel is installed", 0.1, bold: true)}[/]"),
+            new Markup($"[bold]{Theme.GradientText("AegisOne is installed", 0.1, bold: true)}[/]"),
             new Text(""),
             new Markup(setup != null
                 ? $"Open [link={url}][bold underline]{Markup.Escape(url)}[/][/] and sign in as [bold]{Markup.Escape(setup.Username)}[/]."
-                : $"Open [link={url}][bold underline]{Markup.Escape(url)}[/][/] and create the first account; it becomes the admin. [grey](or: feathercli install setup)[/]"),
+                : $"Open [link={url}][bold underline]{Markup.Escape(url)}[/][/] and create the first account; it becomes the admin. [grey](or: aegisonecli install setup)[/]"),
             new Markup(responds ? "[green]✓ The panel answers on the local port.[/]" : "[yellow]The panel isn't answering yet; first boot can take a minute.[/]"),
             new Text(""),
-            new Markup("[grey]Manage later with:[/] feathercli install   [grey]·[/]   featherpanel <command>"),
+            new Markup("[grey]Manage later with:[/] aegisonecli install   [grey]·[/]   aegisone <command>"),
             new Markup($"[grey]Logs:[/] docker compose -f {InstallerPaths.ComposeFile} logs -f"),
             new Markup("[grey]Docs:[/] https://docs.mythical.systems   [grey]Discord:[/] https://discord.mythical.systems"));
         if (plan.Access is AccessMethod.Nginx or AccessMethod.Apache && plan.Ssl && !ssl)
@@ -420,7 +420,7 @@ public static class PanelFlow
                     $"The panel runs the previous images (pinned in {DockerPanelService.RollbackFile}). The next update removes the pin.");
             }
         }));
-        steps.Add(new InstallStep("Global 'featherpanel' command", ctx =>
+        steps.Add(new InstallStep("Global 'aegisone' command", ctx =>
         {
             HostIntegrationService.InstallPanelCommand(ctx.Log);
             return Task.CompletedTask;
@@ -433,9 +433,9 @@ public static class PanelFlow
             await Shell.RunAsync("docker", new[] { "image", "prune", "-f" }, ctx.Log);
         }) { Optional = true });
 
-        var ok = await new StepRunner("Updating FeatherPanel", steps).RunAsync();
-        if (ok) InstallLog.Info("FeatherPanel updated successfully.");
-        else if (rolledBack) InstallLog.Warn("FeatherPanel update failed; previous images restored.");
+        var ok = await new StepRunner("Updating AegisOne", steps).RunAsync();
+        if (ok) InstallLog.Info("AegisOne updated successfully.");
+        else if (rolledBack) InstallLog.Warn("AegisOne update failed; previous images restored.");
         return ok;
     }
 

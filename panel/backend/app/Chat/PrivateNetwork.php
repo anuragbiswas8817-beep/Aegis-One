@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,10 +19,10 @@ namespace App\Chat;
 
 use App\App;
 use App\Helpers\UUIDUtils;
-use App\Services\FeatherProxy\Ipam;
+use App\Services\AegisOneProxy\Ipam;
 
 /**
- * Private networks (FeatherProxy): the networks themselves, the per-node slices of their subnet
+ * Private networks (AegisOneProxy): the networks themselves, the per-node slices of their subnet
  * and the servers attached to them.
  */
 class PrivateNetwork
@@ -33,11 +33,11 @@ class PrivateNetwork
 
     public const MAX_PER_SERVER = 8;
 
-    private static string $table = 'featherpanel_private_networks';
+    private static string $table = 'aegisone_private_networks';
 
-    private static string $slicesTable = 'featherpanel_private_network_slices';
+    private static string $slicesTable = 'aegisone_private_network_slices';
 
-    private static string $serversTable = 'featherpanel_private_network_servers';
+    private static string $serversTable = 'aegisone_private_network_servers';
 
     public static function getTableName(): string
     {
@@ -224,8 +224,8 @@ class PrivateNetwork
             $stmt = $pdo->prepare('SELECT n.*, (SELECT COUNT(*) FROM ' . self::$serversTable . ' m WHERE m.network_id = n.id) AS member_count,
                 u.username AS owner_username, t.name AS team_name
                 FROM ' . self::$table . ' n
-                LEFT JOIN featherpanel_users u ON u.id = n.owner_id
-                LEFT JOIN featherpanel_teams t ON t.id = n.team_id' . $where . '
+                LEFT JOIN aegisone_users u ON u.id = n.owner_id
+                LEFT JOIN aegisone_teams t ON t.id = n.team_id' . $where . '
                 ORDER BY n.id DESC LIMIT :limit OFFSET :offset');
             foreach ($params as $k => $v) {
                 $stmt->bindValue($k, $v);
@@ -253,7 +253,7 @@ class PrivateNetwork
     {
         try {
             $sql = 'SELECT n.*, (SELECT COUNT(*) FROM ' . self::$serversTable . ' m WHERE m.network_id = n.id) AS member_count, t.name AS team_name
-                FROM ' . self::$table . ' n LEFT JOIN featherpanel_teams t ON t.id = n.team_id WHERE n.owner_id = ?';
+                FROM ' . self::$table . ' n LEFT JOIN aegisone_teams t ON t.id = n.team_id WHERE n.owner_id = ?';
             $params = [$userId];
             if ($teamIds !== []) {
                 $sql .= ' OR n.team_id IN (' . implode(',', array_fill(0, count($teamIds), '?')) . ')';
@@ -411,8 +411,8 @@ class PrivateNetwork
             $stmt = Database::getPdoConnection()->prepare('SELECT m.*, s.uuid AS server_uuid, s.uuidShort AS server_uuid_short, s.name AS server_name,
                     s.node_id, s.owner_id AS server_owner_id, n.uuid AS node_uuid, n.name AS node_name
                 FROM ' . self::$serversTable . ' m
-                INNER JOIN featherpanel_servers s ON s.id = m.server_id
-                INNER JOIN featherpanel_nodes n ON n.id = s.node_id
+                INNER JOIN aegisone_servers s ON s.id = m.server_id
+                INNER JOIN aegisone_nodes n ON n.id = s.node_id
                 WHERE m.network_id = :id ORDER BY m.id ASC');
             $stmt->execute(['id' => $networkId]);
 
@@ -741,7 +741,7 @@ class PrivateNetwork
     {
         $stmt = Database::getPdoConnection()->prepare('DELETE sl FROM ' . self::$slicesTable . ' sl
             WHERE sl.network_id = :n AND NOT EXISTS (
-                SELECT 1 FROM ' . self::$serversTable . ' m INNER JOIN featherpanel_servers s ON s.id = m.server_id
+                SELECT 1 FROM ' . self::$serversTable . ' m INNER JOIN aegisone_servers s ON s.id = m.server_id
                 WHERE m.network_id = sl.network_id AND s.node_id = sl.node_id)');
         $stmt->execute(['n' => $networkId]);
     }

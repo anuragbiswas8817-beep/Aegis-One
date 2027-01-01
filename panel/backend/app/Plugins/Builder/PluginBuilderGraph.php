@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -34,7 +34,7 @@ class PluginBuilderGraph
     {
         return [
             ['id' => 'route_request', 'name' => 'Route request', 'group' => 'events', 'description' => 'Starts when this route is called.', 'exec_in' => false, 'exec_out' => ['exec'], 'data_in' => [], 'data_out' => ['request', 'method', 'path', 'query', 'body', 'user', 'server'], 'fields' => []],
-            ['id' => 'panel_event', 'name' => 'Listen to panel event', 'group' => 'events', 'description' => 'Starts when a FeatherPanel event fires. Pick which event on the node.', 'exec_in' => false, 'exec_out' => ['exec'], 'data_in' => [], 'data_out' => ['event', 'payload'], 'fields' => ['event']],
+            ['id' => 'panel_event', 'name' => 'Listen to panel event', 'group' => 'events', 'description' => 'Starts when a AegisOne event fires. Pick which event on the node.', 'exec_in' => false, 'exec_out' => ['exec'], 'data_in' => [], 'data_out' => ['event', 'payload'], 'fields' => ['event']],
             ['id' => 'cron_tick', 'name' => 'Cron tick', 'group' => 'events', 'description' => 'Starts when the cron job runs.', 'exec_in' => false, 'exec_out' => ['exec'], 'data_in' => [], 'data_out' => ['now'], 'fields' => []],
             ['id' => 'cli_start', 'name' => 'CLI command start', 'group' => 'events', 'description' => 'Starts when php fuse runs this plugin command. Args come from the terminal.', 'exec_in' => false, 'exec_out' => ['exec'], 'data_in' => [], 'data_out' => ['args'], 'fields' => []],
             ['id' => 'button_click', 'name' => 'Button click', 'group' => 'events', 'description' => 'Starts when a plugin button runs this graph.', 'exec_in' => false, 'exec_out' => ['exec'], 'data_in' => [], 'data_out' => ['payload'], 'fields' => []],

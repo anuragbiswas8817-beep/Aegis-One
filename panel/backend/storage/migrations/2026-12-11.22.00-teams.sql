@@ -1,8 +1,8 @@
 -- Teams: groups of users that share servers with role based permissions.
--- Personal server ownership (featherpanel_servers.owner_id) and subusers are not changed;
+-- Personal server ownership (aegisone_servers.owner_id) and subusers are not changed;
 -- a team only adds access on top of them. Every statement is guarded so the file is safe to re-run.
 
-CREATE TABLE IF NOT EXISTS `featherpanel_teams` (
+CREATE TABLE IF NOT EXISTS `aegisone_teams` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`uuid` CHAR(36) NOT NULL,
 	`name` VARCHAR(64) NOT NULL,
@@ -13,10 +13,10 @@ CREATE TABLE IF NOT EXISTS `featherpanel_teams` (
 	PRIMARY KEY (`id`),
 	UNIQUE KEY `teams_uuid_unique` (`uuid`),
 	KEY `teams_owner_id_index` (`owner_id`),
-	CONSTRAINT `teams_owner_id_foreign` FOREIGN KEY (`owner_id`) REFERENCES `featherpanel_users` (`id`) ON DELETE CASCADE
+	CONSTRAINT `teams_owner_id_foreign` FOREIGN KEY (`owner_id`) REFERENCES `aegisone_users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-CREATE TABLE IF NOT EXISTS `featherpanel_team_roles` (
+CREATE TABLE IF NOT EXISTS `aegisone_team_roles` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`team_id` INT(11) NOT NULL,
 	`name` VARCHAR(64) NOT NULL,
@@ -27,10 +27,10 @@ CREATE TABLE IF NOT EXISTS `featherpanel_team_roles` (
 	`updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
 	KEY `team_roles_team_id_index` (`team_id`),
-	CONSTRAINT `team_roles_team_id_foreign` FOREIGN KEY (`team_id`) REFERENCES `featherpanel_teams` (`id`) ON DELETE CASCADE
+	CONSTRAINT `team_roles_team_id_foreign` FOREIGN KEY (`team_id`) REFERENCES `aegisone_teams` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-CREATE TABLE IF NOT EXISTS `featherpanel_team_members` (
+CREATE TABLE IF NOT EXISTS `aegisone_team_members` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`team_id` INT(11) NOT NULL,
 	`user_id` INT(11) NOT NULL,
@@ -45,13 +45,13 @@ CREATE TABLE IF NOT EXISTS `featherpanel_team_members` (
 	UNIQUE KEY `team_members_team_user_unique` (`team_id`, `user_id`),
 	KEY `team_members_user_status_index` (`user_id`, `status`),
 	KEY `team_members_role_id_index` (`role_id`),
-	CONSTRAINT `team_members_team_id_foreign` FOREIGN KEY (`team_id`) REFERENCES `featherpanel_teams` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `team_members_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `featherpanel_users` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `team_members_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `featherpanel_team_roles` (`id`) ON DELETE SET NULL,
-	CONSTRAINT `team_members_invited_by_foreign` FOREIGN KEY (`invited_by`) REFERENCES `featherpanel_users` (`id`) ON DELETE SET NULL
+	CONSTRAINT `team_members_team_id_foreign` FOREIGN KEY (`team_id`) REFERENCES `aegisone_teams` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `team_members_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `aegisone_users` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `team_members_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `aegisone_team_roles` (`id`) ON DELETE SET NULL,
+	CONSTRAINT `team_members_invited_by_foreign` FOREIGN KEY (`invited_by`) REFERENCES `aegisone_users` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-CREATE TABLE IF NOT EXISTS `featherpanel_team_servers` (
+CREATE TABLE IF NOT EXISTS `aegisone_team_servers` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`team_id` INT(11) NOT NULL,
 	`server_id` INT(11) NOT NULL,
@@ -60,12 +60,12 @@ CREATE TABLE IF NOT EXISTS `featherpanel_team_servers` (
 	PRIMARY KEY (`id`),
 	UNIQUE KEY `team_servers_team_server_unique` (`team_id`, `server_id`),
 	KEY `team_servers_server_id_index` (`server_id`),
-	CONSTRAINT `team_servers_team_id_foreign` FOREIGN KEY (`team_id`) REFERENCES `featherpanel_teams` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `team_servers_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `featherpanel_servers` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `team_servers_added_by_foreign` FOREIGN KEY (`added_by`) REFERENCES `featherpanel_users` (`id`) ON DELETE SET NULL
+	CONSTRAINT `team_servers_team_id_foreign` FOREIGN KEY (`team_id`) REFERENCES `aegisone_teams` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `team_servers_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `aegisone_servers` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `team_servers_added_by_foreign` FOREIGN KEY (`added_by`) REFERENCES `aegisone_users` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-CREATE TABLE IF NOT EXISTS `featherpanel_team_activities` (
+CREATE TABLE IF NOT EXISTS `aegisone_team_activities` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`team_id` INT(11) NOT NULL,
 	`user_id` INT(11) NULL DEFAULT NULL,
@@ -75,6 +75,6 @@ CREATE TABLE IF NOT EXISTS `featherpanel_team_activities` (
 	`created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
 	KEY `team_activities_team_created_index` (`team_id`, `created_at`),
-	CONSTRAINT `team_activities_team_id_foreign` FOREIGN KEY (`team_id`) REFERENCES `featherpanel_teams` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `team_activities_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `featherpanel_users` (`id`) ON DELETE SET NULL
+	CONSTRAINT `team_activities_team_id_foreign` FOREIGN KEY (`team_id`) REFERENCES `aegisone_teams` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `team_activities_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `aegisone_users` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

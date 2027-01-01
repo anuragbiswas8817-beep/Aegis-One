@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ use App\Helpers\SafeUrlFetcher;
  * Sends one webhook request. The target host is resolved first and must be public unless
  * the admin allows private targets; the request is then pinned to the checked addresses
  * (no DNS rebinding) and redirects are not followed. JSON bodies are signed with
- * HMAC-SHA256 over "timestamp.body" in X-FeatherPanel-Signature.
+ * HMAC-SHA256 over "timestamp.body" in X-AegisOne-Signature.
  */
 final class WebhookSender
 {
@@ -35,7 +35,7 @@ final class WebhookSender
     public const FORMATS = [self::FORMAT_JSON, self::FORMAT_DISCORD];
 
     /** Local development: same as the admin setting, read from the environment. */
-    public const ENV_ALLOW_PRIVATE = 'FEATHERPANEL_WEBHOOKS_ALLOW_PRIVATE';
+    public const ENV_ALLOW_PRIVATE = 'AEGISONE_WEBHOOKS_ALLOW_PRIVATE';
 
     public const SNIPPET_BYTES = 1024;
 
@@ -189,9 +189,9 @@ final class WebhookSender
     {
         $event = (string) ($payload['event'] ?? 'event');
         $data = is_array($payload['data'] ?? null) ? $payload['data'] : [];
-        $appName = 'FeatherPanel';
+        $appName = 'AegisOne';
         try {
-            $appName = (string) (App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel') ?? 'FeatherPanel');
+            $appName = (string) (App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_NAME, 'AegisOne') ?? 'AegisOne');
         } catch (\Throwable) {
         }
 
@@ -279,14 +279,14 @@ final class WebhookSender
         $ts = time();
         $headers = [
             'Content-Type' => 'application/json',
-            'User-Agent' => 'FeatherPanel-Webhooks/1.0',
-            'X-FeatherPanel-Event' => (string) ($payload['event'] ?? ''),
-            'X-FeatherPanel-Delivery' => $deliveryId,
-            'X-FeatherPanel-Timestamp' => (string) $ts,
+            'User-Agent' => 'AegisOne-Webhooks/1.0',
+            'X-AegisOne-Event' => (string) ($payload['event'] ?? ''),
+            'X-AegisOne-Delivery' => $deliveryId,
+            'X-AegisOne-Timestamp' => (string) $ts,
         ];
         $secret = (string) ($webhook['secret_plain'] ?? '');
         if ($secret !== '') {
-            $headers['X-FeatherPanel-Signature'] = self::sign($secret, $ts, $body);
+            $headers['X-AegisOne-Signature'] = self::sign($secret, $ts, $body);
         }
 
         try {

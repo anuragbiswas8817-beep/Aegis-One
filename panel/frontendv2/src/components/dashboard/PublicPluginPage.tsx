@@ -1,8 +1,8 @@
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { Loader2, RefreshCw, AlertTriangle } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { getPluginIframeThemeOverrideCss } from '@/lib/pluginIframeThemeCss';
 import { isCloudflareChallengeDocument, withCacheBuster } from '@/lib/cloudflare-challenge';
 import type { PluginPublicPage } from '@/types/plugin-public-pages';
@@ -79,13 +79,13 @@ export default function PublicPluginPage({ page }: PublicPluginPageProps) {
             const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
             if (!iframeDoc) return;
 
-            const existingStyle = iframeDoc.getElementById('featherpanel-theme-override');
+            const existingStyle = iframeDoc.getElementById('aegisone-theme-override');
             if (existingStyle) {
                 existingStyle.remove();
             }
 
             const root = iframeDoc.documentElement;
-            root.setAttribute('data-fp-theme', theme);
+            root.setAttribute('data-aegisone-theme', theme);
             root.style.colorScheme = theme;
             if (theme === 'light') {
                 root.classList.add('light');
@@ -96,7 +96,7 @@ export default function PublicPluginPage({ page }: PublicPluginPageProps) {
             }
 
             const style = iframeDoc.createElement('style');
-            style.id = 'featherpanel-theme-override';
+            style.id = 'aegisone-theme-override';
             style.textContent = getPluginIframeThemeOverrideCss(
                 theme,
                 theme === 'dark' ? themePack?.tokens.dark : themePack?.tokens.light,
@@ -111,7 +111,7 @@ export default function PublicPluginPage({ page }: PublicPluginPageProps) {
 
     useEffect(() => {
         if (iframeRef.current?.contentWindow) {
-            iframeRef.current.contentWindow.postMessage({ type: 'featherpanel-theme', theme }, window.location.origin);
+            iframeRef.current.contentWindow.postMessage({ type: 'aegisone-theme', theme }, window.location.origin);
             injectThemeStyles();
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -147,7 +147,7 @@ export default function PublicPluginPage({ page }: PublicPluginPageProps) {
         challengeRetryCountRef.current = 0;
         setIframeError(null);
         setIframeLoading(false);
-        iframeRef.current?.contentWindow?.postMessage({ type: 'featherpanel-theme', theme }, window.location.origin);
+        iframeRef.current?.contentWindow?.postMessage({ type: 'aegisone-theme', theme }, window.location.origin);
         setTimeout(() => injectThemeStyles(), 100);
     };
 

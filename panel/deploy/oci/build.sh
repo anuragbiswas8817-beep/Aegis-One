@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build script for FeatherPanel OCI (Open Container Initiative)
+# Build script for AegisOne OCI (Open Container Initiative)
 
 set -eo pipefail
 
@@ -8,12 +8,12 @@ ROOT_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 cd "${ROOT_DIR}"
 
 echo "=========================================="
-echo "  FeatherPanel OCI Builder"
+echo "  AegisOne OCI Builder"
 echo "=========================================="
 echo ""
 
 # Default values
-IMAGE_NAME="${IMAGE_NAME:-featherpanel-oci}"
+IMAGE_NAME="${IMAGE_NAME:-aegisone-oci}"
 IMAGE_TAG="${IMAGE_TAG:-latest}"
 PUSH="${PUSH:-false}"
 REGISTRY="${REGISTRY:-}"
@@ -34,7 +34,7 @@ if [ "$1" == "--help" ] || [ "$1" == "-h" ]; then
     echo "  --push              Push to registry after build"
     echo "  --registry REGISTRY Set registry (e.g., ghcr.io/mythicalltd)"
     echo "  --tag TAG           Set image tag (default: latest)"
-    echo "  --name NAME         Set image name (default: featherpanel-oci)"
+    echo "  --name NAME         Set image name (default: aegisone-oci)"
     echo "  --help, -h          Show this help"
     echo ""
     echo "Environment variables:"
@@ -115,7 +115,7 @@ if docker build "${BUILD_ARGS[@]}" . 2>&1 | tee build.log; then
     echo "Image: $FULL_IMAGE"
     echo ""
     echo "To run locally:"
-    echo "  docker run -d -p 80:80 -v featherpanel_data:/data --name featherpanel $FULL_IMAGE"
+    echo "  docker run -d -p 80:80 -v aegisone_data:/data --name aegisone $FULL_IMAGE"
     echo ""
 
     # Push if requested

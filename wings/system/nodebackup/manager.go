@@ -8,7 +8,7 @@ import (
 	"emperror.dev/errors"
 	"github.com/apex/log"
 
-	"github.com/mythicalltd/featherwings/server"
+	"github.com/mythicalltd/aegisonewings/server"
 )
 
 // ServerStopper stops servers before a full/volumes node backup.

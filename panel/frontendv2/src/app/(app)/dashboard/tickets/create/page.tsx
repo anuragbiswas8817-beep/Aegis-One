@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -34,10 +34,10 @@ import {
     X,
 } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { ServerSelectionModal } from '@/components/dashboard/ServerSelectionModal';
 import { toast } from 'sonner';
 
@@ -279,8 +279,8 @@ export default function CreateTicketPage() {
             <div className='grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]'>
                 <form
                     onSubmit={handleSubmit}
-                    className='fp-surface divide-border/60 min-w-0 divide-y overflow-hidden rounded-lg border'
-                    data-fp-save-shortcut
+                    className='aegisone-surface divide-border/60 min-w-0 divide-y overflow-hidden rounded-lg border'
+                    data-aegisone-save-shortcut
                 >
                     <div className='space-y-2 p-4 sm:p-6'>
                         <Input
@@ -525,7 +525,7 @@ export default function CreateTicketPage() {
                 </form>
 
                 <aside className='space-y-4 lg:sticky lg:top-6 lg:self-start'>
-                    <section className='fp-surface overflow-hidden rounded-lg border'>
+                    <section className='aegisone-surface overflow-hidden rounded-lg border'>
                         <h2 className='border-border/60 border-b px-4 py-3 text-sm font-medium'>
                             {t('tickets.create.preview')}
                         </h2>
@@ -560,7 +560,7 @@ export default function CreateTicketPage() {
                         </div>
                     </section>
 
-                    <section className='fp-surface overflow-hidden rounded-lg border'>
+                    <section className='aegisone-surface overflow-hidden rounded-lg border'>
                         <h2 className='border-border/60 border-b px-4 py-3 text-sm font-medium'>
                             {t('tickets.create.tips_title')}
                         </h2>

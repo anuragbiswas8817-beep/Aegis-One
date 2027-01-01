@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useEffect } from 'react';
 import { eventToCombo, pluginShortcutRegistry } from '@/lib/plugin-sdk/registries';
 import { pluginActionHooks } from '@/lib/plugin-sdk/action-hooks';
-import { FP_ACTIONS } from '@/lib/plugin-sdk/ids';
+import { AEGISONE_ACTIONS } from '@/lib/plugin-sdk/ids';
 
 /**
  * Global shortcut router for plugin-registered combos.
@@ -47,7 +47,7 @@ export function PluginShortcutHost() {
 
             event.preventDefault();
             void (async () => {
-                const ctx = await pluginActionHooks.run(FP_ACTIONS.SHORTCUT_INVOKE, {
+                const ctx = await pluginActionHooks.run(AEGISONE_ACTIONS.SHORTCUT_INVOKE, {
                     shortcutId: shortcut.id,
                     combo: shortcut.combo,
                     actionId: shortcut.actionId ?? null,

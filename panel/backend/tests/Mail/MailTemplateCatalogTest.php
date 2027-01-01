@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -83,11 +83,11 @@ class MailTemplateCatalogTest extends TestCase
         $body = 'Hi {first_name}, welcome to {app_name}.';
         $preview = MailTemplateSupport::preview('Hello {first_name}', $body, [
             'first_name' => 'Ada',
-            'app_name' => 'FeatherPanel',
+            'app_name' => 'AegisOne',
         ]);
 
         $this->assertSame('Hello Ada', $preview['subject']);
-        $this->assertSame('Hi Ada, welcome to FeatherPanel.', $preview['html']);
+        $this->assertSame('Hi Ada, welcome to AegisOne.', $preview['html']);
         $this->assertSame([], $preview['unknown']);
     }
 }

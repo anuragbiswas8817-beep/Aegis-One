@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -89,7 +89,7 @@ export function EditorFileInfo({ fileName, directory, engineLabel, dirty, saving
 
     return (
         <div className='flex min-w-0 items-center gap-3'>
-            <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
+            <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
                 <FileCode className='h-4 w-4' />
             </div>
             <div className='flex min-w-0 flex-col gap-0.5'>

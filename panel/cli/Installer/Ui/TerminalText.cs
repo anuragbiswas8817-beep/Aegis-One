@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace FeatherCli.Installer.Ui;
+namespace AegisOneCli.Installer.Ui;
 
 /// <summary>
 /// Makes text from commands and log files safe to draw inside a layout. Tabs, carriage returns, colour codes and

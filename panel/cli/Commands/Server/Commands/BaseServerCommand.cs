@@ -1,16 +1,16 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
-using FeatherCli.Core.Models;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
+using AegisOneCli.Core.Models;
 using Spectre.Console;
-using ServerModel = FeatherCli.Core.Models.Server;
+using ServerModel = AegisOneCli.Core.Models.Server;
 
-namespace FeatherCli.Commands.Server.Commands;
+namespace AegisOneCli.Commands.Server.Commands;
 
 public abstract class BaseServerCommand
 {
-    protected async Task<ServerModel?> SelectServerInteractivelyAsync(FeatherPanelApiClient apiClient, ConfigManager configManager, string? searchTerm = null)
+    protected async Task<ServerModel?> SelectServerInteractivelyAsync(AegisOneApiClient apiClient, ConfigManager configManager, string? searchTerm = null)
     {
         var serverResponse = await apiClient.GetServersAsync(1, 1000, searchTerm);
         if (serverResponse?.Servers == null || !serverResponse.Servers.Any())
@@ -54,7 +54,7 @@ public abstract class BaseServerCommand
         return selection;
     }
 
-    protected async Task<ServerModel?> FindServerAsync(FeatherPanelApiClient apiClient, string uuid)
+    protected async Task<ServerModel?> FindServerAsync(AegisOneApiClient apiClient, string uuid)
     {
         var serverResponse = await apiClient.GetServersAsync(1, 1000);
         if (serverResponse?.Servers != null)
@@ -66,7 +66,7 @@ public abstract class BaseServerCommand
     }
 
     protected async Task<string?> ResolveServerUuidAsync(
-        FeatherPanelApiClient apiClient,
+        AegisOneApiClient apiClient,
         ConfigManager configManager,
         string? uuid)
     {
@@ -79,17 +79,17 @@ public abstract class BaseServerCommand
         return selected?.UuidShort ?? selected?.Uuid;
     }
 
-    protected async Task<bool> ValidateConfigurationAsync(ConfigManager configManager, FeatherPanelApiClient apiClient)
+    protected async Task<bool> ValidateConfigurationAsync(ConfigManager configManager, AegisOneApiClient apiClient)
     {
         if (!await configManager.IsConfiguredAsync())
         {
-            AnsiConsole.MarkupLine("[red]✗ Configuration not found. Please run 'feathercli config setup' first.[/]");
+            AnsiConsole.MarkupLine("[red]✗ Configuration not found. Please run 'aegisonecli config setup' first.[/]");
             return false;
         }
 
         if (!await apiClient.ValidateConnectionAsync())
         {
-            AnsiConsole.MarkupLine("[red]✗ Failed to connect to FeatherPanel API. Please check your configuration.[/]");
+            AnsiConsole.MarkupLine("[red]✗ Failed to connect to AegisOne API. Please check your configuration.[/]");
             return false;
         }
 

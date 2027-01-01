@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_server_subuser_invites` (
+CREATE TABLE IF NOT EXISTS `aegisone_server_subuser_invites` (
 	`id` INT NOT NULL AUTO_INCREMENT,
 	`server_id` INT(11) NOT NULL,
 	`token_hash` CHAR(64) NOT NULL,
@@ -12,5 +12,5 @@ CREATE TABLE IF NOT EXISTS `featherpanel_server_subuser_invites` (
 	PRIMARY KEY (`id`),
 	UNIQUE KEY `subuser_invites_token_hash_unique` (`token_hash`),
 	KEY `subuser_invites_server_id_index` (`server_id`),
-	CONSTRAINT `subuser_invites_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `featherpanel_servers` (`id`) ON DELETE CASCADE
+	CONSTRAINT `subuser_invites_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `aegisone_servers` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

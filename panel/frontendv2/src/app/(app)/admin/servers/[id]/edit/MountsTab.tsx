@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Loader2 } from 'lucide-react';
@@ -66,7 +66,7 @@ export function MountsTab({ form, setForm, assignableMounts, loading }: MountsTa
                 ) : (
                     <div className='space-y-3'>
                         {assignableMounts.map((m) => (
-                            <div key={m.id} className='fp-surface-inset flex items-start gap-3 rounded-lg border p-4'>
+                            <div key={m.id} className='aegisone-surface-inset flex items-start gap-3 rounded-lg border p-4'>
                                 <Checkbox
                                     id={`mount-${m.id}`}
                                     checked={form.mount_ids.includes(m.id)}

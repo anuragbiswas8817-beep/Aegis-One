@@ -10,17 +10,17 @@ import (
 	"github.com/gin-gonic/gin"
 	"gopkg.in/yaml.v3"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/firewall/allocfw"
-	"github.com/mythicalltd/featherwings/internal/selfupdate"
-	"github.com/mythicalltd/featherwings/router/middleware"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/firewall/allocfw"
+	"github.com/mythicalltd/aegisonewings/internal/selfupdate"
+	"github.com/mythicalltd/aegisonewings/router/middleware"
 )
 
 const configRestartTimeout = 30 * time.Second
 
 // ConfigPatchRequest defines the payload for patching specific config values using dot notation.
 type ConfigPatchRequest struct {
-	Updates map[string]interface{} `json:"updates" binding:"required"` // Map of dot-notation paths to values, e.g. {"api.port": 8080, "system.root_directory": "/var/lib/featherpanel"}
+	Updates map[string]interface{} `json:"updates" binding:"required"` // Map of dot-notation paths to values, e.g. {"api.port": 8080, "system.root_directory": "/var/lib/aegisone"}
 	Restart bool                   `json:"restart,omitempty"`          // Whether to restart wings after update
 }
 
@@ -155,7 +155,7 @@ func putConfigRaw(c *gin.Context) {
 	if req.Restart {
 		restartCmd := config.Get().System.Updates.RestartCommand
 		if restartCmd == "" {
-			restartCmd = "systemctl restart featherwings"
+			restartCmd = "systemctl restart aegisonewings"
 		}
 
 		restartTriggered := queueConfigRestartCommand(restartCmd)
@@ -257,7 +257,7 @@ func patchConfig(c *gin.Context) {
 	if req.Restart {
 		restartCmd := config.Get().System.Updates.RestartCommand
 		if restartCmd == "" {
-			restartCmd = "systemctl restart featherwings"
+			restartCmd = "systemctl restart aegisonewings"
 		}
 
 		restartTriggered := queueConfigRestartCommand(restartCmd)
@@ -317,7 +317,7 @@ func generateConfigSchema() []ConfigSchemaField {
 			Key:         "app_name",
 			Type:        "string",
 			Description: "Application name",
-			Default:     "FeatherPanel",
+			Default:     "AegisOne",
 		},
 		{
 			Key:         "uuid",
@@ -423,44 +423,44 @@ func generateConfigSchema() []ConfigSchemaField {
 				{
 					Key:         "root_directory",
 					Type:        "string",
-					Description: "Root directory for all featherpanel data",
-					Default:     "/var/lib/featherpanel",
+					Description: "Root directory for all aegisone data",
+					Default:     "/var/lib/aegisone",
 				},
 				{
 					Key:         "log_directory",
 					Type:        "string",
 					Description: "Directory for log files",
-					Default:     "/var/log/featherpanel",
+					Default:     "/var/log/aegisone",
 				},
 				{
 					Key:         "data",
 					Type:        "string",
 					Description: "Directory for server data",
-					Default:     "/var/lib/featherpanel/volumes",
+					Default:     "/var/lib/aegisone/volumes",
 				},
 				{
 					Key:         "archive_directory",
 					Type:        "string",
 					Description: "Directory for server archives",
-					Default:     "/var/lib/featherpanel/archives",
+					Default:     "/var/lib/aegisone/archives",
 				},
 				{
 					Key:         "backup_directory",
 					Type:        "string",
 					Description: "Directory for backups",
-					Default:     "/var/lib/featherpanel/backups",
+					Default:     "/var/lib/aegisone/backups",
 				},
 				{
 					Key:         "tmp_directory",
 					Type:        "string",
 					Description: "Directory for temporary files",
-					Default:     "/tmp/featherpanel",
+					Default:     "/tmp/aegisone",
 				},
 				{
 					Key:         "username",
 					Type:        "string",
 					Description: "System user for server files",
-					Default:     "featherpanel",
+					Default:     "aegisone",
 				},
 				{
 					Key:         "timezone",
@@ -537,7 +537,7 @@ func generateConfigSchema() []ConfigSchemaField {
 				{
 					Key:         "allocation_firewall",
 					Type:        "object",
-					Description: "Accept the ports allocated to servers in the FEATHER-ALLOC chains reached from DOCKER-USER",
+					Description: "Accept the ports allocated to servers in the AEGISONE-ALLOC chains reached from DOCKER-USER",
 					Fields: []ConfigSchemaField{
 						{
 							Key:         "enabled",
@@ -656,8 +656,8 @@ func generateConfigSchema() []ConfigSchemaField {
 								{
 									Key:         "namespace",
 									Type:        "string",
-									Description: "PBS namespace for FeatherPanel backups",
-									Default:     "featherpanel",
+									Description: "PBS namespace for AegisOne backups",
+									Default:     "aegisone",
 								},
 								{
 									Key:         "binary",
@@ -731,7 +731,7 @@ func generateConfigSchema() []ConfigSchemaField {
 							Key:         "restart_command",
 							Type:        "string",
 							Description: "Command to execute after update",
-							Default:     "systemctl restart featherwings",
+							Default:     "systemctl restart aegisonewings",
 						},
 						{
 							Key:         "repo_owner",
@@ -743,7 +743,7 @@ func generateConfigSchema() []ConfigSchemaField {
 							Key:         "repo_name",
 							Type:        "string",
 							Description: "GitHub repository name",
-							Default:     "featherwings",
+							Default:     "aegisonewings",
 						},
 					},
 				},
@@ -769,7 +769,7 @@ func generateConfigSchema() []ConfigSchemaField {
 							Key:         "name",
 							Type:        "string",
 							Description: "Network name",
-							Default:     "featherpanel_nw",
+							Default:     "aegisone_nw",
 						},
 						{
 							Key:         "driver",

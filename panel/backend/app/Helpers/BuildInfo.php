@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,15 +23,15 @@ use App\Cache\Cache;
 /**
  * Which commit this panel was built from, and how it compares with the latest nightly.
  *
- * The commit comes from, in order: the FEATHERPANEL_COMMIT environment variable (baked into dev
+ * The commit comes from, in order: the AEGISONE_COMMIT environment variable (baked into dev
  * Docker images by CI), a .build-commit file next to the backend (written into the nightly zip),
  * or the .git checkout the panel runs from.
  */
 class BuildInfo
 {
-    public const REPOSITORY = 'MythicalLTD/FeatherPanel';
+    public const REPOSITORY = 'MythicalLTD/AegisOne';
     /** Tag the nightly workflow moves to every develop commit it publishes. */
-    public const NIGHTLY_REF = 'featherpanel-nightly';
+    public const NIGHTLY_REF = 'aegisone-nightly';
 
     private static bool $commitResolved = false;
     private static ?string $commit = null;
@@ -46,10 +46,10 @@ class BuildInfo
         }
         self::$commitResolved = true;
 
-        foreach (['FEATHERPANEL_COMMIT', 'GIT_COMMIT', 'SOURCE_COMMIT'] as $name) {
+        foreach (['AEGISONE_COMMIT', 'GIT_COMMIT', 'SOURCE_COMMIT'] as $name) {
             $value = self::normalize(getenv($name) ?: ($_ENV[$name] ?? $_SERVER[$name] ?? null));
             if ($value !== null) {
-                self::$source = $name === 'FEATHERPANEL_COMMIT' ? 'image' : 'git';
+                self::$source = $name === 'AEGISONE_COMMIT' ? 'image' : 'git';
 
                 return self::$commit = $value;
             }
@@ -92,7 +92,7 @@ class BuildInfo
     /** "development" for dev images, nightly zips and git checkouts; otherwise the release upstream. */
     public static function channel(): string
     {
-        $env = strtolower(trim((string) getenv('FEATHERPANEL_VERSION_CHANNEL')));
+        $env = strtolower(trim((string) getenv('AEGISONE_VERSION_CHANNEL')));
         if (in_array($env, ['development', 'dev', 'nightly'], true)) {
             return 'development';
         }
@@ -100,9 +100,9 @@ class BuildInfo
         if ($upstream !== '' && $upstream !== 'stable') {
             return $upstream;
         }
-        // Only development images get FEATHERPANEL_COMMIT (docker-dev.yml); GIT_COMMIT and
+        // Only development images get AEGISONE_COMMIT (docker-dev.yml); GIT_COMMIT and
         // SOURCE_COMMIT can come from a hosting platform, so they do not decide the channel.
-        if (self::normalize(getenv('FEATHERPANEL_COMMIT') ?: null) !== null) {
+        if (self::normalize(getenv('AEGISONE_COMMIT') ?: null) !== null) {
             return 'development';
         }
         $backendDir = dirname(__DIR__, 2);
@@ -154,7 +154,7 @@ class BuildInfo
         $context = stream_context_create([
             'http' => [
                 'timeout' => 8,
-                'user_agent' => 'FeatherPanel/' . (defined('APP_VERSION') ? APP_VERSION : 'unknown'),
+                'user_agent' => 'AegisOne/' . (defined('APP_VERSION') ? APP_VERSION : 'unknown'),
                 'header' => "Accept: application/vnd.github+json\r\n",
                 'ignore_errors' => true,
             ],

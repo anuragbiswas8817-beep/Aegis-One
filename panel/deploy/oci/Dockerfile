@@ -1,8 +1,8 @@
-# FeatherPanel All-in-One OCI Dockerfile
+# AegisOne All-in-One OCI Dockerfile
 # Combines MariaDB, Redis, PHP, Next.js, the async runner, and MCP.
 # Usage (from repo root):
-#   docker build -f deploy/oci/Dockerfile -t featherpanel-oci .
-#   docker run -p 80:80 -v featherpanel_data:/home/container/data featherpanel-oci
+#   docker build -f deploy/oci/Dockerfile -t aegisone-oci .
+#   docker run -p 80:80 -v aegisone_data:/home/container/data aegisone-oci
 
 FROM --platform=$BUILDPLATFORM node:24-bookworm AS frontend-builder
 
@@ -14,7 +14,7 @@ RUN pnpm install --frozen-lockfile
 COPY frontendv2/ .
 ARG TARGETARCH
 ARG BUILDARCH
-RUN if [ "$TARGETARCH" = 386 ]; then export FEATHERPANEL_UNOPTIMIZED_IMAGES=1; fi; \
+RUN if [ "$TARGETARCH" = 386 ]; then export AEGISONE_UNOPTIMIZED_IMAGES=1; fi; \
     pnpm build
 
 # Next builds on the host. Replace native runtime dependencies in cross-builds.
@@ -86,7 +86,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     git zip unzip cron openssl libcap2-bin \
     && rm -rf /var/lib/apt/lists/*
 
-# Bind :80 as non-root (FeatherWings / Pterodactyl-style UID containers)
+# Bind :80 as non-root (AegisOneWings / Pterodactyl-style UID containers)
 RUN F="$(command -v frankenphp 2>/dev/null || true)"; \
     if [ -n "$F" ] && command -v setcap >/dev/null 2>&1; then setcap 'cap_net_bind_service=+ep' "$F" || true; fi
 
@@ -141,7 +141,7 @@ RUN --mount=type=cache,target=/root/.composer/cache \
 # Copy rest of backend
 COPY backend/ .
 
-# Game panels (FeatherWings) run the process as a non-root UID; avoid www-data-only paths
+# Game panels (AegisOneWings) run the process as a non-root UID; avoid www-data-only paths
 RUN mkdir -p /var/www/html/bootstrap/cache \
     && chmod -R 0777 /var/www/html/storage /var/www/html/bootstrap/cache \
     && mkdir -p /var/www/html/public/attachments /var/www/html/public/translations \
@@ -226,13 +226,13 @@ setup_env_file() {
         cat >"$ENV_FILE" <<ENVFILE
 DATABASE_HOST=127.0.0.1
 DATABASE_PORT=3306
-DATABASE_DATABASE=${DATABASE_DATABASE:-featherpanel}
-DATABASE_USER=${DATABASE_USER:-featherpanel}
-DATABASE_PASSWORD=${DATABASE_PASSWORD:-featherpanel_password}
+DATABASE_DATABASE=${DATABASE_DATABASE:-aegisone}
+DATABASE_USER=${DATABASE_USER:-aegisone}
+DATABASE_PASSWORD=${DATABASE_PASSWORD:-aegisone_password}
 DATABASE_ENCRYPTION=xchacha20
 DATABASE_ENCRYPTION_KEY=$ENC_KEY
 REDIS_HOST=127.0.0.1
-REDIS_PASSWORD=${REDIS_PASSWORD:-featherpanel_redis}
+REDIS_PASSWORD=${REDIS_PASSWORD:-aegisone_redis}
 ENVFILE
     fi
     if [ "$(id -u)" -eq 0 ]; then
@@ -257,15 +257,15 @@ ensure_data_dirs() {
 
 # Create first admin user if needed
 create_first_admin() {
-    local admin_email="${FEATHERPANEL_ADMIN_EMAIL:-admin@example.com}"
-    local admin_username="${FEATHERPANEL_ADMIN_USERNAME:-admin}"
-    local admin_password="${FEATHERPANEL_ADMIN_PASSWORD:-}"
+    local admin_email="${AEGISONE_ADMIN_EMAIL:-admin@example.com}"
+    local admin_username="${AEGISONE_ADMIN_USERNAME:-admin}"
+    local admin_password="${AEGISONE_ADMIN_PASSWORD:-}"
 
     # Only create if password is provided
     if [ -z "$admin_password" ]; then
         echo "=============================================="
         echo "  FIRST ADMIN USER NOT CREATED"
-        echo "  Set FEATHERPANEL_ADMIN_PASSWORD env var"
+        echo "  Set AEGISONE_ADMIN_PASSWORD env var"
         echo "  or run: docker exec -it <container> php cli saas createuser <username> <email> <firstName> <lastName> <password> [roleId]"
         echo "=============================================="
         return 0
@@ -511,11 +511,11 @@ EOF
 
 # ============================================================================
 # Environment defaults
-ENV DATABASE_DATABASE=featherpanel
-ENV DATABASE_USER=featherpanel
-ENV DATABASE_PASSWORD=featherpanel_password
-ENV REDIS_PASSWORD=featherpanel_redis
-ENV MARIADB_ROOT_PASSWORD=featherpanel_root
+ENV DATABASE_DATABASE=aegisone
+ENV DATABASE_USER=aegisone
+ENV DATABASE_PASSWORD=aegisone_password
+ENV REDIS_PASSWORD=aegisone_redis
+ENV MARIADB_ROOT_PASSWORD=aegisone_root
 ENV PANEL_DOCKER_DEPLOYMENT=true
 ENV TRUST_PROXY_HEADERS=true
 # FrankenPHP tuning (see backend/Caddyfile). Worker mode is the default; FRANKENPHP_WORKER=false for classic.
@@ -523,15 +523,15 @@ ENV PHP_MEMORY_LIMIT=512M \
     FRANKENPHP_MAX_THREADS=auto \
     FRANKENPHP_MAX_WAIT_TIME=30s \
     FRANKENPHP_WORKER=true \
-    FEATHERPANEL_WORKER_MAX_REQUESTS=1000
+    AEGISONE_WORKER_MAX_REQUESTS=1000
 
 # MariaDB init
 COPY <<'EOF' /docker-entrypoint-initdb.d/init.sql
-CREATE DATABASE IF NOT EXISTS featherpanel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER IF NOT EXISTS 'featherpanel'@'127.0.0.1' IDENTIFIED BY 'featherpanel_password';
-CREATE USER IF NOT EXISTS 'featherpanel'@'localhost' IDENTIFIED BY 'featherpanel_password';
-GRANT ALL PRIVILEGES ON featherpanel.* TO 'featherpanel'@'127.0.0.1';
-GRANT ALL PRIVILEGES ON featherpanel.* TO 'featherpanel'@'localhost';
+CREATE DATABASE IF NOT EXISTS aegisone CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER IF NOT EXISTS 'aegisone'@'127.0.0.1' IDENTIFIED BY 'aegisone_password';
+CREATE USER IF NOT EXISTS 'aegisone'@'localhost' IDENTIFIED BY 'aegisone_password';
+GRANT ALL PRIVILEGES ON aegisone.* TO 'aegisone'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON aegisone.* TO 'aegisone'@'localhost';
 FLUSH PRIVILEGES;
 EOF
 
@@ -540,13 +540,13 @@ COPY <<'EOF' /usr/local/bin/entrypoint.sh
 #!/bin/bash
 set -e
 
-# FeatherWings / Wings run server containers as the node UID (non-root). Skip chown
+# AegisOneWings / Wings run server containers as the node UID (non-root). Skip chown
 # to system users, MariaDB/Redis run as the current user, and cron is disabled.
 RUN_AS_ROOT=1
 if [ "$(id -u)" -ne 0 ]; then
     RUN_AS_ROOT=0
     export ENABLE_CRON=false
-    echo "[FeatherPanel OCI] Non-root UID $(id -u) (e.g. FeatherWings): using user-writable paths; cron disabled."
+    echo "[AegisOne OCI] Non-root UID $(id -u) (e.g. AegisOneWings): using user-writable paths; cron disabled."
 fi
 export OCI_RUN_AS_ROOT=$RUN_AS_ROOT
 
@@ -595,13 +595,13 @@ ENVFILE
 
 # Create first admin user if no users exist
 create_first_admin() {
-    local admin_email="${FEATHERPANEL_ADMIN_EMAIL:-admin@example.com}"
-    local admin_username="${FEATHERPANEL_ADMIN_USERNAME:-admin}"
-    local admin_password="${FEATHERPANEL_ADMIN_PASSWORD:-}"
+    local admin_email="${AEGISONE_ADMIN_EMAIL:-admin@example.com}"
+    local admin_username="${AEGISONE_ADMIN_USERNAME:-admin}"
+    local admin_password="${AEGISONE_ADMIN_PASSWORD:-}"
 
     # Only create if password is provided and no users exist
     if [ -z "$admin_password" ]; then
-        echo "WARNING: No admin password set. Set FEATHERPANEL_ADMIN_PASSWORD to create first admin."
+        echo "WARNING: No admin password set. Set AEGISONE_ADMIN_PASSWORD to create first admin."
         echo "Run: docker exec -it <container> php cli saas createuser <username> <email> <firstName> <lastName> <password> [roleId]"
         return 0
     fi
@@ -719,7 +719,7 @@ sysctl -w net.ipv6.conf.default.disable_ipv6=1 2>/dev/null || true
 sysctl -w net.ipv6.conf.lo.disable_ipv6=1 2>/dev/null || true
 
 echo "========================================"
-echo "  FeatherPanel OCI Container"
+echo "  AegisOne OCI Container"
 echo "  All services running in single container"
 echo "  http://localhost"
 echo "========================================"
@@ -749,18 +749,18 @@ exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf
 EOF
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
-# FeatherPanel CLI wrapper + interactive login (Proxmox CT / docker attach)
-COPY deploy/oci/bin/featherpanel /usr/local/bin/featherpanel
-COPY deploy/oci/bin/featherpanel-session.sh /usr/local/bin/featherpanel-session.sh
-RUN chmod +x /usr/local/bin/featherpanel /usr/local/bin/featherpanel-session.sh \
-    && usermod -s /usr/local/bin/featherpanel-session.sh root
+# AegisOne CLI wrapper + interactive login (Proxmox CT / docker attach)
+COPY deploy/oci/bin/aegisone /usr/local/bin/aegisone
+COPY deploy/oci/bin/aegisone-session.sh /usr/local/bin/aegisone-session.sh
+RUN chmod +x /usr/local/bin/aegisone /usr/local/bin/aegisone-session.sh \
+    && usermod -s /usr/local/bin/aegisone-session.sh root
 
 # Create the supervisord config generator script
 COPY <<'EOF' /usr/local/bin/generate-supervisord-conf.sh
 #!/bin/bash
 SUPERVISOR_CONF="/etc/supervisor/conf.d/supervisord.conf"
 
-# Start with base config (FeatherWings: no root → no supervisord user=root, pidfile in /tmp)
+# Start with base config (AegisOneWings: no root → no supervisord user=root, pidfile in /tmp)
 {
     echo '[supervisord]'
     echo 'nodaemon=true'
@@ -777,14 +777,14 @@ SUPERVISOR_CONF="/etc/supervisor/conf.d/supervisord.conf"
 cat >> "$SUPERVISOR_CONF" <<'SUPERVISOR'
 
 [unix_http_server]
-file=/tmp/featherpanel-supervisor.sock
+file=/tmp/aegisone-supervisor.sock
 chmod=0600
 
 [rpcinterface:supervisor]
 supervisor.rpcinterface_factory=supervisor.rpcinterface:make_main_rpcinterface
 
 [supervisorctl]
-serverurl=unix:///tmp/featherpanel-supervisor.sock
+serverurl=unix:///tmp/aegisone-supervisor.sock
 SUPERVISOR
 
 # Add services based on env vars
@@ -858,7 +858,7 @@ stopwaitsecs=30
 priority=4
 SVCFILE
 cat >> "$SUPERVISOR_CONF" <<SVCENV
-environment=SERVER_NAME=":8080",CADDY_ADMIN_ADDRESS="localhost:2020",FEATHERPANEL_ROOT="/var/www/html"
+environment=SERVER_NAME=":8080",CADDY_ADMIN_ADDRESS="localhost:2020",AEGISONE_ROOT="/var/www/html"
 SVCENV
 fi
 
@@ -885,7 +885,7 @@ cat >> "$SUPERVISOR_CONF" <<'SVCFILE'
 [program:mcp]
 command=node dist/index.js
 directory=/mcp
-environment=NODE_ENV="production",FEATHERPANEL_URL="http://127.0.0.1:8080",MCP_HOST="127.0.0.1",MCP_PORT="3001",MCP_TRUST_PROXY="1"
+environment=NODE_ENV="production",AEGISONE_URL="http://127.0.0.1:8080",MCP_HOST="127.0.0.1",MCP_PORT="3001",MCP_TRUST_PROXY="1"
 stdout_logfile=/dev/stdout
 stdout_logfile_maxbytes=0
 stderr_logfile=/dev/stderr

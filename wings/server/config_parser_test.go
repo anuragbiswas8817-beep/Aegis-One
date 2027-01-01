@@ -10,10 +10,10 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/parser"
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/parser"
+	"github.com/mythicalltd/aegisonewings/remote"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 )
 
 func newConfigParserServer(t *testing.T, diskLimit int64, raw string) (*Server, string) {

@@ -1,17 +1,17 @@
 <?php
 
 /*
- * CI helper: ensure a single admin user + API client for feathercli migrate.
- * Writes the private API key to the path in argv[1] (default: /tmp/feathercli-api-key).
+ * CI helper: ensure a single admin user + API client for aegisonecli migrate.
+ * Writes the private API key to the path in argv[1] (default: /tmp/aegisonecli-api-key).
  */
 
 declare(strict_types=1);
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,12 +28,12 @@ use App\App;
 use App\Chat\User;
 use App\Chat\ApiClient;
 
-$outFile = $argv[1] ?? '/tmp/feathercli-api-key';
+$outFile = $argv[1] ?? '/tmp/aegisonecli-api-key';
 
 App::getInstance(false, true, true);
 
 $adminUuid = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
-$adminEmail = 'ci-admin@featherpanel.test';
+$adminEmail = 'ci-admin@aegisone.test';
 
 $existing = User::getUserByUuid($adminUuid);
 if (!$existing) {
@@ -45,7 +45,7 @@ if (!$existing) {
         'email' => $adminEmail,
         'password' => password_hash('CiAdminPassword123!', PASSWORD_BCRYPT),
         'role_id' => 4,
-        'avatar' => 'https://cdn.mythical.systems/featherpanel/logo.png',
+        'avatar' => 'https://cdn.mythical.systems/aegisone/logo.png',
         'remember_token' => bin2hex(random_bytes(16)),
     ]);
     if (!$id) {

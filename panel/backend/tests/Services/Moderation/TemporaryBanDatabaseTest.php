@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -51,7 +51,7 @@ class TemporaryBanDatabaseTest extends TestCase
             'email' => $username . '@example.com',
             'password' => password_hash(self::PASSWORD, PASSWORD_BCRYPT),
             'role_id' => 1,
-            'avatar' => 'https://cdn.mythical.systems/featherpanel/logo.png',
+            'avatar' => 'https://cdn.mythical.systems/aegisone/logo.png',
             'remember_token' => bin2hex(random_bytes(16)),
         ]);
         $this->user = User::getUserByUsername($username);
@@ -59,7 +59,7 @@ class TemporaryBanDatabaseTest extends TestCase
 
     protected function tearDown(): void
     {
-        Database::getPdoConnection()->prepare('DELETE FROM featherpanel_users WHERE id = :id')->execute(['id' => (int) $this->user['id']]);
+        Database::getPdoConnection()->prepare('DELETE FROM aegisone_users WHERE id = :id')->execute(['id' => (int) $this->user['id']]);
     }
 
     public function testOnlyExpiredBansAreLifted(): void

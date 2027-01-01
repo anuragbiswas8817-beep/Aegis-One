@@ -1,5 +1,5 @@
--- Web node S3 backup provider settings + ACME staging flag for FeatherQuilld
-ALTER TABLE `featherpanel_web_nodes`
+-- Web node S3 backup provider settings + ACME staging flag for AegisOneQuilld
+ALTER TABLE `aegisone_web_nodes`
 	ADD COLUMN IF NOT EXISTS `acmeStaging` TINYINT(1) NOT NULL DEFAULT 0 AFTER `acmeEmail`,
 	ADD COLUMN IF NOT EXISTS `backupsProvider` VARCHAR(16) NOT NULL DEFAULT 'local' AFTER `backupsPath`,
 	ADD COLUMN IF NOT EXISTS `backupsS3Endpoint` VARCHAR(191) NULL DEFAULT NULL AFTER `backupsProvider`,

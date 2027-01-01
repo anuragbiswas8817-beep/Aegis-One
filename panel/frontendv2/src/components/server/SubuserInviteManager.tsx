@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,8 +19,8 @@ import * as React from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { Link2, Copy, Trash2, Loader2 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
@@ -185,7 +185,7 @@ export function SubuserInviteManager({
                             <label className='space-y-1 text-xs font-semibold'>
                                 <span>{t('serverSubusers.invites.expiresIn')}</span>
                                 <select
-                                    className='fp-field w-full'
+                                    className='aegisone-field w-full'
                                     value={hours}
                                     onChange={(e) => setHours(e.target.value)}
                                 >

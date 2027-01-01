@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useState } from 'react';
 import { Plus, ShieldCheck, ShieldOff, Eye, Trash2 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
 
@@ -136,7 +136,7 @@ export const IP_RE = /^[0-9a-fA-F:.]{2,45}(\/\d{1,3})?$/;
 
 export function Card({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
     return (
-        <section className='fp-surface rounded-lg border p-5'>
+        <section className='aegisone-surface rounded-lg border p-5'>
             <h3 className='text-sm font-medium'>{title}</h3>
             {hint ? <p className='text-muted-foreground mt-1 mb-4 text-xs'>{hint}</p> : <div className='mb-4' />}
             {children}
@@ -246,7 +246,7 @@ export function ListEditor({
                     placeholder={placeholder}
                     maxLength={200}
                     className={cn(
-                        'fp-surface-inset focus:border-primary min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm outline-none',
+                        'aegisone-surface-inset focus:border-primary min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm outline-none',
                         mono && 'font-mono',
                         error ? 'border-red-500/60' : 'border-border/50',
                     )}
@@ -362,7 +362,7 @@ export function NumberField({
                 onKeyDown={(e) => {
                     if (e.key === 'Enter') commit();
                 }}
-                className='fp-surface-inset focus:border-primary w-full rounded-lg border px-3 py-2 outline-none'
+                className='aegisone-surface-inset focus:border-primary w-full rounded-lg border px-3 py-2 outline-none'
             />
         </label>
     );
@@ -373,7 +373,7 @@ export function BlockOnlyNote({ mode }: { mode: WafMode }) {
     const { t } = useTranslation();
     if (mode === 'block') return null;
     return (
-        <p className='text-foreground fp-surface-inset rounded-lg border p-3 text-sm'>
+        <p className='text-foreground aegisone-surface-inset rounded-lg border p-3 text-sm'>
             {t('webSpaces.wafDashboard.blockOnlyNote')}
         </p>
     );

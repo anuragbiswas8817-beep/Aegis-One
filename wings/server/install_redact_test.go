@@ -10,9 +10,9 @@ import (
 
 	"github.com/docker/docker/client"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/remote"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/remote"
 )
 
 func TestIsSensitiveVariable(t *testing.T) {

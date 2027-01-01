@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,12 +21,12 @@ import { toast } from 'sonner';
 import { ArrowRightLeft, Plus, Trash2 } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Select } from '@/components/ui/select-native';
@@ -64,7 +64,7 @@ export function ProxiesTab() {
         setLoading(true);
         try {
             setLoadError(null);
-            const { data } = await axios.get('/api/admin/featherproxy/proxies');
+            const { data } = await axios.get('/api/admin/aegisoneproxy/proxies');
             setProxies((data.data?.proxies || []) as NetworkProxy[]);
         } catch (e) {
             setLoadError(getApiErrorMessage(e, t, 'admin.privateNetworks.proxies.fetchFailed'));
@@ -83,7 +83,7 @@ export function ProxiesTab() {
         setOpen(true);
         try {
             const [n, w] = await Promise.all([
-                axios.get('/api/admin/featherproxy/nodes'),
+                axios.get('/api/admin/aegisoneproxy/nodes'),
                 axios.get('/api/admin/private-networks', { params: { page: 1, limit: 100 } }),
             ]);
             setNodes(((n.data.data?.nodes || []) as MeshNode[]).filter((x) => x.mesh?.enabled));
@@ -120,7 +120,7 @@ export function ProxiesTab() {
         }
         setSaving(true);
         try {
-            const { data } = await axios.put('/api/admin/featherproxy/proxies', {
+            const { data } = await axios.put('/api/admin/aegisoneproxy/proxies', {
                 node_id: Number(form.node_id),
                 protocol: form.protocol,
                 listen_ip: form.listen_ip.trim() || '0.0.0.0',
@@ -143,7 +143,7 @@ export function ProxiesTab() {
 
     const remove = async (id: number) => {
         try {
-            const { data } = await axios.delete(`/api/admin/featherproxy/proxies/${id}`);
+            const { data } = await axios.delete(`/api/admin/aegisoneproxy/proxies/${id}`);
             toast.success(t('admin.privateNetworks.proxies.deleted'));
             reportPush(data.data?.push, t);
             setConfirmDeleteId(null);

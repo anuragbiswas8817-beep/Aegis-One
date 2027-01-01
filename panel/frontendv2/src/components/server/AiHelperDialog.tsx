@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
@@ -113,7 +113,7 @@ export function AiHelperDialog({ uuidShort, open, onOpenChange, request, onApply
                 {!loading && result && (
                     <div className='space-y-4'>
                         {result.redacted && (
-                            <p className='text-muted-foreground fp-surface-inset rounded-lg border px-3 py-2 text-xs'>
+                            <p className='text-muted-foreground aegisone-surface-inset rounded-lg border px-3 py-2 text-xs'>
                                 {t('servers.aiHelper.redactedNotice')}
                             </p>
                         )}
@@ -123,7 +123,7 @@ export function AiHelperDialog({ uuidShort, open, onOpenChange, request, onApply
                         {result.unified_diff && (
                             <div>
                                 <p className='mb-2 text-sm font-medium'>{t('servers.aiHelper.suggestedDiff')}</p>
-                                <pre className='fp-surface-inset max-h-64 overflow-auto rounded-lg border p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap'>
+                                <pre className='aegisone-surface-inset max-h-64 overflow-auto rounded-lg border p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap'>
                                     {result.unified_diff}
                                 </pre>
                             </div>

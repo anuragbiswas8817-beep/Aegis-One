@@ -18,9 +18,9 @@ import (
 	"emperror.dev/errors"
 	"github.com/apex/log"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/remote"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 )
 
 const (
@@ -490,7 +490,7 @@ func resticConfig() (config.ResticBackups, error) {
 		cfg.Binary = "restic"
 	}
 	if strings.TrimSpace(cfg.Host) == "" {
-		cfg.Host = "featherwings"
+		cfg.Host = "aegisonewings"
 	}
 	if strings.TrimSpace(cfg.Repository) == "" {
 		return cfg, errors.New("backup: restic repository is not configured")

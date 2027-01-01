@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class ServerMetadataBackupExportFilesTest extends TestCase
 {
     public function testMetadataDirectoryConstants(): void
     {
-        $this->assertSame('/.featherpanel-backup', ServerMetadataBackupService::METADATA_DIRECTORY);
+        $this->assertSame('/.aegisone-backup', ServerMetadataBackupService::METADATA_DIRECTORY);
         $this->assertSame(ServerMetadataBackupService::METADATA_DIRECTORY, ServerMetadataBackupService::METADATA_PATH);
     }
 
@@ -66,7 +66,7 @@ class ServerMetadataBackupExportFilesTest extends TestCase
 
         $this->assertStringContainsString('Alpha', $files['README.md']);
         $this->assertStringContainsString('aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee', $files['summary.txt']);
-        $this->assertStringContainsString('FeatherPanel metadata pack', $files['summary.txt']);
+        $this->assertStringContainsString('AegisOne metadata pack', $files['summary.txt']);
 
         $manifest = json_decode($files['manifest.json'], true);
         $this->assertIsArray($manifest);

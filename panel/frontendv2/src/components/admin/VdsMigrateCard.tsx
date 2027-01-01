@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ import axios from 'axios';
 import { toast } from 'sonner';
 import { ArrowRightLeft, Loader2 } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import type { CapacityResponse } from '@/components/admin/VdsCapacityOverview';
 
@@ -101,7 +101,7 @@ export function VdsMigrateCard({
     };
 
     return (
-        <div className='fp-surface mt-6 space-y-3 rounded-lg border p-4'>
+        <div className='aegisone-surface mt-6 space-y-3 rounded-lg border p-4'>
             <p className='flex items-center gap-2 font-semibold'>
                 <ArrowRightLeft className='text-primary h-4 w-4' />
                 {t('admin.vdsMigrate.title')}
@@ -112,7 +112,7 @@ export function VdsMigrateCard({
             ) : (
                 <div className='flex flex-col gap-2 sm:flex-row'>
                     <select
-                        className='fp-field flex-1'
+                        className='aegisone-field flex-1'
                         value={target}
                         onChange={(e) => setTarget(e.target.value)}
                         disabled={busy}

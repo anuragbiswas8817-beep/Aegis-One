@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,8 +20,8 @@ import axios from 'axios';
 import { AlertTriangle, ChevronDown, Database, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { FormDialog, FormField } from '@/components/featherui/FormDialog';
-import { Input } from '@/components/featherui/Input';
+import { FormDialog, FormField } from '@/components/aegisoneui/FormDialog';
+import { Input } from '@/components/aegisoneui/Input';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { WebSpacePageWidgets } from '@/components/webspace/WebSpacePageWidgets';
 import { getApiErrorMessage } from '@/lib/api-errors';
@@ -137,7 +137,7 @@ export function WebSpaceDatabaseDialog({
         >
             <WebSpacePageWidgets pageId='webspace-databases-new'>
                 {blockedReason && (
-                    <p className='text-foreground fp-surface-inset flex items-start gap-2 rounded-lg border px-3 py-2 text-sm [&_svg]:text-amber-500'>
+                    <p className='text-foreground aegisone-surface-inset flex items-start gap-2 rounded-lg border px-3 py-2 text-sm [&_svg]:text-amber-500'>
                         <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0' />
                         {blockedReason}
                     </p>

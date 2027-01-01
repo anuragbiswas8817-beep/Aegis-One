@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,16 +22,16 @@ import { toast } from 'sonner';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { AppWindow, ArrowLeft, LayoutTemplate } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { SizeInput } from '@/components/featherui/SizeInput';
-import { Textarea } from '@/components/featherui/Textarea';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { SizeInput } from '@/components/aegisoneui/SizeInput';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select } from '@/components/ui/select-native';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { WebSpaceDomainsManager, type DomainRoute } from '@/components/webspace/WebSpaceDomainsManager';
 import { WebSpaceDnsZoneEditor } from '@/components/webspace/WebSpaceDnsZoneEditor';
 import { selectableWebPlates, type WebPlateOption } from '@/lib/webplate-switch';
@@ -306,7 +306,7 @@ export default function AdminWebSpaceEditPage() {
                             <ArrowLeft className='mr-2 h-4 w-4' />
                             {t('common.back')}
                         </Button>
-                        <Button size='sm' onClick={() => void save()} loading={saving} data-fp-save-shortcut>
+                        <Button size='sm' onClick={() => void save()} loading={saving} data-aegisone-save-shortcut>
                             {t('common.save_changes')}
                         </Button>
                     </div>
@@ -436,7 +436,7 @@ export default function AdminWebSpaceEditPage() {
                             <Label>{t('admin.webSpaces.form.backend_host')}</Label>
                             <Input
                                 placeholder='127.0.0.1'
-                                data-fp-sensitive=''
+                                data-aegisone-sensitive=''
                                 value={form.backend_host}
                                 onChange={(e) => setForm({ ...form, backend_host: e.target.value })}
                             />

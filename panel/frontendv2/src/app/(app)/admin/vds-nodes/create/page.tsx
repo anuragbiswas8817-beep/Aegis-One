@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
  
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,11 +19,11 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Select } from '@/components/ui/select-native';
 import { Label } from '@/components/ui/label';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
@@ -34,9 +34,9 @@ import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { cn } from '@/lib/utils';
 import { safeBack } from '@/lib/safe-back';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 interface Location {
     id: number;
@@ -298,7 +298,7 @@ export default function CreateVdsNodePage() {
 
             <WidgetRenderer widgets={getWidgets('admin-vds-nodes-create', 'after-header')} />
 
-            <form onSubmit={handleSubmit} className='mt-8 space-y-8' data-fp-save-shortcut>
+            <form onSubmit={handleSubmit} className='mt-8 space-y-8' data-aegisone-save-shortcut>
                 <div className='grid grid-cols-1 gap-8 lg:grid-cols-2'>
                     <div className='space-y-8'>
                         <PageCard title={t('admin.vdsNodes.form.basic_details')} icon={Server}>
@@ -334,7 +334,7 @@ export default function CreateVdsNodePage() {
                                             type='button'
                                             onClick={openLocationPicker}
                                             aria-label={t('admin.vdsNodes.form.select_location')}
-                                            className='fp-surface-inset hover:bg-muted/45 hover:border-border flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-left text-sm transition-colors'
+                                            className='aegisone-surface-inset hover:bg-muted/45 hover:border-border flex h-9 flex-1 cursor-pointer items-center rounded-md border px-3 text-left text-sm transition-colors'
                                         >
                                             {form.location_id && selectedLocationName ? (
                                                 <div className='flex items-center gap-2'>
@@ -368,8 +368,8 @@ export default function CreateVdsNodePage() {
 
                         <PageCard title={t('admin.vdsNodes.form.proxmox')} icon={Server}>
                             <div className='space-y-6'>
-                                <div className='fp-surface rounded-lg border p-4 text-sm'>
-                                    {t('ui.admin.vdsNodes.create.afterCreateOpenFeatherTail')}
+                                <div className='aegisone-surface rounded-lg border p-4 text-sm'>
+                                    {t('ui.admin.vdsNodes.create.afterCreateOpenAegisOneTail')}
                                 </div>
                                 <div className='space-y-2'>
                                     <Label className='text-sm font-medium'>{t('admin.vdsNodes.form.user')}</Label>
@@ -384,7 +384,7 @@ export default function CreateVdsNodePage() {
                                     )}
                                 </div>
                                 <div className='space-y-2'>
-                                    <div className='fp-surface rounded-lg border p-4 text-sm'>
+                                    <div className='aegisone-surface rounded-lg border p-4 text-sm'>
                                         {t('ui.admin.vdsNodes.create.whenCreatingTheAPITokenMake')}{' '}
                                         <span className='font-semibold'>root</span> with{' '}
                                         <span className='font-semibold'>no privilege separation</span>.
@@ -394,7 +394,7 @@ export default function CreateVdsNodePage() {
                                     <Label className='text-sm font-medium'>{t('admin.vdsNodes.form.token_id')}</Label>
                                     <Input
                                         placeholder='mytokenid'
-                                        data-fp-sensitive=''
+                                        data-aegisone-sensitive=''
                                         value={form.token_id}
                                         onChange={(e) => setForm({ ...form, token_id: e.target.value })}
                                         error={!!errors.token_id}
@@ -408,7 +408,7 @@ export default function CreateVdsNodePage() {
                                     <Input
                                         type='password'
                                         placeholder='********'
-                                        data-fp-sensitive=''
+                                        data-aegisone-sensitive=''
                                         value={form.secret}
                                         onChange={(e) => setForm({ ...form, secret: e.target.value })}
                                         error={!!errors.secret}
@@ -428,7 +428,7 @@ export default function CreateVdsNodePage() {
                                     <Label className='text-sm font-medium'>{t('admin.vdsNodes.form.fqdn')}</Label>
                                     <Input
                                         placeholder='proxmox.example.com'
-                                        data-fp-sensitive=''
+                                        data-aegisone-sensitive=''
                                         value={form.fqdn}
                                         onChange={(e) => setForm({ ...form, fqdn: e.target.value })}
                                         error={!!errors.fqdn}
@@ -683,7 +683,7 @@ export default function CreateVdsNodePage() {
                         </div>
 
                         {locationPickerMode === 'create' ? (
-                            <form onSubmit={handleCreateLocationInline} className='space-y-4' data-fp-save-shortcut>
+                            <form onSubmit={handleCreateLocationInline} className='space-y-4' data-aegisone-save-shortcut>
                                 <div className='space-y-2'>
                                     <Label htmlFor='vds-inline-loc-name'>
                                         {t('admin.locations.form.name')}{' '}

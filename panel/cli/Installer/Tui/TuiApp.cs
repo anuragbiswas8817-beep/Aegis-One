@@ -1,12 +1,12 @@
-using FeatherCli.Core.Update;
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
-using FeatherCli.Installer.Tui.Pages;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Core.Update;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
+using AegisOneCli.Installer.Tui.Pages;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherCli.Installer.Tui;
+namespace AegisOneCli.Installer.Tui;
 
 /// <summary>
 /// Full-screen dashboard in a BIOS-like layout: grouped sections on the left, the page with its option menu and
@@ -51,7 +51,7 @@ public sealed class TuiApp
     private readonly AppState _app;
     private readonly List<TuiPage> _pages;
     private readonly OverviewPage _overview;
-    private readonly bool _still = Environment.GetEnvironmentVariable("FEATHERCLI_NO_ANIMATION") != null;
+    private readonly bool _still = Environment.GetEnvironmentVariable("AEGISONECLI_NO_ANIMATION") != null;
     private int _page;
     private int _action;
     private Focus _focus = Focus.Nav;
@@ -98,7 +98,7 @@ public sealed class TuiApp
             new HealthPage(app),
             new LogsPage(app),
         };
-        Theme.Apply(InstallerOptions.Env("FEATHERCLI_THEME") ?? app.Config.Get("TUI_THEME"));
+        Theme.Apply(InstallerOptions.Env("AEGISONECLI_THEME") ?? app.Config.Get("TUI_THEME"));
     }
 
     public async Task RunAsync()
@@ -864,7 +864,7 @@ public sealed class TuiApp
     private IRenderable Header(int width)
     {
         var s = _app.System;
-        var left = $" {Theme.GradientText("◆ FeatherPanel", Phase(70), bold: true)}{(width >= 100 ? " [grey]control center[/]" : "")}";
+        var left = $" {Theme.GradientText("◆ AegisOne", Phase(70), bold: true)}{(width >= 100 ? " [grey]control center[/]" : "")}";
         if (width >= 110)
         {
             var chips = _overview.Chips().ToList();
@@ -929,7 +929,7 @@ public sealed class TuiApp
             if (!_compact) bottom.Add(new Markup($" [green]↓[/][grey]{LiveStats.Rate(_overview.Rx.Last),10}[/] [{Theme.Hex(Theme.Accent)}]↑[/][grey]{LiveStats.Rate(_overview.Tx.Last),10}[/]"));
             bottom.Add(new Text(""));
         }
-        bottom.Add(new Markup($" [grey]feathercli {Markup.Escape(UpdateService.CurrentVersion.Split('+')[0])}[/]"));
+        bottom.Add(new Markup($" [grey]aegisonecli {Markup.Escape(UpdateService.CurrentVersion.Split('+')[0])}[/]"));
         bottom.Add(new Markup($" [grey]theme[/] {Theme.GradientText(Theme.Current.Name, Phase(90))} [grey35]F9[/]"));
 
         var inner = height - 2;
@@ -1382,7 +1382,7 @@ public sealed class TuiApp
         lines.Add($"[grey]Themes: {Markup.Escape(string.Join(", ", Theme.Palettes.Select(p => p.Name)))}.[/]");
         foreach (var note in new[]
                  {
-                     "FEATHERCLI_THEME=<name> picks a theme for one run · FEATHERCLI_NO_MOUSE=1 keeps your terminal's own text selection · FEATHERCLI_NO_ANIMATION=1 stops the colour drift.",
+                     "AEGISONECLI_THEME=<name> picks a theme for one run · AEGISONECLI_NO_MOUSE=1 keeps your terminal's own text selection · AEGISONECLI_NO_ANIMATION=1 stops the colour drift.",
                      $"Everything is logged to {InstallLog.Path}. install.bash stays the supported installer while this one is experimental.",
                  })
             lines.AddRange(MarkdownText.Render(note, width).Select(l => $"[grey]{Markup.Escape(Markup.Remove(l))}[/]"));

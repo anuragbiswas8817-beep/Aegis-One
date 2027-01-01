@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,7 @@ use App\Services\Dns\DnsProviderInterface;
 
 class DnsHost
 {
-    private static string $table = 'featherpanel_dns_hosts';
+    private static string $table = 'aegisone_dns_hosts';
 
     /** @var list<string> */
     private static array $allowedFields = [

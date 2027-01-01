@@ -13,16 +13,16 @@ document covers how to set up Wings on macOS.
   and running
 - [mkcert](https://github.com/FiloSottile/mkcert) for SSL certificates
   (`brew install mkcert`)
-- A featherpanel Panel instance with a node configured for this machine
+- A aegisone Panel instance with a node configured for this machine
 
 ## Setup
 
 ### 1. Create directories
 
 ```bash
-mkdir -p ~/.config/featherpanel
-mkdir -p ~/.local/share/featherpanel/{logs,volumes,archives,backups}
-mkdir -p ~/.featherpanel/tmp
+mkdir -p ~/.config/aegisone
+mkdir -p ~/.local/share/aegisone/{logs,volumes,archives,backups}
+mkdir -p ~/.aegisone/tmp
 ```
 
 ### 2. Generate SSL certificates
@@ -31,8 +31,8 @@ Wings requires HTTPS. Use mkcert to generate locally-trusted certificates:
 
 ```bash
 mkcert -install
-mkcert -cert-file ~/.config/featherpanel/localhost.pem \
-       -key-file ~/.config/featherpanel/localhost-key.pem \
+mkcert -cert-file ~/.config/aegisone/localhost.pem \
+       -key-file ~/.config/aegisone/localhost-key.pem \
        localhost 127.0.0.1
 ```
 
@@ -48,28 +48,28 @@ sudo ln -sf ~/.docker/run/docker.sock /var/run/docker.sock
 ### 4. Configure Wings
 
 After creating the node in the Panel, copy the auto-generated config from
-`/etc/featherpanel/config.yml` (or use `wings configure`) and save it to
-`~/.config/featherpanel/config.yml`. Modify the following settings:
+`/etc/aegisone/config.yml` (or use `wings configure`) and save it to
+`~/.config/aegisone/config.yml`. Modify the following settings:
 
 ```yaml
 api:
   ssl:
     enabled: true
-    cert: /Users/<you>/.config/featherpanel/localhost.pem
-    key: /Users/<you>/.config/featherpanel/localhost-key.pem
+    cert: /Users/<you>/.config/aegisone/localhost.pem
+    key: /Users/<you>/.config/aegisone/localhost-key.pem
 system:
-  root_directory: /Users/<you>/.local/share/featherpanel
-  log_directory: /Users/<you>/.local/share/featherpanel/logs
-  data: /Users/<you>/.local/share/featherpanel/volumes
-  archive_directory: /Users/<you>/.local/share/featherpanel/archives
-  backup_directory: /Users/<you>/.local/share/featherpanel/backups
-  tmp_directory: /Users/<you>/.featherpanel/tmp
+  root_directory: /Users/<you>/.local/share/aegisone
+  log_directory: /Users/<you>/.local/share/aegisone/logs
+  data: /Users/<you>/.local/share/aegisone/volumes
+  archive_directory: /Users/<you>/.local/share/aegisone/archives
+  backup_directory: /Users/<you>/.local/share/aegisone/backups
+  tmp_directory: /Users/<you>/.aegisone/tmp
   user:
     uid: 501    # your UID (run `id -u`)
     gid: 20     # your GID (run `id -g`)
     passwd:
       enable: true
-      directory: /Users/<you>/.config/featherpanel
+      directory: /Users/<you>/.config/aegisone
   machine_id:
     enable: false
   check_permissions_on_boot: false
@@ -82,14 +82,14 @@ Replace `<you>` with your macOS username.
 
 - **All paths under `/Users/`** — Docker Desktop's file sharing only grants the
   VM access to paths under `/Users`, `/Volumes`, `/private`, and `/tmp` by
-  default. Paths like `/var/lib/featherpanel` will not be accessible from inside
+  default. Paths like `/var/lib/aegisone` will not be accessible from inside
   containers.
 - **`uid`/`gid` set to your user** — Wings won't try to create a system user
   via `useradd`.
 - **`machine_id.enable: false`** — Avoids a bind mount of `/etc/machine-id`
   which doesn't exist on macOS.
 - **`check_permissions_on_boot: false`** — Prevents Wings from trying to `chown`
-  server data directories to a featherpanel system user.
+  server data directories to a aegisone system user.
 - **`enable_log_rotate: false`** — macOS doesn't have `/etc/logrotate.d/`.
 
 ### 5. Panel node configuration
@@ -104,7 +104,7 @@ In the Panel, configure the node with:
 ### 6. Start Wings
 
 ```bash
-./wings --config ~/.config/featherpanel/config.yml
+./wings --config ~/.config/aegisone/config.yml
 ```
 
 No `sudo` required. Do not run Wings with `sudo` on macOS — Docker Desktop's VM
@@ -112,7 +112,7 @@ accesses host files as the host user. If Wings runs as root, it creates
 directories owned by `root` that the VM cannot write to, causing containers to
 fail on bind-mounted volumes.
 
-If the Panel shows "is not featherpanel Wings!" after startup, clear the Panel cache:
+If the Panel shows "is not aegisone Wings!" after startup, clear the Panel cache:
 
 ```bash
 php artisan cache:clear

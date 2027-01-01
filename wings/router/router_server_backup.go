@@ -18,12 +18,12 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 
-	"github.com/mythicalltd/featherwings/config"
-	wnet "github.com/mythicalltd/featherwings/internal/network"
-	"github.com/mythicalltd/featherwings/router/middleware"
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/server/backup"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/config"
+	wnet "github.com/mythicalltd/aegisonewings/internal/network"
+	"github.com/mythicalltd/aegisonewings/router/middleware"
+	"github.com/mythicalltd/aegisonewings/server"
+	"github.com/mythicalltd/aegisonewings/server/backup"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 )
 
 type backupDownloadError string

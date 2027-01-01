@@ -1,4 +1,4 @@
-namespace FeatherCli.Installer.Ui;
+namespace AegisOneCli.Installer.Ui;
 
 /// <summary>A rough password strength score (0–4) and the bar drawn under password fields.</summary>
 public static class PasswordMeter
@@ -6,7 +6,7 @@ public static class PasswordMeter
     private static readonly string[] Common =
     {
         "password", "123456", "12345678", "qwerty", "letmein", "admin", "welcome", "iloveyou", "monkey", "dragon",
-        "featherpanel", "changeme", "passw0rd", "abc123", "111111", "football", "baseball", "master", "root",
+        "aegisone", "changeme", "passw0rd", "abc123", "111111", "football", "baseball", "master", "root",
     };
 
     public static int Score(string password)

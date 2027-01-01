@@ -1,4 +1,4 @@
-CREATE TABLE `featherpanel_oidc_providers` (
+CREATE TABLE `aegisone_oidc_providers` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `uuid` CHAR(36) NOT NULL,
   `name` VARCHAR(255) NOT NULL,
@@ -16,6 +16,6 @@ CREATE TABLE `featherpanel_oidc_providers` (
   `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `featherpanel_oidc_providers_uuid_unique` (`uuid`)
+  UNIQUE KEY `aegisone_oidc_providers_uuid_unique` (`uuid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

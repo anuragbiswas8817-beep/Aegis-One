@@ -64,7 +64,7 @@ pub async fn handle_create_task(
                 let mut meta_mut = meta.clone();
                 meta_mut["current_step"] = json!("finalize");
                 
-                sqlx::query("UPDATE featherpanel_vm_tasks SET upid = ?, data = ? WHERE task_id = ?")
+                sqlx::query("UPDATE aegisone_vm_tasks SET upid = ?, data = ? WHERE task_id = ?")
                     .bind(&start_upid)
                     .bind(serde_json::to_string(&meta_mut)?)
                     .bind(task_id)
@@ -143,7 +143,7 @@ async fn initiate_clone(
                 let mut meta_mut = meta.clone();
                 meta_mut["current_step"] = json!("resize");
 
-                sqlx::query("UPDATE featherpanel_vm_tasks SET upid = ?, status = 'running', data = ?, vmid = ? WHERE task_id = ?")
+                sqlx::query("UPDATE aegisone_vm_tasks SET upid = ?, status = 'running', data = ?, vmid = ? WHERE task_id = ?")
                     .bind(&upid)
                     .bind(serde_json::to_string(&meta_mut)?)
                     .bind(vmid)
@@ -314,7 +314,7 @@ async fn handle_resize_step(
             Ok(upid) if !upid.is_empty() => {
                 // Mark that this UPID is a resize so the main loop can retry on timeout
                 // without confusing it with the preceding clone UPID (also step "resize").
-                let task = sqlx::query("SELECT data FROM featherpanel_vm_tasks WHERE task_id = ?")
+                let task = sqlx::query("SELECT data FROM aegisone_vm_tasks WHERE task_id = ?")
                     .bind(task_id)
                     .fetch_one(pool)
                     .await?;
@@ -322,7 +322,7 @@ async fn handle_resize_step(
                 let mut meta_mut: Value = serde_json::from_str(&data_str)?;
                 meta_mut["awaiting_resize"] = json!(true);
 
-                sqlx::query("UPDATE featherpanel_vm_tasks SET upid = ?, data = ? WHERE task_id = ?")
+                sqlx::query("UPDATE aegisone_vm_tasks SET upid = ?, data = ? WHERE task_id = ?")
                     .bind(&upid)
                     .bind(serde_json::to_string(&meta_mut)?)
                     .bind(task_id)
@@ -382,7 +382,7 @@ async fn apply_create_config(
     // CAST cidr to SIGNED so sqlx can also decode the tinyint UNSIGNED column as i64.
     // cidr_from_mysql_row still accepts the native tinyint type if CAST is stripped.
     let ip_row = sqlx::query(
-        "SELECT ip, CAST(cidr AS SIGNED) AS cidr, gateway, assignment_mode FROM featherpanel_vm_ips WHERE id = ?",
+        "SELECT ip, CAST(cidr AS SIGNED) AS cidr, gateway, assignment_mode FROM aegisone_vm_ips WHERE id = ?",
     )
         .bind(ip_id)
         .fetch_optional(pool)
@@ -395,7 +395,7 @@ async fn apply_create_config(
     let assignment_mode: String = ip_row
         .try_get("assignment_mode")
         .unwrap_or_else(|_| "static".to_string());
-    let use_dhcp = assignment_mode == "dhcp" || crate::feathertail::meta_uses_dhcp(meta);
+    let use_dhcp = assignment_mode == "dhcp" || crate::aegisonetail::meta_uses_dhcp(meta);
     
     let memory = meta["memory"].as_i64().unwrap_or(512);
     let cpus = meta["cpus"].as_i64().unwrap_or(1);
@@ -422,12 +422,12 @@ async fn apply_create_config(
             "boot": "order=scsi0",
             "ciuser": ci_user,
             "cipassword": ci_password,
-            "tags": "FeatherPanel-Managed",
-            "description": format!("FeatherPanel Managed VM | IP: {} | Hostname: {} | User: {} | Created: {}", 
+            "tags": "AegisOne-Managed",
+            "description": format!("AegisOne Managed VM | IP: {} | Hostname: {} | User: {} | Created: {}", 
                 ip, hostname, user_uuid, chrono::Utc::now().format("%Y-%m-%d %H:%M:%S"))
         })
     } else {
-        // LXC: DHCP assignment is unsupported (FeatherTail MAC resolve is QEMU-only).
+        // LXC: DHCP assignment is unsupported (AegisOneTail MAC resolve is QEMU-only).
         let net0 = cidr::format_lxc_net(bridge, &ip, cidr, &gateway);
         
         json!({
@@ -436,8 +436,8 @@ async fn apply_create_config(
             "nameserver": "1.1.1.1 8.8.8.8",
             "net0": net0,
             "onboot": if on_boot { 1 } else { 0 },
-            "tags": "FeatherPanel-Managed",
-            "description": format!("FeatherPanel Managed VM | IP: {} | Hostname: {} | User: {} | Created: {}", 
+            "tags": "AegisOne-Managed",
+            "description": format!("AegisOne Managed VM | IP: {} | Hostname: {} | User: {} | Created: {}", 
                 ip, hostname, user_uuid, chrono::Utc::now().format("%Y-%m-%d %H:%M:%S"))
         })
     };
@@ -449,21 +449,21 @@ async fn apply_create_config(
         create_vm_instance_record(pool, task, meta, vmid, node, &ip, &gateway, hostname).await?;
     sync_instance_networks(pool, instance_id, meta, bridge).await?;
 
-    // Register FeatherTail static DHCP lease(s) now that the QEMU MAC exists.
+    // Register AegisOneTail static DHCP lease(s) now that the QEMU MAC exists.
     if use_dhcp && vm_type.as_str() == "qemu" {
-        match crate::feathertail::load_creds_from_node(vm_node_row, encryption_key) {
+        match crate::aegisonetail::load_creds_from_node(vm_node_row, encryption_key) {
             Ok(Some(creds)) => {
-                crate::feathertail::assign_lease(&creds, vmid, hostname, &ip, &gateway, cidr)
+                crate::aegisonetail::assign_lease(&creds, vmid, hostname, &ip, &gateway, cidr)
                     .await
-                    .map_err(|e| anyhow::anyhow!("FeatherTail DHCP lease assign failed: {e}"))?;
+                    .map_err(|e| anyhow::anyhow!("AegisOneTail DHCP lease assign failed: {e}"))?;
             }
             Ok(None) => {
                 return Err(anyhow::anyhow!(
-                    "DHCP IP selected but FeatherTail is not enabled on this VDS node"
+                    "DHCP IP selected but AegisOneTail is not enabled on this VDS node"
                 ));
             }
             Err(e) => {
-                return Err(anyhow::anyhow!("FeatherTail credentials: {e}"));
+                return Err(anyhow::anyhow!("AegisOneTail credentials: {e}"));
             }
         }
     }
@@ -483,12 +483,12 @@ async fn sync_instance_networks(
         // Primary-only create: still record net0 if we have vm_ip_id.
         let vm_ip_id = meta["vm_ip_id"].as_i64().unwrap_or(0);
         if vm_ip_id > 0 {
-            let _ = sqlx::query("DELETE FROM featherpanel_vm_instance_ips WHERE vm_instance_id = ?")
+            let _ = sqlx::query("DELETE FROM aegisone_vm_instance_ips WHERE vm_instance_id = ?")
                 .bind(instance_id)
                 .execute(pool)
                 .await;
             sqlx::query(
-                "INSERT INTO featherpanel_vm_instance_ips
+                "INSERT INTO aegisone_vm_instance_ips
                  (vm_instance_id, vm_ip_id, network_key, bridge, interface_name, is_primary, sort_order)
                  VALUES (?, ?, 'net0', ?, 'eth0', 1, 0)",
             )
@@ -501,7 +501,7 @@ async fn sync_instance_networks(
         return Ok(());
     };
 
-    let _ = sqlx::query("DELETE FROM featherpanel_vm_instance_ips WHERE vm_instance_id = ?")
+    let _ = sqlx::query("DELETE FROM aegisone_vm_instance_ips WHERE vm_instance_id = ?")
         .bind(instance_id)
         .execute(pool)
         .await;
@@ -521,7 +521,7 @@ async fn sync_instance_networks(
         let sort_order = network["sort_order"].as_i64().unwrap_or(index as i64);
 
         sqlx::query(
-            "INSERT INTO featherpanel_vm_instance_ips
+            "INSERT INTO aegisone_vm_instance_ips
              (vm_instance_id, vm_ip_id, network_key, bridge, interface_name, is_primary, sort_order)
              VALUES (?, ?, ?, ?, ?, ?, ?)",
         )
@@ -569,7 +569,7 @@ async fn create_vm_instance_record(
         .filter(|value| !value.is_empty());
     
     let result = sqlx::query(
-        "INSERT INTO featherpanel_vm_instances 
+        "INSERT INTO aegisone_vm_instances 
         (vmid, vm_node_id, user_uuid, pve_node, plan_id, template_id, vm_type, hostname, status, 
          ip_address, gateway, vm_ip_id, notes, backup_limit, memory, cpus, cores, disk_gb, on_boot, external_id)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'stopped', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
@@ -604,7 +604,7 @@ async fn create_vm_instance_record(
     let mut meta_mut = meta.clone();
     meta_mut["instance_id"] = json!(instance_id);
     
-    sqlx::query("UPDATE featherpanel_vm_tasks SET data = ? WHERE task_id = ?")
+    sqlx::query("UPDATE aegisone_vm_tasks SET data = ? WHERE task_id = ?")
         .bind(serde_json::to_string(&meta_mut)?)
         .bind(&task_id)
         .execute(pool)
@@ -623,7 +623,7 @@ async fn finalize_create(
     vm_type: &str,
 ) -> Result<()> {
     if let Some(instance_id) = meta["instance_id"].as_i64() {
-        sqlx::query("UPDATE featherpanel_vm_instances SET status = 'running' WHERE id = ?")
+        sqlx::query("UPDATE aegisone_vm_instances SET status = 'running' WHERE id = ?")
             .bind(instance_id)
             .execute(pool)
             .await?;
@@ -634,29 +634,29 @@ async fn finalize_create(
         }
     }
 
-    // Optional LXC root password via FeatherTail (container must be running).
-    if vm_type == "lxc" && meta["feathertail_enabled"].as_bool().unwrap_or(false) {
+    // Optional LXC root password via AegisOneTail (container must be running).
+    if vm_type == "lxc" && meta["aegisonetail_enabled"].as_bool().unwrap_or(false) {
         let password = meta["ci_password"]
             .as_str()
             .or_else(|| meta["lxc_root_password"].as_str())
             .unwrap_or("")
             .trim();
         if !password.is_empty() && vmid > 0 {
-            match crate::feathertail::load_creds_from_node(vm_node_row, encryption_key) {
+            match crate::aegisonetail::load_creds_from_node(vm_node_row, encryption_key) {
                 Ok(Some(creds)) => {
                     if let Err(e) =
-                        crate::feathertail::set_lxc_root_password(&creds, vmid, password).await
+                        crate::aegisonetail::set_lxc_root_password(&creds, vmid, password).await
                     {
-                        crate::feathertail::warn_lease_err("set LXC root password", e);
+                        crate::aegisonetail::warn_lease_err("set LXC root password", e);
                     }
                 }
                 Ok(None) => {}
-                Err(e) => crate::feathertail::warn_lease_err("load creds for LXC password", e),
+                Err(e) => crate::aegisonetail::warn_lease_err("load creds for LXC password", e),
             }
         }
     }
     
-    sqlx::query("UPDATE featherpanel_vm_tasks SET status = 'completed' WHERE task_id = ?")
+    sqlx::query("UPDATE aegisone_vm_tasks SET status = 'completed' WHERE task_id = ?")
         .bind(task_id)
         .execute(pool)
         .await?;
@@ -686,7 +686,7 @@ fn extract_disk_size(config: &Value, disk_key: &str) -> i64 {
 
 async fn advance_step(pool: &MySqlPool, task_id: &str, next_step: &str) -> Result<()> {
     // Get current task data
-    let task = sqlx::query("SELECT data FROM featherpanel_vm_tasks WHERE task_id = ?")
+    let task = sqlx::query("SELECT data FROM aegisone_vm_tasks WHERE task_id = ?")
         .bind(task_id)
         .fetch_one(pool)
         .await?;
@@ -695,7 +695,7 @@ async fn advance_step(pool: &MySqlPool, task_id: &str, next_step: &str) -> Resul
     let mut meta: Value = serde_json::from_str(&data_str)?;
     meta["current_step"] = json!(next_step);
     
-    sqlx::query("UPDATE featherpanel_vm_tasks SET data = ?, upid = '' WHERE task_id = ?")
+    sqlx::query("UPDATE aegisone_vm_tasks SET data = ?, upid = '' WHERE task_id = ?")
         .bind(serde_json::to_string(&meta)?)
         .bind(task_id)
         .execute(pool)
@@ -739,7 +739,7 @@ pub async fn handle_reinstall_task(
             if meta["old_vmid"].is_null() {
                 let mut meta_mut = meta.clone();
                 meta_mut["old_vmid"] = json!(vmid);
-                sqlx::query("UPDATE featherpanel_vm_tasks SET data = ? WHERE task_id = ?")
+                sqlx::query("UPDATE aegisone_vm_tasks SET data = ? WHERE task_id = ?")
                     .bind(serde_json::to_string(&meta_mut)?)
                     .bind(task_id)
                     .execute(pool)
@@ -780,7 +780,7 @@ pub async fn handle_reinstall_task(
                 let mut meta_mut = meta.clone();
                 meta_mut["current_step"] = json!("finalize");
                 
-                sqlx::query("UPDATE featherpanel_vm_tasks SET upid = ?, data = ? WHERE task_id = ?")
+                sqlx::query("UPDATE aegisone_vm_tasks SET upid = ?, data = ? WHERE task_id = ?")
                     .bind(&start_upid)
                     .bind(serde_json::to_string(&meta_mut)?)
                     .bind(task_id)
@@ -838,14 +838,14 @@ async fn remember_reinstall_bridges(
     task_id: &str,
     bridges: &[(String, String)],
 ) -> Result<()> {
-    let task = sqlx::query("SELECT data FROM featherpanel_vm_tasks WHERE task_id = ?")
+    let task = sqlx::query("SELECT data FROM aegisone_vm_tasks WHERE task_id = ?")
         .bind(task_id)
         .fetch_one(pool)
         .await?;
     let data_str: String = task.try_get("data").unwrap_or_else(|_| "{}".to_string());
     let mut meta: Value = serde_json::from_str(&data_str)?;
     meta["bridges"] = cidr::bridges_to_json(bridges);
-    sqlx::query("UPDATE featherpanel_vm_tasks SET data = ? WHERE task_id = ?")
+    sqlx::query("UPDATE aegisone_vm_tasks SET data = ? WHERE task_id = ?")
         .bind(serde_json::to_string(&meta)?)
         .bind(task_id)
         .execute(pool)
@@ -898,8 +898,8 @@ async fn apply_reinstall_config(
             "boot": format!("order={}", root_disk),
             "ciuser": ci_user,
             "cipassword": ci_password,
-            "tags": "FeatherPanel-Managed",
-            "description": format!("FeatherPanel Managed VM (Reinstalled) | IP: {} | Hostname: {} | User: {} | Reinstalled: {}", 
+            "tags": "AegisOne-Managed",
+            "description": format!("AegisOne Managed VM (Reinstalled) | IP: {} | Hostname: {} | User: {} | Reinstalled: {}", 
                 ip_address, hostname, user_uuid, chrono::Utc::now().format("%Y-%m-%d %H:%M:%S"))
         })
     } else {
@@ -922,8 +922,8 @@ async fn apply_reinstall_config(
             "nameserver": "1.1.1.1 8.8.8.8",
             "net0": net0,
             "onboot": 0,
-            "tags": "FeatherPanel-Managed",
-            "description": format!("FeatherPanel Managed VM (Reinstalled) | IP: {} | Hostname: {} | User: {} | Reinstalled: {}", 
+            "tags": "AegisOne-Managed",
+            "description": format!("AegisOne Managed VM (Reinstalled) | IP: {} | Hostname: {} | User: {} | Reinstalled: {}", 
                 ip_address, hostname, user_uuid, chrono::Utc::now().format("%Y-%m-%d %H:%M:%S"))
         })
     };
@@ -960,7 +960,7 @@ async fn delete_instance_backups(
     let instance_id = meta["instance_id"].as_i64().unwrap_or(0);
     
     if instance_id > 0 {
-        let backups = sqlx::query("SELECT id, volid FROM featherpanel_vm_instance_backups WHERE vm_instance_id = ?")
+        let backups = sqlx::query("SELECT id, volid FROM aegisone_vm_instance_backups WHERE vm_instance_id = ?")
             .bind(instance_id)
             .fetch_all(pool)
             .await?;
@@ -978,7 +978,7 @@ async fn delete_instance_backups(
                 }
             }
             
-            let _ = sqlx::query("DELETE FROM featherpanel_vm_instance_backups WHERE id = ?")
+            let _ = sqlx::query("DELETE FROM aegisone_vm_instance_backups WHERE id = ?")
                 .bind(backup_id)
                 .execute(pool)
                 .await;
@@ -1254,7 +1254,7 @@ async fn update_reinstall_db(
     let instance_id = meta["instance_id"].as_i64().unwrap_or(0);
     
     if instance_id > 0 {
-        let existing_row = sqlx::query("SELECT notes FROM featherpanel_vm_instances WHERE id = ?")
+        let existing_row = sqlx::query("SELECT notes FROM aegisone_vm_instances WHERE id = ?")
             .bind(instance_id)
             .fetch_optional(pool)
             .await?;
@@ -1279,7 +1279,7 @@ async fn update_reinstall_db(
             Some(Value::Object(notes_json).to_string())
         };
 
-        sqlx::query("UPDATE featherpanel_vm_instances SET vmid = ?, pve_node = ?, status = 'stopped', notes = ? WHERE id = ?")
+        sqlx::query("UPDATE aegisone_vm_instances SET vmid = ?, pve_node = ?, status = 'stopped', notes = ? WHERE id = ?")
             .bind(vmid)
             .bind(node)
             .bind(notes_value)
@@ -1291,7 +1291,7 @@ async fn update_reinstall_db(
 
         for (network_key, bridge) in cidr::bridges_from_meta(meta) {
             sqlx::query(
-                "UPDATE featherpanel_vm_instance_ips SET bridge = ? WHERE vm_instance_id = ? AND network_key = ?",
+                "UPDATE aegisone_vm_instance_ips SET bridge = ? WHERE vm_instance_id = ? AND network_key = ?",
             )
             .bind(bridge)
             .bind(instance_id)
@@ -1307,7 +1307,7 @@ async fn update_reinstall_db(
 
 async fn finalize_reinstall(pool: &MySqlPool, task_id: &str, meta: &Value) -> Result<()> {
     if let Some(instance_id) = meta["instance_id"].as_i64() {
-        sqlx::query("UPDATE featherpanel_vm_instances SET status = 'running' WHERE id = ?")
+        sqlx::query("UPDATE aegisone_vm_instances SET status = 'running' WHERE id = ?")
             .bind(instance_id)
             .execute(pool)
             .await?;
@@ -1318,7 +1318,7 @@ async fn finalize_reinstall(pool: &MySqlPool, task_id: &str, meta: &Value) -> Re
         }
     }
     
-    sqlx::query("UPDATE featherpanel_vm_tasks SET status = 'completed' WHERE task_id = ?")
+    sqlx::query("UPDATE aegisone_vm_tasks SET status = 'completed' WHERE task_id = ?")
         .bind(task_id)
         .execute(pool)
         .await?;
@@ -1341,7 +1341,7 @@ pub(super) async fn send_vm_email(pool: &MySqlPool, instance_id: i64, meta: &Val
     info!("📧 Queueing {} email for instance {}", template_name, instance_id);
     
     // Get VM instance details
-    let instance = sqlx::query("SELECT * FROM featherpanel_vm_instances WHERE id = ?")
+    let instance = sqlx::query("SELECT * FROM aegisone_vm_instances WHERE id = ?")
         .bind(instance_id)
         .fetch_optional(pool)
         .await?;
@@ -1357,7 +1357,7 @@ pub(super) async fn send_vm_email(pool: &MySqlPool, instance_id: i64, meta: &Val
     let user_uuid: String = instance.try_get("user_uuid")?;
     
     // Get user details
-    let user = sqlx::query("SELECT * FROM featherpanel_users WHERE uuid = ?")
+    let user = sqlx::query("SELECT * FROM aegisone_users WHERE uuid = ?")
         .bind(&user_uuid)
         .fetch_optional(pool)
         .await?;
@@ -1371,7 +1371,7 @@ pub(super) async fn send_vm_email(pool: &MySqlPool, instance_id: i64, meta: &Val
     };
     
     // Get email template
-    let template = sqlx::query("SELECT subject, body FROM featherpanel_mail_templates WHERE name = ? AND deleted = 'false'")
+    let template = sqlx::query("SELECT subject, body FROM aegisone_mail_templates WHERE name = ? AND deleted = 'false'")
         .bind(template_name)
         .fetch_optional(pool)
         .await?;
@@ -1388,8 +1388,8 @@ pub(super) async fn send_vm_email(pool: &MySqlPool, instance_id: i64, meta: &Val
     let mut placeholders: HashMap<String, String> = HashMap::new();
     
     // App config
-    placeholders.insert("app_name".to_string(), get_config_value(pool, "app_name").await.unwrap_or_else(|_| "FeatherPanel".to_string()));
-    placeholders.insert("app_url".to_string(), get_config_value(pool, "app_url").await.unwrap_or_else(|_| "https://featherpanel.mythical.systems".to_string()));
+    placeholders.insert("app_name".to_string(), get_config_value(pool, "app_name").await.unwrap_or_else(|_| "AegisOne".to_string()));
+    placeholders.insert("app_url".to_string(), get_config_value(pool, "app_url").await.unwrap_or_else(|_| "https://aegisone.mythical.systems".to_string()));
     placeholders.insert("support_url".to_string(), get_config_value(pool, "app_support_url").await.unwrap_or_else(|_| "https://discord.mythical.systems".to_string()));
     
     // User details
@@ -1426,7 +1426,7 @@ pub(super) async fn send_vm_email(pool: &MySqlPool, instance_id: i64, meta: &Val
     
     // Insert into mail queue
     let result = sqlx::query(
-        "INSERT INTO featherpanel_mail_queue (user_uuid, subject, body, status, created_at, updated_at) VALUES (?, ?, ?, 'pending', NOW(), NOW())"
+        "INSERT INTO aegisone_mail_queue (user_uuid, subject, body, status, created_at, updated_at) VALUES (?, ?, ?, 'pending', NOW(), NOW())"
     )
     .bind(&user_uuid)
     .bind(&subject)
@@ -1437,7 +1437,7 @@ pub(super) async fn send_vm_email(pool: &MySqlPool, instance_id: i64, meta: &Val
     let queue_id = result.last_insert_id();
     
     // Insert into mail list
-    sqlx::query("INSERT INTO featherpanel_mail_list (queue_id, user_uuid, created_at, updated_at) VALUES (?, ?, NOW(), NOW())")
+    sqlx::query("INSERT INTO aegisone_mail_list (queue_id, user_uuid, created_at, updated_at) VALUES (?, ?, NOW(), NOW())")
         .bind(queue_id)
         .bind(&user_uuid)
         .execute(pool)
@@ -1454,7 +1454,7 @@ pub(super) async fn send_vm_email(pool: &MySqlPool, instance_id: i64, meta: &Val
 }
 
 async fn get_config_value(pool: &MySqlPool, key: &str) -> Result<String> {
-    let row = sqlx::query("SELECT value FROM featherpanel_settings WHERE `key` = ?")
+    let row = sqlx::query("SELECT value FROM aegisone_settings WHERE `key` = ?")
         .bind(key)
         .fetch_optional(pool)
         .await?;
@@ -1476,7 +1476,7 @@ async fn publish_mail_notification(queue_id: u64) -> Result<()> {
     .to_string();
 
     let _: i32 = connection
-        .publish("featherpanel:mail:pending", payload)
+        .publish("aegisone:mail:pending", payload)
         .await?;
 
     Ok(())
@@ -1503,7 +1503,7 @@ async fn resolve_vm_access_password(
     if vm_type == "lxc" {
         let template_id: i64 = instance.try_get("template_id").unwrap_or(0);
         if template_id > 0 {
-            let template = sqlx::query("SELECT lxc_root_password FROM featherpanel_vm_templates WHERE id = ?")
+            let template = sqlx::query("SELECT lxc_root_password FROM aegisone_vm_templates WHERE id = ?")
                 .bind(template_id)
                 .fetch_optional(pool)
                 .await?;

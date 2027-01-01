@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -47,7 +47,7 @@ class LogHelper
 
         switch ($type) {
             case 'web':
-                return $logDir . 'featherpanel-web.fplog';
+                return $logDir . 'aegisone-web.fplog';
             case 'app':
                 return $logDir . 'App.fplog';
             case 'mail':
@@ -69,7 +69,7 @@ class LogHelper
 
                 return $logDir . 'runner.fplog';
             default:
-                return $logDir . 'featherpanel-web.fplog';
+                return $logDir . 'aegisone-web.fplog';
         }
     }
 
@@ -144,7 +144,7 @@ class LogHelper
      *
      * @return array Upload result with 'success', 'url', 'raw', 'id' or 'error'
      */
-    public static function uploadPaste(string $content, string $source = 'featherpanel'): array
+    public static function uploadPaste(string $content, string $source = 'aegisone'): array
     {
         $content = self::truncateForPaste($content);
 
@@ -220,11 +220,11 @@ class LogHelper
     {
         try {
             $config = App::getInstance(true)->getConfig();
-            if (($config->getSetting(ConfigInterface::FEATHERCLOUD_PASTES_ENABLED, 'true') ?? 'true') !== 'true') {
+            if (($config->getSetting(ConfigInterface::AEGISONECLOUD_PASTES_ENABLED, 'true') ?? 'true') !== 'true') {
                 return null;
             }
 
-            $client = new \App\Services\FeatherCloud\FeatherCloudClient();
+            $client = new \App\Services\AegisOneCloud\AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return null;
             }

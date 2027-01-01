@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class ServerProxyEvent implements PluginEvent
      */
     public static function onServerProxyCreated(): string
     {
-        return 'featherpanel:server:proxy:create';
+        return 'aegisone:server:proxy:create';
     }
 
     /**
@@ -34,6 +34,6 @@ class ServerProxyEvent implements PluginEvent
      */
     public static function onServerProxyDeleted(): string
     {
-        return 'featherpanel:server:proxy:delete';
+        return 'aegisone:server:proxy:delete';
     }
 }

@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_webspace_subuser_invites` (
+CREATE TABLE IF NOT EXISTS `aegisone_webspace_subuser_invites` (
 	`id` INT NOT NULL AUTO_INCREMENT,
 	`webspace_id` INT(11) NOT NULL,
 	`token_hash` CHAR(64) NOT NULL,
@@ -12,5 +12,5 @@ CREATE TABLE IF NOT EXISTS `featherpanel_webspace_subuser_invites` (
 	PRIMARY KEY (`id`),
 	UNIQUE KEY `webspace_subuser_invites_token_hash_unique` (`token_hash`),
 	KEY `webspace_subuser_invites_webspace_id_index` (`webspace_id`),
-	CONSTRAINT `webspace_subuser_invites_webspace_id_foreign` FOREIGN KEY (`webspace_id`) REFERENCES `featherpanel_webspaces` (`id`) ON DELETE CASCADE
+	CONSTRAINT `webspace_subuser_invites_webspace_id_foreign` FOREIGN KEY (`webspace_id`) REFERENCES `aegisone_webspaces` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

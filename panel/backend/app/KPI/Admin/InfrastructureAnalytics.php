@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -34,13 +34,13 @@ class InfrastructureAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total locations
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_locations');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_locations');
         $totalLocations = (int) $stmt->fetchColumn();
 
         // Locations with nodes
         $stmt = $pdo->query('
             SELECT COUNT(DISTINCT location_id) 
-            FROM featherpanel_nodes
+            FROM aegisone_nodes
         ');
         $locationsWithNodes = (int) $stmt->fetchColumn();
 
@@ -68,8 +68,8 @@ class InfrastructureAnalytics
                 l.id as location_id,
                 l.name as location_name,
                 COUNT(n.id) as node_count
-            FROM featherpanel_locations l
-            LEFT JOIN featherpanel_nodes n ON l.id = n.location_id
+            FROM aegisone_locations l
+            LEFT JOIN aegisone_nodes n ON l.id = n.location_id
             GROUP BY l.id, l.name
             ORDER BY node_count DESC
         ');
@@ -94,19 +94,19 @@ class InfrastructureAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total nodes
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_nodes');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_nodes');
         $totalNodes = (int) $stmt->fetchColumn();
 
         // Public nodes
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_nodes WHERE public = 1');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_nodes WHERE public = 1');
         $publicNodes = (int) $stmt->fetchColumn();
 
         // Nodes in maintenance
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_nodes WHERE maintenance_mode = 1');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_nodes WHERE maintenance_mode = 1');
         $maintenanceNodes = (int) $stmt->fetchColumn();
 
         // Nodes behind proxy
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_nodes WHERE behind_proxy = 1');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_nodes WHERE behind_proxy = 1');
         $proxyNodes = (int) $stmt->fetchColumn();
 
         return [
@@ -135,9 +135,9 @@ class InfrastructureAnalytics
                 n.fqdn,
                 l.name as location_name,
                 COUNT(s.id) as server_count
-            FROM featherpanel_nodes n
-            LEFT JOIN featherpanel_servers s ON n.id = s.node_id
-            LEFT JOIN featherpanel_locations l ON n.location_id = l.id
+            FROM aegisone_nodes n
+            LEFT JOIN aegisone_servers s ON n.id = s.node_id
+            LEFT JOIN aegisone_locations l ON n.location_id = l.id
             GROUP BY n.id, n.name, n.fqdn, l.name
             ORDER BY server_count DESC
         ');
@@ -170,8 +170,8 @@ class InfrastructureAnalytics
                 COALESCE(SUM(s.memory), 0) as allocated_memory,
                 COALESCE(SUM(s.disk), 0) as allocated_disk,
                 COUNT(s.id) as server_count
-            FROM featherpanel_nodes n
-            LEFT JOIN featherpanel_servers s ON n.id = s.node_id
+            FROM aegisone_nodes n
+            LEFT JOIN aegisone_servers s ON n.id = s.node_id
             GROUP BY n.id, n.name, n.memory, n.disk
             ORDER BY n.name ASC
         ');
@@ -202,11 +202,11 @@ class InfrastructureAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total allocations
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_allocations');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_allocations');
         $totalAllocations = (int) $stmt->fetchColumn();
 
         // Assigned allocations
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_allocations WHERE server_id IS NOT NULL');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_allocations WHERE server_id IS NOT NULL');
         $assignedAllocations = (int) $stmt->fetchColumn();
 
         // Available allocations
@@ -236,8 +236,8 @@ class InfrastructureAnalytics
                 COUNT(a.id) as total_allocations,
                 SUM(CASE WHEN a.server_id IS NOT NULL THEN 1 ELSE 0 END) as assigned_allocations,
                 SUM(CASE WHEN a.server_id IS NULL THEN 1 ELSE 0 END) as available_allocations
-            FROM featherpanel_nodes n
-            LEFT JOIN featherpanel_allocations a ON n.id = a.node_id
+            FROM aegisone_nodes n
+            LEFT JOIN aegisone_allocations a ON n.id = a.node_id
             GROUP BY n.id, n.name
             ORDER BY total_allocations DESC
         ');
@@ -267,7 +267,7 @@ class InfrastructureAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total database hosts
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_databases');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_databases');
         $totalDatabases = (int) $stmt->fetchColumn();
 
         // Databases by type
@@ -275,7 +275,7 @@ class InfrastructureAnalytics
             SELECT 
                 database_type,
                 COUNT(*) as count
-            FROM featherpanel_databases
+            FROM aegisone_databases
             GROUP BY database_type
             ORDER BY count DESC
         ');
@@ -290,8 +290,8 @@ class InfrastructureAnalytics
             SELECT 
                 n.name as node_name,
                 COUNT(d.id) as count
-            FROM featherpanel_nodes n
-            LEFT JOIN featherpanel_databases d ON n.id = d.node_id
+            FROM aegisone_nodes n
+            LEFT JOIN aegisone_databases d ON n.id = d.node_id
             GROUP BY n.id, n.name
             HAVING count > 0
             ORDER BY count DESC
@@ -345,7 +345,7 @@ class InfrastructureAnalytics
                 COUNT(*) as count,
                 SUM(CASE WHEN server_id IS NOT NULL THEN 1 ELSE 0 END) as assigned,
                 SUM(CASE WHEN server_id IS NULL THEN 1 ELSE 0 END) as available
-            FROM featherpanel_allocations
+            FROM aegisone_allocations
             GROUP BY port
             ORDER BY count DESC
             LIMIT :limit
@@ -384,7 +384,7 @@ class InfrastructureAnalytics
                 COUNT(*) as total_ports,
                 SUM(CASE WHEN server_id IS NOT NULL THEN 1 ELSE 0 END) as assigned_ports,
                 SUM(CASE WHEN server_id IS NULL THEN 1 ELSE 0 END) as available_ports
-            FROM featherpanel_allocations
+            FROM aegisone_allocations
             GROUP BY ip
             ORDER BY total_ports DESC
             LIMIT :limit

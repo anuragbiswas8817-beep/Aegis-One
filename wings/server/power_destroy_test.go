@@ -6,7 +6,7 @@ import (
 	"emperror.dev/errors"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 // Power actions that arrive while a server is being deleted return an error.

@@ -16,9 +16,9 @@ import (
 	"github.com/juju/ratelimit"
 	"github.com/klauspost/pgzip"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/internal/progress"
-	"github.com/mythicalltd/featherwings/internal/ufs"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/internal/progress"
+	"github.com/mythicalltd/aegisonewings/internal/ufs"
 )
 
 const memory = 4 * 1024

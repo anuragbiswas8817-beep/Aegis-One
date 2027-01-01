@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
 
 /**
- * Client for the VPNDetection API (https://docs.vpndetection.io/api?utm_source=github&utm_medium=referral&utm_campaign=integration-featherpanel).
+ * Client for the VPNDetection API (https://docs.vpndetection.io/api?utm_source=github&utm_medium=referral&utm_campaign=integration-aegisone).
  */
 class VpnDetectionIoService
 {
@@ -58,7 +58,7 @@ class VpnDetectionIoService
      */
     public function check(string $ip, string $apiKey = ''): array
     {
-        $headers = ['User-Agent' => 'FeatherPanel-VpnGuard/1.0'];
+        $headers = ['User-Agent' => 'AegisOne-VpnGuard/1.0'];
         if ($apiKey !== '') {
             $headers['X-Api-Key'] = $apiKey;
         }

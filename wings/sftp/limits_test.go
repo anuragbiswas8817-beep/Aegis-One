@@ -3,7 +3,7 @@ package sftp
 import (
 	"testing"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/mythicalltd/aegisonewings/config"
 )
 
 func TestConfiguredLimits(t *testing.T) {

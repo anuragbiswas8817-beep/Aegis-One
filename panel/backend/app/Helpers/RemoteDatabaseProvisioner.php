@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -620,7 +620,7 @@ class RemoteDatabaseProvisioner
      */
     private static function dumpMysql(\PDO $pdo, string $databaseName): string
     {
-        $out = "-- FeatherQuilld dump for `{$databaseName}`\nSET NAMES utf8mb4;\nSET FOREIGN_KEY_CHECKS=0;\n\n";
+        $out = "-- AegisOneQuilld dump for `{$databaseName}`\nSET NAMES utf8mb4;\nSET FOREIGN_KEY_CHECKS=0;\n\n";
         $tables = $pdo->query('SHOW TABLES')->fetchAll(\PDO::FETCH_COLUMN) ?: [];
         foreach ($tables as $table) {
             $table = (string) $table;
@@ -650,7 +650,7 @@ class RemoteDatabaseProvisioner
      */
     private static function dumpPostgres(\PDO $pdo, string $databaseName): string
     {
-        $out = "-- FeatherQuilld dump for \"{$databaseName}\"\n";
+        $out = "-- AegisOneQuilld dump for \"{$databaseName}\"\n";
         $tables = $pdo->query(
             "SELECT tablename FROM pg_catalog.pg_tables WHERE schemaname = 'public' ORDER BY tablename"
         )->fetchAll(\PDO::FETCH_COLUMN) ?: [];
@@ -792,7 +792,7 @@ class RemoteDatabaseProvisioner
             'create' => '_panel_init',
         ]));
         $bw = new \MongoDB\Driver\BulkWrite();
-        $bw->insert(['_id' => 'created_by_featherpanel', 'created_at' => gmdate('c')]);
+        $bw->insert(['_id' => 'created_by_aegisone', 'created_at' => gmdate('c')]);
         $mgr->executeBulkWrite("{$databaseName}._panel_init", $bw);
         $mgr->executeCommand($databaseName, new \MongoDB\Driver\Command([
             'createUser' => $username,
@@ -833,7 +833,7 @@ class RemoteDatabaseProvisioner
     private static function dumpMongo(\MongoDB\Driver\Manager $mgr, string $databaseName): string
     {
         $cols = $mgr->executeCommand($databaseName, new \MongoDB\Driver\Command(['listCollections' => 1]))->toArray();
-        $out = ['featherpanel_mongo_dump' => true, 'database' => $databaseName, 'collections' => []];
+        $out = ['aegisone_mongo_dump' => true, 'database' => $databaseName, 'collections' => []];
         foreach ($cols as $col) {
             $name = (string) ($col->name ?? '');
             if ($name === '' || str_starts_with($name, 'system.')) {
@@ -852,8 +852,8 @@ class RemoteDatabaseProvisioner
     private static function importMongo(\MongoDB\Driver\Manager $mgr, string $databaseName, string $json): void
     {
         $data = json_decode(trim($json), true);
-        if (!is_array($data) || empty($data['featherpanel_mongo_dump']) || !is_array($data['collections'] ?? null)) {
-            throw new \InvalidArgumentException('Invalid MongoDB dump format (expected FeatherPanel JSON dump)');
+        if (!is_array($data) || empty($data['aegisone_mongo_dump']) || !is_array($data['collections'] ?? null)) {
+            throw new \InvalidArgumentException('Invalid MongoDB dump format (expected AegisOne JSON dump)');
         }
         foreach ($data['collections'] as $name => $docs) {
             if (!is_array($docs) || !preg_match('/^[a-zA-Z0-9_.-]+$/', (string) $name)) {
@@ -944,7 +944,7 @@ class RemoteDatabaseProvisioner
     private static function chDump(array $databaseHost, string $databaseName): string
     {
         $tables = self::chQuery($databaseHost, 'SELECT name FROM system.tables WHERE database=' . var_export($databaseName, true) . ' FORMAT TSV');
-        $out = ['featherpanel_clickhouse_dump' => true, 'database' => $databaseName, 'tables' => []];
+        $out = ['aegisone_clickhouse_dump' => true, 'database' => $databaseName, 'tables' => []];
         foreach (preg_split('/\r?\n/', trim($tables)) ?: [] as $table) {
             if ($table === '') {
                 continue;
@@ -967,8 +967,8 @@ class RemoteDatabaseProvisioner
     private static function chImport(array $databaseHost, string $databaseName, string $json): void
     {
         $data = json_decode(trim($json), true);
-        if (!is_array($data) || empty($data['featherpanel_clickhouse_dump']) || !is_array($data['tables'] ?? null)) {
-            throw new \InvalidArgumentException('Invalid ClickHouse dump format (expected FeatherPanel JSON dump)');
+        if (!is_array($data) || empty($data['aegisone_clickhouse_dump']) || !is_array($data['tables'] ?? null)) {
+            throw new \InvalidArgumentException('Invalid ClickHouse dump format (expected AegisOne JSON dump)');
         }
 
         // Validate everything first so a bad entry cannot leave a half-restored database.

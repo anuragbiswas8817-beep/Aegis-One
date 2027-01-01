@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -25,11 +25,11 @@ import { formatDateTimeInTz, formatRelativeTime } from '@/lib/dateUtils';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/featherui/Button';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { ListPagination } from '@/components/featherui/ListPagination';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { Button } from '@/components/aegisoneui/Button';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { Select } from '@/components/ui/select-native';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 

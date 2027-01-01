@@ -15,8 +15,8 @@ import (
 
 	"emperror.dev/errors"
 
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/remote"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 )
 
 const (

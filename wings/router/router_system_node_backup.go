@@ -9,8 +9,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 
-	"github.com/mythicalltd/featherwings/router/middleware"
-	"github.com/mythicalltd/featherwings/system/nodebackup"
+	"github.com/mythicalltd/aegisonewings/router/middleware"
+	"github.com/mythicalltd/aegisonewings/system/nodebackup"
 )
 
 type nodeBackupCreateRequest struct {
@@ -204,7 +204,7 @@ func postSystemNodeBackupRestore(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{
-		"message": "node backup restored; restart featherwings to apply configuration changes",
+		"message": "node backup restored; restart aegisonewings to apply configuration changes",
 		"uuid":    data.UUID,
 	})
 }

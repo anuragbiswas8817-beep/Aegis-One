@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -33,11 +33,11 @@ import {
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { PageCard } from '@/components/featherui/PageCard';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Switch } from '@/components/ui/switch';
@@ -135,7 +135,7 @@ function Segmented<T extends string>({
 
 function OptionRow({ title, hint, children }: { title: string; hint: string; children: ReactNode }) {
     return (
-        <div className='fp-surface-inset flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6'>
+        <div className='aegisone-surface-inset flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6'>
             <div className='min-w-0 space-y-0.5'>
                 <p className='text-sm font-medium'>{title}</p>
                 <p className='text-muted-foreground text-sm'>{hint}</p>
@@ -279,7 +279,7 @@ export function FirewallTab({ nodeId }: { nodeId: string }) {
                 }
             >
                 {state.cluster_enabled === false && (
-                    <div className='fp-surface-inset mb-4 flex gap-3 rounded-lg border p-3 text-sm'>
+                    <div className='aegisone-surface-inset mb-4 flex gap-3 rounded-lg border p-3 text-sm'>
                         <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0 text-amber-600' />
                         <p className='text-muted-foreground'>
                             {t('admin.vdsNodes.firewall_tab.cluster_disabled_hint')}
@@ -287,7 +287,7 @@ export function FirewallTab({ nodeId }: { nodeId: string }) {
                     </div>
                 )}
 
-                <div className='fp-surface-inset mb-4 flex gap-3 rounded-lg border p-3 text-sm'>
+                <div className='aegisone-surface-inset mb-4 flex gap-3 rounded-lg border p-3 text-sm'>
                     <AlertTriangle className='text-muted-foreground mt-0.5 h-4 w-4 shrink-0' />
                     <p className='text-muted-foreground'>{t('admin.vdsNodes.firewall_tab.host_warning')}</p>
                 </div>

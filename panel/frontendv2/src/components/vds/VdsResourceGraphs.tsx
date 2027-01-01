@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ import {
     type TooltipContentProps,
 } from 'recharts';
 import { Activity, Cpu, Database, Globe, HardDrive, RefreshCw, type LucideIcon } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn, formatFileSize } from '@/lib/utils';
 import type { VdsTimeframe } from '@/hooks/useVdsFeatures';
@@ -276,7 +276,7 @@ function GraphCard({
     );
 
     return (
-        <div className='fp-surface-solid hover:border-primary/25 min-w-0 rounded-lg border p-4 transition-colors sm:p-5'>
+        <div className='aegisone-surface-solid hover:border-primary/25 min-w-0 rounded-lg border p-4 transition-colors sm:p-5'>
             <div className='mb-3 flex items-center justify-between gap-2'>
                 <h3 className='flex min-w-0 items-center gap-2 text-sm font-medium'>
                     <Icon className='text-muted-foreground h-4 w-4 shrink-0' />

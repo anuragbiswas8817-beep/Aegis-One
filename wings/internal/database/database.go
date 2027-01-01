@@ -9,9 +9,9 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/internal/models"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/internal/models"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 var (

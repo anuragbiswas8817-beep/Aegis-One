@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -42,7 +42,7 @@ class ZVdsMonitor implements TimeTask
         $config = App::getInstance(false, true)->getConfig();
         $minutes = max(1, min(60, (int) $config->getSetting(ConfigInterface::VDS_MONITOR_INTERVAL_MINUTES, '5')));
         $cron = new Cron('vds-monitor', $minutes . 'M');
-        $force = getenv('FP_CRON_FORCE') === '1';
+        $force = getenv('AEGISONE_CRON_FORCE') === '1';
         try {
             $cron->runIfDue(function () {
                 $this->processTask();
@@ -84,8 +84,8 @@ class ZVdsMonitor implements TimeTask
         $rows = $pdo->query(
             'SELECT i.id, i.vmid, i.vm_node_id, i.hostname, i.user_uuid, i.status, i.suspended, i.suspension_reason, i.vm_type, i.bandwidth_limit_gb,
                     s.last_status, s.cpu_high_since, s.last_checked_at
-             FROM featherpanel_vm_instances i
-             LEFT JOIN featherpanel_vm_monitor_state s ON s.vm_instance_id = i.id
+             FROM aegisone_vm_instances i
+             LEFT JOIN aegisone_vm_monitor_state s ON s.vm_instance_id = i.id
              WHERE i.vm_node_id IS NOT NULL'
         )->fetchAll(\PDO::FETCH_ASSOC);
 
@@ -95,13 +95,13 @@ class ZVdsMonitor implements TimeTask
         }
 
         $upsert = $pdo->prepare(
-            'INSERT INTO featherpanel_vm_monitor_state (vm_instance_id, last_status, cpu_high_since, last_checked_at)
+            'INSERT INTO aegisone_vm_monitor_state (vm_instance_id, last_status, cpu_high_since, last_checked_at)
              VALUES (:id, :status, :since, NOW())
              ON DUPLICATE KEY UPDATE last_status = VALUES(last_status), cpu_high_since = VALUES(cpu_high_since), last_checked_at = NOW()'
         );
         $recentAction = $pdo->prepare(
-            "SELECT (SELECT COUNT(*) FROM featherpanel_vm_tasks WHERE instance_id = :id1 AND created_at >= :since1)
-                  + (SELECT COUNT(*) FROM featherpanel_vm_instance_activities WHERE vm_instance_id = :id2 AND created_at >= :since2 AND event NOT LIKE '%console%')"
+            "SELECT (SELECT COUNT(*) FROM aegisone_vm_tasks WHERE instance_id = :id1 AND created_at >= :since1)
+                  + (SELECT COUNT(*) FROM aegisone_vm_instance_activities WHERE vm_instance_id = :id2 AND created_at >= :since2 AND event NOT LIKE '%console%')"
         );
 
         foreach ($byNode as $nodeId => $instances) {
@@ -172,8 +172,8 @@ class ZVdsMonitor implements TimeTask
     {
         $tasks = $pdo->query(
             "SELECT t.task_id, t.error, i.id, i.hostname, i.user_uuid
-             FROM featherpanel_vm_tasks t
-             JOIN featherpanel_vm_instances i ON i.id = t.instance_id
+             FROM aegisone_vm_tasks t
+             JOIN aegisone_vm_instances i ON i.id = t.instance_id
              WHERE t.task_type = 'backup' AND t.status = 'failed' AND t.updated_at >= NOW() - INTERVAL 1 DAY"
         )->fetchAll(\PDO::FETCH_ASSOC);
         foreach ($tasks as $task) {

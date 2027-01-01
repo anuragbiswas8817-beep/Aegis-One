@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/mythicalltd/featherwings/internal/database"
+	"github.com/mythicalltd/aegisonewings/internal/database"
 )
 
 var (

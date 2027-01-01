@@ -18,7 +18,7 @@ import (
 
 const panelAPITimeout = 30 * time.Second
 
-// PanelAPI is a minimal FeatherPanel admin API client authenticated with an API key.
+// PanelAPI is a minimal AegisOne admin API client authenticated with an API key.
 type PanelAPI struct {
 	BaseURL       string
 	APIKey        string
@@ -345,7 +345,7 @@ func (api *PanelAPI) GetSystemSettings(ctx context.Context) (*PanelSystemInfo, e
 		Hostname:    strings.TrimSpace(data.Core.Hostname),
 	}
 	if info.AppName == "" {
-		info.AppName = "FeatherPanel"
+		info.AppName = "AegisOne"
 	}
 	if info.AppURL == "" {
 		info.AppURL = api.BaseURL
@@ -494,13 +494,13 @@ func requestPanelJSON(ctx context.Context, client *http.Client, method, target s
 
 func applyCreatePanelNodeDefaults(req *CreatePanelNodeRequest) {
 	if strings.TrimSpace(req.DaemonType) == "" {
-		req.DaemonType = "featherwings"
+		req.DaemonType = "aegisonewings"
 	}
 	if strings.TrimSpace(req.Scheme) == "" {
 		req.Scheme = "https"
 	}
 	if strings.TrimSpace(req.DaemonBase) == "" {
-		req.DaemonBase = "/var/lib/featherpanel/volumes"
+		req.DaemonBase = "/var/lib/aegisone/volumes"
 	}
 	if req.DaemonListen == 0 {
 		req.DaemonListen = 8443

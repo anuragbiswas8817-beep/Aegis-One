@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build-and-publish:
-    name: Build featherwings-dev
+    name: Build aegisonewings-dev
     runs-on: ubuntu-22.04
     if: "!contains(github.event.head_commit.message, 'skip nightly') && !contains(github.event.head_commit.message, 'nightly skip')"
 
@@ -33,17 +33,17 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y nfpm
 
-      - name: Build binaries and featherwings-dev packages
+      - name: Build binaries and aegisonewings-dev packages
         env:
           PACKAGE_CHANNEL: dev
           CGO_ENABLED: 0
-          SRC_PATH: github.com/mythicalltd/featherwings
+          SRC_PATH: github.com/mythicalltd/aegisonewings
         run: ./scripts/build-deb.sh
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: featherwings-dev-${{ github.sha }}
+          name: aegisonewings-dev-${{ github.sha }}
           path: |
             dist/wings_linux_*
             dist/*.deb
@@ -65,10 +65,10 @@ jobs:
           fi
 
           shopt -s nullglob
-          deb_files=(dist/featherwings-dev_*.deb)
+          deb_files=(dist/aegisonewings-dev_*.deb)
 
           if [ "${#deb_files[@]}" -eq 0 ]; then
-            echo "No featherwings-dev .deb files to upload"
+            echo "No aegisonewings-dev .deb files to upload"
             exit 1
           fi
 

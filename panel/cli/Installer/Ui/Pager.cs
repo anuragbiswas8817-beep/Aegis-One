@@ -1,7 +1,7 @@
-using FeatherCli.Installer.Services;
+using AegisOneCli.Installer.Services;
 using Spectre.Console;
 
-namespace FeatherCli.Installer.Ui;
+namespace AegisOneCli.Installer.Ui;
 
 /// <summary>
 /// A full-screen reader for long text: scroll with the arrows, PgUp/PgDn, Space, Home/End or the mouse wheel,

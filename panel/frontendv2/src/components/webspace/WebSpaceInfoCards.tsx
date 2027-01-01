@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,9 +17,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { HardDrive, Cpu, Database, ArrowUp, Activity, Globe, ExternalLink, Server } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { OverflowText } from '@/components/featherui/OverflowText';
+import { OverflowText } from '@/components/aegisoneui/OverflowText';
 import { cn, formatFileSize } from '@/lib/utils';
-import { StatBand, type StatBandItem } from '@/components/featherui/StatBand';
+import { StatBand, type StatBandItem } from '@/components/aegisoneui/StatBand';
 import { buildWebSpaceAccessUrls, type WebSpaceAccessUrls } from '@/lib/webspace-urls';
 
 export type WebSpaceUtilization = {
@@ -161,7 +161,7 @@ export function WebSpaceInfoCards({
     return (
         <div className={cn('space-y-3', className)}>
             <StatBand items={items} />
-            <div className='fp-surface flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border px-4 py-2.5 text-sm'>
+            <div className='aegisone-surface flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border px-4 py-2.5 text-sm'>
                 <span className='flex min-w-0 items-center gap-2'>
                     <Globe className='text-muted-foreground h-4 w-4 shrink-0' aria-hidden />
                     <span className='sr-only'>{t('webSpaces.access.publicDomain')}</span>

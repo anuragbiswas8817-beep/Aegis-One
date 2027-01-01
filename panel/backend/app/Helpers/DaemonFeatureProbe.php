@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -94,14 +94,14 @@ class DaemonFeatureProbe
     }
 
     /**
-     * True when the node is a FeatherWings daemon that reports the feature. Older daemons
+     * True when the node is a AegisOneWings daemon that reports the feature. Older daemons
      * never report these features, so they are treated as not supporting them.
      *
      * @param array<string, mixed> $node
      */
     public static function has(array $node, string $feature): bool
     {
-        if (!DaemonCapabilities::fromNode($node)->isFeatherWings()) {
+        if (!DaemonCapabilities::fromNode($node)->isAegisOneWings()) {
             return false;
         }
         self::ensureFresh($node, 3);

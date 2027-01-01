@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,9 +15,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import FeatherOS from '@/components/featheros/FeatherOS';
+import AegisOneOS from '@/components/aegisoneos/AegisOneOS';
 
-/** FeatherOS: desktop-like multi server workspace, opened in its own tab from the panel. */
-export default function FeatherOsPage() {
-    return <FeatherOS />;
+/** AegisOneOS: desktop-like multi server workspace, opened in its own tab from the panel. */
+export default function AegisOneOsPage() {
+    return <AegisOneOS />;
 }

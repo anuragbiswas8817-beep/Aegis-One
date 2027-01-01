@@ -1,8 +1,8 @@
-DELETE FROM featherpanel_mail_templates
-WHERE `featherpanel_mail_templates`.`name` = 'ticket_admin_alert';
+DELETE FROM aegisone_mail_templates
+WHERE `aegisone_mail_templates`.`name` = 'ticket_admin_alert';
 
 INSERT INTO
-	`featherpanel_mail_templates` (
+	`aegisone_mail_templates` (
 		`name`,
 		`subject`,
 		`body`,

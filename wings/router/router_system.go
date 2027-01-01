@@ -14,15 +14,15 @@ import (
 	"github.com/apex/log"
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/firewall/allocfw"
-	"github.com/mythicalltd/featherwings/internal/diagnostics"
-	"github.com/mythicalltd/featherwings/internal/selfupdate"
-	"github.com/mythicalltd/featherwings/router/middleware"
-	"github.com/mythicalltd/featherwings/router/tokens"
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/server/installer"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/firewall/allocfw"
+	"github.com/mythicalltd/aegisonewings/internal/diagnostics"
+	"github.com/mythicalltd/aegisonewings/internal/selfupdate"
+	"github.com/mythicalltd/aegisonewings/router/middleware"
+	"github.com/mythicalltd/aegisonewings/router/tokens"
+	"github.com/mythicalltd/aegisonewings/server"
+	"github.com/mythicalltd/aegisonewings/server/installer"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 const restartCommandTimeout = 30 * time.Second
@@ -630,7 +630,7 @@ func postSystemSelfUpdate(c *gin.Context) {
 		repoName = cfg.System.Updates.RepoName
 	}
 	if repoName == "" {
-		repoName = "featherwings"
+		repoName = "aegisonewings"
 	}
 
 	targetVersion := strings.TrimSpace(req.Version)

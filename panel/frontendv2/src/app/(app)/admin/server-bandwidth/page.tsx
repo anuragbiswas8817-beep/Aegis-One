@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,8 +21,8 @@ import Link from 'next/link';
 import axios from 'axios';
 import { ArrowDownToLine, ArrowUpFromLine, CalendarDays, Loader2, Network, Server, AlertCircle } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import type { BandwidthDay } from '@/components/bandwidth/BandwidthDailyChart';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { formatBytes } from '@/lib/format';
@@ -71,7 +71,7 @@ const RANGES = [7, 30, 90, 365] as const;
 function StatTile({ label, traffic }: { label: string; traffic: Traffic }) {
     const { t } = useTranslation();
     return (
-        <div className='fp-surface-inset rounded-lg border p-4'>
+        <div className='aegisone-surface-inset rounded-lg border p-4'>
             <p className='text-muted-foreground text-xs font-medium'>{label}</p>
             <p className='mt-1 text-2xl font-semibold'>{formatBytes(traffic.rx_bytes + traffic.tx_bytes, 2)}</p>
             <div className='text-muted-foreground mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs'>
@@ -131,7 +131,7 @@ export default function AdminServerBandwidthPage() {
                 actions={
                     <div className='flex flex-wrap items-center gap-2'>
                         <select
-                            className='fp-field'
+                            className='aegisone-field'
                             value={nodeId}
                             onChange={(e) => setNodeId(e.target.value)}
                             aria-label={t('adminServerBandwidth.node_filter')}
@@ -172,7 +172,7 @@ export default function AdminServerBandwidthPage() {
             )}
 
             {data && !data.settings.enabled && (
-                <div className='fp-surface-inset rounded-lg border p-4 text-sm'>
+                <div className='aegisone-surface-inset rounded-lg border p-4 text-sm'>
                     {t('adminServerBandwidth.disabled_note')}
                 </div>
             )}

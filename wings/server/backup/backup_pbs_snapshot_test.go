@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/mythicalltd/aegisonewings/config"
 )
 
 const (

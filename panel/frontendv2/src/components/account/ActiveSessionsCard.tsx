@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { Globe, Laptop, LogOut, MonitorSmartphone, Smartphone } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { formatRelativeTime } from '@/lib/dateUtils';
@@ -117,10 +117,10 @@ export function ActiveSessionsCard() {
     const others = sessions.filter((s) => !s.current).length;
 
     return (
-        <div className='fp-surface-inset space-y-4 rounded-lg border p-4 sm:p-6'>
+        <div className='aegisone-surface-inset space-y-4 rounded-lg border p-4 sm:p-6'>
             <div className='flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between'>
                 <div className='flex min-w-0 items-start gap-4'>
-                    <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                    <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                         <MonitorSmartphone className='h-4 w-4' />
                     </div>
                     <div className='min-w-0'>

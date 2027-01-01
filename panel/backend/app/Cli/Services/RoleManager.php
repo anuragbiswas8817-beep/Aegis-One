@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -146,7 +146,7 @@ class RoleManager
 
             $moved = 0;
             if ($targetId !== null) {
-                $move = $pdo->prepare('UPDATE featherpanel_users SET role_id = :to_role WHERE role_id = :from_role');
+                $move = $pdo->prepare('UPDATE aegisone_users SET role_id = :to_role WHERE role_id = :from_role');
                 $move->execute(['to_role' => $targetId, 'from_role' => $roleId]);
                 $moved = $move->rowCount();
             }

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -53,7 +53,7 @@ export function TicketList({ t, tickets, loading }: TicketListProps) {
 
     if (loading) {
         return (
-            <div className='fp-surface space-y-2 rounded-lg border p-4' aria-busy='true'>
+            <div className='aegisone-surface space-y-2 rounded-lg border p-4' aria-busy='true'>
                 <div className='bg-muted h-4 w-28 animate-pulse rounded' />
                 {[0, 1].map((i) => (
                     <div key={i} className='bg-muted/50 h-10 animate-pulse rounded-lg' />

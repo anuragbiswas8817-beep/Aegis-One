@@ -1,7 +1,7 @@
 package server
 
 import (
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 // Sftp returns the SFTP connection bag for the server instance. This bag tracks

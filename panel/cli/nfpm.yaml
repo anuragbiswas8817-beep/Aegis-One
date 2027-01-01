@@ -7,8 +7,8 @@ priority: optional
 maintainer: MythicalSystems <support@mythicalsystems.org>
 vendor: MythicalSystems
 description: |-
-  FeatherCli — FeatherPanel command-line client and Pterodactyl/Pelican migration agent.
-homepage: https://github.com/mythicalltd/featherpanel
+  AegisOneCli — AegisOne command-line client and Pterodactyl/Pelican migration agent.
+homepage: https://github.com/mythicalltd/aegisone
 license: MIT
 depends:
   - ca-certificates
@@ -16,13 +16,13 @@ depends:
 recommends:
   - curl
 provides:
-  - feathercli-agent
+  - aegisonecli-agent
 
 deb:
   fields:
-    Bugs: https://github.com/mythicalltd/featherpanel/issues
-    Vcs-Browser: https://github.com/mythicalltd/featherpanel
-    Vcs-Git: https://github.com/mythicalltd/featherpanel.git
+    Bugs: https://github.com/mythicalltd/aegisone/issues
+    Vcs-Browser: https://github.com/mythicalltd/aegisone
+    Vcs-Git: https://github.com/mythicalltd/aegisone.git
 
 contents:
   - src: "${NFPM_BINARY}"
@@ -30,7 +30,7 @@ contents:
     expand: true
     file_info:
       mode: 0755
-  - src: packaging/feathercli.bash
+  - src: packaging/aegisonecli.bash
     dst: "/usr/share/bash-completion/completions/${NFPM_NAME}"
     expand: true
     file_info:

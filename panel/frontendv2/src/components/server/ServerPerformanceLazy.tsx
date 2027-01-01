@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -36,7 +36,7 @@ function ServerPerformanceSkeleton({ count }: { count: number }) {
             aria-hidden
         >
             {Array.from({ length: count }).map((_, i) => (
-                <div key={i} className='fp-surface min-w-0 rounded-lg border p-4 sm:p-5'>
+                <div key={i} className='aegisone-surface min-w-0 rounded-lg border p-4 sm:p-5'>
                     <div className='mb-3 flex items-center justify-between gap-2'>
                         <div className='bg-muted/50 h-4 w-20 animate-pulse rounded-md' />
                         <div className='bg-muted/40 h-4 w-8 animate-pulse rounded-md' />
@@ -64,7 +64,7 @@ export default function ServerPerformance(props: ServerPerformanceProps) {
 
     const renderFailure = useCallback(
         (retry: () => void) => (
-            <div className='fp-surface text-muted-foreground flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4 text-sm'>
+            <div className='aegisone-surface text-muted-foreground flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4 text-sm'>
                 <span>{t('common.error')}</span>
                 <button
                     type='button'

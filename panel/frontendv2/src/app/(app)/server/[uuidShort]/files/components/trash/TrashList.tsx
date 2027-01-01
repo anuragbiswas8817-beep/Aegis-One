@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import type { MouseEvent } from 'react';
 import { useMemo } from 'react';
 import { TrashEntry } from '@/lib/files-api';
@@ -148,7 +148,7 @@ export function TrashList({ entries, loading, selectedIds, onToggle, onToggleAll
 
     if (loading && entries.length === 0) {
         return (
-            <div className='fp-surface flex h-64 items-center justify-center rounded-lg border'>
+            <div className='aegisone-surface flex h-64 items-center justify-center rounded-lg border'>
                 <Loader2 className='text-primary h-8 w-8 animate-spin' />
             </div>
         );
@@ -161,7 +161,7 @@ export function TrashList({ entries, loading, selectedIds, onToggle, onToggleAll
     const allSelected = entries.length > 0 && selectedIds.length === entries.length;
 
     return (
-        <div className='fp-surface overflow-hidden rounded-lg border'>
+        <div className='aegisone-surface overflow-hidden rounded-lg border'>
             <div
                 className='text-muted-foreground border-border/60 flex items-center gap-3 border-b px-4 py-4 text-xs font-semibold'
                 style={{ color: 'hsl(var(--foreground))', opacity: 0.6 }}

@@ -6,7 +6,7 @@ import (
 	"emperror.dev/errors"
 	"github.com/goccy/go-json"
 
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 // Event represents an Event sent over a Bus.

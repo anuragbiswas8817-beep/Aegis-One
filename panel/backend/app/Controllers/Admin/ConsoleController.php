@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -39,7 +39,7 @@ class ConsoleController
                 required: ['command'],
                 properties: [
                     new OA\Property(property: 'command', type: 'string', description: 'The command to execute', example: 'ls -la'),
-                    new OA\Property(property: 'cwd', type: 'string', description: 'Working directory for command execution', example: '/var/www/featherpanel'),
+                    new OA\Property(property: 'cwd', type: 'string', description: 'Working directory for command execution', example: '/var/www/aegisone'),
                 ]
             )
         ),
@@ -195,10 +195,10 @@ class ConsoleController
                         new OA\Property(property: 'os', type: 'string', description: 'Operating system', example: 'Linux'),
                         new OA\Property(property: 'php_version', type: 'string', description: 'PHP version', example: '8.2.0'),
                         new OA\Property(property: 'server_software', type: 'string', description: 'Web server software', example: 'nginx/1.18.0'),
-                        new OA\Property(property: 'server_name', type: 'string', description: 'Server name', example: 'featherpanel.local'),
+                        new OA\Property(property: 'server_name', type: 'string', description: 'Server name', example: 'aegisone.local'),
                         new OA\Property(property: 'user', type: 'string', description: 'Current user', example: 'www-data'),
                         new OA\Property(property: 'home', type: 'string', description: 'Home directory', example: '/var/www'),
-                        new OA\Property(property: 'working_directory', type: 'string', description: 'Current working directory', example: '/var/www/featherpanel'),
+                        new OA\Property(property: 'working_directory', type: 'string', description: 'Current working directory', example: '/var/www/aegisone'),
                         new OA\Property(property: 'disk_usage', type: 'object', description: 'Disk usage information', properties: [
                             new OA\Property(property: 'free', type: 'integer', description: 'Free disk space in bytes'),
                             new OA\Property(property: 'total', type: 'integer', description: 'Total disk space in bytes'),

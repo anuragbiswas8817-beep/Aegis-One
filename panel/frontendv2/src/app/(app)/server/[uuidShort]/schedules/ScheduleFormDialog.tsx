@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,8 +21,8 @@ import { Calendar, ExternalLink, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useUserTimezone } from '@/contexts/PreferencesContext';
-import { FormDialog, FormField } from '@/components/featherui/FormDialog';
-import { Input } from '@/components/featherui/Input';
+import { FormDialog, FormField } from '@/components/aegisoneui/FormDialog';
+import { Input } from '@/components/aegisoneui/Input';
 import { Switch } from '@/components/ui/switch';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
@@ -196,7 +196,7 @@ export function ScheduleFormDialog({ uuidShort, open, onOpenChange, scheduleId, 
                         />
                     </FormField>
 
-                    <div className='space-y-3 rounded-lg border border-[var(--fp-surface-border)] p-3 sm:p-4'>
+                    <div className='space-y-3 rounded-lg border border-[var(--aegisone-surface-border)] p-3 sm:p-4'>
                         <div className='flex items-center justify-between gap-2'>
                             <span className='text-sm font-medium'>{t('serverSchedules.cronExpression')}</span>
                             <a

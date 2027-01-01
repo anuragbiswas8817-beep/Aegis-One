@@ -11,7 +11,7 @@ import (
 // Panels since v1.6.0 only accept the private key as a Bearer token and list
 // API clients without their public key.
 func TestPanelAPIResolveAPIClient(t *testing.T) {
-	const publicKey, privateKey = "fp_aaaaaaaa_mine", "fp_private"
+	const publicKey, privateKey = "aegisone_aaaaaaaa_mine", "aegisone_private"
 	newServer := func(listOK bool) *httptest.Server {
 		return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			reply := func(data any) {
@@ -34,22 +34,22 @@ func TestPanelAPIResolveAPIClient(t *testing.T) {
 				}
 				if r.URL.Query().Get("page") == "1" {
 					reply(map[string]any{
-						"api_clients": []map[string]any{{"id": 1, "public_key_preview": "fp_bbbbbbbb"}},
+						"api_clients": []map[string]any{{"id": 1, "public_key_preview": "aegisone_bbbbbbbb"}},
 						"pagination":  map[string]any{"has_next": true},
 					})
 					return
 				}
 				reply(map[string]any{
 					"api_clients": []map[string]any{
-						{"id": 41, "public_key_preview": "fp_aaaaaaaa"},
-						{"id": 42, "public_key_preview": "fp_aaaaaaaa"},
+						{"id": 41, "public_key_preview": "aegisone_aaaaaaaa"},
+						{"id": 42, "public_key_preview": "aegisone_aaaaaaaa"},
 					},
 					"pagination": map[string]any{"has_next": false},
 				})
 			case "/api/user/api-clients/41":
-				reply(map[string]any{"id": 41, "name": "Other", "public_key": "fp_aaaaaaaa_other"})
+				reply(map[string]any{"id": 41, "name": "Other", "public_key": "aegisone_aaaaaaaa_other"})
 			case "/api/user/api-clients/42":
-				reply(map[string]any{"id": 42, "name": "FeatherWings CLI", "public_key": publicKey})
+				reply(map[string]any{"id": 42, "name": "AegisOneWings CLI", "public_key": publicKey})
 			default:
 				t.Errorf("unexpected path: %s", r.URL.Path)
 			}
@@ -62,7 +62,7 @@ func TestPanelAPIResolveAPIClient(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ResolveAPIClient() error = %v", err)
 	}
-	if info.ID != 42 || info.Name != "FeatherWings CLI" || info.Username != "admin" || info.UserEmail != "admin@example.com" {
+	if info.ID != 42 || info.Name != "AegisOneWings CLI" || info.Username != "admin" || info.UserEmail != "admin@example.com" {
 		t.Fatalf("unexpected result: %+v", info)
 	}
 	if _, err := NewPanelAPI(server.URL, publicKey, false).ResolveAPIClient(context.Background(), publicKey); err == nil {
@@ -90,7 +90,7 @@ func TestPanelAPIDeleteAPIClient(t *testing.T) {
 	}))
 	defer server.Close()
 
-	api := NewPanelAPI(server.URL, "fp_test", false)
+	api := NewPanelAPI(server.URL, "aegisone_test", false)
 	if err := api.DeleteAPIClient(context.Background(), 42); err != nil {
 		t.Fatalf("DeleteAPIClient() error = %v", err)
 	}
@@ -111,7 +111,7 @@ func TestPanelAPICreateNodeAndJoinData(t *testing.T) {
 						"daemon_token_id": "token-id",
 						"daemon_token":    "secret",
 						"daemonListen":    8443,
-						"daemon_type":     "featherwings",
+						"daemon_type":     "aegisonewings",
 						"location_id":     1,
 					},
 				},
@@ -129,7 +129,7 @@ func TestPanelAPICreateNodeAndJoinData(t *testing.T) {
 	}))
 	defer server.Close()
 
-	api := NewPanelAPI(server.URL, "fp_test", false)
+	api := NewPanelAPI(server.URL, "aegisone_test", false)
 	ctx := context.Background()
 
 	node, err := api.CreateNode(ctx, CreatePanelNodeRequest{
@@ -185,7 +185,7 @@ func TestPanelAPIListAndCreateLocations(t *testing.T) {
 	}))
 	defer server.Close()
 
-	api := NewPanelAPI(server.URL, "fp_test", false)
+	api := NewPanelAPI(server.URL, "aegisone_test", false)
 	ctx := context.Background()
 
 	locations, err := api.ListGameLocations(ctx)
@@ -219,7 +219,7 @@ func TestPanelAPIGetSystemSettings(t *testing.T) {
 			"success": true,
 			"data": map[string]any{
 				"settings": map[string]string{
-					"app_name":    "FeatherPanel",
+					"app_name":    "AegisOne",
 					"app_url":     "http://212.87.213.118:8721",
 					"app_version": "1.4.0",
 				},
@@ -232,12 +232,12 @@ func TestPanelAPIGetSystemSettings(t *testing.T) {
 	}))
 	defer server.Close()
 
-	api := NewPanelAPI(server.URL, "fp_test", false)
+	api := NewPanelAPI(server.URL, "aegisone_test", false)
 	info, err := api.GetSystemSettings(context.Background())
 	if err != nil {
 		t.Fatalf("GetSystemSettings() error = %v", err)
 	}
-	if info.AppName != "FeatherPanel" || info.AppVersion != "1.4.0" || info.CoreVersion != "v1.4.0" {
+	if info.AppName != "AegisOne" || info.AppVersion != "1.4.0" || info.CoreVersion != "v1.4.0" {
 		t.Fatalf("unexpected settings: %+v", info)
 	}
 	if info.AppURL != "http://212.87.213.118:8721" || info.Hostname != "debian" {
@@ -278,9 +278,9 @@ func TestOAuth2DeviceStartAndPoll(t *testing.T) {
 			_ = json.NewEncoder(w).Encode(map[string]any{
 				"success": true,
 				"data": map[string]any{
-					"token_type":         "featherpanel_api_key",
-					"public_key":         "fp_public",
-					"private_key":        "fp_private",
+					"token_type":         "aegisone_api_key",
+					"public_key":         "aegisone_public",
+					"private_key":        "aegisone_private",
 					"authorization_code": "fpoauthcode_test",
 				},
 			})
@@ -290,7 +290,7 @@ func TestOAuth2DeviceStartAndPoll(t *testing.T) {
 	}))
 	defer server.Close()
 
-	device, err := StartOAuth2Device(context.Background(), server.URL, map[string]string{"name": "FeatherWings"}, false)
+	device, err := StartOAuth2Device(context.Background(), server.URL, map[string]string{"name": "AegisOneWings"}, false)
 	if err != nil {
 		t.Fatalf("StartOAuth2Device() error = %v", err)
 	}
@@ -310,7 +310,7 @@ func TestOAuth2DeviceStartAndPoll(t *testing.T) {
 	if err != nil {
 		t.Fatalf("PollOAuth2Device() approved error = %v", err)
 	}
-	if approved.Status != "approved" || approved.Credentials == nil || approved.Credentials.PublicKey != "fp_public" {
+	if approved.Status != "approved" || approved.Credentials == nil || approved.Credentials.PublicKey != "aegisone_public" {
 		t.Fatalf("unexpected approved result: %+v", approved)
 	}
 }

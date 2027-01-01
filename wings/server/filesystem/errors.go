@@ -7,7 +7,7 @@ import (
 	"emperror.dev/errors"
 	"github.com/apex/log"
 
-	"github.com/mythicalltd/featherwings/internal/ufs"
+	"github.com/mythicalltd/aegisonewings/internal/ufs"
 )
 
 type ErrorCode string

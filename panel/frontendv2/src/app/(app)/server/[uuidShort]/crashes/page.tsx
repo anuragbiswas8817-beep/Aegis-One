@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,10 +23,10 @@ import { AlertCircle, FileText, History, Loader2, MemoryStick, RotateCw, ShieldA
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { Button } from '@/components/featherui/Button';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { Button } from '@/components/aegisoneui/Button';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { CrashSettingsCard } from '@/components/server/CrashSettingsCard';
 import { getApiErrorMessage } from '@/lib/api-errors';
@@ -200,7 +200,7 @@ export default function ServerCrashHistoryPage() {
                         { label: t('serverCrashes.stats.oom'), value: stats.oom },
                         { label: t('serverCrashes.stats.autoRestarted'), value: stats.auto_restarted },
                     ].map((s) => (
-                        <div key={s.label} className='fp-surface border-border/50 rounded-lg border p-4'>
+                        <div key={s.label} className='aegisone-surface border-border/50 rounded-lg border p-4'>
                             <p className='text-muted-foreground text-xs'>{s.label}</p>
                             <p className='mt-1 text-2xl font-semibold tabular-nums'>{s.value}</p>
                         </div>
@@ -300,7 +300,7 @@ export default function ServerCrashHistoryPage() {
                     ) : detail?.log && detail.log.length > 0 ? (
                         <pre
                             className={cn(
-                                'fp-surface-inset max-h-[60vh] overflow-auto rounded-lg border p-3',
+                                'aegisone-surface-inset max-h-[60vh] overflow-auto rounded-lg border p-3',
                                 'font-mono text-xs leading-relaxed whitespace-pre-wrap',
                             )}
                         >

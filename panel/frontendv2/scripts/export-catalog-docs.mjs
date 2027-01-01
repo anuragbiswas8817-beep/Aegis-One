@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -29,7 +29,7 @@ import {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasfeatherpanel');
+const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasaegisone');
 const RAG_DIR = path.join(PUBLIC_DOCS_DIR, 'rag');
 
 const SKIP_DIRS = new Set(['node_modules', '.git']);
@@ -109,7 +109,7 @@ function buildCatalog() {
     });
 
     return {
-        type: 'featherpanel.docs.catalog',
+        type: 'aegisone.docs.catalog',
         version: 1,
         generated_at: new Date().toISOString(),
         base: DOCS_BASE,
@@ -156,12 +156,12 @@ function buildCatalog() {
 
 function buildLlmsTxt(catalog) {
     const lines = [
-        '# FeatherPanel Developer Docs',
+        '# AegisOne Developer Docs',
         '',
-        '> Machine-readable documentation for FeatherPanel plugins, frontend pages, widgets, CLI, admin settings, installer, events, permissions, and HTTP API.',
+        '> Machine-readable documentation for AegisOne plugins, frontend pages, widgets, CLI, admin settings, installer, events, permissions, and HTTP API.',
         '> Prefer .md / .json over HTML when indexing for RAG.',
         '',
-        `Base: https://mythicalltd.github.io/FeatherPanel${DOCS_BASE}/`,
+        `Base: https://mythicalltd.github.io/AegisOne${DOCS_BASE}/`,
         `Catalog: ${DOCS_BASE}/catalog.json`,
         '',
         '## Primary entrypoints',
@@ -211,9 +211,9 @@ function buildRagPage(catalog) {
         .map((section) => {
             const md = section.documents.filter((d) => d.format === 'markdown').length;
             const json = section.documents.filter((d) => d.format === 'json').length;
-            return `<div class="fp-card">
+            return `<div class="aegisone-card">
   <h2>${escapeHtml(section.id)}</h2>
-  <p class="fp-muted">${section.count} files · ${md} markdown · ${json} json</p>
+  <p class="aegisone-muted">${section.count} files · ${md} markdown · ${json} json</p>
 </div>`;
         })
         .join('\n');
@@ -224,7 +224,7 @@ function buildRagPage(catalog) {
                 doc.format === 'markdown'
                     ? `<a href="${DOCS_BASE}/view.html?doc=${encodeURIComponent(doc.id)}">view</a>`
                     : '-';
-            return `<tr data-fp-search-item data-fp-search-text="${escapeHtml(`${doc.id} ${doc.section} ${doc.format}`)}">
+            return `<tr data-aegisone-search-item data-aegisone-search-text="${escapeHtml(`${doc.id} ${doc.section} ${doc.format}`)}">
   <td><code>${escapeHtml(doc.id)}</code></td>
   <td>${escapeHtml(doc.section)}</td>
   <td>${escapeHtml(doc.format)}</td>
@@ -250,16 +250,16 @@ function buildRagPage(catalog) {
         ],
     })}
 
-<section class="fp-section">
+<section class="aegisone-section">
   <h2>Sections</h2>
-  <div class="fp-grid">${sectionCards}</div>
+  <div class="aegisone-grid">${sectionCards}</div>
 </section>
 
-<section class="fp-section">
+<section class="aegisone-section">
   <h2>Documents</h2>
-  <input class="fp-search" type="search" placeholder="Filter documents…" data-fp-search />
-  <p class="fp-muted fp-hidden" data-fp-search-empty>No documents match.</p>
-  <table class="fp-table">
+  <input class="aegisone-search" type="search" placeholder="Filter documents…" data-aegisone-search />
+  <p class="aegisone-muted aegisone-hidden" data-aegisone-search-empty>No documents match.</p>
+  <table class="aegisone-table">
     <thead><tr><th>Path</th><th>Section</th><th>Format</th><th>Links</th></tr></thead>
     <tbody>${rows}</tbody>
   </table>
@@ -267,7 +267,7 @@ function buildRagPage(catalog) {
 
     return renderDocsPage({
         title: 'RAG index',
-        description: 'Machine-readable FeatherPanel docs catalog',
+        description: 'Machine-readable AegisOne docs catalog',
         active: 'rag',
         body,
         includeSearchScript: true,
@@ -282,7 +282,7 @@ function buildRagMarkdown(catalog) {
         })
         .join('\n\n');
 
-    return `# FeatherPanel RAG catalog
+    return `# AegisOne RAG catalog
 
 Generated: ${catalog.generated_at}
 
@@ -300,18 +300,18 @@ function writeGlobalMarkdownViewer() {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Markdown viewer - FeatherPanel Docs</title>
+  <title>Markdown viewer - AegisOne Docs</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="${DOCS_BASE}/assets/docs.css" />
 </head>
-<body class="fp-docs">
-  <div class="fp-shell">
-    <nav class="fp-nav" aria-label="Documentation">
-      <a class="fp-brand" href="${DOCS_BASE}/">
-        <span class="fp-brand-mark" aria-hidden="true"></span>
-        <span>FeatherPanel Docs</span>
+<body class="aegisone-docs">
+  <div class="aegisone-shell">
+    <nav class="aegisone-nav" aria-label="Documentation">
+      <a class="aegisone-brand" href="${DOCS_BASE}/">
+        <span class="aegisone-brand-mark" aria-hidden="true"></span>
+        <span>AegisOne Docs</span>
       </a>
-      <div class="fp-nav-links">
+      <div class="aegisone-nav-links">
         <a href="${DOCS_BASE}/">Home</a>
         <a href="${DOCS_BASE}/plugins/">Plugins</a>
         <a href="${DOCS_BASE}/auth/">Auth</a>
@@ -326,12 +326,12 @@ function writeGlobalMarkdownViewer() {
         <a href="${DOCS_BASE}/rag/" class="active">RAG</a>
       </div>
     </nav>
-    <div class="fp-meta" style="margin-bottom:1rem">
-      <span class="fp-badge" id="doc-badge">loading…</span>
-      <a class="fp-badge" id="raw-link" href="#">Raw Markdown</a>
+    <div class="aegisone-meta" style="margin-bottom:1rem">
+      <span class="aegisone-badge" id="doc-badge">loading…</span>
+      <a class="aegisone-badge" id="raw-link" href="#">Raw Markdown</a>
     </div>
-    <article class="fp-card fp-prose" id="content"><p class="fp-muted">Loading…</p></article>
-    <footer class="fp-footer">Prefer fetching the raw <code>.md</code> URL for RAG ingestion.</footer>
+    <article class="aegisone-card aegisone-prose" id="content"><p class="aegisone-muted">Loading…</p></article>
+    <footer class="aegisone-footer">Prefer fetching the raw <code>.md</code> URL for RAG ingestion.</footer>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
   <script>
@@ -339,12 +339,12 @@ function writeGlobalMarkdownViewer() {
       var params = new URLSearchParams(window.location.search);
       var doc = params.get('doc') || 'plugins/README.md';
       if (doc.includes('..') || doc.startsWith('/') || !/^[a-zA-Z0-9._\\/-]+\\.md$/.test(doc)) {
-        document.getElementById('content').innerHTML = '<p class="fp-muted">Invalid document path.</p>';
+        document.getElementById('content').innerHTML = '<p class="aegisone-muted">Invalid document path.</p>';
         return;
       }
       document.getElementById('doc-badge').textContent = doc;
       document.getElementById('raw-link').href = './' + doc;
-      document.title = doc + ' - FeatherPanel Docs';
+      document.title = doc + ' - AegisOne Docs';
       fetch('./' + doc, { credentials: 'same-origin' })
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -364,7 +364,7 @@ function writeGlobalMarkdownViewer() {
           document.getElementById('content').innerHTML = html;
         })
         .catch(function (err) {
-          document.getElementById('content').innerHTML = '<p class="fp-muted">Failed to load: ' + String(err.message || err) + '</p>';
+          document.getElementById('content').innerHTML = '<p class="aegisone-muted">Failed to load: ' + String(err.message || err) + '</p>';
         });
     })();
   </script>
@@ -395,7 +395,7 @@ writeJson(path.join(PUBLIC_DOCS_DIR, 'catalog.json'), catalog);
 writeMarkdown(path.join(PUBLIC_DOCS_DIR, 'llms.txt'), buildLlmsTxt(catalog));
 writeText(path.join(RAG_DIR, 'index.html'), buildRagPage(catalog));
 writeJson(path.join(RAG_DIR, 'index.json'), {
-    type: 'featherpanel.rag.index',
+    type: 'aegisone.rag.index',
     catalog: `${DOCS_BASE}/catalog.json`,
     llms_txt: `${DOCS_BASE}/llms.txt`,
     totals: catalog.totals,

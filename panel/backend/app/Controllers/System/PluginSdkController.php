@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,12 +23,12 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PluginSdkController
 {
-    public const JS_FILENAME = 'featherpanel-plugin.js';
-    public const DTS_FILENAME = 'featherpanel-plugin.d.ts';
+    public const JS_FILENAME = 'aegisone-plugin.js';
+    public const DTS_FILENAME = 'aegisone-plugin.d.ts';
 
     #[OA\Get(
-        path: '/components/_sdk/featherpanel-plugin.js',
-        summary: 'FeatherPanel plugin client SDK',
+        path: '/components/_sdk/aegisone-plugin.js',
+        summary: 'AegisOne plugin client SDK',
         description: 'JavaScript client used by plugin iframes for theme sync, auto-resize, toast, navigation, context and confirm dialogs.',
         tags: ['System'],
         responses: [
@@ -42,8 +42,8 @@ class PluginSdkController
     }
 
     #[OA\Get(
-        path: '/components/_sdk/featherpanel-plugin.d.ts',
-        summary: 'FeatherPanel plugin client SDK typings',
+        path: '/components/_sdk/aegisone-plugin.d.ts',
+        summary: 'AegisOne plugin client SDK typings',
         tags: ['System'],
         responses: [
             new OA\Response(response: 200, description: 'TypeScript declarations'),

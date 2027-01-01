@@ -1,16 +1,16 @@
 using System.Diagnostics;
 using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Services;
-using FeatherCli.Installer.Tui;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Services;
+using AegisOneCli.Installer.Tui;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 
-namespace FeatherCli.Installer.Flows;
+namespace AegisOneCli.Installer.Flows;
 
 /// <summary>
-/// macOS and Windows: the panel's Docker Compose stack on Docker Desktop, in ~/FeatherPanel.
+/// macOS and Windows: the panel's Docker Compose stack on Docker Desktop, in ~/AegisOne.
 /// Same compose file, volumes and backup format as a Linux server, so a migration package moves either way.
 /// No Wings, web server, certificates or systemd here: those are Linux server features.
 /// </summary>
@@ -35,14 +35,14 @@ public static class DesktopFlow
             case InstallTarget.Menu:
                 if (!Theme.Interactive)
                 {
-                    AnsiConsole.MarkupLine("[red]No terminal for the menu.[/] Use: feathercli install panel | update | backup | doctor");
+                    AnsiConsole.MarkupLine("[red]No terminal for the menu.[/] Use: aegisonecli install panel | update | backup | doctor");
                     return 1;
                 }
                 await MenuAsync(o, config);
                 return 0;
             default:
-                AnsiConsole.MarkupLine($"[yellow]'{target.ToString().ToLowerInvariant()}' needs a Linux server.[/] On {OsName} FeatherCLI runs the panel through Docker Desktop.");
-                AnsiConsole.MarkupLine("[grey]Here: feathercli install panel | update | backup | doctor[/]");
+                AnsiConsole.MarkupLine($"[yellow]'{target.ToString().ToLowerInvariant()}' needs a Linux server.[/] On {OsName} AegisOneCLI runs the panel through Docker Desktop.");
+                AnsiConsole.MarkupLine("[grey]Here: aegisonecli install panel | update | backup | doctor[/]");
                 return 1;
         }
     }
@@ -60,7 +60,7 @@ public static class DesktopFlow
             var choices = new List<Choice<Action>>();
             if (!installed)
             {
-                choices.Add(new(Action.Install, "Install FeatherPanel", $"(Docker Desktop, {InstallerPaths.PanelRoot})"));
+                choices.Add(new(Action.Install, "Install AegisOne", $"(Docker Desktop, {InstallerPaths.PanelRoot})"));
                 choices.Add(new(Action.Restore, "Import a backup or migration package"));
             }
             else
@@ -111,7 +111,7 @@ public static class DesktopFlow
             case Action.Stop:
             case Action.Restart:
                 var verb = action.ToString().ToLowerInvariant();
-                await new StepRunner($"{action} FeatherPanel", new[]
+                await new StepRunner($"{action} AegisOne", new[]
                 {
                     new InstallStep($"docker compose {(verb == "start" ? "up -d" : verb)}", ctx => DockerPanelService.ComposeActionAsync(verb, ctx.Log)),
                 }) { OfferSupport = false }.RunAsync();
@@ -148,7 +148,7 @@ public static class DesktopFlow
                 ("address", installed ? $"[link={Url(config)}]{Url(config)}[/]" : "—"),
                 ("folder", Markup.Escape(InstallerPaths.PanelRoot)),
                 ("host", $"{OsName} {RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant()} · Docker Desktop")))
-            .Header(" FeatherPanel ").BorderColor(Theme.Accent).Padding(1, 0).Border(BoxBorder.Rounded);
+            .Header(" AegisOne ").BorderColor(Theme.Accent).Padding(1, 0).Border(BoxBorder.Rounded);
     }
 
     // ---- install ------------------------------------------------------------------------------
@@ -157,7 +157,7 @@ public static class DesktopFlow
     {
         if (DockerPanelService.IsInstalled && !o.SkipInstallCheck)
         {
-            AnsiConsole.MarkupLine($"[yellow]FeatherPanel is already installed in {Markup.Escape(InstallerPaths.PanelRoot)}.[/] Use Update, or Uninstall first.");
+            AnsiConsole.MarkupLine($"[yellow]AegisOne is already installed in {Markup.Escape(InstallerPaths.PanelRoot)}.[/] Use Update, or Uninstall first.");
             return false;
         }
         if (!await EnsureDockerAsync(o)) return false;
@@ -168,7 +168,7 @@ public static class DesktopFlow
             port = int.Parse(Ask.Text("Panel port on this computer", FreePort(port).ToString(), v =>
                 !int.TryParse(v, out var p) || p is < 1 or > 65535 ? "1–65535"
                 : PortInUse(p) ? $"Port {p} is already in use" : null));
-            if (!Ask.Confirm($"Install FeatherPanel into {InstallerPaths.PanelRoot} and serve it on http://localhost:{port}?", true)) return false;
+            if (!Ask.Confirm($"Install AegisOne into {InstallerPaths.PanelRoot} and serve it on http://localhost:{port}?", true)) return false;
         }
         else if (PortInUse(port))
         {
@@ -176,7 +176,7 @@ public static class DesktopFlow
         }
         config.PanelPort = port;
 
-        var ok = await new StepRunner("Installing FeatherPanel", new[]
+        var ok = await new StepRunner("Installing AegisOne", new[]
         {
             new InstallStep($"Prepare {InstallerPaths.PanelRoot}", _ =>
             {
@@ -210,8 +210,8 @@ public static class DesktopFlow
         AnsiConsole.Write(new Panel(new Markup(
                 $"[bold]{url}[/]\n\n" +
                 "[grey]Create your admin account on the first visit. The panel starts with Docker Desktop;\n" +
-                $"manage it with [bold]feathercli install[/] (start, stop, update, backups).[/]"))
-            .Header("[green] FeatherPanel is running [/]").BorderColor(Theme.Good).Padding(2, 1).Border(BoxBorder.Rounded));
+                $"manage it with [bold]aegisonecli install[/] (start, stop, update, backups).[/]"))
+            .Header("[green] AegisOne is running [/]").BorderColor(Theme.Good).Padding(2, 1).Border(BoxBorder.Rounded));
         if (Theme.Interactive && !o.Yes && Ask.Confirm("Open it in your browser now?", true)) OpenUrl(url);
         return true;
     }
@@ -222,7 +222,7 @@ public static class DesktopFlow
     {
         if (!DockerPanelService.IsInstalled)
         {
-            AnsiConsole.MarkupLine("[red]FeatherPanel is not installed here yet.[/]");
+            AnsiConsole.MarkupLine("[red]AegisOne is not installed here yet.[/]");
             return false;
         }
         if (!await EnsureDockerAsync(o)) return false;
@@ -264,7 +264,7 @@ public static class DesktopFlow
             await Shell.RunAsync("docker", new[] { "image", "prune", "-f" }, ctx.Log);
         }) { Optional = true });
 
-        return await new StepRunner("Updating FeatherPanel", steps) { OfferSupport = !o.Unattended }.RunAsync();
+        return await new StepRunner("Updating AegisOne", steps) { OfferSupport = !o.Unattended }.RunAsync();
     }
 
     // ---- restore / uninstall ------------------------------------------------------------------
@@ -290,8 +290,8 @@ public static class DesktopFlow
     private static async Task UninstallAsync()
     {
         AnsiConsole.MarkupLine("[red]This deletes the panel containers and all panel data (database, uploads).[/] Backups in the backups folder are kept.");
-        if (!Ask.TypeToConfirm("Uninstall FeatherPanel?", "uninstall")) return;
-        await new StepRunner("Uninstalling FeatherPanel", new[]
+        if (!Ask.TypeToConfirm("Uninstall AegisOne?", "uninstall")) return;
+        await new StepRunner("Uninstalling AegisOne", new[]
         {
             new InstallStep("Remove containers and volumes", async ctx =>
             {
@@ -337,7 +337,7 @@ public static class DesktopFlow
         Row(compose, "docker compose", compose ? "available" : "missing (update Docker Desktop)");
         Row(memGb >= 4 ? true : memGb >= 2 ? null : false, "Memory", $"{memGb:0.0} GB{(memGb < 4 ? " (4 GB or more recommended)" : "")}");
         Row(freeGb >= 10 ? true : freeGb >= 5 ? null : false, "Free disk", $"{freeGb:0} GB on {root}");
-        Row(installed ? true : null, "FeatherPanel", installed ? InstallerPaths.PanelRoot : "not installed");
+        Row(installed ? true : null, "AegisOne", installed ? InstallerPaths.PanelRoot : "not installed");
         if (installed) Row(responds, "Panel", responds ? Url(config) : $"no answer on {Url(config)}");
         else Row(PortInUse(config.PanelPort) ? null : true, $"Port {config.PanelPort}", PortInUse(config.PanelPort) ? "in use (another port will be suggested)" : "free");
         AnsiConsole.Write(t);
@@ -364,7 +364,7 @@ public static class DesktopFlow
     {
         if (!Shell.CommandExists("docker"))
         {
-            AnsiConsole.MarkupLine("[yellow]Docker Desktop is not installed.[/] FeatherPanel runs in its containers.");
+            AnsiConsole.MarkupLine("[yellow]Docker Desktop is not installed.[/] AegisOne runs in its containers.");
             var (tool, args) = OperatingSystem.IsMacOS()
                 ? ("brew", new[] { "install", "--cask", "docker" })
                 : ("winget", new[] { "install", "-e", "--id", "Docker.DockerDesktop", "--accept-package-agreements", "--accept-source-agreements" });
@@ -377,7 +377,7 @@ public static class DesktopFlow
                 }
                 EnsureDockerOnPath();
                 if (OperatingSystem.IsWindows())
-                    AnsiConsole.MarkupLine("[yellow]Windows may need a restart (WSL 2) before Docker Desktop works. Run feathercli install again afterwards.[/]");
+                    AnsiConsole.MarkupLine("[yellow]Windows may need a restart (WSL 2) before Docker Desktop works. Run aegisonecli install again afterwards.[/]");
             }
             else
             {

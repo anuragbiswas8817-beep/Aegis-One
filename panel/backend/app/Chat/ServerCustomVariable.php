@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ use App\App;
  */
 class ServerCustomVariable
 {
-    private static string $table = 'featherpanel_server_custom_variables';
+    private static string $table = 'aegisone_server_custom_variables';
 
     private static array $allowedFields = [
         'server_id',
@@ -228,7 +228,7 @@ class ServerCustomVariable
             return true;
         }
 
-        $stmt = $pdo->prepare('SELECT COUNT(*) FROM featherpanel_spell_variables WHERE spell_id = :spell_id AND env_variable = :env_variable');
+        $stmt = $pdo->prepare('SELECT COUNT(*) FROM aegisone_spell_variables WHERE spell_id = :spell_id AND env_variable = :env_variable');
         $stmt->execute([
             'spell_id' => (int) $server['spell_id'],
             'env_variable' => $envVariable,

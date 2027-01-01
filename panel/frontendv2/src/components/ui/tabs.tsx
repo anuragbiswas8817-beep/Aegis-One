@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -42,7 +42,7 @@ const TabsList = React.forwardRef<
     <TabsPrimitive.List
         ref={ref}
         className={cn(
-            'fp-surface-field text-muted-foreground inline-flex h-9 items-center justify-center-safe rounded-md border p-0.5',
+            'aegisone-surface-field text-muted-foreground inline-flex h-9 items-center justify-center-safe rounded-md border p-0.5',
             className,
         )}
         {...props}

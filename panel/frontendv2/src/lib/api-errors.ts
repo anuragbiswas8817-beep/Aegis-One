@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ New user-facing ApiResponse::error() calls should include a stable error_code;
 UI should resolve copy with getApiErrorMessage.
 */
 
-import { getFeatherpanelApiErrorCode, getFeatherpanelApiErrorMessage } from '@/lib/api';
+import { getAegisOneApiErrorCode, getAegisOneApiErrorMessage } from '@/lib/api';
 import { formatDateTimeInTz, getEffectiveTimezone } from '@/lib/dateUtils';
 import sharedErrorCodes from '@/lib/shared-error-codes.json';
 
@@ -32,7 +32,7 @@ export type ApiErrorPayload = {
 
 /** Re-export for convenience at call sites. */
 export function getApiErrorCode(error: unknown): string | null {
-    return getFeatherpanelApiErrorCode(error);
+    return getAegisOneApiErrorCode(error);
 }
 
 // Catch-all codes the backend pairs with many different, field-specific messages (the request
@@ -129,9 +129,9 @@ export function getApiErrorMessage(
     fallbackKey: string,
     params?: Record<string, string>,
 ): string {
-    const code = getFeatherpanelApiErrorCode(error);
+    const code = getAegisOneApiErrorCode(error);
     if (code === USER_BANNED_CODE) {
         return banMessage((error as { response?: { data?: ApiErrorPayload } }).response?.data?.data, t);
     }
-    return resolveFromParts(code, getFeatherpanelApiErrorMessage(error), t, fallbackKey, params);
+    return resolveFromParts(code, getAegisOneApiErrorMessage(error), t, fallbackKey, params);
 }

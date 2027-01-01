@@ -3,7 +3,7 @@ package environment
 import (
 	"testing"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/mythicalltd/aegisonewings/config"
 )
 
 func TestVariablesGet(t *testing.T) {

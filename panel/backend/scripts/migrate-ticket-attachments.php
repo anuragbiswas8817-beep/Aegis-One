@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -41,7 +41,7 @@ if (!$dryRun && !is_dir($private) && !mkdir($private, 0750, true)) {
     throw new RuntimeException('Cannot create private attachment directory');
 }
 $moved = $missing = $alreadyPrivate = 0;
-$rows = $pdo->query('SELECT DISTINCT file_path FROM featherpanel_ticket_attachments');
+$rows = $pdo->query('SELECT DISTINCT file_path FROM aegisone_ticket_attachments');
 foreach ($rows as $row) {
     $path = ltrim((string) $row['file_path'], '/');
     if (str_starts_with($path, 'ticket-attachments/')) {

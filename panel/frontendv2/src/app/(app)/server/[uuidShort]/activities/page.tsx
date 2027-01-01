@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import axios from 'axios';
@@ -23,7 +23,7 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useDateFormatOptions, useHideServerIps } from '@/contexts/PreferencesContext';
 import { HIDDEN_IP_PLACEHOLDER, maskIpsInText } from '@/lib/ip-mask';
 import { formatDateTimeInTz } from '@/lib/dateUtils';
-import { ActivityFeed } from '@/components/featherui/ActivityFeed';
+import { ActivityFeed } from '@/components/aegisoneui/ActivityFeed';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
 import { Dialog, DialogFooter, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import {
@@ -62,11 +62,11 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { COLOUR_TONE_TEXT, toneFromClasses } from '@/lib/status-tone';
 
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { ServerPageHeader, ServerPageToolbar } from '@/components/server/ServerPageHeader';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
@@ -641,7 +641,7 @@ export default function ServerActivityPage() {
                     <div className='space-y-6 p-2'>
                         <DialogHeader className='mb-0'>
                             <div className='flex items-start gap-4'>
-                                <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                                <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                                     {React.createElement(getEventIcon(selectedItem.event), {
                                         className: cn(
                                             'h-5 w-5',
@@ -667,7 +667,7 @@ export default function ServerActivityPage() {
                         </DialogHeader>
 
                         <div className='space-y-4 px-1'>
-                            <div className='fp-surface-inset space-y-4 rounded-lg border p-5'>
+                            <div className='aegisone-surface-inset space-y-4 rounded-lg border p-5'>
                                 <h3 className='text-muted-foreground text-xs font-semibold'>
                                     {t('serverActivities.details.eventSummary')}
                                 </h3>
@@ -677,7 +677,7 @@ export default function ServerActivityPage() {
                                             {t('serverActivities.details.executingUser')}
                                         </dt>
                                         <dd className='flex items-center gap-2 text-sm font-semibold'>
-                                            <div className='fp-icon-tile flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold'>
+                                            <div className='aegisone-icon-tile flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold'>
                                                 {selectedItem.user?.username?.substring(0, 2).toUpperCase() || 'S'}
                                             </div>
                                             <span className='truncate'>
@@ -713,7 +713,7 @@ export default function ServerActivityPage() {
                             </div>
 
                             {detailsPairs.length > 0 ? (
-                                <div className='fp-surface-inset space-y-3 rounded-lg border p-5'>
+                                <div className='aegisone-surface-inset space-y-3 rounded-lg border p-5'>
                                     <div className='flex items-center justify-between gap-2'>
                                         <h3 className='text-muted-foreground text-xs font-semibold'>
                                             {t('serverActivities.details.metadataPayload')}
@@ -749,7 +749,7 @@ export default function ServerActivityPage() {
                                 </div>
                             ) : null}
 
-                            <div className='fp-surface-inset space-y-3 rounded-lg border p-4'>
+                            <div className='aegisone-surface-inset space-y-3 rounded-lg border p-4'>
                                 <div className='flex items-center justify-between gap-2'>
                                     <h3 className='text-muted-foreground text-xs font-semibold'>
                                         {t('serverActivities.details.diagnosticOutput')}

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,14 +20,14 @@ namespace App\Chat;
 use App\App;
 
 /**
- * DatabaseInstance service/model for CRUD operations on the featherpanel_databases table.
+ * DatabaseInstance service/model for CRUD operations on the aegisone_databases table.
  */
 class DatabaseInstance
 {
     /**
      * @var string The databases table name
      */
-    private static string $table = 'featherpanel_databases';
+    private static string $table = 'aegisone_databases';
 
     /**
      * Whitelist of allowed field names for SQL queries to prevent injection.
@@ -43,7 +43,7 @@ class DatabaseInstance
         'database_password',
         'database_host',
         'database_subdomain',
-        'feathernest_settings',
+        'aegisonenest_settings',
     ];
 
     /**
@@ -92,7 +92,7 @@ class DatabaseInstance
                     return false;
                 }
             } elseif ($field === 'database_type') {
-                $allowedTypes = ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', 'feathernest'];
+                $allowedTypes = ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', 'aegisonenest'];
                 if (!in_array($data[$field], $allowedTypes)) {
                     $sanitizedData = self::sanitizeDataForLogging($data);
                     App::getInstance(true)->getLogger()->error('Invalid database_type: ' . $data[$field] . ' for database: ' . $data['name'] . ' with data: ' . json_encode($sanitizedData));
@@ -153,10 +153,10 @@ class DatabaseInstance
             $insert[$field] = $data[$field] ?? null;
         }
 
-        // FeatherNest node settings (JSON)
-        if (array_key_exists('feathernest_settings', $data)) {
-            $fields[] = 'feathernest_settings';
-            $insert['feathernest_settings'] = self::encodeSettings($data['feathernest_settings']);
+        // AegisOneNest node settings (JSON)
+        if (array_key_exists('aegisonenest_settings', $data)) {
+            $fields[] = 'aegisonenest_settings';
+            $insert['aegisonenest_settings'] = self::encodeSettings($data['aegisonenest_settings']);
         }
 
         // Add optional custom database subdomain (display hostname)
@@ -296,7 +296,7 @@ class DatabaseInstance
         $params = [];
 
         $sql = 'SELECT d.*, n.name as node_name FROM ' . self::$table . ' d';
-        $sql .= ' LEFT JOIN featherpanel_nodes n ON d.node_id = n.id';
+        $sql .= ' LEFT JOIN aegisone_nodes n ON d.node_id = n.id';
         $sql .= ' WHERE 1=1';
 
         if (!empty($search)) {
@@ -404,7 +404,7 @@ class DatabaseInstance
 
         // Validate database_type if provided
         if (isset($data['database_type'])) {
-            $allowedTypes = ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', 'feathernest'];
+            $allowedTypes = ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', 'aegisonenest'];
             if (!in_array($data['database_type'], $allowedTypes)) {
                 App::getInstance(true)->getLogger()->error('Invalid database_type: ' . $data['database_type'] . ' for database update with data: ' . \App\Helpers\LogRedactor::json($data));
 
@@ -432,8 +432,8 @@ class DatabaseInstance
             return false;
         }
 
-        if (array_key_exists('feathernest_settings', $data)) {
-            $data['feathernest_settings'] = self::encodeSettings($data['feathernest_settings']);
+        if (array_key_exists('aegisonenest_settings', $data)) {
+            $data['aegisonenest_settings'] = self::encodeSettings($data['aegisonenest_settings']);
         }
 
         // Filter data to only include allowed fields
@@ -488,7 +488,7 @@ class DatabaseInstance
         $stmt = $pdo->prepare('
             SELECT d.*, n.name as node_name, n.description as node_description 
             FROM ' . self::$table . ' d 
-            LEFT JOIN featherpanel_nodes n ON d.node_id = n.id 
+            LEFT JOIN aegisone_nodes n ON d.node_id = n.id 
             WHERE d.id = :id LIMIT 1
         ');
         $stmt->execute(['id' => $id]);
@@ -510,7 +510,7 @@ class DatabaseInstance
         $stmt = $pdo->prepare('
             SELECT d.*, n.name as node_name, n.description as node_description 
             FROM ' . self::$table . ' d 
-            LEFT JOIN featherpanel_nodes n ON d.node_id = n.id 
+            LEFT JOIN aegisone_nodes n ON d.node_id = n.id 
             ORDER BY d.name ASC
         ');
         $stmt->execute();
@@ -536,7 +536,7 @@ class DatabaseInstance
         $stmt = $pdo->prepare('
             SELECT d.*, n.name as node_name, n.description as node_description
             FROM ' . self::$table . ' d
-            LEFT JOIN featherpanel_nodes n ON d.node_id = n.id
+            LEFT JOIN aegisone_nodes n ON d.node_id = n.id
             WHERE d.node_id IS NULL OR d.node_id = :node_id
             ORDER BY d.name ASC
         ');
@@ -565,9 +565,9 @@ class DatabaseInstance
         $stmt = $pdo->prepare('
             SELECT d.*, wn.name as web_node_name
             FROM ' . self::$table . ' d
-            LEFT JOIN featherpanel_web_nodes wn ON d.web_node_id = wn.id
+            LEFT JOIN aegisone_web_nodes wn ON d.web_node_id = wn.id
             WHERE (d.web_node_id IS NULL OR d.web_node_id = :web_node_id)
-              AND d.database_type <> \'feathernest\'
+              AND d.database_type <> \'aegisonenest\'
             ORDER BY d.name ASC
         ');
         $stmt->execute(['web_node_id' => $webNodeId]);
@@ -690,7 +690,7 @@ class DatabaseInstance
      * Decrypt sensitive fields for application usage.
      */
     /**
-     * Store FeatherNest settings as JSON (accepts an array or a JSON string).
+     * Store AegisOneNest settings as JSON (accepts an array or a JSON string).
      */
     private static function encodeSettings(mixed $settings): ?string
     {
@@ -701,7 +701,7 @@ class DatabaseInstance
             $settings = json_decode($settings, true);
         }
 
-        return is_array($settings) ? (string) json_encode(\App\Services\FeatherNest\FeatherNestHost::normalizeSettings($settings)) : null;
+        return is_array($settings) ? (string) json_encode(\App\Services\AegisOneNest\AegisOneNestHost::normalizeSettings($settings)) : null;
     }
 
     private static function decryptSensitiveFields(array $row): array

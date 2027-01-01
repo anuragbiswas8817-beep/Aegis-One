@@ -7,11 +7,11 @@ priority: optional
 maintainer: MythicalSystems <support@mythicalsystems.org>
 vendor: MythicalSystems
 description: |-
-  FeatherWings server control plane for FeatherPanel.
-   FeatherWings manages game servers via Docker and exposes an HTTP API and
-   built-in SFTP server for FeatherPanel. Includes an interactive setup wizard
+  AegisOneWings server control plane for AegisOne.
+   AegisOneWings manages game servers via Docker and exposes an HTTP API and
+   built-in SFTP server for AegisOne. Includes an interactive setup wizard
    and systemd integration for production deployments.
-homepage: https://github.com/mythicalltd/featherwings
+homepage: https://github.com/mythicalltd/aegisonewings
 license: MIT
 changelog: packaging/changelog.yaml
 depends:
@@ -26,36 +26,36 @@ conflicts:
 replaces:
   - "${NFPM_CONFLICT}"
 provides:
-  - featherwings-daemon
+  - aegisonewings-daemon
 
 deb:
   fields:
-    Bugs: https://github.com/mythicalltd/featherwings/issues
-    Vcs-Browser: https://github.com/mythicalltd/featherwings
-    Vcs-Git: https://github.com/mythicalltd/featherwings.git
+    Bugs: https://github.com/mythicalltd/aegisonewings/issues
+    Vcs-Browser: https://github.com/mythicalltd/aegisonewings
+    Vcs-Git: https://github.com/mythicalltd/aegisonewings.git
 
 contents:
-  - src: dist/featherwings
-    dst: /usr/local/bin/featherwings
+  - src: dist/aegisonewings
+    dst: /usr/local/bin/aegisonewings
     file_info:
       mode: 0755
-  - src: packaging/featherwings.service
-    dst: /lib/systemd/system/featherwings.service
+  - src: packaging/aegisonewings.service
+    dst: /lib/systemd/system/aegisonewings.service
     file_info:
       mode: 0644
-  - src: packaging/featherwings.metainfo.xml
-    dst: /usr/share/metainfo/org.mythicalsystems.FeatherWings.metainfo.xml
+  - src: packaging/aegisonewings.metainfo.xml
+    dst: /usr/share/metainfo/org.mythicalsystems.AegisOneWings.metainfo.xml
     file_info:
       mode: 0644
   - src: packaging/icons/hicolor/
     dst: /usr/share/icons/hicolor
     type: tree
   - src: packaging/copyright
-    dst: /usr/share/doc/featherwings/copyright
+    dst: /usr/share/doc/aegisonewings/copyright
     file_info:
       mode: 0644
   - src: packaging/README.Debian
-    dst: /usr/share/doc/featherwings/README.Debian
+    dst: /usr/share/doc/aegisonewings/README.Debian
     file_info:
       mode: 0644
 

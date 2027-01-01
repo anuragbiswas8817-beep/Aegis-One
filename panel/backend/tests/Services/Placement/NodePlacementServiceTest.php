@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -41,7 +41,7 @@ class NodePlacementServiceTest extends TestCase
     private array $testUser;
     private int $locationId;
     /** @var array<string, list<int>> */
-    private array $created = ['featherpanel_servers' => [], 'featherpanel_allocations' => [], 'featherpanel_nodes' => [], 'featherpanel_locations' => [], 'featherpanel_mounts' => [], 'featherpanel_users' => []];
+    private array $created = ['aegisone_servers' => [], 'aegisone_allocations' => [], 'aegisone_nodes' => [], 'aegisone_locations' => [], 'aegisone_mounts' => [], 'aegisone_users' => []];
     /** @var array<string, ?string> */
     private array $savedSettings = [];
 
@@ -51,7 +51,7 @@ class NodePlacementServiceTest extends TestCase
         $app->getDatabase();
         $this->pdo = Database::getPdoConnection();
         $this->testUser = ['uuid' => UUIDUtils::generateV4(), 'id' => 0, 'username' => 'placement-test'];
-        $this->locationId = (int) $this->insertRow('featherpanel_locations', ['name' => 'placement-test-' . bin2hex(random_bytes(3))])['id'];
+        $this->locationId = (int) $this->insertRow('aegisone_locations', ['name' => 'placement-test-' . bin2hex(random_bytes(3))])['id'];
         foreach ([ConfigInterface::SERVER_AUTO_NODE_ENABLED, ConfigInterface::SERVER_AUTO_NODE_DEFAULT, ConfigInterface::SERVER_AUTO_NODE_METRICS_MAX_AGE] as $key) {
             $this->savedSettings[$key] = App::getInstance(true)->getConfig()->getSetting($key, null);
         }
@@ -68,8 +68,8 @@ class NodePlacementServiceTest extends TestCase
                 $this->pdo->prepare('DELETE FROM ' . $table . ' WHERE id = :id')->execute(['id' => $id]);
             }
         }
-        $this->pdo->exec('DELETE FROM featherpanel_mountables WHERE mount_id NOT IN (SELECT id FROM featherpanel_mounts)');
-        $this->pdo->exec('DELETE FROM featherpanel_node_health WHERE node_id NOT IN (SELECT id FROM featherpanel_nodes)');
+        $this->pdo->exec('DELETE FROM aegisone_mountables WHERE mount_id NOT IN (SELECT id FROM aegisone_mounts)');
+        $this->pdo->exec('DELETE FROM aegisone_node_health WHERE node_id NOT IN (SELECT id FROM aegisone_nodes)');
         $this->pdo->exec('SET FOREIGN_KEY_CHECKS=1');
         // Put the settings back as they were; a setting that was never saved goes back to its default.
         $config = App::getInstance(true)->getConfig();
@@ -126,8 +126,8 @@ class NodePlacementServiceTest extends TestCase
         $roomy = $this->node(['name' => 'roomy']);
         $takenAllocations = $this->allocations($taken, 2);
         $roomyAllocations = $this->allocations($roomy, 3);
-        $this->pdo->prepare('UPDATE featherpanel_allocations SET server_id = 1 WHERE id IN (' . implode(',', $takenAllocations) . ')')->execute();
-        $this->pdo->prepare('UPDATE featherpanel_allocations SET server_id = 1 WHERE id = ?')->execute([$roomyAllocations[0]]);
+        $this->pdo->prepare('UPDATE aegisone_allocations SET server_id = 1 WHERE id IN (' . implode(',', $takenAllocations) . ')')->execute();
+        $this->pdo->prepare('UPDATE aegisone_allocations SET server_id = 1 WHERE id = ?')->execute([$roomyAllocations[0]]);
 
         $result = NodePlacementService::place(512, 512, $this->locationId);
 
@@ -194,9 +194,9 @@ class NodePlacementServiceTest extends TestCase
         foreach ([$a, $b] as $n) {
             $this->allocations($n, 2);
         }
-        $mountId = (int) $this->insertRow('featherpanel_mounts', ['name' => 'm-' . bin2hex(random_bytes(3)), 'source' => '/srv/a', 'target' => '/mnt/a'])['id'];
-        $this->pdo->prepare('INSERT INTO featherpanel_mountables (mount_id, mountable_type, mountable_id) VALUES (?, ?, ?)')->execute([$mountId, 'node', $b]);
-        $this->created['featherpanel_mounts'][] = $mountId;
+        $mountId = (int) $this->insertRow('aegisone_mounts', ['name' => 'm-' . bin2hex(random_bytes(3)), 'source' => '/srv/a', 'target' => '/mnt/a'])['id'];
+        $this->pdo->prepare('INSERT INTO aegisone_mountables (mount_id, mountable_type, mountable_id) VALUES (?, ?, ?)')->execute([$mountId, 'node', $b]);
+        $this->created['aegisone_mounts'][] = $mountId;
 
         $result = NodePlacementService::place(512, 512, $this->locationId, null, [$mountId]);
 
@@ -226,7 +226,7 @@ class NodePlacementServiceTest extends TestCase
 
     public function testThePlacementLockAllowsOnePlacerAtATime(): void
     {
-        $name = 'featherpanel_test_lock_' . bin2hex(random_bytes(4));
+        $name = 'aegisone_test_lock_' . bin2hex(random_bytes(4));
         $other = new \PDO(
             'mysql:host=' . App::env('DATABASE_HOST', '127.0.0.1') . ';port=' . App::env('DATABASE_PORT', '3306') . ';dbname=' . App::env('DATABASE_DATABASE', ''),
             (string) App::env('DATABASE_USER', ''),
@@ -279,8 +279,8 @@ class NodePlacementServiceTest extends TestCase
     public function testCreateWithAutoNodeIsRefusedWhileTheSettingIsOffAndFailsCleanlyWhenNothingFits(): void
     {
         $config = App::getInstance(true)->getConfig();
-        $owner = $this->insertRow('featherpanel_users', ['username' => 'pl' . bin2hex(random_bytes(4)), 'email' => bin2hex(random_bytes(5)) . '@example.test', 'uuid' => UUIDUtils::generateV4()]);
-        $this->created['featherpanel_users'][] = (int) $owner['id'];
+        $owner = $this->insertRow('aegisone_users', ['username' => 'pl' . bin2hex(random_bytes(4)), 'email' => bin2hex(random_bytes(5)) . '@example.test', 'uuid' => UUIDUtils::generateV4()]);
+        $this->created['aegisone_users'][] = (int) $owner['id'];
         $body = [
             'owner_id' => (int) $owner['id'], 'node_id' => 'auto', 'location_id' => $this->locationId, 'name' => 'x', 'memory' => 1024, 'swap' => 0,
             'disk' => 2048, 'io' => 500, 'cpu' => 0, 'realms_id' => 1, 'spell_id' => 1, 'startup' => 'x', 'image' => 'x',
@@ -338,7 +338,7 @@ class NodePlacementServiceTest extends TestCase
             'daemon_token' => App::getInstance(true)->encryptValue('token'),
         ], $overrides);
 
-        return (int) $this->insertRow('featherpanel_nodes', $row)['id'];
+        return (int) $this->insertRow('aegisone_nodes', $row)['id'];
     }
 
     /**
@@ -348,7 +348,7 @@ class NodePlacementServiceTest extends TestCase
     {
         $ids = [];
         for ($i = 0; $i < $count; ++$i) {
-            $ids[] = (int) $this->insertRow('featherpanel_allocations', ['node_id' => $nodeId, 'ip' => '10.99.0.1', 'port' => 30000 + $i + ($nodeId % 1000) * 10, 'server_id' => null])['id'];
+            $ids[] = (int) $this->insertRow('aegisone_allocations', ['node_id' => $nodeId, 'ip' => '10.99.0.1', 'port' => 30000 + $i + ($nodeId % 1000) * 10, 'server_id' => null])['id'];
         }
 
         return $ids;
@@ -356,12 +356,12 @@ class NodePlacementServiceTest extends TestCase
 
     private function server(int $nodeId, int $memory, int $disk): int
     {
-        return (int) $this->insertRow('featherpanel_servers', ['node_id' => $nodeId, 'memory' => $memory, 'disk' => $disk])['id'];
+        return (int) $this->insertRow('aegisone_servers', ['node_id' => $nodeId, 'memory' => $memory, 'disk' => $disk])['id'];
     }
 
     private function health(int $nodeId, float $cpu, float $memFraction, float $diskFraction, int $ageSeconds = 5, bool $online = true): void
     {
-        $this->pdo->prepare('INSERT INTO featherpanel_node_health (node_id, online, last_checked_at, cpu_percent, memory_used, memory_total, disk_used, disk_total)
+        $this->pdo->prepare('INSERT INTO aegisone_node_health (node_id, online, last_checked_at, cpu_percent, memory_used, memory_total, disk_used, disk_total)
             VALUES (:id, :online, NOW() - INTERVAL :age SECOND, :cpu, :mu, :mt, :du, :dt)
             ON DUPLICATE KEY UPDATE online = VALUES(online), last_checked_at = VALUES(last_checked_at), cpu_percent = VALUES(cpu_percent),
                 memory_used = VALUES(memory_used), memory_total = VALUES(memory_total), disk_used = VALUES(disk_used), disk_total = VALUES(disk_total)')->execute([

@@ -14,9 +14,9 @@ import (
 	ws "github.com/gorilla/websocket"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/router/tokens"
-	"github.com/mythicalltd/featherwings/router/websocket"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/router/tokens"
+	"github.com/mythicalltd/aegisonewings/router/websocket"
 )
 
 // authenticationMessageFor returns an authentication message carrying a token

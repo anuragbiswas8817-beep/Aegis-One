@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,10 +20,10 @@ import Link from 'next/link';
 import axios from 'axios';
 import { Heart, X } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { FEATHERPANEL_DONATE_URL } from '@/lib/premium-links';
+import { AEGISONE_DONATE_URL } from '@/lib/premium-links';
 
 /** localStorage key, synced per account through ui-prefs-sync. */
-export const DONATION_NUDGE_KEY = 'featherpanel_donation_nudge_dismissed_at';
+export const DONATION_NUDGE_KEY = 'aegisone_donation_nudge_dismissed_at';
 const HIDE_FOR_MS = 30 * 24 * 60 * 60 * 1000;
 
 function dismissedRecently(): boolean {
@@ -42,7 +42,7 @@ export function usePremiumInactive(): boolean {
     useEffect(() => {
         let cancelled = false;
         axios
-            .get<{ success: boolean; data?: { premium?: { active?: boolean } } }>('/api/admin/featherpanel-premium', {
+            .get<{ success: boolean; data?: { premium?: { active?: boolean } } }>('/api/admin/aegisone-premium', {
                 params: { refresh: '0' },
             })
             .then((res) => {
@@ -70,7 +70,7 @@ export function DonationNudge() {
         }
         let cancelled = false;
         axios
-            .get<{ success: boolean; data?: { premium?: { active?: boolean } } }>('/api/admin/featherpanel-premium', {
+            .get<{ success: boolean; data?: { premium?: { active?: boolean } } }>('/api/admin/aegisone-premium', {
                 params: { refresh: '0' },
             })
             .then((res) => {
@@ -107,7 +107,7 @@ export function DonationNudge() {
                 <p className='text-muted-foreground text-sm'>{t('admin.donation_nudge.body')}</p>
                 <div className='flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm'>
                     <a
-                        href={FEATHERPANEL_DONATE_URL}
+                        href={AEGISONE_DONATE_URL}
                         target='_blank'
                         rel='noopener noreferrer'
                         className='text-primary font-medium underline-offset-2 hover:underline'
@@ -115,7 +115,7 @@ export function DonationNudge() {
                         {t('admin.donation_nudge.donate')}
                     </a>
                     <Link
-                        href='/admin/featherpanel-premium'
+                        href='/admin/aegisone-premium'
                         className='text-muted-foreground underline-offset-2 hover:underline'
                     >
                         {t('admin.donation_nudge.free')}

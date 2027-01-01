@@ -1,5 +1,5 @@
 -- VM Plans: hardware specs for virtual machines / containers
-CREATE TABLE IF NOT EXISTS `featherpanel_vm_plans` (
+CREATE TABLE IF NOT EXISTS `aegisone_vm_plans` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
     `name` varchar(255) NOT NULL,
     `description` text DEFAULT NULL,
@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS `featherpanel_vm_plans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- VM Templates: OS templates/ISOs available for provisioning
-CREATE TABLE IF NOT EXISTS `featherpanel_vm_templates` (
+CREATE TABLE IF NOT EXISTS `aegisone_vm_templates` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
     `name` varchar(255) NOT NULL,
     `description` text DEFAULT NULL,
@@ -48,12 +48,12 @@ CREATE TABLE IF NOT EXISTS `featherpanel_vm_templates` (
     `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
-    KEY `featherpanel_vm_templates_node_id_foreign` (`vm_node_id`),
-    CONSTRAINT `featherpanel_vm_templates_node_id_foreign` FOREIGN KEY (`vm_node_id`) REFERENCES `featherpanel_vm_nodes` (`id`) ON DELETE SET NULL
+    KEY `aegisone_vm_templates_node_id_foreign` (`vm_node_id`),
+    CONSTRAINT `aegisone_vm_templates_node_id_foreign` FOREIGN KEY (`vm_node_id`) REFERENCES `aegisone_vm_nodes` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- VM SSH Keys: stored SSH public keys for injection at provision time
-CREATE TABLE IF NOT EXISTS `featherpanel_vm_ssh_keys` (
+CREATE TABLE IF NOT EXISTS `aegisone_vm_ssh_keys` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
     `user_id` int(11) DEFAULT NULL,
     `name` varchar(255) NOT NULL,
@@ -62,11 +62,11 @@ CREATE TABLE IF NOT EXISTS `featherpanel_vm_ssh_keys` (
     `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
-    KEY `featherpanel_vm_ssh_keys_user_id_idx` (`user_id`)
+    KEY `aegisone_vm_ssh_keys_user_id_idx` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- VM Instances: provisioned virtual machines and containers
-CREATE TABLE IF NOT EXISTS `featherpanel_vm_instances` (
+CREATE TABLE IF NOT EXISTS `aegisone_vm_instances` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
     `vmid` int(11) NOT NULL,
     `vm_node_id` int(11) NOT NULL,
@@ -85,15 +85,15 @@ CREATE TABLE IF NOT EXISTS `featherpanel_vm_instances` (
     `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
-    UNIQUE KEY `featherpanel_vm_instances_node_vmid_unique` (`vm_node_id`, `vmid`),
-    KEY `featherpanel_vm_instances_user_id_idx` (`user_id`),
-    KEY `featherpanel_vm_instances_plan_id_idx` (`plan_id`),
-    CONSTRAINT `featherpanel_vm_instances_node_id_foreign` FOREIGN KEY (`vm_node_id`) REFERENCES `featherpanel_vm_nodes` (`id`) ON DELETE CASCADE,
-    CONSTRAINT `featherpanel_vm_instances_plan_id_foreign` FOREIGN KEY (`plan_id`) REFERENCES `featherpanel_vm_plans` (`id`) ON DELETE SET NULL
+    UNIQUE KEY `aegisone_vm_instances_node_vmid_unique` (`vm_node_id`, `vmid`),
+    KEY `aegisone_vm_instances_user_id_idx` (`user_id`),
+    KEY `aegisone_vm_instances_plan_id_idx` (`plan_id`),
+    CONSTRAINT `aegisone_vm_instances_node_id_foreign` FOREIGN KEY (`vm_node_id`) REFERENCES `aegisone_vm_nodes` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `aegisone_vm_instances_plan_id_foreign` FOREIGN KEY (`plan_id`) REFERENCES `aegisone_vm_plans` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- VM Logs: audit trail for all provisioning and lifecycle actions
-CREATE TABLE IF NOT EXISTS `featherpanel_vm_logs` (
+CREATE TABLE IF NOT EXISTS `aegisone_vm_logs` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
     `vm_instance_id` int(11) DEFAULT NULL,
     `vm_node_id` int(11) DEFAULT NULL,
@@ -106,6 +106,6 @@ CREATE TABLE IF NOT EXISTS `featherpanel_vm_logs` (
     `response` text DEFAULT NULL,
     `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
-    KEY `featherpanel_vm_logs_instance_id_idx` (`vm_instance_id`),
-    KEY `featherpanel_vm_logs_node_id_idx` (`vm_node_id`)
+    KEY `aegisone_vm_logs_instance_id_idx` (`vm_instance_id`),
+    KEY `aegisone_vm_logs_node_id_idx` (`vm_node_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -108,15 +108,15 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-databases-feathernest-status',
-        '/api/admin/databases/{id}/feathernest',
+        'admin-databases-aegisonenest-status',
+        '/api/admin/databases/{id}/aegisonenest',
         function (Request $request, array $args) {
             $id = $args['id'] ?? null;
             if (!$id || !is_numeric($id)) {
                 return ApiResponse::error('Missing or invalid ID', 'INVALID_ID', 400);
             }
 
-            return (new DatabasesController())->featherNestStatus($request, (int) $id);
+            return (new DatabasesController())->aegisoneNestStatus($request, (int) $id);
         },
         Permissions::ADMIN_DATABASES_VIEW,
         ['GET']

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -141,7 +141,7 @@ export function SettingsAccordionSections({
                                 def.alwaysOpen ? 'cursor-default' : 'hover:bg-muted/30',
                             )}
                         >
-                            <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                            <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                                 <Icon className='h-4 w-4' />
                             </span>
                             <span className='min-w-0 flex-1'>
@@ -181,7 +181,7 @@ export function SettingsAccordionSections({
                         {expanded && (
                             <div className='border-border/50 space-y-5 border-t px-4 py-5 sm:px-5'>
                                 {categoryKey === 'vds' && def.id === 'iso' && (
-                                    <div className='fp-surface-inset flex flex-col gap-2 rounded-lg border px-4 py-3 sm:flex-row sm:items-center sm:justify-between'>
+                                    <div className='aegisone-surface-inset flex flex-col gap-2 rounded-lg border px-4 py-3 sm:flex-row sm:items-center sm:justify-between'>
                                         <p className='text-muted-foreground text-sm'>
                                             {t('admin.settings.groups.vds.iso.node_callout') !==
                                             'admin.settings.groups.vds.iso.node_callout'

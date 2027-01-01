@@ -18,9 +18,9 @@ import (
 	"emperror.dev/errors"
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/featherwings/router/middleware"
-	"github.com/mythicalltd/featherwings/router/tokens"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/router/middleware"
+	"github.com/mythicalltd/aegisonewings/router/tokens"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 )
 
 func abortWithError(c *gin.Context, status int, message string) {

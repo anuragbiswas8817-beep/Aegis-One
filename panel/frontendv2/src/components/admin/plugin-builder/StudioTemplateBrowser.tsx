@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -62,14 +62,14 @@ export function StudioTemplateBrowser({ open, presets, onClose, onSelect }: Stud
     if (!open) return null;
 
     return (
-        <div className='fp-builder-overlay' data-testid='plugin-builder-template-gallery' role='dialog' aria-modal>
-            <div className='fp-builder-overlay__panel'>
-                <div className='fp-builder-menubar'>
-                    <div className='fp-builder-menubar__brand'>
+        <div className='aegisone-builder-overlay' data-testid='plugin-builder-template-gallery' role='dialog' aria-modal>
+            <div className='aegisone-builder-overlay__panel'>
+                <div className='aegisone-builder-menubar'>
+                    <div className='aegisone-builder-menubar__brand'>
                         Template <span>Browser</span>
                     </div>
                     <input
-                        className='fp-builder-input'
+                        className='aegisone-builder-input'
                         style={{ maxWidth: 220 }}
                         placeholder={t('admin.dev.plugin_builder.templates.filter_placeholder')}
                         value={filter}
@@ -78,7 +78,7 @@ export function StudioTemplateBrowser({ open, presets, onClose, onSelect }: Stud
                     <div className='ml-auto' />
                     <button
                         type='button'
-                        className='fp-builder-toolbtn fp-builder-toolbtn--accent'
+                        className='aegisone-builder-toolbtn aegisone-builder-toolbtn--accent'
                         disabled={!current}
                         onClick={() => current && onSelect(current.id)}
                     >
@@ -87,21 +87,21 @@ export function StudioTemplateBrowser({ open, presets, onClose, onSelect }: Stud
                     <button
                         aria-label={t('common.close')}
                         type='button'
-                        className='fp-builder-toolbtn fp-builder-toolbtn--ghost'
+                        className='aegisone-builder-toolbtn aegisone-builder-toolbtn--ghost'
                         onClick={onClose}
                     >
                         <X className='h-3.5 w-3.5' />
                     </button>
                 </div>
 
-                <div className='fp-builder-overlay__body'>
-                    <div className='fp-builder-overlay__list'>
+                <div className='aegisone-builder-overlay__body'>
+                    <div className='aegisone-builder-overlay__list'>
                         {presets.length === 0 ? (
-                            <div className='fp-builder-empty'>
+                            <div className='aegisone-builder-empty'>
                                 <p>{t('admin.dev.plugin_builder.templates.empty')}</p>
                             </div>
                         ) : (
-                            <table className='fp-builder-table'>
+                            <table className='aegisone-builder-table'>
                                 <thead>
                                     <tr>
                                         <th style={{ width: '34%' }}>Name</th>
@@ -127,8 +127,8 @@ export function StudioTemplateBrowser({ open, presets, onClose, onSelect }: Stud
                                                         {preset.name}
                                                     </span>
                                                 </td>
-                                                <td className='fp-builder-muted'>{group.title}</td>
-                                                <td className='fp-builder-muted'>{preset.description}</td>
+                                                <td className='aegisone-builder-muted'>{group.title}</td>
+                                                <td className='aegisone-builder-muted'>{preset.description}</td>
                                             </tr>
                                         )),
                                     )}
@@ -136,17 +136,17 @@ export function StudioTemplateBrowser({ open, presets, onClose, onSelect }: Stud
                             </table>
                         )}
                     </div>
-                    <aside className='fp-builder-overlay__detail'>
+                    <aside className='aegisone-builder-overlay__detail'>
                         {current ? (
                             <>
-                                <p className='fp-builder-overlay__detail-title'>{current.name}</p>
-                                <p className='fp-builder-muted'>{current.description}</p>
-                                <p className='fp-builder-muted' style={{ marginTop: 12, fontSize: 11 }}>
+                                <p className='aegisone-builder-overlay__detail-title'>{current.name}</p>
+                                <p className='aegisone-builder-muted'>{current.description}</p>
+                                <p className='aegisone-builder-muted' style={{ marginTop: 12, fontSize: 11 }}>
                                     id: {current.id}
                                 </p>
                                 <button
                                     type='button'
-                                    className='fp-builder-toolbtn fp-builder-toolbtn--accent'
+                                    className='aegisone-builder-toolbtn aegisone-builder-toolbtn--accent'
                                     style={{ marginTop: 16 }}
                                     onClick={() => onSelect(current.id)}
                                 >
@@ -154,12 +154,12 @@ export function StudioTemplateBrowser({ open, presets, onClose, onSelect }: Stud
                                 </button>
                             </>
                         ) : (
-                            <p className='fp-builder-muted'>{t('admin.dev.plugin_builder.templates.select_prompt')}</p>
+                            <p className='aegisone-builder-muted'>{t('admin.dev.plugin_builder.templates.select_prompt')}</p>
                         )}
                     </aside>
                 </div>
 
-                <div className='fp-builder-statusbar'>
+                <div className='aegisone-builder-statusbar'>
                     <span>
                         <strong>{flat.length}</strong> templates
                     </span>

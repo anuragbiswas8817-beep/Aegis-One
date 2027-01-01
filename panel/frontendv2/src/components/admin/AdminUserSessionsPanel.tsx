@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,11 +24,11 @@ import { useSession } from '@/contexts/SessionContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { parseApiDate } from '@/lib/dateUtils';
 import Permissions from '@/lib/permissions';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import { Badge } from '@/components/ui/badge';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 
 interface AdminSession {
     id: number;
@@ -122,7 +122,7 @@ export function AdminUserSessionsPanel({ userUuid }: { userUuid: string }) {
             ) : sessions.length === 0 ? (
                 <p className='text-muted-foreground py-6 text-center text-sm'>{t('admin.users.edit.sessions.empty')}</p>
             ) : (
-                <ul className='divide-y divide-[var(--fp-surface-border)]'>
+                <ul className='divide-y divide-[var(--aegisone-surface-border)]'>
                     {sessions.map((s) => (
                         <li key={s.id} className='flex flex-col gap-2 py-3 sm:flex-row sm:items-center'>
                             <div className='min-w-0 flex-1'>

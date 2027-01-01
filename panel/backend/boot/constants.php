@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,11 +23,11 @@
  */
 
 if (!defined('APP_PUBLIC')) {
-    $featherpanelPublic = !empty($_SERVER['DOCUMENT_ROOT']) && is_file($_SERVER['DOCUMENT_ROOT'] . '/index.php')
+    $aegisonePublic = !empty($_SERVER['DOCUMENT_ROOT']) && is_file($_SERVER['DOCUMENT_ROOT'] . '/index.php')
         ? $_SERVER['DOCUMENT_ROOT']
         : dirname(__DIR__) . '/public';
-    define('APP_PUBLIC', $featherpanelPublic);
-    unset($featherpanelPublic);
+    define('APP_PUBLIC', $aegisonePublic);
+    unset($aegisonePublic);
 }
 define('APP_DIR', APP_PUBLIC . '/../');
 define('APP_STORAGE_DIR', APP_DIR . 'storage/');

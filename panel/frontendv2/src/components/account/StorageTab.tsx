@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,8 +21,8 @@ import { toast } from 'sonner';
 import { Cloud, Plus, RefreshCw, Trash2, Pencil, PlugZap, AlertTriangle, Link2, Server } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
@@ -37,7 +37,7 @@ import {
     type StorageCapabilities,
     type StorageDestination,
 } from '@/lib/storage-destinations';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 
 interface FormState {
     name: string;
@@ -65,7 +65,7 @@ const emptyForm: FormState = {
     endpoint: '',
     region: 'us-east-1',
     bucket: '',
-    prefix: 'featherpanel',
+    prefix: 'aegisone',
     access_key: '',
     secret_key: '',
     path_style: false,
@@ -76,7 +76,7 @@ const emptyForm: FormState = {
     password: '',
     private_key: '',
     url: '',
-    root: 'featherpanel',
+    root: 'aegisone',
     reset_host_key: false,
 };
 
@@ -376,7 +376,7 @@ export default function StorageTab() {
             {loadError && !caps ? (
                 <ErrorState message={loadError} onRetry={() => void load()} />
             ) : !caps?.byo_enabled ? (
-                <div className='fp-surface rounded-lg border p-8 text-center'>
+                <div className='aegisone-surface rounded-lg border p-8 text-center'>
                     <Cloud className='text-muted-foreground mx-auto mb-3 h-6 w-6' />
                     <p className='text-muted-foreground text-sm'>{t('account.storage.disabled')}</p>
                 </div>
@@ -384,7 +384,7 @@ export default function StorageTab() {
 
             {destinations.length === 0 ? (
                 !caps?.byo_enabled || loadError ? null : (
-                    <div className='fp-surface rounded-lg border p-10 text-center'>
+                    <div className='aegisone-surface rounded-lg border p-10 text-center'>
                         <Cloud className='text-muted-foreground mx-auto mb-3 h-6 w-6' />
                         <h4 className='text-foreground mb-2 text-sm font-semibold'>{t('account.storage.empty')}</h4>
                         <p className='text-muted-foreground mb-4 text-sm'>{t('account.storage.emptyHint')}</p>
@@ -414,7 +414,7 @@ export default function StorageTab() {
                         </p>
                     ) : null}
                     {destinations.map((d) => (
-                        <div key={d.id} className='fp-surface-inset rounded-lg border p-4'>
+                        <div key={d.id} className='aegisone-surface-inset rounded-lg border p-4'>
                             <div className='mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between'>
                                 <div className='min-w-0 flex-1'>
                                     <h4 className='text-foreground text-sm font-semibold'>{d.name}</h4>
@@ -544,7 +544,7 @@ export default function StorageTab() {
                     </DialogDescription>
                 </DialogHeader>
                 {!editing?.oauth && form.kind !== 's3' ? (
-                    <div className='text-foreground fp-surface-inset mb-4 flex gap-2 rounded-lg border p-3 text-xs [&_svg]:text-amber-500'>
+                    <div className='text-foreground aegisone-surface-inset mb-4 flex gap-2 rounded-lg border p-3 text-xs [&_svg]:text-amber-500'>
                         <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0' />
                         <span>{t('account.storage.relayWarning')}</span>
                     </div>
@@ -589,7 +589,7 @@ export default function StorageTab() {
                             {field(
                                 'root',
                                 t('account.storage.fields.folder'),
-                                'featherpanel',
+                                'aegisone',
                                 'text',
                                 t('account.storage.fields.folderHint'),
                             )}
@@ -656,7 +656,7 @@ export default function StorageTab() {
                         </div>
                         {field('bucket', t('account.storage.fields.bucket'), 'my-backups')}
                         {field('region', t('account.storage.fields.region'), 'us-east-1')}
-                        {field('prefix', t('account.storage.fields.prefix'), 'featherpanel')}
+                        {field('prefix', t('account.storage.fields.prefix'), 'aegisone')}
                         <div className='flex items-end justify-between gap-3 pb-1'>
                             <div>
                                 <Label htmlFor='storage-path-style' className='text-foreground'>

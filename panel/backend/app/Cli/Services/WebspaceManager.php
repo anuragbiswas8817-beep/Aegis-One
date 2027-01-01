@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,7 @@ use App\Chat\WebNode;
 use App\Chat\Activity;
 use App\Chat\WebSpace;
 use App\Cli\Support\CliException;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\WebSpacePluginEvents;
 use App\Services\Webhooks\WebhookPayloads;
 use App\Plugins\Events\Events\WebSpaceEvent;
@@ -89,7 +89,7 @@ class WebspaceManager
         if ($space['status'] === 'suspended' && in_array($action, ['start', 'restart'], true)) {
             throw new CliException('Webspace is suspended');
         }
-        $body = self::daemon(FeatherQuilldClient::powerWebSpace(self::node($space), (string) $space['uuid'], $action));
+        $body = self::daemon(AegisOneQuilldClient::powerWebSpace(self::node($space), (string) $space['uuid'], $action));
         if (is_array($body) && isset($body['state'])) {
             WebSpace::updateRuntimeState(
                 (string) $space['uuid'],
@@ -107,11 +107,11 @@ class WebspaceManager
         }
         $node = self::node($space);
         $uuid = (string) $space['uuid'];
-        $stopped = FeatherQuilldClient::powerWebSpace($node, $uuid, 'stop');
+        $stopped = AegisOneQuilldClient::powerWebSpace($node, $uuid, 'stop');
         if (!WebSpace::updateStatus($uuid, 'suspended')) {
             throw new CliException('Failed to suspend the webspace, see the panel log');
         }
-        $synced = FeatherQuilldClient::syncWebSpace($node, $uuid);
+        $synced = AegisOneQuilldClient::syncWebSpace($node, $uuid);
         self::announce($space, 'webspace_suspend', 'webspace.suspended', WebSpaceEvent::onWebSpaceSuspended(), 'Suspended');
         if (!$stopped['ok'] || !$synced['ok']) {
             throw new CliException('The webspace is marked as suspended, but its node could not be updated: ' . ($synced['error'] ?? $stopped['error']));
@@ -128,7 +128,7 @@ class WebspaceManager
         if (!WebSpace::updateStatus($uuid, 'installed')) {
             throw new CliException('Failed to unsuspend the webspace, see the panel log');
         }
-        $synced = FeatherQuilldClient::syncWebSpace(self::node($space), $uuid);
+        $synced = AegisOneQuilldClient::syncWebSpace(self::node($space), $uuid);
         self::announce($space, 'webspace_unsuspend', 'webspace.unsuspended', WebSpaceEvent::onWebSpaceUnsuspended(), 'Unsuspended');
         if (!$synced['ok']) {
             throw new CliException('The webspace is not suspended in the panel, but its node could not be updated: ' . $synced['error']);
@@ -144,8 +144,8 @@ class WebspaceManager
     {
         $node = self::node($space);
         $body = self::daemon($install
-            ? FeatherQuilldClient::getWebSpaceInstallLogs($node, (string) $space['uuid'])
-            : FeatherQuilldClient::getWebSpaceLogs($node, (string) $space['uuid'], $lines));
+            ? AegisOneQuilldClient::getWebSpaceInstallLogs($node, (string) $space['uuid'])
+            : AegisOneQuilldClient::getWebSpaceLogs($node, (string) $space['uuid'], $lines));
         $log = is_array($body) ? ($body['lines'] ?? $body['logs'] ?? $body['content'] ?? $body['data'] ?? []) : $body;
 
         return array_slice(is_array($log)

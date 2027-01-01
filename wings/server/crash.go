@@ -9,9 +9,9 @@ import (
 	"emperror.dev/errors"
 	"github.com/apex/log"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/internal/models"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/internal/models"
 )
 
 // CrashPolicy is the per server crash restart policy sent by the Panel. A nil

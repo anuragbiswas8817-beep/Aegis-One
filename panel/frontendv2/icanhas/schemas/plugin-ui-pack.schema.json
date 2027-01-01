@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://featherpanel.com/schemas/plugin-ui-pack.json",
-  "title": "FeatherPanel Plugin UI Pack",
+  "$id": "https://aegisone.com/schemas/plugin-ui-pack.json",
+  "title": "AegisOne Plugin UI Pack",
   "type": "object",
   "description": "Frontend/ui.json: layout takeover pack (shell + pages + hide + actions).",
   "properties": {

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -39,14 +39,14 @@ class CloudAccessMiddleware implements MiddlewareInterface
 
         $config = App::getInstance(true)->getConfig();
 
-        $panelPublic = $config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PUBLIC_KEY, '');
-        $panelPrivate = $config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PRIVATE_KEY, '');
-        $cloudPublic = $config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, '');
-        $cloudPrivate = $config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, '');
+        $panelPublic = $config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, '');
+        $panelPrivate = $config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, '');
+        $cloudPublic = $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, '');
+        $cloudPrivate = $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, '');
 
         if ($panelPublic === '' || $panelPrivate === '' || $cloudPublic === '' || $cloudPrivate === '') {
             return ApiResponse::error(
-                'FeatherCloud integration is not configured on this panel.',
+                'AegisOneCloud integration is not configured on this panel.',
                 'CLOUD_INTEGRATION_NOT_CONFIGURED',
                 503
             );
@@ -63,7 +63,7 @@ class CloudAccessMiddleware implements MiddlewareInterface
             || $incomingCloudPublic === null
             || $incomingCloudPrivate === null
         ) {
-            return ApiResponse::error('Missing FeatherCloud authentication headers.', 'CLOUD_CREDENTIALS_REQUIRED', 401);
+            return ApiResponse::error('Missing AegisOneCloud authentication headers.', 'CLOUD_CREDENTIALS_REQUIRED', 401);
         }
 
         if (
@@ -72,15 +72,15 @@ class CloudAccessMiddleware implements MiddlewareInterface
             || !hash_equals($cloudPublic, $incomingCloudPublic)
             || !hash_equals($cloudPrivate, $incomingCloudPrivate)
         ) {
-            App::getInstance(true)->getLogger()->warning('FeatherCloud authentication failed due to invalid credentials');
+            App::getInstance(true)->getLogger()->warning('AegisOneCloud authentication failed due to invalid credentials');
 
-            return ApiResponse::error('Invalid FeatherCloud credentials.', 'CLOUD_CREDENTIALS_INVALID', 403);
+            return ApiResponse::error('Invalid AegisOneCloud credentials.', 'CLOUD_CREDENTIALS_INVALID', 403);
         }
 
-        $request->attributes->set('feathercloud_panel_public_key', $panelPublic);
-        $request->attributes->set('feathercloud_panel_private_key', $panelPrivate);
-        $request->attributes->set('feathercloud_cloud_public_key', $cloudPublic);
-        $request->attributes->set('feathercloud_cloud_private_key', $cloudPrivate);
+        $request->attributes->set('aegisonecloud_panel_public_key', $panelPublic);
+        $request->attributes->set('aegisonecloud_panel_private_key', $panelPrivate);
+        $request->attributes->set('aegisonecloud_cloud_public_key', $cloudPublic);
+        $request->attributes->set('aegisonecloud_cloud_private_key', $cloudPrivate);
 
         return $next($request);
     }

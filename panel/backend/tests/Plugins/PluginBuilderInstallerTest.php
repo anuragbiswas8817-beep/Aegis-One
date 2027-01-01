@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -80,12 +80,12 @@ class PluginBuilderInstallerTest extends TestCase
         $this->assertContains('builder.json', $staged['files']);
 
         $export = $installer->export($spec);
-        $this->assertSame('cmdrunner.fpa', $export['filename']);
+        $this->assertSame('cmdrunner.aegisone', $export['filename']);
         $this->assertNotSame('', $export['contents']);
         $this->assertContains('conf.yml', $export['entries']);
         $this->assertContains('builder.json', $export['entries']);
 
-        $archive = $this->addons . '/out.fpa';
+        $archive = $this->addons . '/out.aegisone';
         file_put_contents($archive, $export['contents']);
         $zip = new ZipArchive();
         $this->assertTrue($zip->open($archive) === true);

@@ -4,10 +4,10 @@ import (
 	"encoding/json"
 	"sync"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/internal/bandwidth"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/internal/bandwidth"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 )
 
 type EggConfiguration struct {
@@ -120,7 +120,7 @@ type configurationData struct {
 		Enabled bool `json:"enabled" default:"false"`
 		// Directory is the relative path within the server directory to serve files from.
 		// If empty, serves from the root of the server directory.
-		// Example: "csgo" would serve files from /var/lib/featherpanel/volumes/{uuid}/csgo/
+		// Example: "csgo" would serve files from /var/lib/aegisone/volumes/{uuid}/csgo/
 		Directory string `json:"directory" default:""`
 	} `json:"fastdl,omitempty"`
 

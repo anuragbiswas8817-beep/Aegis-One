@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_webspaces` (
+CREATE TABLE IF NOT EXISTS `aegisone_webspaces` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`uuid` CHAR(36) NOT NULL,
 	`name` VARCHAR(191) NOT NULL,
@@ -17,9 +17,9 @@ CREATE TABLE IF NOT EXISTS `featherpanel_webspaces` (
 	`created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
 	`updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
-	UNIQUE KEY `featherpanel_webspaces_uuid_unique` (`uuid`),
-	KEY `featherpanel_webspaces_web_node_id` (`web_node_id`),
-	KEY `featherpanel_webspaces_webplate_id` (`webplate_id`),
-	CONSTRAINT `featherpanel_webspaces_web_node_id_foreign` FOREIGN KEY (`web_node_id`) REFERENCES `featherpanel_web_nodes` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `featherpanel_webspaces_webplate_id_foreign` FOREIGN KEY (`webplate_id`) REFERENCES `featherpanel_webplates` (`id`) ON DELETE RESTRICT
+	UNIQUE KEY `aegisone_webspaces_uuid_unique` (`uuid`),
+	KEY `aegisone_webspaces_web_node_id` (`web_node_id`),
+	KEY `aegisone_webspaces_webplate_id` (`webplate_id`),
+	CONSTRAINT `aegisone_webspaces_web_node_id_foreign` FOREIGN KEY (`web_node_id`) REFERENCES `aegisone_web_nodes` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `aegisone_webspaces_webplate_id_foreign` FOREIGN KEY (`webplate_id`) REFERENCES `aegisone_webplates` (`id`) ON DELETE RESTRICT
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using Newtonsoft.Json;
 
-namespace FeatherCli.Core.Update;
+namespace AegisOneCli.Core.Update;
 
 public sealed class UpdateManifest
 {
@@ -28,8 +28,8 @@ public sealed class UpdateCheckResult
 
 public sealed class UpdateService
 {
-    public const string ManifestName = "feathercli-version.json";
-    private const string ReleasesBase = "https://github.com/mythicalltd/featherpanel/releases/";
+    public const string ManifestName = "aegisonecli-version.json";
+    private const string ReleasesBase = "https://github.com/mythicalltd/aegisone/releases/";
     private static readonly TimeSpan NoticeInterval = TimeSpan.FromHours(24);
 
     private readonly HttpClient _http;
@@ -40,7 +40,7 @@ public sealed class UpdateService
         _http = http;
         if (!_http.DefaultRequestHeaders.UserAgent.Any())
         {
-            _http.DefaultRequestHeaders.UserAgent.ParseAdd($"FeatherCli/{CurrentVersion}");
+            _http.DefaultRequestHeaders.UserAgent.ParseAdd($"AegisOneCli/{CurrentVersion}");
         }
         _stateFile = Path.Combine(configDirectory, "update-check.json");
     }
@@ -50,9 +50,9 @@ public sealed class UpdateService
             .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
             .InformationalVersion ?? "0.0.0";
 
-    public static string CurrentChannel => Metadata("FeatherChannel") ?? "stable";
+    public static string CurrentChannel => Metadata("AegisOneChannel") ?? "stable";
 
-    public static string CurrentCommit => Metadata("FeatherCommit") ?? "unknown";
+    public static string CurrentCommit => Metadata("AegisOneCommit") ?? "unknown";
 
     private static string? Metadata(string key) =>
         Assembly.GetExecutingAssembly()
@@ -61,16 +61,16 @@ public sealed class UpdateService
 
     public static string ReleaseUrl(string channel, string file)
     {
-        // FEATHERCLI_UPDATE_URL points at a mirror laid out as <url>/<channel>/<file>.
-        var mirror = Environment.GetEnvironmentVariable("FEATHERCLI_UPDATE_URL");
+        // AEGISONECLI_UPDATE_URL points at a mirror laid out as <url>/<channel>/<file>.
+        var mirror = Environment.GetEnvironmentVariable("AEGISONECLI_UPDATE_URL");
         if (!string.IsNullOrWhiteSpace(mirror))
         {
             return $"{mirror.TrimEnd('/')}/{channel}/{file}";
         }
-        return ReleasesBase + (channel == "dev" ? "download/featherpanel-nightly/" : "latest/download/") + file;
+        return ReleasesBase + (channel == "dev" ? "download/aegisone-nightly/" : "latest/download/") + file;
     }
 
-    /// <summary>Release asset name for the running OS and CPU, e.g. feathercli-linux-x64 or feathercli-win-arm64.exe.</summary>
+    /// <summary>Release asset name for the running OS and CPU, e.g. aegisonecli-linux-x64 or aegisonecli-win-arm64.exe.</summary>
     public static string? AssetName()
     {
         string os;
@@ -88,7 +88,7 @@ public sealed class UpdateService
             _ => null,
         };
         if (arch == null) return null;
-        return $"feathercli-{os}-{arch}" + (os == "win" ? ".exe" : "");
+        return $"aegisonecli-{os}-{arch}" + (os == "win" ? ".exe" : "");
     }
 
     /// <summary>Name of the APT package that owns the running binary, if it was installed from a .deb.</summary>
@@ -140,7 +140,7 @@ public sealed class UpdateService
     public async Task<string> InstallAsync(UpdateManifest manifest, string channel, CancellationToken ct = default)
     {
         var asset = AssetName() ?? throw new PlatformNotSupportedException(
-            $"No FeatherCLI build for {RuntimeInformation.OSDescription} {RuntimeInformation.ProcessArchitecture}.");
+            $"No AegisOneCLI build for {RuntimeInformation.OSDescription} {RuntimeInformation.ProcessArchitecture}.");
         if (!manifest.Assets.TryGetValue(asset, out var expectedHash))
         {
             throw new InvalidOperationException($"The {channel} release has no {asset}.");
@@ -225,12 +225,12 @@ public sealed class UpdateService
             TryWriteState(new UpdateState { LastCheck = DateTime.UtcNow });
             if (!result.UpdateAvailable) return null;
 
-            var command = Path.GetFileNameWithoutExtension(Environment.ProcessPath) ?? "feathercli";
+            var command = Path.GetFileNameWithoutExtension(Environment.ProcessPath) ?? "aegisonecli";
             var pkg = AptPackage();
             var how = pkg != null
                 ? $"sudo apt update && sudo apt install --only-upgrade {pkg}"
                 : $"{command} update";
-            return $"A new FeatherCLI {channel} build is available ({result.Manifest.Version}). Run: {how}";
+            return $"A new AegisOneCLI {channel} build is available ({result.Manifest.Version}). Run: {how}";
         }
         catch (Exception)
         {

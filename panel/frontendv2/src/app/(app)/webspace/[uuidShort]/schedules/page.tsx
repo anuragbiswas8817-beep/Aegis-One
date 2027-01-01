@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -35,18 +35,18 @@ import {
 } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { WebSpacePageWidgets } from '@/components/webspace/WebSpacePageWidgets';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { useClientPagination } from '@/hooks/useClientPagination';
 import { WebSpacePageHeader as PageHeader } from '@/components/webspace/WebSpacePageHeader';
 import { WebSpacePageTips } from '@/components/webspace/WebSpacePageTips';
-import { Button } from '@/components/featherui/Button';
-import { StatBand, type StatBandItem } from '@/components/featherui/StatBand';
+import { Button } from '@/components/aegisoneui/Button';
+import { StatBand, type StatBandItem } from '@/components/aegisoneui/StatBand';
 import { Switch } from '@/components/ui/switch';
 import { describeCronParts } from '@/lib/cron-describe';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { formatDateTimeInTz, formatRelativeTime, parseApiDate } from '@/lib/dateUtils';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
 import { isWebSpaceScheduleLocked } from '@/lib/webspace-schedules';
@@ -251,7 +251,7 @@ export default function WebSpaceSchedulesPage() {
                     />
                 ) : (
                     <>
-                        <div className='fp-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
+                        <div className='aegisone-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
                             {pageSchedules.paged.map((schedule) => {
                                 const active = Boolean(schedule.is_active);
                                 const processing = Boolean(schedule.is_processing);
@@ -271,7 +271,7 @@ export default function WebSpaceSchedulesPage() {
                                             !active && 'opacity-75',
                                         )}
                                     >
-                                        <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
+                                        <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
                                             {processing ? (
                                                 <Loader2 className='h-4 w-4 animate-spin' />
                                             ) : (

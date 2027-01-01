@@ -19,7 +19,7 @@ const DefaultPasteAPIURL = "https://pastes.mythicalsystems.org/log"
 // DefaultMclogsAPIURL is kept as an alias for backwards compatibility with existing callers and CLI flags.
 const DefaultMclogsAPIURL = DefaultPasteAPIURL
 
-const defaultPasteSource = "featherwings"
+const defaultPasteSource = "aegisonewings"
 
 var (
 	ErrMissingUploadAPIURL = errors.New("diagnostics: upload api url is required")

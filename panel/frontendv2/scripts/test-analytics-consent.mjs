@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -55,7 +55,7 @@ test('nothing is tracked until the visitor answers, and the answer is stored', (
     env.consent.setAnalyticsCookie(true);
     assert.equal(env.consent.getAnalyticsConsent(), true);
     assert.equal(env.consent.getAnalyticsCookie(), true);
-    assert.ok(env.cookies[0].startsWith('featherpanel_analytics_consent_v2=granted'));
+    assert.ok(env.cookies[0].startsWith('aegisone_analytics_consent_v2=granted'));
     assert.ok(env.cookies[0].includes('Secure'));
     env.consent.setAnalyticsCookie(false);
     assert.equal(env.consent.getAnalyticsConsent(), false);
@@ -63,8 +63,8 @@ test('nothing is tracked until the visitor answers, and the answer is stored', (
 });
 
 test('old answers, Global Privacy Control, development and localhost never enable the tracker', () => {
-    assert.equal(privacyEnvironment({ cookie: 'featherpanel_analytics=1; featherpanel_analytics_consent_v1=1' }).consent.getAnalyticsConsent(), null);
-    const granted = 'featherpanel_analytics_consent_v2=granted';
+    assert.equal(privacyEnvironment({ cookie: 'aegisone_analytics=1; aegisone_analytics_consent_v1=1' }).consent.getAnalyticsConsent(), null);
+    const granted = 'aegisone_analytics_consent_v2=granted';
     assert.equal(privacyEnvironment({ cookie: granted, gpc: true }).consent.getAnalyticsConsent(), false);
     const development = privacyEnvironment({ cookie: granted, nodeEnv: 'development' }).consent;
     assert.equal(development.getAnalyticsConsent(), false);
@@ -78,9 +78,9 @@ test('old answers, Global Privacy Control, development and localhost never enabl
 
 test('logout keeps the consent cookies, including the legacy one it expires itself', () => {
     const { consent } = privacyEnvironment();
-    for (const name of ['featherpanel_analytics', 'featherpanel_analytics_consent_v1', 'featherpanel_analytics_consent_v2'])
+    for (const name of ['aegisone_analytics', 'aegisone_analytics_consent_v1', 'aegisone_analytics_consent_v2'])
         assert.equal(consent.isAnalyticsPreferenceCookie(name), true);
-    assert.equal(consent.isAnalyticsPreferenceCookie('_fp_ui_sid'), false);
+    assert.equal(consent.isAnalyticsPreferenceCookie('_aegisone_ui_sid'), false);
 });
 
 test('Sentry cannot initialize even when an old caller requests enabling it', async () => {
@@ -106,7 +106,7 @@ test('interaction and observation hooks stay inert without consent', () => {
 });
 
 test('after consent, events carry route templates instead of server identifiers', () => {
-    const env = privacyEnvironment({ cookie: 'featherpanel_analytics_consent_v2=granted' });
+    const env = privacyEnvironment({ cookie: 'aegisone_analytics_consent_v2=granted' });
     env.window.location.pathname = '/server/a1b2c3d4/files';
     const routeContext = { exports: {} };
     vm.runInNewContext(compile('../src/lib/analytics-routes.ts'), routeContext);
@@ -133,11 +133,11 @@ function deviceIdentity(env) {
 }
 
 test('no device ID is created or sent before the visitor accepts', () => {
-    for (const cookie of ['', 'featherpanel_analytics_consent_v2=denied']) {
+    for (const cookie of ['', 'aegisone_analytics_consent_v2=denied']) {
         const env = privacyEnvironment({ cookie });
         assert.equal(deviceIdentity(env).getClientSyncHeaders(), null);
         assert.equal(env.storage.size, 0);
-        assert.ok(!env.document.cookie.includes('_fp_ui_sid'));
+        assert.ok(!env.document.cookie.includes('_aegisone_ui_sid'));
     }
 });
 
@@ -145,10 +145,10 @@ test('accepting allows the device ID in development too, and declining deletes i
     const env = privacyEnvironment({ nodeEnv: 'development' });
     env.consent.setAnalyticsCookie(true);
     const headers = deviceIdentity(env).getClientSyncHeaders();
-    assert.match(headers['X-FP-UI-Sync'], /^[a-f0-9]{32}$/);
-    assert.ok(env.document.cookie.includes('_fp_ui_sid='));
+    assert.match(headers['X-AEGISONE-UI-Sync'], /^[a-f0-9]{32}$/);
+    assert.ok(env.document.cookie.includes('_aegisone_ui_sid='));
     env.consent.setAnalyticsCookie(false);
-    assert.ok(!env.document.cookie.includes('_fp_ui_sid='));
+    assert.ok(!env.document.cookie.includes('_aegisone_ui_sid='));
     assert.equal(env.storage.size, 0);
     assert.equal(deviceIdentity(env).getClientSyncHeaders(), null);
 });

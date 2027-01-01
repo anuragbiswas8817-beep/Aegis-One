@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -109,7 +109,7 @@ class WebPushNotifier
             }
 
             $config = App::getInstance(true)->getConfig();
-            $appName = (string) $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
+            $appName = (string) $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
             $base = rtrim((string) $config->getSetting(ConfigInterface::APP_URL, ''), '/');
             $url = $link !== '' ? ($base !== '' ? $base . $link : $link) : ($base !== '' ? $base . '/dashboard' : '/dashboard');
             $title = self::titleFor($kind, $appName);
@@ -119,7 +119,7 @@ class WebPushNotifier
                 'title' => $title,
                 'body' => $body,
                 'url' => $url,
-                'tag' => 'fp-' . $kind,
+                'tag' => 'aegisone-' . $kind,
                 'kind' => $kind,
             ]);
         } catch (\Throwable $e) {
@@ -142,14 +142,14 @@ class WebPushNotifier
             return 'No push subscriptions on this account';
         }
         $config = App::getInstance(true)->getConfig();
-        $appName = (string) $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
+        $appName = (string) $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
         $base = rtrim((string) $config->getSetting(ConfigInterface::APP_URL, ''), '/');
 
         self::sendToSubscriptions($subs, [
             'title' => $appName,
             'body' => 'Push notifications are working.',
             'url' => $base !== '' ? $base . '/dashboard/account?tab=notifications' : '/dashboard/account?tab=notifications',
-            'tag' => 'fp-push-test',
+            'tag' => 'aegisone-push-test',
             'kind' => 'test',
         ]);
 

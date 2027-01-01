@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,8 +25,8 @@ class UserServerGroup
     public const MAX_GROUPS = 50;
     public const MAX_SERVERS_PER_GROUP = 500;
 
-    private static string $table = 'featherpanel_user_server_groups';
-    private static string $itemsTable = 'featherpanel_user_server_group_items';
+    private static string $table = 'aegisone_user_server_groups';
+    private static string $itemsTable = 'aegisone_user_server_group_items';
 
     /**
      * Groups of a user with their server rows, in display order.
@@ -47,7 +47,7 @@ class UserServerGroup
             'SELECT i.group_id, i.sort_order, s.id, s.uuid, s.uuidShort, s.name
              FROM ' . self::$itemsTable . ' i
              INNER JOIN ' . self::$table . ' g ON g.id = i.group_id
-             INNER JOIN featherpanel_servers s ON s.id = i.server_id
+             INNER JOIN aegisone_servers s ON s.id = i.server_id
              WHERE g.user_id = :user_id
              ORDER BY i.sort_order ASC, s.name ASC'
         );

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { BlockedState } from '@/components/featherui/BlockedState';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
 import { useCallback, useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import axios from 'axios';
@@ -40,22 +40,22 @@ import {
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { PageLoading } from '@/components/featherui/PageLoading';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Sensitive } from '@/components/common/Sensitive';
 import { copyToClipboard } from '@/lib/utils';
 import { StatusBadge } from '@/components/servers/StatusBadge';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import type { FeatherNestBackup, FeatherNestInstanceView } from '@/types/server';
+import type { AegisOneNestBackup, AegisOneNestInstanceView } from '@/types/server';
 import { formatApiDate } from '@/lib/dateUtils';
 
 type PowerAction = 'start' | 'stop' | 'restart' | 'kill';
 
 type PendingConfirm =
-    | { kind: 'restore'; backup: FeatherNestBackup }
-    | { kind: 'deleteBackup'; backup: FeatherNestBackup }
+    | { kind: 'restore'; backup: AegisOneNestBackup }
+    | { kind: 'deleteBackup'; backup: AegisOneNestBackup }
     | { kind: 'rotate' }
     | { kind: 'kill' };
 
@@ -100,10 +100,10 @@ export default function DatabaseInstancePage() {
     const base = `/api/user/servers/${uuidShort}/databases/${databaseId}/instance`;
 
     const [databaseName, setDatabaseName] = useState('');
-    const [instance, setInstance] = useState<FeatherNestInstanceView | null>(null);
+    const [instance, setInstance] = useState<AegisOneNestInstanceView | null>(null);
     const [loadError, setLoadError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
-    const [backups, setBackups] = useState<FeatherNestBackup[]>([]);
+    const [backups, setBackups] = useState<AegisOneNestBackup[]>([]);
     const [logs, setLogs] = useState<string[]>([]);
     const [logsLoading, setLogsLoading] = useState(false);
     const [busy, setBusy] = useState<string | null>(null);
@@ -120,7 +120,7 @@ export default function DatabaseInstancePage() {
                 setDatabaseName(String(dbRes.data.data?.database ?? ''));
             }
             if (instRes.data?.success) {
-                setInstance(instRes.data.data as FeatherNestInstanceView);
+                setInstance(instRes.data.data as AegisOneNestInstanceView);
                 setLoadError(null);
             }
         } catch (error) {
@@ -132,7 +132,7 @@ export default function DatabaseInstancePage() {
         try {
             const { data } = await axios.get(`${base}/backups`);
             if (data?.success) {
-                setBackups((data.data?.data as FeatherNestBackup[]) ?? []);
+                setBackups((data.data?.data as AegisOneNestBackup[]) ?? []);
             }
         } catch (error) {
             toast.error(getApiErrorMessage(error, t, 'serverDatabases.instance.backupsFailed'));
@@ -167,7 +167,7 @@ export default function DatabaseInstancePage() {
         try {
             const { data } = await axios.post(`${base}/power`, { action });
             if (data?.success) {
-                setInstance(data.data as FeatherNestInstanceView);
+                setInstance(data.data as AegisOneNestInstanceView);
                 toast.success(t('serverDatabases.instance.powerSent'));
             }
         } catch (error) {
@@ -192,7 +192,7 @@ export default function DatabaseInstancePage() {
         }
     };
 
-    const downloadBackup = async (backup: FeatherNestBackup) => {
+    const downloadBackup = async (backup: AegisOneNestBackup) => {
         setBusy(`download-${backup.id}`);
         try {
             const res = await axios.get(`${base}/backups/${encodeURIComponent(backup.id)}/download`, {
@@ -228,7 +228,7 @@ export default function DatabaseInstancePage() {
             try {
                 const { data } = await axios.post(`${base}/rotate-password`);
                 if (data?.success) {
-                    setInstance(data.data.feathernest as FeatherNestInstanceView);
+                    setInstance(data.data.aegisonenest as AegisOneNestInstanceView);
                     if (canViewPassword) {
                         setNewPassword(String(data.data.password ?? ''));
                     }
@@ -247,7 +247,7 @@ export default function DatabaseInstancePage() {
             try {
                 const { data } = await axios.post(`${base}/backups/${id}/restore`);
                 if (data?.success) {
-                    setInstance(data.data as FeatherNestInstanceView);
+                    setInstance(data.data as AegisOneNestInstanceView);
                     toast.success(t('serverDatabases.instance.restoreDone'));
                 }
             } catch (error) {
@@ -344,7 +344,7 @@ export default function DatabaseInstancePage() {
 
             {instance && (
                 <>
-                    <div className='fp-surface space-y-5 rounded-lg border p-4 sm:p-6'>
+                    <div className='aegisone-surface space-y-5 rounded-lg border p-4 sm:p-6'>
                         <div className='flex flex-wrap items-center gap-3'>
                             <StatusBadge
                                 status={instance.state ?? 'unknown'}
@@ -447,7 +447,7 @@ export default function DatabaseInstancePage() {
                         </div>
                     </div>
 
-                    <div className='fp-surface space-y-4 rounded-lg border p-4 sm:p-6'>
+                    <div className='aegisone-surface space-y-4 rounded-lg border p-4 sm:p-6'>
                         <h2 className='flex items-center gap-2 font-semibold'>
                             <KeyRound className='text-primary h-4 w-4' />
                             {t('serverDatabases.instance.connection')}
@@ -475,7 +475,7 @@ export default function DatabaseInstancePage() {
                             <div className='flex gap-2'>
                                 <Input
                                     readOnly
-                                    data-fp-sensitive=''
+                                    data-aegisone-sensitive=''
                                     value={instance.uri}
                                     className='font-mono text-sm'
                                 />
@@ -531,7 +531,7 @@ export default function DatabaseInstancePage() {
                                 <div className='flex gap-2'>
                                     <Input
                                         readOnly
-                                        data-fp-sensitive=''
+                                        data-aegisone-sensitive=''
                                         value={newPassword}
                                         className='font-mono text-sm'
                                     />
@@ -548,7 +548,7 @@ export default function DatabaseInstancePage() {
                         )}
                     </div>
 
-                    <div className='fp-surface space-y-4 rounded-lg border p-4 sm:p-6'>
+                    <div className='aegisone-surface space-y-4 rounded-lg border p-4 sm:p-6'>
                         <div className='flex flex-wrap items-center justify-between gap-3'>
                             <h2 className='flex items-center gap-2 font-semibold'>
                                 <HardDrive className='text-primary h-4 w-4' />
@@ -622,7 +622,7 @@ export default function DatabaseInstancePage() {
                         )}
                     </div>
 
-                    <div className='fp-surface space-y-4 rounded-lg border p-4 sm:p-6'>
+                    <div className='aegisone-surface space-y-4 rounded-lg border p-4 sm:p-6'>
                         <div className='flex flex-wrap items-center justify-between gap-3'>
                             <h2 className='flex items-center gap-2 font-semibold'>
                                 <ScrollText className='text-primary h-4 w-4' />

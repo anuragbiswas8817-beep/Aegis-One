@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -38,15 +38,15 @@ import { formatRelativeTime } from '@/lib/dateUtils';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import Permissions from '@/lib/permissions';
 import { copyToClipboard } from '@/lib/utils';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
-import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
+import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Select } from '@/components/ui/select-native';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -91,12 +91,12 @@ const emptyForm = {
     secret: '',
 };
 
-const VERIFY_SNIPPET = `// Node.js: verify an incoming FeatherPanel webhook
+const VERIFY_SNIPPET = `// Node.js: verify an incoming AegisOne webhook
 const crypto = require('crypto');
 
 function verify(rawBody, headers, secret) {
-    const ts = headers['x-featherpanel-timestamp'];
-    const sig = headers['x-featherpanel-signature'] || '';
+    const ts = headers['x-aegisone-timestamp'];
+    const sig = headers['x-aegisone-signature'] || '';
     if (Math.abs(Date.now() / 1000 - Number(ts)) > 300) return false;
     const expected = 'sha256=' + crypto.createHmac('sha256', secret).update(ts + '.' + rawBody).digest('hex');
     return sig.length === expected.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
@@ -543,7 +543,7 @@ export default function AdminWebhooksPage() {
                                 id='webhook-url'
                                 value={form.url}
                                 onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))}
-                                placeholder='https://billing.example.com/featherpanel/webhook'
+                                placeholder='https://billing.example.com/aegisone/webhook'
                                 className='bg-muted/30 font-mono text-sm'
                             />
                         </div>
@@ -657,7 +657,7 @@ export default function AdminWebhooksPage() {
                                     {secret ? (
                                         <div className='flex items-center gap-2'>
                                             <code
-                                                data-fp-sensitive=''
+                                                data-aegisone-sensitive=''
                                                 className='bg-muted/40 min-w-0 flex-1 rounded-lg px-3 py-2 font-mono text-xs [overflow-wrap:anywhere]'
                                             >
                                                 {secret}
@@ -708,7 +708,7 @@ export default function AdminWebhooksPage() {
                         <Button variant='outline' onClick={() => setSheetOpen(false)} disabled={saving}>
                             {editingId !== null && secret ? t('common.close') : t('common.cancel')}
                         </Button>
-                        <Button onClick={() => void save()} loading={saving} data-fp-save-shortcut>
+                        <Button onClick={() => void save()} loading={saving} data-aegisone-save-shortcut>
                             {editingId === null ? t('admin.webhooks.create') : t('common.save')}
                         </Button>
                     </SheetFooter>

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -127,7 +127,7 @@ export function VdsBandwidthCard({ id }: { id: number }) {
                     <p className='text-muted-foreground text-xs'>{t(`vds.bandwidth.action_${data.action}`)}</p>
                 ) : null}
                 {current.action_taken === 'throttle' && (
-                    <p className='text-foreground fp-surface-inset rounded-lg border p-2 text-xs [&_svg]:text-amber-500'>
+                    <p className='text-foreground aegisone-surface-inset rounded-lg border p-2 text-xs [&_svg]:text-amber-500'>
                         {t('vds.bandwidth.throttled_now')}
                     </p>
                 )}

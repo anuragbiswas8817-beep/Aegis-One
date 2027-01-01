@@ -11,7 +11,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/featherwings/internal/ufs"
+	"github.com/mythicalltd/aegisonewings/internal/ufs"
 )
 
 // Files cannot be hidden from the disk limit in deeply nested directories, and

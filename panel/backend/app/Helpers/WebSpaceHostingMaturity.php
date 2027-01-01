@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ use App\Chat\WebSpace;
 use App\Chat\DatabaseInstance;
 
 /**
- * Platform-level view of what FeatherPanel WebSpaces can do today vs what still needs setup.
+ * Platform-level view of what AegisOne WebSpaces can do today vs what still needs setup.
  */
 class WebSpaceHostingMaturity
 {
@@ -88,10 +88,10 @@ class WebSpaceHostingMaturity
         $proxyProvider = null;
 
         if ($sampleNode) {
-            $health = FeatherQuilldProbe::probeHealth($sampleNode);
+            $health = AegisOneQuilldProbe::probeHealth($sampleNode);
             $daemonHealthy = $health['status'] === 'healthy';
             if ($daemonHealthy) {
-                $diag = FeatherQuilldClient::getDiagnostics($sampleNode);
+                $diag = AegisOneQuilldClient::getDiagnostics($sampleNode);
                 if ($diag['ok'] && is_array($diag['body'])) {
                     $proxyReady = self::daemonCheckOk($diag['body'], 'proxy.binary');
                     $dockerReady = self::daemonCheckOk($diag['body'], 'docker.cli');
@@ -143,7 +143,7 @@ class WebSpaceHostingMaturity
             self::setupItem(
                 'web_nodes',
                 $webNodeCount > 0,
-                $webNodeCount > 0 ? (string) $webNodeCount . ' node(s)' : 'Add a FeatherQuilld web node',
+                $webNodeCount > 0 ? (string) $webNodeCount . ' node(s)' : 'Add a AegisOneQuilld web node',
                 $webNodeCount > 0 ? null : ['label' => 'Create web node', 'href' => '/admin/web-nodes/create'],
             ),
             self::setupItem(
@@ -156,7 +156,7 @@ class WebSpaceHostingMaturity
                 'daemon',
                 $daemonHealthy,
                 $daemonHealthy
-                    ? 'FeatherQuilld reachable' . ($sampleNodeId ? ' (node #' . $sampleNodeId . ')' : '')
+                    ? 'AegisOneQuilld reachable' . ($sampleNodeId ? ' (node #' . $sampleNodeId . ')' : '')
                     : 'Daemon not reachable - check token, firewall, Behind Proxy',
                 $sampleNodeId ? ['label' => 'Open web node', 'href' => WebNodeAdminUrl::edit($sampleNodeId, 'diagnostics')] : null,
             ),
@@ -306,7 +306,7 @@ class WebSpaceHostingMaturity
         return [
             'tier' => (string) ($assess['tier'] ?? 'bootstrap'),
             'score' => (int) ($assess['score'] ?? 0),
-            'doc_path' => 'featherpanel/docs/web-hosting-first-node.md',
+            'doc_path' => 'aegisone/docs/web-hosting-first-node.md',
             'sample_node_id' => $assess['sample_node_id'] ?? null,
             'steps' => $steps,
         ];
@@ -379,7 +379,7 @@ class WebSpaceHostingMaturity
         }
 
         foreach ($nodes as $node) {
-            $probe = FeatherQuilldProbe::probeHealth($node);
+            $probe = AegisOneQuilldProbe::probeHealth($node);
             if ($probe['status'] === 'healthy') {
                 return $node;
             }

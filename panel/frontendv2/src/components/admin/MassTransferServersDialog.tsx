@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,8 +19,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Checkbox } from '@/components/ui/checkbox';
 import { RestorePowerStateOption } from '@/components/admin/RestorePowerStateOption';
@@ -243,7 +243,7 @@ export function MassTransferServersDialog({
                         </label>
                         <Button
                             variant='outline'
-                            className='fp-surface-inset h-9 w-full justify-between rounded-md border px-4'
+                            className='aegisone-surface-inset h-9 w-full justify-between rounded-md border px-4'
                             onClick={() => {
                                 fetchNodes();
                                 setNodeModalOpen(true);
@@ -270,7 +270,7 @@ export function MassTransferServersDialog({
 
                     {preview && !loadingPreview && (
                         <>
-                            <div className='fp-surface-inset grid grid-cols-2 gap-3 rounded-lg border p-4 text-sm sm:grid-cols-4'>
+                            <div className='aegisone-surface-inset grid grid-cols-2 gap-3 rounded-lg border p-4 text-sm sm:grid-cols-4'>
                                 <div>
                                     <p className='text-muted-foreground text-xs'>
                                         {t('admin.node.mass_transfer.transferable')}

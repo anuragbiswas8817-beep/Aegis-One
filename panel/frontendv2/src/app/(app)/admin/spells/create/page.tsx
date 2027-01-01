@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,10 +20,10 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Select } from '@/components/ui/select-native';
 import { Tabs, TabsContent, TabsTrigger } from '@/components/ui/tabs';
 import { ScrollableTabsList } from '@/components/ui/scrollable-tabs-list';
@@ -31,14 +31,14 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from 'sonner';
 import { Sparkles, ArrowLeft, Trash2, Plus, Container, Zap, FileCode, Terminal, Star } from 'lucide-react';
-import { PageCard } from '@/components/featherui/PageCard';
-import { ImageAttachmentField } from '@/components/featherui/ImageAttachmentField';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { ImageAttachmentField } from '@/components/aegisoneui/ImageAttachmentField';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { SpellInheritanceField } from '@/components/admin/SpellInheritanceField';
 import { SpellConfigField } from '@/components/admin/SpellConfigField';
 import { spellConfigPayload } from '@/lib/spellConfig';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import {
     EMPTY_SPELL_CRASH_POLICY,
     SpellCrashPolicyCard,
@@ -214,7 +214,7 @@ export default function CreateSpellPage() {
                             <ArrowLeft className='mr-2 h-4 w-4' />
                             {t('common.back')}
                         </Button>
-                        <Button onClick={handleCreate} loading={saving} data-fp-save-shortcut>
+                        <Button onClick={handleCreate} loading={saving} data-aegisone-save-shortcut>
                             {t('admin.spells.form.submit_create')}
                         </Button>
                     </div>

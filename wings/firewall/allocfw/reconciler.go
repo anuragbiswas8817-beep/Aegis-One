@@ -12,7 +12,7 @@ import (
 	"emperror.dev/errors"
 	"github.com/apex/log"
 
-	"github.com/mythicalltd/featherwings/environment"
+	"github.com/mythicalltd/aegisonewings/environment"
 )
 
 const (

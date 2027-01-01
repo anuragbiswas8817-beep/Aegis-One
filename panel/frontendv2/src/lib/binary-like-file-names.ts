@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -77,7 +77,7 @@ const BINARY_LIKE_EXTENSIONS = new Set([
 ]);
 
 /**
- * True when the file should not be opened in a browser text editor (Feather IDE / Monaco),
+ * True when the file should not be opened in a browser text editor (AegisOne IDE / Monaco),
  * based on extension only.
  */
 export function isBinaryLikeFileName(fileName: string): boolean {

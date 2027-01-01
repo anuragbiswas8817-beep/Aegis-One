@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,8 +16,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { Wifi, Plus, Trash2, Save } from 'lucide-react';
 import type { FreeIp, NetworkRow } from './types';
@@ -57,7 +57,7 @@ export function NetworkTab({
     const bridgeOptions = (bridges.length ? bridges : ['vmbr0']).map((b) => ({ id: b, name: b }));
 
     return (
-        <form onSubmit={onSave} data-fp-save-shortcut>
+        <form onSubmit={onSave} data-aegisone-save-shortcut>
             <PageCard title={t('admin.vmInstances.edit_tabs.network')} icon={Wifi}>
                 <div className='space-y-4'>
                     <p className='text-muted-foreground text-sm'>
@@ -77,7 +77,7 @@ export function NetworkTab({
                             return (
                                 <div
                                     key={n.key}
-                                    className='fp-surface-inset flex flex-wrap items-center gap-2 rounded-lg border p-3'
+                                    className='aegisone-surface-inset flex flex-wrap items-center gap-2 rounded-lg border p-3'
                                 >
                                     <div className='w-20 shrink-0'>
                                         <span className='font-mono text-sm'>{n.key}</span>

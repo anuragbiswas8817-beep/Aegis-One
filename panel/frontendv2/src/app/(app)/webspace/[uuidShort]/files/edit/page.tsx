@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -29,7 +29,7 @@ import { useFileEditorEngine } from '@/hooks/useFileEditorEngine';
 import { getSaveShortcutLabel, useSaveShortcut } from '@/hooks/useSaveShortcut';
 import { EditorFileInfo } from '@/components/server/files/EditorFileInfo';
 import { useTheme } from '@/contexts/ThemeContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { WebSpacePageHeader as PageHeader } from '@/components/webspace/WebSpacePageHeader';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { FileTextEditor } from '@/components/server/files/FileTextEditor';
@@ -142,7 +142,7 @@ function WebSpaceFileEditorInner({
     if (permissionsLoading) {
         return (
             <div className='relative flex min-h-screen flex-col gap-6 overflow-hidden pb-20'>
-                <div className='fp-surface relative flex min-h-[600px] flex-1 items-center justify-center overflow-hidden rounded-lg border p-1'>
+                <div className='aegisone-surface relative flex min-h-[600px] flex-1 items-center justify-center overflow-hidden rounded-lg border p-1'>
                     <div className='relative z-10 flex flex-col items-center gap-6'>
                         <Loader2 className='text-primary h-10 w-10 animate-spin' />
                         <p className='text-muted-foreground text-xs font-medium'>
@@ -169,7 +169,7 @@ function WebSpaceFileEditorInner({
                     <div className='bg-muted/40 mb-2 h-8 w-48 rounded-lg' />
                     <div className='bg-muted/40 h-4 w-96 rounded-lg' />
                 </div>
-                <div className='fp-surface relative flex min-h-[600px] flex-1 items-center justify-center overflow-hidden rounded-lg border p-1'>
+                <div className='aegisone-surface relative flex min-h-[600px] flex-1 items-center justify-center overflow-hidden rounded-lg border p-1'>
                     <div className='relative z-10 flex flex-col items-center gap-6'>
                         <Loader2 className='text-primary h-10 w-10 animate-spin' />
                         <p className='text-muted-foreground text-xs font-medium'>
@@ -188,7 +188,7 @@ function WebSpaceFileEditorInner({
                 description={t('files.editor.description', { path: fullPath })}
             />
 
-            <div className='fp-surface group hover:border-border/80 relative flex min-h-[70vh] flex-1 flex-col overflow-hidden rounded-lg border p-1 transition-all'>
+            <div className='aegisone-surface group hover:border-border/80 relative flex min-h-[70vh] flex-1 flex-col overflow-hidden rounded-lg border p-1 transition-all'>
                 <div className='border-border/40 bg-muted/30 flex shrink-0 flex-col gap-3 border-b p-3 sm:flex-row sm:items-center sm:justify-between'>
                     <EditorFileInfo
                         fileName={fileName}

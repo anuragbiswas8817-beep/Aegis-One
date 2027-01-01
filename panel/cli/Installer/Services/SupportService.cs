@@ -1,12 +1,12 @@
 using System.Text;
 using System.Text.RegularExpressions;
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Ui;
 using Newtonsoft.Json.Linq;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 /// <summary>
 /// Support helpers from install.bash (upload_logs_on_fail, support_hint, show_sshx_support_hint).
@@ -44,9 +44,9 @@ public static partial class SupportService
     public static string BuildExcerpt(string? context = null)
     {
         var sb = new StringBuilder();
-        sb.AppendLine("===== FeatherPanel installer log excerpt (most recent lines first below header) =====");
+        sb.AppendLine("===== AegisOne installer log excerpt (most recent lines first below header) =====");
         sb.AppendLine(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss zzz"));
-        sb.AppendLine($"Source: {InstallLog.Path} (uploaded by feathercli {UpdateServiceVersion()})");
+        sb.AppendLine($"Source: {InstallLog.Path} (uploaded by aegisonecli {UpdateServiceVersion()})");
         if (context != null) sb.AppendLine($"Context: {Redact(context)}");
         sb.AppendLine("=====");
         if (!File.Exists(InstallLog.Path))
@@ -73,7 +73,7 @@ public static partial class SupportService
         using var form = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             ["content"] = BuildExcerpt(context),
-            ["source"] = "featherpanel-installer",
+            ["source"] = "aegisone-installer",
         });
         using var res = await http.PostAsync(PasteApi, form);
         var body = await res.Content.ReadAsStringAsync();
@@ -85,10 +85,10 @@ public static partial class SupportService
         return new PasteResult(json["url"]?.ToString() ?? "", json["raw"]?.ToString());
     }
 
-    /// <summary>After a failure: offer the upload (interactive) or do it unless FP_NO_LOG_UPLOAD is set.</summary>
+    /// <summary>After a failure: offer the upload (interactive) or do it unless AEGISONE_NO_LOG_UPLOAD is set.</summary>
     public static async Task OfferUploadAsync(string context)
     {
-        var optOut = InstallerOptions.Env("FP_NO_LOG_UPLOAD") is "1" or "true" or "yes";
+        var optOut = InstallerOptions.Env("AEGISONE_NO_LOG_UPLOAD") is "1" or "true" or "yes";
         var upload = Theme.Interactive
             ? Ask.Confirm("Upload the install log for support? Secrets are removed first", false)
             : !optOut;
@@ -113,7 +113,7 @@ public static partial class SupportService
         AnsiConsole.MarkupLine($"[yellow]Need help?[/] Discord: [link]{Discord}[/]  Docs: [link]{Docs}[/]");
 
     public static IRenderable SshxNotice() => new Panel(new Markup(
-            "[yellow]Use this [bold]only[/] if you are talking with FeatherPanel developers in a support ticket right now\n" +
+            "[yellow]Use this [bold]only[/] if you are talking with AegisOne developers in a support ticket right now\n" +
             "and they asked for shell access.[/] [red]An sshx link gives anyone full access to this server.[/]\n\n" +
             "  [cyan]1.[/] Install: [bold]curl -sSf https://sshx.io/get | sh[/]\n" +
             "  [cyan]2.[/] Start:   [bold]sshx[/]\n" +

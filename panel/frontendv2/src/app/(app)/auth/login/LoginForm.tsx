@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,8 +18,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Select } from '@/components/ui/select-native';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
@@ -278,7 +278,7 @@ export default function LoginForm() {
                     const challenge = response.data?.challenge as string | undefined;
                     if (challenge) {
                         try {
-                            sessionStorage.setItem('fp_2fa_challenge', challenge);
+                            sessionStorage.setItem('aegisone_2fa_challenge', challenge);
                         } catch {
                             /* ignore */
                         }
@@ -308,7 +308,7 @@ export default function LoginForm() {
                 const challenge = error.response.data.data?.challenge;
                 if (challenge) {
                     try {
-                        sessionStorage.setItem('fp_2fa_challenge', challenge);
+                        sessionStorage.setItem('aegisone_2fa_challenge', challenge);
                     } catch {
                         /* ignore */
                     }
@@ -388,7 +388,7 @@ export default function LoginForm() {
                         if (payload?.error_code === 'TWO_FACTOR_REQUIRED' && payload.data?.email) {
                             if (payload.data.challenge) {
                                 try {
-                                    sessionStorage.setItem('fp_2fa_challenge', payload.data.challenge);
+                                    sessionStorage.setItem('aegisone_2fa_challenge', payload.data.challenge);
                                 } catch {
                                     /* ignore */
                                 }
@@ -456,7 +456,7 @@ export default function LoginForm() {
                         if (payload?.error_code === 'TWO_FACTOR_REQUIRED' && payload.data?.email) {
                             if (payload.data.challenge) {
                                 try {
-                                    sessionStorage.setItem('fp_2fa_challenge', payload.data.challenge);
+                                    sessionStorage.setItem('aegisone_2fa_challenge', payload.data.challenge);
                                 } catch {
                                     /* ignore */
                                 }
@@ -614,7 +614,7 @@ export default function LoginForm() {
             } else if (json.error_code === 'TWO_FACTOR_REQUIRED' && json.data?.email) {
                 if (json.data.challenge) {
                     try {
-                        sessionStorage.setItem('fp_2fa_challenge', json.data.challenge);
+                        sessionStorage.setItem('aegisone_2fa_challenge', json.data.challenge);
                     } catch {
                         /* ignore */
                     }
@@ -740,7 +740,7 @@ export default function LoginForm() {
                 const challenge = error.response.data.data?.challenge;
                 if (challenge) {
                     try {
-                        sessionStorage.setItem('fp_2fa_challenge', challenge);
+                        sessionStorage.setItem('aegisone_2fa_challenge', challenge);
                     } catch {
                         /* ignore */
                     }
@@ -859,7 +859,7 @@ export default function LoginForm() {
                 const challenge = ax.response.data.data?.challenge;
                 if (challenge) {
                     try {
-                        sessionStorage.setItem('fp_2fa_challenge', challenge);
+                        sessionStorage.setItem('aegisone_2fa_challenge', challenge);
                     } catch {
                         /* ignore */
                     }
@@ -1004,7 +1004,7 @@ export default function LoginForm() {
             return null;
         }
         return (
-            <div className='fp-surface-inset w-full rounded-lg border px-3 py-2'>
+            <div className='aegisone-surface-inset w-full rounded-lg border px-3 py-2'>
                 <Captcha
                     layout='auth'
                     refreshKey={turnstileKey}
@@ -1348,7 +1348,7 @@ export default function LoginForm() {
         <div ref={loginFormsRootRef} className={cn('mx-auto w-full', !showQrLogin && 'max-w-sm')}>
             <WidgetRenderer widgets={getWidgets('auth-login', 'auth-login-top')} />
 
-            <div className={cn('fp-auth-card flex flex-col', showQrLogin && 'md:flex-row md:gap-10')}>
+            <div className={cn('aegisone-auth-card flex flex-col', showQrLogin && 'md:flex-row md:gap-10')}>
                 <div className='flex min-w-0 flex-1 flex-col justify-center'>
                     {!isSsoLogin && !isDiscordLogin && (
                         <AuthPageHeader
@@ -1628,7 +1628,7 @@ export default function LoginForm() {
                                     <form onSubmit={handleLdapLogin} className='space-y-4'>
                                         <div className='border-border rounded-lg border p-4'>
                                             <div className='flex items-start gap-3'>
-                                                <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
+                                                <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-md'>
                                                     <Network className='h-4 w-4' />
                                                 </div>
                                                 <div className='min-w-0 flex-1'>

@@ -1,6 +1,6 @@
 # Classic mode: every request boots public/index.php.
 php_server {
-	root {$FEATHERPANEL_ROOT:/var/www/html}/public
+	root {$AEGISONE_ROOT:/var/www/html}/public
 
 	# Also try <dir>/index.php (FrankenPHP's own php_server default) so
 	# directory-style URLs such as the Roundcube webmail under /webmail/

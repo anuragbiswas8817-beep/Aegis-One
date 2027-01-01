@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -38,7 +38,7 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { getModuleForPath, getModuleStates } from '@/lib/modules';
 import { ModuleBadge } from '@/components/ui/module-badge';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import type { LucideIcon } from 'lucide-react';
 
 interface QuickLinksWidgetProps {
@@ -174,7 +174,7 @@ export function QuickLinksWidget({ onClearCache, isClearingCache }: QuickLinksWi
             name: t('admin.quick_links.documentation'),
             description: t('admin.quick_links.documentation_desc'),
             icon: BookOpen,
-            href: 'https://docs.featherpanel.com',
+            href: 'https://docs.aegisone.com',
             color: 'text-sky-500',
             bg: 'bg-sky-500/10',
             border: 'border-sky-500/20',

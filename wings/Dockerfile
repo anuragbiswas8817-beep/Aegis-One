@@ -15,7 +15,7 @@ ARG VERSION
 ARG TARGETOS
 ARG TARGETARCH
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build \
-    -ldflags="-s -w -X github.com/mythicalltd/featherwings/system.Version=$VERSION" \
+    -ldflags="-s -w -X github.com/mythicalltd/aegisonewings/system.Version=$VERSION" \
     -v \
     -trimpath \
     -o wings \
@@ -27,6 +27,6 @@ FROM gcr.io/distroless/static:latest
 COPY --from=builder /etc/os-release /etc/os-release
 
 COPY --from=builder /app/wings /usr/bin/
-CMD [ "/usr/bin/wings", "--config", "/etc/featherpanel/config.yml" ]
+CMD [ "/usr/bin/wings", "--config", "/etc/aegisone/config.yml" ]
 
 EXPOSE 8080

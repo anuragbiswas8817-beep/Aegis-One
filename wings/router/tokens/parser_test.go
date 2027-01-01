@@ -7,7 +7,7 @@ import (
 
 	"github.com/gbrlsnchs/jwt/v3"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/mythicalltd/aegisonewings/config"
 )
 
 func signTestToken(t *testing.T, exp time.Time) string {

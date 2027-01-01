@@ -59,7 +59,7 @@ func (s *BedrockMotdServer) Start() error {
 	serverName := s.extractDescriptionText()
 	if serverName == "" {
 		// As a last resort, fall back to a generic name
-		serverName = "FeatherPanel"
+		serverName = "AegisOne"
 	}
 
 	// Create listener using gophertunnel
@@ -98,7 +98,7 @@ func (s *BedrockMotdServer) updateStatusProvider() {
 	if serverName == "" {
 		serverName = s.config.Version
 		if serverName == "" {
-			serverName = "FeatherPanel"
+			serverName = "AegisOne"
 		}
 	}
 
@@ -386,7 +386,7 @@ func (s *BedrockMotdServer) BindToPort(serverPort int, state string) error {
 	serverName := s.extractDescriptionText()
 	if serverName == "" {
 		// As a last resort, fall back to a generic name
-		serverName = "FeatherPanel"
+		serverName = "AegisOne"
 	}
 
 	// Create listener bound to server port

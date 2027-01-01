@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -75,7 +75,7 @@ class WebSpacePresenter
             $space['ftp_port'] = (int) ($webNode['ftpPort'] ?? 21);
             $space['ftp_enabled'] = filter_var($webNode['ftpEnabled'] ?? false, FILTER_VALIDATE_BOOLEAN);
 
-            $daemon = FeatherQuilldClient::request($webNode, 'GET', '/api/webspaces/' . ($space['uuid'] ?? ''));
+            $daemon = AegisOneQuilldClient::request($webNode, 'GET', '/api/webspaces/' . ($space['uuid'] ?? ''));
             if ($daemon['ok'] && is_array($daemon['body'])) {
                 $body = $daemon['body'];
                 if (isset($body['disk_used_bytes'])) {

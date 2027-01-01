@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -32,9 +32,9 @@ import {
     Loader2,
 } from 'lucide-react';
 
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { toast } from 'sonner';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
@@ -46,10 +46,10 @@ import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { cn, isEnabled } from '@/lib/utils';
 import type { AllocationItem, AllocationsResponse, ProxyCreateRequest, DnsVerifyResponse } from '@/types/server';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { FormSection } from '@/components/featherui/FormSection';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { FormSection } from '@/components/aegisoneui/FormSection';
 import { safeBack } from '@/lib/safe-back';
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 
 export default function CreateProxyPage() {
@@ -222,7 +222,7 @@ export default function CreateProxyPage() {
                             onClick={handleCreate}
                             disabled={saving || !dnsVerified}
                             className='w-full sm:w-auto'
-                            data-fp-save-shortcut
+                            data-aegisone-save-shortcut
                         >
                             {saving ? (
                                 <>
@@ -245,7 +245,7 @@ export default function CreateProxyPage() {
                 <div className='space-y-8 lg:col-span-8'>
                     <FormSection>
                         <div className='border-border/10 flex items-center gap-4 border-b pb-6'>
-                            <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                            <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                                 <Globe className='h-4 w-4' />
                             </div>
                             <div className='space-y-0.5'>
@@ -315,7 +315,7 @@ export default function CreateProxyPage() {
                                 </div>
 
                                 {targetIp && (
-                                    <div className='fp-surface-inset border-primary/30 mx-1 flex items-center gap-2 rounded-lg border border-dashed p-3 text-xs'>
+                                    <div className='aegisone-surface-inset border-primary/30 mx-1 flex items-center gap-2 rounded-lg border border-dashed p-3 text-xs'>
                                         <Server className='text-primary h-3 w-3 opacity-50' />
                                         <span className='text-primary/80 font-semibold'>
                                             {t('serverProxy.aRecord')}
@@ -368,7 +368,7 @@ export default function CreateProxyPage() {
 
                     <FormSection>
                         <div className='border-border/10 flex items-center gap-4 border-b pb-6'>
-                            <div className='fp-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
+                            <div className='aegisone-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
                                 <ShieldCheck className='h-5 w-5 text-emerald-500' />
                             </div>
                             <div className='space-y-0.5'>
@@ -395,7 +395,7 @@ export default function CreateProxyPage() {
 
                         {formData.ssl && (
                             <div className='space-y-6 duration-500'>
-                                <div className='fp-surface-inset flex items-center justify-between rounded-lg border p-4'>
+                                <div className='aegisone-surface-inset flex items-center justify-between rounded-lg border p-4'>
                                     <div className='space-y-0.5'>
                                         <h4 className='text-foreground text-sm font-semibold'>
                                             {t('serverProxy.letsEncrypt')}
@@ -516,7 +516,7 @@ export default function CreateProxyPage() {
                             size='default'
                             onClick={handleCreate}
                             disabled={saving || !dnsVerified}
-                            data-fp-save-shortcut
+                            data-aegisone-save-shortcut
                         >
                             {saving ? (
                                 <>

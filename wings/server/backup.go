@@ -2,7 +2,7 @@ package server
 
 import (
 	"archive/tar"
-	"github.com/mythicalltd/featherwings/internal/metrics"
+	"github.com/mythicalltd/aegisonewings/internal/metrics"
 	"io"
 	"io/fs"
 	"os"
@@ -13,10 +13,10 @@ import (
 	"github.com/apex/log"
 	"github.com/docker/docker/client"
 
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/server/backup"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/remote"
+	"github.com/mythicalltd/aegisonewings/server/backup"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 )
 
 // Notifies the panel of a backup's state and returns an error if one is encountered
@@ -40,13 +40,13 @@ func (s *Server) notifyPanelOfBackup(uuid string, ad *backup.ArchiveDetails, suc
 // serverwideIgnoreFiles is the preferred ignore file, followed by legacy names from
 // Pelican (.pelicanignore) and Pterodactyl (.pteroignore) for migrated servers.
 var serverwideIgnoreFiles = []string{
-	".featherpanelignore",
+	".aegisoneignore",
 	".pelicanignore",
 	".pteroignore",
 }
 
 // Get all of the ignored files for a server based on its ignore file in the root.
-// Prefers .featherpanelignore, then falls back to .pelicanignore / .pteroignore.
+// Prefers .aegisoneignore, then falls back to .pelicanignore / .pteroignore.
 func (s *Server) getServerwideIgnoredFiles() (string, error) {
 	var firstErr error
 	for _, name := range serverwideIgnoreFiles {

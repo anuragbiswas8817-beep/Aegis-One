@@ -163,7 +163,7 @@ definitions:
         default: false
         description: |-
           Enabled adds an ACCEPT rule for every port allocated to a server on this
-          node to the FEATHER-ALLOC chains, reached from Docker's DOCKER-USER chain.
+          node to the AEGISONE-ALLOC chains, reached from Docker's DOCKER-USER chain.
           The rules are removed again when an allocation goes away or this is
           turned off. Rules never drop or reject traffic.
         type: boolean
@@ -315,10 +315,10 @@ definitions:
           will be generated for servers that have FastDL enabled. Requires nginx to be installed.
         type: boolean
       nginx_config_path:
-        default: /etc/nginx/sites-available/featherwings-fastdl
+        default: /etc/nginx/sites-available/aegisonewings-fastdl
         description: |-
           NginxConfigPath is the path where nginx config files will be written.
-          Defaults to /etc/nginx/sites-available/featherwings-fastdl
+          Defaults to /etc/nginx/sites-available/aegisonewings-fastdl
         type: string
       public_hostname:
         description: |-
@@ -449,9 +449,9 @@ definitions:
         description: KeyFile is an optional client-side encryption key file path.
         type: string
       namespace:
-        default: featherpanel
-        description: Namespace is the PBS namespace for FeatherPanel backups (default
-          "featherpanel").
+        default: aegisone
+        description: Namespace is the PBS namespace for AegisOne backups (default
+          "aegisone").
         type: string
       password:
         description: Password is the PBS user password or API token secret (PBS_PASSWORD).
@@ -655,7 +655,7 @@ definitions:
           gid:
             type: integer
           group_file:
-            default: /etc/featherpanel/group
+            default: /etc/aegisone/group
             type: string
           mount_passwd:
             default: true
@@ -665,7 +665,7 @@ definitions:
               container user has a name and a group.
             type: boolean
           passwd_file:
-            default: /etc/featherpanel/passwd
+            default: /etc/aegisone/passwd
             type: string
           rootless:
             description: Rootless controls settings related to rootless container
@@ -694,7 +694,7 @@ definitions:
             type: integer
         type: object
       username:
-        default: featherpanel
+        default: aegisone
         description: The user that should own all of the server files, and be used
           for containers.
         type: string
@@ -761,7 +761,7 @@ definitions:
           {arch} placeholder).
         type: string
       repoName:
-        default: featherwings
+        default: aegisonewings
         description: RepoName defines the default GitHub repository name used for
           self-updates.
         type: string
@@ -771,7 +771,7 @@ definitions:
           self-updates.
         type: string
       restartCommand:
-        default: systemctl restart featherwings
+        default: systemctl restart aegisonewings
         description: RestartCommand, when set, is executed after a successful self-update.
         type: string
     type: object
@@ -965,7 +965,7 @@ definitions:
       updates:
         additionalProperties: true
         description: 'Map of dot-notation paths to values, e.g. {"api.port": 8080,
-          "system.root_directory": "/var/lib/featherpanel"}'
+          "system.root_directory": "/var/lib/aegisone"}'
         type: object
     required:
     - updates
@@ -1616,7 +1616,7 @@ definitions:
             description: |-
               Directory is the relative path within the server directory to serve files from.
               If empty, serves from the root of the server directory.
-              Example: "csgo" would serve files from /var/lib/featherpanel/volumes/{uuid}/csgo/
+              Example: "csgo" would serve files from /var/lib/aegisone/volumes/{uuid}/csgo/
             type: string
           enabled:
             default: false
@@ -1945,8 +1945,8 @@ definitions:
     type: object
 info:
   contact: {}
-  description: API documentation for the FeatherWings daemon.
-  title: FeatherWings API
+  description: API documentation for the AegisOneWings daemon.
+  title: AegisOneWings API
   version: "1.0"
 paths:
   /api/backups/{server}/{backup}:
@@ -2146,7 +2146,7 @@ paths:
   /api/firewall/allocations:
     get:
       description: Shows the configured and detected backend, firewall managers found
-        on the host, and for IPv4 and IPv6 whether the FEATHER-ALLOC chain and its
+        on the host, and for IPv4 and IPv6 whether the AEGISONE-ALLOC chain and its
         jump from DOCKER-USER exist and match the allocations of the servers on this
         node. Inspecting the rules never changes them.
       produces:
@@ -2167,7 +2167,7 @@ paths:
       - Firewall
   /api/firewall/allocations/reconcile:
     post:
-      description: Rewrites the FEATHER-ALLOC chains and their jump from DOCKER-USER
+      description: Rewrites the AEGISONE-ALLOC chains and their jump from DOCKER-USER
         so they match the allocations of the servers on this node, or removes them
         when the feature is off. With dry_run=1 nothing is changed and the planned
         changes are returned.

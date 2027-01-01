@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { Cookie } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { setAnalyticsCookie } from '@/lib/analytics-cookie';
@@ -25,7 +25,7 @@ import { setAnalyticsCookie } from '@/lib/analytics-cookie';
 export default function AnalyticsConsentBanner({ usageStats }: { usageStats: boolean }) {
     const { t } = useTranslation();
     const { settings } = useSettings();
-    const panel = settings?.app_name?.trim() || 'FeatherPanel';
+    const panel = settings?.app_name?.trim() || 'AegisOne';
     const privacyUrl = settings?.legal_privacy?.trim();
 
     return (
@@ -34,7 +34,7 @@ export default function AnalyticsConsentBanner({ usageStats }: { usageStats: boo
             aria-label={t('account.analyticsConsent.title')}
             className='animate-in fade-in slide-in-from-bottom-2 fixed inset-x-3 bottom-3 z-[60] duration-200 sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-[22rem]'
         >
-            <div className='fp-surface space-y-2.5 rounded-lg border p-3 shadow-lg'>
+            <div className='aegisone-surface space-y-2.5 rounded-lg border p-3 shadow-lg'>
                 <p className='text-foreground flex items-center gap-2 text-xs font-semibold'>
                     <Cookie className='text-primary h-3.5 w-3.5 shrink-0' aria-hidden='true' />
                     {t('account.analyticsConsent.title')}

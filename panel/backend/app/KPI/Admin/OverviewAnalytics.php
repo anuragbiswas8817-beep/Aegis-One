@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -52,8 +52,8 @@ class OverviewAnalytics
         ];
 
         $series = [
-            'signups' => self::dailyCounts($pdo, 'featherpanel_users', 'first_seen', $range, "deleted = 'false'"),
-            'activity' => self::dailyCounts($pdo, 'featherpanel_activity', 'created_at', $range),
+            'signups' => self::dailyCounts($pdo, 'aegisone_users', 'first_seen', $range, "deleted = 'false'"),
+            'activity' => self::dailyCounts($pdo, 'aegisone_activity', 'created_at', $range),
         ];
 
         $result = [
@@ -74,22 +74,22 @@ class OverviewAnalytics
             'tickets' => null,
         ];
 
-        if ($modules[ModuleGate::GAME] && self::tableExists($pdo, 'featherpanel_servers')) {
+        if ($modules[ModuleGate::GAME] && self::tableExists($pdo, 'aegisone_servers')) {
             $result['game'] = self::game($pdo, $range);
-            $series['servers'] = self::dailyCounts($pdo, 'featherpanel_servers', 'created_at', $range);
+            $series['servers'] = self::dailyCounts($pdo, 'aegisone_servers', 'created_at', $range);
         }
-        if ($modules[ModuleGate::WEB] && self::tableExists($pdo, 'featherpanel_webspaces')) {
+        if ($modules[ModuleGate::WEB] && self::tableExists($pdo, 'aegisone_webspaces')) {
             $result['web'] = self::web($pdo, $range);
-            $series['webspaces'] = self::dailyCounts($pdo, 'featherpanel_webspaces', 'created_at', $range);
+            $series['webspaces'] = self::dailyCounts($pdo, 'aegisone_webspaces', 'created_at', $range);
         }
-        if ($modules[ModuleGate::VDS] && self::tableExists($pdo, 'featherpanel_vm_instances')) {
+        if ($modules[ModuleGate::VDS] && self::tableExists($pdo, 'aegisone_vm_instances')) {
             $result['vds'] = self::vds($pdo, $range);
-            $series['vds'] = self::dailyCounts($pdo, 'featherpanel_vm_instances', 'created_at', $range);
+            $series['vds'] = self::dailyCounts($pdo, 'aegisone_vm_instances', 'created_at', $range);
         }
-        if (self::tableExists($pdo, 'featherpanel_tickets')) {
+        if (self::tableExists($pdo, 'aegisone_tickets')) {
             $result['tickets'] = self::tickets($pdo, $range);
-            $series['tickets_opened'] = self::dailyCounts($pdo, 'featherpanel_tickets', 'created_at', $range);
-            $series['tickets_closed'] = self::dailyCounts($pdo, 'featherpanel_tickets', 'closed_at', $range, 'closed_at IS NOT NULL');
+            $series['tickets_opened'] = self::dailyCounts($pdo, 'aegisone_tickets', 'created_at', $range);
+            $series['tickets_closed'] = self::dailyCounts($pdo, 'aegisone_tickets', 'closed_at', $range, 'closed_at IS NOT NULL');
         }
 
         $result['series'] = self::bucketize($series, $from, $to, $bucket);
@@ -131,7 +131,7 @@ class OverviewAnalytics
                 SUM(last_seen >= NOW() - INTERVAL 1 DAY) AS active_24h,
                 SUM(last_seen >= NOW() - INTERVAL 7 DAY) AS active_7d,
                 SUM(last_seen >= NOW() - INTERVAL 30 DAY) AS active_30d
-            FROM featherpanel_users WHERE deleted = 'false'", [
+            FROM aegisone_users WHERE deleted = 'false'", [
             's1' => $range['start'], 'e1' => $range['end'],
             'ps' => $range['prev_start'], 's2' => $range['start'],
             's3' => $range['start'], 'e2' => $range['end'],
@@ -156,7 +156,7 @@ class OverviewAnalytics
 
     private static function activity(\PDO $pdo, array $range): array
     {
-        if (!self::tableExists($pdo, 'featherpanel_activity')) {
+        if (!self::tableExists($pdo, 'aegisone_activity')) {
             return ['total' => 0, 'previous' => 0, 'unique_users' => 0, 'top_events' => []];
         }
 
@@ -164,14 +164,14 @@ class OverviewAnalytics
                 SUM(created_at >= :s1 AND created_at < :e1) AS total,
                 SUM(created_at >= :ps AND created_at < :s2) AS prev,
                 COUNT(DISTINCT CASE WHEN created_at >= :s3 AND created_at < :e2 THEN user_uuid END) AS unique_users
-            FROM featherpanel_activity WHERE created_at >= :ps2', [
+            FROM aegisone_activity WHERE created_at >= :ps2', [
             's1' => $range['start'], 'e1' => $range['end'],
             'ps' => $range['prev_start'], 's2' => $range['start'],
             's3' => $range['start'], 'e2' => $range['end'],
             'ps2' => $range['prev_start'],
         ]);
 
-        $stmt = $pdo->prepare('SELECT name, COUNT(*) AS c FROM featherpanel_activity
+        $stmt = $pdo->prepare('SELECT name, COUNT(*) AS c FROM aegisone_activity
             WHERE created_at >= :s AND created_at < :e GROUP BY name ORDER BY c DESC LIMIT 8');
         $stmt->execute(['s' => $range['start'], 'e' => $range['end']]);
         $top = array_map(
@@ -197,22 +197,22 @@ class OverviewAnalytics
                 COALESCE(SUM(memory), 0) AS memory,
                 COALESCE(SUM(disk), 0) AS disk,
                 COALESCE(SUM(cpu), 0) AS cpu
-            FROM featherpanel_servers', [
+            FROM aegisone_servers', [
             's1' => $range['start'], 'e1' => $range['end'],
             'ps' => $range['prev_start'], 's2' => $range['start'],
         ]);
 
         $byStatus = [];
-        foreach ($pdo->query('SELECT COALESCE(status, \'unknown\') AS status, COUNT(*) AS c FROM featherpanel_servers GROUP BY status')->fetchAll(\PDO::FETCH_ASSOC) as $r) {
+        foreach ($pdo->query('SELECT COALESCE(status, \'unknown\') AS status, COUNT(*) AS c FROM aegisone_servers GROUP BY status')->fetchAll(\PDO::FETCH_ASSOC) as $r) {
             $byStatus[] = ['status' => (string) $r['status'], 'count' => (int) $r['c']];
         }
 
         $nodes = [];
-        if (self::tableExists($pdo, 'featherpanel_nodes')) {
+        if (self::tableExists($pdo, 'aegisone_nodes')) {
             $stmt = $pdo->query('SELECT n.id, n.name, n.memory, n.memory_overallocate, n.disk, n.disk_overallocate,
                     COUNT(s.id) AS servers, COALESCE(SUM(s.memory), 0) AS memory_allocated,
                     COALESCE(SUM(s.disk), 0) AS disk_allocated, COALESCE(SUM(s.cpu), 0) AS cpu_allocated
-                FROM featherpanel_nodes n LEFT JOIN featherpanel_servers s ON s.node_id = n.id
+                FROM aegisone_nodes n LEFT JOIN aegisone_servers s ON s.node_id = n.id
                 GROUP BY n.id, n.name, n.memory, n.memory_overallocate, n.disk, n.disk_overallocate
                 ORDER BY n.name');
             foreach ($stmt->fetchAll(\PDO::FETCH_ASSOC) as $r) {
@@ -243,17 +243,17 @@ class OverviewAnalytics
                 SUM(created_at >= :ps AND created_at < :s2) AS new_prev,
                 COALESCE(SUM(memory_limit), 0) AS memory,
                 COALESCE(SUM(disk), 0) AS disk
-            FROM featherpanel_webspaces', [
+            FROM aegisone_webspaces', [
             's1' => $range['start'], 'e1' => $range['end'],
             'ps' => $range['prev_start'], 's2' => $range['start'],
         ]);
 
         $nodes = [];
-        if (self::tableExists($pdo, 'featherpanel_web_nodes')) {
+        if (self::tableExists($pdo, 'aegisone_web_nodes')) {
             $stmt = $pdo->query('SELECT n.id, n.name, n.memory, n.memory_overallocate, n.disk, n.disk_overallocate,
                     COUNT(w.id) AS servers, COALESCE(SUM(w.memory_limit), 0) AS memory_allocated,
                     COALESCE(SUM(w.disk), 0) AS disk_allocated, 0 AS cpu_allocated
-                FROM featherpanel_web_nodes n LEFT JOIN featherpanel_webspaces w ON w.web_node_id = n.id
+                FROM aegisone_web_nodes n LEFT JOIN aegisone_webspaces w ON w.web_node_id = n.id
                 GROUP BY n.id, n.name, n.memory, n.memory_overallocate, n.disk, n.disk_overallocate
                 ORDER BY n.name');
             foreach ($stmt->fetchAll(\PDO::FETCH_ASSOC) as $r) {
@@ -283,21 +283,21 @@ class OverviewAnalytics
                 COALESCE(SUM(memory), 0) AS memory,
                 COALESCE(SUM(disk_gb), 0) AS disk_gb,
                 COALESCE(SUM(GREATEST(COALESCE(cpus, 1), 1) * GREATEST(COALESCE(cores, 1), 1)), 0) AS vcpus
-            FROM featherpanel_vm_instances', [
+            FROM aegisone_vm_instances', [
             's1' => $range['start'], 'e1' => $range['end'],
             'ps' => $range['prev_start'], 's2' => $range['start'],
         ]);
 
         $byStatus = [];
-        foreach ($pdo->query('SELECT COALESCE(status, \'unknown\') AS status, COUNT(*) AS c FROM featherpanel_vm_instances GROUP BY status')->fetchAll(\PDO::FETCH_ASSOC) as $r) {
+        foreach ($pdo->query('SELECT COALESCE(status, \'unknown\') AS status, COUNT(*) AS c FROM aegisone_vm_instances GROUP BY status')->fetchAll(\PDO::FETCH_ASSOC) as $r) {
             $byStatus[] = ['status' => (string) $r['status'], 'count' => (int) $r['c']];
         }
 
         $nodes = [];
-        if (self::tableExists($pdo, 'featherpanel_vm_nodes')) {
+        if (self::tableExists($pdo, 'aegisone_vm_nodes')) {
             $stmt = $pdo->query('SELECT n.id, n.name, COUNT(i.id) AS instances,
                     COALESCE(SUM(i.memory), 0) AS memory_allocated, COALESCE(SUM(i.disk_gb), 0) AS disk_gb_allocated
-                FROM featherpanel_vm_nodes n LEFT JOIN featherpanel_vm_instances i ON i.vm_node_id = n.id
+                FROM aegisone_vm_nodes n LEFT JOIN aegisone_vm_instances i ON i.vm_node_id = n.id
                 GROUP BY n.id, n.name ORDER BY n.name');
             foreach ($stmt->fetchAll(\PDO::FETCH_ASSOC) as $r) {
                 $nodes[] = [
@@ -334,7 +334,7 @@ class OverviewAnalytics
                 SUM(closed_at >= :ps2 AND closed_at < :s4) AS closed_prev,
                 SUM(closed_at IS NULL) AS open_now,
                 AVG(CASE WHEN closed_at >= :s5 AND closed_at < :e3 THEN TIMESTAMPDIFF(MINUTE, created_at, closed_at) END) AS avg_minutes
-            FROM featherpanel_tickets', [
+            FROM aegisone_tickets', [
             's1' => $range['start'], 'e1' => $range['end'],
             'ps' => $range['prev_start'], 's2' => $range['start'],
             's3' => $range['start'], 'e2' => $range['end'],
@@ -379,28 +379,28 @@ class OverviewAnalytics
             $users[$uuid]['disk'] += (int) $r['disk'];
         };
 
-        if ($modules[ModuleGate::GAME] && self::tableExists($pdo, 'featherpanel_servers')) {
+        if ($modules[ModuleGate::GAME] && self::tableExists($pdo, 'aegisone_servers')) {
             $stmt = $pdo->query("SELECT u.uuid, u.username, u.avatar, COUNT(s.id) AS c,
                     COALESCE(SUM(s.memory), 0) AS memory, COALESCE(SUM(s.disk), 0) AS disk
-                FROM featherpanel_servers s JOIN featherpanel_users u ON u.id = s.owner_id AND u.deleted = 'false'
+                FROM aegisone_servers s JOIN aegisone_users u ON u.id = s.owner_id AND u.deleted = 'false'
                 GROUP BY u.uuid, u.username, u.avatar");
             foreach ($stmt->fetchAll(\PDO::FETCH_ASSOC) as $r) {
                 $add($r, 'servers');
             }
         }
-        if ($modules[ModuleGate::WEB] && self::tableExists($pdo, 'featherpanel_webspaces')) {
+        if ($modules[ModuleGate::WEB] && self::tableExists($pdo, 'aegisone_webspaces')) {
             $stmt = $pdo->query("SELECT u.uuid, u.username, u.avatar, COUNT(w.id) AS c,
                     COALESCE(SUM(w.memory_limit), 0) AS memory, COALESCE(SUM(w.disk), 0) AS disk
-                FROM featherpanel_webspaces w JOIN featherpanel_users u ON u.id = w.owner_id AND u.deleted = 'false'
+                FROM aegisone_webspaces w JOIN aegisone_users u ON u.id = w.owner_id AND u.deleted = 'false'
                 GROUP BY u.uuid, u.username, u.avatar");
             foreach ($stmt->fetchAll(\PDO::FETCH_ASSOC) as $r) {
                 $add($r, 'webspaces');
             }
         }
-        if ($modules[ModuleGate::VDS] && self::tableExists($pdo, 'featherpanel_vm_instances')) {
+        if ($modules[ModuleGate::VDS] && self::tableExists($pdo, 'aegisone_vm_instances')) {
             $stmt = $pdo->query("SELECT u.uuid, u.username, u.avatar, COUNT(i.id) AS c,
                     COALESCE(SUM(i.memory), 0) AS memory, COALESCE(SUM(i.disk_gb), 0) * 1024 AS disk
-                FROM featherpanel_vm_instances i JOIN featherpanel_users u ON u.uuid = i.user_uuid AND u.deleted = 'false'
+                FROM aegisone_vm_instances i JOIN aegisone_users u ON u.uuid = i.user_uuid AND u.deleted = 'false'
                 GROUP BY u.uuid, u.username, u.avatar");
             foreach ($stmt->fetchAll(\PDO::FETCH_ASSOC) as $r) {
                 $add($r, 'vds');

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -149,12 +149,12 @@ export function BuilderStudioEditor({ projectId }: { projectId: string }) {
 
     const body = (
         <div
-            className='fp-builder-shell dark fixed inset-0 z-[450] flex flex-col'
-            data-fp-theme='dark'
+            className='aegisone-builder-shell dark fixed inset-0 z-[450] flex flex-col'
+            data-aegisone-theme='dark'
             data-testid='builder-studio-editor'
         >
             {loading || !project ? (
-                <div className='fp-builder-empty flex-1'>
+                <div className='aegisone-builder-empty flex-1'>
                     <Loader2 className='h-5 w-5 animate-spin' />
                     <p>{t('admin.builder.loading')}</p>
                 </div>
@@ -173,18 +173,18 @@ export function BuilderStudioEditor({ projectId }: { projectId: string }) {
                         openTemplatesRef.current = open;
                     }}
                     studioChrome={
-                        <header className='fp-builder-menubar'>
+                        <header className='aegisone-builder-menubar'>
                             <button
                                 type='button'
-                                className='fp-builder-toolbtn fp-builder-toolbtn--ghost'
+                                className='aegisone-builder-toolbtn aegisone-builder-toolbtn--ghost'
                                 onClick={() => router.push('/admin/builder')}
                                 data-testid='builder-studio-back'
                             >
                                 <ArrowLeft className='h-3.5 w-3.5' />
                                 Projects
                             </button>
-                            <div className='fp-builder-sep' />
-                            <div className='fp-builder-menubar__brand'>
+                            <div className='aegisone-builder-sep' />
+                            <div className='aegisone-builder-menubar__brand'>
                                 Builder <span>Studio</span>
                             </div>
                             <input
@@ -193,14 +193,14 @@ export function BuilderStudioEditor({ projectId }: { projectId: string }) {
                                     setName(event.target.value);
                                     setDirty(true);
                                 }}
-                                className='fp-builder-input'
+                                className='aegisone-builder-input'
                                 aria-label={t('admin.builder.project_name')}
                                 data-testid='builder-studio-name'
                             />
                             <div className='ml-auto' />
                             <button
                                 type='button'
-                                className='fp-builder-toolbtn'
+                                className='aegisone-builder-toolbtn'
                                 onClick={() => openTemplatesRef.current?.()}
                                 data-testid='plugin-builder-preset'
                             >
@@ -209,7 +209,7 @@ export function BuilderStudioEditor({ projectId }: { projectId: string }) {
                             </button>
                             <button
                                 type='button'
-                                className='fp-builder-toolbtn'
+                                className='aegisone-builder-toolbtn'
                                 disabled={saving}
                                 onClick={() => void save()}
                                 data-testid='builder-studio-save'
@@ -223,7 +223,7 @@ export function BuilderStudioEditor({ projectId }: { projectId: string }) {
                             </button>
                             <button
                                 type='button'
-                                className='fp-builder-toolbtn fp-builder-toolbtn--accent'
+                                className='aegisone-builder-toolbtn aegisone-builder-toolbtn--accent'
                                 onClick={() => {
                                     setStage('ship');
                                     if (tipStep > 0) handleTipStepChange(3);

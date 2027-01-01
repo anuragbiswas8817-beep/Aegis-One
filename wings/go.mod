@@ -1,4 +1,4 @@
-module github.com/mythicalltd/featherwings
+module github.com/mythicalltd/aegisonewings
 
 go 1.26.0
 

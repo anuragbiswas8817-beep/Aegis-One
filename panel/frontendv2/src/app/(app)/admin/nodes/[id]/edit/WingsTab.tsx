@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,8 +17,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import { Shield, Copy, RefreshCw, Terminal } from 'lucide-react';
 import axios from 'axios';
 import { copyToClipboard } from '@/lib/utils';
@@ -54,13 +54,13 @@ interface CommandBlockProps {
 
 function CommandBlock({ command, copyLabel, onCopy, preClassName }: CommandBlockProps) {
     return (
-        <div className='overflow-hidden rounded-lg border border-[var(--fp-surface-border)] bg-zinc-950'>
-            <div className='flex justify-end border-b border-[var(--fp-surface-border)] bg-zinc-900 px-3 py-2'>
+        <div className='overflow-hidden rounded-lg border border-[var(--aegisone-surface-border)] bg-zinc-950'>
+            <div className='flex justify-end border-b border-[var(--aegisone-surface-border)] bg-zinc-900 px-3 py-2'>
                 <Button
                     type='button'
                     variant='plain'
                     size='sm'
-                    className='border border-[var(--fp-surface-border)] bg-zinc-800 text-zinc-100 hover:border-[var(--fp-surface-border)] hover:bg-zinc-700 hover:text-white'
+                    className='border border-[var(--aegisone-surface-border)] bg-zinc-800 text-zinc-100 hover:border-[var(--aegisone-surface-border)] hover:bg-zinc-700 hover:text-white'
                     onClick={onCopy}
                 >
                     <Copy className='mr-2 h-4 w-4 shrink-0' />
@@ -121,12 +121,12 @@ export function WingsTab({ nodeId, wingsConfigYaml, handleResetKey, resetting, c
                         </p>
                     ) : null}
                     {setupLoading ? (
-                        <div className='text-muted-foreground rounded-lg border border-[var(--fp-surface-border)] bg-zinc-950/50 p-4 text-sm'>
+                        <div className='text-muted-foreground rounded-lg border border-[var(--aegisone-surface-border)] bg-zinc-950/50 p-4 text-sm'>
                             {t('common.loading')}...
                         </div>
                     ) : setupData ? (
                         <>
-                            {/* Step 1: Install FeatherWings */}
+                            {/* Step 1: Install AegisOneWings */}
                             <div className='space-y-2'>
                                 <p className='text-foreground text-xs font-semibold'>
                                     {t('admin.node.wings.setup_step_1')}
@@ -151,7 +151,7 @@ export function WingsTab({ nodeId, wingsConfigYaml, handleResetKey, resetting, c
                                 </div>
                             )}
                             {setupData.join_data && (
-                                <div className='space-y-2 border-t border-[var(--fp-surface-border)] pt-4'>
+                                <div className='space-y-2 border-t border-[var(--aegisone-surface-border)] pt-4'>
                                     <p className='text-foreground text-xs font-semibold'>
                                         {t('admin.node.wings.join_data_title')}
                                     </p>
@@ -185,7 +185,7 @@ export function WingsTab({ nodeId, wingsConfigYaml, handleResetKey, resetting, c
                         preClassName='scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent whitespace-pre-wrap break-words p-6 font-mono text-xs text-zinc-300'
                     />
 
-                    <div className='space-y-4 border-t border-[var(--fp-surface-border)] pt-6'>
+                    <div className='space-y-4 border-t border-[var(--aegisone-surface-border)] pt-6'>
                         <div className='flex items-center justify-between'>
                             <div>
                                 <h4 className='text-foreground text-sm font-semibold'>

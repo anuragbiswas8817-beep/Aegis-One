@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -31,9 +31,9 @@ export interface FilesViewPrefs {
 }
 
 /** Synced to the UI preferences in the database (see ui-prefs-sync). */
-export const FILES_VIEW_PREFS_KEY = 'featherpanel_files_view_prefs';
+export const FILES_VIEW_PREFS_KEY = 'aegisone_files_view_prefs';
 /** Per server pinned folders and recent files, also synced. */
-export const FILES_QUICK_ACCESS_KEY = 'featherpanel_files_quick_access';
+export const FILES_QUICK_ACCESS_KEY = 'aegisone_files_quick_access';
 
 const DEFAULT_PREFS: FilesViewPrefs = {
     view: 'list',

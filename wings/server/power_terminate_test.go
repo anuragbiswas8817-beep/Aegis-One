@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mythicalltd/featherwings/environment"
+	"github.com/mythicalltd/aegisonewings/environment"
 )
 
 // terminateTestEnvironment reports a configurable process state and records

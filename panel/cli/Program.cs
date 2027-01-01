@@ -2,20 +2,20 @@
 using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using FeatherCli.Core.Commands;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
-using FeatherCli.Core.Api.Services;
-using FeatherCli.Core.Update;
+using AegisOneCli.Core.Commands;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
+using AegisOneCli.Core.Api.Services;
+using AegisOneCli.Core.Update;
 using Spectre.Console;
 
 // Check for version flag before parsing
 if (args.Contains("--version") || args.Contains("-v"))
 {
-    Console.WriteLine($"FeatherCli v{UpdateService.CurrentVersion}");
+    Console.WriteLine($"AegisOneCli v{UpdateService.CurrentVersion}");
     Console.WriteLine($"Channel: {UpdateService.CurrentChannel} (commit {UpdateService.CurrentCommit})");
     Console.WriteLine("Built with .NET 10.0");
-    Console.WriteLine("https://github.com/MythicalLTD/FeatherPanel");
+    Console.WriteLine("https://github.com/MythicalLTD/AegisOne");
     return 0;
 }
 
@@ -47,7 +47,7 @@ try
     });
 
     // Add HTTP client
-    services.AddHttpClient<FeatherPanelApiClient>(client =>
+    services.AddHttpClient<AegisOneApiClient>(client =>
     {
         client.Timeout = TimeSpan.FromSeconds(30);
     });
@@ -85,13 +85,13 @@ try
     var versionCommand = new Command("version", "Show version information");
     versionCommand.SetHandler(() =>
     {
-        AnsiConsole.MarkupLine($"[bold blue]FeatherCli v{Markup.Escape(UpdateService.CurrentVersion)}[/]");
+        AnsiConsole.MarkupLine($"[bold blue]AegisOneCli v{Markup.Escape(UpdateService.CurrentVersion)}[/]");
         AnsiConsole.MarkupLine($"[dim]Channel: {UpdateService.CurrentChannel} (commit {UpdateService.CurrentCommit})[/]");
         AnsiConsole.MarkupLine("[dim]Built with .NET 10.0[/]");
-        AnsiConsole.MarkupLine("[dim]https://github.com/MythicalLTD/FeatherPanel[/]");
+        AnsiConsole.MarkupLine("[dim]https://github.com/MythicalLTD/AegisOne[/]");
     });
     rootCommand.AddCommand(versionCommand);
-    rootCommand.AddCommand(FeatherCli.Commands.Completion.CompletionCommandModule.Create());
+    rootCommand.AddCommand(AegisOneCli.Commands.Completion.CompletionCommandModule.Create());
 
     UpdateService.CleanupPreviousUpdate();
 
@@ -103,7 +103,7 @@ try
         || args[0].StartsWith("[suggest", StringComparison.Ordinal) // tab completion: no network, no extra output
         || Console.IsErrorRedirected
         || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("CI"))
-        || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("FEATHERCLI_NO_UPDATE_CHECK"));
+        || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("AEGISONECLI_NO_UPDATE_CHECK"));
     if (!skipNotice)
     {
         var noticeHttp = serviceProvider.GetRequiredService<IHttpClientFactory>().CreateClient();

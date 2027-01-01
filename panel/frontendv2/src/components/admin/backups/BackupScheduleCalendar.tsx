@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ import axios from 'axios';
 import { toast } from 'sonner';
 import { ChevronLeft, ChevronRight, CalendarDays } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
@@ -111,7 +111,7 @@ export function BackupScheduleCalendar({ onOpen }: { onOpen: (policyId: number) 
     const time = (d: Date) => d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
 
     return (
-        <section className='fp-surface space-y-4 rounded-lg border p-4'>
+        <section className='aegisone-surface space-y-4 rounded-lg border p-4'>
             <div className='flex flex-wrap items-center justify-between gap-2'>
                 <h2 className='text-foreground flex items-center gap-2 text-base font-semibold'>
                     <CalendarDays className='text-muted-foreground h-4 w-4' />

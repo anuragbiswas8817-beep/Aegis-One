@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class ServerCrashHistory
 {
     public const KEEP = 100;
 
-    private static string $table = 'featherpanel_server_crash_history';
+    private static string $table = 'aegisone_server_crash_history';
 
     /**
      * @param array{crashed_at?: string, exit_code?: int|null, oom_killed?: bool, signal?: string|null, log_tail?: string|null, auto_restarted?: bool, reason?: string|null, metadata?: array<string, mixed>|null} $data

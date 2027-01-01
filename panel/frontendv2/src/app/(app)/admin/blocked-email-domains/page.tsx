@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,21 +15,21 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { DataTable } from '@/components/featherui/DataTable';
+import { DataTable } from '@/components/aegisoneui/DataTable';
 import { AdminPageTips } from '@/components/admin/AdminPageTips';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import axios from 'axios';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Loader2, Plus, Trash2, RefreshCw, Upload, MailX, ShieldCheck, Search, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
@@ -39,7 +39,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 interface BlockedRow {
     id: number;
@@ -436,7 +436,7 @@ export default function BlockedEmailDomainsPage() {
                             <p className='text-muted-foreground text-sm'>
                                 {t('admin.blocked_email_domains.import_preset_body')}
                             </p>
-                            <p className='fp-surface-inset text-muted-foreground rounded-lg border px-3 py-2 font-mono text-xs'>
+                            <p className='aegisone-surface-inset text-muted-foreground rounded-lg border px-3 py-2 font-mono text-xs'>
                                 {presetFile || '-'}
                             </p>
                         </TabsContent>

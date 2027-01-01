@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -76,10 +76,10 @@ export function AdminPulseWidget({ refreshKey = 0 }: { refreshKey?: number }) {
                 </>
             ) : (
                 <>
-                    <div className='fp-surface h-[164px] animate-pulse rounded-lg border' />
+                    <div className='aegisone-surface h-[164px] animate-pulse rounded-lg border' />
                     <div className='grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-6'>
                         {Array.from({ length: 6 }).map((_, i) => (
-                            <div key={i} className='fp-surface h-[104px] animate-pulse rounded-lg border' />
+                            <div key={i} className='aegisone-surface h-[104px] animate-pulse rounded-lg border' />
                         ))}
                     </div>
                     <span className='sr-only'>{t('common.loading')}</span>

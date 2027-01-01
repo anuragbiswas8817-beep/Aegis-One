@@ -5,7 +5,7 @@ use tracing_subscriber::{fmt, layer::SubscriberExt, util::SubscriberInitExt};
 mod config;
 mod database;
 mod encryption;
-mod feathertail;
+mod aegisonetail;
 mod mail;
 mod processor;
 mod proxmox;
@@ -58,7 +58,7 @@ async fn main() -> Result<()> {
         }
     }
 
-    info!("🚀 FeatherPanel Async Runner starting...");
+    info!("🚀 AegisOne Async Runner starting...");
 
     // Load configuration
     let config = config::load_config()?;

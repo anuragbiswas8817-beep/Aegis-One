@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,15 +22,15 @@ import { Cpu, Link2, Pencil, Plus, RefreshCw, Trash2, Unlink } from 'lucide-reac
 import { AdminListToolbar } from '@/components/admin/AdminListToolbar';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { PageCard } from '@/components/featherui/PageCard';
-import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ListPagination } from '@/components/featherui/ListPagination';
-import { Textarea } from '@/components/featherui/Textarea';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -376,7 +376,7 @@ export default function AdminDevicesPage() {
                                   }
                                 : {
                                       label: t('admin.devices.adminOnly'),
-                                      className: 'bg-zinc-500/10 text-zinc-600 border-[var(--fp-surface-border)]',
+                                      className: 'bg-zinc-500/10 text-zinc-600 border-[var(--aegisone-surface-border)]',
                                   },
                         );
                         return (
@@ -662,7 +662,7 @@ export default function AdminDevicesPage() {
                         <Button variant='outline' onClick={() => setSheetOpen(false)} disabled={saving}>
                             {t('common.cancel')}
                         </Button>
-                        <Button onClick={() => void save()} loading={saving} data-fp-save-shortcut>
+                        <Button onClick={() => void save()} loading={saving} data-aegisone-save-shortcut>
                             {t('common.save')}
                         </Button>
                     </SheetFooter>

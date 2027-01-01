@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -29,7 +29,7 @@ use App\Helpers\SafeUrlFetcher;
 class NodeAlertWebhook
 {
     /** Local development only: lifts the https/public-address rule. */
-    public const ENV_ALLOW_PRIVATE = 'FEATHERPANEL_NODE_ALERTS_ALLOW_PRIVATE_WEBHOOK';
+    public const ENV_ALLOW_PRIVATE = 'AEGISONE_NODE_ALERTS_ALLOW_PRIVATE_WEBHOOK';
 
     public static function allowPrivate(): bool
     {
@@ -150,12 +150,12 @@ class NodeAlertWebhook
         $ts = time();
         $headers = [
             'Content-Type' => 'application/json',
-            'User-Agent' => 'FeatherPanel-NodeAlerts/1.0',
-            'X-FeatherPanel-Event' => (string) ($payload['event'] ?? 'node_alert'),
-            'X-FeatherPanel-Timestamp' => (string) $ts,
+            'User-Agent' => 'AegisOne-NodeAlerts/1.0',
+            'X-AegisOne-Event' => (string) ($payload['event'] ?? 'node_alert'),
+            'X-AegisOne-Timestamp' => (string) $ts,
         ];
         if ($secret !== '') {
-            $headers['X-FeatherPanel-Signature'] = self::sign($secret, $ts, $body);
+            $headers['X-AegisOne-Signature'] = self::sign($secret, $ts, $body);
         }
         try {
             $response = (new Client(['timeout' => 6, 'connect_timeout' => 4, 'allow_redirects' => false, 'http_errors' => false]))

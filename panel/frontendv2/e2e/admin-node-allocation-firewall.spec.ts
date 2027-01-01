@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -37,8 +37,8 @@ const node = {
     daemon_token: 'token',
     daemonListen: 8443,
     daemonSFTP: 2022,
-    daemonBase: '/var/lib/featherpanel/volumes',
-    daemon_type: 'featherwings',
+    daemonBase: '/var/lib/aegisone/volumes',
+    daemon_type: 'aegisonewings',
     allocation_firewall_enabled: 0,
     allocation_firewall_backend: 'auto',
     capabilities: { allocation_firewall: true, cpu_shares: true, install_exit_code: true },
@@ -47,7 +47,7 @@ const node = {
 const family = (fam: 'ipv4' | 'ipv6', applied: number, desired: number) => ({
     family: fam,
     available: true,
-    chain: fam === 'ipv6' ? 'FEATHER-ALLOC6' : 'FEATHER-ALLOC',
+    chain: fam === 'ipv6' ? 'AEGISONE-ALLOC6' : 'AEGISONE-ALLOC',
     chain_present: applied > 0,
     jump_count: applied > 0 ? 1 : 0,
     applied_rules: applied,
@@ -77,7 +77,7 @@ const plan = {
             ...family('ipv4', 2, 4),
             add: ['tcp 10.0.0.10:25566', 'udp 10.0.0.10:25566'],
             remove: [],
-            actions: ['restore FEATHER-ALLOC (4 rules)'],
+            actions: ['restore AEGISONE-ALLOC (4 rules)'],
         },
         family('ipv6', 0, 0),
     ],
@@ -118,7 +118,7 @@ for (const theme of ['dark', 'light'] as const) {
         await page.getByRole('tab', { name: 'Advanced' }).click();
 
         await expect(page.getByText('Allocation firewall', { exact: true })).toBeVisible();
-        await expect(page.getByText('FEATHER-ALLOC', { exact: true })).toBeVisible();
+        await expect(page.getByText('AEGISONE-ALLOC', { exact: true })).toBeVisible();
         await expect(page.getByText('IPv4: 2 of 4 rules applied')).toBeVisible();
         await expect(page.getByText('ufw detected')).toBeVisible();
         // Wings reports the firewall on while the saved node still has it off.

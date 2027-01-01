@@ -65,10 +65,10 @@ Missing keys fall back to the built-in theme. Pack id in the UI is usually `{plu
 
 ## Optional CSS
 
-Loaded only while the pack is active (`#fp-plugin-theme-css`). Prefer `hsl(var(--primary))` over hard-coded hex.
+Loaded only while the pack is active (`#aegisone-plugin-theme-css`). Prefer `hsl(var(--primary))` over hard-coded hex.
 
 ```css
-.fp-plugin-slot[data-fp-slot='shell.navbar'] {
+.aegisone-plugin-slot[data-aegisone-slot='shell.navbar'] {
     border-bottom: 1px solid hsl(var(--border));
 }
 ```
@@ -99,7 +99,7 @@ plugin:
     version: 1.0.0
     target: v3
     author: [You]
-    icon: 'https://cdn.mythical.systems/featherpanel/logo.png'
+    icon: 'https://cdn.mythical.systems/aegisone/logo.png'
     requiredConfigs: []
     dependencies: [php=8.5]
 ```

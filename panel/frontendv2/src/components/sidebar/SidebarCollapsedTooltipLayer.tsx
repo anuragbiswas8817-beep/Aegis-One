@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -115,7 +115,7 @@ export function SidebarCollapsedTooltipLayer({ containerRef, enabled, side }: Si
         >
             <div
                 className={cn(
-                    'fp-surface text-card-foreground relative rounded-lg border px-3 py-2 text-sm font-semibold shadow-lg',
+                    'aegisone-surface text-card-foreground relative rounded-lg border px-3 py-2 text-sm font-semibold shadow-lg',
                     'max-w-[min(18rem,90vw)] truncate whitespace-nowrap',
                 )}
             >

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -360,7 +360,7 @@ class ServerLogsController
                 return ApiResponse::error('No logs available to upload', 'NO_LOGS', 400);
             }
 
-            $uploadResult = LogHelper::uploadPaste($logContent, 'featherpanel-server');
+            $uploadResult = LogHelper::uploadPaste($logContent, 'aegisone-server');
 
             if (!$uploadResult['success']) {
                 return ApiResponse::error($uploadResult['error'] ?? 'Failed to upload logs', 'UPLOAD_FAILED', 500);
@@ -482,7 +482,7 @@ class ServerLogsController
                 return ApiResponse::error('No installation logs available to upload', 'NO_LOGS', 400);
             }
 
-            $uploadResult = LogHelper::uploadPaste($logContent, 'featherpanel-install');
+            $uploadResult = LogHelper::uploadPaste($logContent, 'aegisone-install');
 
             if (!$uploadResult['success']) {
                 return ApiResponse::error($uploadResult['error'] ?? 'Failed to upload installation logs', 'UPLOAD_FAILED', 500);

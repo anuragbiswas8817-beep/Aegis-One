@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class WebPlatesEvent implements PluginEvent
      */
     public static function onWebPlateCreated(): string
     {
-        return 'featherpanel:admin:web_plates:plate:created';
+        return 'aegisone:admin:web_plates:plate:created';
     }
 
     /**
@@ -34,7 +34,7 @@ class WebPlatesEvent implements PluginEvent
      */
     public static function onWebPlateUpdated(): string
     {
-        return 'featherpanel:admin:web_plates:plate:updated';
+        return 'aegisone:admin:web_plates:plate:updated';
     }
 
     /**
@@ -42,6 +42,6 @@ class WebPlatesEvent implements PluginEvent
      */
     public static function onWebPlateDeleted(): string
     {
-        return 'featherpanel:admin:web_plates:plate:deleted';
+        return 'aegisone:admin:web_plates:plate:deleted';
     }
 }

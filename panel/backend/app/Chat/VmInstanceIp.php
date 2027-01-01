@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ namespace App\Chat;
 
 class VmInstanceIp
 {
-    private static string $table = 'featherpanel_vm_instance_ips';
+    private static string $table = 'aegisone_vm_instance_ips';
 
     /**
      * @return array<int, array<string, mixed>>
@@ -35,7 +35,7 @@ class VmInstanceIp
                 vip.gateway,
                 vip.notes AS ip_notes
             FROM ' . self::$table . ' vii
-            INNER JOIN featherpanel_vm_ips vip ON vip.id = vii.vm_ip_id
+            INNER JOIN aegisone_vm_ips vip ON vip.id = vii.vm_ip_id
             WHERE vii.vm_instance_id = :instance_id
             ORDER BY vii.sort_order ASC, vii.id ASC
         ');

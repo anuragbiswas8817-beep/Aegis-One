@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,7 +30,7 @@ use App\Telemetry\SentryTelemetry;
  *
  * Between requests the loop collects garbage and exits (FrankenPHP then starts
  * a fresh copy) when:
- *  - FEATHERPANEL_WORKER_MAX_REQUESTS requests were served (memory-leak safety net),
+ *  - AEGISONE_WORKER_MAX_REQUESTS requests were served (memory-leak safety net),
  *  - a plugin install/update/remove or a .env/rate-limit change asked for a
  *    reload (see App\Runtime\WorkerRestart).
  */
@@ -39,12 +39,12 @@ if (!function_exists('frankenphp_handle_request')) {
     exit(1);
 }
 
-$featherpanelBootTime = microtime(true);
+$aegisoneBootTime = microtime(true);
 
 // Read before the first request: afterwards $_SERVER holds the request's values.
-$featherpanelMaxRequests = $_SERVER['FEATHERPANEL_WORKER_MAX_REQUESTS'] ?? getenv('FEATHERPANEL_WORKER_MAX_REQUESTS');
-$featherpanelMaxMemory = (string) ($_SERVER['FEATHERPANEL_WORKER_MAX_MEMORY'] ?? getenv('FEATHERPANEL_WORKER_MAX_MEMORY') ?: '256M');
-$featherpanelMaxMemoryBytes = (static function (string $value): int {
+$aegisoneMaxRequests = $_SERVER['AEGISONE_WORKER_MAX_REQUESTS'] ?? getenv('AEGISONE_WORKER_MAX_REQUESTS');
+$aegisoneMaxMemory = (string) ($_SERVER['AEGISONE_WORKER_MAX_MEMORY'] ?? getenv('AEGISONE_WORKER_MAX_MEMORY') ?: '256M');
+$aegisoneMaxMemoryBytes = (static function (string $value): int {
     $value = strtoupper(trim($value));
     $number = (int) $value;
 
@@ -54,24 +54,24 @@ $featherpanelMaxMemoryBytes = (static function (string $value): int {
         'K' => $number * 1024,
         default => $number,
     };
-})($featherpanelMaxMemory); // 0 = no memory based restart
-$featherpanelMaxRequests = ($featherpanelMaxRequests === false || $featherpanelMaxRequests === '') ? 1000 : (int) $featherpanelMaxRequests; // 0 = unlimited
+})($aegisoneMaxMemory); // 0 = no memory based restart
+$aegisoneMaxRequests = ($aegisoneMaxRequests === false || $aegisoneMaxRequests === '') ? 1000 : (int) $aegisoneMaxRequests; // 0 = unlimited
 
 /**
  * @deprecated boot time of the worker, not of the request; use App\Runtime\RequestContext::startTime()
  */
-define('APP_START', $featherpanelBootTime);
+define('APP_START', $aegisoneBootTime);
 
 require __DIR__ . '/constants.php';
 require_once APP_DIR . '/boot/kernel.php';
 
 // Boot once. When the database is unreachable the boot is retried on the next request.
-$featherpanelApp = new App(false, false, false, false);
-WorkerRestart::markWorkerBoot($featherpanelBootTime);
+$aegisoneApp = new App(false, false, false, false);
+WorkerRestart::markWorkerBoot($aegisoneBootTime);
 
-$featherpanelHandler = static function () use ($featherpanelApp): void {
+$aegisoneHandler = static function () use ($aegisoneApp): void {
     try {
-        $featherpanelApp->handle();
+        $aegisoneApp->handle();
     } catch (Throwable $e) {
         // set_exception_handler() only runs when the worker script ends, so
         // anything that escaped App::handle() is answered here.
@@ -91,19 +91,19 @@ $featherpanelHandler = static function () use ($featherpanelApp): void {
     }
 };
 
-for ($featherpanelServed = 0; $featherpanelMaxRequests <= 0 || $featherpanelServed < $featherpanelMaxRequests; ++$featherpanelServed) {
-    $featherpanelKeepRunning = frankenphp_handle_request($featherpanelHandler);
+for ($aegisoneServed = 0; $aegisoneMaxRequests <= 0 || $aegisoneServed < $aegisoneMaxRequests; ++$aegisoneServed) {
+    $aegisoneKeepRunning = frankenphp_handle_request($aegisoneHandler);
 
     // Collect cycles between requests rather than in the middle of one.
     gc_collect_cycles();
 
     // Recycle a worker whose heap keeps growing (leaks in plugins or large
     // responses); FrankenPHP starts a fresh one in its place.
-    if ($featherpanelMaxMemoryBytes > 0 && memory_get_usage(true) > $featherpanelMaxMemoryBytes) {
+    if ($aegisoneMaxMemoryBytes > 0 && memory_get_usage(true) > $aegisoneMaxMemoryBytes) {
         break;
     }
 
-    if (!$featherpanelKeepRunning || WorkerRestart::isRestartRequested()) {
+    if (!$aegisoneKeepRunning || WorkerRestart::isRestartRequested()) {
         break;
     }
 }

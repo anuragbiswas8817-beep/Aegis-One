@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class NotificationsEvent implements PluginEvent
      */
     public static function onNotificationsRetrieved(): string
     {
-        return 'featherpanel:admin:notifications:retrieved';
+        return 'aegisone:admin:notifications:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class NotificationsEvent implements PluginEvent
      */
     public static function onNotificationRetrieved(): string
     {
-        return 'featherpanel:admin:notifications:notification:retrieved';
+        return 'aegisone:admin:notifications:notification:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class NotificationsEvent implements PluginEvent
      */
     public static function onNotificationCreated(): string
     {
-        return 'featherpanel:admin:notifications:notification:created';
+        return 'aegisone:admin:notifications:notification:created';
     }
 
     /**
@@ -51,7 +51,7 @@ class NotificationsEvent implements PluginEvent
      */
     public static function onNotificationUpdated(): string
     {
-        return 'featherpanel:admin:notifications:notification:updated';
+        return 'aegisone:admin:notifications:notification:updated';
     }
 
     /**
@@ -59,7 +59,7 @@ class NotificationsEvent implements PluginEvent
      */
     public static function onNotificationDeleted(): string
     {
-        return 'featherpanel:admin:notifications:notification:deleted';
+        return 'aegisone:admin:notifications:notification:deleted';
     }
 
     /**
@@ -67,7 +67,7 @@ class NotificationsEvent implements PluginEvent
      */
     public static function onNotificationDismissed(): string
     {
-        return 'featherpanel:user:notifications:notification:dismissed';
+        return 'aegisone:user:notifications:notification:dismissed';
     }
 
     // Notifications Error Events
@@ -76,7 +76,7 @@ class NotificationsEvent implements PluginEvent
      */
     public static function onNotificationsError(): string
     {
-        return 'featherpanel:admin:notifications:error';
+        return 'aegisone:admin:notifications:error';
     }
 
     /**
@@ -84,6 +84,6 @@ class NotificationsEvent implements PluginEvent
      */
     public static function onNotificationNotFound(): string
     {
-        return 'featherpanel:admin:notifications:notification:not:found';
+        return 'aegisone:admin:notifications:notification:not:found';
     }
 }

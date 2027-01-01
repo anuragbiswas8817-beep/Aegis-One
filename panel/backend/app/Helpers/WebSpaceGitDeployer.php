@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,8 +22,8 @@ namespace App\Helpers;
  */
 class WebSpaceGitDeployer
 {
-    private const KEY_REL = '.featherquilld/git-deploy-key';
-    private const KEY_PUB_REL = '.featherquilld/git-deploy-key.pub';
+    private const KEY_REL = '.aegisonequilld/git-deploy-key';
+    private const KEY_PUB_REL = '.aegisonequilld/git-deploy-key.pub';
 
     /**
      * @param array<string, mixed> $space
@@ -37,7 +37,7 @@ class WebSpaceGitDeployer
         WebSpaceAppsCatalog::requireApp($space, WebSpaceAppsCatalog::APP_GIT_DEPLOY);
 
         $runtime = WebSpaceAppsCatalog::resolveRuntime($space);
-        $containerKey = WebSpaceAppsCatalog::containerPath($runtime, '.featherquilld/git-deploy-key');
+        $containerKey = WebSpaceAppsCatalog::containerPath($runtime, '.aegisonequilld/git-deploy-key');
 
         $repo = trim((string) ($input['repo'] ?? ''));
         if ($repo === '' || !self::isValidRepoUrl($repo)) {
@@ -66,7 +66,7 @@ class WebSpaceGitDeployer
 
         $state = strtolower(trim((string) ($space['state'] ?? '')));
         if ($state !== 'running') {
-            $power = FeatherQuilldClient::powerWebSpace($webNode, $uuid, 'start');
+            $power = AegisOneQuilldClient::powerWebSpace($webNode, $uuid, 'start');
             if (!$power['ok']) {
                 throw new \RuntimeException($power['error'] ?? 'Failed to start WebSpace');
             }
@@ -83,14 +83,14 @@ class WebSpaceGitDeployer
             . ' git -C ' . self::shellQuote($containerPath) . ' fetch --depth 1 origin ' . self::shellQuote($ref)
             . ' && git -C ' . self::shellQuote($containerPath) . ' checkout -f FETCH_HEAD'
             . '; else'
-            . ' TMP=' . self::shellQuote($containerPath . '/.fp-git-tmp')
+            . ' TMP=' . self::shellQuote($containerPath . '/.aegisone-git-tmp')
             . ' && rm -rf "$TMP"'
             . ' && git clone --depth 1 --branch ' . self::shellQuote($ref) . ' ' . self::shellQuote($cloneUrl) . ' "$TMP"'
             . ' && find "$TMP" -mindepth 1 -maxdepth 1 -exec mv -t ' . self::shellQuote($containerPath) . ' {} +'
             . ' && rmdir "$TMP"'
             . '; fi';
 
-        $result = FeatherQuilldClient::execWebSpaceCommand($webNode, $uuid, $cmd, 300);
+        $result = AegisOneQuilldClient::execWebSpaceCommand($webNode, $uuid, $cmd, 300);
         if (!$result['ok']) {
             throw new \RuntimeException($result['error'] ?? 'Git deploy failed');
         }
@@ -121,7 +121,7 @@ class WebSpaceGitDeployer
         WebSpaceAppsCatalog::requireApp($space, WebSpaceAppsCatalog::APP_GIT_DEPLOY);
 
         $runtime = WebSpaceAppsCatalog::resolveRuntime($space);
-        $containerKey = WebSpaceAppsCatalog::containerPath($runtime, '.featherquilld/git-deploy-key');
+        $containerKey = WebSpaceAppsCatalog::containerPath($runtime, '.aegisonequilld/git-deploy-key');
 
         $uuid = (string) $space['uuid'];
         if (!$regenerate) {
@@ -131,8 +131,8 @@ class WebSpaceGitDeployer
             }
         }
 
-        $tmp = sys_get_temp_dir() . '/fp-git-key-' . bin2hex(random_bytes(8));
-        $comment = 'featherquilld-deploy-' . substr($uuid, 0, 8);
+        $tmp = sys_get_temp_dir() . '/aegisone-git-key-' . bin2hex(random_bytes(8));
+        $comment = 'aegisonequilld-deploy-' . substr($uuid, 0, 8);
         $cmd = sprintf(
             'ssh-keygen -t ed25519 -N "" -C %s -f %s -q',
             escapeshellarg($comment),
@@ -148,19 +148,19 @@ class WebSpaceGitDeployer
         @unlink($tmp);
         @unlink($tmp . '.pub');
 
-        FeatherQuilldClient::createWebSpaceDirectory($webNode, $uuid, '.featherquilld');
-        $writeKey = FeatherQuilldClient::writeWebSpaceFile($webNode, $uuid, self::KEY_REL, $private . "\n");
+        AegisOneQuilldClient::createWebSpaceDirectory($webNode, $uuid, '.aegisonequilld');
+        $writeKey = AegisOneQuilldClient::writeWebSpaceFile($webNode, $uuid, self::KEY_REL, $private . "\n");
         if (!$writeKey['ok']) {
             throw new \RuntimeException($writeKey['error'] ?? 'Failed to store deploy key');
         }
-        $writePub = FeatherQuilldClient::writeWebSpaceFile($webNode, $uuid, self::KEY_PUB_REL, $public . "\n");
+        $writePub = AegisOneQuilldClient::writeWebSpaceFile($webNode, $uuid, self::KEY_PUB_REL, $public . "\n");
         if (!$writePub['ok']) {
             throw new \RuntimeException($writePub['error'] ?? 'Failed to store deploy public key');
         }
 
         $state = strtolower(trim((string) ($space['state'] ?? '')));
         if ($state === 'running') {
-            FeatherQuilldClient::execWebSpaceCommand(
+            AegisOneQuilldClient::execWebSpaceCommand(
                 $webNode,
                 $uuid,
                 'chmod 600 ' . self::shellQuote($containerKey),
@@ -177,7 +177,7 @@ class WebSpaceGitDeployer
      */
     public static function loadDeployKeyPublic(array $space, array $webNode): string
     {
-        $read = FeatherQuilldClient::getWebSpaceFileContents(
+        $read = AegisOneQuilldClient::getWebSpaceFileContents(
             $webNode,
             (string) $space['uuid'],
             self::KEY_PUB_REL,
@@ -226,11 +226,11 @@ class WebSpaceGitDeployer
             'transport' => self::isSshRepoUrl($repo) ? 'ssh' : 'https',
         ];
         $uuid = (string) $space['uuid'];
-        FeatherQuilldClient::createWebSpaceDirectory($webNode, $uuid, '.featherquilld');
-        $write = FeatherQuilldClient::writeWebSpaceFile(
+        AegisOneQuilldClient::createWebSpaceDirectory($webNode, $uuid, '.aegisonequilld');
+        $write = AegisOneQuilldClient::writeWebSpaceFile(
             $webNode,
             $uuid,
-            '.featherquilld/git-deploy.json',
+            '.aegisonequilld/git-deploy.json',
             json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n",
         );
         if (!$write['ok']) {
@@ -255,10 +255,10 @@ class WebSpaceGitDeployer
      */
     public static function loadWebhookConfig(array $space, array $webNode): ?array
     {
-        $read = FeatherQuilldClient::getWebSpaceFileContents(
+        $read = AegisOneQuilldClient::getWebSpaceFileContents(
             $webNode,
             (string) $space['uuid'],
-            '.featherquilld/git-deploy.json',
+            '.aegisonequilld/git-deploy.json',
         );
         if (!$read['ok']) {
             return null;

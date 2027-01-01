@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import axios from 'axios';
@@ -37,12 +37,12 @@ import {
     Trash2,
     Users,
 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { WebSpacePageHeader as PageHeader } from '@/components/webspace/WebSpacePageHeader';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ActivityFeed } from '@/components/featherui/ActivityFeed';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ActivityFeed } from '@/components/aegisoneui/ActivityFeed';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { Dialog, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
@@ -299,7 +299,7 @@ export default function WebSpaceActivitiesPage() {
                         <div className='space-y-6 p-2'>
                             <DialogHeader className='mb-0'>
                                 <div className='flex items-start gap-4'>
-                                    <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                                    <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                                         {React.createElement(getEventIcon(selectedItem.event), {
                                             className: cn('h-5 w-5', eventToneText(selectedItem.event)),
                                         })}
@@ -311,7 +311,7 @@ export default function WebSpaceActivitiesPage() {
                                 </div>
                             </DialogHeader>
 
-                            <div className='fp-surface-inset space-y-4 rounded-lg border p-5'>
+                            <div className='aegisone-surface-inset space-y-4 rounded-lg border p-5'>
                                 <dl className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
                                     <div className='space-y-1.5'>
                                         <dt className='text-muted-foreground text-xs font-semibold'>
@@ -336,7 +336,7 @@ export default function WebSpaceActivitiesPage() {
                             </div>
 
                             {detailsPairs.length > 0 && (
-                                <div className='fp-surface-inset space-y-3 rounded-lg border p-5'>
+                                <div className='aegisone-surface-inset space-y-3 rounded-lg border p-5'>
                                     <h3 className='text-muted-foreground text-xs font-semibold'>
                                         {t('serverActivities.details.metadataPayload')}
                                     </h3>

@@ -2,7 +2,7 @@ using Microsoft.Extensions.Configuration;
 using System.IO;
 using System.Runtime.InteropServices;
 
-namespace FeatherCli.Core.Configuration;
+namespace AegisOneCli.Core.Configuration;
 
 public class ConfigManager
 {
@@ -15,29 +15,29 @@ public class ConfigManager
         // Use OS-appropriate config path
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
-            // Windows: Use %LOCALAPPDATA%\FeatherCli
+            // Windows: Use %LOCALAPPDATA%\AegisOneCli
             _configPath = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "FeatherCli"
+                "AegisOneCli"
             );
         }
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
         {
-            // macOS: Use ~/Library/Application Support/FeatherCli
+            // macOS: Use ~/Library/Application Support/AegisOneCli
             _configPath = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
                 "Library",
                 "Application Support",
-                "FeatherCli"
+                "AegisOneCli"
             );
         }
         else
         {
-            // Linux: Use ~/.config/feathercli for per-user config
+            // Linux: Use ~/.config/aegisonecli for per-user config
             _configPath = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
                 ".config",
-                "feathercli"
+                "aegisonecli"
             );
         }
         
@@ -76,7 +76,7 @@ public class ConfigManager
         {
             if (!File.Exists(_configFile))
             {
-                await File.WriteAllTextAsync(_configFile, "# FeatherCli Configuration\n");
+                await File.WriteAllTextAsync(_configFile, "# AegisOneCli Configuration\n");
                 Console.WriteLine($"✓ Created configuration file: {_configFile}");
             }
             return true;
@@ -92,7 +92,7 @@ public class ConfigManager
     {
         try
         {
-            var fromEnv = Environment.GetEnvironmentVariable("FEATHERCLI_API_KEY");
+            var fromEnv = Environment.GetEnvironmentVariable("AEGISONECLI_API_KEY");
             if (!string.IsNullOrWhiteSpace(fromEnv))
             {
                 return fromEnv.Trim();
@@ -122,7 +122,7 @@ public class ConfigManager
     {
         try
         {
-            var fromEnv = Environment.GetEnvironmentVariable("FEATHERCLI_API_URL");
+            var fromEnv = Environment.GetEnvironmentVariable("AEGISONECLI_API_URL");
             if (!string.IsNullOrWhiteSpace(fromEnv))
             {
                 return fromEnv.Trim();

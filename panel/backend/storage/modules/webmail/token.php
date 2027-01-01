@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -55,8 +55,8 @@ if ($secret === '') {
 }
 
 [$payloadB64, $sigB64] = explode('.', $token, 2);
-$payloadRaw = feather_webmail_b64url_decode($payloadB64);
-$sigRaw = feather_webmail_b64url_decode($sigB64);
+$payloadRaw = aegisone_webmail_b64url_decode($payloadB64);
+$sigRaw = aegisone_webmail_b64url_decode($sigB64);
 if ($payloadRaw === null || $sigRaw === null) {
     http_response_code(400);
     header('Content-Type: text/plain; charset=utf-8');
@@ -94,7 +94,7 @@ $host = (string) ($data['h'] ?? '');
 $port = (int) ($data['o'] ?? 993);
 $enc = strtolower((string) ($data['e'] ?? 'ssl'));
 
-$pass = feather_webmail_decrypt_pass($passEnc, $secret);
+$pass = aegisone_webmail_decrypt_pass($passEnc, $secret);
 if ($user === '' || $pass === null || $host === '') {
     http_response_code(400);
     header('Content-Type: text/plain; charset=utf-8');
@@ -109,7 +109,7 @@ $imapHost = match ($enc) {
 };
 
 // Define IMAP defaults for this SSO hop before Roundcube boots.
-$featherSso = [
+$aegisoneSso = [
     'user' => $user,
     'pass' => $pass,
     'host' => $imapHost,
@@ -132,8 +132,8 @@ $rcmail->config->set('default_host', $imapHost);
 $rcmail->config->set('default_port', $port > 0 ? $port : 993);
 
 // Prefer configured host for this login.
-$rcmail->config->set('default_host', $featherSso['host']);
-$rcmail->config->set('default_port', $featherSso['port']);
+$rcmail->config->set('default_host', $aegisoneSso['host']);
+$rcmail->config->set('default_port', $aegisoneSso['port']);
 
 // Drop any stale/forged session id while the session is still anonymous.
 $rcmail->session->regenerate_id(true);
@@ -141,14 +141,14 @@ $rcmail->session->regenerate_id(true);
 // $cookiecheck=false: this is a server-side SSO hop, not a login form post. The
 // browser has no roundcube_sessid cookie yet on its first visit, so requiring
 // one made the first login always fail.
-if ($rcmail->login($featherSso['user'], $featherSso['pass'], $featherSso['host'], false)) {
+if ($rcmail->login($aegisoneSso['user'], $aegisoneSso['pass'], $aegisoneSso['host'], false)) {
     // Same post-login sequence Roundcube's own index.php runs. Session::set()
     // does not exist, and without set_auth_cookie() the next request is
     // rejected as an invalid session.
     $rcmail->session->remove('temp');
     $rcmail->session->regenerate_id(false);
     $rcmail->session->set_auth_cookie();
-    $_SESSION['auth_type'] = 'feather_sso';
+    $_SESSION['auth_type'] = 'aegisone_sso';
     $rcmail->log_login();
     header('Location: ./?_task=mail');
     exit;
@@ -159,7 +159,7 @@ header('Content-Type: text/html; charset=utf-8');
 echo '<!DOCTYPE html><html><body><p>Webmail login failed. Check IMAP host credentials.</p>';
 echo '<p><a href="./">Try Roundcube login</a></p></body></html>';
 
-function feather_webmail_b64url_decode(string $data): ?string
+function aegisone_webmail_b64url_decode(string $data): ?string
 {
     $remainder = strlen($data) % 4;
     if ($remainder) {
@@ -170,9 +170,9 @@ function feather_webmail_b64url_decode(string $data): ?string
     return $raw === false ? null : $raw;
 }
 
-function feather_webmail_decrypt_pass(string $blob, string $secret): ?string
+function aegisone_webmail_decrypt_pass(string $blob, string $secret): ?string
 {
-    $raw = feather_webmail_b64url_decode($blob);
+    $raw = aegisone_webmail_b64url_decode($blob);
     if ($raw === null || strlen($raw) < 29) {
         return null;
     }

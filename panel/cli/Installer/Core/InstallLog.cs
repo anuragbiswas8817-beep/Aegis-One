@@ -1,4 +1,4 @@
-namespace FeatherCli.Installer.Core;
+namespace AegisOneCli.Installer.Core;
 
 /// <summary>Appends to the same install.log the bash installer uses, so support uploads keep working.</summary>
 public static class InstallLog

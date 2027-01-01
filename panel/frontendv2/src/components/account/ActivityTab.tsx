@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,16 +21,16 @@ import { useSession } from '@/contexts/SessionContext';
 import { useLiveRefresh } from '@/hooks/useLiveRefresh';
 import { realtimeTopics } from '@/lib/realtime';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Clock, RefreshCw } from 'lucide-react';
 import axios from 'axios';
 import { ActivityFeed } from '@/components/dashboard/ActivityFeed';
 import { formatRelativeTime } from '@/lib/dateUtils';
 import type { Activity } from '@/types/activity';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 interface PaginationInfo {
     current_page: number;

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import type { AppSettings } from '@/types/settings';
 
-export const FEATHERPANEL_MARKETING_URL = 'https://featherpanel.com';
+export const AEGISONE_MARKETING_URL = 'https://aegisone.com';
 
 export function shouldShowPoweredBy(
     settings: Pick<AppSettings, 'branding_show_powered_by'> | null | undefined,

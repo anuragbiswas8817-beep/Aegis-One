@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,9 +20,9 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type FileEditorEngine = 'monaco' | 'codemirror';
 
-const STORAGE_KEY = 'featherpanel-file-editor-engine';
+const STORAGE_KEY = 'aegisone-file-editor-engine';
 // Separate from the desktop choice: Monaco does not support touch, so phones only get it when picked there.
-const TOUCH_STORAGE_KEY = 'featherpanel-file-editor-engine-touch';
+const TOUCH_STORAGE_KEY = 'aegisone-file-editor-engine-touch';
 
 function readEngine(touch: boolean): FileEditorEngine {
     if (typeof window !== 'undefined') {

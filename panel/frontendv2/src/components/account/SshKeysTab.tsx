@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,10 +18,10 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { Key, Plus, Trash2, Eye, Pencil, RefreshCw } from 'lucide-react';
@@ -242,7 +242,7 @@ export default function SshKeysTab() {
             ) : (
                 <div className='space-y-3'>
                     {filteredKeys.map((key) => (
-                        <div key={key.id} className='fp-surface-inset rounded-lg border p-4'>
+                        <div key={key.id} className='aegisone-surface-inset rounded-lg border p-4'>
                             <div className='mb-3 flex items-start justify-between'>
                                 <div className='flex-1'>
                                     <h4 className='text-foreground text-sm font-semibold'>{key.name}</h4>

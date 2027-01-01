@@ -20,10 +20,10 @@ import (
 	"github.com/docker/docker/api/types/network"
 	"github.com/docker/docker/client"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/internal/featherproxy"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/internal/aegisoneproxy"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 var ErrNotAttached = errors.Sentinel("not attached to instance")
@@ -415,7 +415,7 @@ func (e *Environment) Create() error {
 	// If port is 0 then we have a server with no allocation and this should stay 127.0.0.1 and not the docker network interface ip.
 	if a.DefaultMapping.Port != 0 {
 		for i, v := range evs {
-			// Convert 127.0.0.1 to the featherpanel0 network interface if the environment is Docker
+			// Convert 127.0.0.1 to the aegisone0 network interface if the environment is Docker
 			// so that the server operates as expected.
 			if v == "SERVER_IP=127.0.0.1" {
 				evs[i] = "SERVER_IP=" + cfg.Docker.Network.Interface
@@ -430,7 +430,7 @@ func (e *Environment) Create() error {
 	for key := range confLabels {
 		labels[key] = confLabels[key]
 	}
-	labels["Service"] = "FeatherPanel"
+	labels["Service"] = "AegisOne"
 	labels["ContainerType"] = "server_process"
 
 	conf := &container.Config{
@@ -500,7 +500,7 @@ func (e *Environment) Create() error {
 		dns = cfg.Docker.Network.Dns
 	}
 
-	// Private networks from the FeatherProxy agent: their FEATHERPROXY_*
+	// Private networks from the AegisOneProxy agent: their AEGISONEPROXY_*
 	// variables and the internal resolver are set here, and the container is
 	// attached to the networks once it exists.
 	privateNetworks, err := e.privateNetworks(ctx)
@@ -508,8 +508,8 @@ func (e *Environment) Create() error {
 		return err
 	}
 	if privateNetworks != nil {
-		conf.Env = featherproxy.MergeEnv(conf.Env, privateNetworks.Env)
-		dns = featherproxy.MergeDNS(privateNetworks.DNS, dns)
+		conf.Env = aegisoneproxy.MergeEnv(conf.Env, privateNetworks.Env)
+		dns = aegisoneproxy.MergeDNS(privateNetworks.DNS, dns)
 	}
 
 	hostConf := &container.HostConfig{
@@ -581,17 +581,17 @@ func (e *Environment) Create() error {
 	return nil
 }
 
-// privateNetworks asks the FeatherProxy agent which private networks the
+// privateNetworks asks the AegisOneProxy agent which private networks the
 // server belongs to. It returns nil when the integration is off, the server
 // has none, or the agent cannot be reached and is not required.
-func (e *Environment) privateNetworks(ctx context.Context) (*featherproxy.ServerInfo, error) {
-	cfg := config.Get().FeatherProxy
+func (e *Environment) privateNetworks(ctx context.Context) (*aegisoneproxy.ServerInfo, error) {
+	cfg := config.Get().AegisOneProxy
 	if !cfg.Enabled {
 		return nil, nil
 	}
-	client, err := featherproxy.FromConfig(cfg)
+	client, err := aegisoneproxy.FromConfig(cfg)
 	if err == nil {
-		var info *featherproxy.ServerInfo
+		var info *aegisoneproxy.ServerInfo
 		info, err = client.Server(ctx, e.Id)
 		if err == nil {
 			if len(info.Networks) == 0 {
@@ -601,17 +601,17 @@ func (e *Environment) privateNetworks(ctx context.Context) (*featherproxy.Server
 		}
 	}
 	if cfg.Required {
-		return nil, errors.WrapIf(err, "environment/docker: could not get private networks from FeatherProxy")
+		return nil, errors.WrapIf(err, "environment/docker: could not get private networks from AegisOneProxy")
 	}
-	e.log().WithField("error", err).Warn("environment/docker: FeatherProxy unavailable, starting without private networks")
+	e.log().WithField("error", err).Warn("environment/docker: AegisOneProxy unavailable, starting without private networks")
 	return nil, nil
 }
 
 // attachPrivateNetworks has the agent connect the new container to its
 // private networks before it starts.
 func (e *Environment) attachPrivateNetworks(ctx context.Context) error {
-	cfg := config.Get().FeatherProxy
-	client, err := featherproxy.FromConfig(cfg)
+	cfg := config.Get().AegisOneProxy
+	client, err := aegisoneproxy.FromConfig(cfg)
 	if err == nil {
 		err = client.Attach(ctx, e.Id)
 	}

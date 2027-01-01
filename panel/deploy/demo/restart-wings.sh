@@ -3,10 +3,10 @@
 # so it reloads config.yml. Uses the Docker Engine API (no docker CLI required).
 set -euo pipefail
 
-CONTAINER="${DEMO_WINGS_CONTAINER:-featherpanel_demo_wings}"
+CONTAINER="${DEMO_WINGS_CONTAINER:-aegisone_demo_wings}"
 SOCK="${DOCKER_SOCK:-/var/run/docker.sock}"
-WINGS_ROOT="${DEMO_WINGS_ROOT_PATH:-/var/lib/featherpanel-demo}"
-WINGS_TMP="${DEMO_WINGS_TMP_PATH:-/tmp/featherpanel-demo-wings}"
+WINGS_ROOT="${DEMO_WINGS_ROOT_PATH:-/var/lib/aegisone-demo}"
+WINGS_TMP="${DEMO_WINGS_TMP_PATH:-/tmp/aegisone-demo-wings}"
 WINGS_UID="${DEMO_WINGS_UID:-988}"
 WINGS_GID="${DEMO_WINGS_GID:-988}"
 
@@ -33,8 +33,8 @@ if [ ! -S "$SOCK" ]; then
 	exit 0
 fi
 
-if [ ! -f /etc/featherpanel/config.yml ]; then
-	log "WARNING: /etc/featherpanel/config.yml missing; skipping restart."
+if [ ! -f /etc/aegisone/config.yml ]; then
+	log "WARNING: /etc/aegisone/config.yml missing; skipping restart."
 	exit 0
 fi
 

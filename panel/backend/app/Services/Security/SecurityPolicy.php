@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -220,7 +220,7 @@ class SecurityPolicy
                 return;
             }
             $pdo = Database::getPdoConnection();
-            $stmt = $pdo->prepare("SELECT COUNT(*) AS total, SUM(ip_address = :ip) AS seen FROM featherpanel_activity WHERE user_uuid = :uuid AND name = 'login'");
+            $stmt = $pdo->prepare("SELECT COUNT(*) AS total, SUM(ip_address = :ip) AS seen FROM aegisone_activity WHERE user_uuid = :uuid AND name = 'login'");
             $stmt->execute(['ip' => $ip, 'uuid' => $user['uuid']]);
             $row = $stmt->fetch(\PDO::FETCH_ASSOC) ?: [];
             // First ever login is not "new", and a known IP is not either.
@@ -228,7 +228,7 @@ class SecurityPolicy
                 return;
             }
             $app = App::getInstance(true);
-            $appName = (string) $app->getConfig()->getSetting(\App\Config\ConfigInterface::APP_NAME, 'FeatherPanel');
+            $appName = (string) $app->getConfig()->getSetting(\App\Config\ConfigInterface::APP_NAME, 'AegisOne');
             $esc = static fn (string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
             $body = '<h2>New sign-in to your account</h2>'
                 . '<p>Your ' . $esc($appName) . ' account was just signed in to from a new IP address.</p>'

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -79,7 +79,7 @@ export function FileViewOptions({
             <PopoverPanel
                 transition
                 anchor={{ to: 'bottom end', gap: 6, padding: 8 }}
-                className='fp-menu-surface fp-menu-anim z-50 w-72 rounded-lg border p-3 text-sm font-normal focus:outline-none'
+                className='aegisone-menu-surface aegisone-menu-anim z-50 w-72 rounded-lg border p-3 text-sm font-normal focus:outline-none'
             >
                 <p className='text-muted-foreground mb-1.5 text-xs font-medium'>{t('files.view.sort_by')}</p>
                 <div className='flex items-center gap-1.5'>
@@ -136,7 +136,7 @@ export function FileViewOptions({
                     </button>
                 </div>
 
-                <div className='mt-3 space-y-1 border-t border-[var(--fp-surface-border)] pt-2'>
+                <div className='mt-3 space-y-1 border-t border-[var(--aegisone-surface-border)] pt-2'>
                     <label className='flex min-h-9 cursor-pointer items-center justify-between gap-3'>
                         <span>{t('files.view.show_hidden')}</span>
                         <Switch
@@ -155,7 +155,7 @@ export function FileViewOptions({
                     )}
                 </div>
 
-                <div className='mt-1 hidden border-t border-[var(--fp-surface-border)] pt-1 sm:block'>
+                <div className='mt-1 hidden border-t border-[var(--aegisone-surface-border)] pt-1 sm:block'>
                     <button
                         type='button'
                         onClick={() => setShortcutsOpen((v) => !v)}

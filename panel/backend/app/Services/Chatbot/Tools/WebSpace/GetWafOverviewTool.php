@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@
 namespace App\Services\Chatbot\Tools\WebSpace;
 
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\WebSpaceWafSettings;
 use App\Services\Chatbot\Tools\ToolInterface;
 
@@ -35,7 +35,7 @@ class GetWafOverviewTool implements ToolInterface
         $mode = (string) ($effective['mode'] ?? 'detect');
         $overview = ['mode' => $mode, 'daemon_unreachable' => true];
         if ($access['webNode']) {
-            $daemon = FeatherQuilldClient::getWebSpaceWafStats($access['webNode'], $access['uuid'], '24h', 20);
+            $daemon = AegisOneQuilldClient::getWebSpaceWafStats($access['webNode'], $access['uuid'], '24h', 20);
             if ($daemon['ok'] && is_array($daemon['body'])) {
                 $body = $daemon['body'];
                 $overview = ['mode' => $mode] + $body;

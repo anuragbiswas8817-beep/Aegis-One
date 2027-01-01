@@ -18,7 +18,7 @@ pub async fn listen(redis_url: &str, pool: MySqlPool, encryption_key: String) ->
             let mut interval = tokio::time::interval(Duration::from_secs(60));
             loop {
                 interval.tick().await;
-                let tasks = sqlx::query_scalar::<_, String>("SELECT task_id FROM featherpanel_vm_tasks WHERE task_type = 'backup' AND status IN ('pending', 'running') ORDER BY created_at")
+                let tasks = sqlx::query_scalar::<_, String>("SELECT task_id FROM aegisone_vm_tasks WHERE task_type = 'backup' AND status IN ('pending', 'running') ORDER BY created_at")
                     .fetch_all(&pool).await;
                 match tasks {
                     Ok(tasks) => for task_id in tasks {
@@ -68,11 +68,11 @@ async fn connect_and_listen(
 
     recover_pending_mail(&pool).await?;
 
-    pubsub.subscribe("featherpanel:mail:pending").await?;
-    pubsub.subscribe("featherpanel:vm:pending").await?;
-    pubsub.subscribe("featherpanel:settings:reload").await?;
+    pubsub.subscribe("aegisone:mail:pending").await?;
+    pubsub.subscribe("aegisone:vm:pending").await?;
+    pubsub.subscribe("aegisone:settings:reload").await?;
     info!("✅ Redis connected");
-    info!("👂 Listening on channels: featherpanel:mail:pending, featherpanel:vm:pending, featherpanel:settings:reload");
+    info!("👂 Listening on channels: aegisone:mail:pending, aegisone:vm:pending, aegisone:settings:reload");
 
     let mut stream = pubsub.on_message();
 
@@ -81,7 +81,7 @@ async fn connect_and_listen(
         let payload: String = msg.get_payload()?;
         info!("📬 Received notification on {}: {}", channel, payload);
 
-        if channel == "featherpanel:mail:pending" {
+        if channel == "aegisone:mail:pending" {
             match serde_json::from_str::<MailNotification>(&payload) {
                 Ok(notification) => {
                     tokio::spawn({
@@ -102,7 +102,7 @@ async fn connect_and_listen(
                     warn!("⚠️  Invalid mail payload: {}", e);
                 }
             }
-        } else if channel == "featherpanel:vm:pending" {
+        } else if channel == "aegisone:vm:pending" {
             match serde_json::from_str::<VmNotification>(&payload) {
                 Ok(notification) => {
                     let enc_key = encryption_key.clone();
@@ -129,7 +129,7 @@ async fn connect_and_listen(
                     warn!("⚠️  Invalid VM payload: {}", e);
                 }
             }
-        } else if channel == "featherpanel:settings:reload" {
+        } else if channel == "aegisone:settings:reload" {
             match serde_json::from_str::<SettingsReloadNotification>(&payload) {
                 Ok(notification) => {
                     let pool = pool.clone();

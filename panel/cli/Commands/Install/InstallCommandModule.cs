@@ -1,16 +1,16 @@
 using System.CommandLine;
 using System.CommandLine.Invocation;
-using FeatherCli.Core.Commands;
-using FeatherCli.Installer;
-using FeatherCli.Installer.Core;
+using AegisOneCli.Core.Commands;
+using AegisOneCli.Installer;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Commands.Install;
+namespace AegisOneCli.Commands.Install;
 
-/// <summary>`feathercli install`: experimental C# port of installer/install.bash.</summary>
+/// <summary>`aegisonecli install`: experimental C# port of installer/install.bash.</summary>
 public class InstallCommandModule : ICommandModule
 {
     public string Name => "install";
-    public string Description => "Install and manage FeatherPanel, Wings and certificates on this server (experimental)";
+    public string Description => "Install and manage AegisOne, Wings and certificates on this server (experimental)";
 
     private readonly Option<bool> _skipOs = new("--skip-os-check", "Skip the OS version check");
     private readonly Option<bool> _skipVirt = new("--skip-virt-check", "Skip the virtualization check");
@@ -23,7 +23,7 @@ public class InstallCommandModule : ICommandModule
     private readonly Option<bool> _dev = new("--dev", "Use development images");
     private readonly Option<string?> _devBranch = new("--dev-branch", "Development branch to install from (implies --dev)");
     private readonly Option<string?> _devSha = new("--dev-sha", "Development commit to install (implies --dev)");
-    private readonly Option<bool> _skipInstallCheck = new("--skip-install-check", "Install even if FeatherPanel already looks installed");
+    private readonly Option<bool> _skipInstallCheck = new("--skip-install-check", "Install even if AegisOne already looks installed");
     private readonly Option<bool> _systemCleanup = new("--system-cleanup", "After base packages, run apt purge + autoremove (risky on shared hosts)");
     private readonly Option<bool> _only = new("--only", "Install only; skip the configure wizard (wings, quilld)");
     private readonly Option<bool> _stable = new("--stable", "Update to the stable release even if the panel runs dev images");
@@ -41,17 +41,17 @@ public class InstallCommandModule : ICommandModule
             command.AddGlobalOption(opt);
 
         command.SetHandler(ctx => Run(ctx, InstallTarget.Menu));
-        command.AddCommand(Sub("panel", "Install FeatherPanel (Docker)", InstallTarget.Panel, "fp"));
-        command.AddCommand(Sub("wings", "Install FeatherWings", InstallTarget.Wings, "wing", "node"));
+        command.AddCommand(Sub("panel", "Install AegisOne (Docker)", InstallTarget.Panel, "fp"));
+        command.AddCommand(Sub("wings", "Install AegisOneWings", InstallTarget.Wings, "wing", "node"));
         command.AddCommand(Sub("certs", "Manage TLS certificates (Let's Encrypt and self-signed)", InstallTarget.Certificates, "cert", "ssl"));
-        command.AddCommand(Sub("doctor", "Check whether this server is ready for FeatherPanel", InstallTarget.Doctor, "check"));
+        command.AddCommand(Sub("doctor", "Check whether this server is ready for AegisOne", InstallTarget.Doctor, "check"));
         command.AddCommand(Sub("setup", "First-run setup: admin account, panel name, features", InstallTarget.Setup, "oobe", "wizard"));
         command.AddCommand(Sub("dbhost", "Run a database host for game servers (MariaDB, MySQL, PostgreSQL, MongoDB, ClickHouse, Redis)", InstallTarget.DatabaseHost, "db", "database"));
         command.AddCommand(Sub("update", "Update the panel (backup, pull, recreate; rolls back if it fails)", InstallTarget.Update, "upgrade"));
-        command.AddCommand(Sub("quilld", "Install FeatherQuilld (web hosting daemon)", InstallTarget.Quilld, "quill"));
-        command.AddCommand(Sub("tail", "Install FeatherTail on this Proxmox VE node", InstallTarget.Tail));
-        command.AddCommand(Sub("nest", "Install FeatherNest (isolated database instances per server)", InstallTarget.Nest));
-        command.AddCommand(Sub("proxy", "Install FeatherProxy (private network between Wings nodes)", InstallTarget.Proxy));
+        command.AddCommand(Sub("quilld", "Install AegisOneQuilld (web hosting daemon)", InstallTarget.Quilld, "quill"));
+        command.AddCommand(Sub("tail", "Install AegisOneTail on this Proxmox VE node", InstallTarget.Tail));
+        command.AddCommand(Sub("nest", "Install AegisOneNest (isolated database instances per server)", InstallTarget.Nest));
+        command.AddCommand(Sub("proxy", "Install AegisOneProxy (private network between Wings nodes)", InstallTarget.Proxy));
         command.AddCommand(Sub("backup", "Create a panel backup (and apply the retention policy)", InstallTarget.Backup, "backups"));
         command.AddCommand(UpdaterCommand());
         command.AddCommand(Sub("support", "Upload the install log (secrets removed) and show support options", InstallTarget.Support));
@@ -91,16 +91,16 @@ public class InstallCommandModule : ICommandModule
         return updater;
     }
 
-    /// <summary>The host updater is a systemd service; Docker Desktop installs update with `feathercli install update`.</summary>
+    /// <summary>The host updater is a systemd service; Docker Desktop installs update with `aegisonecli install update`.</summary>
     private static bool LinuxOnly(System.CommandLine.Invocation.InvocationContext ctx)
     {
         if (OperatingSystem.IsLinux()) return false;
-        Console.Error.WriteLine("The host updater runs on Linux servers only. On macOS and Windows run: feathercli install update");
+        Console.Error.WriteLine("The host updater runs on Linux servers only. On macOS and Windows run: aegisonecli install update");
         ctx.ExitCode = 1;
         return true;
     }
 
-    /// <summary>Other names for `install` itself: `feathercli installer`, `feathercli i`, `feathercli tui` …</summary>
+    /// <summary>Other names for `install` itself: `aegisonecli installer`, `aegisonecli i`, `aegisonecli tui` …</summary>
     public static readonly string[] Aliases = { "installer", "i", "tui" };
 
     private Command Sub(string name, string description, InstallTarget target, params string[] aliases)

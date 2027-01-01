@@ -9,10 +9,10 @@ import (
 	"github.com/apex/log"
 	"github.com/google/uuid"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/server/filesystem/quotas"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/server/filesystem/quotas"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 type PowerAction string

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -168,16 +168,16 @@ class SpellEggCompatibilityTest extends TestCase
         self::assertSame([], $export['features']);
         self::assertSame('{}', $export['config']['files']);
         self::assertArrayNotHasKey('field_type', $export['variables'][0]);
-        self::assertSame('boolean', $export['_featherpanel']['variable_field_types']['FLAG']);
+        self::assertSame('boolean', $export['_aegisone']['variable_field_types']['FLAG']);
         self::assertSame('boolean', $this->normalize(json_decode(json_encode($export), true))['variables'][0]['field_type']);
     }
 
-    public function testExportedMetadataRestoresFeatherPanelVariableTypes(): void
+    public function testExportedMetadataRestoresAegisOneVariableTypes(): void
     {
         $egg = $this->normalize([
             'meta' => ['version' => 'PTDL_v2'],
             'variables' => [['name' => 'Flag', 'env_variable' => 'FLAG']],
-            '_featherpanel' => ['variable_field_types' => ['FLAG' => 'boolean']],
+            '_aegisone' => ['variable_field_types' => ['FLAG' => 'boolean']],
         ]);
         self::assertSame('boolean', $egg['variables'][0]['field_type']);
     }

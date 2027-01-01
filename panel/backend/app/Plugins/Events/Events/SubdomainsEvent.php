@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class SubdomainsEvent implements PluginEvent
      */
     public static function onSubdomainDomainsRetrieved(): string
     {
-        return 'featherpanel:admin:subdomains:domains:retrieved';
+        return 'aegisone:admin:subdomains:domains:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class SubdomainsEvent implements PluginEvent
      */
     public static function onSubdomainDomainRetrieved(): string
     {
-        return 'featherpanel:admin:subdomains:domain:retrieved';
+        return 'aegisone:admin:subdomains:domain:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class SubdomainsEvent implements PluginEvent
      */
     public static function onSubdomainDomainCreated(): string
     {
-        return 'featherpanel:admin:subdomains:domain:created';
+        return 'aegisone:admin:subdomains:domain:created';
     }
 
     /**
@@ -51,7 +51,7 @@ class SubdomainsEvent implements PluginEvent
      */
     public static function onSubdomainDomainUpdated(): string
     {
-        return 'featherpanel:admin:subdomains:domain:updated';
+        return 'aegisone:admin:subdomains:domain:updated';
     }
 
     /**
@@ -59,7 +59,7 @@ class SubdomainsEvent implements PluginEvent
      */
     public static function onSubdomainDomainDeleted(): string
     {
-        return 'featherpanel:admin:subdomains:domain:deleted';
+        return 'aegisone:admin:subdomains:domain:deleted';
     }
 
     /**
@@ -67,7 +67,7 @@ class SubdomainsEvent implements PluginEvent
      */
     public static function onSubdomainSettingsUpdated(): string
     {
-        return 'featherpanel:admin:subdomains:settings:updated';
+        return 'aegisone:admin:subdomains:settings:updated';
     }
 
     // Subdomain Entries Management Events (User)
@@ -76,7 +76,7 @@ class SubdomainsEvent implements PluginEvent
      */
     public static function onSubdomainCreated(): string
     {
-        return 'featherpanel:user:subdomain:created';
+        return 'aegisone:user:subdomain:created';
     }
 
     /**
@@ -84,7 +84,7 @@ class SubdomainsEvent implements PluginEvent
      */
     public static function onSubdomainDeleted(): string
     {
-        return 'featherpanel:user:subdomain:deleted';
+        return 'aegisone:user:subdomain:deleted';
     }
 
     // Subdomains Error Events
@@ -93,7 +93,7 @@ class SubdomainsEvent implements PluginEvent
      */
     public static function onSubdomainsError(): string
     {
-        return 'featherpanel:admin:subdomains:error';
+        return 'aegisone:admin:subdomains:error';
     }
 
     /**
@@ -101,6 +101,6 @@ class SubdomainsEvent implements PluginEvent
      */
     public static function onSubdomainDomainNotFound(): string
     {
-        return 'featherpanel:admin:subdomains:domain:not:found';
+        return 'aegisone:admin:subdomains:domain:not:found';
     }
 }

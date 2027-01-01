@@ -1,6 +1,6 @@
 using Newtonsoft.Json;
 
-namespace FeatherCli.Core.Api.Models;
+namespace AegisOneCli.Core.Api.Models;
 
 /// <summary>
 /// OAuth2 authorization request parameters

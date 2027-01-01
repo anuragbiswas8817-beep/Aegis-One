@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,11 +23,11 @@ import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-err
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { useDeveloperMode } from '@/hooks/useDeveloperMode';
 import { toast } from 'sonner';
@@ -98,7 +98,7 @@ export default function ConsolePage() {
     const getPrompt = useCallback((): string => {
         const user = systemInfo?.user || 'www-data';
         const dir = currentDirectory.replace(/^.*\//, '~');
-        return `${user}@featherpanel:${dir}$`;
+        return `${user}@aegisone:${dir}$`;
     }, [systemInfo, currentDirectory]);
 
     const addTerminalLine = useCallback(
@@ -278,7 +278,7 @@ export default function ConsolePage() {
     useEffect(() => {
         if (isDeveloperModeEnabled === true) {
             fetchSystemInfo();
-            addTerminalLine('info', 'FeatherPanel Console - Type "help" for available commands');
+            addTerminalLine('info', 'AegisOne Console - Type "help" for available commands');
         }
     }, [isDeveloperModeEnabled, fetchSystemInfo, addTerminalLine]);
 
@@ -449,7 +449,7 @@ export default function ConsolePage() {
                             )}
                         </div>
 
-                        <div className='fp-surface-inset rounded-lg border p-4'>
+                        <div className='aegisone-surface-inset rounded-lg border p-4'>
                             <div className='flex items-center gap-2'>
                                 <span className='shrink-0 font-mono text-sm text-emerald-400'>{getPrompt()}</span>
                                 <Input

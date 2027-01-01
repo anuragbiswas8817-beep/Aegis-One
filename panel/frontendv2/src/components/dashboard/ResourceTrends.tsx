@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -160,7 +160,7 @@ export function TrendsWidget({
     const name = t(METRIC_LABEL_KEYS[metric]);
 
     return (
-        <section className='fp-surface min-w-0 overflow-hidden rounded-lg border'>
+        <section className='aegisone-surface min-w-0 overflow-hidden rounded-lg border'>
             <header className='flex flex-wrap items-center justify-between gap-2 px-4 pt-3.5 pb-2.5'>
                 <div className='flex min-w-0 items-center gap-2'>
                     <TrendingUp className='text-muted-foreground h-4 w-4 shrink-0' aria-hidden />
@@ -204,7 +204,7 @@ export function TrendsWidget({
                                     ['dashboard.trends.peak_label', summary.peak],
                                 ] as const
                             ).map(([key, value]) => (
-                                <div key={key} className='fp-surface-inset min-w-0 rounded-lg px-2.5 py-1.5'>
+                                <div key={key} className='aegisone-surface-inset min-w-0 rounded-lg px-2.5 py-1.5'>
                                     <dt className='text-muted-foreground truncate text-xs'>{t(key)}</dt>
                                     <dd className='truncate text-sm font-semibold tabular-nums'>{format(value)}</dd>
                                 </div>

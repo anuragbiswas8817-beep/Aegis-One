@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,8 +24,8 @@ import {
     DialogFooter,
     DialogDescription,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Settings, Info, Plus, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslation } from '@/contexts/TranslationContext';
@@ -44,7 +44,7 @@ export function IgnoredContentDialog({ open, onOpenChange, uuid, onSuccess }: Ig
 
     useEffect(() => {
         if (open) {
-            const saved = localStorage.getItem(`feather_ignored_${uuid}`);
+            const saved = localStorage.getItem(`aegisone_ignored_${uuid}`);
             if (saved) {
                 try {
                     const parsed = JSON.parse(saved);
@@ -60,7 +60,7 @@ export function IgnoredContentDialog({ open, onOpenChange, uuid, onSuccess }: Ig
     }, [open, uuid]);
 
     const handleSave = () => {
-        localStorage.setItem(`feather_ignored_${uuid}`, JSON.stringify(patterns));
+        localStorage.setItem(`aegisone_ignored_${uuid}`, JSON.stringify(patterns));
         toast.success(t('files.dialogs.ignored.success'));
         onSuccess();
         onOpenChange(false);
@@ -85,7 +85,7 @@ export function IgnoredContentDialog({ open, onOpenChange, uuid, onSuccess }: Ig
             <DialogContent className='sm:max-w-md'>
                 <DialogHeader>
                     <div className='flex items-center gap-3'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg border'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg border'>
                             <Settings className='h-4 w-4' />
                         </div>
                         <div>
@@ -129,7 +129,7 @@ export function IgnoredContentDialog({ open, onOpenChange, uuid, onSuccess }: Ig
                             patterns.map((pattern) => (
                                 <div
                                     key={pattern}
-                                    className='fp-surface-inset group flex items-center gap-2 rounded-lg border px-3 py-1.5'
+                                    className='aegisone-surface-inset group flex items-center gap-2 rounded-lg border px-3 py-1.5'
                                 >
                                     <span className='text-foreground text-xs font-medium'>{pattern}</span>
                                     <button
@@ -148,7 +148,7 @@ export function IgnoredContentDialog({ open, onOpenChange, uuid, onSuccess }: Ig
                     <Button variant='ghost' onClick={() => onOpenChange(false)}>
                         {t('files.dialogs.ignored.cancel')}
                     </Button>
-                    <Button variant='default' onClick={handleSave} className='px-6' data-fp-save-shortcut>
+                    <Button variant='default' onClick={handleSave} className='px-6' data-aegisone-save-shortcut>
                         {t('files.dialogs.ignored.save')}
                     </Button>
                 </DialogFooter>

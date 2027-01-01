@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/remote"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/remote"
 )
 
 func newConfiguredServer(t *testing.T) *Server {

@@ -4,7 +4,7 @@
 declare(strict_types=1);
 
 /**
- * Writes a Docker-friendly FeatherWings config.yml from the demo node.
+ * Writes a Docker-friendly AegisOneWings config.yml from the demo node.
  *
  * The panel's generateWingsConfigYaml() is intentionally minimal; Wings then
  * expands defaults (including uid 988) which breaks bind-mounted volumes in
@@ -35,7 +35,7 @@ if (!file_exists(APP_PUBLIC . '/storage/config/.env')) {
 // Replace kernel soft-boot with CLI DB boot
 $app = new App(false, false, true);
 
-$configPath = getenv('DEMO_WINGS_CONFIG_PATH') ?: '/etc/featherpanel/config.yml';
+$configPath = getenv('DEMO_WINGS_CONFIG_PATH') ?: '/etc/aegisone/config.yml';
 $nodeName = getenv('DEMO_NODE_NAME') ?: 'Demo Wings';
 
 $node = Node::getNodeByName($nodeName);
@@ -57,7 +57,7 @@ $panelUrl = rtrim($panelUrl, '/');
 // for Docker DNS. Without allowed_origins, wss:// is blocked (CORS / Origin check).
 $browserOrigins = [];
 foreach ([
-    getenv('FEATHERPANEL_APP_URL') ?: '',
+    getenv('AEGISONE_APP_URL') ?: '',
     (string) $app->getConfig()->getSetting(ConfigInterface::APP_URL, ''),
     'http://localhost:8088',
     'http://127.0.0.1:8088',
@@ -94,20 +94,20 @@ if ($tokenId === '' || $token === '') {
 }
 
 // Host path == in-container path. Docker Engine bind-mounts resolve on the host,
-// so Wings-in-Docker cannot use a remapped path like /var/lib/featherpanel when
-// the host directory is actually /var/lib/featherpanel-demo.
-$wingsRoot = rtrim(getenv('DEMO_WINGS_ROOT_PATH') ?: '/var/lib/featherpanel-demo', '/');
+// so Wings-in-Docker cannot use a remapped path like /var/lib/aegisone when
+// the host directory is actually /var/lib/aegisone-demo.
+$wingsRoot = rtrim(getenv('DEMO_WINGS_ROOT_PATH') ?: '/var/lib/aegisone-demo', '/');
 $dataPath = $wingsRoot . '/volumes';
-$tmpPath = getenv('DEMO_WINGS_TMP_PATH') ?: '/tmp/featherpanel-demo-wings';
+$tmpPath = getenv('DEMO_WINGS_TMP_PATH') ?: '/tmp/aegisone-demo-wings';
 
-// FeatherWings hardcodes Docker bridge name "featherpanel0". If a host Wings
+// AegisOneWings hardcodes Docker bridge name "aegisone0". If a host Wings
 // already owns that bridge, we MUST reuse its network name so NetworkInspect
 // succeeds and createDockerNetwork is skipped. Override via env when needed.
-$dockerNetwork = getenv('DEMO_WINGS_DOCKER_NETWORK') ?: 'featherpanel_nw';
+$dockerNetwork = getenv('DEMO_WINGS_DOCKER_NETWORK') ?: 'aegisone_nw';
 $dockerSubnet = getenv('DEMO_WINGS_DOCKER_SUBNET') ?: '172.19.0.0/16';
 $dockerGateway = getenv('DEMO_WINGS_DOCKER_GATEWAY') ?: '172.19.0.1';
 
-// Wings remaps system.user.uid/gid to the "featherpanel" OS user (typically 988).
+// Wings remaps system.user.uid/gid to the "aegisone" OS user (typically 988).
 // Keep data dirs owned by that uid (see restart-wings.sh).
 $wingsUid = (int) (getenv('DEMO_WINGS_UID') ?: 988);
 $wingsGid = (int) (getenv('DEMO_WINGS_GID') ?: 988);
@@ -134,13 +134,13 @@ api:
     - 192.168.0.0/16
 system:
   root_directory: {$wingsRoot}
-  log_directory: /var/log/featherpanel
+  log_directory: /var/log/aegisone
   data: {$dataPath}
   archive_directory: {$wingsRoot}/archives
   backup_directory: {$wingsRoot}/backups
   diffs_directory: {$wingsRoot}/diffs
   tmp_directory: {$tmpPath}
-  username: featherpanel
+  username: aegisone
   timezone: UTC
   user:
     rootless:

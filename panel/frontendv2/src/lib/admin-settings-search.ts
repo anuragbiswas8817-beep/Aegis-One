@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -92,9 +92,9 @@ const ADMIN_SETTING_WORD_CASE: Record<string, string> = {
     vpn: 'VPN',
     ip2location: 'IP2Location',
     ip2proxy: 'IP2Proxy',
-    featherpanel: 'FeatherPanel',
-    featherwings: 'FeatherWings',
-    featherquilld: 'FeatherQuilld',
+    aegisone: 'AegisOne',
+    aegisonewings: 'AegisOneWings',
+    aegisonequilld: 'AegisOneQuilld',
 };
 
 /** Turns a setting key such as `app_sso_token_lifetime_minutes` into "App SSO token lifetime minutes". */

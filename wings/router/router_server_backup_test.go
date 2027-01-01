@@ -13,13 +13,13 @@ import (
 	"github.com/apex/log"
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/events"
-	"github.com/mythicalltd/featherwings/internal/models"
-	"github.com/mythicalltd/featherwings/remote"
-	wserver "github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/events"
+	"github.com/mythicalltd/aegisonewings/internal/models"
+	"github.com/mythicalltd/aegisonewings/remote"
+	wserver "github.com/mythicalltd/aegisonewings/server"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 )
 
 func init() {

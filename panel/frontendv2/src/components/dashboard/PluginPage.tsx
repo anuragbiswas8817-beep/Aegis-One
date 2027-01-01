@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,7 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { RefreshCw, AlertTriangle, ArrowLeft, Home, FileQuestion } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { cn, isEnabled } from '@/lib/utils';
 import type { PluginSidebarItem } from '@/types/navigation';
 import { usePluginRoutes } from '@/hooks/usePluginRoutes';
@@ -66,19 +66,19 @@ export default function PluginPage({ context, serverUuid, vdsId, webspaceUuid }:
             if (!iframeDoc) return;
 
             // Remove existing theme styles
-            const existingStyle = iframeDoc.getElementById('featherpanel-theme-override');
+            const existingStyle = iframeDoc.getElementById('aegisone-theme-override');
             if (existingStyle) {
                 existingStyle.remove();
             }
 
-            // `data-fp-theme` + postMessage / `__theme=` for plugin JS.
+            // `data-aegisone-theme` + postMessage / `__theme=` for plugin JS.
             // Light: `html.light` + color-scheme (see getPluginIframeThemeOverrideCss).
             // Dark: `html.dark` so shadcn/Tailwind flip semantic colors (otherwise
             // light-mode --foreground stays dark and you get unreadable text on a
             // transparent body over the panel). Shell transparency is enforced in
             // injected CSS so the panel backdrop still shows through.
             const root = iframeDoc.documentElement;
-            root.setAttribute('data-fp-theme', theme);
+            root.setAttribute('data-aegisone-theme', theme);
             root.style.colorScheme = theme;
             if (theme === 'light') {
                 root.classList.add('light');
@@ -89,7 +89,7 @@ export default function PluginPage({ context, serverUuid, vdsId, webspaceUuid }:
             }
 
             const style = iframeDoc.createElement('style');
-            style.id = 'featherpanel-theme-override';
+            style.id = 'aegisone-theme-override';
             style.textContent = getPluginIframeThemeOverrideCss(
                 theme,
                 theme === 'dark' ? themePack?.tokens.dark : themePack?.tokens.light,
@@ -105,7 +105,7 @@ export default function PluginPage({ context, serverUuid, vdsId, webspaceUuid }:
     // Send theme to iframe via postMessage when it changes and inject styles
     useEffect(() => {
         if (iframeRef.current?.contentWindow && iframeReadyRef.current) {
-            iframeRef.current.contentWindow.postMessage({ type: 'featherpanel-theme', theme }, window.location.origin);
+            iframeRef.current.contentWindow.postMessage({ type: 'aegisone-theme', theme }, window.location.origin);
             injectThemeStyles();
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -114,12 +114,12 @@ export default function PluginPage({ context, serverUuid, vdsId, webspaceUuid }:
     // Also listen for plugin ready signal
     useEffect(() => {
         const handleMessage = (event: MessageEvent) => {
-            if (event.data?.type === 'featherpanel-ready') {
+            if (event.data?.type === 'aegisone-ready') {
                 iframeReadyRef.current = true;
                 // Send current theme when plugin signals it's ready
                 if (iframeRef.current?.contentWindow) {
                     iframeRef.current.contentWindow.postMessage(
-                        { type: 'featherpanel-theme', theme },
+                        { type: 'aegisone-theme', theme },
                         window.location.origin,
                     );
                 }
@@ -325,10 +325,10 @@ export default function PluginPage({ context, serverUuid, vdsId, webspaceUuid }:
             const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
 
             if (!iframeDoc) return;
-            if (iframeDoc.getElementById('featherpanel-custom-scrollbar')) return;
+            if (iframeDoc.getElementById('aegisone-custom-scrollbar')) return;
 
             const style = iframeDoc.createElement('style');
-            style.id = 'featherpanel-custom-scrollbar';
+            style.id = 'aegisone-custom-scrollbar';
             style.textContent = `
                 * {
                     scrollbar-width: thin;
@@ -390,7 +390,7 @@ export default function PluginPage({ context, serverUuid, vdsId, webspaceUuid }:
 
         // Send current theme to iframe on load
         if (iframeRef.current?.contentWindow) {
-            iframeRef.current.contentWindow.postMessage({ type: 'featherpanel-theme', theme }, window.location.origin);
+            iframeRef.current.contentWindow.postMessage({ type: 'aegisone-theme', theme }, window.location.origin);
         }
 
         // Inject theme styles directly

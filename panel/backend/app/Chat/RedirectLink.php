@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ class RedirectLink
         $offset = ($page - 1) * $limit;
 
         $stmt = $pdo->prepare('
-            SELECT * FROM featherpanel_redirect_links 
+            SELECT * FROM aegisone_redirect_links 
             ORDER BY created_at DESC 
             LIMIT :limit OFFSET :offset
         ');
@@ -49,7 +49,7 @@ class RedirectLink
     public static function getById(int $id): ?array
     {
         $pdo = Database::getPdoConnection();
-        $stmt = $pdo->prepare('SELECT * FROM featherpanel_redirect_links WHERE id = :id');
+        $stmt = $pdo->prepare('SELECT * FROM aegisone_redirect_links WHERE id = :id');
         $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
         $stmt->execute();
 
@@ -74,7 +74,7 @@ class RedirectLink
     public static function getByName(string $name): ?array
     {
         $pdo = Database::getPdoConnection();
-        $stmt = $pdo->prepare('SELECT * FROM featherpanel_redirect_links WHERE name = :name');
+        $stmt = $pdo->prepare('SELECT * FROM aegisone_redirect_links WHERE name = :name');
         $stmt->bindValue(':name', $name, \PDO::PARAM_STR);
         $stmt->execute();
 
@@ -86,7 +86,7 @@ class RedirectLink
     public static function getByUrl(string $url): ?array
     {
         $pdo = Database::getPdoConnection();
-        $stmt = $pdo->prepare('SELECT * FROM featherpanel_redirect_links WHERE url = :url');
+        $stmt = $pdo->prepare('SELECT * FROM aegisone_redirect_links WHERE url = :url');
         $stmt->bindValue(':url', $url, \PDO::PARAM_STR);
         $stmt->execute();
 
@@ -98,7 +98,7 @@ class RedirectLink
     public static function getBySlug(string $slug): ?array
     {
         $pdo = Database::getPdoConnection();
-        $stmt = $pdo->prepare('SELECT * FROM featherpanel_redirect_links WHERE slug = :slug');
+        $stmt = $pdo->prepare('SELECT * FROM aegisone_redirect_links WHERE slug = :slug');
         $stmt->bindValue(':slug', $slug, \PDO::PARAM_STR);
         $stmt->execute();
 
@@ -116,7 +116,7 @@ class RedirectLink
     {
         $pdo = Database::getPdoConnection();
         $stmt = $pdo->prepare('
-            INSERT INTO featherpanel_redirect_links (name, slug, url, created_at, updated_at) 
+            INSERT INTO aegisone_redirect_links (name, slug, url, created_at, updated_at) 
             VALUES (:name, :slug, :url, :created_at, :updated_at)
         ');
 
@@ -148,7 +148,7 @@ class RedirectLink
     {
         $pdo = Database::getPdoConnection();
         $stmt = $pdo->prepare('
-            UPDATE featherpanel_redirect_links 
+            UPDATE aegisone_redirect_links 
             SET name = :name, slug = :slug, url = :url, updated_at = :updated_at 
             WHERE id = :id
         ');
@@ -178,12 +178,12 @@ class RedirectLink
     public static function delete(int $id): bool
     {
         $pdo = Database::getPdoConnection();
-        $fetch = $pdo->prepare('SELECT * FROM featherpanel_redirect_links WHERE id = :id');
+        $fetch = $pdo->prepare('SELECT * FROM aegisone_redirect_links WHERE id = :id');
         $fetch->bindValue(':id', $id, \PDO::PARAM_INT);
         $fetch->execute();
         $existing = $fetch->fetch(\PDO::FETCH_ASSOC) ?: null;
 
-        $stmt = $pdo->prepare('DELETE FROM featherpanel_redirect_links WHERE id = :id');
+        $stmt = $pdo->prepare('DELETE FROM aegisone_redirect_links WHERE id = :id');
         $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
 
         $ok = $stmt->execute();
@@ -205,7 +205,7 @@ class RedirectLink
     public static function getCount(): int
     {
         $pdo = Database::getPdoConnection();
-        $stmt = $pdo->prepare('SELECT COUNT(*) as count FROM featherpanel_redirect_links');
+        $stmt = $pdo->prepare('SELECT COUNT(*) as count FROM aegisone_redirect_links');
         $stmt->execute();
 
         $result = $stmt->fetch(\PDO::FETCH_ASSOC);
@@ -219,7 +219,7 @@ class RedirectLink
         $offset = ($page - 1) * $limit;
 
         $stmt = $pdo->prepare('
-            SELECT * FROM featherpanel_redirect_links 
+            SELECT * FROM aegisone_redirect_links 
             WHERE name LIKE :search OR slug LIKE :search OR url LIKE :search
             ORDER BY created_at DESC 
             LIMIT :limit OFFSET :offset
@@ -236,7 +236,7 @@ class RedirectLink
     {
         $pdo = Database::getPdoConnection();
         $stmt = $pdo->prepare('
-            SELECT COUNT(*) as count FROM featherpanel_redirect_links 
+            SELECT COUNT(*) as count FROM aegisone_redirect_links 
             WHERE name LIKE :search OR slug LIKE :search OR url LIKE :search
         ');
         $stmt->bindValue(':search', '%' . $search . '%', \PDO::PARAM_STR);

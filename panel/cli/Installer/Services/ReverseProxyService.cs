@@ -1,17 +1,17 @@
 using System.Text.RegularExpressions;
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 /// <summary>Writes the nginx / apache site for the panel from the templates in .github/docker.</summary>
 public static class ReverseProxyService
 {
     private static readonly string[] NginxSiteCandidates =
     {
-        "/etc/nginx/sites-available/featherpanel", "/etc/nginx/sites-available/featherpanel.conf",
-        "/etc/nginx/sites-available/FeatherPanel.conf", "/etc/nginx/sites-enabled/featherpanel",
-        "/etc/nginx/sites-enabled/featherpanel.conf", "/etc/nginx/sites-enabled/FeatherPanel.conf",
+        "/etc/nginx/sites-available/aegisone", "/etc/nginx/sites-available/aegisone.conf",
+        "/etc/nginx/sites-available/AegisOne.conf", "/etc/nginx/sites-enabled/aegisone",
+        "/etc/nginx/sites-enabled/aegisone.conf", "/etc/nginx/sites-enabled/AegisOne.conf",
     };
 
     /// <param name="certDir">Directory holding fullchain.pem/privkey.pem. Null means /etc/letsencrypt/live/&lt;domain&gt;.</param>
@@ -66,13 +66,13 @@ public static class ReverseProxyService
             File.Delete(InstallerPaths.NginxSiteEnabled);
         File.CreateSymbolicLink(InstallerPaths.NginxSiteEnabled, InstallerPaths.NginxSite);
 
-        const string legacy = "/etc/nginx/sites-enabled/featherpanel.conf";
+        const string legacy = "/etc/nginx/sites-enabled/aegisone.conf";
         var legacyInfo = new FileInfo(legacy);
         if (legacyInfo.Exists || legacyInfo.LinkTarget != null)
         {
             if (legacyInfo.LinkTarget != null) File.Delete(legacy);
             else File.Move(legacy, $"{legacy}.bak.{DateTime.Now:yyyyMMddHHmmss}");
-            log("Disabled legacy featherpanel.conf site to avoid duplicate server blocks");
+            log("Disabled legacy aegisone.conf site to avoid duplicate server blocks");
         }
 
         await EnsureNginxProxyBuffersAsync(log);
@@ -100,7 +100,7 @@ public static class ReverseProxyService
         var config = await RenderAsync(WebServer.Apache, ssl, domain, panelPort, certDir, log);
         var previous = File.Exists(InstallerPaths.ApacheSite) ? await File.ReadAllTextAsync(InstallerPaths.ApacheSite) : null;
         await File.WriteAllTextAsync(InstallerPaths.ApacheSite, config);
-        await Shell.RunAsync("a2ensite", new[] { "featherpanel" }, log);
+        await Shell.RunAsync("a2ensite", new[] { "aegisone" }, log);
 
         var test = await Shell.RunAsync("apache2ctl", new[] { "configtest" }, log);
         if (!test.Ok)
@@ -158,12 +158,12 @@ public static class ReverseProxyService
         }
     }
 
-    /// <summary>Starts nginx after standalone certbot; disables a broken FeatherPanel site rather than leave nginx down.</summary>
+    /// <summary>Starts nginx after standalone certbot; disables a broken AegisOne site rather than leave nginx down.</summary>
     public static async Task RestartNginxSafelyAsync(Action<string> log)
     {
         if (!(await Shell.RunAsync("nginx", new[] { "-t" }, log)).Ok)
         {
-            foreach (var site in new[] { "/etc/nginx/sites-enabled/featherpanel", "/etc/nginx/sites-enabled/featherpanel.conf", "/etc/nginx/sites-enabled/FeatherPanel.conf" })
+            foreach (var site in new[] { "/etc/nginx/sites-enabled/aegisone", "/etc/nginx/sites-enabled/aegisone.conf", "/etc/nginx/sites-enabled/AegisOne.conf" })
             {
                 if (!File.Exists(site) && new FileInfo(site).LinkTarget == null) continue;
                 File.Move(site, $"{site}.bak.invalid.{DateTime.Now:yyyyMMddHHmmss}");

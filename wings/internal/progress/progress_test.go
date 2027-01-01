@@ -6,7 +6,7 @@ import (
 
 	"github.com/franela/goblin"
 
-	"github.com/mythicalltd/featherwings/internal/progress"
+	"github.com/mythicalltd/aegisonewings/internal/progress"
 )
 
 func TestProgress(t *testing.T) {

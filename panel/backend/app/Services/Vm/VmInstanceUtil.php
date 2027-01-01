@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -46,7 +46,7 @@ use App\Services\Webhooks\WebhookDispatcher;
 final class VmInstanceUtil
 {
     /** Prefix for short-lived Proxmox users created for VNC console access. */
-    public const FP_CONSOLE_USER_PREFIX = 'fp-console-';
+    public const AEGISONE_CONSOLE_USER_PREFIX = 'aegisone-console-';
 
     /**
      * Build a Proxmox client for the given VM node (shared by admin and user controllers).
@@ -56,7 +56,7 @@ final class VmInstanceUtil
      * Magic. Do not touch.
      */
     /**
-     * Keys stored in `additional_params` for FeatherPanel only (VNC relay, etc.).
+     * Keys stored in `additional_params` for AegisOne only (VNC relay, etc.).
      * Never forwarded as Proxmox API query parameters.
      *
      * @var list<string>
@@ -710,7 +710,7 @@ final class VmInstanceUtil
             $currentConfig = $getConfig['ok'] && is_array($getConfig['config'] ?? null) ? (array) $getConfig['config'] : [];
             $networkAssignments = self::fillMissingBridges($networkAssignments, $currentConfig);
             $networkConfig = self::buildNetworkConfig('lxc', $networkAssignments, $currentConfig);
-            $descParts = ['FeatherPanel Managed VM (Reinstalled)'];
+            $descParts = ['AegisOne Managed VM (Reinstalled)'];
             if (!empty($ipAddress)) {
                 $descParts[] = 'IP: ' . $ipAddress;
             }
@@ -726,7 +726,7 @@ final class VmInstanceUtil
                 'memory' => $memory,
                 'cores' => $cores > 0 ? $cores : 1,
                 'onboot' => 0,
-                'tags' => 'FeatherPanel-Managed',
+                'tags' => 'AegisOne-Managed',
                 'description' => implode(' | ', $descParts),
             ];
             $client->setVmConfig($node, $newVmid, 'lxc', $config + $networkConfig['config'], $networkConfig['deleteKeys']);
@@ -768,7 +768,7 @@ final class VmInstanceUtil
             $currentConfig = $curCfg['ok'] && is_array($curCfg['config'] ?? null) ? (array) $curCfg['config'] : [];
             $networkAssignments = self::fillMissingBridges($networkAssignments, $currentConfig);
             $networkConfig = self::buildNetworkConfig('qemu', $networkAssignments, $currentConfig);
-            $descParts = ['FeatherPanel Managed VM (Reinstalled)'];
+            $descParts = ['AegisOne Managed VM (Reinstalled)'];
             if (!empty($ipAddress)) {
                 $descParts[] = 'IP: ' . $ipAddress;
             }
@@ -790,7 +790,7 @@ final class VmInstanceUtil
                 'cores' => $cores > 0 ? $cores : 1,
                 'ciuser' => $ciUser ?? 'debian',
                 'cipassword' => $ciPassword,
-                'tags' => 'FeatherPanel-Managed',
+                'tags' => 'AegisOne-Managed',
                 'description' => implode(' | ', $descParts),
             ] + $networkConfig['config'], $networkConfig['deleteKeys']);
             $passwordApplied = !empty($configResult['ok']);
@@ -864,7 +864,7 @@ final class VmInstanceUtil
             try {
                 $pdo = Database::getPdoConnection();
                 $stmt = $pdo->prepare(
-                    'UPDATE featherpanel_vm_instances SET vmid = :vmid, pve_node = :node, status = :status WHERE id = :id'
+                    'UPDATE aegisone_vm_instances SET vmid = :vmid, pve_node = :node, status = :status WHERE id = :id'
                 );
                 $stmt->execute([
                     'vmid' => $newVmid,
@@ -906,7 +906,7 @@ final class VmInstanceUtil
      *
      * @param array<string, mixed> $instance VM instance row (vmid, vm_node_id, pve_node, vm_type)
      * @param array<string, mixed> $vmNode VM node row (fqdn, port, scheme, ...)
-     * @param int $instanceIdForLabel Used for temp PVE user name (e.g. fp-console-{id}-xxx)
+     * @param int $instanceIdForLabel Used for temp PVE user name (e.g. aegisone-console-{id}-xxx)
      *
      * @return array{ok: true, payload: array}|array{ok: false, error: string, code: string, http_status: int}
      */
@@ -915,7 +915,7 @@ final class VmInstanceUtil
      *
      * When the `vnc_proxy_via_panel` setting is enabled the payload carries a
      * panel-relative `wss://{host}/vnc-proxy/{token}` URL whose single-use ticket
-     * is stored in `featherpanel_vnc_tickets`; otherwise the direct Proxmox
+     * is stored in `aegisone_vnc_tickets`; otherwise the direct Proxmox
      * `vncwebsocket` URL is returned.
      *
      * @param array<string, mixed> $instance VM instance row
@@ -975,7 +975,7 @@ final class VmInstanceUtil
                 try {
                     $pdo = Database::getPdoConnection();
                     $stmt = $pdo->prepare(
-                        'INSERT INTO featherpanel_vnc_tickets (token, vm_instance_id, user_uuid, pve_node, vm_type, vmid, port, vncticket, expires_at)
+                        'INSERT INTO aegisone_vnc_tickets (token, vm_instance_id, user_uuid, pve_node, vm_type, vmid, port, vncticket, expires_at)
                          VALUES (:token, :instance, :user_uuid, :pve_node, :vm_type, :vmid, :port, :vncticket, :expires)'
                     );
                     $stmt->execute([
@@ -1021,7 +1021,7 @@ final class VmInstanceUtil
         // pve_redirect_url over wss_url, so leave this off when using panel proxy.
         $usePveRedirect = $config->getSetting(ConfigInterface::VNC_USE_PVE_REDIRECT, 'false') === 'true';
         if ($usePveRedirect) {
-            $tempUser = self::FP_CONSOLE_USER_PREFIX . $instanceIdForLabel . '-' . bin2hex(random_bytes(4)) . '@pve';
+            $tempUser = self::AEGISONE_CONSOLE_USER_PREFIX . $instanceIdForLabel . '-' . bin2hex(random_bytes(4)) . '@pve';
             $tempPass = bin2hex(random_bytes(16));
             $expire = time() + 300;
             $cr = $client->createUser($tempUser, $tempPass, $expire);
@@ -1045,13 +1045,13 @@ final class VmInstanceUtil
     }
 
     /**
-     * Delete expired temporary console users (fp-console-*) on a Proxmox node.
+     * Delete expired temporary console users (aegisone-console-*) on a Proxmox node.
      *
      * @param array<string, mixed> $vmNode VM node row from VmNode::getAllVmNodes()
      *
      * @return array{deleted: int, errors: int}
      */
-    public static function cleanupExpiredFpConsoleUsersOnNode(array $vmNode): array
+    public static function cleanupExpiredAegisOneConsoleUsersOnNode(array $vmNode): array
     {
         $deleted = 0;
         $errors = 0;
@@ -1084,7 +1084,7 @@ final class VmInstanceUtil
             }
 
             $userid = isset($user['userid']) ? (string) $user['userid'] : '';
-            if ($userid === '' || !str_starts_with($userid, self::FP_CONSOLE_USER_PREFIX)) {
+            if ($userid === '' || !str_starts_with($userid, self::AEGISONE_CONSOLE_USER_PREFIX)) {
                 continue;
             }
 
@@ -1501,8 +1501,8 @@ final class VmInstanceUtil
                 'boot' => 'order=scsi0',
                 'ciuser' => $meta['ci_user'] ?? 'debian',
                 'cipassword' => $ciPassword,
-                'tags' => 'FeatherPanel-Managed',
-                'description' => "FeatherPanel Managed VM | IP: {$primaryIpAddress} | Hostname: $hostname | User: {$task['user_uuid']} | Created: " . date('Y-m-d H:i:s'),
+                'tags' => 'AegisOne-Managed',
+                'description' => "AegisOne Managed VM | IP: {$primaryIpAddress} | Hostname: $hostname | User: {$task['user_uuid']} | Created: " . date('Y-m-d H:i:s'),
             ] + $networkConfig['config']);
             $passwordApplied = !empty($configResult['ok']);
             if (!$passwordApplied) {
@@ -1517,8 +1517,8 @@ final class VmInstanceUtil
                 'cores' => $cpus * $cores,
                 'nameserver' => '1.1.1.1 8.8.8.8',
                 'onboot' => $onBoot ? 1 : 0,
-                'tags' => 'FeatherPanel-Managed',
-                'description' => "FeatherPanel Managed VM | IP: {$primaryIpAddress} | Hostname: $hostname | User: {$task['user_uuid']} | Created: " . date('Y-m-d H:i:s'),
+                'tags' => 'AegisOne-Managed',
+                'description' => "AegisOne Managed VM | IP: {$primaryIpAddress} | Hostname: $hostname | User: {$task['user_uuid']} | Created: " . date('Y-m-d H:i:s'),
             ] + $networkConfig['config']);
 
             $requestedDiskGb = (int) ($meta['disk'] ?? 0);

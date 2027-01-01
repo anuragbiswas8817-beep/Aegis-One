@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ use App\Chat\ServerVariable;
 /**
  * Small, versioned copy of a server's settings stored with each backup, so a new
  * server can be created from the backup later (also after the original server
- * was deleted). The full metadata pack under /.featherpanel-backup/ inside the
+ * was deleted). The full metadata pack under /.aegisone-backup/ inside the
  * archive stays the human readable export; this copy is what the panel reads.
  */
 class BackupServerSnapshot

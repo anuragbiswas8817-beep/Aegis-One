@@ -1,4 +1,4 @@
-import { FeatherPanelClient } from "./client.js";
+import { AegisOneClient } from "./client.js";
 
 export type PanelFeatures = {
   game: boolean;
@@ -53,7 +53,7 @@ type PublicSettingsResponse = {
 
 /** Fetch public panel settings and derive enabled MCP feature modules. */
 export async function resolvePanelFeatures(
-  client: FeatherPanelClient,
+  client: AegisOneClient,
 ): Promise<PanelFeatures> {
   try {
     const data = await client.get<
@@ -67,7 +67,7 @@ export async function resolvePanelFeatures(
     return featuresFromSettings(settings);
   } catch (error) {
     console.error(
-      "FeatherPanel MCP: failed to load public settings; enabling all modules:",
+      "AegisOne MCP: failed to load public settings; enabling all modules:",
       error instanceof Error ? error.message : error,
     );
     return { ...DEFAULT_PANEL_FEATURES };

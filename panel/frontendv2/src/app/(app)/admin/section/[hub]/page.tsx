@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,8 +21,8 @@ import { useParams, useRouter } from 'next/navigation';
 import { ChevronRight, LayoutGrid } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useNavigation } from '@/hooks/useNavigation';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import { PanelIcon } from '@/components/icons/PanelIcon';
 import { ModuleBadge } from '@/components/ui/module-badge';
 
@@ -69,9 +69,9 @@ export default function AdminSectionPage() {
                     <li key={page.id}>
                         <Link
                             href={page.url}
-                            className='group fp-surface fp-surface-interactive flex h-full items-start gap-3 rounded-lg border p-4'
+                            className='group aegisone-surface aegisone-surface-interactive flex h-full items-start gap-3 rounded-lg border p-4'
                         >
-                            <span className='fp-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-md'>
+                            <span className='aegisone-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-md'>
                                 <PanelIcon source={page} size={16} label={page.name} className='shrink-0' />
                             </span>
                             <span className='min-w-0 flex-1 space-y-1'>

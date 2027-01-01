@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,15 +19,15 @@ import { MAIL_FRAME_SANDBOX } from '@/components/common/MailHtmlFrame';
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { Dialog, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { cn } from '@/lib/utils';
 import { Mail, RefreshCw, Clock, RotateCcw } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 interface MailItem {
     id: number;
@@ -275,7 +275,7 @@ export default function MailTab() {
             {mails.length > 0 ? (
                 <div className='space-y-4'>
                     {mails.map((mail) => (
-                        <div key={mail.id} className='fp-surface-inset rounded-lg border p-4 transition-colors'>
+                        <div key={mail.id} className='aegisone-surface-inset rounded-lg border p-4 transition-colors'>
                             <div className='mb-3 flex items-start justify-between gap-3'>
                                 <div className='flex-1'>
                                     <h4 className='text-foreground mb-2 text-sm font-semibold'>{mail.subject}</h4>

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -27,8 +27,8 @@ import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { cn, isEnabled } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/featherui/Button';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { Button } from '@/components/aegisoneui/Button';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import { markdownExcerpt, readingMinutes } from '@/lib/knowledgebase';
 
 interface Category {
@@ -181,7 +181,7 @@ export default function KnowledgeBasePage() {
         >
             <WidgetRenderer widgets={getWidgets('dashboard-knowledgebase', 'top-of-page')} />
 
-            <header className='fp-surface rounded-lg border px-5 py-8 sm:px-8 sm:py-10'>
+            <header className='aegisone-surface rounded-lg border px-5 py-8 sm:px-8 sm:py-10'>
                 {isPublicKnowledgebasePage && (
                     <div className='mb-4 flex flex-wrap items-center gap-2'>
                         <Badge className='bg-primary/15 text-muted-foreground border-primary/20 border text-xs font-medium'>
@@ -206,7 +206,7 @@ export default function KnowledgeBasePage() {
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder={t('dashboard.knowledgebase.search_placeholder')}
                         aria-label={t('dashboard.knowledgebase.search_placeholder')}
-                        className='fp-surface-field placeholder:text-muted-foreground/70 focus:border-primary/50 focus:ring-primary/15 h-12 w-full rounded-xl border pr-11 pl-11 text-base transition-colors outline-none focus:ring-2 [&::-webkit-search-cancel-button]:hidden'
+                        className='aegisone-surface-field placeholder:text-muted-foreground/70 focus:border-primary/50 focus:ring-primary/15 h-12 w-full rounded-xl border pr-11 pl-11 text-base transition-colors outline-none focus:ring-2 [&::-webkit-search-cancel-button]:hidden'
                     />
                     {query && (
                         <button
@@ -233,13 +233,13 @@ export default function KnowledgeBasePage() {
                               })}
                     </h2>
                     {!searching && results && results.length === 0 ? (
-                        <div className='fp-surface text-muted-foreground rounded-lg border px-4 py-8 text-center text-sm'>
+                        <div className='aegisone-surface text-muted-foreground rounded-lg border px-4 py-8 text-center text-sm'>
                             {t('dashboard.knowledgebase.no_results')}
                         </div>
                     ) : (
                         <ul
                             className={cn(
-                                'fp-surface divide-border/60 divide-y overflow-hidden rounded-lg border transition-opacity',
+                                'aegisone-surface divide-border/60 divide-y overflow-hidden rounded-lg border transition-opacity',
                                 searching && 'opacity-60',
                             )}
                         >
@@ -259,7 +259,7 @@ export default function KnowledgeBasePage() {
                                         <Link
                                             key={article.id}
                                             href={`${knowledgebaseBasePath}/article/${article.id}`}
-                                            className='fp-surface group hover:border-foreground/20 focus-visible:ring-ring flex flex-col rounded-lg border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none'
+                                            className='aegisone-surface group hover:border-foreground/20 focus-visible:ring-ring flex flex-col rounded-lg border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none'
                                         >
                                             <span className='text-muted-foreground flex items-center gap-1.5 text-xs'>
                                                 <Pin className='h-3 w-3' />
@@ -298,7 +298,7 @@ export default function KnowledgeBasePage() {
                                     <Link
                                         key={cat.id}
                                         href={`${knowledgebaseBasePath}/category/${cat.id}`}
-                                        className='fp-surface group hover:border-foreground/20 focus-visible:ring-ring flex items-start gap-3 rounded-lg border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none'
+                                        className='aegisone-surface group hover:border-foreground/20 focus-visible:ring-ring flex items-start gap-3 rounded-lg border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none'
                                     >
                                         <CategoryIcon icon={cat.icon} className='h-10 w-10' />
                                         <span className='min-w-0 flex-1'>
@@ -320,7 +320,7 @@ export default function KnowledgeBasePage() {
             )}
 
             {ticketsEnabled && (
-                <section className='fp-surface flex flex-col gap-4 rounded-lg border p-4 sm:flex-row sm:items-center sm:p-5'>
+                <section className='aegisone-surface flex flex-col gap-4 rounded-lg border p-4 sm:flex-row sm:items-center sm:p-5'>
                     <span className='border-border/70 text-muted-foreground flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border'>
                         <LifeBuoy className='h-5 w-5' />
                     </span>

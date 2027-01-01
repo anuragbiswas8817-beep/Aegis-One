@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { ArrowLeft, ArrowRight, CheckCircle2, CircleAlert, Globe, ShieldCheck, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
@@ -197,7 +197,7 @@ export function WebSpaceSslWizard({
                     ))}
                 </ol>
 
-                <div className='fp-surface-inset space-y-4 rounded-lg border p-4'>
+                <div className='aegisone-surface-inset space-y-4 rounded-lg border p-4'>
                     <div className='flex items-start gap-3'>
                         {stepId === 'dns' ? (
                             <Globe className='text-primary mt-0.5 h-5 w-5 shrink-0' />
@@ -258,7 +258,7 @@ export function WebSpaceSslWizard({
                             {sslEnabled && (
                                 <p className='text-sm text-emerald-600'>{t('webSpaces.sslWizard.sslEnabled')}</p>
                             )}
-                            <Button loading={saving} onClick={() => void saveSsl()} size='sm' data-fp-save-shortcut>
+                            <Button loading={saving} onClick={() => void saveSsl()} size='sm' data-aegisone-save-shortcut>
                                 {t('webSpaces.sslWizard.saveSsl')}
                             </Button>
                         </div>

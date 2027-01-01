@@ -1,13 +1,13 @@
-ALTER TABLE `featherpanel_webspaces`
+ALTER TABLE `aegisone_webspaces`
 	ADD COLUMN `database_limit` INT(10) UNSIGNED NOT NULL DEFAULT 1 AFTER `disk`;
 
-ALTER TABLE `featherpanel_databases`
+ALTER TABLE `aegisone_databases`
 	ADD COLUMN `web_node_id` INT(11) DEFAULT NULL AFTER `node_id`,
-	ADD KEY `featherpanel_databases_web_node_id` (`web_node_id`),
-	ADD CONSTRAINT `featherpanel_databases_web_node_id_foreign`
-		FOREIGN KEY (`web_node_id`) REFERENCES `featherpanel_web_nodes` (`id`) ON DELETE SET NULL;
+	ADD KEY `aegisone_databases_web_node_id` (`web_node_id`),
+	ADD CONSTRAINT `aegisone_databases_web_node_id_foreign`
+		FOREIGN KEY (`web_node_id`) REFERENCES `aegisone_web_nodes` (`id`) ON DELETE SET NULL;
 
-CREATE TABLE IF NOT EXISTS `featherpanel_webspace_databases` (
+CREATE TABLE IF NOT EXISTS `aegisone_webspace_databases` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`webspace_id` INT(11) NOT NULL,
 	`database_host_id` INT(11) NOT NULL,
@@ -19,10 +19,10 @@ CREATE TABLE IF NOT EXISTS `featherpanel_webspace_databases` (
 	`created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
 	`updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
-	UNIQUE KEY `featherpanel_webspace_databases_name_unique` (`webspace_id`, `database`),
-	KEY `featherpanel_webspace_databases_host_id` (`database_host_id`),
-	CONSTRAINT `featherpanel_webspace_databases_webspace_id_foreign`
-		FOREIGN KEY (`webspace_id`) REFERENCES `featherpanel_webspaces` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `featherpanel_webspace_databases_host_id_foreign`
-		FOREIGN KEY (`database_host_id`) REFERENCES `featherpanel_databases` (`id`) ON DELETE RESTRICT
+	UNIQUE KEY `aegisone_webspace_databases_name_unique` (`webspace_id`, `database`),
+	KEY `aegisone_webspace_databases_host_id` (`database_host_id`),
+	CONSTRAINT `aegisone_webspace_databases_webspace_id_foreign`
+		FOREIGN KEY (`webspace_id`) REFERENCES `aegisone_webspaces` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `aegisone_webspace_databases_host_id_foreign`
+		FOREIGN KEY (`database_host_id`) REFERENCES `aegisone_databases` (`id`) ON DELETE RESTRICT
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

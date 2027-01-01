@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/mythicalltd/aegisonewings/config"
 	"github.com/spf13/cobra"
 )
 
@@ -39,20 +39,20 @@ const (
 func newConfigureCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:          "configure",
-		Short:        "Configure FeatherWings using panel join-data",
-		Long:         "Configure FeatherWings for FeatherPanel using join-data or interactive quick setup. Run without flags in a terminal for the setup wizard.",
+		Short:        "Configure AegisOneWings using panel join-data",
+		Long:         "Configure AegisOneWings for AegisOne using join-data or interactive quick setup. Run without flags in a terminal for the setup wizard.",
 		RunE:         configureCmdRun,
 		SilenceUsage: true,
 	}
 
-	cmd.Flags().StringVar(&configureFlags.JoinData, "join-data", "", "Base64-encoded bootstrap YAML from FeatherPanel")
+	cmd.Flags().StringVar(&configureFlags.JoinData, "join-data", "", "Base64-encoded bootstrap YAML from AegisOne")
 	cmd.Flags().StringVarP(&configureFlags.ConfigPath, "config", "c", config.DefaultLocation, "Path to write config.yml")
 	cmd.Flags().BoolVar(&configureFlags.Override, "override", false, "Replace an existing configuration file")
 	cmd.Flags().BoolVarP(&configureFlags.Quiet, "quiet", "q", false, "Suppress animated output")
 	cmd.Flags().BoolVar(&configureFlags.AllowInsecure, "allow-insecure", false, "Skip TLS certificate verification when fetching config from the panel")
-	cmd.Flags().BoolVar(&configureFlags.InstallService, "install-service", false, "Install, enable, and start the featherwings systemd unit without prompting")
+	cmd.Flags().BoolVar(&configureFlags.InstallService, "install-service", false, "Install, enable, and start the aegisonewings systemd unit without prompting")
 	cmd.Flags().BoolVar(&configureFlags.NoService, "no-service", false, "Skip systemd service installation")
-	cmd.Flags().StringVar(&configureFlags.PanelURL, "panel-url", "", "FeatherPanel base URL for non-interactive quick setup")
+	cmd.Flags().StringVar(&configureFlags.PanelURL, "panel-url", "", "AegisOne base URL for non-interactive quick setup")
 	cmd.Flags().StringVar(&configureFlags.NodeName, "node-name", "", "Node name for non-interactive quick setup")
 	cmd.Flags().StringVar(&configureFlags.NodeFQDN, "node-fqdn", "", "Node FQDN for non-interactive quick setup")
 	cmd.Flags().IntVar(&configureFlags.LocationID, "location-id", 0, "Game location ID for non-interactive quick setup")
@@ -91,7 +91,7 @@ func resolveConfigureMode() (configureMode, error) {
 		return promptConfigureMode()
 	}
 
-	hasJoinData := strings.TrimSpace(configureFlags.JoinData) != "" || strings.TrimSpace(os.Getenv("FEATHERWINGS_JOIN_DATA")) != ""
+	hasJoinData := strings.TrimSpace(configureFlags.JoinData) != "" || strings.TrimSpace(os.Getenv("AEGISONEWINGS_JOIN_DATA")) != ""
 	hasPanelURL := strings.TrimSpace(configureFlags.PanelURL) != ""
 
 	if hasJoinData {
@@ -100,13 +100,13 @@ func resolveConfigureMode() (configureMode, error) {
 	if hasPanelURL {
 		return configureModeOAuth, nil
 	}
-	return 0, fmt.Errorf("missing --join-data (or FEATHERWINGS_JOIN_DATA) or --panel-url")
+	return 0, fmt.Errorf("missing --join-data (or AEGISONEWINGS_JOIN_DATA) or --panel-url")
 }
 
 func resolveJoinDataDirect() (string, error) {
 	joinData := strings.TrimSpace(configureFlags.JoinData)
 	if joinData == "" {
-		joinData = strings.TrimSpace(os.Getenv("FEATHERWINGS_JOIN_DATA"))
+		joinData = strings.TrimSpace(os.Getenv("AEGISONEWINGS_JOIN_DATA"))
 	}
 	if joinData == "" {
 		var err error
@@ -268,7 +268,7 @@ func runConfigureWithJoinData(ui *configureUI, joinData string) error {
 
 	if installService {
 		var installErr error
-		serviceResult, installErr = installFeatherwingsService(configPath, nil)
+		serviceResult, installErr = installAegisOneWingsService(configPath, nil)
 		completed = append(completed, serviceStepResult(serviceResult, installErr))
 		if installErr != nil {
 			summary := loadConfigureSummary(configPath, bootstrap)
@@ -279,7 +279,7 @@ func runConfigureWithJoinData(ui *configureUI, joinData string) error {
 	} else {
 		// Record skip reason for apt/--no-service so the summary does not imply
 		// configure should (or did) manage the packaged systemd unit.
-		serviceResult = featherwingsServiceSkipResult()
+		serviceResult = aegisonewingsServiceSkipResult()
 		completed = append(completed, serviceStepResult(serviceResult, nil))
 	}
 
@@ -295,7 +295,7 @@ func decodeJoinData(joinData string) ([]byte, error) {
 
 	raw, err := base64.StdEncoding.DecodeString(normalized)
 	if err != nil {
-		return nil, fmt.Errorf("invalid join-data: expected base64-encoded YAML from FeatherPanel")
+		return nil, fmt.Errorf("invalid join-data: expected base64-encoded YAML from AegisOne")
 	}
 	return raw, nil
 }

@@ -1,10 +1,10 @@
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
-using FeatherCli.Installer.Services;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
+using AegisOneCli.Installer.Services;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 
-namespace FeatherCli.Installer.Flows;
+namespace AegisOneCli.Installer.Flows;
 
 public static class WingsFlow
 {
@@ -14,17 +14,17 @@ public static class WingsFlow
     {
         while (true)
         {
-            Banner.Section("FeatherWings");
+            Banner.Section("AegisOneWings");
             var installed = WingsService.IsInstalled;
             var choices = new List<Choice<Action>>();
-            if (!installed) choices.Add(new(Action.Install, "Install FeatherWings"));
+            if (!installed) choices.Add(new(Action.Install, "Install AegisOneWings"));
             else
             {
                 choices.Add(new(Action.Configure, "Run the setup wizard", "(connect to your panel)"));
                 choices.Add(new(Action.Certificate, "Get a certificate for this node"));
-                choices.Add(new(Action.Update, "Update FeatherWings"));
+                choices.Add(new(Action.Update, "Update AegisOneWings"));
                 if (WingsService.CanMigrateToApt && await WingsService.AptPackageAsync() == null)
-                    choices.Add(new(Action.MigrateToApt, "Switch FeatherWings to APT"));
+                    choices.Add(new(Action.MigrateToApt, "Switch AegisOneWings to APT"));
                 choices.Add(new(Action.Install, "Reinstall"));
                 choices.Add(new(Action.Uninstall, "Uninstall"));
             }
@@ -44,15 +44,15 @@ public static class WingsFlow
                     }));
                     break;
                 case Action.Update:
-                    await new StepRunner("Updating FeatherWings", new[]
+                    await new StepRunner("Updating AegisOneWings", new[]
                     {
                         new InstallStep("Update and restart", ctx => WingsService.UpdateAsync(sys, ctx.Log, ctx.Note)),
                     }).RunAsync();
                     break;
                 case Action.MigrateToApt: await MigrateToAptAsync(); break;
                 case Action.Uninstall:
-                    if (Ask.TypeToConfirm("Uninstall FeatherWings? Running servers on this node will stop.", "yes"))
-                        await new StepRunner("Uninstalling FeatherWings", new[]
+                    if (Ask.TypeToConfirm("Uninstall AegisOneWings? Running servers on this node will stop.", "yes"))
+                        await new StepRunner("Uninstalling AegisOneWings", new[]
                         {
                             new InstallStep("Remove daemon", ctx => WingsService.UninstallAsync(ctx.Log)),
                         }).RunAsync();
@@ -65,17 +65,17 @@ public static class WingsFlow
 
     public static async Task MigrateToAptAsync()
     {
-        var nightly = Ask.Select("FeatherWings APT channel", new List<Choice<bool>>
+        var nightly = Ask.Select("AegisOneWings APT channel", new List<Choice<bool>>
         {
             new(false, "Stable", "(latest production release)"),
             new(true, "Nightly", "(latest development build)"),
         });
-        var package = nightly ? "featherwings-dev" : "featherwings";
+        var package = nightly ? "aegisonewings-dev" : "aegisonewings";
         if (!Ask.Confirm($"Switch to {package} and restart Wings? Node config and server data stay in place.", false)) return;
         await RunAptMigrationAsync(nightly);
     }
 
-    private static Task<bool> RunAptMigrationAsync(bool nightly) => new StepRunner("Switching FeatherWings to APT", new[]
+    private static Task<bool> RunAptMigrationAsync(bool nightly) => new StepRunner("Switching AegisOneWings to APT", new[]
     {
         new InstallStep("Migrate and restart Wings", ctx => WingsService.MigrateToAptAsync(nightly, ctx.Log)),
     }).RunAsync();
@@ -84,7 +84,7 @@ public static class WingsFlow
     {
         if (!SystemFlow.VirtualizationOk(sys, o, "Wings")) return false;
 
-        var methodEnv = (InstallerOptions.Env("FP_WINGS_METHOD") ?? InstallerOptions.Env("FP_DAEMON_METHOD"))?.ToLowerInvariant();
+        var methodEnv = (InstallerOptions.Env("AEGISONE_WINGS_METHOD") ?? InstallerOptions.Env("AEGISONE_DAEMON_METHOD"))?.ToLowerInvariant();
         var method = methodEnv switch
         {
             "apt" or "repo" or "package" => InstallMethod.Apt,
@@ -98,7 +98,7 @@ public static class WingsFlow
         };
         if (method == InstallMethod.Apt && !Apt.Available) method = InstallMethod.Direct;
 
-        var channelEnv = (InstallerOptions.Env("FP_WINGS_CHANNEL") ?? InstallerOptions.Env("FP_DAEMON_CHANNEL"))?.ToLowerInvariant();
+        var channelEnv = (InstallerOptions.Env("AEGISONE_WINGS_CHANNEL") ?? InstallerOptions.Env("AEGISONE_DAEMON_CHANNEL"))?.ToLowerInvariant();
         var nightly = method == InstallMethod.Apt && (channelEnv switch
         {
             "nightly" or "dev" or "development" => true,
@@ -117,7 +117,7 @@ public static class WingsFlow
             return await RunAptMigrationAsync(nightly);
         }
 
-        var ok = await new StepRunner("Installing FeatherWings", new[]
+        var ok = await new StepRunner("Installing AegisOneWings", new[]
         {
             new InstallStep("Install Docker engine", ctx => DockerPanelService.InstallDockerEngineAsync(ctx.Log)),
             new InstallStep("Check kernel swap support", ctx =>
@@ -132,13 +132,13 @@ public static class WingsFlow
                 return Task.CompletedTask;
             }),
             method == InstallMethod.Apt
-                ? new InstallStep($"Install {(nightly ? "featherwings-dev" : "featherwings")} from APT", ctx => WingsService.InstallAptAsync(nightly, ctx.Log))
-                : new InstallStep("Download FeatherWings binary", ctx => WingsService.InstallDirectAsync(sys, ctx.Log, ctx.Note)),
+                ? new InstallStep($"Install {(nightly ? "aegisonewings-dev" : "aegisonewings")} from APT", ctx => WingsService.InstallAptAsync(nightly, ctx.Log))
+                : new InstallStep("Download AegisOneWings binary", ctx => WingsService.InstallDirectAsync(sys, ctx.Log, ctx.Note)),
         }).RunAsync();
         if (!ok) return false;
 
-        var skipConfigure = InstallerOptions.Env("FP_WINGS_SKIP_CONFIGURE") is "true" or "1" or "yes";
-        if (configure && !skipConfigure) await ConfigureAsync(InstallerOptions.Env("FP_PANEL_URL"));
+        var skipConfigure = InstallerOptions.Env("AEGISONE_WINGS_SKIP_CONFIGURE") is "true" or "1" or "yes";
+        if (configure && !skipConfigure) await ConfigureAsync(InstallerOptions.Env("AEGISONE_PANEL_URL"));
         return true;
     }
 
@@ -146,12 +146,12 @@ public static class WingsFlow
     {
         if (!Theme.Interactive)
         {
-            AnsiConsole.MarkupLine($"Run [bold]featherwings configure{(panelUrl != null ? " --panel-url " + Markup.Escape(panelUrl) : "")}[/] on this server to finish setup.");
+            AnsiConsole.MarkupLine($"Run [bold]aegisonewings configure{(panelUrl != null ? " --panel-url " + Markup.Escape(panelUrl) : "")}[/] on this server to finish setup.");
             return;
         }
         AnsiConsole.MarkupLine("[grey]The wizard connects this machine to your panel, creates or joins the node, handles SSL and starts the service.[/]");
         var args = panelUrl != null ? new[] { "configure", "--panel-url", panelUrl } : new[] { "configure" };
-        var code = await Shell.RunInteractiveAsync("featherwings", args);
-        AnsiConsole.MarkupLine(code == 0 ? "[green]✓ FeatherWings configured.[/]" : $"[red]✗ featherwings configure exited with {code}.[/]");
+        var code = await Shell.RunInteractiveAsync("aegisonewings", args);
+        AnsiConsole.MarkupLine(code == 0 ? "[green]✓ AegisOneWings configured.[/]" : $"[red]✗ aegisonewings configure exited with {code}.[/]");
     }
 }

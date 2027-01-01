@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import fs from 'fs';
 import path from 'path';
 
-export const DOCS_BASE = '/icanhasfeatherpanel';
+export const DOCS_BASE = '/icanhasaegisone';
 
 const NAV = [
     { id: 'home', label: 'Home', href: `${DOCS_BASE}/` },
@@ -130,25 +130,25 @@ export function renderDocsPage({ title, description = '', active = 'home', body,
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>${escapeHtml(title)} - FeatherPanel Docs</title>
+  <title>${escapeHtml(title)} - AegisOne Docs</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />${descTag}
   <link rel="stylesheet" href="${DOCS_BASE}/assets/docs.css" />
 </head>
-<body class="fp-docs">
-  <div class="fp-shell">
-    <nav class="fp-nav" aria-label="Documentation">
-      <a class="fp-brand" href="${DOCS_BASE}/">
-        <span class="fp-brand-mark" aria-hidden="true"></span>
-        <span>FeatherPanel Docs</span>
+<body class="aegisone-docs">
+  <div class="aegisone-shell">
+    <nav class="aegisone-nav" aria-label="Documentation">
+      <a class="aegisone-brand" href="${DOCS_BASE}/">
+        <span class="aegisone-brand-mark" aria-hidden="true"></span>
+        <span>AegisOne Docs</span>
       </a>
-      <div class="fp-nav-links">
+      <div class="aegisone-nav-links">
       ${navHtml(active)}
       </div>
     </nav>
 
 ${body}
 
-    <footer class="fp-footer">
+    <footer class="aegisone-footer">
       <a href="${DOCS_BASE}/rag/">RAG</a> · <a href="${DOCS_BASE}/llms.txt">llms.txt</a> · <a href="${DOCS_BASE}/catalog.json">catalog.json</a>
     </footer>
   </div>
@@ -163,7 +163,7 @@ export function formatsBar(links) {
     const items = links
         .map((link) => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`)
         .join('\n    ');
-    return `<div class="fp-formats">
+    return `<div class="aegisone-formats">
     ${items}
   </div>`;
 }
@@ -171,15 +171,15 @@ export function formatsBar(links) {
 export function hero({ title, subtitle, badges = [], formats = [] }) {
     const badgeHtml = badges
         .map((b) => {
-            if (typeof b === 'string') return `<span class="fp-badge">${escapeHtml(b)}</span>`;
-            return `<span class="fp-badge ${escapeHtml(b.className || '')}">${escapeHtml(b.label)}</span>`;
+            if (typeof b === 'string') return `<span class="aegisone-badge">${escapeHtml(b)}</span>`;
+            return `<span class="aegisone-badge ${escapeHtml(b.className || '')}">${escapeHtml(b.label)}</span>`;
         })
         .join('\n      ');
 
-    return `<header class="fp-hero">
+    return `<header class="aegisone-hero">
   <h1>${title}</h1>
   <p>${subtitle}</p>
-  ${badges.length ? `<div class="fp-meta">\n      ${badgeHtml}\n    </div>` : ''}
+  ${badges.length ? `<div class="aegisone-meta">\n      ${badgeHtml}\n    </div>` : ''}
   ${formatsBar(formats)}
 </header>`;
 }

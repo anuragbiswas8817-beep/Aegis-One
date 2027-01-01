@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,20 +20,20 @@ namespace App\Chat;
 use App\App;
 use App\Cache\Cache;
 use App\Helpers\WebNodeCustomHeaders;
-use App\Helpers\FeatherQuilldCapabilities;
-use App\Helpers\FeatherQuilldConfigBuilder;
+use App\Helpers\AegisOneQuilldCapabilities;
+use App\Helpers\AegisOneQuilldConfigBuilder;
 
 /**
- * WebNode service/model for CRUD operations on the featherpanel_web_nodes table.
+ * WebNode service/model for CRUD operations on the aegisone_web_nodes table.
  *
- * Represents FeatherQuilld (web hosting) daemon nodes that FeatherPanel can talk to.
+ * Represents AegisOneQuilld (web hosting) daemon nodes that AegisOne can talk to.
  */
 class WebNode
 {
     /**
      * @var string The web nodes table name
      */
-    private static string $table = 'featherpanel_web_nodes';
+    private static string $table = 'aegisone_web_nodes';
 
     /**
      * Whitelist of allowed field names for SQL queries to prevent injection.
@@ -346,7 +346,7 @@ class WebNode
         }
 
         if (!isset($data['daemonBase']) || trim((string) $data['daemonBase']) === '') {
-            $data['daemonBase'] = '/var/lib/featherquilld';
+            $data['daemonBase'] = '/var/lib/aegisonequilld';
         }
 
         if (!isset($data['memory']) || !is_numeric($data['memory'])) {
@@ -537,7 +537,7 @@ class WebNode
         $params = [];
 
         $sql = 'SELECT n.*, l.name as location_name, l.type as location_type FROM ' . self::$table . ' n';
-        $sql .= ' LEFT JOIN featherpanel_locations l ON n.location_id = l.id';
+        $sql .= ' LEFT JOIN aegisone_locations l ON n.location_id = l.id';
         $sql .= " WHERE 1=1 AND l.type = 'web'";
 
         if (!empty($search)) {
@@ -596,7 +596,7 @@ class WebNode
         $params = [];
 
         $sql = 'SELECT COUNT(*) FROM ' . self::$table . ' n';
-        $sql .= ' LEFT JOIN featherpanel_locations l ON n.location_id = l.id';
+        $sql .= ' LEFT JOIN aegisone_locations l ON n.location_id = l.id';
         $sql .= " WHERE 1=1 AND l.type = 'web'";
 
         if (!empty($search)) {
@@ -918,13 +918,13 @@ class WebNode
             return rtrim(trim($custom), '/');
         }
 
-        $base = rtrim((string) ($node['daemonBase'] ?? FeatherQuilldCapabilities::defaults()['daemon_base']), '/');
+        $base = rtrim((string) ($node['daemonBase'] ?? AegisOneQuilldCapabilities::defaults()['daemon_base']), '/');
 
         return $base . '/' . $subdir;
     }
 
     /**
-     * Authenticate a FeatherQuilld daemon by token ID and secret.
+     * Authenticate a AegisOneQuilld daemon by token ID and secret.
      *
      * @return array<string, mixed>|null
      */
@@ -959,7 +959,7 @@ class WebNode
                     $storedSecret = App::getInstance(true)->decryptValue($row['daemon_token'] ?? '');
                 } catch (\Throwable $e) {
                     App::getInstance(true)->getLogger()->error(
-                        'FeatherQuilld auth decrypt failed for web node ' . ($row['id'] ?? '?') . ': ' . $e->getMessage(),
+                        'AegisOneQuilld auth decrypt failed for web node ' . ($row['id'] ?? '?') . ': ' . $e->getMessage(),
                     );
 
                     continue;
@@ -972,40 +972,40 @@ class WebNode
                 }
             }
         } catch (\Throwable $e) {
-            App::getInstance(true)->getLogger()->error('FeatherQuilld auth fetch failed: ' . $e->getMessage());
+            App::getInstance(true)->getLogger()->error('AegisOneQuilld auth fetch failed: ' . $e->getMessage());
         }
 
         return null;
     }
 
     /**
-     * Generate FeatherQuilld join/bootstrap config (embedded in setup --join-data).
+     * Generate AegisOneQuilld join/bootstrap config (embedded in setup --join-data).
      *
      * @param array<string, mixed> $node
      */
-    public static function generateFeatherQuilldJoinConfigYaml(array $node, string $panelUrl): string
+    public static function generateAegisOneQuilldJoinConfigYaml(array $node, string $panelUrl): string
     {
-        return FeatherQuilldConfigBuilder::buildJoinConfigYaml($node, $panelUrl);
+        return AegisOneQuilldConfigBuilder::buildJoinConfigYaml($node, $panelUrl);
     }
 
     /**
-     * Generate FeatherQuilld runtime config served at GET /api/quilld-remote/config.
+     * Generate AegisOneQuilld runtime config served at GET /api/quilld-remote/config.
      *
      * @param array<string, mixed> $node
      */
-    public static function generateFeatherQuilldRuntimeConfigYaml(array $node, string $panelUrl): string
+    public static function generateAegisOneQuilldRuntimeConfigYaml(array $node, string $panelUrl): string
     {
-        return FeatherQuilldConfigBuilder::buildRuntimeConfigYaml($node, $panelUrl);
+        return AegisOneQuilldConfigBuilder::buildRuntimeConfigYaml($node, $panelUrl);
     }
 
     /**
-     * Generate full FeatherQuilld config.yml (join + runtime) for admin inspection.
+     * Generate full AegisOneQuilld config.yml (join + runtime) for admin inspection.
      *
      * @param array<string, mixed> $node
      */
-    public static function generateFeatherQuilldConfigYaml(array $node, string $panelUrl): string
+    public static function generateAegisOneQuilldConfigYaml(array $node, string $panelUrl): string
     {
-        return FeatherQuilldConfigBuilder::buildConfigYaml($node, $panelUrl);
+        return AegisOneQuilldConfigBuilder::buildConfigYaml($node, $panelUrl);
     }
 
     /**

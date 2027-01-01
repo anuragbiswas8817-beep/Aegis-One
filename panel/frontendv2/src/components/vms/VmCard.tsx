@@ -1,11 +1,11 @@
-// This file is part of FeatherPanel.
-// Copyright (C) 2025 MythicalSystems Studios | FeatherPanel Contributors
+// This file is part of AegisOne.
+// Copyright (C) 2025 MythicalSystems Studios | AegisOne Contributors
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ import { Globe, Play, Square, RotateCcw, Terminal, Server, Loader2 } from 'lucid
 import { VmInstance } from '@/lib/vms-api';
 import { cn } from '@/lib/utils';
 import { formatMemory } from '@/lib/server-utils';
-import { OverflowText } from '@/components/featherui/OverflowText';
+import { OverflowText } from '@/components/aegisoneui/OverflowText';
 import { Sensitive } from '@/components/common/Sensitive';
 import { ServiceExpiryChip } from '@/components/common/ServiceExpiryChip';
 import { StatusBadge } from '@/components/servers/StatusBadge';
@@ -230,9 +230,9 @@ export function VmCard({ vm, layout }: VmCardProps) {
 
     if (layout === 'list') {
         return (
-            <div className='fp-surface-solid hover:border-primary group relative flex flex-col items-stretch gap-4 rounded-lg border p-4 transition-all sm:flex-row sm:items-center sm:gap-6 sm:p-5'>
+            <div className='aegisone-surface-solid hover:border-primary group relative flex flex-col items-stretch gap-4 rounded-lg border p-4 transition-all sm:flex-row sm:items-center sm:gap-6 sm:p-5'>
                 <Link href={href} className='flex min-w-0 flex-1 items-center gap-3'>
-                    <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                    <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                         <Server className='h-4 w-4' />
                     </div>
                     <div className='min-w-0 flex-1 space-y-1.5'>
@@ -254,9 +254,9 @@ export function VmCard({ vm, layout }: VmCardProps) {
     }
 
     return (
-        <div className='fp-surface-solid fp-lift group relative flex h-full flex-col gap-3 rounded-lg border p-4'>
+        <div className='aegisone-surface-solid aegisone-lift group relative flex h-full flex-col gap-3 rounded-lg border p-4'>
             <Link href={href} className='flex min-w-0 items-center gap-3'>
-                <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                     <Server className='h-4 w-4' />
                 </div>
                 <div className='min-w-0 flex-1'>
@@ -287,7 +287,7 @@ export function VmCard({ vm, layout }: VmCardProps) {
             </Link>
             <Link
                 href={href}
-                className='fp-surface-inset grid grid-cols-3 divide-x divide-[var(--fp-surface-border)] rounded-md border'
+                className='aegisone-surface-inset grid grid-cols-3 divide-x divide-[var(--aegisone-surface-border)] rounded-md border'
             >
                 <ResourceCell
                     label={t('ui.components.vms.vmCard.cpu')}

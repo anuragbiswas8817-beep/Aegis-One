@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_user_passkeys` (
+CREATE TABLE IF NOT EXISTS `aegisone_user_passkeys` (
 	`id` INT NOT NULL AUTO_INCREMENT,
 	`user_uuid` CHAR(36) NOT NULL,
 	`credential_id` VARBINARY(1023) NOT NULL,
@@ -18,6 +18,6 @@ CREATE TABLE IF NOT EXISTS `featherpanel_user_passkeys` (
 	KEY `user_passkeys_user_uuid_index` (`user_uuid`),
 	CONSTRAINT `user_passkeys_user_uuid_foreign`
 		FOREIGN KEY (`user_uuid`)
-		REFERENCES `featherpanel_users` (`uuid`)
+		REFERENCES `aegisone_users` (`uuid`)
 		ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

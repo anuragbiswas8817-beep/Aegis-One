@@ -1,5 +1,5 @@
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_suspicious_file_hashes` (
+	IF NOT EXISTS `aegisone_suspicious_file_hashes` (
 		`id` INT (11) NOT NULL AUTO_INCREMENT,
 		`hash` VARCHAR(64) NOT NULL,
 		`file_name` VARCHAR(255) NOT NULL,
@@ -20,9 +20,9 @@ CREATE TABLE
 			`updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 			PRIMARY KEY (`id`),
 			UNIQUE KEY `unique_hash` (`hash`),
-			KEY `featherpanel_suspicious_file_hashes_hash_index` (`hash`),
-			KEY `featherpanel_suspicious_file_hashes_server_uuid_index` (`server_uuid`),
-			KEY `featherpanel_suspicious_file_hashes_detection_type_index` (`detection_type`),
-			KEY `featherpanel_suspicious_file_hashes_first_seen_index` (`first_seen`),
-			KEY `featherpanel_suspicious_file_hashes_confirmed_malicious_index` (`confirmed_malicious`)
+			KEY `aegisone_suspicious_file_hashes_hash_index` (`hash`),
+			KEY `aegisone_suspicious_file_hashes_server_uuid_index` (`server_uuid`),
+			KEY `aegisone_suspicious_file_hashes_detection_type_index` (`detection_type`),
+			KEY `aegisone_suspicious_file_hashes_first_seen_index` (`first_seen`),
+			KEY `aegisone_suspicious_file_hashes_confirmed_malicious_index` (`confirmed_malicious`)
 	) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

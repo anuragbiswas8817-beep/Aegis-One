@@ -12,7 +12,7 @@ import (
 	"github.com/apex/log"
 	"github.com/zeebo/blake3"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/mythicalltd/aegisonewings/config"
 )
 
 // Manager owns the revision database for one server.

@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 
-namespace FeatherCli.Commands.Migrate.Utils;
+namespace AegisOneCli.Commands.Migrate.Utils;
 
 public class LaravelDecryptor
 {

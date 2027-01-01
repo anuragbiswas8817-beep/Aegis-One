@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -37,11 +37,11 @@ import { useVmInstance } from '@/contexts/VmInstanceContext';
 import { cn } from '@/lib/utils';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { isReauthCancelled, useVdsReauth } from '@/components/vds/VdsReauth';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { PageCard } from '@/components/featherui/PageCard';
-import { StatBand, type StatBandItem } from '@/components/featherui/StatBand';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { StatBand, type StatBandItem } from '@/components/aegisoneui/StatBand';
 import { VdsPageHeader } from '@/components/vds/VdsPageHeader';
 import { VdsPageLoading } from '@/components/vds/VdsPageLoading';
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -138,7 +138,7 @@ function Segmented<T extends string>({
 
 function OptionRow({ title, hint, children }: { title: string; hint: string; children: ReactNode }) {
     return (
-        <div className='fp-surface-inset flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6'>
+        <div className='aegisone-surface-inset flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6'>
             <div className='min-w-0 space-y-0.5'>
                 <p className='text-sm font-medium'>{title}</p>
                 <p className='text-muted-foreground text-sm'>{hint}</p>
@@ -286,7 +286,7 @@ export default function VdsFirewallPage() {
                     description={t('vds.firewall.empty_description')}
                 />
             ) : (
-                <div className='fp-surface overflow-hidden rounded-lg border'>
+                <div className='aegisone-surface overflow-hidden rounded-lg border'>
                     <div className='text-muted-foreground border-border/60 hidden grid-cols-[2.5rem_6rem_minmax(0,1fr)_minmax(0,1fr)_2.5rem] items-center gap-3 border-b px-4 py-2 text-xs font-medium sm:grid'>
                         <span />
                         <span>{t('vds.firewall.action')}</span>
@@ -306,7 +306,7 @@ export default function VdsFirewallPage() {
                                     )}
                                 >
                                     <span
-                                        className='fp-icon-tile flex h-8 w-8 items-center justify-center rounded-lg border'
+                                        className='aegisone-icon-tile flex h-8 w-8 items-center justify-center rounded-lg border'
                                         title={r.type === 'in' ? t('vds.firewall.in') : t('vds.firewall.out')}
                                     >
                                         <DirIcon className='h-4 w-4' />
@@ -386,7 +386,7 @@ export default function VdsFirewallPage() {
                     </OptionRow>
 
                     {state.features.presets.length > 0 && (
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-4'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-4'>
                             <div>
                                 <p className='text-sm font-medium'>{t('vds.firewall.presets')}</p>
                                 <p className='text-muted-foreground text-sm'>{t('vds.firewall.presets_hint')}</p>

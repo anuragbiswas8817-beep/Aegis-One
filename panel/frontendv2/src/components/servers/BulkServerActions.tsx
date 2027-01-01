@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useState } from 'react';
 import { Loader2, MoreHorizontal, Play, RefreshCcw, RotateCw, Skull, Square, X } from 'lucide-react';
 import { toast } from 'sonner';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
@@ -204,7 +204,7 @@ export function BulkServerActions({ selected, onClear, onFinished, className }: 
                         className,
                     )}
                 >
-                    <div className='fp-surface mx-auto flex max-w-3xl flex-col gap-3 rounded-lg border p-3 shadow-lg sm:flex-row sm:items-center sm:gap-4 sm:px-4'>
+                    <div className='aegisone-surface mx-auto flex max-w-3xl flex-col gap-3 rounded-lg border p-3 shadow-lg sm:flex-row sm:items-center sm:gap-4 sm:px-4'>
                         <div className='flex min-w-0 flex-1 items-center gap-2' aria-live='polite'>
                             <button
                                 type='button'
@@ -323,7 +323,7 @@ export function BulkServerActions({ selected, onClear, onFinished, className }: 
                 loading={busy}
                 onConfirm={() => (confirm ? run(confirm) : undefined)}
             >
-                <ul className='fp-surface-inset max-h-48 space-y-1 overflow-y-auto rounded-lg border p-3 text-sm'>
+                <ul className='aegisone-surface-inset max-h-48 space-y-1 overflow-y-auto rounded-lg border p-3 text-sm'>
                     {preview.map((server) => (
                         <li key={server.uuidShort} className='text-foreground truncate'>
                             {server.name}

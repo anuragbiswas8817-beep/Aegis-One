@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -68,7 +68,7 @@ export function KnowledgeBaseList({ t }: KnowledgeBaseListProps) {
 
     if (loading) {
         return (
-            <div className='fp-surface space-y-2 rounded-lg border p-4' aria-busy='true'>
+            <div className='aegisone-surface space-y-2 rounded-lg border p-4' aria-busy='true'>
                 <div className='bg-muted h-4 w-28 animate-pulse rounded' />
                 {[0, 1, 2].map((i) => (
                     <div key={i} className='bg-muted/50 h-9 animate-pulse rounded-lg' />
@@ -95,7 +95,7 @@ export function KnowledgeBaseList({ t }: KnowledgeBaseListProps) {
                     href={`/dashboard/knowledgebase/category/${category.id}`}
                     className='hover:bg-muted/40 group flex min-w-0 items-center gap-3 px-4 py-2.5 transition-colors'
                 >
-                    <span className='fp-icon-tile flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg'>
+                    <span className='aegisone-icon-tile flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg'>
                         {category.icon ? (
                             <span className='relative h-5 w-5 overflow-hidden rounded-sm'>
                                 <Image src={category.icon} alt='' fill className='object-cover' unoptimized />

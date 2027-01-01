@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -39,7 +39,7 @@ class PluginSettingCryptoTest extends TestCase
         $previousEnv = getenv('DATABASE_ENCRYPTION_KEY');
         $hadEnv = array_key_exists('DATABASE_ENCRYPTION_KEY', $_ENV);
         $previousArray = $hadEnv ? $_ENV['DATABASE_ENCRYPTION_KEY'] : null;
-        $key = base64_encode(hash('sha256', 'fp-plugin-settings-test-key', true));
+        $key = base64_encode(hash('sha256', 'aegisone-plugin-settings-test-key', true));
         putenv('DATABASE_ENCRYPTION_KEY=' . $key);
         $_ENV['DATABASE_ENCRYPTION_KEY'] = $key;
         try {

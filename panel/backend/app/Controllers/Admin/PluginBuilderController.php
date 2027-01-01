@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -466,7 +466,7 @@ class PluginBuilderController
         }
 
         if ($raw === '') {
-            return ApiResponse::error('Upload a .fpa or builder.json file', 'INVALID_BODY', 400);
+            return ApiResponse::error('Upload a .aegisone or builder.json file', 'INVALID_BODY', 400);
         }
 
         try {

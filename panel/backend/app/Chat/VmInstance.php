@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ use App\Services\Backup\BackupFifoEviction;
 
 class VmInstance
 {
-    private static string $table = 'featherpanel_vm_instances';
+    private static string $table = 'aegisone_vm_instances';
 
     /**
      * Paginated list of VM instances joined with node, plan, and user data.
@@ -85,10 +85,10 @@ class VmInstance
                 ip.ip         AS ip_pool_address,
                 ip.cidr       AS ip_pool_cidr,
                 ip.gateway    AS ip_pool_gateway
-            FROM featherpanel_vm_instances i
-            LEFT JOIN featherpanel_vm_nodes n     ON n.id  = i.vm_node_id
-            LEFT JOIN featherpanel_users u        ON u.uuid = i.user_uuid
-            LEFT JOIN featherpanel_vm_ips ip      ON ip.id = i.vm_ip_id
+            FROM aegisone_vm_instances i
+            LEFT JOIN aegisone_vm_nodes n     ON n.id  = i.vm_node_id
+            LEFT JOIN aegisone_users u        ON u.uuid = i.user_uuid
+            LEFT JOIN aegisone_vm_ips ip      ON ip.id = i.vm_ip_id
             $where
             ORDER BY i.created_at DESC
             LIMIT :limit OFFSET :offset
@@ -127,10 +127,10 @@ class VmInstance
                 ip.ip        AS ip_pool_address,
                 ip.cidr      AS ip_pool_cidr,
                 ip.gateway   AS ip_pool_gateway
-            FROM featherpanel_vm_instances i
-            LEFT JOIN featherpanel_vm_nodes n ON n.id  = i.vm_node_id
-            LEFT JOIN featherpanel_users u    ON u.uuid = i.user_uuid
-            LEFT JOIN featherpanel_vm_ips ip  ON ip.id = i.vm_ip_id
+            FROM aegisone_vm_instances i
+            LEFT JOIN aegisone_vm_nodes n ON n.id  = i.vm_node_id
+            LEFT JOIN aegisone_users u    ON u.uuid = i.user_uuid
+            LEFT JOIN aegisone_vm_ips ip  ON ip.id = i.vm_ip_id
             WHERE i.id = :id LIMIT 1
         ');
         $stmt->execute(['id' => $id]);
@@ -148,7 +148,7 @@ class VmInstance
             return null;
         }
         $pdo = Database::getPdoConnection();
-        $stmt = $pdo->prepare('SELECT id FROM featherpanel_vm_instances WHERE external_id = :external_id LIMIT 1');
+        $stmt = $pdo->prepare('SELECT id FROM aegisone_vm_instances WHERE external_id = :external_id LIMIT 1');
         $stmt->execute(['external_id' => $externalId]);
         $id = $stmt->fetchColumn();
 
@@ -165,7 +165,7 @@ class VmInstance
             $externalId = null;
         }
         $pdo = Database::getPdoConnection();
-        $stmt = $pdo->prepare('UPDATE featherpanel_vm_instances SET external_id = :external_id WHERE id = :id');
+        $stmt = $pdo->prepare('UPDATE aegisone_vm_instances SET external_id = :external_id WHERE id = :id');
 
         return $stmt->execute(['external_id' => $externalId, 'id' => $id]);
     }
@@ -173,7 +173,7 @@ class VmInstance
     public static function getByVmidAndNode(int $vmid, int $nodeId): ?array
     {
         $pdo = Database::getPdoConnection();
-        $stmt = $pdo->prepare('SELECT * FROM featherpanel_vm_instances WHERE vmid = :vmid AND vm_node_id = :node_id LIMIT 1');
+        $stmt = $pdo->prepare('SELECT * FROM aegisone_vm_instances WHERE vmid = :vmid AND vm_node_id = :node_id LIMIT 1');
         $stmt->execute(['vmid' => $vmid, 'node_id' => $nodeId]);
 
         return $stmt->fetch(\PDO::FETCH_ASSOC) ?: null;
@@ -182,7 +182,7 @@ class VmInstance
     public static function getByNodeId(int $nodeId): array
     {
         $pdo = Database::getPdoConnection();
-        $stmt = $pdo->prepare('SELECT * FROM featherpanel_vm_instances WHERE vm_node_id = :node_id ORDER BY vmid ASC');
+        $stmt = $pdo->prepare('SELECT * FROM aegisone_vm_instances WHERE vm_node_id = :node_id ORDER BY vmid ASC');
         $stmt->execute(['node_id' => $nodeId]);
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC) ?: [];
@@ -220,8 +220,8 @@ class VmInstance
 
         $stmt = $pdo->prepare("
             SELECT COUNT(*)
-            FROM featherpanel_vm_instances i
-            LEFT JOIN featherpanel_users u ON u.uuid = i.user_uuid
+            FROM aegisone_vm_instances i
+            LEFT JOIN aegisone_users u ON u.uuid = i.user_uuid
             $where
         ");
         $stmt->execute($params);
@@ -279,10 +279,10 @@ class VmInstance
                 ip.ip         AS ip_pool_address,
                 ip.cidr       AS ip_pool_cidr,
                 ip.gateway    AS ip_pool_gateway
-            FROM featherpanel_vm_instances i
-            LEFT JOIN featherpanel_vm_nodes n ON n.id = i.vm_node_id
-            LEFT JOIN featherpanel_users u ON u.uuid = i.user_uuid
-            LEFT JOIN featherpanel_vm_ips ip ON ip.id = i.vm_ip_id
+            FROM aegisone_vm_instances i
+            LEFT JOIN aegisone_vm_nodes n ON n.id = i.vm_node_id
+            LEFT JOIN aegisone_users u ON u.uuid = i.user_uuid
+            LEFT JOIN aegisone_vm_ips ip ON ip.id = i.vm_ip_id
             $where
             ORDER BY i.created_at DESC
             LIMIT :limit OFFSET :offset
@@ -331,7 +331,7 @@ class VmInstance
 
         $stmt = $pdo->prepare("
             SELECT COUNT(*)
-            FROM featherpanel_vm_instances i
+            FROM aegisone_vm_instances i
             $where
         ");
         $stmt->execute($params);
@@ -343,7 +343,7 @@ class VmInstance
     public static function countByStatus(?array $allowedVmNodeIds = null): array
     {
         $pdo = Database::getPdoConnection();
-        $sql = 'SELECT status, COUNT(*) AS cnt FROM featherpanel_vm_instances';
+        $sql = 'SELECT status, COUNT(*) AS cnt FROM aegisone_vm_instances';
         $params = [];
         if ($allowedVmNodeIds !== null) {
             $allowedVmNodeIds = array_values(array_unique(array_filter(array_map('intval', $allowedVmNodeIds), static fn (int $id): bool => $id > 0)));
@@ -380,7 +380,7 @@ class VmInstance
             return false;
         }
         $pdo = $pdo ?? Database::getPdoConnection();
-        $stmt = $pdo->prepare('UPDATE featherpanel_vm_instances SET status = :status WHERE id = :id');
+        $stmt = $pdo->prepare('UPDATE aegisone_vm_instances SET status = :status WHERE id = :id');
         $stmt->execute(['status' => $status, 'id' => $id]);
 
         return $stmt->rowCount() > 0;
@@ -393,7 +393,7 @@ class VmInstance
     {
         $pdo = $pdo ?? Database::getPdoConnection();
         $stmt = $pdo->prepare('
-            INSERT INTO featherpanel_vm_instances
+            INSERT INTO aegisone_vm_instances
                 (vmid, vm_node_id, user_uuid, is_system, pve_node, plan_id, template_id, vm_type,
                  hostname, status, ip_address, ip6_prefix, subnet_mask, gateway, vm_ip_id, notes, backup_limit, backup_retention_mode,
                  memory, cpus, cores, disk_gb, on_boot, external_id)
@@ -606,7 +606,7 @@ class VmInstance
         }
 
         $pdo = Database::getPdoConnection();
-        $sql = 'UPDATE featherpanel_vm_instances SET ' . implode(', ', $updates) . ' WHERE id = :id';
+        $sql = 'UPDATE aegisone_vm_instances SET ' . implode(', ', $updates) . ' WHERE id = :id';
         $stmt = $pdo->prepare($sql);
 
         return $stmt->execute($params);
@@ -615,7 +615,7 @@ class VmInstance
     public static function delete(int $id): bool
     {
         $pdo = Database::getPdoConnection();
-        $stmt = $pdo->prepare('DELETE FROM featherpanel_vm_instances WHERE id = :id');
+        $stmt = $pdo->prepare('DELETE FROM aegisone_vm_instances WHERE id = :id');
         $stmt->execute(['id' => $id]);
 
         return $stmt->rowCount() > 0;

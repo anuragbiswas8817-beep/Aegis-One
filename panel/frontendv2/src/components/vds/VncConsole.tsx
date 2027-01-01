@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -80,7 +80,7 @@ const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve,
 
 /**
  * Embedded noVNC console. Connects the browser to a VNC-over-WebSocket
- * endpoint (FeatherPanel `/vnc-proxy/{token}` relay or a direct Proxmox
+ * endpoint (AegisOne `/vnc-proxy/{token}` relay or a direct Proxmox
  * vncwebsocket URL) and renders the screen into a canvas.
  *
  * Proxy tokens are single-use and short-lived, so the session must only be

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -530,7 +530,7 @@ class RolesController
             }
 
             if ($evaluation['user_count'] > 0 && $reassignRoleId !== null) {
-                $move = $pdo->prepare('UPDATE featherpanel_users SET role_id = :to_role WHERE role_id = :from_role');
+                $move = $pdo->prepare('UPDATE aegisone_users SET role_id = :to_role WHERE role_id = :from_role');
                 $move->execute(['to_role' => $reassignRoleId, 'from_role' => $id]);
                 $reassignedUsers = $move->rowCount();
             }
@@ -769,7 +769,7 @@ class RolesController
             return ApiResponse::error('Failed to save file: ' . $e->getMessage(), 'SAVE_FAILED', 500);
         }
 
-        $baseUrl = App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems');
+        $baseUrl = App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
         $url = rtrim($baseUrl, '/') . '/attachments/role-badges/' . $filename;
 
         $admin = $request->attributes->get('user');

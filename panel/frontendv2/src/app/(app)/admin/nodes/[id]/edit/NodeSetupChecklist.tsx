@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import axios from 'axios';
 import { CheckCircle2, Circle, Loader2, ListChecks, X } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
 
@@ -33,7 +33,7 @@ interface NodeSetupChecklistProps {
     refreshKey?: string;
 }
 
-const dismissKey = (nodeId: string) => `fp:node-setup-dismissed:${nodeId}`;
+const dismissKey = (nodeId: string) => `aegisone:node-setup-dismissed:${nodeId}`;
 
 /**
  * Setup guide on a node's page until it can host servers: Wings reachable, at least one
@@ -138,10 +138,10 @@ export function NodeSetupChecklist({ nodeId, onOpenTab, refreshKey }: NodeSetupC
     ];
 
     return (
-        <section aria-labelledby='node-setup-title' className='fp-surface rounded-lg border p-4 sm:p-5'>
+        <section aria-labelledby='node-setup-title' className='aegisone-surface rounded-lg border p-4 sm:p-5'>
             <div className='mb-3 flex items-start justify-between gap-3'>
                 <div className='flex min-w-0 items-center gap-3'>
-                    <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                    <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                         <ListChecks className='h-4 w-4' />
                     </div>
                     <div className='min-w-0'>

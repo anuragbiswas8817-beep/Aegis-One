@@ -2,5 +2,5 @@
 -- This is useful for migration purposes when servers haven't been imported yet
 -- The server_id column is already nullable, so NULL values are fine
 -- Referential integrity can be maintained at the application level if needed
-ALTER TABLE `featherpanel_allocations`
+ALTER TABLE `aegisone_allocations`
 DROP FOREIGN KEY `allocations_server_id_foreign`;

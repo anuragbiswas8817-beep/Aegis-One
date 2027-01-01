@@ -32,7 +32,7 @@ func resolveOAuthCallbackHost(ctx context.Context) (oauthCallbackHostSelection, 
 		}
 		return oauthCallbackHostSelection{Host: normalized, Source: "manual"}, nil
 	}
-	if host := strings.TrimSpace(os.Getenv("FEATHERWINGS_CALLBACK_HOST")); host != "" {
+	if host := strings.TrimSpace(os.Getenv("AEGISONEWINGS_CALLBACK_HOST")); host != "" {
 		normalized, err := normalizeOAuthCallbackHost(host)
 		if err != nil {
 			return oauthCallbackHostSelection{}, err
@@ -142,7 +142,7 @@ func promptOAuthCallbackHostSelection(candidates []oauthCallbackHostOption) (oau
 		huh.NewGroup(
 			huh.NewSelect[string]().
 				Title("This machine's IP").
-				Description("This must be the public IP for this node — the same address FeatherPanel uses to reach it.").
+				Description("This must be the public IP for this node — the same address AegisOne uses to reach it.").
 				Options(options...).
 				Value(&choice),
 		),

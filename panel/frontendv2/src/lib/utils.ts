@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,10 +21,10 @@ import { toast } from 'sonner';
 
 // The card surface utilities each set the background, so a surface passed by the caller replaces
 // the component's default one instead of both landing in the class list.
-const twMerge = extendTailwindMerge<'fp-surface'>({
+const twMerge = extendTailwindMerge<'aegisone-surface'>({
     extend: {
         classGroups: {
-            'fp-surface': ['fp-surface', 'fp-surface-solid', 'fp-surface-inset', 'fp-surface-field'],
+            'aegisone-surface': ['aegisone-surface', 'aegisone-surface-solid', 'aegisone-surface-inset', 'aegisone-surface-field'],
         },
     },
 });

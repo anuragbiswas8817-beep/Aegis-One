@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/mythicalltd/featherwings/internal/models"
+	"github.com/mythicalltd/aegisonewings/internal/models"
 
 	"emperror.dev/errors"
 	"github.com/apex/log"

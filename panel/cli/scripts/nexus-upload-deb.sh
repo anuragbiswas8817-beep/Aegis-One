@@ -29,8 +29,8 @@ public_url="${NEXUS_BASE}/${filename}"
 api_url="${NEXUS_HOST}/service/rest/v1/components?repository=${NEXUS_REPOSITORY}"
 
 # Prod package must not use dirty git-describe versions.
-if [[ "${filename}" == feathercli_* && "${filename}" != feathercli-dev_* ]]; then
-  if [[ "${NEXUS_BLOCK_DEV_VERSIONS:-1}" == "1" && "${filename}" =~ feathercli_.*-g[0-9a-f]+_ ]]; then
+if [[ "${filename}" == aegisonecli_* && "${filename}" != aegisonecli-dev_* ]]; then
+  if [[ "${NEXUS_BLOCK_DEV_VERSIONS:-1}" == "1" && "${filename}" =~ aegisonecli_.*-g[0-9a-f]+_ ]]; then
     echo "Refusing to upload dirty git-describe version for prod package: ${filename}" >&2
     echo "Use a clean release tag version instead." >&2
     exit 3

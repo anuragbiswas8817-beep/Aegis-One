@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -54,7 +54,7 @@ class WingsConnection
      * @param string $authToken The authentication token for Wings
      * @param int $timeout Request timeout in seconds (default: 30)
      * @param bool $behindProxy Whether Wings is accessed through a reverse proxy
-     * @param string $daemonType featherwings|wings_rs
+     * @param string $daemonType aegisonewings|wings_rs
      */
     public function __construct(
         string $host,
@@ -63,7 +63,7 @@ class WingsConnection
         string $authToken = '',
         int $timeout = 30,
         bool $behindProxy = false,
-        string $daemonType = 'featherwings',
+        string $daemonType = 'aegisonewings',
     ) {
         $this->protocol = $protocol;
         $this->port = $port;
@@ -101,7 +101,7 @@ class WingsConnection
         // Set default headers
         $this->defaultHeaders = [
             'Accept' => 'application/json',
-            'User-Agent' => 'FeatherPanel/v1.0.0',
+            'User-Agent' => 'AegisOne/v1.0.0',
             'Content-Type' => 'application/json',
             'Connection' => 'keep-alive',
             // Lets daemon logs be correlated with the panel request that caused them.
@@ -122,7 +122,7 @@ class WingsConnection
     }
 
     /**
-     * Daemon type for this node (featherwings|wings_rs).
+     * Daemon type for this node (aegisonewings|wings_rs).
      */
     public function getDaemonType(): string
     {

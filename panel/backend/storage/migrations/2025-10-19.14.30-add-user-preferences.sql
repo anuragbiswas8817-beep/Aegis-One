@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_user_preferences` (
+CREATE TABLE IF NOT EXISTS `aegisone_user_preferences` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`user_uuid` CHAR(36) NOT NULL,
 	`preferences` LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL
@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS `featherpanel_user_preferences` (
 	KEY `user_preferences_user_uuid_foreign` (`user_uuid`),
 	CONSTRAINT `user_preferences_user_uuid_foreign`
 		FOREIGN KEY (`user_uuid`)
-		REFERENCES `featherpanel_users` (`uuid`)
+		REFERENCES `aegisone_users` (`uuid`)
 		ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 

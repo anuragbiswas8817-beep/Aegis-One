@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,10 +18,10 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import * as React from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { DownloadCloud, Loader2, Clock, CheckCircle, XCircle, Plus, RefreshCw } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useServerPermissions } from '@/hooks/useServerPermissions';

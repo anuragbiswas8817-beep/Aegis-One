@@ -9,7 +9,7 @@ use crate::types::MailConfig;
 pub static HTTP_CLIENT: Lazy<reqwest::Client> = Lazy::new(|| {
     reqwest::Client::builder()
         .timeout(std::time::Duration::from_secs(30))
-        .user_agent("FeatherPanel-async-runner/1.5")
+        .user_agent("AegisOne-async-runner/1.5")
         .build()
         .expect("failed to build HTTP client for mail providers")
 });

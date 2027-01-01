@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ namespace App\Helpers;
 final class DatabaseGrantRepair
 {
     /**
-     * Row written to featherpanel_migrations once every database was handled.
+     * Row written to aegisone_migrations once every database was handled.
      */
     public const MARKER = 'php:2026-11-23-database-grant-names';
 
@@ -107,7 +107,7 @@ final class DatabaseGrantRepair
     public static function runForPanel(\PDO $panel, callable $log): array
     {
         $hosts = [];
-        $stmt = $panel->query("SELECT * FROM `featherpanel_databases` WHERE `database_type` IN ('mysql', 'mariadb')");
+        $stmt = $panel->query("SELECT * FROM `aegisone_databases` WHERE `database_type` IN ('mysql', 'mariadb')");
         foreach ($stmt !== false ? $stmt->fetchAll(\PDO::FETCH_ASSOC) : [] as $host) {
             if (isset($host['database_password']) && is_string($host['database_password']) && $host['database_password'] !== '') {
                 try {
@@ -121,14 +121,14 @@ final class DatabaseGrantRepair
 
         $databases = [];
         // Server databases are always granted to user@'%'.
-        $stmt = $panel->query('SELECT `database_host_id`, `database`, `username` FROM `featherpanel_server_databases`');
+        $stmt = $panel->query('SELECT `database_host_id`, `database`, `username` FROM `aegisone_server_databases`');
         foreach ($stmt !== false ? $stmt->fetchAll(\PDO::FETCH_ASSOC) : [] as $row) {
             $row['remote'] = '%';
             $databases[] = $row;
         }
 
         try {
-            $stmt = $panel->query('SELECT `database_host_id`, `database`, `username`, `remote` FROM `featherpanel_webspace_databases`');
+            $stmt = $panel->query('SELECT `database_host_id`, `database`, `username`, `remote` FROM `aegisone_webspace_databases`');
             foreach ($stmt !== false ? $stmt->fetchAll(\PDO::FETCH_ASSOC) : [] as $row) {
                 $databases[] = $row;
             }

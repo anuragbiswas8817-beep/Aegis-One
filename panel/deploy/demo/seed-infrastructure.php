@@ -4,9 +4,9 @@
 declare(strict_types=1);
 
 /**
- * Seeds a rich FeatherPanel demo environment:
+ * Seeds a rich AegisOne demo environment:
  * - game location + Wings node + allocations + realm/spell + sample servers
- * - web location + FeatherQuill web node + webspaces (DB-backed for UI)
+ * - web location + AegisOneQuill web node + webspaces (DB-backed for UI)
  * - VPS location + fake Proxmox node + fake VMs
  * - database host pointing at the compose MariaDB service
  *
@@ -147,8 +147,8 @@ function ensure_wings_node(array $location): array
             'scheme' => $edge['scheme'],
             'daemonListen' => $daemonListen,
             'daemonSFTP' => $daemonSftp,
-            'daemonBase' => env_str('DEMO_WINGS_ROOT_PATH', '/var/lib/featherpanel-demo') . '/volumes',
-            'daemon_type' => 'featherwings',
+            'daemonBase' => env_str('DEMO_WINGS_ROOT_PATH', '/var/lib/aegisone-demo') . '/volumes',
+            'daemon_type' => 'aegisonewings',
             'public' => 1,
             'behind_proxy' => $edge['behind_proxy'],
             'maintenance_mode' => 0,
@@ -162,7 +162,7 @@ function ensure_wings_node(array $location): array
     $nodeId = Node::create([
         'uuid' => Node::generateUuid(),
         'name' => $nodeName,
-        'description' => 'Dockerized FeatherWings node for the public demo',
+        'description' => 'Dockerized AegisOneWings node for the public demo',
         'location_id' => (int) $location['id'],
         'fqdn' => $fqdn,
         'scheme' => $edge['scheme'],
@@ -178,8 +178,8 @@ function ensure_wings_node(array $location): array
         'daemon_token' => Node::generateDaemonToken(),
         'daemonListen' => $daemonListen,
         'daemonSFTP' => $daemonSftp,
-        'daemonBase' => env_str('DEMO_WINGS_ROOT_PATH', '/var/lib/featherpanel-demo') . '/volumes',
-        'daemon_type' => 'featherwings',
+        'daemonBase' => env_str('DEMO_WINGS_ROOT_PATH', '/var/lib/aegisone-demo') . '/volumes',
+        'daemon_type' => 'aegisonewings',
     ]);
 
     if (!$nodeId) {
@@ -257,7 +257,7 @@ function ensure_realm_and_spell(): array
     if ($realm === null) {
         $realmId = Realm::create([
             'name' => $realmName,
-            'description' => 'Sample realm for exploring FeatherPanel game hosting',
+            'description' => 'Sample realm for exploring AegisOne game hosting',
         ]);
         if (!$realmId) {
             demo_log('ERROR: failed to create realm.');
@@ -282,16 +282,16 @@ function ensure_realm_and_spell(): array
         $spellId = Spell::createSpell([
             'uuid' => Spell::generateUuid(),
             'realm_id' => (int) $realm['id'],
-            'author' => 'FeatherPanel Demo',
+            'author' => 'AegisOne Demo',
             'name' => $spellName,
             'description' => 'Lightweight demo spell (sleep infinity) so Wings can create real containers.',
             'docker_images' => json_encode(['Alpine' => $dockerImage], JSON_THROW_ON_ERROR),
             'default_docker_image' => $dockerImage,
-            'startup' => 'echo "FeatherPanel demo server is running" && sleep infinity',
+            'startup' => 'echo "AegisOne demo server is running" && sleep infinity',
             'script_container' => 'alpine:3.20',
             'script_entry' => 'ash',
             'script_is_privileged' => 1,
-            'script_install' => "#!/bin/ash\nset -e\necho 'Demo install complete' > .featherpanel-installed\n",
+            'script_install' => "#!/bin/ash\nset -e\necho 'Demo install complete' > .aegisone-installed\n",
             'config_stop' => '^C',
         ]);
         if (!$spellId) {
@@ -440,8 +440,8 @@ function ensure_database_host(): void
         'database_type' => 'mariadb',
         'database_host' => $host,
         'database_port' => 3306,
-        'database_username' => env_str('DATABASE_USER', 'featherpanel'),
-        'database_password' => env_str('DATABASE_PASSWORD', 'featherpanel_demo_password'),
+        'database_username' => env_str('DATABASE_USER', 'aegisone'),
+        'database_password' => env_str('DATABASE_PASSWORD', 'aegisone_demo_password'),
     ]);
 
     if (!$id) {
@@ -458,7 +458,7 @@ function ensure_database_host(): void
  */
 function ensure_web_node(array $location): array
 {
-    $nodeName = env_str('DEMO_QUILL_NODE_NAME', 'Demo FeatherQuill');
+    $nodeName = env_str('DEMO_QUILL_NODE_NAME', 'Demo AegisOneQuill');
     $fqdn = env_str('DEMO_QUILL_FQDN', 'localhost');
     $edge = demo_public_edge($fqdn, 'DEMO_QUILL_SCHEME', 'DEMO_QUILL_BEHIND_PROXY');
     $daemonListen = env_int('DEMO_QUILL_DAEMON_PORT', 8989);
@@ -474,7 +474,7 @@ function ensure_web_node(array $location): array
     $nodeId = WebNode::create([
         'uuid' => WebNode::generateUuid(),
         'name' => $nodeName,
-        'description' => 'Demo FeatherQuilld web node (UI + config seeded; daemon optional)',
+        'description' => 'Demo AegisOneQuilld web node (UI + config seeded; daemon optional)',
         'location_id' => (int) $location['id'],
         'fqdn' => $fqdn,
         'scheme' => $edge['scheme'],
@@ -487,7 +487,7 @@ function ensure_web_node(array $location): array
         'daemon_token_id' => WebNode::generateDaemonTokenId(),
         'daemon_token' => WebNode::generateDaemonToken(),
         'daemonListen' => $daemonListen,
-        'daemonBase' => env_str('DEMO_QUILL_ROOT_PATH', '/var/lib/featherquilld-demo'),
+        'daemonBase' => env_str('DEMO_QUILL_ROOT_PATH', '/var/lib/aegisonequilld-demo'),
         'sftpEnabled' => 1,
         'proxyEnabled' => 1,
         'proxyProvider' => 'caddy',
@@ -499,7 +499,7 @@ function ensure_web_node(array $location): array
     }
 
     $node = WebNode::getWebNodeById($nodeId);
-    demo_log("Created FeatherQuill web node: {$nodeName} ({$edge['scheme']}://{$fqdn}, behind_proxy={$edge['behind_proxy']})");
+    demo_log("Created AegisOneQuill web node: {$nodeName} ({$edge['scheme']}://{$fqdn}, behind_proxy={$edge['behind_proxy']})");
 
     return $node ?? [];
 }
@@ -606,7 +606,7 @@ function ensure_webspaces(array $webNode): void
 
         $id = WebSpace::create([
             'name' => $spec['name'],
-            'description' => 'Demo webspace for FeatherQuill / web hosting UI',
+            'description' => 'Demo webspace for AegisOneQuill / web hosting UI',
             'web_node_id' => (int) $webNode['id'],
             'webplate_id' => (int) $plate['id'],
             'owner_id' => $ownerId,
@@ -654,7 +654,7 @@ function ensure_vm_node(array $location): array
         'fqdn' => env_str('DEMO_VM_FQDN', 'proxmox.demo.local'),
         'scheme' => 'https',
         'port' => 8006,
-        'user' => 'demo@pve!featherpanel',
+        'user' => 'demo@pve!aegisone',
         'token_id' => 'demo-token-id',
         'secret' => 'demo-token-secret-not-real',
         'tls_no_verify' => 'true',
@@ -750,7 +750,7 @@ function ensure_fake_vms(array $vmNode): void
             'ip_address' => $spec['ip'],
             'subnet_mask' => '255.255.255.0',
             'gateway' => '10.10.0.1',
-            'notes' => 'Fake Proxmox VM for FeatherPanel demo UI',
+            'notes' => 'Fake Proxmox VM for AegisOne demo UI',
             'backup_limit' => 3,
             'memory' => $spec['memory'],
             'cpus' => $spec['cpus'],
@@ -772,7 +772,7 @@ function apply_demo_settings(): void
 {
     $config = App::getInstance(false, false, true)->getConfig();
     $config->setSetting(ConfigInterface::APP_DEMO_YES, 'true');
-    $config->setSetting(ConfigInterface::APP_NAME, 'FeatherPanel Demo');
+    $config->setSetting(ConfigInterface::APP_NAME, 'AegisOne Demo');
     // Developer mode unlocks admin tooling (DB snapshots, debug surfaces).
     $config->setSetting(ConfigInterface::APP_DEVELOPER_MODE, 'true');
     $config->setSetting(ConfigInterface::APP_SERVER_SPELL_BANNER_ENABLED, 'true');
@@ -788,13 +788,13 @@ function apply_demo_settings(): void
 
     // Showcase social / status links on auth + footer.
     $config->setSetting(ConfigInterface::DISCORD_URL, 'https://discord.mythical.systems');
-    $config->setSetting(ConfigInterface::WEBSITE_URL, 'https://featherpanel.com');
+    $config->setSetting(ConfigInterface::WEBSITE_URL, 'https://aegisone.com');
     $config->setSetting(ConfigInterface::TWITTER_URL, 'https://x.com/mythicalsystems');
     $config->setSetting(ConfigInterface::YOUTUBE_URL, 'https://youtube.com/@mythicalsystems');
     $config->setSetting(ConfigInterface::TELEGRAM_URL, 'https://t.me/mythicalsystems');
     $config->setSetting(ConfigInterface::STATUS_PAGE_URL, '/status');
 
-    $appUrl = env_str('FEATHERPANEL_APP_URL', '');
+    $appUrl = env_str('AEGISONE_APP_URL', '');
     if ($appUrl !== '') {
         $config->setSetting(ConfigInterface::APP_URL, $appUrl);
     }
@@ -830,11 +830,11 @@ function apply_demo_settings(): void
     $config->setSetting(ConfigInterface::LOGIN_METHODS_ORDER, 'local,passkey,ldap,email_code,discord,oidc');
     $config->setSetting(ConfigInterface::LOGIN_DEFAULT_METHOD, 'local');
 
-    // FeatherCloud modules (UI visible; live Mythic calls still need a linked panel).
-    $config->setSetting(ConfigInterface::FEATHERCLOUD_MARKETPLACE_ENABLED, 'true');
-    $config->setSetting(ConfigInterface::FEATHERCLOUD_EGGS_ENABLED, 'true');
-    $config->setSetting(ConfigInterface::FEATHERCLOUD_PASTES_ENABLED, 'true');
-    $config->setSetting(ConfigInterface::FEATHERCLOUD_ISSUES_ENABLED, 'true');
+    // AegisOneCloud modules (UI visible; live Mythic calls still need a linked panel).
+    $config->setSetting(ConfigInterface::AEGISONECLOUD_MARKETPLACE_ENABLED, 'true');
+    $config->setSetting(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED, 'true');
+    $config->setSetting(ConfigInterface::AEGISONECLOUD_PASTES_ENABLED, 'true');
+    $config->setSetting(ConfigInterface::AEGISONECLOUD_ISSUES_ENABLED, 'true');
 
     // Status page: turn everything on.
     $config->setSetting(ConfigInterface::STATUS_PAGE_ENABLED, 'true');
@@ -856,10 +856,10 @@ function apply_demo_settings(): void
     // Chatbot.
     $config->setSetting(ConfigInterface::CHATBOT_ENABLED, 'true');
     $config->setSetting(ConfigInterface::CHATBOT_AI_PROVIDER, 'basic');
-    $config->setSetting(ConfigInterface::CHATBOT_DISPLAY_NAME, 'Feather Demo AI');
+    $config->setSetting(ConfigInterface::CHATBOT_DISPLAY_NAME, 'AegisOne Demo AI');
     $config->setSetting(
         ConfigInterface::CHATBOT_SYSTEM_PROMPT,
-        'You are FeatherPanel Demo AI. This is a public demo; some actions are limited, spoofed, or wiped on a schedule.'
+        'You are AegisOne Demo AI. This is a public demo; some actions are limited, spoofed, or wiped on a schedule.'
     );
 
     // Knowledgebase + tickets.
@@ -912,11 +912,11 @@ function apply_demo_settings(): void
     $config->setSetting(ConfigInterface::AUTH_SHOW_MARKETING_PANEL, 'true');
     $config->setSetting(ConfigInterface::AUTH_SHOW_THEME_CUSTOMIZER, 'true');
 
-    // FeatherZeroTrust malware scanner UI (history seeded in seed-bloat).
-    $config->setSetting('featherzerotrust.enabled', 'true');
-    $config->setSetting('featherzerotrust.scan_interval', '30');
-    $config->setSetting('featherzerotrust.auto_suspend', 'false');
-    $config->setSetting('featherzerotrust.webhook_enabled', 'false');
+    // AegisOneZeroTrust malware scanner UI (history seeded in seed-bloat).
+    $config->setSetting('aegisonezerotrust.enabled', 'true');
+    $config->setSetting('aegisonezerotrust.scan_interval', '30');
+    $config->setSetting('aegisonezerotrust.auto_suspend', 'false');
+    $config->setSetting('aegisonezerotrust.webhook_enabled', 'false');
 
     demo_log('Demo settings applied (showcase features ON + auth providers + spell banners, wings_remote_url=' . $wingsRemote . ')');
 }
@@ -929,7 +929,7 @@ function ensure_knowledgebase(): void
             'name' => 'Getting Started',
             'slug' => 'getting-started',
             'icon' => 'book-open',
-            'description' => 'Welcome guides for the FeatherPanel demo',
+            'description' => 'Welcome guides for the AegisOne demo',
             'position' => 1,
         ]);
         $gettingStarted = $catId ? KnowledgebaseCategory::getById((int) $catId) : null;
@@ -942,7 +942,7 @@ function ensure_knowledgebase(): void
             'name' => 'Panel Features',
             'slug' => 'panel-features',
             'icon' => 'sparkles',
-            'description' => 'Highlights of what FeatherPanel can do',
+            'description' => 'Highlights of what AegisOne can do',
             'position' => 2,
         ]);
         $features = $catId ? KnowledgebaseCategory::getById((int) $catId) : null;
@@ -961,12 +961,12 @@ function ensure_knowledgebase(): void
     $articles = [
         [
             'category' => $gettingStarted,
-            'title' => 'Welcome to the FeatherPanel Demo',
+            'title' => 'Welcome to the AegisOne Demo',
             'slug' => 'welcome-to-the-demo',
             'content' => <<<'MD'
 # Welcome
 
-This is a **public FeatherPanel demo**. It periodically wipes, and some features are limited, disabled, or spoofed.
+This is a **public AegisOne demo**. It periodically wipes, and some features are limited, disabled, or spoofed.
 
 ## What you can explore
 - Game servers (console, files, trash bin, schedules, subusers)
@@ -998,7 +998,7 @@ MD
             'title' => 'AI chatbot (demo mode)',
             'slug' => 'ai-chatbot-demo-mode',
             'content' => <<<'MD'
-# Feather Demo AI
+# AegisOne Demo AI
 
 The chatbot is enabled with the **basic** provider so you can try the UI without an API key.
 
@@ -1034,9 +1034,9 @@ MD
 
 function ensure_demo_announcements(): void
 {
-    $existing = Notification::searchNotifications(1, 50, 'FeatherPanel DEMO notice');
+    $existing = Notification::searchNotifications(1, 50, 'AegisOne DEMO notice');
     foreach ($existing as $row) {
-        if (($row['title'] ?? '') === 'FeatherPanel DEMO notice') {
+        if (($row['title'] ?? '') === 'AegisOne DEMO notice') {
             demo_log('Demo announcement already present');
 
             return;
@@ -1044,7 +1044,7 @@ function ensure_demo_announcements(): void
     }
 
     $id = Notification::createNotification([
-        'title' => 'FeatherPanel DEMO notice',
+        'title' => 'AegisOne DEMO notice',
         'message_markdown' => "This panel **wipes on a schedule**. Some features are **enabled for showcase**, others are **disabled or spoofed** (Cloud, SMTP, secrets, developer tools). Config here is **not suitable for production**.",
         'type' => 'warning',
         'is_dismissible' => true,
@@ -1076,7 +1076,7 @@ $gameLocation = ensure_location(
 $webLocation = ensure_location(
     env_str('DEMO_WEB_LOCATION_NAME', 'Demo Web DC'),
     'web',
-    'FeatherQuill web hosting location',
+    'AegisOneQuill web hosting location',
     'DE',
 );
 $vpsLocation = ensure_location(
@@ -1106,7 +1106,7 @@ if ($webNode !== []) {
         'scheme' => $quillEdge['scheme'],
         'behind_proxy' => $quillEdge['behind_proxy'],
         'daemonListen' => env_int('DEMO_QUILL_DAEMON_PORT', 8989),
-        'daemonBase' => env_str('DEMO_QUILL_ROOT_PATH', '/var/lib/featherquilld-demo'),
+        'daemonBase' => env_str('DEMO_QUILL_ROOT_PATH', '/var/lib/aegisonequilld-demo'),
         'public' => 1,
         'maintenance_mode' => 0,
     ]);

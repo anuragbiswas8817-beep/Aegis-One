@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,7 @@ use App\App;
  * Per user notification inbox (ticket replies, backups, crashes). Rows store a kind and
  * a small data payload; the frontend builds the translated text from them.
  *
- * Read state for admin announcements lives in featherpanel_announcement_reads.
+ * Read state for admin announcements lives in aegisone_announcement_reads.
  */
 class UserNotification
 {
@@ -80,9 +80,9 @@ class UserNotification
     /** Read items are kept this long, unread ones three times as long. */
     public const READ_RETENTION_DAYS = 30;
 
-    private static string $table = 'featherpanel_user_notifications';
+    private static string $table = 'aegisone_user_notifications';
 
-    private static string $readsTable = 'featherpanel_announcement_reads';
+    private static string $readsTable = 'aegisone_announcement_reads';
 
     /**
      * Add a notification. With a group key, an unread item with the same key is bumped
@@ -266,7 +266,7 @@ class UserNotification
             $pdo = Database::getPdoConnection();
             $stmt = $pdo->prepare(
                 'SELECT n.id, n.title, n.message_markdown, n.type, UNIX_TIMESTAMP(n.created_at) AS created_ts, r.read_at'
-                . ' FROM featherpanel_notifications n'
+                . ' FROM aegisone_notifications n'
                 . ' LEFT JOIN ' . self::$readsTable . ' r ON r.notification_id = n.id AND r.user_id = :reader'
                 . ' WHERE n.user_id IS NULL OR n.user_id = :user_id'
                 . ' ORDER BY n.created_at DESC, n.id DESC LIMIT :limit'

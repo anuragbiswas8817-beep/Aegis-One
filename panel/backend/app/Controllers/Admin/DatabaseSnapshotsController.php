@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -40,12 +40,12 @@ class DatabaseSnapshotsController
      * These tables contain transient data (logs, activities) that don't need to be backed up.
      */
     private const EXCLUDED_TABLES = [
-        'featherpanel_server_activities',
-        'featherpanel_featherzerotrust_scan_logs',
-        'featherpanel_featherzerotrust_cron_logs',
-        'featherpanel_chatbot_messages',
-        'featherpanel_chatbot_conversations',
-        'featherpanel_activity',
+        'aegisone_server_activities',
+        'aegisone_aegisonezerotrust_scan_logs',
+        'aegisone_aegisonezerotrust_cron_logs',
+        'aegisone_chatbot_messages',
+        'aegisone_chatbot_conversations',
+        'aegisone_activity',
     ];
 
     public function __construct()
@@ -125,7 +125,7 @@ class DatabaseSnapshotsController
     #[OA\Post(
         path: '/api/admin/database-snapshots',
         summary: 'Create a new database snapshot',
-        description: 'Create a complete SQL dump of the entire database and save it as a FeatherPanel Backup (.fpb) file.',
+        description: 'Create a complete SQL dump of the entire database and save it as a AegisOne Backup (.fpb) file.',
         tags: ['Admin - Database Snapshots'],
         requestBody: new OA\RequestBody(
             description: 'Password verification required',
@@ -599,7 +599,7 @@ class DatabaseSnapshotsController
     #[OA\Post(
         path: '/api/admin/database-snapshots/restore-upload',
         summary: 'Restore database from uploaded snapshot file',
-        description: 'Upload and restore a FeatherPanel Backup (.fpb) file. WARNING: This will wipe all tables and delete all current data!',
+        description: 'Upload and restore a AegisOne Backup (.fpb) file. WARNING: This will wipe all tables and delete all current data!',
         tags: ['Admin - Database Snapshots'],
         requestBody: new OA\RequestBody(
             required: true,
@@ -608,7 +608,7 @@ class DatabaseSnapshotsController
                 schema: new OA\Schema(
                     required: ['file', 'confirm', 'password'],
                     properties: [
-                        new OA\Property(property: 'file', type: 'string', format: 'binary', description: 'FeatherPanel Backup (.fpb) file to restore'),
+                        new OA\Property(property: 'file', type: 'string', format: 'binary', description: 'AegisOne Backup (.fpb) file to restore'),
                         new OA\Property(property: 'confirm', type: 'boolean', description: 'Must be true to confirm restoration'),
                         new OA\Property(property: 'password', type: 'string', description: 'Current user password for security verification'),
                     ]
@@ -669,7 +669,7 @@ class DatabaseSnapshotsController
             // Validate file extension
             $extension = strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_EXTENSION));
             if ($extension !== 'fpb') {
-                return ApiResponse::error('Invalid file type. Only .fpb (FeatherPanel Backup) files are allowed', 'INVALID_FILE_TYPE', 400);
+                return ApiResponse::error('Invalid file type. Only .fpb (AegisOne Backup) files are allowed', 'INVALID_FILE_TYPE', 400);
             }
 
             // Check file size (max 1GB for safety)
@@ -937,7 +937,7 @@ class DatabaseSnapshotsController
 
         foreach ($htmlIndicators as $indicator) {
             if (stripos($contentStart, $indicator) !== false) {
-                return ApiResponse::error('Invalid backup file: The file appears to contain HTML content instead of SQL. This usually means the file is corrupted, was downloaded incorrectly, or is not a valid FeatherPanel Backup (.fpb) file. Please try downloading the backup again or create a new snapshot.', 'INVALID_SQL_CONTENT', 400);
+                return ApiResponse::error('Invalid backup file: The file appears to contain HTML content instead of SQL. This usually means the file is corrupted, was downloaded incorrectly, or is not a valid AegisOne Backup (.fpb) file. Please try downloading the backup again or create a new snapshot.', 'INVALID_SQL_CONTENT', 400);
             }
         }
 
@@ -974,7 +974,7 @@ class DatabaseSnapshotsController
         }
 
         if (!$hasSqlKeyword) {
-            return ApiResponse::error('Invalid backup file: The file does not appear to contain valid SQL statements. This usually means the file is corrupted or is not a valid FeatherPanel Backup (.fpb) file. Please try downloading the backup again or create a new snapshot.', 'INVALID_SQL_CONTENT', 400);
+            return ApiResponse::error('Invalid backup file: The file does not appear to contain valid SQL statements. This usually means the file is corrupted or is not a valid AegisOne Backup (.fpb) file. Please try downloading the backup again or create a new snapshot.', 'INVALID_SQL_CONTENT', 400);
         }
 
         return null;
@@ -1029,7 +1029,7 @@ class DatabaseSnapshotsController
 
             // Write SQL to temporary file and use mysql command to import
             // This properly handles multi-line statements, comments, and all SQL (like MythicalDash)
-            $tempFile = sys_get_temp_dir() . '/featherpanel_restore_' . uniqid() . '.sql';
+            $tempFile = sys_get_temp_dir() . '/aegisone_restore_' . uniqid() . '.sql';
             if (file_put_contents($tempFile, $sql) === false) {
                 throw new \Exception('Failed to write temporary SQL file');
             }
@@ -1111,7 +1111,7 @@ class DatabaseSnapshotsController
     private function runMigrations(\PDO $pdo): void
     {
         // Create migrations table if it doesn't exist
-        $migrationSQL = "CREATE TABLE IF NOT EXISTS `featherpanel_migrations` (
+        $migrationSQL = "CREATE TABLE IF NOT EXISTS `aegisone_migrations` (
             `id` INT NOT NULL AUTO_INCREMENT COMMENT 'The id of the migration!',
             `script` TEXT NOT NULL COMMENT 'The script to be migrated!',
             `migrated` ENUM('true','false') NOT NULL DEFAULT 'true' COMMENT 'Did we migrate this already?',
@@ -1135,7 +1135,7 @@ class DatabaseSnapshotsController
                 : 'addon:' . $addonName . ':' . $migrationName;
 
             // Check if migration already executed (shouldn't happen in fresh restore, but check anyway)
-            $stmt = $pdo->prepare("SELECT COUNT(*) FROM featherpanel_migrations WHERE script = :script AND migrated = 'true'");
+            $stmt = $pdo->prepare("SELECT COUNT(*) FROM aegisone_migrations WHERE script = :script AND migrated = 'true'");
             $stmt->execute(['script' => $scriptIdentifier]);
             $migrationExists = $stmt->fetchColumn();
 
@@ -1159,7 +1159,7 @@ class DatabaseSnapshotsController
             $pdo->exec($migrationContent);
 
             // Save migration record
-            $stmt = $pdo->prepare('INSERT INTO featherpanel_migrations (script, migrated) VALUES (:script, :migrated)');
+            $stmt = $pdo->prepare('INSERT INTO aegisone_migrations (script, migrated) VALUES (:script, :migrated)');
             $stmt->execute([
                 'script' => $scriptIdentifier,
                 'migrated' => 'true',

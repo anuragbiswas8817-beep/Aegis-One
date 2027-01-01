@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,9 +16,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { Dialog, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Label } from '@/components/ui/label';
 import type { ServerFolder } from '@/types/server';
 
@@ -60,7 +60,7 @@ export function FolderDialog({ isOpen, onClose, onSave, editingFolder, formData,
             </div>
 
             <DialogFooter className='gap-3'>
-                <Button onClick={onSave} disabled={!formData.name.trim()} className='flex-1' data-fp-save-shortcut>
+                <Button onClick={onSave} disabled={!formData.name.trim()} className='flex-1' data-aegisone-save-shortcut>
                     {editingFolder ? t('servers.saveChanges') : t('servers.createFolder')}
                 </Button>
                 <Button variant='secondary' onClick={onClose}>

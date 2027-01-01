@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -14,7 +14,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
 import { useMemo, useState } from 'react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import {
     Dialog,
     DialogContent,
@@ -24,7 +24,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { useFileManagerApi } from '@/contexts/FileManagerApiContext';
-import { filterFeatherTrashNames } from '@/lib/feather-trash';
+import { filterAegisOneTrashNames } from '@/lib/aegisone-trash';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
@@ -45,7 +45,7 @@ interface DeleteDialogProps {
 function DeleteFileList({ files }: { files: string[] }) {
     if (files.length === 0) return null;
     return (
-        <div className='fp-surface-inset max-h-36 overflow-y-auto rounded-lg border p-3'>
+        <div className='aegisone-surface-inset max-h-36 overflow-y-auto rounded-lg border p-3'>
             <ul className='space-y-1'>
                 {files.map((f) => (
                     <li key={f} className='text-foreground truncate font-mono text-xs'>
@@ -67,7 +67,7 @@ export function DeleteDialog({ open, onOpenChange, uuid, root, files, onSuccess 
     const trashEnabled =
         isEnabled(settings?.file_trash_enabled) &&
         supportsDaemonFeature(server?.node?.capabilities, 'trash', server?.node?.daemon_type);
-    const safeFiles = useMemo(() => filterFeatherTrashNames(files), [files]);
+    const safeFiles = useMemo(() => filterAegisOneTrashNames(files), [files]);
 
     const handleClose = (next: boolean) => {
         if (!loading) onOpenChange(next);

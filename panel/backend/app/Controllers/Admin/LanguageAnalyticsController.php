@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -105,7 +105,7 @@ class LanguageAnalyticsController
         // Get language distribution
         $stmt = $pdo->prepare('
             SELECT locale, COUNT(*) as user_count
-            FROM featherpanel_users
+            FROM aegisone_users
             GROUP BY locale
             ORDER BY user_count DESC
         ');
@@ -113,7 +113,7 @@ class LanguageAnalyticsController
         $languages = $stmt->fetchAll(\PDO::FETCH_ASSOC);
 
         // Get total users
-        $totalStmt = $pdo->prepare('SELECT COUNT(*) FROM featherpanel_users');
+        $totalStmt = $pdo->prepare('SELECT COUNT(*) FROM aegisone_users');
         $totalStmt->execute();
         $total = (int) $totalStmt->fetchColumn();
 
@@ -157,7 +157,7 @@ class LanguageAnalyticsController
                 locale,
                 DATE_FORMAT(first_seen, '%Y-%m') as month,
                 COUNT(*) as count
-            FROM featherpanel_users
+            FROM aegisone_users
             WHERE first_seen >= DATE_SUB(NOW(), INTERVAL 12 MONTH)
             GROUP BY locale, DATE_FORMAT(first_seen, '%Y-%m')
             ORDER BY month ASC, count DESC

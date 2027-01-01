@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -43,7 +43,7 @@ export function DashboardPanel({
     className?: string;
 }) {
     return (
-        <section className={cn('fp-surface min-w-0 overflow-hidden rounded-lg border', className)}>
+        <section className={cn('aegisone-surface min-w-0 overflow-hidden rounded-lg border', className)}>
             <header className='flex min-w-0 items-center justify-between gap-3 px-4 pt-3 pb-2'>
                 <div className='flex min-w-0 items-center gap-2'>
                     {Icon && <Icon className='text-muted-foreground h-4 w-4 shrink-0' aria-hidden />}
@@ -120,7 +120,7 @@ export function DashboardStatBand({ items, compact = false }: { items: Dashboard
     return (
         <section
             className={cn(
-                'fp-surface grid overflow-hidden rounded-lg border [&>*]:border-[var(--fp-surface-border)]',
+                'aegisone-surface grid overflow-hidden rounded-lg border [&>*]:border-[var(--aegisone-surface-border)]',
                 BAND_COLS[items.length] ?? BAND_COLS[4],
             )}
         >

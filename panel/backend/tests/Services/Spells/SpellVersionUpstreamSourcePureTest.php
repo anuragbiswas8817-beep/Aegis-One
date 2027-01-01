@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,14 +25,14 @@ use App\Services\Spells\SpellVersionService;
  */
 class SpellVersionUpstreamSourcePureTest extends TestCase
 {
-    public function testUpstreamSourcePrefersFeatherCloudIdentifier(): void
+    public function testUpstreamSourcePrefersAegisOneCloudIdentifier(): void
     {
         $source = SpellVersionService::upstreamSource([
             'upstream_identifier' => '  egg-abc  ',
             'update_url' => 'https://example.com/egg.json',
         ]);
         $this->assertSame([
-            'type' => SpellVersionService::SOURCE_FEATHERCLOUD,
+            'type' => SpellVersionService::SOURCE_AEGISONECLOUD,
             'identifier' => 'egg-abc',
         ], $source);
     }

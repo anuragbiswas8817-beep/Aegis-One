@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -13,7 +13,7 @@ by the Free Software Foundation, either version 3 of the License, or
 See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
-import { RowActionsMenu } from '@/components/featherui/DataTable';
+import { RowActionsMenu } from '@/components/aegisoneui/DataTable';
 import { FileThumbnail } from './FileThumbnail';
 import { FileObject } from '@/types/server';
 import { formatFileSize } from '@/lib/utils';
@@ -39,12 +39,12 @@ import {
     CopyPlus,
     Info,
 } from 'lucide-react';
-import { isTrashShortcut } from '@/lib/feather-trash';
+import { isTrashShortcut } from '@/lib/aegisone-trash';
 import Link from 'next/link';
 import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/utils';
 import { pluginActionHooks } from '@/lib/plugin-sdk/action-hooks';
-import { FP_ACTIONS } from '@/lib/plugin-sdk/ids';
+import { AEGISONE_ACTIONS } from '@/lib/plugin-sdk/ids';
 import { isBinaryLikeFileName, isDecompressibleArchiveFileName } from '@/lib/binary-like-file-names';
 import { useTranslation } from '@/contexts/TranslationContext';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -108,7 +108,7 @@ interface FileRowProps {
     currentDirectory: string;
 }
 
-const DRAG_MIME = 'application/x-featherpanel-files';
+const DRAG_MIME = 'application/x-aegisone-files';
 
 interface MenuAction {
     key: string;
@@ -186,13 +186,13 @@ function RowContextMenu({
         <div
             ref={menuRef}
             role='menu'
-            className='fp-menu-surface animate-in fade-in zoom-in-95 fixed z-1000 max-h-[calc(100dvh-1rem)] min-w-48 overflow-y-auto overscroll-contain rounded-lg border p-1 shadow-sm duration-100 focus:outline-none'
+            className='aegisone-menu-surface animate-in fade-in zoom-in-95 fixed z-1000 max-h-[calc(100dvh-1rem)] min-w-48 overflow-y-auto overscroll-contain rounded-lg border p-1 shadow-sm duration-100 focus:outline-none'
             style={{ left: state.x, top: state.y }}
             onContextMenu={(e) => e.preventDefault()}
         >
             {actions.map((a, idx) => (
                 <React.Fragment key={a.key}>
-                    {a.separatorBefore && idx > 0 && <div className='-mx-1 my-1 h-px bg-[var(--fp-surface-border)]' />}
+                    {a.separatorBefore && idx > 0 && <div className='-mx-1 my-1 h-px bg-[var(--aegisone-surface-border)]' />}
                     <button
                         type='button'
                         role='menuitem'
@@ -298,7 +298,7 @@ export function FileRow({
         if (!isAnchor || !row) return;
         // Scroll only the page's own scroll container. Element.scrollIntoView() also scrolls
         // overflow-hidden ancestors, which could shift the whole shell and hide the top bar.
-        const container = row.closest<HTMLElement>('.fp-shell-main');
+        const container = row.closest<HTMLElement>('.aegisone-shell-main');
         if (!container) return;
         const rowRect = row.getBoundingClientRect();
         const boxRect = container.getBoundingClientRect();
@@ -419,7 +419,7 @@ export function FileRow({
         const directory = currentDirectory || '/';
         const fullPath = `${directory === '/' ? '' : directory.replace(/\/$/, '')}/${file.name}`;
         void pluginActionHooks
-            .run(FP_ACTIONS.FILES_CONTEXTMENU, {
+            .run(AEGISONE_ACTIONS.FILES_CONTEXTMENU, {
                 file,
                 path: fullPath,
                 directory: Boolean(file.directory) || !file.isFile,
@@ -534,7 +534,7 @@ export function FileRow({
             onContextMenu={handleContextMenu}
             className={cn(
                 grid
-                    ? 'group fp-surface hover:border-primary/40 relative flex cursor-pointer flex-col items-center gap-2 rounded-lg border px-3 pt-8 pb-3 text-center transition-all select-none'
+                    ? 'group aegisone-surface hover:border-primary/40 relative flex cursor-pointer flex-col items-center gap-2 rounded-lg border px-3 pt-8 pb-3 text-center transition-all select-none'
                     : 'group hover:bg-foreground/[0.03] flex min-h-11 cursor-pointer items-center gap-3 bg-transparent px-4 py-1.5 transition-colors select-none',
                 selected && 'bg-primary/5 dark:bg-primary/10',
                 selected && !grid && 'shadow-[inset_3px_0_0_hsl(var(--primary))]',
@@ -570,7 +570,7 @@ export function FileRow({
                         <div
                             className={cn(
                                 'flex shrink-0 items-center justify-center rounded-lg transition-all',
-                                grid ? 'h-12 w-12 border border-[var(--fp-surface-border)]' : 'h-5 w-5 !bg-transparent',
+                                grid ? 'h-12 w-12 border border-[var(--aegisone-surface-border)]' : 'h-5 w-5 !bg-transparent',
                                 virtualTrash
                                     ? 'border-primary/20 bg-primary/10 text-primary'
                                     : file.isFile
@@ -598,7 +598,7 @@ export function FileRow({
                 <div
                     className={cn(
                         'flex shrink-0 items-center justify-center rounded-lg transition-all',
-                        grid ? 'h-12 w-12 border border-[var(--fp-surface-border)]' : 'h-5 w-5 !bg-transparent',
+                        grid ? 'h-12 w-12 border border-[var(--aegisone-surface-border)]' : 'h-5 w-5 !bg-transparent',
                         virtualTrash
                             ? 'border-primary/20 bg-primary/10 text-primary'
                             : file.isFile

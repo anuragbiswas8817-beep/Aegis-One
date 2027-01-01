@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,7 +31,7 @@ final class UmamiTelemetryState
     public function claim(int $now): ?string
     {
         $token = bin2hex(random_bytes(16));
-        $stmt = $this->db->prepare('UPDATE featherpanel_telemetry_state
+        $stmt = $this->db->prepare('UPDATE aegisone_telemetry_state
             SET lease_token = :token, lease_until = :lease_until
             WHERE service = :service AND lease_until <= :now
             AND (last_success IS NULL OR last_success <= :daily)
@@ -51,7 +51,7 @@ final class UmamiTelemetryState
     public function attempt(string $token, int $now): bool
     {
         $stmt = $this->db
-            ->prepare("UPDATE featherpanel_telemetry_state SET last_attempt = :now, last_result = 'sending'
+            ->prepare("UPDATE aegisone_telemetry_state SET last_attempt = :now, last_result = 'sending'
             WHERE service = 'umami' AND lease_token = :token AND lease_until > :lease_check");
         $stmt->execute([
             'now' => $now,
@@ -65,7 +65,7 @@ final class UmamiTelemetryState
     public function complete(string $token, int $now, bool $success): void
     {
         $stmt = $this->db->prepare(
-            'UPDATE featherpanel_telemetry_state
+            'UPDATE aegisone_telemetry_state
             SET last_result = :result, last_success = ' .
                 ($success ? ':now' : 'last_success') .
                 "
@@ -81,7 +81,7 @@ final class UmamiTelemetryState
     public function release(string $token): void
     {
         $stmt = $this->db
-            ->prepare("UPDATE featherpanel_telemetry_state SET lease_token = NULL, lease_until = 0
+            ->prepare("UPDATE aegisone_telemetry_state SET lease_token = NULL, lease_until = 0
             WHERE service = 'umami' AND lease_token = :token");
         $stmt->execute(['token' => $token]);
     }
@@ -90,7 +90,7 @@ final class UmamiTelemetryState
     {
         $row = $this->db
             ->query(
-                "SELECT last_attempt, last_success, last_result, lease_until FROM featherpanel_telemetry_state WHERE service = 'umami'",
+                "SELECT last_attempt, last_success, last_result, lease_until FROM aegisone_telemetry_state WHERE service = 'umami'",
             )
             ->fetch(\PDO::FETCH_ASSOC);
         if (!$row) {

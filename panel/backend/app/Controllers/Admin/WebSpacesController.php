@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -33,7 +33,7 @@ use App\Helpers\ExternalIdLock;
 use App\Helpers\WebSpaceWafRules;
 use App\Helpers\WebSpacePresenter;
 use App\Helpers\WebSpaceDaemonSync;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\WebSpacePluginEvents;
 use App\Helpers\WebSpaceRuntimeChange;
 use App\Helpers\WebSpaceScheduleTasks;
@@ -48,7 +48,7 @@ use Symfony\Component\HttpFoundation\Response;
 use App\Helpers\WebSpaceInfrastructureReadiness;
 
 /**
- * Admin CRUD for WebSpaces - persists on the panel, then tells FeatherQuilld to pull.
+ * Admin CRUD for WebSpaces - persists on the panel, then tells AegisOneQuilld to pull.
  */
 class WebSpacesController
 {
@@ -648,7 +648,7 @@ class WebSpacesController
         }
 
         // Wings-style: panel POSTs only uuid; daemon pulls config + install from quilld-remote.
-        $daemon = FeatherQuilldClient::createWebSpace(
+        $daemon = AegisOneQuilldClient::createWebSpace(
             $webNode,
             (string) $space['uuid'],
             $startOnCompletion,
@@ -730,7 +730,7 @@ class WebSpacesController
         if (is_array($defaults) && $defaults !== []) {
             $seededSchedules = WebSpaceSchedule::seedFromDefaults((int) $space['id'], $defaults);
             if ($seededSchedules > 0) {
-                $sync = FeatherQuilldClient::syncWebSpaceSchedules($webNode, (string) $space['uuid']);
+                $sync = AegisOneQuilldClient::syncWebSpaceSchedules($webNode, (string) $space['uuid']);
                 if (!$sync['ok']) {
                     App::getInstance(true)->getLogger()->warning(
                         'WebSpace created but default schedule sync failed for ' . ($space['uuid'] ?? '?') .
@@ -770,7 +770,7 @@ class WebSpacesController
         $daemonError = null;
 
         if ($webNode) {
-            $daemon = FeatherQuilldClient::deleteWebSpace($webNode, $uuid);
+            $daemon = AegisOneQuilldClient::deleteWebSpace($webNode, $uuid);
             if (!$daemon['ok'] && ($daemon['status'] ?? 0) !== 404) {
                 $daemonError = $daemon['error'] ?? 'daemon delete failed';
             }
@@ -819,7 +819,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::powerWebSpace($webNode, $uuid, $action);
+        $daemon = AegisOneQuilldClient::powerWebSpace($webNode, $uuid, $action);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon power action failed',
@@ -858,7 +858,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::getWebSpaceStatus($webNode, $uuid);
+        $daemon = AegisOneQuilldClient::getWebSpaceStatus($webNode, $uuid);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon status failed',
@@ -900,7 +900,7 @@ class WebSpacesController
         }
 
         $lines = max(1, min(5000, (int) $request->query->get('lines', 100)));
-        $daemon = FeatherQuilldClient::getWebSpaceLogs($webNode, $uuid, $lines);
+        $daemon = AegisOneQuilldClient::getWebSpaceLogs($webNode, $uuid, $lines);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon logs failed',
@@ -927,7 +927,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::resetWebSpaceBandwidth($webNode, $uuid);
+        $daemon = AegisOneQuilldClient::resetWebSpaceBandwidth($webNode, $uuid);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon bandwidth reset failed',
@@ -957,7 +957,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::getWebSpaceInstallLogs($webNode, $uuid);
+        $daemon = AegisOneQuilldClient::getWebSpaceInstallLogs($webNode, $uuid);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon install logs failed',
@@ -1143,7 +1143,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::abortWebSpaceInstall($webNode, $uuid);
+        $daemon = AegisOneQuilldClient::abortWebSpaceInstall($webNode, $uuid);
         if (!$daemon['ok']) {
             $status = (int) ($daemon['status'] ?? 502);
             if ($status === 404) {
@@ -1183,7 +1183,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::recreateRuntime($webNode, $uuid);
+        $daemon = AegisOneQuilldClient::recreateRuntime($webNode, $uuid);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon recreate failed',
@@ -1225,7 +1225,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::getWebSpaceSsl($webNode, $uuid);
+        $daemon = AegisOneQuilldClient::getWebSpaceSsl($webNode, $uuid);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon SSL status failed',
@@ -1256,7 +1256,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::renewWebSpaceSsl($webNode, $uuid);
+        $daemon = AegisOneQuilldClient::renewWebSpaceSsl($webNode, $uuid);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon SSL renew failed',
@@ -1412,7 +1412,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::getCustomSsl($webNode, $uuid);
+        $daemon = AegisOneQuilldClient::getCustomSsl($webNode, $uuid);
 
         return $daemon['ok']
             ? ApiResponse::success($daemon['body'], 'OK', 200)
@@ -1437,7 +1437,7 @@ class WebSpacesController
             return ApiResponse::error('cert and key files are required', 'MISSING_FILES', 400);
         }
 
-        $daemon = FeatherQuilldClient::uploadCustomSsl(
+        $daemon = AegisOneQuilldClient::uploadCustomSsl(
             $webNode,
             $uuid,
             $cert->getPathname(),
@@ -1464,7 +1464,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::deleteCustomSsl($webNode, $uuid);
+        $daemon = AegisOneQuilldClient::deleteCustomSsl($webNode, $uuid);
         if (!$daemon['ok']) {
             return ApiResponse::error($daemon['error'] ?? 'Delete failed', 'DAEMON_ERROR', 502);
         }
@@ -1486,7 +1486,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::listWebSpaceBackups($webNode, $uuid);
+        $daemon = AegisOneQuilldClient::listWebSpaceBackups($webNode, $uuid);
         if (!$daemon['ok']) {
             return ApiResponse::error($daemon['error'] ?? 'Daemon backup list failed', 'DAEMON_BACKUP_LIST_FAILED', 502, ['daemon' => $daemon]);
         }
@@ -1511,7 +1511,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::reconcileWebSpaceBackups($webNode, $uuid);
+        $daemon = AegisOneQuilldClient::reconcileWebSpaceBackups($webNode, $uuid);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon backup reconcile failed',
@@ -1521,7 +1521,7 @@ class WebSpacesController
             );
         }
 
-        $list = FeatherQuilldClient::listWebSpaceBackups($webNode, $uuid);
+        $list = AegisOneQuilldClient::listWebSpaceBackups($webNode, $uuid);
         if ($list['ok']) {
             \App\Services\Backup\WebSpaceBackupReconciler::sync((int) $space['id'], is_array($list['body']) ? $list['body'] : []);
         }
@@ -1560,7 +1560,7 @@ class WebSpacesController
             App::getInstance(true)->getLogger()->warning('WebSpace DB dump before backup failed: ' . $e->getMessage());
         }
 
-        $daemon = FeatherQuilldClient::createWebSpaceBackup($webNode, $uuid, [
+        $daemon = AegisOneQuilldClient::createWebSpaceBackup($webNode, $uuid, [
             'stop_during_backup' => !empty($content['stop_during_backup']),
             'async' => !isset($content['async']) || !empty($content['async']),
         ]);
@@ -1634,7 +1634,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::deleteWebSpaceBackup($webNode, $uuid, $backupUuid);
+        $daemon = AegisOneQuilldClient::deleteWebSpaceBackup($webNode, $uuid, $backupUuid);
         if (!$daemon['ok'] && ($daemon['status'] ?? 0) !== 404) {
             return ApiResponse::error($daemon['error'] ?? 'Daemon delete backup failed', 'DAEMON_BACKUP_DELETE_FAILED', 502, ['daemon' => $daemon]);
         }
@@ -1686,7 +1686,7 @@ class WebSpacesController
             $payload['paths'] = array_values($paths);
         }
 
-        $daemon = FeatherQuilldClient::restoreWebSpaceBackup($webNode, $uuid, $backupUuid, $payload);
+        $daemon = AegisOneQuilldClient::restoreWebSpaceBackup($webNode, $uuid, $backupUuid, $payload);
         if (!$daemon['ok'] && ($daemon['status'] ?? 0) !== 202) {
             return ApiResponse::error($daemon['error'] ?? 'Daemon restore failed', 'DAEMON_BACKUP_RESTORE_FAILED', 502, ['daemon' => $daemon]);
         }
@@ -1754,7 +1754,7 @@ class WebSpacesController
         }
 
         $directory = (string) $request->query->get('directory', '/');
-        $daemon = FeatherQuilldClient::listWebSpaceBackupFiles($webNode, $uuid, $backupUuid, $directory);
+        $daemon = AegisOneQuilldClient::listWebSpaceBackupFiles($webNode, $uuid, $backupUuid, $directory);
         if (!$daemon['ok']) {
             return ApiResponse::error($daemon['error'] ?? 'Failed to list backup files', 'DAEMON_BACKUP_FILES_FAILED', 502, ['daemon' => $daemon]);
         }
@@ -1774,7 +1774,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::downloadWebSpaceBackup($webNode, $uuid, $backupUuid);
+        $daemon = AegisOneQuilldClient::downloadWebSpaceBackup($webNode, $uuid, $backupUuid);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon backup download failed',
@@ -1822,7 +1822,7 @@ class WebSpacesController
         $filename = $upload->getClientOriginalName() ?: 'backup.tar.gz';
         $mime = $upload->getMimeType() ?: 'application/gzip';
 
-        $daemon = FeatherQuilldClient::importWebSpaceBackup($webNode, $uuid, $tmpPath, $filename, $mime);
+        $daemon = AegisOneQuilldClient::importWebSpaceBackup($webNode, $uuid, $tmpPath, $filename, $mime);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon backup import failed',
@@ -1914,7 +1914,7 @@ class WebSpacesController
         if ($active) {
             $sourceNode = WebNode::getWebNodeById((int) $active['source_web_node_id']);
             if ($sourceNode) {
-                $daemon = FeatherQuilldClient::getTransferStatus($sourceNode, $uuid);
+                $daemon = AegisOneQuilldClient::getTransferStatus($sourceNode, $uuid);
                 if ($daemon['ok'] && is_array($daemon['body'])) {
                     return ApiResponse::success([
                         'transfer_id' => (int) $active['id'],
@@ -2007,14 +2007,14 @@ class WebSpacesController
 
         $webNode = WebNode::getWebNodeById((int) $space['web_node_id']);
         if ($webNode) {
-            FeatherQuilldClient::powerWebSpace($webNode, $uuid, 'stop');
+            AegisOneQuilldClient::powerWebSpace($webNode, $uuid, 'stop');
         }
 
         WebSpace::updateStatus($uuid, 'suspended');
         $space = WebSpace::getByUuid($uuid) ?? $space;
 
         if ($webNode) {
-            FeatherQuilldClient::syncWebSpace($webNode, $uuid);
+            AegisOneQuilldClient::syncWebSpace($webNode, $uuid);
         }
 
         $user = $request->attributes->get('user');
@@ -2043,7 +2043,7 @@ class WebSpacesController
 
         $webNode = WebNode::getWebNodeById((int) $space['web_node_id']);
         if ($webNode) {
-            FeatherQuilldClient::syncWebSpace($webNode, $uuid);
+            AegisOneQuilldClient::syncWebSpace($webNode, $uuid);
         }
 
         $user = $request->attributes->get('user');

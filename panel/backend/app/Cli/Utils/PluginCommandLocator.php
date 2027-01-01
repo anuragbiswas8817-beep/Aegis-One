@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ use App\Plugins\ObsoleteAddons;
  * The addons directory is resolved from the APP_ADDONS_DIR constant (set by the
  * `cli` entry point) and from the location of this file, so discovery works no
  * matter which directory `php cli` is started from (/var/www/html in Docker,
- * /var/www/featherpanel or /var/www/featherpanel/backend on bare metal).
+ * /var/www/aegisone or /var/www/aegisone/backend on bare metal).
  * The old `getcwd()/backend/storage/addons` location is still checked last for
  * backward compatibility.
  */

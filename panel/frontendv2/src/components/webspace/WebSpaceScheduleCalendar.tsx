@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -52,7 +52,7 @@ export function WebSpaceScheduleCalendar({ schedules }: { schedules: CalendarSch
     }, [schedules]);
 
     return (
-        <div className='fp-surface-inset rounded-lg border p-4'>
+        <div className='aegisone-surface-inset rounded-lg border p-4'>
             <div className='mb-3 flex items-center gap-2 text-sm font-semibold'>
                 <CalendarDays className='text-primary h-4 w-4' />
                 {t('webSpaces.schedules.calendar.title')}

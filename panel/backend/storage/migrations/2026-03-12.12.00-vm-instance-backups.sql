@@ -1,5 +1,5 @@
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_vm_instance_backups` (
+	IF NOT EXISTS `aegisone_vm_instance_backups` (
 		`id` int(11) NOT NULL AUTO_INCREMENT,
 		`vm_instance_id` int(11) NOT NULL,
 		`vmid` int(11) NOT NULL,

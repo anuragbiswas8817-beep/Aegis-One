@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -32,7 +32,7 @@ use App\Helpers\WebSpaceWafRules;
 use App\Helpers\WebSpacePresenter;
 use App\Helpers\WebSpaceDaemonSync;
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\WebSpacePluginEvents;
 use App\Helpers\WebSpaceRuntimeChange;
 use App\Helpers\CheckWebSpacePermission;
@@ -163,7 +163,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::getWebSpaceUtilization($webNode, (string) $space['uuid']);
+        $daemon = AegisOneQuilldClient::getWebSpaceUtilization($webNode, (string) $space['uuid']);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon utilization failed',
@@ -201,7 +201,7 @@ class WebSpacesController
         }
 
         $minutes = (int) $request->query->get('minutes', 60);
-        $daemon = FeatherQuilldClient::getWebSpaceUtilizationHistory($webNode, (string) $space['uuid'], $minutes);
+        $daemon = AegisOneQuilldClient::getWebSpaceUtilizationHistory($webNode, (string) $space['uuid'], $minutes);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon utilization failed',
@@ -234,7 +234,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::getWebSpaceBackupJobStatus($webNode, (string) $resolved['space']['uuid'], $jobId);
+        $daemon = AegisOneQuilldClient::getWebSpaceBackupJobStatus($webNode, (string) $resolved['space']['uuid'], $jobId);
         if (!$daemon['ok']) {
             return ApiResponse::error($daemon['error'] ?? 'Job status failed', 'DAEMON_JOB_STATUS_FAILED', 502);
         }
@@ -447,18 +447,18 @@ class WebSpacesController
         }
 
         $uuid = (string) $resolved['space']['uuid'];
-        $read = FeatherQuilldClient::getWebSpaceFileContents($webNode, $uuid, '.featherquilld/php.ini');
+        $read = AegisOneQuilldClient::getWebSpaceFileContents($webNode, $uuid, '.aegisonequilld/php.ini');
         $contents = '';
         if ($read['ok']) {
             $body = $read['body'];
             $contents = is_string($body) ? $body : (is_array($body) ? (string) ($body['data'] ?? $body['contents'] ?? '') : '');
         }
         if ($contents === '') {
-            $contents = "; FeatherQuilld per-site php.ini\nmemory_limit = 256M\nupload_max_filesize = 64M\npost_max_size = 64M\nmax_execution_time = 120\n";
+            $contents = "; AegisOneQuilld per-site php.ini\nmemory_limit = 256M\nupload_max_filesize = 64M\npost_max_size = 64M\nmax_execution_time = 120\n";
         }
 
         return ApiResponse::success([
-            'path' => '.featherquilld/php.ini',
+            'path' => '.aegisonequilld/php.ini',
             'contents' => $contents,
         ], 'OK', 200);
     }
@@ -492,8 +492,8 @@ class WebSpacesController
         }
 
         $uuid = (string) $space['uuid'];
-        FeatherQuilldClient::createWebSpaceDirectory($webNode, $uuid, '.featherquilld');
-        $write = FeatherQuilldClient::writeWebSpaceFile($webNode, $uuid, '.featherquilld/php.ini', $ini);
+        AegisOneQuilldClient::createWebSpaceDirectory($webNode, $uuid, '.aegisonequilld');
+        $write = AegisOneQuilldClient::writeWebSpaceFile($webNode, $uuid, '.aegisonequilld/php.ini', $ini);
         if (!$write['ok']) {
             return ApiResponse::error($write['error'] ?? 'Failed to write php.ini', 'PHP_INI_WRITE_FAILED', 502);
         }
@@ -506,7 +506,7 @@ class WebSpacesController
 
         $recreated = false;
         if ($runtime === 'php') {
-            $recreate = FeatherQuilldClient::recreateRuntime($webNode, $uuid);
+            $recreate = AegisOneQuilldClient::recreateRuntime($webNode, $uuid);
             if (!$recreate['ok']) {
                 return ApiResponse::error(
                     'php.ini saved but runtime recreate failed: ' . ($recreate['error'] ?? 'unknown'),
@@ -520,7 +520,7 @@ class WebSpacesController
         \App\Helpers\WebSpaceActivityLogger::log($space, $resolved['user'], 'webspace.php_ini.updated', []);
 
         return ApiResponse::success([
-            'path' => '.featherquilld/php.ini',
+            'path' => '.aegisonequilld/php.ini',
             'runtime_recreated' => $recreated,
         ], 'php.ini saved', 200);
     }
@@ -543,7 +543,7 @@ class WebSpacesController
         }
 
         $uuid = (string) $resolved['space']['uuid'];
-        $read = FeatherQuilldClient::getWebSpaceFileContents($webNode, $uuid, '.featherquilld/php-extensions.json');
+        $read = AegisOneQuilldClient::getWebSpaceFileContents($webNode, $uuid, '.aegisonequilld/php-extensions.json');
         $extensions = [];
         if ($read['ok']) {
             $body = $read['body'];
@@ -572,7 +572,7 @@ class WebSpacesController
         sort($selected);
 
         return ApiResponse::success([
-            'path' => '.featherquilld/php-extensions.json',
+            'path' => '.aegisonequilld/php-extensions.json',
             'catalog' => $catalog,
             'baseline' => ['mysqli', 'pdo_mysql', 'opcache'],
             'extensions' => $selected,
@@ -617,8 +617,8 @@ class WebSpacesController
 
         $uuid = (string) $space['uuid'];
         $json = json_encode(['extensions' => $selected], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n";
-        FeatherQuilldClient::createWebSpaceDirectory($webNode, $uuid, '.featherquilld');
-        $write = FeatherQuilldClient::writeWebSpaceFile($webNode, $uuid, '.featherquilld/php-extensions.json', $json);
+        AegisOneQuilldClient::createWebSpaceDirectory($webNode, $uuid, '.aegisonequilld');
+        $write = AegisOneQuilldClient::writeWebSpaceFile($webNode, $uuid, '.aegisonequilld/php-extensions.json', $json);
         if (!$write['ok']) {
             return ApiResponse::error($write['error'] ?? 'Failed to write php-extensions.json', 'PHP_EXTENSIONS_WRITE_FAILED', 502);
         }
@@ -631,7 +631,7 @@ class WebSpacesController
 
         $recreated = false;
         if ($runtime === 'php') {
-            $recreate = FeatherQuilldClient::recreateRuntime($webNode, $uuid);
+            $recreate = AegisOneQuilldClient::recreateRuntime($webNode, $uuid);
             if (!$recreate['ok']) {
                 return ApiResponse::error(
                     'Extensions saved but runtime recreate failed: ' . ($recreate['error'] ?? 'unknown'),
@@ -647,7 +647,7 @@ class WebSpacesController
         ]);
 
         return ApiResponse::success([
-            'path' => '.featherquilld/php-extensions.json',
+            'path' => '.aegisonequilld/php-extensions.json',
             'extensions' => $selected,
             'runtime_recreated' => $recreated,
         ], 'PHP extensions saved', 200);
@@ -671,7 +671,7 @@ class WebSpacesController
         }
 
         $uuid = (string) $resolved['space']['uuid'];
-        $read = FeatherQuilldClient::getWebSpaceRedis($webNode, $uuid);
+        $read = AegisOneQuilldClient::getWebSpaceRedis($webNode, $uuid);
         $enabled = false;
         $host = 'redis';
         $port = 6379;
@@ -722,12 +722,12 @@ class WebSpacesController
         }
 
         $uuid = (string) $space['uuid'];
-        $result = FeatherQuilldClient::setWebSpaceRedis($webNode, $uuid, $enabled);
+        $result = AegisOneQuilldClient::setWebSpaceRedis($webNode, $uuid, $enabled);
         if (!$result['ok']) {
             return ApiResponse::error($result['error'] ?? 'Failed to update Redis', 'REDIS_WRITE_FAILED', 502);
         }
 
-        $read = FeatherQuilldClient::getWebSpaceRedis($webNode, $uuid);
+        $read = AegisOneQuilldClient::getWebSpaceRedis($webNode, $uuid);
         $body = is_array($read['body']) ? $read['body'] : [];
         $enabled = !empty($body['enabled']);
         $password = (string) ($body['password'] ?? '');
@@ -769,7 +769,7 @@ class WebSpacesController
             $content = [];
         }
 
-        $scan = FeatherQuilldClient::startWebSpaceMalwareScan(
+        $scan = AegisOneQuilldClient::startWebSpaceMalwareScan(
             $webNode,
             (string) $space['uuid'],
             ['async' => array_key_exists('async', $content) ? !empty($content['async']) : true],
@@ -806,7 +806,7 @@ class WebSpacesController
         $uuid = (string) $space['uuid'];
         $jobId = trim((string) $request->query->get('job_id', ''));
         if ($jobId !== '') {
-            $job = FeatherQuilldClient::getWebSpaceMalwareScanJob($webNode, $uuid, $jobId);
+            $job = AegisOneQuilldClient::getWebSpaceMalwareScanJob($webNode, $uuid, $jobId);
             if (!$job['ok']) {
                 return ApiResponse::error($job['error'] ?? 'Job not found', 'MALWARE_JOB_NOT_FOUND', 404);
             }
@@ -814,8 +814,8 @@ class WebSpacesController
             return ApiResponse::success($job['body'], 'OK', 200);
         }
 
-        $probe = FeatherQuilldClient::probeWebSpaceMalwareScan($webNode);
-        $last = FeatherQuilldClient::getWebSpaceMalwareScanLast($webNode, $uuid);
+        $probe = AegisOneQuilldClient::probeWebSpaceMalwareScan($webNode);
+        $last = AegisOneQuilldClient::getWebSpaceMalwareScanLast($webNode, $uuid);
 
         return ApiResponse::success([
             'probe' => is_array($probe['body']) ? $probe['body'] : null,
@@ -866,7 +866,7 @@ class WebSpacesController
 
         $webNode = WebNode::getWebNodeById((int) $space['web_node_id']);
         if ($webNode) {
-            FeatherQuilldClient::syncWebSpaceSchedules($webNode, (string) $space['uuid']);
+            AegisOneQuilldClient::syncWebSpaceSchedules($webNode, (string) $space['uuid']);
         }
 
         \App\Helpers\WebSpaceActivityLogger::log($space, $resolved['user'], 'webspace.malware_scan.scheduled', [
@@ -916,7 +916,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::powerWebSpace($webNode, $uuid, $action);
+        $daemon = AegisOneQuilldClient::powerWebSpace($webNode, $uuid, $action);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon power action failed',
@@ -958,7 +958,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::getWebSpaceStatus($webNode, $uuid);
+        $daemon = AegisOneQuilldClient::getWebSpaceStatus($webNode, $uuid);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon status failed',
@@ -1008,7 +1008,7 @@ class WebSpacesController
         $query = trim((string) $request->query->get('q', ''));
         $regex = filter_var($request->query->get('regex', false), FILTER_VALIDATE_BOOLEAN);
         $scanLines = max($lines, min(10000, (int) $request->query->get('scan_lines', 10000)));
-        $daemon = FeatherQuilldClient::getWebSpaceLogs(
+        $daemon = AegisOneQuilldClient::getWebSpaceLogs(
             $webNode,
             (string) $space['uuid'],
             $lines,
@@ -1047,7 +1047,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::getWebSpaceInstallLogs($webNode, (string) $space['uuid']);
+        $daemon = AegisOneQuilldClient::getWebSpaceInstallLogs($webNode, (string) $space['uuid']);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon install logs failed',
@@ -1185,7 +1185,7 @@ class WebSpacesController
         }
 
         $uuid = (string) $space['uuid'];
-        $daemon = FeatherQuilldClient::abortWebSpaceInstall($webNode, $uuid);
+        $daemon = AegisOneQuilldClient::abortWebSpaceInstall($webNode, $uuid);
         if (!$daemon['ok']) {
             $httpStatus = (int) ($daemon['status'] ?? 502);
             if ($httpStatus === 404) {
@@ -1223,7 +1223,7 @@ class WebSpacesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $daemon = FeatherQuilldClient::getWebSpaceSsl($webNode, (string) $space['uuid']);
+        $daemon = AegisOneQuilldClient::getWebSpaceSsl($webNode, (string) $space['uuid']);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon SSL status failed',
@@ -1463,7 +1463,7 @@ class WebSpacesController
         if ($active) {
             $sourceNode = WebNode::getWebNodeById((int) $active['source_web_node_id']);
             if ($sourceNode) {
-                $daemon = FeatherQuilldClient::getTransferStatus($sourceNode, $uuid);
+                $daemon = AegisOneQuilldClient::getTransferStatus($sourceNode, $uuid);
                 if ($daemon['ok'] && is_array($daemon['body'])) {
                     return ApiResponse::success([
                         'transfer_id' => (int) $active['id'],

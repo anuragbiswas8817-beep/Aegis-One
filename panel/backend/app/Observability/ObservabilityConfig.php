@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,10 +22,10 @@ use App\App;
 /**
  * Observability settings (Prometheus metrics, structured JSON logs, Loki push).
  *
- * Values live in featherpanel_settings like every other panel setting. They are read
+ * Values live in aegisone_settings like every other panel setting. They are read
  * once per request (and at most every few seconds in long-running CLI/cron processes)
  * and never throw: the logger depends on them, so a missing database simply means
- * "everything off" (or whatever the FEATHERPANEL_LOG_* environment overrides say).
+ * "everything off" (or whatever the AEGISONE_LOG_* environment overrides say).
  */
 final class ObservabilityConfig
 {
@@ -39,7 +39,7 @@ final class ObservabilityConfig
     public const METRICS_NODE_PROBES = 'observability_metrics_node_probes';
 
     public const LOG_JSON_ENABLED = 'observability_log_json_enabled';
-    /** file (storage/logs/featherpanel.json.log), stderr (container logs) or both. */
+    /** file (storage/logs/aegisone.json.log), stderr (container logs) or both. */
     public const LOG_JSON_TARGET = 'observability_log_json_target';
     public const LOG_ACCESS_ENABLED = 'observability_log_access_enabled';
     public const LOG_MIN_LEVEL = 'observability_log_min_level';
@@ -185,11 +185,11 @@ final class ObservabilityConfig
         $accessEnabled = $bool($raw[self::LOG_ACCESS_ENABLED] ?? null);
 
         // Environment overrides let containers ship JSON logs before the database is reachable.
-        $envFormat = strtolower(trim((string) App::env('FEATHERPANEL_LOG_FORMAT', '')));
+        $envFormat = strtolower(trim((string) App::env('AEGISONE_LOG_FORMAT', '')));
         if ($envFormat === 'json') {
             $jsonEnabled = true;
         }
-        $envTarget = strtolower(trim((string) App::env('FEATHERPANEL_LOG_JSON_TARGET', '')));
+        $envTarget = strtolower(trim((string) App::env('AEGISONE_LOG_JSON_TARGET', '')));
         if (in_array($envTarget, self::JSON_TARGETS, true)) {
             $target = $envTarget;
         }

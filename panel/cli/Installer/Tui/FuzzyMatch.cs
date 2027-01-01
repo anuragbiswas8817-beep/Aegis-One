@@ -1,4 +1,4 @@
-namespace FeatherCli.Installer.Tui;
+namespace AegisOneCli.Installer.Tui;
 
 /// <summary>The command palette's matcher.</summary>
 public static class FuzzyMatch

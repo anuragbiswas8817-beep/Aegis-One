@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -79,7 +79,7 @@ class Proxmox
         $baseHeaders = [
             'Authorization' => $this->tokenHeader,
             'Accept' => 'application/json',
-            'User-Agent' => 'FeatherPanel-Proxmox-Client',
+            'User-Agent' => 'AegisOne-Proxmox-Client',
         ];
 
         $this->client = new Client([
@@ -541,7 +541,7 @@ class Proxmox
                     'verify' => !$this->tlsNoVerify,
                     'headers' => array_merge([
                         'Accept' => 'application/json',
-                        'User-Agent' => 'FeatherPanel-Proxmox-Client',
+                        'User-Agent' => 'AegisOne-Proxmox-Client',
                     ], $extraHeaders),
                 ]);
                 $response = $client->post($path, $options);
@@ -861,7 +861,7 @@ class Proxmox
         try {
             $baseHeaders = [
                 'Accept' => 'application/json',
-                'User-Agent' => 'FeatherPanel-Proxmox-Client',
+                'User-Agent' => 'AegisOne-Proxmox-Client',
             ];
             $loginClient = new Client([
                 'base_uri' => $this->baseUrl,

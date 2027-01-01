@@ -5,4 +5,4 @@ target/
 .git
 .gitignore
 docker-compose.yml
-featherpanel-runner.service
+aegisone-runner.service

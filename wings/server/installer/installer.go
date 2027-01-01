@@ -5,8 +5,8 @@ import (
 	"emperror.dev/errors"
 	"github.com/asaskevich/govalidator"
 
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/server"
+	"github.com/mythicalltd/aegisonewings/remote"
+	"github.com/mythicalltd/aegisonewings/server"
 )
 
 type Installer struct {

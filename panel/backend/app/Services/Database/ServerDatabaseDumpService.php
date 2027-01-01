@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,10 +30,10 @@ class ServerDatabaseDumpService
     /**
      * Default directory for scheduled database dumps on the server filesystem.
      */
-    public const DEFAULT_BACKUP_DIRECTORY = '/.featherpanel-database-backups';
+    public const DEFAULT_BACKUP_DIRECTORY = '/.aegisone-database-backups';
 
     /**
-     * Legacy dump directory (pre-.featherpanel-database-backups rename).
+     * Legacy dump directory (pre-.aegisone-database-backups rename).
      */
     public const LEGACY_BACKUP_DIRECTORY = '/database-backups';
 
@@ -43,9 +43,9 @@ class ServerDatabaseDumpService
      * Formats:
      * - Legacy files: plain ignore string / "[]" / empty → type=files
      * - Files JSON: {"type":"files","ignored_files":"*.log"}
-     * - Database JSON: {"type":"database","databases":"all"|[1,2],"directory":"/.featherpanel-database-backups"}
-     * - Full JSON: {"type":"full","ignored_files":"","databases":"all","directory":"/.featherpanel-database-backups","include_metadata":true,"include_encrypted":false,"include_activities":false}
-     * - Legacy DB: {"database_id":1,"path":"/.featherpanel-database-backups/db.sql"}
+     * - Database JSON: {"type":"database","databases":"all"|[1,2],"directory":"/.aegisone-database-backups"}
+     * - Full JSON: {"type":"full","ignored_files":"","databases":"all","directory":"/.aegisone-database-backups","include_metadata":true,"include_encrypted":false,"include_activities":false}
+     * - Legacy DB: {"database_id":1,"path":"/.aegisone-database-backups/db.sql"}
      *
      * @throws \InvalidArgumentException
      *
@@ -259,7 +259,7 @@ class ServerDatabaseDumpService
     }
 
     /**
-     * Build a default dump path under /.featherpanel-database-backups.
+     * Build a default dump path under /.aegisone-database-backups.
      */
     public static function defaultBackupPath(string $databaseName): string
     {
@@ -290,7 +290,7 @@ class ServerDatabaseDumpService
 
         $exportedAt = date('Y-m-d H:i:s');
         $lines = [
-            '-- FeatherPanel SQL Dump',
+            '-- AegisOne SQL Dump',
             "-- Database: {$database['database']}",
             "-- Generated: {$exportedAt}",
             "-- Host: {$database['database_host']}:{$database['database_port']}",

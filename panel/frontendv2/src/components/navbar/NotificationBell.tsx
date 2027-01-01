@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -331,7 +331,7 @@ export function NotificationBell({ className }: { className?: string }) {
                         </p>
                     ) : items.length === 0 ? (
                         <div className='flex flex-col items-center gap-2 px-4 py-10 text-center'>
-                            <span className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                            <span className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                                 <Bell className='text-muted-foreground h-4 w-4' aria-hidden />
                             </span>
                             <p className='text-foreground text-sm font-medium'>{t('navbar.inbox.emptyTitle')}</p>
@@ -374,7 +374,7 @@ export function NotificationBell({ className }: { className?: string }) {
                                         >
                                             <span
                                                 className={cn(
-                                                    'bg-muted/40 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--fp-surface-border)]',
+                                                    'bg-muted/40 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--aegisone-surface-border)]',
                                                     visual.tone,
                                                 )}
                                             >

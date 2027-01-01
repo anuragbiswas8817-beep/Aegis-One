@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -66,7 +66,7 @@ class UserDataExportPathHelpersPureTest extends TestCase
     public function testNormalizePath(): void
     {
         $this->assertSame('/a/b', $this->invoke('normalizePath', '/a/./b/../b'));
-        $this->assertSame('/var/www', $this->invoke('normalizePath', '/var/www/feather/../'));
+        $this->assertSame('/var/www', $this->invoke('normalizePath', '/var/www/aegisone/../'));
         $this->assertSame('relative/path', $this->invoke('normalizePath', 'relative/./path/../path'));
         $this->assertSame('/', $this->invoke('normalizePath', '/'));
     }

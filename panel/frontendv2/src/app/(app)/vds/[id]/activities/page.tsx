@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useDateFormatOptions, useHideServerIps } from '@/contexts/PreferencesContext';
 import { HIDDEN_IP_PLACEHOLDER, maskIpsInText } from '@/lib/ip-mask';
 import { formatDateTimeInTz } from '@/lib/dateUtils';
-import { ActivityFeed } from '@/components/featherui/ActivityFeed';
+import { ActivityFeed } from '@/components/aegisoneui/ActivityFeed';
 import { useVmInstance } from '@/contexts/VmInstanceContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import { Dialog, DialogFooter, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -48,15 +48,15 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { COLOUR_TONE_TEXT, toneFromClasses } from '@/lib/status-tone';
 
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { VdsPageHeader } from '@/components/vds/VdsPageHeader';
 import { VdsPageLoading } from '@/components/vds/VdsPageLoading';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 interface VmActivityUser {
     username: string;
@@ -490,7 +490,7 @@ export default function VdsActivitiesPage() {
                     <div className='space-y-6 p-2'>
                         <DialogHeader className='mb-0'>
                             <div className='flex items-start gap-4'>
-                                <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                                <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                                     {React.createElement(getEventIcon(selectedItem.event), {
                                         className: cn('h-5 w-5', eventToneText(selectedItem.event)),
                                     })}
@@ -508,7 +508,7 @@ export default function VdsActivitiesPage() {
                         </DialogHeader>
 
                         <div className='space-y-4 px-1'>
-                            <div className='fp-surface-inset space-y-4 rounded-lg border p-5'>
+                            <div className='aegisone-surface-inset space-y-4 rounded-lg border p-5'>
                                 <h3 className='text-muted-foreground text-xs font-semibold'>
                                     {t('serverActivities.details.eventSummary')}
                                 </h3>
@@ -546,7 +546,7 @@ export default function VdsActivitiesPage() {
                             </div>
 
                             {selectedItem.metadata && Object.keys(selectedItem.metadata).length > 0 ? (
-                                <div className='fp-surface-inset space-y-3 rounded-lg border p-5'>
+                                <div className='aegisone-surface-inset space-y-3 rounded-lg border p-5'>
                                     <h3 className='text-muted-foreground text-xs font-semibold'>
                                         {t('ui.vds.activities.metadata')}
                                     </h3>
@@ -571,7 +571,7 @@ export default function VdsActivitiesPage() {
                                 </div>
                             ) : null}
 
-                            <div className='fp-surface-inset space-y-3 rounded-lg border p-4'>
+                            <div className='aegisone-surface-inset space-y-3 rounded-lg border p-4'>
                                 <div className='flex items-center justify-between gap-2'>
                                     <h3 className='text-muted-foreground text-xs font-semibold'>
                                         {t('ui.vds.activities.rawPayload')}

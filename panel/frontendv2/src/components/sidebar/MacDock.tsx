@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -116,7 +116,7 @@ export function MacDockProvider({
         if (!shell) return;
 
         const onWheel = (event: WheelEvent) => {
-            const track = shell.querySelector<HTMLElement>('.fp-mac-dock-track-scroll');
+            const track = shell.querySelector<HTMLElement>('.aegisone-mac-dock-track-scroll');
             if (!track || track.scrollWidth <= track.clientWidth) return;
             event.preventDefault();
             track.scrollLeft += event.deltaY + event.deltaX;
@@ -130,7 +130,7 @@ export function MacDockProvider({
         <MacDockContext.Provider value={{ metrics, expanded, showItemLabels, sidebarGlow }}>
             <div
                 ref={shellRef}
-                className={cn('fp-mac-dock-provider flex min-w-0 items-center overflow-visible', className)}
+                className={cn('aegisone-mac-dock-provider flex min-w-0 items-center overflow-visible', className)}
                 style={{
                     minHeight: metrics.tile + metrics.padY * 2 + (showItemLabels ? metrics.caption + 2 : 0),
                     gap: metrics.gap,
@@ -152,10 +152,10 @@ export function MacDockTrack({ className, children }: MacDockTrackProps) {
     const scrollRef = useHorizontalWheelScroll<HTMLDivElement>();
 
     return (
-        <div className={cn('fp-mac-dock-track relative min-w-0 flex-1 overflow-visible', className)}>
+        <div className={cn('aegisone-mac-dock-track relative min-w-0 flex-1 overflow-visible', className)}>
             <div
                 ref={scrollRef}
-                className='fp-mac-dock-track-scroll hide-scrollbar flex h-full items-center overflow-x-auto overflow-y-visible'
+                className='aegisone-mac-dock-track-scroll hide-scrollbar flex h-full items-center overflow-x-auto overflow-y-visible'
                 style={{ gap: metrics.gap, paddingBlock: metrics.padY }}
             >
                 {/* mx-auto centers when the row fits; when it overflows, margins collapse and scroll starts at the left */}
@@ -176,7 +176,7 @@ export function MacDockCategory({ label }: MacDockCategoryProps) {
     // as a hover hint, without the pills that used to take a tile's worth of space.
     return (
         <div
-            className='fp-mac-dock-category flex shrink-0 items-center self-stretch px-1'
+            className='aegisone-mac-dock-category flex shrink-0 items-center self-stretch px-1'
             role='separator'
             aria-orientation='vertical'
             aria-label={label}
@@ -232,7 +232,7 @@ function DockTooltip({
         >
             <div
                 className={cn(
-                    'fp-surface text-card-foreground relative rounded-lg border px-3 py-2 text-sm font-semibold shadow-lg',
+                    'aegisone-surface text-card-foreground relative rounded-lg border px-3 py-2 text-sm font-semibold shadow-lg',
                     'max-w-[min(18rem,90vw)] truncate whitespace-nowrap',
                 )}
             >
@@ -266,9 +266,9 @@ export function MacDockItem({ label, active, className, children }: MacDockItemP
 
     const glowClass =
         sidebarGlow === 'accent' && active
-            ? 'fp-dock-item-glow-accent'
+            ? 'aegisone-dock-item-glow-accent'
             : sidebarGlow === 'subtle' && active
-              ? 'fp-dock-item-glow-subtle'
+              ? 'aegisone-dock-item-glow-subtle'
               : '';
 
     const onEnter = () => {
@@ -280,7 +280,7 @@ export function MacDockItem({ label, active, className, children }: MacDockItemP
     return (
         <div
             ref={ref}
-            className={cn('fp-mac-dock-item relative shrink-0 overflow-visible', hovered && 'z-20', className)}
+            className={cn('aegisone-mac-dock-item relative shrink-0 overflow-visible', hovered && 'z-20', className)}
             style={{ width: slotWidth }}
             onMouseEnter={onEnter}
             onMouseLeave={() => setHovered(false)}

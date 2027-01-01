@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -32,7 +32,7 @@ class EventMethodNamingTest extends TestCase
     public function testRegistrationMethodsUseOnPrefixAndStableIds(): void
     {
         $violations = [];
-        $featherpanelCount = 0;
+        $aegisoneCount = 0;
         foreach ($this->eventClasses() as $class) {
             $reflection = new ReflectionClass($class);
             foreach ($reflection->getMethods(ReflectionMethod::IS_PUBLIC | ReflectionMethod::IS_STATIC) as $method) {
@@ -46,14 +46,14 @@ class EventMethodNamingTest extends TestCase
                 $id = $method->invoke(null);
                 if (!is_string($id) || $id === '' || !preg_match('/^[a-z0-9:_.\-]+$/i', $id)) {
                     $violations[] = "{$class}::{$name} returned bad id: " . var_export($id, true);
-                } elseif (str_starts_with($id, 'featherpanel:')) {
-                    ++$featherpanelCount;
+                } elseif (str_starts_with($id, 'aegisone:')) {
+                    ++$aegisoneCount;
                 }
             }
         }
 
         $this->assertSame([], $violations, implode("\n", $violations));
-        $this->assertGreaterThan(50, $featherpanelCount, 'Most event ids should use the featherpanel: namespace');
+        $this->assertGreaterThan(50, $aegisoneCount, 'Most event ids should use the aegisone: namespace');
     }
 
     public function testEveryEventFileMapsToLoadableClass(): void

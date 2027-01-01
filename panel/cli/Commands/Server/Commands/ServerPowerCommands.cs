@@ -1,12 +1,12 @@
 using System.CommandLine;
 using Microsoft.Extensions.DependencyInjection;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
-using FeatherCli.Core.Models;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
+using AegisOneCli.Core.Models;
 using Spectre.Console;
-using ServerModel = FeatherCli.Core.Models.Server;
+using ServerModel = AegisOneCli.Core.Models.Server;
 
-namespace FeatherCli.Commands.Server.Commands;
+namespace AegisOneCli.Commands.Server.Commands;
 
 public class ServerPowerCommands : BaseServerCommand
 {
@@ -18,7 +18,7 @@ public class ServerPowerCommands : BaseServerCommand
         
         startCommand.SetHandler(async (string? uuid) =>
         {
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
 
             if (!await ValidateConfigurationAsync(configManager, apiClient))
@@ -65,7 +65,7 @@ public class ServerPowerCommands : BaseServerCommand
         
         stopCommand.SetHandler(async (string? uuid) =>
         {
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
 
             if (!await ValidateConfigurationAsync(configManager, apiClient))
@@ -112,7 +112,7 @@ public class ServerPowerCommands : BaseServerCommand
         
         restartCommand.SetHandler(async (string? uuid) =>
         {
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
 
             if (!await ValidateConfigurationAsync(configManager, apiClient))
@@ -159,7 +159,7 @@ public class ServerPowerCommands : BaseServerCommand
         
         killCommand.SetHandler(async (string? uuid) =>
         {
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
 
             if (!await ValidateConfigurationAsync(configManager, apiClient))

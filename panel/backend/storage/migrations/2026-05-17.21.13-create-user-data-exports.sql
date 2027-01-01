@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_user_data_exports` (
+CREATE TABLE IF NOT EXISTS `aegisone_user_data_exports` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
     `uuid` CHAR(36) NOT NULL,
     `user_uuid` CHAR(36) NOT NULL,
@@ -20,10 +20,10 @@ CREATE TABLE IF NOT EXISTS `featherpanel_user_data_exports` (
     KEY `user_data_exports_requested_at_index` (`requested_at`),
     CONSTRAINT `user_data_exports_user_uuid_foreign`
         FOREIGN KEY (`user_uuid`)
-        REFERENCES `featherpanel_users` (`uuid`)
+        REFERENCES `aegisone_users` (`uuid`)
         ON DELETE CASCADE,
     CONSTRAINT `user_data_exports_ticket_id_foreign`
         FOREIGN KEY (`ticket_id`)
-        REFERENCES `featherpanel_tickets` (`id`)
+        REFERENCES `aegisone_tickets` (`id`)
         ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

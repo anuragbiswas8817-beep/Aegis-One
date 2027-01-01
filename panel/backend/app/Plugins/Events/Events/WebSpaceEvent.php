@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceCreated(): string
     {
-        return 'featherpanel:webspace:created';
+        return 'aegisone:webspace:created';
     }
 
     /**
@@ -34,7 +34,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceUpdated(): string
     {
-        return 'featherpanel:webspace:updated';
+        return 'aegisone:webspace:updated';
     }
 
     /**
@@ -42,7 +42,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceDeleted(): string
     {
-        return 'featherpanel:webspace:deleted';
+        return 'aegisone:webspace:deleted';
     }
 
     /**
@@ -50,7 +50,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceSuspended(): string
     {
-        return 'featherpanel:webspace:suspended';
+        return 'aegisone:webspace:suspended';
     }
 
     /**
@@ -58,7 +58,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceUnsuspended(): string
     {
-        return 'featherpanel:webspace:unsuspended';
+        return 'aegisone:webspace:unsuspended';
     }
 
     /**
@@ -66,7 +66,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceReinstalled(): string
     {
-        return 'featherpanel:webspace:reinstall';
+        return 'aegisone:webspace:reinstall';
     }
 
     /**
@@ -74,7 +74,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceBackupCreated(): string
     {
-        return 'featherpanel:webspace:backup:create';
+        return 'aegisone:webspace:backup:create';
     }
 
     /**
@@ -82,7 +82,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceBackupDeleted(): string
     {
-        return 'featherpanel:webspace:backup:delete';
+        return 'aegisone:webspace:backup:delete';
     }
 
     /**
@@ -90,7 +90,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceBackupRestored(): string
     {
-        return 'featherpanel:webspace:backup:restore';
+        return 'aegisone:webspace:backup:restore';
     }
 
     /**
@@ -98,7 +98,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceSubuserCreated(): string
     {
-        return 'featherpanel:webspace:subuser:create';
+        return 'aegisone:webspace:subuser:create';
     }
 
     /**
@@ -106,7 +106,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceSubuserUpdated(): string
     {
-        return 'featherpanel:webspace:subuser:update';
+        return 'aegisone:webspace:subuser:update';
     }
 
     /**
@@ -114,7 +114,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceSubuserDeleted(): string
     {
-        return 'featherpanel:webspace:subuser:delete';
+        return 'aegisone:webspace:subuser:delete';
     }
 
     /**
@@ -122,7 +122,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceDatabaseCreated(): string
     {
-        return 'featherpanel:webspace:database:create';
+        return 'aegisone:webspace:database:create';
     }
 
     /**
@@ -130,7 +130,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceDatabaseDeleted(): string
     {
-        return 'featherpanel:webspace:database:delete';
+        return 'aegisone:webspace:database:delete';
     }
 
     /**
@@ -138,7 +138,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceScheduleCreated(): string
     {
-        return 'featherpanel:webspace:schedule:create';
+        return 'aegisone:webspace:schedule:create';
     }
 
     /**
@@ -146,7 +146,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceScheduleUpdated(): string
     {
-        return 'featherpanel:webspace:schedule:update';
+        return 'aegisone:webspace:schedule:update';
     }
 
     /**
@@ -154,7 +154,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceScheduleDeleted(): string
     {
-        return 'featherpanel:webspace:schedule:delete';
+        return 'aegisone:webspace:schedule:delete';
     }
 
     /**
@@ -162,7 +162,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceMailboxCreated(): string
     {
-        return 'featherpanel:webspace:mailbox:create';
+        return 'aegisone:webspace:mailbox:create';
     }
 
     /**
@@ -170,7 +170,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceMailboxDeleted(): string
     {
-        return 'featherpanel:webspace:mailbox:delete';
+        return 'aegisone:webspace:mailbox:delete';
     }
 
     /**
@@ -178,7 +178,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceDirectoryCreated(): string
     {
-        return 'featherpanel:webspace:directory:create';
+        return 'aegisone:webspace:directory:create';
     }
 
     /**
@@ -186,7 +186,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceFilesDeleted(): string
     {
-        return 'featherpanel:webspace:files:delete';
+        return 'aegisone:webspace:files:delete';
     }
 
     /**
@@ -194,7 +194,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceConsoleAccessed(): string
     {
-        return 'featherpanel:webspace:console:access';
+        return 'aegisone:webspace:console:access';
     }
 
     /**
@@ -202,7 +202,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceDnsZoneLinked(): string
     {
-        return 'featherpanel:webspace:dns:zone:linked';
+        return 'aegisone:webspace:dns:zone:linked';
     }
 
     /**
@@ -210,7 +210,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceDnsZoneUnlinked(): string
     {
-        return 'featherpanel:webspace:dns:zone:unlinked';
+        return 'aegisone:webspace:dns:zone:unlinked';
     }
 
     /**
@@ -218,7 +218,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceDnsRecordCreated(): string
     {
-        return 'featherpanel:webspace:dns:record:created';
+        return 'aegisone:webspace:dns:record:created';
     }
 
     /**
@@ -226,7 +226,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceDnsRecordUpdated(): string
     {
-        return 'featherpanel:webspace:dns:record:updated';
+        return 'aegisone:webspace:dns:record:updated';
     }
 
     /**
@@ -234,7 +234,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceDnsRecordDeleted(): string
     {
-        return 'featherpanel:webspace:dns:record:deleted';
+        return 'aegisone:webspace:dns:record:deleted';
     }
 
     /**
@@ -242,7 +242,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceSftpAccountCreated(): string
     {
-        return 'featherpanel:webspace:sftp:account:created';
+        return 'aegisone:webspace:sftp:account:created';
     }
 
     /**
@@ -250,7 +250,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceSftpAccountUpdated(): string
     {
-        return 'featherpanel:webspace:sftp:account:updated';
+        return 'aegisone:webspace:sftp:account:updated';
     }
 
     /**
@@ -258,7 +258,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceSftpAccountDeleted(): string
     {
-        return 'featherpanel:webspace:sftp:account:deleted';
+        return 'aegisone:webspace:sftp:account:deleted';
     }
 
     /**
@@ -266,7 +266,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceSftpPasswordReset(): string
     {
-        return 'featherpanel:webspace:sftp:password:reset';
+        return 'aegisone:webspace:sftp:password:reset';
     }
 
     /**
@@ -274,7 +274,7 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceAppInstalled(): string
     {
-        return 'featherpanel:webspace:app:installed';
+        return 'aegisone:webspace:app:installed';
     }
 
     /**
@@ -282,6 +282,6 @@ class WebSpaceEvent implements PluginEvent
      */
     public static function onWebSpaceAppUpdated(): string
     {
-        return 'featherpanel:webspace:app:updated';
+        return 'aegisone:webspace:app:updated';
     }
 }

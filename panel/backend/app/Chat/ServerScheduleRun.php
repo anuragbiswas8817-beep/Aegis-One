@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class ServerScheduleRun
     public const KEEP_PER_SCHEDULE = 50;
     public const MAX_TRACE_ENTRIES = 250;
 
-    private static string $table = 'featherpanel_server_schedule_runs';
+    private static string $table = 'aegisone_server_schedule_runs';
 
     /**
      * Start a run (or record a skipped one). Returns the run id, or null when the table is missing.

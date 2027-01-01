@@ -11,8 +11,8 @@ import (
 	pkgsftp "github.com/pkg/sftp"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/server"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 )
 
 // Listings that the client has closed do not count towards the limit.

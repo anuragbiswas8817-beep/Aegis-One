@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,8 +18,8 @@ import { toast } from 'sonner';
 import { pluginEventBus } from '@/lib/plugin-sdk/event-bus';
 import { pluginActionHooks } from '@/lib/plugin-sdk/action-hooks';
 import { pluginModalRegistry, pluginSearchRegistry, pluginShortcutRegistry } from '@/lib/plugin-sdk/registries';
-import { FP_ACTIONS, FP_EVENTS } from '@/lib/plugin-sdk/ids';
-import { FEATHERPANEL_HOST_VERSION, type FeatherPanelHostApi } from '@/lib/plugin-sdk/types';
+import { AEGISONE_ACTIONS, AEGISONE_EVENTS } from '@/lib/plugin-sdk/ids';
+import { AEGISONE_HOST_VERSION, type AegisOneHostApi } from '@/lib/plugin-sdk/types';
 
 export type HostApiDeps = {
     getThemeMode: () => 'light' | 'dark';
@@ -34,7 +34,7 @@ export type HostApiDeps = {
 };
 
 async function runApiRequest<T>(method: string, url: string, data?: unknown, config?: AxiosRequestConfig): Promise<T> {
-    const ctx = await pluginActionHooks.run(FP_ACTIONS.API_REQUEST, {
+    const ctx = await pluginActionHooks.run(AEGISONE_ACTIONS.API_REQUEST, {
         method,
         url,
         data,
@@ -67,7 +67,7 @@ async function runApiRequest<T>(method: string, url: string, data?: unknown, con
         }
         return res.data as T;
     } catch (err) {
-        pluginEventBus.emit(FP_EVENTS.API_ERROR, {
+        pluginEventBus.emit(AEGISONE_EVENTS.API_ERROR, {
             method,
             url: finalUrl,
             error: err instanceof Error ? err.message : String(err),
@@ -77,11 +77,11 @@ async function runApiRequest<T>(method: string, url: string, data?: unknown, con
 }
 
 /**
- * Build the window.FeatherPanel v2 host object.
+ * Build the window.AegisOne v2 host object.
  */
-export function createFeatherPanelHostApi(deps: HostApiDeps): FeatherPanelHostApi {
+export function createAegisOneHostApi(deps: HostApiDeps): AegisOneHostApi {
     return {
-        version: FEATHERPANEL_HOST_VERSION,
+        version: AEGISONE_HOST_VERSION,
         events: {
             on: (event, handler) => pluginEventBus.on(event, handler),
             once: (event, handler) => pluginEventBus.once(event, handler),
@@ -113,7 +113,7 @@ export function createFeatherPanelHostApi(deps: HostApiDeps): FeatherPanelHostAp
         },
         navigate: (path: string) => {
             void (async () => {
-                const ctx = await pluginActionHooks.run(FP_ACTIONS.NAV_PUSH, { path });
+                const ctx = await pluginActionHooks.run(AEGISONE_ACTIONS.NAV_PUSH, { path });
                 if (ctx.cancelled) return;
                 const next = typeof ctx.path === 'string' ? ctx.path : path;
                 deps.navigate(next);
@@ -142,4 +142,4 @@ export function createFeatherPanelHostApi(deps: HostApiDeps): FeatherPanelHostAp
     };
 }
 
-export { FEATHERPANEL_HOST_VERSION };
+export { AEGISONE_HOST_VERSION };

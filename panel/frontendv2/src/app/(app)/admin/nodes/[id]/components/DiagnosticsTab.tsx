@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,9 +16,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import React, { useState } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import {
     Activity,
@@ -259,7 +259,7 @@ export function DiagnosticsTab({ nodeId, systemLogsEnabled = false }: Diagnostic
                         </div>
 
                         {options.includeLogs && (
-                            <div className='fp-surface-inset space-y-4 rounded-lg border p-6'>
+                            <div className='aegisone-surface-inset space-y-4 rounded-lg border p-6'>
                                 <div>
                                     <Label className='text-muted-foreground mb-2 block text-xs font-medium'>
                                         {t('admin.node.view.diagnostics.log_lines')}
@@ -280,7 +280,7 @@ export function DiagnosticsTab({ nodeId, systemLogsEnabled = false }: Diagnostic
                         )}
 
                         {options.format === 'url' && (
-                            <div className='fp-surface-inset space-y-4 rounded-lg border p-6'>
+                            <div className='aegisone-surface-inset space-y-4 rounded-lg border p-6'>
                                 <div>
                                     <Label className='text-muted-foreground mb-2 block text-xs font-medium'>
                                         {t('admin.node.view.diagnostics.custom_url')}
@@ -346,7 +346,7 @@ export function DiagnosticsTab({ nodeId, systemLogsEnabled = false }: Diagnostic
                                         {t('common.copy')}
                                     </Button>
                                 </div>
-                                <pre className='fp-surface-inset max-h-[400px] overflow-auto rounded-lg border p-6 font-mono text-xs leading-relaxed whitespace-pre-wrap'>
+                                <pre className='aegisone-surface-inset max-h-[400px] overflow-auto rounded-lg border p-6 font-mono text-xs leading-relaxed whitespace-pre-wrap'>
                                     {Array.isArray(systemLogs) ? systemLogs.join('\n') : systemLogs}
                                 </pre>
                             </div>
@@ -368,7 +368,7 @@ export function DiagnosticsTab({ nodeId, systemLogsEnabled = false }: Diagnostic
                     <div className='space-y-6'>
                         {result.format === 'url' && result.url ? (
                             <div className='space-y-4'>
-                                <div className='fp-surface flex items-center gap-3 rounded-lg border p-4'>
+                                <div className='aegisone-surface flex items-center gap-3 rounded-lg border p-4'>
                                     <CheckCircle2 className='h-5 w-5 text-emerald-500' />
                                     <p className='text-sm font-semibold text-emerald-500'>
                                         {t('admin.node.view.diagnostics.upload_success')}
@@ -401,7 +401,7 @@ export function DiagnosticsTab({ nodeId, systemLogsEnabled = false }: Diagnostic
                                         {t('common.copy')}
                                     </Button>
                                 </div>
-                                <pre className='fp-surface-inset max-h-[500px] overflow-auto rounded-lg border p-6 font-mono text-xs leading-relaxed whitespace-pre-wrap'>
+                                <pre className='aegisone-surface-inset max-h-[500px] overflow-auto rounded-lg border p-6 font-mono text-xs leading-relaxed whitespace-pre-wrap'>
                                     {result.content}
                                 </pre>
                             </div>

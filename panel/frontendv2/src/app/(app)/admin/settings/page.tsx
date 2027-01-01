@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -25,14 +25,14 @@ import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { adminSettingsApi, OrganizedSettings, Setting } from '@/lib/admin-settings-api';
 import { useDemoMode } from '@/hooks/useDemoMode';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { BlockedState } from '@/components/featherui/BlockedState';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { ScrollableTabsList } from '@/components/ui/scrollable-tabs-list';
@@ -66,7 +66,7 @@ import {
 } from 'lucide-react';
 import { reopenSetup } from '@/lib/setup-wizard';
 import { copyToClipboard, cn } from '@/lib/utils';
-import { ImageAttachmentField } from '@/components/featherui/ImageAttachmentField';
+import { ImageAttachmentField } from '@/components/aegisoneui/ImageAttachmentField';
 import {
     formatAdminSettingName,
     matchesAdminSettingQuery,
@@ -83,7 +83,7 @@ interface LogData {
     error?: string;
 }
 
-const UPDATE_PROGRESS_STORAGE_KEY = 'featherpanel:update_in_progress';
+const UPDATE_PROGRESS_STORAGE_KEY = 'aegisone:update_in_progress';
 const UPDATE_PROGRESS_TTL_MS = 10 * 60 * 1000;
 
 function matchesSettingsQuery(
@@ -146,7 +146,7 @@ function SettingFieldRow({
         isBoolSelect
     ) {
         return (
-            <div className='fp-surface-inset hover:border-primary/25 flex flex-row items-center justify-between gap-4 rounded-lg border p-4 transition-colors'>
+            <div className='aegisone-surface-inset hover:border-primary/25 flex flex-row items-center justify-between gap-4 rounded-lg border p-4 transition-colors'>
                 <div className='min-w-0 space-y-0.5 pr-2'>
                     <Label htmlFor={settingKey} className='text-sm font-medium'>
                         {formattedName}
@@ -664,7 +664,7 @@ export default function SettingsPage() {
                             <UploadCloud className='mr-2 h-4 w-4' />
                             {t('admin.settings.actions.upload_logs')}
                         </Button>
-                        <Button onClick={handleSave} disabled={saving} className='shrink-0' data-fp-save-shortcut>
+                        <Button onClick={handleSave} disabled={saving} className='shrink-0' data-aegisone-save-shortcut>
                             {saving ? (
                                 <Loader2 className='mr-2 h-4 w-4 animate-spin' />
                             ) : (
@@ -678,7 +678,7 @@ export default function SettingsPage() {
 
             <WidgetRenderer widgets={getWidgets('admin-settings', 'after-header')} />
 
-            <div className='fp-surface relative rounded-lg border p-1.5'>
+            <div className='aegisone-surface relative rounded-lg border p-1.5'>
                 <Search
                     className='text-muted-foreground pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2'
                     aria-hidden
@@ -716,7 +716,7 @@ export default function SettingsPage() {
                             <select
                                 value={activeTab || categoryKeys[0]}
                                 onChange={(e) => handleCategoryChange(e.target.value)}
-                                className='fp-surface focus-visible:ring-ring h-11 w-full rounded-lg border px-3 text-sm outline-none focus-visible:ring-2'
+                                className='aegisone-surface focus-visible:ring-ring h-11 w-full rounded-lg border px-3 text-sm outline-none focus-visible:ring-2'
                             >
                                 {Object.entries(organizedSettings).map(([key, data]) => (
                                     <option key={key} value={key}>
@@ -833,7 +833,7 @@ export default function SettingsPage() {
                                                     onClick={handleSave}
                                                     disabled={saving}
                                                     className='shrink-0'
-                                                    data-fp-save-shortcut
+                                                    data-aegisone-save-shortcut
                                                 >
                                                     {saving ? (
                                                         <Loader2 className='mr-2 h-4 w-4 animate-spin' />
@@ -941,7 +941,7 @@ export default function SettingsPage() {
                                                                 </Button>
                                                             </div>
                                                         </div>
-                                                        <div className='fp-surface-inset rounded-lg border p-4'>
+                                                        <div className='aegisone-surface-inset rounded-lg border p-4'>
                                                             <p className='text-muted-foreground font-mono text-xs'>
                                                                 <strong className='font-semibold'>
                                                                     {t('ui.admin.settings.troubleshooting')}
@@ -960,8 +960,8 @@ export default function SettingsPage() {
                                                     renderField={(settingKey, currentSetting) => (
                                                         <div
                                                             className={cn(
-                                                                'fp-setting-row',
-                                                                dirtyKeys.has(settingKey) && 'fp-setting-dirty',
+                                                                'aegisone-setting-row',
+                                                                dirtyKeys.has(settingKey) && 'aegisone-setting-dirty',
                                                             )}
                                                         >
                                                             <SettingFieldRow

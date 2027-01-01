@@ -1,17 +1,17 @@
 using System.CommandLine;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
-using FeatherCli.Commands.Server;
-using FeatherCli.Commands.Config;
-using FeatherCli.Commands.Migrate;
-using FeatherCli.Commands.OAuth2;
-using FeatherCli.Commands.Account;
-using FeatherCli.Commands.Update;
-using FeatherCli.Commands.Install;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
+using AegisOneCli.Commands.Server;
+using AegisOneCli.Commands.Config;
+using AegisOneCli.Commands.Migrate;
+using AegisOneCli.Commands.OAuth2;
+using AegisOneCli.Commands.Account;
+using AegisOneCli.Commands.Update;
+using AegisOneCli.Commands.Install;
 
-namespace FeatherCli.Core.Commands;
+namespace AegisOneCli.Core.Commands;
 
 public interface ICommandModule
 {
@@ -46,7 +46,7 @@ public class CommandRegistry
 
     public RootCommand CreateRootCommand()
     {
-        var rootCommand = new RootCommand("FeatherCli - Advanced FeatherPanel CLI tool");
+        var rootCommand = new RootCommand("AegisOneCli - Advanced AegisOne CLI tool");
         
         foreach (var module in _modules)
         {

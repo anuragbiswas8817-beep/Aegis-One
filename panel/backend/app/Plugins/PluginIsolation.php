@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -35,7 +35,7 @@ use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 class PluginIsolation
 {
     public const FAILURE_THRESHOLD = 3;
-    public const SAFE_MODE_ENV = 'FEATHERPANEL_PLUGINS_SAFE_MODE';
+    public const SAFE_MODE_ENV = 'AEGISONE_PLUGINS_SAFE_MODE';
 
     /** Bump to discard cached lint results written by an earlier checker. */
     private const LINT_CACHE_VERSION = 'v2';

@@ -313,7 +313,7 @@ const docTemplate = `{
                         "NodeToken": []
                     }
                 ],
-                "description": "Shows the configured and detected backend, firewall managers found on the host, and for IPv4 and IPv6 whether the FEATHER-ALLOC chain and its jump from DOCKER-USER exist and match the allocations of the servers on this node. Inspecting the rules never changes them.",
+                "description": "Shows the configured and detected backend, firewall managers found on the host, and for IPv4 and IPv6 whether the AEGISONE-ALLOC chain and its jump from DOCKER-USER exist and match the allocations of the servers on this node. Inspecting the rules never changes them.",
                 "produces": [
                     "application/json"
                 ],
@@ -344,7 +344,7 @@ const docTemplate = `{
                         "NodeToken": []
                     }
                 ],
-                "description": "Rewrites the FEATHER-ALLOC chains and their jump from DOCKER-USER so they match the allocations of the servers on this node, or removes them when the feature is off. With dry_run=1 nothing is changed and the planned changes are returned.",
+                "description": "Rewrites the AEGISONE-ALLOC chains and their jump from DOCKER-USER so they match the allocations of the servers on this node, or removes them when the feature is off. With dry_run=1 nothing is changed and the planned changes are returned.",
                 "produces": [
                     "application/json"
                 ],
@@ -4747,7 +4747,7 @@ const docTemplate = `{
                     "default": "auto"
                 },
                 "enabled": {
-                    "description": "Enabled adds an ACCEPT rule for every port allocated to a server on this\nnode to the FEATHER-ALLOC chains, reached from Docker's DOCKER-USER chain.\nThe rules are removed again when an allocation goes away or this is\nturned off. Rules never drop or reject traffic.",
+                    "description": "Enabled adds an ACCEPT rule for every port allocated to a server on this\nnode to the AEGISONE-ALLOC chains, reached from Docker's DOCKER-USER chain.\nThe rules are removed again when an allocation goes away or this is\nturned off. Rules never drop or reject traffic.",
                     "type": "boolean",
                     "default": false
                 }
@@ -4904,9 +4904,9 @@ const docTemplate = `{
                     "default": false
                 },
                 "nginx_config_path": {
-                    "description": "NginxConfigPath is the path where nginx config files will be written.\nDefaults to /etc/nginx/sites-available/featherwings-fastdl",
+                    "description": "NginxConfigPath is the path where nginx config files will be written.\nDefaults to /etc/nginx/sites-available/aegisonewings-fastdl",
                     "type": "string",
-                    "default": "/etc/nginx/sites-available/featherwings-fastdl"
+                    "default": "/etc/nginx/sites-available/aegisonewings-fastdl"
                 },
                 "public_hostname": {
                     "description": "PublicHostname is the hostname clients use in sv_downloadurl (node FQDN).\nWhen empty, falls back to extracting a host from PanelLocation (legacy).",
@@ -5055,9 +5055,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "namespace": {
-                    "description": "Namespace is the PBS namespace for FeatherPanel backups (default \"featherpanel\").",
+                    "description": "Namespace is the PBS namespace for AegisOne backups (default \"aegisone\").",
                     "type": "string",
-                    "default": "featherpanel"
+                    "default": "aegisone"
                 },
                 "password": {
                     "description": "Password is the PBS user password or API token secret (PBS_PASSWORD).",
@@ -5261,7 +5261,7 @@ const docTemplate = `{
                         },
                         "group_file": {
                             "type": "string",
-                            "default": "/etc/featherpanel/group"
+                            "default": "/etc/aegisone/group"
                         },
                         "mount_passwd": {
                             "description": "Passwd controls whether generated passwd and group files are mounted\nread-only in the container at /etc/passwd and /etc/group, so the\ncontainer user has a name and a group.",
@@ -5270,7 +5270,7 @@ const docTemplate = `{
                         },
                         "passwd_file": {
                             "type": "string",
-                            "default": "/etc/featherpanel/passwd"
+                            "default": "/etc/aegisone/passwd"
                         },
                         "rootless": {
                             "description": "Rootless controls settings related to rootless container daemons.",
@@ -5301,7 +5301,7 @@ const docTemplate = `{
                 "username": {
                     "description": "The user that should own all of the server files, and be used for containers.",
                     "type": "string",
-                    "default": "featherpanel"
+                    "default": "aegisone"
                 },
                 "websocketLogCount": {
                     "description": "The number of lines to send when a server connects to the websocket.",
@@ -5367,7 +5367,7 @@ const docTemplate = `{
                 "repoName": {
                     "description": "RepoName defines the default GitHub repository name used for self-updates.",
                     "type": "string",
-                    "default": "featherwings"
+                    "default": "aegisonewings"
                 },
                 "repoOwner": {
                     "description": "RepoOwner defines the default GitHub repository owner used for self-updates.",
@@ -5377,7 +5377,7 @@ const docTemplate = `{
                 "restartCommand": {
                     "description": "RestartCommand, when set, is executed after a successful self-update.",
                     "type": "string",
-                    "default": "systemctl restart featherwings"
+                    "default": "systemctl restart aegisonewings"
                 }
             }
         },
@@ -5633,7 +5633,7 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "updates": {
-                    "description": "Map of dot-notation paths to values, e.g. {\"api.port\": 8080, \"system.root_directory\": \"/var/lib/featherpanel\"}",
+                    "description": "Map of dot-notation paths to values, e.g. {\"api.port\": 8080, \"system.root_directory\": \"/var/lib/aegisone\"}",
                     "type": "object",
                     "additionalProperties": true
                 }
@@ -6606,7 +6606,7 @@ const docTemplate = `{
                     "type": "object",
                     "properties": {
                         "directory": {
-                            "description": "Directory is the relative path within the server directory to serve files from.\nIf empty, serves from the root of the server directory.\nExample: \"csgo\" would serve files from /var/lib/featherpanel/volumes/{uuid}/csgo/",
+                            "description": "Directory is the relative path within the server directory to serve files from.\nIf empty, serves from the root of the server directory.\nExample: \"csgo\" would serve files from /var/lib/aegisone/volumes/{uuid}/csgo/",
                             "type": "string"
                         },
                         "enabled": {
@@ -7071,8 +7071,8 @@ var SwaggerInfo = &swag.Spec{
 	Host:             "",
 	BasePath:         "/",
 	Schemes:          []string{"https", "http"},
-	Title:            "FeatherWings API",
-	Description:      "API documentation for the FeatherWings daemon.",
+	Title:            "AegisOneWings API",
+	Description:      "API documentation for the AegisOneWings daemon.",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
 	LeftDelim:        "{{",

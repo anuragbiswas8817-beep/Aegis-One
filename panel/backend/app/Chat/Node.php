@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,12 +23,12 @@ use Symfony\Component\Yaml\Yaml;
 use App\Helpers\DaemonCapabilities;
 
 /**
- * Node service/model for CRUD operations on the featherpanel_nodes table.
+ * Node service/model for CRUD operations on the aegisone_nodes table.
  */
 class Node
 {
     /**
-     * Backends accepted for the allocation firewall. FeatherWings reserves
+     * Backends accepted for the allocation firewall. AegisOneWings reserves
      * nftables, ufw and firewalld for later versions, so they are not offered.
      */
     public const ALLOCATION_FIREWALL_BACKENDS = ['auto', 'iptables'];
@@ -36,7 +36,7 @@ class Node
     /**
      * @var string The nodes table name
      */
-    private static string $table = 'featherpanel_nodes';
+    private static string $table = 'aegisone_nodes';
 
     /**
      * Whitelist of allowed field names for SQL queries to prevent injection.
@@ -256,7 +256,7 @@ class Node
         if (isset($data['daemon_type'])) {
             $data['daemon_type'] = DaemonCapabilities::normalizeType((string) $data['daemon_type']);
         } else {
-            $data['daemon_type'] = DaemonCapabilities::TYPE_FEATHERWINGS;
+            $data['daemon_type'] = DaemonCapabilities::TYPE_AEGISONEWINGS;
         }
 
         // Handle optional ID for migrations
@@ -448,7 +448,7 @@ class Node
         $params = [];
 
         $sql = 'SELECT n.*, l.name as location_name FROM ' . self::$table . ' n';
-        $sql .= ' LEFT JOIN featherpanel_locations l ON n.location_id = l.id';
+        $sql .= ' LEFT JOIN aegisone_locations l ON n.location_id = l.id';
         $sql .= ' WHERE 1=1';
 
         if (!empty($search)) {
@@ -808,7 +808,7 @@ class Node
         $stmt = $pdo->prepare('
 			SELECT n.*, l.name as location_name, l.description as location_description 
 			FROM ' . self::$table . ' n 
-			LEFT JOIN featherpanel_locations l ON n.location_id = l.id 
+			LEFT JOIN aegisone_locations l ON n.location_id = l.id 
 			WHERE n.id = :id LIMIT 1
 		');
         $stmt->execute(['id' => $id]);
@@ -830,7 +830,7 @@ class Node
         $stmt = $pdo->prepare('
 			SELECT n.*, l.name as location_name, l.description as location_description 
 			FROM ' . self::$table . ' n 
-			LEFT JOIN featherpanel_locations l ON n.location_id = l.id 
+			LEFT JOIN aegisone_locations l ON n.location_id = l.id 
 			ORDER BY n.name ASC
 		');
         $stmt->execute();
@@ -999,7 +999,7 @@ class Node
             $yaml .= "    enabled: false\n";
             $yaml .= '    bind_port: ' . $fastdlPort . "\n";
             $yaml .= '    public_hostname: ' . $fqdn . "\n";
-            $yaml .= "    nginx_config_path: /etc/nginx/sites-available/featherwings-fastdl\n";
+            $yaml .= "    nginx_config_path: /etc/nginx/sites-available/aegisonewings-fastdl\n";
         }
         if ($caps->supports(DaemonCapabilities::FEATURE_INSTALL_EXIT_CODE)) {
             $yaml .= '  check_install_exit_code: ' . (!empty($node['wings_check_install_exit_code']) ? 'true' : 'false') . "\n";

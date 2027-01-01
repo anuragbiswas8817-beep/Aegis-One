@@ -1,6 +1,6 @@
 package backup
 
-import "github.com/mythicalltd/featherwings/system"
+import "github.com/mythicalltd/aegisonewings/system"
 
 func init() {
 	// Reported in /api/system features when the adapter is enabled, configured

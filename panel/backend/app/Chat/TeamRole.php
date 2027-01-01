@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,11 +18,11 @@
 namespace App\Chat;
 
 /**
- * Team roles / permission presets (featherpanel_team_roles).
+ * Team roles / permission presets (aegisone_team_roles).
  */
 class TeamRole
 {
-    private static string $table = 'featherpanel_team_roles';
+    private static string $table = 'aegisone_team_roles';
 
     /**
      * @param list<string> $permissions
@@ -70,7 +70,7 @@ class TeamRole
      */
     public static function listByTeam(int $teamId): array
     {
-        $sql = 'SELECT r.*, (SELECT COUNT(*) FROM featherpanel_team_members m WHERE m.role_id = r.id) AS member_count
+        $sql = 'SELECT r.*, (SELECT COUNT(*) FROM aegisone_team_members m WHERE m.role_id = r.id) AS member_count
             FROM ' . self::$table . ' r WHERE r.team_id = :team_id ORDER BY r.priority DESC, r.name ASC';
         $stmt = Database::getPdoConnection()->prepare($sql);
         $stmt->execute(['team_id' => $teamId]);

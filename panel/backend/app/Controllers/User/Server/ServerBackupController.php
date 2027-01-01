@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -503,7 +503,7 @@ class ServerBackupController
                 $token,
                 $timeout,
                 WingsUrlHelper::isBehindProxy($node),
-                (string) ($node['daemon_type'] ?? 'featherwings')
+                (string) ($node['daemon_type'] ?? 'aegisonewings')
             );
 
             // Panel-managed S3 (presigned uploads) wins when the admin enabled it as default;
@@ -835,7 +835,7 @@ class ServerBackupController
                 $token,
                 $timeout,
                 WingsUrlHelper::isBehindProxy($node),
-                (string) ($node['daemon_type'] ?? 'featherwings')
+                (string) ($node['daemon_type'] ?? 'aegisonewings')
             );
 
             $daemonAdapter = BackupAdapterResolver::toDaemonAdapter($adapter, $wings);

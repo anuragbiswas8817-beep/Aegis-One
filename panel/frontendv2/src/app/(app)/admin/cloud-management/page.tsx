@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { useFeatherCloud, type CloudSummary } from '@/hooks/useFeatherCloud';
+import { useAegisOneCloud, type CloudSummary } from '@/hooks/useAegisOneCloud';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
@@ -40,9 +40,9 @@ import {
     XCircle,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -57,7 +57,7 @@ import {
 const GRANTED_SCOPES = [
     'Read linked cloud connection details',
     'Read linked team profile, members, and credit balance',
-    'Read team marketplace purchases / licenses and download allowed .fpa releases',
+    'Read team marketplace purchases / licenses and download allowed .aegisone releases',
     'Browse Mythic egg catalog and download eggs',
     'Create pastes/logs under the team paste quota; delete team pastes via API',
     'List issue tracker projects; read/create issues; comment on issues (as mapped team members)',
@@ -70,7 +70,7 @@ const NOT_GRANTED_SCOPES = [
     'Cannot change team billing methods, remove members, or manage invoices',
     'Cannot read Mythic account passwords / 2FA / session cookies',
     'Cannot access unrelated teams',
-    'Cannot wipe or take over the FeatherPanel database outside approved cloud scopes',
+    'Cannot wipe or take over the AegisOne database outside approved cloud scopes',
     'Connection can be revoked anytime from here and from Mythic team cloud connections',
 ] as const;
 
@@ -103,7 +103,7 @@ export default function CloudManagementPage() {
     const { t } = useTranslation();
     const { settings: appSettings } = useSettings();
     const router = useRouter();
-    const { fetchSummary } = useFeatherCloud();
+    const { fetchSummary } = useAegisOneCloud();
     const isDemo = appSettings?.app_demo_yes === 'true';
 
     const [linked, setLinked] = useState(false);
@@ -263,7 +263,7 @@ export default function CloudManagementPage() {
 
             {cloudDisabled ? (
                 <PageCard title={t('demo.cloud.title')} icon={AlertTriangle}>
-                    <div className='text-foreground fp-surface-inset flex items-start gap-3 rounded-lg border p-4'>
+                    <div className='text-foreground aegisone-surface-inset flex items-start gap-3 rounded-lg border p-4'>
                         <AlertTriangle className='mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-300' />
                         <p className='text-sm leading-relaxed'>{t('demo.cloud.description')}</p>
                     </div>
@@ -362,7 +362,7 @@ export default function CloudManagementPage() {
                                         <Button
                                             variant='outline'
                                             size='sm'
-                                            onClick={() => router.push('/admin/featherpanel-premium')}
+                                            onClick={() => router.push('/admin/aegisone-premium')}
                                         >
                                             <Crown className='mr-2 h-4 w-4' />
                                             {t('admin.cloud_management.premium.open_page')}
@@ -388,7 +388,7 @@ export default function CloudManagementPage() {
                                             <Button
                                                 variant='outline'
                                                 size='sm'
-                                                onClick={() => router.push('/admin/featherpanel-premium')}
+                                                onClick={() => router.push('/admin/aegisone-premium')}
                                             >
                                                 {t('admin.cloud_management.premium.get_free')}
                                             </Button>

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ final class SentryOptionsPathsPureTest extends TestCase
 
         self::assertNull($opts['dsn']);
         self::assertSame('production', $opts['environment']);
-        self::assertStringStartsWith('featherpanel@', $opts['release']);
+        self::assertStringStartsWith('aegisone@', $opts['release']);
         self::assertSame(1, $opts['http_connect_timeout']);
         self::assertSame(2, $opts['http_timeout']);
         self::assertSame(50, $opts['max_breadcrumbs']);

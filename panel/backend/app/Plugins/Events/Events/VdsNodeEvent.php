@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class VdsNodeEvent implements PluginEvent
      */
     public static function onVdsNodeCreated(): string
     {
-        return 'featherpanel:vds:node:create';
+        return 'aegisone:vds:node:create';
     }
 
     /**
@@ -34,7 +34,7 @@ class VdsNodeEvent implements PluginEvent
      */
     public static function onVdsNodeUpdated(): string
     {
-        return 'featherpanel:vds:node:update';
+        return 'aegisone:vds:node:update';
     }
 
     /**
@@ -42,7 +42,7 @@ class VdsNodeEvent implements PluginEvent
      */
     public static function onVdsNodeDeleted(): string
     {
-        return 'featherpanel:vds:node:delete';
+        return 'aegisone:vds:node:delete';
     }
 
     /**
@@ -50,7 +50,7 @@ class VdsNodeEvent implements PluginEvent
      */
     public static function onVdsNodeIpCreated(): string
     {
-        return 'featherpanel:vds:node:ip:create';
+        return 'aegisone:vds:node:ip:create';
     }
 
     /**
@@ -58,7 +58,7 @@ class VdsNodeEvent implements PluginEvent
      */
     public static function onVdsNodeIpUpdated(): string
     {
-        return 'featherpanel:vds:node:ip:update';
+        return 'aegisone:vds:node:ip:update';
     }
 
     /**
@@ -66,7 +66,7 @@ class VdsNodeEvent implements PluginEvent
      */
     public static function onVdsNodeIpDeleted(): string
     {
-        return 'featherpanel:vds:node:ip:delete';
+        return 'aegisone:vds:node:ip:delete';
     }
 
     /**
@@ -74,7 +74,7 @@ class VdsNodeEvent implements PluginEvent
      */
     public static function onVdsNodeIpPrimarySet(): string
     {
-        return 'featherpanel:vds:node:ip:primary';
+        return 'aegisone:vds:node:ip:primary';
     }
 
     /**
@@ -82,7 +82,7 @@ class VdsNodeEvent implements PluginEvent
      */
     public static function onVdsTemplateCreated(): string
     {
-        return 'featherpanel:vds:template:create';
+        return 'aegisone:vds:template:create';
     }
 
     /**
@@ -90,7 +90,7 @@ class VdsNodeEvent implements PluginEvent
      */
     public static function onVdsTemplateUpdated(): string
     {
-        return 'featherpanel:vds:template:update';
+        return 'aegisone:vds:template:update';
     }
 
     /**
@@ -98,6 +98,6 @@ class VdsNodeEvent implements PluginEvent
      */
     public static function onVdsTemplateDeleted(): string
     {
-        return 'featherpanel:vds:template:delete';
+        return 'aegisone:vds:template:delete';
     }
 }

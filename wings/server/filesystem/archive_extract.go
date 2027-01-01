@@ -10,8 +10,8 @@ import (
 	"emperror.dev/errors"
 	"github.com/mholt/archives"
 
-	"github.com/mythicalltd/featherwings/internal/ufs"
-	"github.com/mythicalltd/featherwings/server/filesystem/archiverext"
+	"github.com/mythicalltd/aegisonewings/internal/ufs"
+	"github.com/mythicalltd/aegisonewings/server/filesystem/archiverext"
 )
 
 // MaxArchiveExtractFiles is the maximum number of files that can be extracted in one request.

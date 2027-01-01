@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -124,7 +124,7 @@ class ServerFromBackupService
             (string) $node['daemon_token'],
             $timeout,
             WingsUrlHelper::isBehindProxy($node),
-            (string) ($node['daemon_type'] ?? 'featherwings')
+            (string) ($node['daemon_type'] ?? 'aegisonewings')
         );
     }
 
@@ -215,7 +215,7 @@ class ServerFromBackupService
         // Local and PBS archives are looked up under the server they were made of, which Wings
         // only does when it knows source_server.
         if ($allowed !== null && !self::nodeSupports($node, self::FEATURE_RESTORE_FROM_SOURCE)) {
-            throw new ServerFromBackupException('This node runs a Wings version that cannot restore another server\'s backup. Update FeatherWings on the node first.', 'NODE_RESTORE_FROM_SOURCE_UNSUPPORTED', 422);
+            throw new ServerFromBackupException('This node runs a Wings version that cannot restore another server\'s backup. Update AegisOneWings on the node first.', 'NODE_RESTORE_FROM_SOURCE_UNSUPPORTED', 422);
         }
 
         return $backup;
@@ -267,7 +267,7 @@ class ServerFromBackupService
     public static function moveServerStatus(int $serverId, string $from, string $to, ?\PDO $pdo = null): bool
     {
         $pdo ??= \App\Chat\Database::getPdoConnection();
-        $stmt = $pdo->prepare('UPDATE featherpanel_servers SET `status` = :to WHERE id = :id AND `status` = :from');
+        $stmt = $pdo->prepare('UPDATE aegisone_servers SET `status` = :to WHERE id = :id AND `status` = :from');
         $stmt->execute(['to' => $to, 'from' => $from, 'id' => $serverId]);
 
         return $stmt->rowCount() > 0;
@@ -565,7 +565,7 @@ class ServerFromBackupService
         }
         $kept = empty($source['id']);
         if ($kept && !self::nodeSupports($node, self::FEATURE_KEEP_ON_DELETE)) {
-            throw new ServerFromBackupException('This node runs a Wings version that cannot serve backups of deleted servers. Update FeatherWings on the node first.', 'NODE_KEEP_UNSUPPORTED', 422);
+            throw new ServerFromBackupException('This node runs a Wings version that cannot serve backups of deleted servers. Update AegisOneWings on the node first.', 'NODE_KEEP_UNSUPPORTED', 422);
         }
         $wingsBaseUrl = WingsUrlHelper::buildFromNode($node);
         $jwt = new \App\Services\Wings\Services\JwtService((string) $node['daemon_token'], \App\Helpers\AppUrlHelper::wingsRemoteUrl(), $wingsBaseUrl);
@@ -667,10 +667,10 @@ class ServerFromBackupService
         $serverId = (int) $server['id'];
         try {
             $pdo->beginTransaction();
-            $lock = $pdo->prepare('SELECT `status`, `suspended` FROM featherpanel_servers WHERE id = :id FOR UPDATE');
+            $lock = $pdo->prepare('SELECT `status`, `suspended` FROM aegisone_servers WHERE id = :id FOR UPDATE');
             $lock->execute(['id' => $serverId]);
             $current = $lock->fetch(\PDO::FETCH_ASSOC) ?: [];
-            $move = $pdo->prepare('UPDATE featherpanel_server_backup_restores SET status = :to, error = :error WHERE id = :id AND status = :from');
+            $move = $pdo->prepare('UPDATE aegisone_server_backup_restores SET status = :to, error = :error WHERE id = :id AND status = :from');
             $move->execute([
                 'to' => $successful ? ServerBackupRestore::STATUS_COMPLETED : ServerBackupRestore::STATUS_FAILED,
                 'error' => $successful ? null : 'Wings reported that the backup could not be restored',

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { useState } from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { Check, Mail, X } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { formatRelativeTime } from '@/lib/dateUtils';
@@ -49,7 +49,7 @@ export function TeamInvitesBanner({ invites, onChanged }: { invites: TeamInvite[
     };
 
     return (
-        <div className='fp-surface space-y-3 rounded-lg border p-4' data-testid='team-invites'>
+        <div className='aegisone-surface space-y-3 rounded-lg border p-4' data-testid='team-invites'>
             <div className='flex items-center gap-2'>
                 <Mail className='text-primary h-4 w-4' />
                 <h2 className='text-sm font-semibold'>{t('teams.invites.title', { count: String(invites.length) })}</h2>
@@ -58,7 +58,7 @@ export function TeamInvitesBanner({ invites, onChanged }: { invites: TeamInvite[
                 {invites.map((invite) => (
                     <div
                         key={invite.team_uuid}
-                        className='fp-surface-inset flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3'
+                        className='aegisone-surface-inset flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3'
                     >
                         <div className='min-w-0'>
                             <p className='truncate text-sm font-semibold'>{invite.team_name}</p>

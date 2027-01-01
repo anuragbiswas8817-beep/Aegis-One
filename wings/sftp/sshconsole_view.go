@@ -5,9 +5,9 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 func sshConfiguredAppName() string {
@@ -67,7 +67,7 @@ func renderSSHWelcomeScreen(sshUser, sidShort, sidFull, state string) string {
 
 	tip := lipMuted.Render("Tip: ") +
 		lipKey.Render(".help") + lipMuted.Render("  ") +
-		lipKey.Render(".featherwings ...") + lipMuted.Render("  ") +
+		lipKey.Render(".aegisonewings ...") + lipMuted.Render("  ") +
 		lipKey.Render(".fw ...")
 
 	daemon := lipMuted.Render("> Daemon  ") +

@@ -99,11 +99,11 @@ zend.assertions = -1' > /usr/local/etc/php/conf.d/custom.ini
 # classic mode.
 ENV PHP_MEMORY_LIMIT=512M \
     PHP_CLI_MEMORY_LIMIT=1024M \
-    FEATHERPANEL_WORKER_MAX_MEMORY=256M \
+    AEGISONE_WORKER_MAX_MEMORY=256M \
     FRANKENPHP_MAX_THREADS=auto \
     FRANKENPHP_MAX_WAIT_TIME=30s \
     FRANKENPHP_WORKER=true \
-    FEATHERPANEL_WORKER_MAX_REQUESTS=500
+    AEGISONE_WORKER_MAX_REQUESTS=500
 
 # Caddy/FrankenPHP configuration (replaces nginx.conf)
 COPY Caddyfile /etc/caddy/Caddyfile
@@ -137,8 +137,8 @@ RUN chmod +x /usr/local/bin/cron-runner.sh
 # Commit the image was built from. CI sets it for development images (docker-dev.yml) so the
 # panel can show it and compare it with the latest nightly; releases leave it empty. Kept this
 # late so a new commit only rebuilds this layer.
-ARG FEATHERPANEL_COMMIT=""
-ENV FEATHERPANEL_COMMIT=${FEATHERPANEL_COMMIT}
+ARG AEGISONE_COMMIT=""
+ENV AEGISONE_COMMIT=${AEGISONE_COMMIT}
 
 # Expose port 80
 EXPOSE 80

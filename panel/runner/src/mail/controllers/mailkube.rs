@@ -94,7 +94,7 @@ mod tests {
         MailConfig {
             transport: "mailkube".into(),
             from: "noreply@example.com".into(),
-            from_name: "FeatherPanel".into(),
+            from_name: "AegisOne".into(),
             api_key: api_key.into(),
             ..Default::default()
         }
@@ -102,7 +102,7 @@ mod tests {
 
     fn expected_payload() -> Value {
         json!({
-            "from": "FeatherPanel <noreply@example.com>",
+            "from": "AegisOne <noreply@example.com>",
             "to": ["user@example.com"],
             "subject": "Welcome",
             "html": "<p>Hello</p>",
@@ -206,7 +206,7 @@ mod tests {
         assert_eq!(headers[header::CONTENT_TYPE], "application/json");
         let user_agent = headers[header::USER_AGENT].to_str().unwrap();
         assert!(
-            user_agent.starts_with("FeatherPanel-async-runner/"),
+            user_agent.starts_with("AegisOne-async-runner/"),
             "{}",
             user_agent
         );

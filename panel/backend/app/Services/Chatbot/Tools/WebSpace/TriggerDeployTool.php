@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ namespace App\Services\Chatbot\Tools\WebSpace;
 
 use App\Chat\WebSpaceSchedule;
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Services\Chatbot\Tools\ToolInterface;
 
 class TriggerDeployTool implements ToolInterface
@@ -45,7 +45,7 @@ class TriggerDeployTool implements ToolInterface
         if ($tasks === []) {
             return ['success' => false, 'error' => 'Schedule has no tasks to run.'];
         }
-        $daemon = FeatherQuilldClient::triggerWebSpaceSchedule($access['webNode'], $access['uuid'], $scheduleId);
+        $daemon = AegisOneQuilldClient::triggerWebSpaceSchedule($access['webNode'], $access['uuid'], $scheduleId);
         if (!$daemon['ok']) {
             return ['success' => false, 'error' => $daemon['error'] ?? 'Failed to trigger schedule'];
         }

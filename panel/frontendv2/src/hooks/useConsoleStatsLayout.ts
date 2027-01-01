@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useCallback, useSyncExternalStore } from 'react';
 
 /** Synced to the account through lib/ui-prefs-sync.ts. */
-export const CONSOLE_STATS_LAYOUT_STORAGE_KEY = 'featherpanel_console_stats_layout';
+export const CONSOLE_STATS_LAYOUT_STORAGE_KEY = 'aegisone_console_stats_layout';
 
 /** `top`: stats as one band above the console. `side`: stats in a column next to the console (wide screens). */
 export type ConsoleStatsLayout = 'top' | 'side';

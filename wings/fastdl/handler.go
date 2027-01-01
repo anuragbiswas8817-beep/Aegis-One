@@ -10,8 +10,8 @@ import (
 
 	"github.com/apex/log"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/server"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/server"
 )
 
 // FastDLHandler handles HTTP requests for the FastDL server.

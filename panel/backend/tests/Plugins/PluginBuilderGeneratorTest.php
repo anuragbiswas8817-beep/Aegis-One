@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -61,7 +61,7 @@ class PluginBuilderGeneratorTest extends TestCase
         $html = PluginBuilderGenerator::previewHtml($spec, $page['blocks'], $page['title'], $page['area'], false);
         $this->assertStringContainsString(PluginBuilderHtml::PREVIEW_MARKER, $html);
         $this->assertStringContainsString('window.__FPB_PREVIEW__=true', $html);
-        $this->assertStringContainsString('/components/_sdk/featherpanel-plugin.js', $html);
+        $this->assertStringContainsString('/components/_sdk/aegisone-plugin.js', $html);
         $this->assertStringContainsString('id="fpb-config"', $html);
     }
 
@@ -144,7 +144,7 @@ class PluginBuilderGeneratorTest extends TestCase
     public function testClassNameAndTableNameHelpers(): void
     {
         $this->assertSame('HelloWorld', PluginBuilderGenerator::className('hello world'));
-        $this->assertSame('featherpanel_demo_players', PluginBuilderGenerator::tableName('demo', 'players'));
+        $this->assertSame('aegisone_demo_players', PluginBuilderGenerator::tableName('demo', 'players'));
         $this->assertSame('server', PluginBuilderGenerator::widgetArea('server-console'));
         $this->assertSame('admin', PluginBuilderGenerator::widgetArea('admin-users'));
         $this->assertSame('client', PluginBuilderGenerator::widgetArea('dashboard'));
@@ -375,7 +375,7 @@ class PluginBuilderGeneratorTest extends TestCase
             ]],
             'power_actions' => [[
                 'id' => 'guard',
-                'target' => 'fp:server:power',
+                'target' => 'aegisone:server:power',
                 'when' => 'kill',
                 'cancel_message' => 'Sure?',
             ]],
@@ -399,7 +399,7 @@ class PluginBuilderGeneratorTest extends TestCase
         $this->assertArrayHasKey('Commands/Hello.php', $generated['files']);
         $this->assertArrayHasKey('Frontend/App/package.json', $generated['files']);
         $this->assertArrayHasKey('Frontend/App/src/App.tsx', $generated['files']);
-        $this->assertStringContainsString('FP.actions.register', $generated['files']['Frontend/index.js']);
+        $this->assertStringContainsString('AEGISONE.actions.register', $generated['files']['Frontend/index.js']);
         $this->assertStringContainsString('cancel_message', $generated['files']['Frontend/index.js']);
     }
 
@@ -434,7 +434,7 @@ class PluginBuilderGeneratorTest extends TestCase
         $this->assertStringContainsString('ALTER TABLE', $upgrade['sql']);
         $this->assertStringContainsString('`qty`', $upgrade['sql']);
         $this->assertStringContainsString('CREATE TABLE IF NOT EXISTS', $upgrade['sql']);
-        $this->assertStringContainsString('featherpanel_schemaplug_logs', $upgrade['sql']);
+        $this->assertStringContainsString('aegisone_schemaplug_logs', $upgrade['sql']);
         $this->assertSame([], $upgrade['warnings']);
         $this->assertNull(PluginBuilderGenerator::schemaUpgrade($current, $current, ['001_schema.sql', '002_schema.sql']));
     }

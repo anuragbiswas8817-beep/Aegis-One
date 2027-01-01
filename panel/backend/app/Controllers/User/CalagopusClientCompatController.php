@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -46,7 +46,7 @@ use App\Controllers\User\Server\CheckSubuserPermissionsTrait;
 /**
  * Calagopus VS Code extension client API compatibility shim.
  *
- * Returns Calagopus-shaped JSON (not FeatherPanel {success,data} wrappers).
+ * Returns Calagopus-shaped JSON (not AegisOne {success,data} wrappers).
  */
 class CalagopusClientCompatController
 {
@@ -439,7 +439,7 @@ class CalagopusClientCompatController
         }
 
         $config = App::getInstance(true)->getConfig();
-        $appName = $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
+        $appName = $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
 
         return $this->json([
             'app' => [
@@ -1398,7 +1398,7 @@ class CalagopusClientCompatController
     }
 
     /**
-     * Panel-mediated recursive copy for FeatherWings and mixed daemon pairs.
+     * Panel-mediated recursive copy for AegisOneWings and mixed daemon pairs.
      *
      * @param array<string, mixed> $sourceNode
      * @param array<string, mixed> $sourceServer
@@ -1635,7 +1635,7 @@ class CalagopusClientCompatController
             'control.stop',
             'control.restart',
             'control.kill',
-            // FeatherWings / Pterodactyl-style
+            // AegisOneWings / Pterodactyl-style
             'files.read',
             'files.write',
             'files.delete',
@@ -1678,7 +1678,7 @@ class CalagopusClientCompatController
         if (!is_array($perms)) {
             $perms = [];
         }
-        // Map FeatherPanel subuser file.* grants onto both singular and plural forms.
+        // Map AegisOne subuser file.* grants onto both singular and plural forms.
         $mapped = [];
         foreach ($perms as $perm) {
             if (!is_string($perm) || $perm === '') {

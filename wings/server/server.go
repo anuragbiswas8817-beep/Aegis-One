@@ -20,19 +20,19 @@ import (
 	"github.com/creasty/defaults"
 	"github.com/goccy/go-json"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/events"
-	"github.com/mythicalltd/featherwings/internal/models"
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/server/backup"
-	"github.com/mythicalltd/featherwings/server/collab"
-	"github.com/mythicalltd/featherwings/server/diff"
-	"github.com/mythicalltd/featherwings/server/filesystem"
-	"github.com/mythicalltd/featherwings/server/filesystem/quotas"
-	"github.com/mythicalltd/featherwings/server/operations"
-	"github.com/mythicalltd/featherwings/server/schedules"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/events"
+	"github.com/mythicalltd/aegisonewings/internal/models"
+	"github.com/mythicalltd/aegisonewings/remote"
+	"github.com/mythicalltd/aegisonewings/server/backup"
+	"github.com/mythicalltd/aegisonewings/server/collab"
+	"github.com/mythicalltd/aegisonewings/server/diff"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/server/filesystem/quotas"
+	"github.com/mythicalltd/aegisonewings/server/operations"
+	"github.com/mythicalltd/aegisonewings/server/schedules"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 // Server is the high level definition for a server instance being controlled
@@ -65,7 +65,7 @@ type Server struct {
 	emitter *events.Bus
 
 	// Defines the process configuration for the server instance. This is dynamically
-	// fetched from the FeatherPanel Server instance each time the server process is
+	// fetched from the AegisOne Server instance each time the server process is
 	// started, and then cached here.
 	procConfig *remote.ProcessConfiguration
 
@@ -106,7 +106,7 @@ type Server struct {
 	logSink     *system.SinkPool
 	installSink *system.SinkPool
 
-	// Tracks Docker runtime health for reconciliation (FeatherPanel#199).
+	// Tracks Docker runtime health for reconciliation (AegisOne#199).
 	runtimeOnce sync.Once
 	runtime     *runtimeTracker
 

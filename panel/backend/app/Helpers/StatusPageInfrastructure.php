@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -94,7 +94,7 @@ final class StatusPageInfrastructure
 
         foreach ($nodes as $node) {
             $started = microtime(true);
-            $probe = FeatherQuilldProbe::probeHealth($node, 3);
+            $probe = AegisOneQuilldProbe::probeHealth($node, 3);
             $latency = (int) round((microtime(true) - $started) * 1000);
             $status = $probe['status'] === 'healthy' ? 'healthy' : 'unhealthy';
             if ($status === 'healthy') {
@@ -199,8 +199,8 @@ final class StatusPageInfrastructure
             $pdo = Database::getPdoConnection();
             $stmt = $pdo->query(
                 "SELECT a.id, a.type, a.severity, a.message, a.created_at, n.name AS node_name
-                 FROM featherpanel_node_alerts a
-                 LEFT JOIN featherpanel_nodes n ON n.id = a.node_id
+                 FROM aegisone_node_alerts a
+                 LEFT JOIN aegisone_nodes n ON n.id = a.node_id
                  WHERE a.status = 'open' AND a.type IN ('node_down', 'disk_full')
                  ORDER BY a.created_at DESC
                  LIMIT 25"

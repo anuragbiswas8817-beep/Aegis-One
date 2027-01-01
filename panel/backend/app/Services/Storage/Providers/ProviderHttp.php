@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,12 +25,12 @@ use App\Services\Storage\StorageException;
  * HTTP access to the fixed cloud provider APIs (Google, Dropbox, Microsoft).
  *
  * These hosts are hard coded, so they need no private-address pinning. For local testing only,
- * FEATHERPANEL_BYO_PROVIDER_MOCK_URL (e.g. http://127.0.0.1:9300) rewrites every provider URL to
+ * AEGISONE_BYO_PROVIDER_MOCK_URL (e.g. http://127.0.0.1:9300) rewrites every provider URL to
  * <mock>/<original host><original path>, which is how the mock provider server is reached.
  */
 final class ProviderHttp
 {
-    public const MOCK_ENV = 'FEATHERPANEL_BYO_PROVIDER_MOCK_URL';
+    public const MOCK_ENV = 'AEGISONE_BYO_PROVIDER_MOCK_URL';
 
     /** Test hook. */
     public static ?Client $client = null;

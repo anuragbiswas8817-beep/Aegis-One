@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
  */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ import { AlertTriangle, Loader2, Wifi, WifiOff } from 'lucide-react';
 import ServerTerminal, { type ServerTerminalRef } from '@/components/server/ServerTerminal';
 import { useQuilldWebSocket, type QuilldStats } from '@/hooks/useQuilldWebSocket';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 
 interface WebSpaceTerminalPanelProps {
     jwtEndpoint: string;
@@ -82,17 +82,17 @@ export function WebSpaceTerminalPanel({
     const handleInstallStarted = useCallback(() => {
         if (installStartedRef.current) return;
         installStartedRef.current = true;
-        terminalRef.current?.writeln('\u001b[33m[FeatherPanel] Install started...\u001b[0m');
+        terminalRef.current?.writeln('\u001b[33m[AegisOne] Install started...\u001b[0m');
     }, []);
 
     const handleInstallCompleted = useCallback(() => {
-        terminalRef.current?.writeln('\u001b[32m[FeatherPanel] Install completed.\u001b[0m');
+        terminalRef.current?.writeln('\u001b[32m[AegisOne] Install completed.\u001b[0m');
         onInstallCompleted?.();
     }, [onInstallCompleted]);
 
     const handleInstallFailed = useCallback(
         (message: string) => {
-            terminalRef.current?.writeln(`\u001b[31m[FeatherPanel] Install failed: ${message}\u001b[0m`);
+            terminalRef.current?.writeln(`\u001b[31m[AegisOne] Install failed: ${message}\u001b[0m`);
             onInstallFailed?.(message);
         },
         [onInstallFailed],
@@ -183,7 +183,7 @@ export function WebSpaceTerminalPanel({
             {enabled && connectionStatus !== 'connected' && connectionStatus !== 'idle' && (
                 <div
                     role='status'
-                    className={`fp-surface-inset flex shrink-0 items-center gap-3 rounded-lg border px-3.5 py-2.5 text-sm ${connectionInfo.border}`}
+                    className={`aegisone-surface-inset flex shrink-0 items-center gap-3 rounded-lg border px-3.5 py-2.5 text-sm ${connectionInfo.border}`}
                 >
                     <connectionInfo.icon
                         className={`h-4 w-4 shrink-0 ${connectionInfo.color} ${connectionInfo.iconClass}`}

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -63,7 +63,7 @@ type FontFamily = AppFontFamily;
 
 const THEME_PACK_LS_KEY = 'themePackId';
 const THEME_PACK_OVERRIDE_KEY = 'themePackUserOverride';
-const THEME_PACK_LINK_ID = 'fp-plugin-theme-css';
+const THEME_PACK_LINK_ID = 'aegisone-plugin-theme-css';
 
 const TOKEN_KEYS = [
     'background',
@@ -472,7 +472,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         setThemeState(newTheme);
         localStorage.setItem('theme', newTheme);
         // System / OS-shell sync can update the live theme without claiming a user override
-        // (so admin defaults and the user's real choice still apply after leaving FeatherOS).
+        // (so admin defaults and the user's real choice still apply after leaving AegisOneOS).
         if (options?.markUserOverride !== false) {
             localStorage.setItem(USER_OVERRIDE_KEYS.theme, 'true');
         }

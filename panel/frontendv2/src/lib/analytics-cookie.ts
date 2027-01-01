@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -13,14 +13,14 @@ by the Free Software Foundation, either version 3 of the License, or
 See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
-export const ANALYTICS_COOKIE_NAME = 'featherpanel_analytics';
-export const ANALYTICS_CONSENT_COOKIE_NAME = 'featherpanel_analytics_consent_v2';
+export const ANALYTICS_COOKIE_NAME = 'aegisone_analytics';
+export const ANALYTICS_CONSENT_COOKIE_NAME = 'aegisone_analytics_consent_v2';
 /** Choices made while browser analytics was disabled are not treated as consent to the new tracker. */
-const LEGACY_CONSENT_COOKIE_NAME = 'featherpanel_analytics_consent_v1';
-export const ANALYTICS_CONSENT_EVENT = 'featherpanel:analytics-consent';
+const LEGACY_CONSENT_COOKIE_NAME = 'aegisone_analytics_consent_v1';
+export const ANALYTICS_CONSENT_EVENT = 'aegisone:analytics-consent';
 /** Optional device recognition (UserDeviceTracker): a random ID kept only after the visitor accepts. */
-export const DEVICE_ID_COOKIE_NAME = '_fp_ui_sid';
-export const DEVICE_ID_STORAGE_KEY = 'fp:ui:pref:sync';
+export const DEVICE_ID_COOKIE_NAME = '_aegisone_ui_sid';
+export const DEVICE_ID_STORAGE_KEY = 'aegisone:ui:pref:sync';
 /** A choice is asked again after six months. */
 const CONSENT_MAX_AGE = 180 * 24 * 60 * 60;
 

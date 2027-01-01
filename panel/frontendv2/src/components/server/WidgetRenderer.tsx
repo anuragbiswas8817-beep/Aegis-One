@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useSession } from '@/contexts/SessionContext';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { RotateCcw, AlertTriangle, Eye, EyeOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PluginWidget } from '@/types/plugin-widgets';
@@ -153,7 +153,7 @@ export function WidgetRenderer({
 
         // Stable per session so theme/route updates do not force a full iframe reload flash.
         // Explicit retries still bust via withCacheBuster() in retry handlers.
-        merged.set('_fp_wcb', `${widget.plugin}:${widget.component}:${theme}`);
+        merged.set('_aegisone_wcb', `${widget.plugin}:${widget.component}:${theme}`);
 
         const qs = merged.toString();
         return qs ? `${baseUrl}?${qs}` : baseUrl;
@@ -187,7 +187,7 @@ export function WidgetRenderer({
         visibleWidgets.forEach((widget) => {
             const iframe = document.querySelector(`iframe[data-widget-id="${widget.id}"]`) as HTMLIFrameElement;
             if (iframe?.contentWindow && iframeReadyRef.current[widget.id]) {
-                iframe.contentWindow.postMessage({ type: 'featherpanel-theme', theme }, window.location.origin);
+                iframe.contentWindow.postMessage({ type: 'aegisone-theme', theme }, window.location.origin);
                 injectThemeStyles(iframe);
             }
         });
@@ -198,7 +198,7 @@ export function WidgetRenderer({
         const handleResize = (event: MessageEvent) => {
             if (event.origin !== window.location.origin) return;
             const data = event.data;
-            if (!data || data.type !== 'featherpanel-resize') return;
+            if (!data || data.type !== 'aegisone-resize') return;
             const heightPx = Number(data.height);
             if (!Number.isFinite(heightPx) || heightPx <= 0) return;
 
@@ -221,12 +221,12 @@ export function WidgetRenderer({
     // Listen for widget ready signals and send theme + inject styles
     useEffect(() => {
         const handleMessage = (event: MessageEvent) => {
-            if (event.data?.type === 'featherpanel-ready' && event.data?.widgetId) {
+            if (event.data?.type === 'aegisone-ready' && event.data?.widgetId) {
                 const widgetId = event.data.widgetId;
                 iframeReadyRef.current[widgetId] = true;
                 const iframe = document.querySelector(`iframe[data-widget-id="${widgetId}"]`) as HTMLIFrameElement;
                 if (iframe?.contentWindow) {
-                    iframe.contentWindow.postMessage({ type: 'featherpanel-theme', theme }, window.location.origin);
+                    iframe.contentWindow.postMessage({ type: 'aegisone-theme', theme }, window.location.origin);
                     setTimeout(() => injectThemeStyles(iframe), 100);
                 }
             }
@@ -245,7 +245,7 @@ export function WidgetRenderer({
             if (!iframeDoc) return;
 
             // Remove existing theme styles
-            const existingStyle = iframeDoc.getElementById('featherpanel-theme-override');
+            const existingStyle = iframeDoc.getElementById('aegisone-theme-override');
             if (existingStyle) {
                 existingStyle.remove();
             }
@@ -253,7 +253,7 @@ export function WidgetRenderer({
             // Same strategy as PluginPage: light → html.light; dark → html.dark
             // plus matching color-scheme so the iframe canvas stays transparent.
             const root = iframeDoc.documentElement;
-            root.setAttribute('data-fp-theme', theme);
+            root.setAttribute('data-aegisone-theme', theme);
             root.style.colorScheme = theme;
             if (theme === 'light') {
                 root.classList.add('light');
@@ -264,7 +264,7 @@ export function WidgetRenderer({
             }
 
             const style = iframeDoc.createElement('style');
-            style.id = 'featherpanel-theme-override';
+            style.id = 'aegisone-theme-override';
             style.textContent = getPluginIframeThemeOverrideCss(
                 theme,
                 theme === 'dark' ? themePack?.tokens.dark : themePack?.tokens.light,
@@ -313,7 +313,7 @@ export function WidgetRenderer({
         // Inject theme styles and send postMessage
         iframeReadyRef.current[widgetId] = true;
         if (iframe.contentWindow) {
-            iframe.contentWindow.postMessage({ type: 'featherpanel-theme', theme }, window.location.origin);
+            iframe.contentWindow.postMessage({ type: 'aegisone-theme', theme }, window.location.origin);
         }
         setTimeout(() => injectThemeStyles(iframe), 100);
     };
@@ -460,7 +460,7 @@ export function WidgetRenderer({
                                             <CardHeader className={cn('space-y-1 pb-4', widget.classes?.header)}>
                                                 <div className='flex items-center gap-3'>
                                                     {getCardIcon(widget) && (
-                                                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg border'>
+                                                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg border'>
                                                             <span className='text-sm font-medium'>
                                                                 {getCardIcon(widget)}
                                                             </span>

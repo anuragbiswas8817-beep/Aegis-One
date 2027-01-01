@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class UserEvent implements PluginEvent
      */
     public static function onUserApiKeyCreated(): string
     {
-        return 'featherpanel:user:api_client:created';
+        return 'aegisone:user:api_client:created';
     }
 
     /**
@@ -34,7 +34,7 @@ class UserEvent implements PluginEvent
      */
     public static function onUserApiKeyUpdated(): string
     {
-        return 'featherpanel:user:api_client:updated';
+        return 'aegisone:user:api_client:updated';
     }
 
     /**
@@ -42,7 +42,7 @@ class UserEvent implements PluginEvent
      */
     public static function onUserApiKeyDeleted(): string
     {
-        return 'featherpanel:user:api_client:deleted';
+        return 'aegisone:user:api_client:deleted';
     }
 
     /**
@@ -50,7 +50,7 @@ class UserEvent implements PluginEvent
      */
     public static function onUserUpdate(): string
     {
-        return 'featherpanel:user:update';
+        return 'aegisone:user:update';
     }
 
     /**
@@ -58,7 +58,7 @@ class UserEvent implements PluginEvent
      */
     public static function onUserSshKeyCreated(): string
     {
-        return 'featherpanel:user:ssh_key:created';
+        return 'aegisone:user:ssh_key:created';
     }
 
     /**
@@ -66,7 +66,7 @@ class UserEvent implements PluginEvent
      */
     public static function onUserSshKeyUpdated(): string
     {
-        return 'featherpanel:user:ssh_key:updated';
+        return 'aegisone:user:ssh_key:updated';
     }
 
     /**
@@ -74,7 +74,7 @@ class UserEvent implements PluginEvent
      */
     public static function onUserSshKeyDeleted(): string
     {
-        return 'featherpanel:user:ssh_key:deleted';
+        return 'aegisone:user:ssh_key:deleted';
     }
 
     /**
@@ -82,7 +82,7 @@ class UserEvent implements PluginEvent
      */
     public static function onUserCreated(): string
     {
-        return 'featherpanel:user:created';
+        return 'aegisone:user:created';
     }
 
     /**
@@ -90,7 +90,7 @@ class UserEvent implements PluginEvent
      */
     public static function onUserUpdated(): string
     {
-        return 'featherpanel:user:updated';
+        return 'aegisone:user:updated';
     }
 
     /**
@@ -98,6 +98,6 @@ class UserEvent implements PluginEvent
      */
     public static function onUserDeleted(): string
     {
-        return 'featherpanel:user:deleted';
+        return 'aegisone:user:deleted';
     }
 }

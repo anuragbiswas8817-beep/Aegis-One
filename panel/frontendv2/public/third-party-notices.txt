@@ -1,5 +1,5 @@
-Third-party notices for the FeatherPanel web interface
-Generated 2026-12-15. FeatherPanel itself is licensed under AGPL-3.0-or-later.
+Third-party notices for the AegisOne web interface
+Generated 2026-12-15. AegisOne itself is licensed under AGPL-3.0-or-later.
 
 ------------------------------------------------------------------------------
 @babel/code-frame 7.29.0 (MIT)

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -69,7 +69,7 @@ final class BackupFifoEviction
     }
 
     /**
-     * @param array<string, mixed> $server Row from featherpanel_servers
+     * @param array<string, mixed> $server Row from aegisone_servers
      *
      * @return array{
      *   panel_backup_retention_mode: string,
@@ -93,7 +93,7 @@ final class BackupFifoEviction
     }
 
     /**
-     * @param array<string, mixed> $instance Row from featherpanel_vm_instances
+     * @param array<string, mixed> $instance Row from aegisone_vm_instances
      *
      * @return array{
      *   panel_backup_retention_mode: string,

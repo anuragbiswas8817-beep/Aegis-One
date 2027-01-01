@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -59,7 +59,7 @@ class SafeUrlFetcher
                     'ignore_errors' => true,
                     'follow_location' => 0,
                     'max_redirects' => 0,
-                    'user_agent' => 'FeatherPanel/1.0',
+                    'user_agent' => 'AegisOne/1.0',
                     'header' => 'Host: ' . $pinned['host_header'] . "\r\n",
                 ],
                 'ssl' => [

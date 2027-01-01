@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,8 +17,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useState } from 'react';
 import { Plus, Gamepad2, Monitor, Globe } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSession } from '@/contexts/SessionContext';
@@ -72,7 +72,7 @@ export function CreateServerAction({ compact = false }: { compact?: boolean }) {
             <Dialog
                 open={open}
                 onOpenChange={setOpen}
-                className='fp-surface max-w-2xl border'
+                className='aegisone-surface max-w-2xl border'
                 enableSaveShortcut={false}
             >
                 <DialogHeader>

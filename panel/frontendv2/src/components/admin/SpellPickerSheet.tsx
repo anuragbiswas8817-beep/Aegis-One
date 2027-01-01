@@ -1,10 +1,10 @@
 /*
- * Spell picker for admin server create/edit: local spells for the realm or FeatherCloud marketplace install.
+ * Spell picker for admin server create/edit: local spells for the realm or AegisOneCloud marketplace install.
  *
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,9 +24,9 @@ import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { PickerSheet } from '@/components/ui/picker-sheet';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import {
     Search as SearchIcon,
     Sparkles,
@@ -40,7 +40,7 @@ import {
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import type { Spell } from '@/app/(app)/admin/servers/create/types';
-import { StarDisplay } from '@/app/(app)/admin/feathercloud/products/_shared';
+import { StarDisplay } from '@/app/(app)/admin/aegisonecloud/products/_shared';
 
 export interface SpellPickerPaginationState {
     current_page: number;
@@ -266,7 +266,7 @@ export function SpellPickerSheet({
                             />
                         </div>
                         <Button asChild variant='outline' className='shrink-0'>
-                            <Link href='/admin/feathercloud/spells' target='_blank' rel='noopener noreferrer'>
+                            <Link href='/admin/aegisonecloud/spells' target='_blank' rel='noopener noreferrer'>
                                 <ExternalLink className='mr-2 h-4 w-4' />
                                 {t('admin.spells.browse_marketplace')}
                             </Link>
@@ -311,7 +311,7 @@ export function SpellPickerSheet({
                                 return (
                                     <article
                                         key={spell.identifier}
-                                        className='fp-surface ring-border/40 flex flex-col overflow-hidden rounded-lg border ring-1'
+                                        className='aegisone-surface ring-border/40 flex flex-col overflow-hidden rounded-lg border ring-1'
                                     >
                                         <div className='flex flex-1 flex-col gap-3 p-4'>
                                             <div className='flex items-start gap-3'>
@@ -404,7 +404,7 @@ export function SpellPickerSheet({
                                                 title={t('ui.components.admin.spellPickerSheet.reviewsOnMarketplace')}
                                             >
                                                 <Link
-                                                    href={`/admin/feathercloud/spells`}
+                                                    href={`/admin/aegisonecloud/spells`}
                                                     target='_blank'
                                                     rel='noopener noreferrer'
                                                 >
@@ -450,7 +450,7 @@ export function SpellPickerSheet({
                         key={spell.id}
                         type='button'
                         onClick={() => onSelectSpell(spell)}
-                        className='fp-surface fp-surface-interactive w-full cursor-pointer rounded-lg border p-4 text-left transition'
+                        className='aegisone-surface aegisone-surface-interactive w-full cursor-pointer rounded-lg border p-4 text-left transition'
                     >
                         <div className='flex items-start gap-3'>
                             <div className='bg-muted flex h-10 w-10 shrink-0 items-center justify-center rounded-lg'>

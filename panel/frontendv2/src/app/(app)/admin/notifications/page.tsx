@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { AdminListToolbar } from '@/components/admin/AdminListToolbar';
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { useState, useEffect, type ReactNode } from 'react';
 import axios from 'axios';
 import ReactMarkdown from 'react-markdown';
@@ -37,16 +37,16 @@ import {
     Pin,
     Lock,
 } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from '@/components/ui/sheet';
-import { SaveShortcutHint } from '@/components/featherui/SaveShortcutHint';
+import { SaveShortcutHint } from '@/components/aegisoneui/SaveShortcutHint';
 import { toast } from 'sonner';
 import { TicketMarkdown } from '@/components/tickets/TicketBits';
 import { Label } from '@/components/ui/label';
@@ -58,7 +58,7 @@ import { useFormBaseline } from '@/hooks/useFormBaseline';
 import { useDiscardConfirm } from '@/hooks/useUnsavedChangesGuard';
 import { Sensitive } from '@/components/common/Sensitive';
 import { useIpMask } from '@/hooks/useIpMask';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { formatApiDate } from '@/lib/dateUtils';
 import { cn } from '@/lib/utils';
 
@@ -98,7 +98,7 @@ interface Pagination {
     hasPrev: boolean;
 }
 
-const NOTIFICATIONS_LIST_FILTERS_KEY = 'featherpanel_admin_notifications_filters_v1';
+const NOTIFICATIONS_LIST_FILTERS_KEY = 'aegisone_admin_notifications_filters_v1';
 const NOTIFICATIONS_LIST_FILTERS_DEFAULTS = {
     searchQuery: '',
     page: 1,
@@ -591,7 +591,7 @@ export default function NotificationsPage() {
                         <SheetDescription>{t('admin.notifications.form.create_description')}</SheetDescription>
                     </SheetHeader>
 
-                    <form onSubmit={handleCreate} className='space-y-4' data-fp-save-shortcut>
+                    <form onSubmit={handleCreate} className='space-y-4' data-aegisone-save-shortcut>
                         <div className='space-y-2'>
                             <Label htmlFor='create-title'>{t('admin.notifications.form.title')}</Label>
                             <Input
@@ -607,7 +607,7 @@ export default function NotificationsPage() {
                             <Label htmlFor='create-type'>{t('admin.notifications.form.type')}</Label>
                             <select
                                 id='create-type'
-                                className='fp-field w-full'
+                                className='aegisone-field w-full'
                                 value={newNotification.type}
                                 onChange={(e) =>
                                     setNewNotification({
@@ -627,7 +627,7 @@ export default function NotificationsPage() {
                             <Label htmlFor='create-audience'>{t('admin.notifications.form.audience')}</Label>
                             <select
                                 id='create-audience'
-                                className='fp-field w-full'
+                                className='aegisone-field w-full'
                                 value={newNotification.audience}
                                 onChange={(e) =>
                                     setNewNotification({
@@ -700,7 +700,7 @@ export default function NotificationsPage() {
                                     <Label htmlFor='create-server'>{t('admin.notifications.form.target_server')}</Label>
                                     <select
                                         id='create-server'
-                                        className='fp-field w-full'
+                                        className='aegisone-field w-full'
                                         value={newNotification.server_id ?? ''}
                                         disabled={!newNotification.user_id || loadingServers}
                                         onChange={(e) =>
@@ -791,7 +791,7 @@ export default function NotificationsPage() {
                     </SheetHeader>
 
                     {editingNotification && (
-                        <form onSubmit={handleUpdate} className='space-y-4' data-fp-save-shortcut>
+                        <form onSubmit={handleUpdate} className='space-y-4' data-aegisone-save-shortcut>
                             <div className='space-y-2'>
                                 <Label htmlFor='edit-title'>{t('admin.notifications.form.title')}</Label>
                                 <Input
@@ -808,7 +808,7 @@ export default function NotificationsPage() {
                                 <Label htmlFor='edit-type'>{t('admin.notifications.form.type')}</Label>
                                 <select
                                     id='edit-type'
-                                    className='fp-field w-full'
+                                    className='aegisone-field w-full'
                                     value={editingNotification.type}
                                     onChange={(e) =>
                                         setEditingNotification({
@@ -945,7 +945,7 @@ export default function NotificationsPage() {
                                         <p className='text-muted-foreground text-xs font-medium'>
                                             {t('admin.notifications.message')}
                                         </p>
-                                        <div className='fp-surface-inset text-foreground/90 rounded-lg border p-4 text-sm'>
+                                        <div className='aegisone-surface-inset text-foreground/90 rounded-lg border p-4 text-sm'>
                                             <TicketMarkdown>{selectedNotification.message_markdown}</TicketMarkdown>
                                         </div>
                                     </div>

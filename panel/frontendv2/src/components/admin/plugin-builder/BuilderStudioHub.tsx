@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import axios from 'axios';
 import { Download, FolderOpen, LayoutGrid, LayoutTemplate, Loader2, Plus, Trash2, Upload, X } from 'lucide-react';
 import { toast } from 'sonner';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useDeveloperMode } from '@/hooks/useDeveloperMode';
 import { getApiErrorMessage } from '@/lib/api-errors';
@@ -203,7 +203,7 @@ export function BuilderStudioHub() {
             );
             const disposition = String(response.headers['content-disposition'] ?? '');
             const match = disposition.match(/filename="([^"]+)"/);
-            const filename = match?.[1] ?? `${project.identifier || project.name || 'plugin'}.fpa`;
+            const filename = match?.[1] ?? `${project.identifier || project.name || 'plugin'}.aegisone`;
             const url = URL.createObjectURL(response.data as Blob);
             const link = document.createElement('a');
             link.href = url;
@@ -246,17 +246,17 @@ export function BuilderStudioHub() {
 
     const shell = (
         <div
-            className='fp-builder-shell dark fixed inset-0 z-[450] flex flex-col'
-            data-fp-theme='dark'
+            className='aegisone-builder-shell dark fixed inset-0 z-[450] flex flex-col'
+            data-aegisone-theme='dark'
             data-testid='builder-studio-hub'
         >
-            <div className='fp-builder-menubar'>
-                <div className='fp-builder-menubar__brand'>
+            <div className='aegisone-builder-menubar'>
+                <div className='aegisone-builder-menubar__brand'>
                     Builder <span>Studio</span>
                 </div>
                 <button
                     type='button'
-                    className='fp-builder-toolbtn fp-builder-toolbtn--accent'
+                    className='aegisone-builder-toolbtn aegisone-builder-toolbtn--accent'
                     disabled={busy}
                     onClick={() => void createProject({ preset: 'blank' })}
                     data-testid='builder-studio-new'
@@ -266,7 +266,7 @@ export function BuilderStudioHub() {
                 </button>
                 <button
                     type='button'
-                    className='fp-builder-toolbtn'
+                    className='aegisone-builder-toolbtn'
                     disabled={busy}
                     onClick={() => setTemplatesOpen(true)}
                     data-testid='plugin-builder-preset'
@@ -276,7 +276,7 @@ export function BuilderStudioHub() {
                 </button>
                 <button
                     type='button'
-                    className='fp-builder-toolbtn'
+                    className='aegisone-builder-toolbtn'
                     disabled={busy}
                     onClick={() =>
                         void createProject({
@@ -291,7 +291,7 @@ export function BuilderStudioHub() {
                 </button>
                 <button
                     type='button'
-                    className='fp-builder-toolbtn'
+                    className='aegisone-builder-toolbtn'
                     disabled={busy}
                     onClick={() => fileRef.current?.click()}
                     data-testid='builder-studio-import'
@@ -299,10 +299,10 @@ export function BuilderStudioHub() {
                     <Upload className='h-3.5 w-3.5' />
                     {t('admin.builder.actions.import')}
                 </button>
-                <div className='fp-builder-sep' />
+                <div className='aegisone-builder-sep' />
                 <button
                     type='button'
-                    className='fp-builder-toolbtn'
+                    className='aegisone-builder-toolbtn'
                     disabled={busy || !selected}
                     onClick={() => selected && router.push(`/admin/builder/${selected.id}`)}
                 >
@@ -311,7 +311,7 @@ export function BuilderStudioHub() {
                 </button>
                 <button
                     type='button'
-                    className='fp-builder-toolbtn'
+                    className='aegisone-builder-toolbtn'
                     disabled={busy || !selected}
                     onClick={() => selected && void exportProject(selected.id)}
                 >
@@ -320,7 +320,7 @@ export function BuilderStudioHub() {
                 </button>
                 <button
                     type='button'
-                    className='fp-builder-toolbtn fp-builder-toolbtn--danger'
+                    className='aegisone-builder-toolbtn aegisone-builder-toolbtn--danger'
                     disabled={busy || !selected}
                     onClick={() => selected && void deleteProject(selected.id)}
                 >
@@ -329,7 +329,7 @@ export function BuilderStudioHub() {
                 <div className='ml-auto' />
                 <button
                     type='button'
-                    className='fp-builder-toolbtn fp-builder-toolbtn--ghost'
+                    className='aegisone-builder-toolbtn aegisone-builder-toolbtn--ghost'
                     onClick={() => router.push('/admin')}
                     aria-label={t('common.close')}
                 >
@@ -338,7 +338,7 @@ export function BuilderStudioHub() {
                 <input
                     ref={fileRef}
                     type='file'
-                    accept='.fpa,.json,application/json'
+                    accept='.aegisone,.json,application/json'
                     className='hidden'
                     onChange={(event) => {
                         const file = event.target.files?.[0];
@@ -348,12 +348,12 @@ export function BuilderStudioHub() {
                 />
             </div>
 
-            <div className='fp-builder-browser relative flex-1'>
-                <div className='fp-builder-browser__toolbar'>
-                    <span className='fp-builder-browser__title'>{t('admin.builder.projects_title')}</span>
+            <div className='aegisone-builder-browser relative flex-1'>
+                <div className='aegisone-builder-browser__toolbar'>
+                    <span className='aegisone-builder-browser__title'>{t('admin.builder.projects_title')}</span>
                     <button
                         type='button'
-                        className='fp-builder-toolbtn'
+                        className='aegisone-builder-toolbtn'
                         disabled={busy || loading}
                         onClick={() => void loadProjects()}
                     >
@@ -366,16 +366,16 @@ export function BuilderStudioHub() {
                 </div>
 
                 {loading ? (
-                    <div className='fp-builder-empty'>
+                    <div className='aegisone-builder-empty'>
                         <Loader2 className='h-5 w-5 animate-spin' />
                         <p>{t('admin.builder.loading')}</p>
                     </div>
                 ) : projects.length === 0 ? (
-                    <div className='fp-builder-empty'>
+                    <div className='aegisone-builder-empty'>
                         <p>{t('admin.builder.empty_description')}</p>
                         <button
                             type='button'
-                            className='fp-builder-toolbtn fp-builder-toolbtn--accent'
+                            className='aegisone-builder-toolbtn aegisone-builder-toolbtn--accent'
                             disabled={busy}
                             onClick={() => void createProject({ preset: 'blank' })}
                         >
@@ -385,7 +385,7 @@ export function BuilderStudioHub() {
                     </div>
                 ) : (
                     <div className='min-h-0 flex-1 overflow-auto'>
-                        <table className='fp-builder-table'>
+                        <table className='aegisone-builder-table'>
                             <thead>
                                 <tr>
                                     <th style={{ width: '36%' }}>Name</th>
@@ -403,8 +403,8 @@ export function BuilderStudioHub() {
                                         onDoubleClick={() => router.push(`/admin/builder/${project.id}`)}
                                     >
                                         <td>{project.name}</td>
-                                        <td className='fp-builder-muted'>{project.identifier || '—'}</td>
-                                        <td className='fp-builder-muted'>
+                                        <td className='aegisone-builder-muted'>{project.identifier || '—'}</td>
+                                        <td className='aegisone-builder-muted'>
                                             {formatApiDate(project.updated_at, 'datetime')}
                                         </td>
                                     </tr>
@@ -415,7 +415,7 @@ export function BuilderStudioHub() {
                 )}
             </div>
 
-            <div className='fp-builder-statusbar'>
+            <div className='aegisone-builder-statusbar'>
                 <span>
                     <strong>{projects.length}</strong> projects
                 </span>

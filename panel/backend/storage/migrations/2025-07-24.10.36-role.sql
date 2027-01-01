@@ -4,13 +4,13 @@ SET @column_exists := (
   SELECT COUNT(*)
   FROM information_schema.COLUMNS
   WHERE TABLE_SCHEMA = DATABASE()
-    AND TABLE_NAME = 'featherpanel_users'
+    AND TABLE_NAME = 'aegisone_users'
     AND COLUMN_NAME = 'role_id'
 );
 
 -- If the column does not exist, add it.
 SET @add_column := IF(@column_exists = 0,
-  'ALTER TABLE `featherpanel_users` ADD COLUMN `role_id` INT NOT NULL DEFAULT 1;',
+  'ALTER TABLE `aegisone_users` ADD COLUMN `role_id` INT NOT NULL DEFAULT 1;',
   'SELECT "Column role_id already exists"'
 );
 
@@ -26,9 +26,9 @@ DEALLOCATE PREPARE stmt;
 SET @fk_name := (
   SELECT CONSTRAINT_NAME
   FROM information_schema.KEY_COLUMN_USAGE
-  WHERE TABLE_NAME = 'featherpanel_users'
+  WHERE TABLE_NAME = 'aegisone_users'
     AND COLUMN_NAME = 'role_id'
-    AND REFERENCED_TABLE_NAME = 'featherpanel_roles'
+    AND REFERENCED_TABLE_NAME = 'aegisone_roles'
     AND REFERENCED_COLUMN_NAME = 'id'
     AND CONSTRAINT_SCHEMA = DATABASE()
   LIMIT 1
@@ -36,7 +36,7 @@ SET @fk_name := (
 
 -- Only add the constraint if it does not exist
 SET @add_fk := IF(@fk_name IS NULL, 
-  'ALTER TABLE `featherpanel_users` ADD CONSTRAINT `featherpanel_users_role_id_fk` FOREIGN KEY (`role_id`) REFERENCES `featherpanel_roles` (`id`) ON DELETE CASCADE;', 
+  'ALTER TABLE `aegisone_users` ADD CONSTRAINT `aegisone_users_role_id_fk` FOREIGN KEY (`role_id`) REFERENCES `aegisone_roles` (`id`) ON DELETE CASCADE;', 
   'SELECT "Foreign key already exists"'
 );
 

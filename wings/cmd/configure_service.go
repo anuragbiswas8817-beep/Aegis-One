@@ -11,21 +11,21 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/mythicalltd/aegisonewings/config"
 )
 
 const (
-	featherwingsServiceName     = "featherwings"
-	featherwingsUnitPath        = "/etc/systemd/system/featherwings.service"
-	featherwingsPackageUnitPath = "/lib/systemd/system/featherwings.service"
-	featherwingsInstallBinPath  = "/usr/local/bin/featherwings"
-	featherwingsDebPackageName  = "featherwings"
+	aegisonewingsServiceName     = "aegisonewings"
+	aegisonewingsUnitPath        = "/etc/systemd/system/aegisonewings.service"
+	aegisonewingsPackageUnitPath = "/lib/systemd/system/aegisonewings.service"
+	aegisonewingsInstallBinPath  = "/usr/local/bin/aegisonewings"
+	aegisonewingsDebPackageName  = "aegisonewings"
 	systemctlTimeout            = 45 * time.Second
 )
 
-// packageManagedFeatherwings reports whether FeatherWings was installed via the
+// packageManagedAegisOneWings reports whether AegisOneWings was installed via the
 // Debian/apt package. Overridable in tests.
-var packageManagedFeatherwings = isPackageManagedFeatherwings
+var packageManagedAegisOneWings = isPackageManagedAegisOneWings
 
 type configureServiceResult struct {
 	Installed bool
@@ -37,24 +37,24 @@ type configureServiceResult struct {
 	Skipped   bool
 }
 
-func canInstallFeatherwingsService() bool {
-	return runtime.GOOS == "linux" && os.Geteuid() == 0 && !packageManagedFeatherwings()
+func canInstallAegisOneWingsService() bool {
+	return runtime.GOOS == "linux" && os.Geteuid() == 0 && !packageManagedAegisOneWings()
 }
 
-// isPackageManagedFeatherwings reports that apt/dpkg owns the systemd unit, so
+// isPackageManagedAegisOneWings reports that apt/dpkg owns the systemd unit, so
 // configure must not write, enable, start, or restart the service.
-func isPackageManagedFeatherwings() bool {
-	if _, err := os.Stat(featherwingsPackageUnitPath); err == nil {
+func isPackageManagedAegisOneWings() bool {
+	if _, err := os.Stat(aegisonewingsPackageUnitPath); err == nil {
 		return true
 	}
-	return isFeatherwingsDebInstalled()
+	return isAegisOneWingsDebInstalled()
 }
 
-func isFeatherwingsDebInstalled() bool {
+func isAegisOneWingsDebInstalled() bool {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctx, "dpkg-query", "-W", "-f=${Status}", featherwingsDebPackageName)
+	cmd := exec.CommandContext(ctx, "dpkg-query", "-W", "-f=${Status}", aegisonewingsDebPackageName)
 	out, err := cmd.Output()
 	if err != nil {
 		return false
@@ -62,20 +62,20 @@ func isFeatherwingsDebInstalled() bool {
 	return strings.Contains(string(out), "install ok installed")
 }
 
-func featherwingsServiceSkipResult() configureServiceResult {
+func aegisonewingsServiceSkipResult() configureServiceResult {
 	result := configureServiceResult{Skipped: true}
 	switch {
 	case configureFlags.NoService:
 		result.Message = "skipped by --no-service"
-	case packageManagedFeatherwings():
-		result.Message = "apt package manages featherwings.service — left untouched"
+	case packageManagedAegisOneWings():
+		result.Message = "apt package manages aegisonewings.service — left untouched"
 	default:
 		result.Message = "systemd service install skipped"
 	}
 	return result
 }
 
-func installFeatherwingsService(configPath string, progress func(string)) (configureServiceResult, error) {
+func installAegisOneWingsService(configPath string, progress func(string)) (configureServiceResult, error) {
 	result := configureServiceResult{}
 	logProgress := func(line string) {
 		if progress != nil {
@@ -89,9 +89,9 @@ func installFeatherwingsService(configPath string, progress func(string)) (confi
 		return result, nil
 	}
 
-	if packageManagedFeatherwings() {
+	if packageManagedAegisOneWings() {
 		result.Skipped = true
-		result.Message = "apt package manages featherwings.service — left untouched"
+		result.Message = "apt package manages aegisonewings.service — left untouched"
 		return result, nil
 	}
 
@@ -108,19 +108,19 @@ func installFeatherwingsService(configPath string, progress func(string)) (confi
 	}
 
 	logProgress("stopping existing service if running")
-	_ = runSystemctlQuiet("stop", featherwingsServiceName)
+	_ = runSystemctlQuiet("stop", aegisonewingsServiceName)
 
-	logProgress("installing binary to /usr/local/bin/featherwings")
-	binary, err := ensureFeatherwingsBinaryInstalled()
+	logProgress("installing binary to /usr/local/bin/aegisonewings")
+	binary, err := ensureAegisOneWingsBinaryInstalled()
 	if err != nil {
 		return result, err
 	}
 	result.Binary = binary
 
-	logProgress(fmt.Sprintf("writing %s", featherwingsUnitPath))
-	unit := buildFeatherwingsUnit(binary, configPath)
-	if err := os.WriteFile(featherwingsUnitPath, []byte(unit), 0o644); err != nil {
-		return result, fmt.Errorf("failed to write %s: %w", featherwingsUnitPath, err)
+	logProgress(fmt.Sprintf("writing %s", aegisonewingsUnitPath))
+	unit := buildAegisOneWingsUnit(binary, configPath)
+	if err := os.WriteFile(aegisonewingsUnitPath, []byte(unit), 0o644); err != nil {
+		return result, fmt.Errorf("failed to write %s: %w", aegisonewingsUnitPath, err)
 	}
 
 	logProgress("reloading systemd daemon")
@@ -128,19 +128,19 @@ func installFeatherwingsService(configPath string, progress func(string)) (confi
 		return result, err
 	}
 
-	result.UnitPath = featherwingsUnitPath
+	result.UnitPath = aegisonewingsUnitPath
 	result.Installed = true
 
-	logProgress("enabling featherwings on boot")
-	if err := runSystemctl("enable", featherwingsServiceName); err != nil {
-		result.Message = "unit installed but enable failed — check systemctl enable featherwings"
+	logProgress("enabling aegisonewings on boot")
+	if err := runSystemctl("enable", aegisonewingsServiceName); err != nil {
+		result.Message = "unit installed but enable failed — check systemctl enable aegisonewings"
 		return result, nil
 	}
 	result.Enabled = true
 
-	logProgress("starting featherwings")
-	if err := runSystemctl("restart", featherwingsServiceName); err != nil {
-		result.Message = "unit installed — check journalctl -u featherwings"
+	logProgress("starting aegisonewings")
+	if err := runSystemctl("restart", aegisonewingsServiceName); err != nil {
+		result.Message = "unit installed — check journalctl -u aegisonewings"
 		return result, nil
 	}
 	result.Started = true
@@ -179,21 +179,21 @@ func serviceStepResult(result configureServiceResult, err error) configureStepRe
 	return step
 }
 
-func ensureFeatherwingsBinaryInstalled() (string, error) {
+func ensureAegisOneWingsBinaryInstalled() (string, error) {
 	current, err := os.Executable()
 	if err != nil {
-		return "", fmt.Errorf("could not resolve featherwings binary: %w", err)
+		return "", fmt.Errorf("could not resolve aegisonewings binary: %w", err)
 	}
 	current, err = filepath.EvalSymlinks(current)
 	if err != nil {
-		return "", fmt.Errorf("could not resolve featherwings binary: %w", err)
+		return "", fmt.Errorf("could not resolve aegisonewings binary: %w", err)
 	}
 
-	if filepath.Clean(current) == filepath.Clean(featherwingsInstallBinPath) {
-		return featherwingsInstallBinPath, nil
+	if filepath.Clean(current) == filepath.Clean(aegisonewingsInstallBinPath) {
+		return aegisonewingsInstallBinPath, nil
 	}
 
-	if err := os.MkdirAll(filepath.Dir(featherwingsInstallBinPath), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(aegisonewingsInstallBinPath), 0o755); err != nil {
 		return "", err
 	}
 
@@ -203,7 +203,7 @@ func ensureFeatherwingsBinaryInstalled() (string, error) {
 	}
 	defer src.Close()
 
-	tempPath := featherwingsInstallBinPath + ".new"
+	tempPath := aegisonewingsInstallBinPath + ".new"
 	dst, err := os.OpenFile(tempPath, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o755)
 	if err != nil {
 		return "", fmt.Errorf("failed to write %s: %w", tempPath, err)
@@ -219,15 +219,15 @@ func ensureFeatherwingsBinaryInstalled() (string, error) {
 		return "", err
 	}
 
-	if err := os.Rename(tempPath, featherwingsInstallBinPath); err != nil {
+	if err := os.Rename(tempPath, aegisonewingsInstallBinPath); err != nil {
 		_ = os.Remove(tempPath)
-		return "", fmt.Errorf("failed to install binary to %s: %w", featherwingsInstallBinPath, err)
+		return "", fmt.Errorf("failed to install binary to %s: %w", aegisonewingsInstallBinPath, err)
 	}
 
-	return featherwingsInstallBinPath, nil
+	return aegisonewingsInstallBinPath, nil
 }
 
-func buildFeatherwingsUnit(binaryPath, configPath string) string {
+func buildAegisOneWingsUnit(binaryPath, configPath string) string {
 	execStart := shellQuote(binaryPath)
 	if strings.TrimSpace(configPath) != "" && configPath != config.DefaultLocation {
 		execStart = fmt.Sprintf("%s --config %s", shellQuote(binaryPath), shellQuote(configPath))
@@ -235,12 +235,12 @@ func buildFeatherwingsUnit(binaryPath, configPath string) string {
 
 	workDir := filepath.Dir(configPath)
 	if workDir == "" || workDir == "." {
-		workDir = "/etc/featherpanel"
+		workDir = "/etc/aegisone"
 	}
 
 	var b strings.Builder
 	b.WriteString("[Unit]\n")
-	b.WriteString("Description=FeatherWings Daemon\n")
+	b.WriteString("Description=AegisOneWings Daemon\n")
 	b.WriteString("After=docker.service\n")
 	b.WriteString("Requires=docker.service\n")
 	b.WriteString("PartOf=docker.service\n")
@@ -308,9 +308,9 @@ func promptConfigureServiceInstall() (bool, error) {
 	if configureFlags.NoService {
 		return false, nil
 	}
-	// apt ships and owns /lib/systemd/system/featherwings.service — never overlay
+	// apt ships and owns /lib/systemd/system/aegisonewings.service — never overlay
 	// it under /etc, and never enable/start/restart from configure.
-	if packageManagedFeatherwings() {
+	if packageManagedAegisOneWings() {
 		return false, nil
 	}
 	if configureFlags.InstallService {
@@ -320,7 +320,7 @@ func promptConfigureServiceInstall() (bool, error) {
 		return false, nil
 	}
 
-	install := canInstallFeatherwingsService()
+	install := canInstallAegisOneWingsService()
 	if err := promptInstallService(&install); err != nil {
 		return false, err
 	}

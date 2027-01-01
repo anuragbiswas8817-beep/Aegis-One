@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ class PluginBuilderSpec
 {
     public const VERSION = 1;
 
-    public const DEFAULT_ICON = 'https://github.com/featherpanel-com.png';
+    public const DEFAULT_ICON = 'https://github.com/aegisone-com.png';
     public const IDENTIFIER_REGEX = '/^[a-z][a-z0-9_]{1,47}$/';
     public const SLUG_REGEX = '/^[a-z][a-z0-9_]{0,47}$/';
     public const PERMISSION_REGEX = '/^[a-z0-9][a-z0-9_.:-]{0,63}$/';
@@ -49,17 +49,17 @@ class PluginBuilderSpec
     public const HOOK_KINDS = ['slot', 'action'];
 
     public const ACTION_HOOKS = [
-        'fp:server:power',
-        'fp:files:save',
-        'fp:files:upload',
-        'fp:files:contextmenu',
-        'fp:nav:push',
-        'fp:form:submit',
-        'fp:ui:confirm',
-        'fp:api:request',
-        'fp:search:query',
-        'fp:shortcut:invoke',
-        'fp:data:action',
+        'aegisone:server:power',
+        'aegisone:files:save',
+        'aegisone:files:upload',
+        'aegisone:files:contextmenu',
+        'aegisone:nav:push',
+        'aegisone:form:submit',
+        'aegisone:ui:confirm',
+        'aegisone:api:request',
+        'aegisone:search:query',
+        'aegisone:shortcut:invoke',
+        'aegisone:data:action',
     ];
     public const COLUMN_TYPES = ['int', 'bigint', 'varchar', 'text', 'longtext', 'boolean', 'decimal', 'datetime', 'timestamp', 'json'];
     public const WIDGET_SIZES = ['full', 'half', 'third', 'quarter'];

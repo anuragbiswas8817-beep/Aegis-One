@@ -1,8 +1,8 @@
 #!/bin/bash
-# Clears FeatherWings server data between demo reset cycles.
+# Clears AegisOneWings server data between demo reset cycles.
 set -euo pipefail
 
-WINGS_ROOT="${DEMO_WINGS_ROOT_PATH:-/var/lib/featherpanel}"
+WINGS_ROOT="${DEMO_WINGS_ROOT_PATH:-/var/lib/aegisone}"
 WINGS_DATA="${DEMO_WINGS_DATA_PATH:-${WINGS_ROOT}/volumes}"
 WINGS_ARCHIVES="${DEMO_WINGS_ARCHIVES_PATH:-${WINGS_ROOT}/archives}"
 WINGS_BACKUPS="${DEMO_WINGS_BACKUPS_PATH:-${WINGS_ROOT}/backups}"

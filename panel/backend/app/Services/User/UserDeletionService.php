@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -52,7 +52,7 @@ class UserDeletionService
     public static function getActiveServicesSummary(array $user): array
     {
         $pdo = Database::getPdoConnection();
-        $stmt = $pdo->prepare('SELECT COUNT(*) FROM featherpanel_servers WHERE owner_id = :owner_id');
+        $stmt = $pdo->prepare('SELECT COUNT(*) FROM aegisone_servers WHERE owner_id = :owner_id');
         $stmt->execute(['owner_id' => (int) $user['id']]);
         $serversCount = (int) $stmt->fetchColumn();
 
@@ -192,9 +192,9 @@ class UserDeletionService
         try {
             AccountDeleted::send([
                 'email' => $user['email'],
-                'subject' => 'Your ' . $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel') . ' account has been deleted',
-                'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems'),
+                'subject' => 'Your ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne') . ' account has been deleted',
+                'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
                 'first_name' => $user['first_name'],
                 'last_name' => $user['last_name'],
                 'username' => $user['username'],
@@ -245,7 +245,7 @@ class UserDeletionService
     {
         $pdo = Database::getPdoConnection();
         $stmt = $pdo->prepare(
-            "SELECT * FROM featherpanel_users
+            "SELECT * FROM aegisone_users
              WHERE deletion_requested_at IS NOT NULL
                AND deleted = 'false'
                AND (

@@ -1,7 +1,7 @@
 -- Server Transfers Table
 -- Stores transfer status and progress for server moves between nodes
 
-CREATE TABLE IF NOT EXISTS `featherpanel_server_transfers` (
+CREATE TABLE IF NOT EXISTS `aegisone_server_transfers` (
     `id` INT NOT NULL AUTO_INCREMENT,
     `server_id` INT NOT NULL,
     `source_node_id` INT NOT NULL,
@@ -19,15 +19,15 @@ CREATE TABLE IF NOT EXISTS `featherpanel_server_transfers` (
     KEY `server_transfers_status_index` (`status`),
     CONSTRAINT `server_transfers_server_id_foreign`
         FOREIGN KEY (`server_id`)
-        REFERENCES `featherpanel_servers` (`id`)
+        REFERENCES `aegisone_servers` (`id`)
         ON DELETE CASCADE,
     CONSTRAINT `server_transfers_source_node_id_foreign`
         FOREIGN KEY (`source_node_id`)
-        REFERENCES `featherpanel_nodes` (`id`)
+        REFERENCES `aegisone_nodes` (`id`)
         ON DELETE CASCADE,
     CONSTRAINT `server_transfers_destination_node_id_foreign`
         FOREIGN KEY (`destination_node_id`)
-        REFERENCES `featherpanel_nodes` (`id`)
+        REFERENCES `aegisone_nodes` (`id`)
         ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

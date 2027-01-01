@@ -2,11 +2,11 @@
 -- Created: 2026-05-12
 
 -- Add email login code email template
-DELETE FROM featherpanel_mail_templates
-WHERE `featherpanel_mail_templates`.`name` = "email_login_code";
+DELETE FROM aegisone_mail_templates
+WHERE `aegisone_mail_templates`.`name` = "email_login_code";
 
 INSERT INTO
-	`featherpanel_mail_templates` (
+	`aegisone_mail_templates` (
 		`name`,
 		`subject`,
 		`body`,

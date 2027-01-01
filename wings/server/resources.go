@@ -5,9 +5,9 @@ import (
 	"sync/atomic"
 
 	"github.com/apex/log"
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 // ResourceUsage defines the current resource usage for a given server instance. If a server is offline you

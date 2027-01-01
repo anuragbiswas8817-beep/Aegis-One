@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,12 +21,12 @@ import { toast } from 'sonner';
 import { Copy, FileCode, Pencil, RefreshCw, Send, ServerCog } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Select } from '@/components/ui/select-native';
@@ -64,7 +64,7 @@ export function MeshNodesTab() {
         setLoading(true);
         try {
             setLoadError(null);
-            const { data } = await axios.get('/api/admin/featherproxy/nodes');
+            const { data } = await axios.get('/api/admin/aegisoneproxy/nodes');
             setNodes((data.data?.nodes || []) as MeshNode[]);
             setRevision(Number(data.data?.revision || 0));
         } catch (e) {
@@ -83,7 +83,7 @@ export function MeshNodesTab() {
         try {
             const body: Record<string, unknown> = { enabled };
             if (enabled && !node.mesh?.endpoint) body.endpoint = node.suggested_endpoint;
-            const { data } = await axios.patch(`/api/admin/featherproxy/nodes/${node.id}`, body);
+            const { data } = await axios.patch(`/api/admin/aegisoneproxy/nodes/${node.id}`, body);
             if (enabled && data.data?.refresh && !data.data.refresh.ok) {
                 toast.warning(t('admin.privateNetworks.nodes.agentUnreachable'));
             } else {
@@ -103,7 +103,7 @@ export function MeshNodesTab() {
     const refresh = async (node: MeshNode) => {
         setBusy(node.id);
         try {
-            const { data } = await axios.post(`/api/admin/featherproxy/nodes/${node.id}/refresh`);
+            const { data } = await axios.post(`/api/admin/aegisoneproxy/nodes/${node.id}/refresh`);
             toast.success(t('admin.privateNetworks.nodes.refreshed'));
             reportPush(data.data?.push, t);
             await load();
@@ -117,7 +117,7 @@ export function MeshNodesTab() {
     const push = async () => {
         setPushing(true);
         try {
-            const { data } = await axios.post('/api/admin/featherproxy/push');
+            const { data } = await axios.post('/api/admin/aegisoneproxy/push');
             const failed = ((data.data?.push || []) as { ok: boolean }[]).filter((p) => !p.ok).length;
             if (failed > 0) {
                 toast.warning(t('admin.privateNetworks.pushPartial', { count: String(failed) }));
@@ -147,7 +147,7 @@ export function MeshNodesTab() {
         if (!editing) return;
         setSaving(true);
         try {
-            const { data } = await axios.patch(`/api/admin/featherproxy/nodes/${editing.id}`, {
+            const { data } = await axios.patch(`/api/admin/aegisoneproxy/nodes/${editing.id}`, {
                 endpoint: form.endpoint.trim(),
                 relay: form.relay,
                 via_node_id: form.via_node_id === '' ? null : Number(form.via_node_id),
@@ -169,7 +169,7 @@ export function MeshNodesTab() {
         setConfigNode(node);
         setConfig(null);
         try {
-            const { data } = await axios.get(`/api/admin/featherproxy/nodes/${node.id}/config`);
+            const { data } = await axios.get(`/api/admin/aegisoneproxy/nodes/${node.id}/config`);
             setConfig(data.data as NodeConfig);
         } catch (e) {
             toast.error(getApiErrorMessage(e, t, 'admin.privateNetworks.nodes.configFailed'));
@@ -267,7 +267,7 @@ export function MeshNodesTab() {
                         } else {
                             badges.push({
                                 label: t('admin.privateNetworks.nodes.notInMesh'),
-                                className: 'bg-zinc-500/10 text-zinc-600 border-[var(--fp-surface-border)]',
+                                className: 'bg-zinc-500/10 text-zinc-600 border-[var(--aegisone-surface-border)]',
                             });
                         }
                         if (n.wings_supported === false) {

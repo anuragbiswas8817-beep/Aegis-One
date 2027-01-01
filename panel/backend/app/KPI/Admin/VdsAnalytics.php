@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -32,14 +32,14 @@ class VdsAnalytics
         $pdo = Database::getPdoConnection();
 
         $vds = [
-            'nodes' => self::countIfExists($pdo, 'featherpanel_vm_nodes'),
-            'templates' => self::countIfExists($pdo, 'featherpanel_vm_templates'),
-            'instances' => self::countIfExists($pdo, 'featherpanel_vm_instances'),
-            'instance_backups' => self::countIfExists($pdo, 'featherpanel_vm_instance_backups'),
-            'tasks' => self::countIfExists($pdo, 'featherpanel_vm_tasks'),
-            'subusers' => self::countIfExists($pdo, 'featherpanel_vm_subusers'),
-            'instance_ips' => self::countIfExists($pdo, 'featherpanel_vm_instance_ips'),
-            'instance_activities' => self::countIfExists($pdo, 'featherpanel_vm_instance_activities'),
+            'nodes' => self::countIfExists($pdo, 'aegisone_vm_nodes'),
+            'templates' => self::countIfExists($pdo, 'aegisone_vm_templates'),
+            'instances' => self::countIfExists($pdo, 'aegisone_vm_instances'),
+            'instance_backups' => self::countIfExists($pdo, 'aegisone_vm_instance_backups'),
+            'tasks' => self::countIfExists($pdo, 'aegisone_vm_tasks'),
+            'subusers' => self::countIfExists($pdo, 'aegisone_vm_subusers'),
+            'instance_ips' => self::countIfExists($pdo, 'aegisone_vm_instance_ips'),
+            'instance_activities' => self::countIfExists($pdo, 'aegisone_vm_instance_activities'),
         ];
 
         $byStatus = [];
@@ -47,34 +47,34 @@ class VdsAnalytics
         $byNode = [];
         $byTemplate = [];
         $trend = [];
-        if (self::tableExists($pdo, 'featherpanel_vm_instances')) {
+        if (self::tableExists($pdo, 'aegisone_vm_instances')) {
             $byStatus = self::groupCounts($pdo, '
                 SELECT status AS name, COUNT(*) AS count
-                FROM featherpanel_vm_instances
+                FROM aegisone_vm_instances
                 GROUP BY status
                 ORDER BY count DESC
             ');
             $byType = self::groupCounts($pdo, '
                 SELECT vm_type AS name, COUNT(*) AS count
-                FROM featherpanel_vm_instances
+                FROM aegisone_vm_instances
                 GROUP BY vm_type
                 ORDER BY count DESC
             ');
-            if (self::tableExists($pdo, 'featherpanel_vm_nodes')) {
+            if (self::tableExists($pdo, 'aegisone_vm_nodes')) {
                 $byNode = self::groupCounts($pdo, '
                     SELECT n.name AS name, COUNT(i.id) AS count
-                    FROM featherpanel_vm_nodes n
-                    LEFT JOIN featherpanel_vm_instances i ON i.vm_node_id = n.id
+                    FROM aegisone_vm_nodes n
+                    LEFT JOIN aegisone_vm_instances i ON i.vm_node_id = n.id
                     GROUP BY n.id, n.name
                     ORDER BY count DESC
                     LIMIT 10
                 ');
             }
-            if (self::tableExists($pdo, 'featherpanel_vm_templates')) {
+            if (self::tableExists($pdo, 'aegisone_vm_templates')) {
                 $byTemplate = self::groupCounts($pdo, '
                     SELECT t.name AS name, COUNT(i.id) AS count
-                    FROM featherpanel_vm_instances i
-                    INNER JOIN featherpanel_vm_templates t ON t.id = i.template_id
+                    FROM aegisone_vm_instances i
+                    INNER JOIN aegisone_vm_templates t ON t.id = i.template_id
                     GROUP BY t.id, t.name
                     ORDER BY count DESC
                     LIMIT 10
@@ -85,7 +85,7 @@ class VdsAnalytics
             foreach (
                 self::groupCounts($pdo, '
                 SELECT DATE(created_at) AS name, COUNT(*) AS count
-                FROM featherpanel_vm_instances
+                FROM aegisone_vm_instances
                 WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 29 DAY)
                 GROUP BY DATE(created_at)
             ') as $row
@@ -117,10 +117,10 @@ class VdsAnalytics
         $pdo = Database::getPdoConnection();
 
         $knowledgebase = [
-            'categories' => self::countIfExists($pdo, 'featherpanel_knowledgebase_categories'),
-            'articles' => self::countIfExists($pdo, 'featherpanel_knowledgebase_articles'),
-            'attachments' => self::countIfExists($pdo, 'featherpanel_knowledgebase_articles_attachments'),
-            'tags' => self::countIfExists($pdo, 'featherpanel_knowledgebase_articles_tags'),
+            'categories' => self::countIfExists($pdo, 'aegisone_knowledgebase_categories'),
+            'articles' => self::countIfExists($pdo, 'aegisone_knowledgebase_articles'),
+            'attachments' => self::countIfExists($pdo, 'aegisone_knowledgebase_articles_attachments'),
+            'tags' => self::countIfExists($pdo, 'aegisone_knowledgebase_articles_tags'),
         ];
 
         return [
@@ -136,12 +136,12 @@ class VdsAnalytics
         $pdo = Database::getPdoConnection();
 
         $tickets = [
-            'tickets' => self::countIfExists($pdo, 'featherpanel_tickets'),
-            'messages' => self::countIfExists($pdo, 'featherpanel_ticket_messages'),
-            'attachments' => self::countIfExists($pdo, 'featherpanel_ticket_attachments'),
-            'categories' => self::countIfExists($pdo, 'featherpanel_ticket_categories'),
-            'priorities' => self::countIfExists($pdo, 'featherpanel_ticket_priorities'),
-            'statuses' => self::countIfExists($pdo, 'featherpanel_ticket_statuses'),
+            'tickets' => self::countIfExists($pdo, 'aegisone_tickets'),
+            'messages' => self::countIfExists($pdo, 'aegisone_ticket_messages'),
+            'attachments' => self::countIfExists($pdo, 'aegisone_ticket_attachments'),
+            'categories' => self::countIfExists($pdo, 'aegisone_ticket_categories'),
+            'priorities' => self::countIfExists($pdo, 'aegisone_ticket_priorities'),
+            'statuses' => self::countIfExists($pdo, 'aegisone_ticket_statuses'),
         ];
 
         $trend = [];
@@ -149,10 +149,10 @@ class VdsAnalytics
         $lastWeek = 0;
         $today = 0;
 
-        if (self::tableExists($pdo, 'featherpanel_tickets')) {
+        if (self::tableExists($pdo, 'aegisone_tickets')) {
             $stmt = $pdo->query('
                 SELECT DATE(created_at) as date, COUNT(*) as count
-                FROM featherpanel_tickets
+                FROM aegisone_tickets
                 WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 42 DAY)
                 GROUP BY DATE(created_at)
                 ORDER BY date ASC
@@ -171,21 +171,21 @@ class VdsAnalytics
 
             $stmt = $pdo->query('
                 SELECT COUNT(*)
-                FROM featherpanel_tickets
+                FROM aegisone_tickets
                 WHERE YEARWEEK(created_at, 1) = YEARWEEK(CURDATE(), 1)
             ');
             $thisWeek = (int) $stmt->fetchColumn();
 
             $stmt = $pdo->query('
                 SELECT COUNT(*)
-                FROM featherpanel_tickets
+                FROM aegisone_tickets
                 WHERE YEARWEEK(created_at, 1) = YEARWEEK(DATE_SUB(CURDATE(), INTERVAL 7 DAY), 1)
             ');
             $lastWeek = (int) $stmt->fetchColumn();
 
             $stmt = $pdo->query('
                 SELECT COUNT(*)
-                FROM featherpanel_tickets
+                FROM aegisone_tickets
                 WHERE created_at >= CURDATE() AND created_at < CURDATE() + INTERVAL 1 DAY
             ');
             $today = (int) $stmt->fetchColumn();
@@ -215,11 +215,11 @@ class VdsAnalytics
         $pdo = Database::getPdoConnection();
 
         $plugins = [
-            'installed_plugins' => self::countIfExists($pdo, 'featherpanel_installed_plugins'),
-            'server_imports' => self::countIfExists($pdo, 'featherpanel_server_imports'),
-            'server_proxies' => self::countIfExists($pdo, 'featherpanel_server_proxies'),
-            'server_transfers' => self::countIfExists($pdo, 'featherpanel_server_transfers'),
-            'sso_tokens' => self::countIfExists($pdo, 'featherpanel_sso_tokens'),
+            'installed_plugins' => self::countIfExists($pdo, 'aegisone_installed_plugins'),
+            'server_imports' => self::countIfExists($pdo, 'aegisone_server_imports'),
+            'server_proxies' => self::countIfExists($pdo, 'aegisone_server_proxies'),
+            'server_transfers' => self::countIfExists($pdo, 'aegisone_server_transfers'),
+            'sso_tokens' => self::countIfExists($pdo, 'aegisone_sso_tokens'),
         ];
 
         $addonStats = self::getAddonUiStats();

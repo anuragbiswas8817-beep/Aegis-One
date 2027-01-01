@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ import { DOCS_BASE, writeJson, writeMarkdown, writeText } from './lib/docs-site.
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasfeatherpanel');
+const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasaegisone');
 const API_DOCS_DIR = path.join(PUBLIC_DOCS_DIR, 'api');
 
 function generateApiDocsPage() {
@@ -29,26 +29,26 @@ function generateApiDocsPage() {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>API Reference - FeatherPanel Docs</title>
+  <title>API Reference - AegisOne Docs</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="${DOCS_BASE}/assets/docs.css" />
   <style>
-    body.fp-docs { padding: 0; }
-    .fp-api-shell { max-width: none; padding: 0; }
-    .fp-api-shell .fp-nav { margin: 0.75rem 1rem 0; }
-    .fp-api-bar { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; padding:0.75rem 1rem 0.25rem; }
+    body.aegisone-docs { padding: 0; }
+    .aegisone-api-shell { max-width: none; padding: 0; }
+    .aegisone-api-shell .aegisone-nav { margin: 0.75rem 1rem 0; }
+    .aegisone-api-bar { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; padding:0.75rem 1rem 0.25rem; }
     #redoc-container { min-height: calc(100vh - 120px); }
-    .fp-api-shell .fp-footer { margin: 0 1rem 1.5rem; }
+    .aegisone-api-shell .aegisone-footer { margin: 0 1rem 1.5rem; }
   </style>
 </head>
-<body class="fp-docs">
-  <div class="fp-shell fp-api-shell">
-    <nav class="fp-nav" aria-label="Documentation">
-      <a class="fp-brand" href="${DOCS_BASE}/">
-        <span class="fp-brand-mark" aria-hidden="true"></span>
-        <span>FeatherPanel Docs</span>
+<body class="aegisone-docs">
+  <div class="aegisone-shell aegisone-api-shell">
+    <nav class="aegisone-nav" aria-label="Documentation">
+      <a class="aegisone-brand" href="${DOCS_BASE}/">
+        <span class="aegisone-brand-mark" aria-hidden="true"></span>
+        <span>AegisOne Docs</span>
       </a>
-      <div class="fp-nav-links">
+      <div class="aegisone-nav-links">
         <a href="${DOCS_BASE}/">Home</a>
         <a href="${DOCS_BASE}/plugins/">Plugins</a>
         <a href="${DOCS_BASE}/auth/">Auth</a>
@@ -60,21 +60,21 @@ function generateApiDocsPage() {
         <a href="${DOCS_BASE}/rag/">RAG</a>
       </div>
     </nav>
-    <div class="fp-api-bar">
-      <a class="fp-badge" href="${DOCS_BASE}/api/openapi.json">openapi.json</a>
-      <a class="fp-badge" href="${DOCS_BASE}/api/index.md">index.md</a>
-      <a class="fp-badge" href="${DOCS_BASE}/api/index.json">index.json</a>
-      <a class="fp-badge" href="${DOCS_BASE}/api/oauth2-playground.html">OAuth2 playground</a>
+    <div class="aegisone-api-bar">
+      <a class="aegisone-badge" href="${DOCS_BASE}/api/openapi.json">openapi.json</a>
+      <a class="aegisone-badge" href="${DOCS_BASE}/api/index.md">index.md</a>
+      <a class="aegisone-badge" href="${DOCS_BASE}/api/index.json">index.json</a>
+      <a class="aegisone-badge" href="${DOCS_BASE}/api/oauth2-playground.html">OAuth2 playground</a>
     </div>
   <div id="redoc-container"><p id="redoc-status" style="color:#9ca3af;padding:24px 0">Loading API reference...</p></div>
-  <footer class="fp-footer">Raw OpenAPI for RAG/tools: <a href="${DOCS_BASE}/api/openapi.json">openapi.json</a></footer>
+  <footer class="aegisone-footer">Raw OpenAPI for RAG/tools: <a href="${DOCS_BASE}/api/openapi.json">openapi.json</a></footer>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/redoc@2.5.0/bundles/redoc.standalone.js"></script>
   <script>
     // The static spec only exists when the image was built with export:docs.
     // Fall back to the live spec served by the panel backend so the viewer never stays blank.
-    async function fpResolveSpec() {
+    async function aegisoneResolveSpec() {
       for (const url of ['./openapi.json', '/api/openapi.json']) {
         try {
           const res = await fetch(url, { credentials: 'same-origin' });
@@ -86,18 +86,18 @@ function generateApiDocsPage() {
       }
       return null;
     }
-    function fpDocsError(message) {
+    function aegisoneDocsError(message) {
       const box = document.getElementById('redoc-container');
       if (box) box.innerHTML = '<p style="color:#f87171;padding:24px 0">' + message + '</p>';
     }
     if (typeof Redoc === 'undefined') {
-      fpDocsError('The API viewer script could not be loaded (blocked CDN or Content Security Policy). Use the openapi.json link above.');
-    } else fpResolveSpec().then((fpSpec) => {
-    if (!fpSpec) {
-      fpDocsError('Could not load openapi.json. Use the openapi.json link above or /api/openapi.json.');
+      aegisoneDocsError('The API viewer script could not be loaded (blocked CDN or Content Security Policy). Use the openapi.json link above.');
+    } else aegisoneResolveSpec().then((aegisoneSpec) => {
+    if (!aegisoneSpec) {
+      aegisoneDocsError('Could not load openapi.json. Use the openapi.json link above or /api/openapi.json.');
       return;
     }
-    Redoc.init(fpSpec, {
+    Redoc.init(aegisoneSpec, {
       theme: {
         colors: {
           primary: {
@@ -149,7 +149,7 @@ function generateApiDocsPage() {
       menuToggle: true,
       nativeScrollbars: true,
     }, document.getElementById('redoc-container'), (err) => {
-      if (err) fpDocsError('The API viewer failed to render the spec: ' + String(err && err.message ? err.message : err));
+      if (err) aegisoneDocsError('The API viewer failed to render the spec: ' + String(err && err.message ? err.message : err));
     });
     });
 
@@ -203,7 +203,7 @@ function generateOAuth2DocsAndPlaygroundPage() {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>OAuth2 API Consent Docs & Playground - FeatherPanel</title>
+  <title>OAuth2 API Consent Docs & Playground - AegisOne</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     body { margin: 0; padding: 2rem; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #020617; color: #e5e7eb; line-height: 1.55; }
@@ -232,7 +232,7 @@ function generateOAuth2DocsAndPlaygroundPage() {
 </head>
 <body>
   <div class="container">
-    <p><a href="/icanhasfeatherpanel/api/index.html">&larr; Back to API Reference</a></p>
+    <p><a href="/icanhasaegisone/api/index.html">&larr; Back to API Reference</a></p>
     <h1>OAuth2 API Consent: Documentation + Playground</h1>
     <div class="warn">
       Approved requests issue credentials with full account API access. Only approve trusted apps and secure your callback receiver.
@@ -328,7 +328,7 @@ function generateOAuth2DocsAndPlaygroundPage() {
       <p>RFC 8628-style. Start a device grant, show the user the verification URI + code, then poll until keys arrive. Live calls need a running panel (same origin).</p>
       <div class="grid">
         <div><label>name *</label><input id="deviceName" value="My CLI" /></div>
-        <div><label>appName</label><input id="deviceAppName" value="Feather CLI" /></div>
+        <div><label>appName</label><input id="deviceAppName" value="AegisOne CLI" /></div>
         <div class="full"><label>description</label><textarea id="deviceDescription">Issue an API key for the CLI</textarea></div>
       </div>
       <div class="actions">
@@ -338,7 +338,7 @@ function generateOAuth2DocsAndPlaygroundPage() {
         <button id="deviceOpenVerify" class="secondary" disabled>Open verification URI</button>
         <button id="deviceStop" class="secondary" disabled>Stop polling</button>
       </div>
-      <p class="fp-muted" style="color:#9ca3af;font-size:.9rem;margin:.75rem 0 0;">User page: <code>/dashboard/account/oauth2/api/device</code> · Endpoints: <code>POST …/oauth2/device</code> then <code>POST …/oauth2/device/token</code></p>
+      <p class="aegisone-muted" style="color:#9ca3af;font-size:.9rem;margin:.75rem 0 0;">User page: <code>/dashboard/account/oauth2/api/device</code> · Endpoints: <code>POST …/oauth2/device</code> then <code>POST …/oauth2/device/token</code></p>
     </div>
 
     <div class="panel">
@@ -349,11 +349,11 @@ function generateOAuth2DocsAndPlaygroundPage() {
     <div class="panel panel-muted">
       <h2>Callback Fragment Contract</h2>
       <h3>Approve</h3>
-      <pre>callbackurl#public_key=fp_...&private_key=fp_...&token_type=featherpanel_api_key&issued_at=...&authorization_code=fpoauthcode_...</pre>
+      <pre>callbackurl#public_key=aegisone_...&private_key=aegisone_...&token_type=aegisone_api_key&issued_at=...&authorization_code=fpoauthcode_...</pre>
       <h3>Deny</h3>
       <pre>callbackurl#error=access_denied&error_description=The resource owner denied the request</pre>
       <h3>Server Mode Callback Body</h3>
-      <pre>{"success":true,"token_type":"featherpanel_api_key","public_key":"fp_...","private_key":"fp_...","authorization_code":"fpoauthcode_...","issued_at":"..."}</pre>
+      <pre>{"success":true,"token_type":"aegisone_api_key","public_key":"aegisone_...","private_key":"aegisone_...","authorization_code":"fpoauthcode_...","issued_at":"..."}</pre>
       <h3>Token Exchange</h3>
       <pre>POST /api/user/api-clients/oauth2/token
 Content-Type: application/json
@@ -379,7 +379,7 @@ Content-Type: application/json
       <pre>POST /api/user/api-clients/validate
 Content-Type: application/json
 
-{"public_key":"fp_..."}</pre>
+{"public_key":"aegisone_..."}</pre>
     </div>
 
     <div class="panel panel-muted">
@@ -558,7 +558,7 @@ console.log(`✓ OAuth2 docs/playground page: ${oauth2PlaygroundPath}`);
 
 writeMarkdown(
     path.join(API_DOCS_DIR, 'index.md'),
-    `# FeatherPanel HTTP API
+    `# AegisOne HTTP API
 
 Interactive docs: [HTML (Redoc)](./index.html)
 
@@ -576,7 +576,7 @@ Copy or fetch \`openapi.json\` into your RAG corpus. Do not scrape the Redoc HTM
 );
 
 writeJson(path.join(API_DOCS_DIR, 'index.json'), {
-    type: 'featherpanel.api.index',
+    type: 'aegisone.api.index',
     formats: {
         html: `${DOCS_BASE}/api/`,
         openapi_json: `${DOCS_BASE}/api/openapi.json`,

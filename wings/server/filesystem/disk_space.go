@@ -11,7 +11,7 @@ import (
 	"github.com/apex/log"
 	"golang.org/x/sys/unix"
 
-	"github.com/mythicalltd/featherwings/internal/ufs"
+	"github.com/mythicalltd/aegisonewings/internal/ufs"
 )
 
 type SpaceCheckingOpts struct {

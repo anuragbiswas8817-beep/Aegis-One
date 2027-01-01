@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ namespace App\Chat;
 use App\App;
 
 /**
- * Notification service/model for CRUD operations on the featherpanel_notifications table.
+ * Notification service/model for CRUD operations on the aegisone_notifications table.
  */
 class Notification
 {
@@ -32,7 +32,7 @@ class Notification
     /**
      * @var string The notifications table name
      */
-    private static string $table = 'featherpanel_notifications';
+    private static string $table = 'aegisone_notifications';
 
     /**
      * Get the name of the table.

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -35,8 +35,8 @@ use Symfony\Component\HttpFoundation\Response;
 class ApiClientPublicKeyAuthTest extends TestCase
 {
     private const MIGRATION = 'storage/migrations/2026-12-09.12.00-api-client-public-key-auth.sql';
-    private const COPY_TABLE = 'featherpanel_apikeys_client_migration_test';
-    private const COPY_MIGRATIONS = 'featherpanel_migrations_migration_test';
+    private const COPY_TABLE = 'aegisone_apikeys_client_migration_test';
+    private const COPY_MIGRATIONS = 'aegisone_migrations_migration_test';
 
     private ?array $user = null;
     private ?string $previousMode = null;
@@ -51,8 +51,8 @@ class ApiClientPublicKeyAuthTest extends TestCase
         $pdo->exec('DROP TABLE IF EXISTS ' . self::COPY_TABLE);
         $pdo->exec('DROP TABLE IF EXISTS ' . self::COPY_MIGRATIONS);
         if ($this->user !== null) {
-            $pdo->prepare('DELETE FROM featherpanel_apikeys_client WHERE user_uuid = :u')->execute(['u' => $this->user['uuid']]);
-            $pdo->prepare('DELETE FROM featherpanel_users WHERE id = :id')->execute(['id' => (int) $this->user['id']]);
+            $pdo->prepare('DELETE FROM aegisone_apikeys_client WHERE user_uuid = :u')->execute(['u' => $this->user['uuid']]);
+            $pdo->prepare('DELETE FROM aegisone_users WHERE id = :id')->execute(['id' => (int) $this->user['id']]);
         }
         $config = App::getInstance(true)->getConfig();
         if ($this->hadSetting && $this->previousMode !== null) {
@@ -96,7 +96,7 @@ class ApiClientPublicKeyAuthTest extends TestCase
         $this->assertSame(0, (int) ApiClient::getApiClientById($new['id'])['public_key_auth']);
 
         // Simulate a key that existed when the migration ran.
-        Database::getPdoConnection()->prepare('UPDATE featherpanel_apikeys_client SET public_key_auth = 1 WHERE id = :id')->execute(['id' => $legacy['id']]);
+        Database::getPdoConnection()->prepare('UPDATE aegisone_apikeys_client SET public_key_auth = 1 WHERE id = :id')->execute(['id' => $legacy['id']]);
 
         $this->setMode('legacy');
         $ok = $this->call($legacy['public_key']);
@@ -175,10 +175,10 @@ class ApiClientPublicKeyAuthTest extends TestCase
         $this->bootDatabase();
         $pdo = Database::getPdoConnection();
         $pdo->exec('DROP TABLE IF EXISTS ' . self::COPY_TABLE);
-        $pdo->exec('CREATE TABLE ' . self::COPY_TABLE . ' LIKE featherpanel_apikeys_client');
+        $pdo->exec('CREATE TABLE ' . self::COPY_TABLE . ' LIKE aegisone_apikeys_client');
         $pdo->exec('ALTER TABLE ' . self::COPY_TABLE . ' DROP COLUMN public_key_auth_last_used_at, DROP COLUMN public_key_auth');
         $pdo->exec('DROP TABLE IF EXISTS ' . self::COPY_MIGRATIONS);
-        $pdo->exec('CREATE TABLE ' . self::COPY_MIGRATIONS . ' LIKE featherpanel_migrations');
+        $pdo->exec('CREATE TABLE ' . self::COPY_MIGRATIONS . ' LIKE aegisone_migrations');
 
         $insert = fn (string $name) => $pdo->exec(
             'INSERT INTO ' . self::COPY_TABLE . " (user_uuid, name, public_key, private_key, private_key_hash) VALUES ('" . UUIDUtils::generateV4() . "', '" . $name . "', '" . bin2hex(random_bytes(16)) . "', 'x', '" . hash('sha256', $name . random_int(0, PHP_INT_MAX)) . "')"
@@ -200,10 +200,10 @@ class ApiClientPublicKeyAuthTest extends TestCase
         $this->bootDatabase();
         $pdo = Database::getPdoConnection();
         $pdo->exec('DROP TABLE IF EXISTS ' . self::COPY_TABLE);
-        $pdo->exec('CREATE TABLE ' . self::COPY_TABLE . ' LIKE featherpanel_apikeys_client');
+        $pdo->exec('CREATE TABLE ' . self::COPY_TABLE . ' LIKE aegisone_apikeys_client');
         $pdo->exec('ALTER TABLE ' . self::COPY_TABLE . ' DROP COLUMN public_key_auth_last_used_at, DROP COLUMN public_key_auth');
         $pdo->exec('DROP TABLE IF EXISTS ' . self::COPY_MIGRATIONS);
-        $pdo->exec('CREATE TABLE ' . self::COPY_MIGRATIONS . ' LIKE featherpanel_migrations');
+        $pdo->exec('CREATE TABLE ' . self::COPY_MIGRATIONS . ' LIKE aegisone_migrations');
 
         $insert = fn (string $name) => $pdo->exec(
             'INSERT INTO ' . self::COPY_TABLE . " (user_uuid, name, public_key, private_key, private_key_hash) VALUES ('" . UUIDUtils::generateV4() . "', '" . $name . "', '" . bin2hex(random_bytes(16)) . "', 'x', '" . hash('sha256', $name . random_int(0, PHP_INT_MAX)) . "')"
@@ -212,7 +212,7 @@ class ApiClientPublicKeyAuthTest extends TestCase
 
         // Stop right after the columns are added, before the backfill.
         $sql = file_get_contents(dirname(__DIR__, 2) . '/' . self::MIGRATION);
-        $cut = strpos($sql, 'SET @fp_phase');
+        $cut = strpos($sql, 'SET @aegisone_phase');
         $this->assertNotFalse($cut);
         $this->runSql(substr($sql, 0, $cut));
         $insert('between');
@@ -249,7 +249,7 @@ class ApiClientPublicKeyAuthTest extends TestCase
             'email' => $username . '@example.com',
             'password' => password_hash('Passw0rd!x', PASSWORD_BCRYPT),
             'role_id' => 1,
-            'avatar' => 'https://cdn.mythical.systems/featherpanel/logo.png',
+            'avatar' => 'https://cdn.mythical.systems/aegisone/logo.png',
             'remember_token' => bin2hex(random_bytes(16)),
         ]);
         $this->user = User::getUserByUsername($username);
@@ -261,8 +261,8 @@ class ApiClientPublicKeyAuthTest extends TestCase
      */
     private function createClient(string $name, array $extra = []): array
     {
-        $public = 'fp_' . bin2hex(random_bytes(16));
-        $private = 'fp_' . bin2hex(random_bytes(24));
+        $public = 'aegisone_' . bin2hex(random_bytes(16));
+        $private = 'aegisone_' . bin2hex(random_bytes(24));
         $id = ApiClient::createApiClient(array_merge([
             'user_uuid' => $this->user['uuid'],
             'name' => $name,
@@ -297,8 +297,8 @@ class ApiClientPublicKeyAuthTest extends TestCase
 
     private function runSql(string $sql): void
     {
-        $sql = str_replace('featherpanel_apikeys_client', self::COPY_TABLE, $sql);
-        $sql = str_replace('featherpanel_migrations', self::COPY_MIGRATIONS, $sql);
+        $sql = str_replace('aegisone_apikeys_client', self::COPY_TABLE, $sql);
+        $sql = str_replace('aegisone_migrations', self::COPY_MIGRATIONS, $sql);
         $stmt = Database::getPdoConnection()->query($sql);
         while ($stmt !== false && $stmt->nextRowset()) {
         }

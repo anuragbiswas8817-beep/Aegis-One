@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Plus, Search, Trash2, X } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
@@ -44,7 +44,7 @@ const HEADER_PERMISSIONS = 'Permissions-Policy';
 type Save = (p: SettingsPatch) => Promise<void>;
 
 const inputCls =
-    'fp-surface-inset focus:border-primary min-w-0 rounded-lg border px-3 py-2 text-sm outline-none dark:scheme-dark';
+    'aegisone-surface-inset focus:border-primary min-w-0 rounded-lg border px-3 py-2 text-sm outline-none dark:scheme-dark';
 
 function SaveBar({ onSave, disabled }: { onSave: () => Promise<void>; disabled?: boolean }) {
     const { t } = useTranslation();
@@ -125,7 +125,7 @@ export function EngineView({ s, save }: { s: WafSettings; save: Save }) {
                     ))}
                 </div>
                 {e.sensitivity >= 2 ? (
-                    <p className='text-foreground fp-surface-inset mt-4 rounded-lg border p-3 text-sm'>
+                    <p className='text-foreground aegisone-surface-inset mt-4 rounded-lg border p-3 text-sm'>
                         {t('webSpaces.wafDashboard.sensitivityWarn')}
                     </p>
                 ) : null}
@@ -421,7 +421,7 @@ export function GeoView({ s, save }: { s: WafSettings; save: Save }) {
                     ))}
                 </div>
                 {g.mode === 'allow' && g.countries.length === 0 ? (
-                    <p className='text-foreground fp-surface-inset mt-3 rounded-lg border p-3 text-xs'>
+                    <p className='text-foreground aegisone-surface-inset mt-3 rounded-lg border p-3 text-xs'>
                         {t('webSpaces.wafDashboard.geoAllowEmpty')}
                     </p>
                 ) : null}

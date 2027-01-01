@@ -1,10 +1,10 @@
 using System.Diagnostics;
 using System.Text;
-using FeatherCli.Commands.Migrate.Models;
+using AegisOneCli.Commands.Migrate.Models;
 using Microsoft.Extensions.Logging;
 using MySqlConnector;
 
-namespace FeatherCli.Commands.Migrate.Services;
+namespace AegisOneCli.Commands.Migrate.Services;
 
 public class SqlDumpImportService
 {
@@ -48,7 +48,7 @@ public class SqlDumpImportService
 
     public async Task<string> CreateStagingDatabaseAsync(StagingDatabaseOptions options)
     {
-        var databaseName = $"feathercli_ptero_{Guid.NewGuid():N}"[..48];
+        var databaseName = $"aegisonecli_ptero_{Guid.NewGuid():N}"[..48];
 
         await using var connection = new MySqlConnection(BuildServerConnectionString(options));
         await connection.OpenAsync();
@@ -82,7 +82,7 @@ public class SqlDumpImportService
 
     public async Task DropStagingDatabaseAsync(StagingDatabaseOptions options, string databaseName)
     {
-        if (string.IsNullOrWhiteSpace(databaseName) || !databaseName.StartsWith("feathercli_ptero_", StringComparison.Ordinal))
+        if (string.IsNullOrWhiteSpace(databaseName) || !databaseName.StartsWith("aegisonecli_ptero_", StringComparison.Ordinal))
         {
             throw new InvalidOperationException($"Refusing to drop non-staging database: {databaseName}");
         }

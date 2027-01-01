@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -82,7 +82,7 @@ class Logs extends App implements CommandBuilder
                 Output::line("The $type log is empty.");
                 continue;
             }
-            $result = LogHelper::uploadPaste(LogHelper::readLastLines($file, 10000), "featherpanel-$type");
+            $result = LogHelper::uploadPaste(LogHelper::readLastLines($file, 10000), "aegisone-$type");
             if ($result['success']) {
                 Output::success("$type log: " . $result['url']);
             } else {

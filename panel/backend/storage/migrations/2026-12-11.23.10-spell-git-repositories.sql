@@ -1,6 +1,6 @@
 -- Custom Git repositories that hold egg/spell files. Credentials are stored encrypted with the
 -- panel database key and are never returned by the API.
-CREATE TABLE IF NOT EXISTS `featherpanel_spell_git_repositories` (
+CREATE TABLE IF NOT EXISTS `aegisone_spell_git_repositories` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
     `uuid` CHAR(36) NOT NULL,
     `name` VARCHAR(191) NOT NULL,
@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS `featherpanel_spell_git_repositories` (
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 -- Egg files found in a repository during its last sync.
-CREATE TABLE IF NOT EXISTS `featherpanel_spell_git_entries` (
+CREATE TABLE IF NOT EXISTS `aegisone_spell_git_entries` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
     `repository_id` INT(11) NOT NULL,
     `path` VARCHAR(512) NOT NULL,
@@ -43,6 +43,6 @@ CREATE TABLE IF NOT EXISTS `featherpanel_spell_git_entries` (
     PRIMARY KEY (`id`),
     UNIQUE KEY `spell_git_entries_repository_path_unique` (`repository_id`, `path`),
     KEY `spell_git_entries_spell_id` (`spell_id`),
-    CONSTRAINT `spell_git_entries_repository_id_foreign` FOREIGN KEY (`repository_id`) REFERENCES `featherpanel_spell_git_repositories` (`id`) ON DELETE CASCADE,
-    CONSTRAINT `spell_git_entries_spell_id_foreign` FOREIGN KEY (`spell_id`) REFERENCES `featherpanel_spells` (`id`) ON DELETE SET NULL
+    CONSTRAINT `spell_git_entries_repository_id_foreign` FOREIGN KEY (`repository_id`) REFERENCES `aegisone_spell_git_repositories` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `spell_git_entries_spell_id_foreign` FOREIGN KEY (`spell_id`) REFERENCES `aegisone_spells` (`id`) ON DELETE SET NULL
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;

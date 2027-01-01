@@ -11,11 +11,11 @@ import (
 	"emperror.dev/errors"
 	"github.com/google/uuid"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/server/backup"
-	"github.com/mythicalltd/featherwings/server/schedules"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/server/backup"
+	"github.com/mythicalltd/aegisonewings/server/schedules"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 // schedulesStopTimeout bounds how long a server deletion waits for running

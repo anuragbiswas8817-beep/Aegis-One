@@ -1,6 +1,6 @@
 -- Mail template: notify user when an API key with IP restrictions is used from a non-allowed address
 INSERT INTO
-	`featherpanel_mail_templates` (
+	`aegisone_mail_templates` (
 		`name`,
 		`subject`,
 		`body`,

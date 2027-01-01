@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,10 +20,10 @@ namespace App\Services\Storage\Providers;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * A bring-your-own backup storage that FeatherWings reaches with the "resumable" backup adapter.
+ * A bring-your-own backup storage that AegisOneWings reaches with the "resumable" backup adapter.
  *
- * $dest is a featherpanel_user_storage_destinations row, $server a server row, $backup a
- * featherpanel_server_backups row. Methods throw StorageException with a stable error code.
+ * $dest is a aegisone_user_storage_destinations row, $server a server row, $backup a
+ * aegisone_server_backups row. Methods throw StorageException with a stable error code.
  */
 interface StorageProviderInterface
 {

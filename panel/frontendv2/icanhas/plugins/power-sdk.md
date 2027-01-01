@@ -1,4 +1,4 @@
-# Power SDK (`window.FeatherPanel`)
+# Power SDK (`window.AegisOne`)
 
 Runtime host API for plugins - events, cancellable actions, toasts, modals, search, shortcuts. Source: `frontendv2/src/lib/plugin-sdk/` (host version 2). HTML overview: [`../plugin-power.html`](../plugin-power.html).
 
@@ -21,10 +21,10 @@ Runtime host API for plugins - events, cancellable actions, toasts, modals, sear
 ```js
 (function () {
     function boot() {
-        var FP = window.FeatherPanel;
-        if (!FP || !FP.events) return setTimeout(boot, 50);
+        var AEGISONE = window.AegisOne;
+        if (!AEGISONE || !AEGISONE.events) return setTimeout(boot, 50);
 
-        FP.actions.register('fp:server:power', {
+        AEGISONE.actions.register('aegisone:server:power', {
             id: 'myplugin.guard-kill',
             priority: 100,
             handler: async function (ctx, next) {
@@ -40,7 +40,7 @@ Runtime host API for plugins - events, cancellable actions, toasts, modals, sear
 })();
 ```
 
-Always `await next()` unless you cancel. Feature-detect namespaces (`FP.ui && FP.ui.modal`) when targeting older panels.
+Always `await next()` unless you cancel. Feature-detect namespaces (`AEGISONE.ui && AEGISONE.ui.modal`) when targeting older panels.
 
 ## Namespaces
 
@@ -48,33 +48,33 @@ Always `await next()` unless you cancel. Feature-detect namespaces (`FP.ui && FP
 
 ## Events
 
-`fp:host:ready`, `fp:route:change`, `fp:page:mount` / `unmount`, `fp:theme:change`, `fp:uipack:change`, `fp:session:change`, `fp:server:context`, `fp:server:power:result`, `fp:server:console:ready`, `fp:files:saved` / `selection`, `fp:api:error`.
+`aegisone:host:ready`, `aegisone:route:change`, `aegisone:page:mount` / `unmount`, `aegisone:theme:change`, `aegisone:uipack:change`, `aegisone:session:change`, `aegisone:server:context`, `aegisone:server:power:result`, `aegisone:server:console:ready`, `aegisone:files:saved` / `selection`, `aegisone:api:error`.
 
 ## Actions
 
-`fp:server:power`, `fp:files:save` / `upload`, `fp:nav:push`, `fp:form:submit`, `fp:ui:confirm`, `fp:api:request`, `fp:search:query`, `fp:shortcut:invoke`, `fp:data:action`.
+`aegisone:server:power`, `aegisone:files:save` / `upload`, `aegisone:nav:push`, `aegisone:form:submit`, `aegisone:ui:confirm`, `aegisone:api:request`, `aegisone:search:query`, `aegisone:shortcut:invoke`, `aegisone:data:action`.
 
 DOM opt-in:
 
 ```html
-<button type="button" data-fp-action="fp:data:action" data-fp-payload='{"op":"ping"}'>Ping</button>
+<button type="button" data-aegisone-action="aegisone:data:action" data-aegisone-payload='{"op":"ping"}'>Ping</button>
 ```
 
 ## Iframes
 
-Same-origin widgets talk over `postMessage` (`featherpanel-bus` with `emit` / `on` / `off` / `runAction`). Also `featherpanel-ready`, `featherpanel-navigate`, `featherpanel-toast`.
+Same-origin widgets talk over `postMessage` (`aegisone-bus` with `emit` / `on` / `off` / `runAction`). Also `aegisone-ready`, `aegisone-navigate`, `aegisone-toast`.
 
 Slots you will see: `shell.*`, `shell.topbar-actions`, `shell.user-menu`, `toolbar.server-header`, `toolbar.server-console`, `toolbar.vds-header`, `toolbar.vds-console`, `drawer.global`, `modal.global`.
 
 ## Real plugins (lighter than full SDK)
 
-- **discordplus** - waits for `FP.api`, polls status, overlays a link. Often no `actions`.
+- **discordplus** - waits for `AEGISONE.api`, polls status, overlays a link. Often no `actions`.
 - **billingreferrals** - DOM hooks on `/auth/register`.
 - **widgetbot** - loads a third-party embed after `waitForAPI()`.
 
 ## Debug
 
-In DevTools: `window.FeatherPanel`. If undefined, host not mounted or script failed. Log `fp:host:ready` first. Kill goes through `fp:server:power` (and often `fp:ui:confirm`).
+In DevTools: `window.AegisOne`. If undefined, host not mounted or script failed. Log `aegisone:host:ready` first. Kill goes through `aegisone:server:power` (and often `aegisone:ui:confirm`).
 
 ## Related
 

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { test, expect, ok, fail } from './support/fixtures';
 import { mockBuilderStudioProjects, openBlankBuilderEditor, openBuilderEditorFromPreset } from './support/builder-studio';
 
 function screenshotPath(name: string): string {
-    const preferred = '/workspace/fp-plugin-builder-shots';
+    const preferred = '/workspace/aegisone-plugin-builder-shots';
     try {
         mkdirSync(preferred, { recursive: true });
     } catch {
@@ -28,7 +28,7 @@ function screenshotPath(name: string): string {
     if (existsSync(preferred)) {
         return path.join(preferred, name);
     }
-    const fallback = path.join(process.cwd(), 'test-results', 'fp-plugin-builder-shots');
+    const fallback = path.join(process.cwd(), 'test-results', 'aegisone-plugin-builder-shots');
     mkdirSync(fallback, { recursive: true });
     return path.join(fallback, name);
 }
@@ -100,7 +100,7 @@ const blankSpec = {
         description: '',
         authors: [],
         website: '',
-        icon: 'https://github.com/featherpanel-com.png',
+        icon: 'https://github.com/aegisone-com.png',
         min_panel_version: '',
         max_panel_version: '',
         flags: [],
@@ -162,7 +162,7 @@ function mockBuilderApis(api: {
     api.get(
         '/api/system/settings',
         ok({
-            settings: { app_developer_mode: 'true', app_name: 'FeatherPanel', app_url: 'https://panel.example.com' },
+            settings: { app_developer_mode: 'true', app_name: 'AegisOne', app_url: 'https://panel.example.com' },
             core: { version: '1.5.6' },
         }),
     );

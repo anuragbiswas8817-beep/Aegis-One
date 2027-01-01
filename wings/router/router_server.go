@@ -9,22 +9,22 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/mythicalltd/aegisonewings/config"
 
 	"emperror.dev/errors"
 	"github.com/apex/log"
 	"github.com/gin-gonic/gin"
 
-	environmentDocker "github.com/mythicalltd/featherwings/environment/docker"
-	"github.com/mythicalltd/featherwings/firewall"
-	"github.com/mythicalltd/featherwings/internal/bandwidth"
-	"github.com/mythicalltd/featherwings/router/downloader"
-	"github.com/mythicalltd/featherwings/router/middleware"
-	"github.com/mythicalltd/featherwings/router/tokens"
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/server/completion"
-	"github.com/mythicalltd/featherwings/server/filesystem/quotas"
-	"github.com/mythicalltd/featherwings/server/transfer"
+	environmentDocker "github.com/mythicalltd/aegisonewings/environment/docker"
+	"github.com/mythicalltd/aegisonewings/firewall"
+	"github.com/mythicalltd/aegisonewings/internal/bandwidth"
+	"github.com/mythicalltd/aegisonewings/router/downloader"
+	"github.com/mythicalltd/aegisonewings/router/middleware"
+	"github.com/mythicalltd/aegisonewings/router/tokens"
+	"github.com/mythicalltd/aegisonewings/server"
+	"github.com/mythicalltd/aegisonewings/server/completion"
+	"github.com/mythicalltd/aegisonewings/server/filesystem/quotas"
+	"github.com/mythicalltd/aegisonewings/server/transfer"
 )
 
 // getServer returns metadata for a single server in the collection.
@@ -565,7 +565,7 @@ func deleteServer(c *gin.Context) {
 		}
 	}
 
-	// Disconnect the container from its FeatherProxy private networks. The
+	// Disconnect the container from its AegisOneProxy private networks. The
 	// agent also notices the container going away, so failures only get logged.
 	detachPrivateNetworks(c.Request.Context(), ID)
 
@@ -579,7 +579,7 @@ func deleteServer(c *gin.Context) {
 	// asked to keep them so a new server can be created from them later.
 	keepBackups := isTruthyQuery(c.Query("keep_backups"))
 	if keepBackups {
-		c.Header("X-FeatherWings-Backups-Kept", "1")
+		c.Header("X-AegisOneWings-Backups-Kept", "1")
 	}
 	if config.Get().System.Backups.RemoveBackupsOnServerDelete == true && !keepBackups {
 		if err := s.RemoveAllServerBackups(); err != nil {

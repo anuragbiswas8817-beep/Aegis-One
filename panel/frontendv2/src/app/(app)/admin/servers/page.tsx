@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,13 +24,13 @@ import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { DataTable, RowActionsMenu, TableIdentity } from '@/components/featherui/DataTable';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { DataTable, RowActionsMenu, TableIdentity } from '@/components/aegisoneui/DataTable';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { usePersistedListFilters } from '@/hooks/usePersistedListFilters';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
@@ -57,7 +57,7 @@ import {
     Activity,
     Ban,
 } from 'lucide-react';
-import { StatBand, type StatBandItem } from '@/components/featherui/StatBand';
+import { StatBand, type StatBandItem } from '@/components/aegisoneui/StatBand';
 import { StatusBadge } from '@/components/servers/StatusBadge';
 import { displayStatus } from '@/lib/server-utils';
 import { formatDateTimeInTz, formatRelativeTime } from '@/lib/dateUtils';
@@ -86,7 +86,7 @@ import { BulkSelectionRow, BulkServerActions } from '@/components/servers/BulkSe
 import { Sensitive } from '@/components/common/Sensitive';
 import { SystemBadge } from '@/components/admin/SystemBadge';
 import { useIpMask } from '@/hooks/useIpMask';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { ServerUsageMeters } from '@/components/admin/ServerUsageMeters';
 import { serverRowStatus } from '@/components/dashboard/DashboardResourceRows';
 import { useAdminServerResources, type AdminServerResources } from '@/hooks/useAdminServerResources';
@@ -99,7 +99,7 @@ function resolveAvatarSrc(avatar?: string): string | undefined {
     return undefined;
 }
 
-const SERVERS_LIST_FILTERS_KEY = 'featherpanel_admin_servers_filters_v1';
+const SERVERS_LIST_FILTERS_KEY = 'aegisone_admin_servers_filters_v1';
 const SERVER_STATUS_FILTER_LABELS = {
     all: 'admin.servers.status_filter.all',
     online: 'admin.servers.status_filter.online',
@@ -1043,7 +1043,7 @@ export default function ServersPage() {
 
                                     <TabsContent value='details' className='mt-6 space-y-6'>
                                         <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-                                            <div className='fp-surface-inset rounded-lg border p-5'>
+                                            <div className='aegisone-surface-inset rounded-lg border p-5'>
                                                 <h4 className='text-muted-foreground mb-4 text-xs font-medium'>
                                                     {t('admin.servers.details.basic_info')}
                                                 </h4>
@@ -1101,7 +1101,7 @@ export default function ServersPage() {
                                                 </div>
                                             </div>
 
-                                            <div className='fp-surface-inset rounded-lg border p-5'>
+                                            <div className='aegisone-surface-inset rounded-lg border p-5'>
                                                 <h4 className='text-muted-foreground mb-4 text-xs font-medium'>
                                                     {t('admin.servers.details.configuration')}
                                                 </h4>
@@ -1140,7 +1140,7 @@ export default function ServersPage() {
 
                                     <TabsContent value='resources' className='mt-6 space-y-6'>
                                         <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-                                            <div className='fp-surface-inset rounded-lg border p-5'>
+                                            <div className='aegisone-surface-inset rounded-lg border p-5'>
                                                 <h4 className='text-muted-foreground mb-4 text-xs font-medium'>
                                                     {t('admin.servers.details.resource_limits')}
                                                 </h4>
@@ -1168,7 +1168,7 @@ export default function ServersPage() {
                                                 </div>
                                             </div>
 
-                                            <div className='fp-surface-inset rounded-lg border p-5'>
+                                            <div className='aegisone-surface-inset rounded-lg border p-5'>
                                                 <h4 className='text-muted-foreground mb-4 text-xs font-medium'>
                                                     {t('admin.servers.details.system_quotas')}
                                                 </h4>
@@ -1297,7 +1297,7 @@ export default function ServersPage() {
                     </AlertDialogHeader>
                     {!isHardDelete && (
                         <CheckboxField
-                            className='fp-surface-inset rounded-lg border p-3'
+                            className='aegisone-surface-inset rounded-lg border p-3'
                             checked={keepRequested}
                             onCheckedChange={setKeepBackups}
                             disabled={deleting || nothingToKeep(keepInfo)}
@@ -1839,7 +1839,7 @@ function RelationCard({
         );
 
     return (
-        <div className='fp-surface-inset group hover:border-primary/30 rounded-lg border p-4 transition-all'>
+        <div className='aegisone-surface-inset group hover:border-primary/30 rounded-lg border p-4 transition-all'>
             <div className='mb-2 flex items-center gap-3'>
                 <div className='bg-primary/10 text-primary group-hover:bg-primary rounded-lg p-2 transition-all group-hover:text-white'>
                     {Icon && typeof Icon === 'function' ? <Icon className='h-3.5 w-3.5' /> : null}

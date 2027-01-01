@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,51 +23,51 @@ use OpenApi\Attributes as OA;
 use App\Config\ConfigInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Services\FeatherCloud\MythicEggsClient;
-use App\Services\FeatherCloud\FeatherCloudClient;
-use App\Services\FeatherCloud\FeatherPanelPremium;
-use App\Services\FeatherCloud\MythicMemberResolver;
-use App\Services\FeatherCloud\FeatherCloudException;
-use App\Services\FeatherCloud\MythicIssueReportCollector;
+use App\Services\AegisOneCloud\MythicEggsClient;
+use App\Services\AegisOneCloud\AegisOneCloudClient;
+use App\Services\AegisOneCloud\AegisOnePremium;
+use App\Services\AegisOneCloud\MythicMemberResolver;
+use App\Services\AegisOneCloud\AegisOneCloudException;
+use App\Services\AegisOneCloud\MythicIssueReportCollector;
 
 class CloudDataController
 {
-    #[OA\Get(path: '/api/admin/cloud/data/summary', summary: 'Get Mythic Cloud summary', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/summary', summary: 'Get Mythic Cloud summary', tags: ['Admin - AegisOneCloud'])]
     public function getSummary(Request $request): Response
     {
-        return $this->proxy(static function (FeatherCloudClient $client): array {
+        return $this->proxy(static function (AegisOneCloudClient $client): array {
             try {
                 $data = $client->getSummary();
-                FeatherPanelPremium::persistFromSummary($data);
-                App::getInstance(true)->getConfig()->setSetting(ConfigInterface::FEATHERCLOUD_LAST_SYNCED_AT, gmdate('c'));
+                AegisOnePremium::persistFromSummary($data);
+                App::getInstance(true)->getConfig()->setSetting(ConfigInterface::AEGISONECLOUD_LAST_SYNCED_AT, gmdate('c'));
 
                 return $data;
-            } catch (FeatherCloudException $e) {
-                FeatherPanelPremium::retainOnUpstreamFailure($e);
+            } catch (AegisOneCloudException $e) {
+                AegisOnePremium::retainOnUpstreamFailure($e);
                 throw $e;
             }
         }, 'Cloud summary retrieved successfully');
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/cloud', summary: 'Get Mythic cloud connection details', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/cloud', summary: 'Get Mythic cloud connection details', tags: ['Admin - AegisOneCloud'])]
     public function getCloud(Request $request): Response
     {
-        return $this->proxy(static fn (FeatherCloudClient $client): array => $client->getCloud(), 'Cloud details retrieved successfully');
+        return $this->proxy(static fn (AegisOneCloudClient $client): array => $client->getCloud(), 'Cloud details retrieved successfully');
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/credits', summary: 'Get team credits', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/credits', summary: 'Get team credits', tags: ['Admin - AegisOneCloud'])]
     public function getCredits(Request $request): Response
     {
-        return $this->proxy(static fn (FeatherCloudClient $client): array => $client->getTotalCredits(), 'Credits retrieved successfully');
+        return $this->proxy(static fn (AegisOneCloudClient $client): array => $client->getTotalCredits(), 'Credits retrieved successfully');
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/team', summary: 'Get team information', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/team', summary: 'Get team information', tags: ['Admin - AegisOneCloud'])]
     public function getTeam(Request $request): Response
     {
-        return $this->proxy(static fn (FeatherCloudClient $client): array => $client->getTeam(), 'Team information retrieved successfully');
+        return $this->proxy(static fn (AegisOneCloudClient $client): array => $client->getTeam(), 'Team information retrieved successfully');
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/products', summary: 'Get purchased products', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/products', summary: 'Get purchased products', tags: ['Admin - AegisOneCloud'])]
     public function getProducts(Request $request): Response
     {
         $page = max(1, (int) $request->query->get('page', 1));
@@ -80,15 +80,15 @@ class CloudDataController
         }
 
         return $this->proxy(
-            static fn (FeatherCloudClient $client): array => $client->getPurchasedProducts($page, $limit),
+            static fn (AegisOneCloudClient $client): array => $client->getPurchasedProducts($page, $limit),
             'Products retrieved successfully'
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/store', summary: 'Mythic marketplace store catalog', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/store', summary: 'Mythic marketplace store catalog', tags: ['Admin - AegisOneCloud'])]
     public function getStore(Request $request): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_MARKETPLACE_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_MARKETPLACE_ENABLED)) {
             return ApiResponse::error('Marketplace module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
@@ -112,47 +112,47 @@ class CloudDataController
         ];
 
         return $this->proxy(
-            static fn (FeatherCloudClient $client): array => $client->getStore($query),
+            static fn (AegisOneCloudClient $client): array => $client->getStore($query),
             'Store catalog retrieved successfully'
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/store/products/{slug}', summary: 'Mythic store product detail', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/store/products/{slug}', summary: 'Mythic store product detail', tags: ['Admin - AegisOneCloud'])]
     public function getStoreProduct(Request $request, string $slug): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_MARKETPLACE_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_MARKETPLACE_ENABLED)) {
             return ApiResponse::error('Marketplace module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
         return $this->proxy(
-            static fn (FeatherCloudClient $client): array => $client->getStoreProduct($slug),
+            static fn (AegisOneCloudClient $client): array => $client->getStoreProduct($slug),
             'Store product retrieved successfully'
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/store/products/{slug}/versions', summary: 'Store product versions', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/store/products/{slug}/versions', summary: 'Store product versions', tags: ['Admin - AegisOneCloud'])]
     public function getStoreProductVersions(Request $request, string $slug): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_MARKETPLACE_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_MARKETPLACE_ENABLED)) {
             return ApiResponse::error('Marketplace module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
         return $this->proxy(
-            static fn (FeatherCloudClient $client): array => $client->getStoreProductVersions($slug),
+            static fn (AegisOneCloudClient $client): array => $client->getStoreProductVersions($slug),
             'Product versions retrieved successfully'
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/store/products/{slug}/reviews', summary: 'Store product reviews', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/store/products/{slug}/reviews', summary: 'Store product reviews', tags: ['Admin - AegisOneCloud'])]
     public function getStoreProductReviews(Request $request, string $slug): Response
     {
         return $this->proxy(
-            static fn (FeatherCloudClient $client): array => $client->getStoreProductReviews($slug),
+            static fn (AegisOneCloudClient $client): array => $client->getStoreProductReviews($slug),
             'Product reviews retrieved successfully'
         );
     }
 
-    #[OA\Post(path: '/api/admin/cloud/data/store/products/{slug}/reviews', summary: 'Create/update store product review', tags: ['Admin - FeatherCloud'])]
+    #[OA\Post(path: '/api/admin/cloud/data/store/products/{slug}/reviews', summary: 'Create/update store product review', tags: ['Admin - AegisOneCloud'])]
     public function createStoreProductReview(Request $request, string $slug): Response
     {
         $payload = json_decode($request->getContent() ?: '[]', true);
@@ -176,23 +176,23 @@ class CloudDataController
         ];
 
         return $this->proxy(
-            function (FeatherCloudClient $client) use ($slug, $body, $request): array {
+            function (AegisOneCloudClient $client) use ($slug, $body, $request): array {
                 return $this->clientWithMember($client, $request)->createStoreProductReview($slug, $body);
             },
             'Product review saved successfully'
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/store/products/{slug}/questions', summary: 'Store product questions', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/store/products/{slug}/questions', summary: 'Store product questions', tags: ['Admin - AegisOneCloud'])]
     public function getStoreProductQuestions(Request $request, string $slug): Response
     {
         return $this->proxy(
-            static fn (FeatherCloudClient $client): array => $client->getStoreProductQuestions($slug),
+            static fn (AegisOneCloudClient $client): array => $client->getStoreProductQuestions($slug),
             'Product questions retrieved successfully'
         );
     }
 
-    #[OA\Post(path: '/api/admin/cloud/data/store/products/{slug}/questions', summary: 'Ask a store product question', tags: ['Admin - FeatherCloud'])]
+    #[OA\Post(path: '/api/admin/cloud/data/store/products/{slug}/questions', summary: 'Ask a store product question', tags: ['Admin - AegisOneCloud'])]
     public function createStoreProductQuestion(Request $request, string $slug): Response
     {
         $payload = json_decode($request->getContent() ?: '[]', true);
@@ -206,14 +206,14 @@ class CloudDataController
         }
 
         return $this->proxy(
-            function (FeatherCloudClient $client) use ($slug, $bodyText, $request): array {
+            function (AegisOneCloudClient $client) use ($slug, $bodyText, $request): array {
                 return $this->clientWithMember($client, $request)->createStoreProductQuestion($slug, ['body' => $bodyText]);
             },
             'Question submitted successfully'
         );
     }
 
-    #[OA\Post(path: '/api/admin/cloud/data/store/products/{slug}/questions/{questionId}/replies', summary: 'Reply to store product question', tags: ['Admin - FeatherCloud'])]
+    #[OA\Post(path: '/api/admin/cloud/data/store/products/{slug}/questions/{questionId}/replies', summary: 'Reply to store product question', tags: ['Admin - AegisOneCloud'])]
     public function replyStoreProductQuestion(Request $request, string $slug, string $questionId): Response
     {
         $payload = json_decode($request->getContent() ?: '[]', true);
@@ -227,7 +227,7 @@ class CloudDataController
         }
 
         return $this->proxy(
-            function (FeatherCloudClient $client) use ($slug, $questionId, $bodyText, $request): array {
+            function (AegisOneCloudClient $client) use ($slug, $questionId, $bodyText, $request): array {
                 return $this->clientWithMember($client, $request)->replyStoreProductQuestion($slug, $questionId, [
                     'body' => $bodyText,
                 ]);
@@ -236,32 +236,32 @@ class CloudDataController
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/products/{slug}/releases', summary: 'List product releases', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/products/{slug}/releases', summary: 'List product releases', tags: ['Admin - AegisOneCloud'])]
     public function getProductReleases(Request $request, string $slug): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_MARKETPLACE_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_MARKETPLACE_ENABLED)) {
             return ApiResponse::error('Marketplace module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
         return $this->proxy(
-            static fn (FeatherCloudClient $client): array => $client->getProductReleases($slug),
+            static fn (AegisOneCloudClient $client): array => $client->getProductReleases($slug),
             'Product releases retrieved successfully'
         );
     }
 
     #[OA\Get(
         path: '/api/admin/cloud/data/products/{slug}/releases/{version}/download',
-        summary: 'Download product release .fpa',
-        tags: ['Admin - FeatherCloud']
+        summary: 'Download product release .aegisone',
+        tags: ['Admin - AegisOneCloud']
     )]
     public function downloadProductRelease(Request $request, string $slug, string $version): Response
     {
         try {
-            if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_MARKETPLACE_ENABLED)) {
+            if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_MARKETPLACE_ENABLED)) {
                 return ApiResponse::error('Marketplace module is disabled', 'CLOUD_MODULE_DISABLED', 403);
             }
 
-            $client = new FeatherCloudClient();
+            $client = new AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return ApiResponse::error(
                     'Mythic Cloud credentials are not configured. Link your panel in Cloud Management.',
@@ -273,27 +273,27 @@ class CloudDataController
             $fileContent = $client->downloadProductRelease($slug, $version);
             $response = new Response($fileContent, 200);
             $response->headers->set('Content-Type', 'application/octet-stream');
-            $response->headers->set('Content-Disposition', 'attachment; filename="' . $slug . '-' . $version . '.fpa"');
+            $response->headers->set('Content-Disposition', 'attachment; filename="' . $slug . '-' . $version . '.aegisone"');
 
             return $response;
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             return $this->cloudErrorResponse($e);
         } catch (\Exception $e) {
             return ApiResponse::error('Failed to download product release: ' . $e->getMessage(), 'INTERNAL_ERROR', 500);
         }
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/products/{slug}/reviews', summary: 'List product reviews (public)', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/products/{slug}/reviews', summary: 'List product reviews (public)', tags: ['Admin - AegisOneCloud'])]
     public function getProductReviews(Request $request, string $slug): Response
     {
         return $this->proxy(
-            static fn (FeatherCloudClient $client): array => $client->getProductReviews($slug),
+            static fn (AegisOneCloudClient $client): array => $client->getProductReviews($slug),
             'Product reviews retrieved successfully',
             false
         );
     }
 
-    #[OA\Post(path: '/api/admin/cloud/data/products/{slug}/reviews', summary: 'Create/update product review', tags: ['Admin - FeatherCloud'])]
+    #[OA\Post(path: '/api/admin/cloud/data/products/{slug}/reviews', summary: 'Create/update product review', tags: ['Admin - AegisOneCloud'])]
     public function createProductReview(Request $request, string $slug): Response
     {
         $payload = json_decode($request->getContent() ?: '[]', true);
@@ -317,33 +317,33 @@ class CloudDataController
         ];
 
         return $this->proxy(
-            function (FeatherCloudClient $client) use ($slug, $payload, $request): array {
+            function (AegisOneCloudClient $client) use ($slug, $payload, $request): array {
                 return $this->clientWithMember($client, $request)->createProductReview($slug, $payload);
             },
             'Product review saved successfully'
         );
     }
 
-    #[OA\Delete(path: '/api/admin/cloud/data/products/{slug}/reviews/{reviewId}', summary: 'Delete product review', tags: ['Admin - FeatherCloud'])]
+    #[OA\Delete(path: '/api/admin/cloud/data/products/{slug}/reviews/{reviewId}', summary: 'Delete product review', tags: ['Admin - AegisOneCloud'])]
     public function deleteProductReview(Request $request, string $slug, string $reviewId): Response
     {
         return $this->proxy(
-            function (FeatherCloudClient $client) use ($slug, $reviewId, $request): array {
+            function (AegisOneCloudClient $client) use ($slug, $reviewId, $request): array {
                 return $this->clientWithMember($client, $request)->deleteProductReview($slug, $reviewId);
             },
             'Product review deleted successfully'
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/download/{packageName}/{version}', summary: 'Download premium package', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/download/{packageName}/{version}', summary: 'Download premium package', tags: ['Admin - AegisOneCloud'])]
     public function downloadPackage(Request $request, string $packageName, string $version): Response
     {
         try {
-            if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_MARKETPLACE_ENABLED)) {
+            if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_MARKETPLACE_ENABLED)) {
                 return ApiResponse::error('Marketplace module is disabled', 'CLOUD_MODULE_DISABLED', 403);
             }
 
-            $client = new FeatherCloudClient();
+            $client = new AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return ApiResponse::error(
                     'Mythic Cloud credentials are not configured. Link your panel in Cloud Management.',
@@ -355,10 +355,10 @@ class CloudDataController
             $fileContent = $client->downloadPremiumPackage($packageName, $version);
             $response = new Response($fileContent, 200);
             $response->headers->set('Content-Type', 'application/octet-stream');
-            $response->headers->set('Content-Disposition', "attachment; filename=\"{$packageName}-{$version}.fpa\"");
+            $response->headers->set('Content-Disposition', "attachment; filename=\"{$packageName}-{$version}.aegisone\"");
 
             return $response;
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             if ($e->getErrorCode() === 'CREDENTIALS_NOT_CONFIGURED') {
                 return ApiResponse::error(
                     'Mythic Cloud credentials are not configured. Link your panel in Cloud Management.',
@@ -373,10 +373,10 @@ class CloudDataController
         }
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/eggs', summary: 'List Mythic egg catalog', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/eggs', summary: 'List Mythic egg catalog', tags: ['Admin - AegisOneCloud'])]
     public function listEggs(Request $request): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_EGGS_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED)) {
             return ApiResponse::error('Eggs module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
@@ -395,17 +395,17 @@ class CloudDataController
             $payload = $eggs->listEggs($query);
 
             return ApiResponse::success($payload, 'Eggs retrieved successfully', 200);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             return $this->cloudErrorResponse($e);
         } catch (\Exception $e) {
             return ApiResponse::error($e->getMessage(), 'INTERNAL_ERROR', 500);
         }
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/eggs/{id}', summary: 'Get Mythic egg detail', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/eggs/{id}', summary: 'Get Mythic egg detail', tags: ['Admin - AegisOneCloud'])]
     public function getEgg(Request $request, string $id): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_EGGS_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED)) {
             return ApiResponse::error('Eggs module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
@@ -414,18 +414,18 @@ class CloudDataController
             $payload = $eggs->getEgg($id);
 
             return ApiResponse::success($payload, 'Egg retrieved successfully', 200);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             return $this->cloudErrorResponse($e);
         } catch (\Exception $e) {
             return ApiResponse::error($e->getMessage(), 'INTERNAL_ERROR', 500);
         }
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/eggs/{id}/download', summary: 'Download Mythic egg JSON', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/eggs/{id}/download', summary: 'Download Mythic egg JSON', tags: ['Admin - AegisOneCloud'])]
     public function downloadEgg(Request $request, string $id): Response
     {
         try {
-            if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_EGGS_ENABLED)) {
+            if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED)) {
                 return ApiResponse::error('Eggs module is disabled', 'CLOUD_MODULE_DISABLED', 403);
             }
 
@@ -436,17 +436,17 @@ class CloudDataController
             $response->headers->set('Content-Disposition', 'attachment; filename="egg-' . $id . '.json"');
 
             return $response;
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             return $this->cloudErrorResponse($e);
         } catch (\Exception $e) {
             return ApiResponse::error('Failed to download egg: ' . $e->getMessage(), 'INTERNAL_ERROR', 500);
         }
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/eggs/{id}/reviews', summary: 'List egg reviews (public)', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/eggs/{id}/reviews', summary: 'List egg reviews (public)', tags: ['Admin - AegisOneCloud'])]
     public function getEggReviews(Request $request, string $id): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_EGGS_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED)) {
             return ApiResponse::error('Eggs module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
@@ -456,17 +456,17 @@ class CloudDataController
             $payload = $eggs->getEggReviews($id);
 
             return ApiResponse::success($payload, 'Egg reviews retrieved successfully', 200);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             return $this->cloudErrorResponse($e);
         } catch (\Exception $e) {
             return ApiResponse::error($e->getMessage(), 'INTERNAL_ERROR', 500);
         }
     }
 
-    #[OA\Post(path: '/api/admin/cloud/data/eggs/{id}/reviews', summary: 'Create/update egg review', tags: ['Admin - FeatherCloud'])]
+    #[OA\Post(path: '/api/admin/cloud/data/eggs/{id}/reviews', summary: 'Create/update egg review', tags: ['Admin - AegisOneCloud'])]
     public function createEggReview(Request $request, string $id): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_EGGS_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED)) {
             return ApiResponse::error('Eggs module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
@@ -495,7 +495,7 @@ class CloudDataController
         }
 
         return $this->proxy(
-            function (FeatherCloudClient $client) use ($id, $body, $request): array {
+            function (AegisOneCloudClient $client) use ($id, $body, $request): array {
                 // Review writes use panels host (keys + X-Panel-User-Uuid).
                 return $this->clientWithMember($client, $request)->createEggReview($id, $body);
             },
@@ -503,25 +503,25 @@ class CloudDataController
         );
     }
 
-    #[OA\Delete(path: '/api/admin/cloud/data/eggs/{id}/reviews', summary: 'Delete own egg review', tags: ['Admin - FeatherCloud'])]
+    #[OA\Delete(path: '/api/admin/cloud/data/eggs/{id}/reviews', summary: 'Delete own egg review', tags: ['Admin - AegisOneCloud'])]
     public function deleteEggReview(Request $request, string $id): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_EGGS_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED)) {
             return ApiResponse::error('Eggs module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
         return $this->proxy(
-            function (FeatherCloudClient $client) use ($id, $request): array {
+            function (AegisOneCloudClient $client) use ($id, $request): array {
                 return $this->clientWithMember($client, $request)->deleteEggReview($id);
             },
             'Egg review deleted successfully'
         );
     }
 
-    #[OA\Post(path: '/api/admin/cloud/data/pastes', summary: 'Create Mythic paste/log', tags: ['Admin - FeatherCloud'])]
+    #[OA\Post(path: '/api/admin/cloud/data/pastes', summary: 'Create Mythic paste/log', tags: ['Admin - AegisOneCloud'])]
     public function createPaste(Request $request): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_PASTES_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_PASTES_ENABLED)) {
             return ApiResponse::error('Pastes module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
@@ -531,42 +531,42 @@ class CloudDataController
         }
 
         return $this->proxy(
-            static fn (FeatherCloudClient $client): array => $client->createPaste($payload),
+            static fn (AegisOneCloudClient $client): array => $client->createPaste($payload),
             'Paste created successfully'
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/pastes/{id}', summary: 'Get Mythic paste metadata', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/pastes/{id}', summary: 'Get Mythic paste metadata', tags: ['Admin - AegisOneCloud'])]
     public function getPaste(Request $request, string $id): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_PASTES_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_PASTES_ENABLED)) {
             return ApiResponse::error('Pastes module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
         return $this->proxy(
-            static fn (FeatherCloudClient $client): array => $client->getPaste($id),
+            static fn (AegisOneCloudClient $client): array => $client->getPaste($id),
             'Paste retrieved successfully',
             false
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/issues/projects', summary: 'List Mythic issue projects', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/issues/projects', summary: 'List Mythic issue projects', tags: ['Admin - AegisOneCloud'])]
     public function listIssueProjects(Request $request): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_ISSUES_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_ISSUES_ENABLED)) {
             return ApiResponse::error('Issues module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
         return $this->proxy(
-            static fn (FeatherCloudClient $client): array => $client->listIssueProjects(),
+            static fn (AegisOneCloudClient $client): array => $client->listIssueProjects(),
             'Issue projects retrieved successfully'
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/issues/{project}', summary: 'List Mythic issues', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/issues/{project}', summary: 'List Mythic issues', tags: ['Admin - AegisOneCloud'])]
     public function listIssues(Request $request, string $project): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_ISSUES_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_ISSUES_ENABLED)) {
             return ApiResponse::error('Issues module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
@@ -577,15 +577,15 @@ class CloudDataController
         ], static fn ($v) => $v !== null && $v !== '');
 
         return $this->proxy(
-            static fn (FeatherCloudClient $client): array => $client->listIssues($project, $query),
+            static fn (AegisOneCloudClient $client): array => $client->listIssues($project, $query),
             'Issues retrieved successfully'
         );
     }
 
-    #[OA\Post(path: '/api/admin/cloud/data/issues/{project}', summary: 'Create Mythic issue with diagnostics', tags: ['Admin - FeatherCloud'])]
+    #[OA\Post(path: '/api/admin/cloud/data/issues/{project}', summary: 'Create Mythic issue with diagnostics', tags: ['Admin - AegisOneCloud'])]
     public function createIssue(Request $request, string $project): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_ISSUES_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_ISSUES_ENABLED)) {
             return ApiResponse::error('Issues module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
@@ -594,7 +594,7 @@ class CloudDataController
             return ApiResponse::error('Invalid JSON payload provided.', 'INVALID_JSON_PAYLOAD', 400);
         }
 
-        // FeatherPanel always reports against the featherpanel Mythic project.
+        // AegisOne always reports against the aegisone Mythic project.
         $project = MythicIssueReportCollector::PROJECT;
 
         $title = trim((string) ($payload['title'] ?? ''));
@@ -636,7 +636,7 @@ class CloudDataController
         }
 
         return $this->proxy(
-            function (FeatherCloudClient $client) use ($project, $payload, $request): array {
+            function (AegisOneCloudClient $client) use ($project, $payload, $request): array {
                 return $this->clientWithMember($client, $request)->createIssue($project, $payload);
             },
             'Issue created successfully'
@@ -645,8 +645,8 @@ class CloudDataController
 
     #[OA\Post(
         path: '/api/admin/cloud/data/report',
-        summary: 'Report a FeatherPanel issue (always project featherpanel)',
-        tags: ['Admin - FeatherCloud']
+        summary: 'Report a AegisOne issue (always project aegisone)',
+        tags: ['Admin - AegisOneCloud']
     )]
     public function reportIssue(Request $request): Response
     {
@@ -655,12 +655,12 @@ class CloudDataController
 
     #[OA\Post(
         path: '/api/admin/cloud/data/suggestion',
-        summary: 'Submit a FeatherPanel feature suggestion (always project featherpanel)',
-        tags: ['Admin - FeatherCloud']
+        summary: 'Submit a AegisOne feature suggestion (always project aegisone)',
+        tags: ['Admin - AegisOneCloud']
     )]
     public function submitSuggestion(Request $request): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_ISSUES_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_ISSUES_ENABLED)) {
             return ApiResponse::error('Issues module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
@@ -712,30 +712,30 @@ class CloudDataController
         ];
 
         return $this->proxy(
-            function (FeatherCloudClient $client) use ($project, $suggestionPayload, $request): array {
+            function (AegisOneCloudClient $client) use ($project, $suggestionPayload, $request): array {
                 return $this->clientWithMember($client, $request)->createSuggestion($project, $suggestionPayload);
             },
             'Suggestion created successfully'
         );
     }
 
-    #[OA\Get(path: '/api/admin/cloud/data/issues/{project}/{number}', summary: 'Get Mythic issue', tags: ['Admin - FeatherCloud'])]
+    #[OA\Get(path: '/api/admin/cloud/data/issues/{project}/{number}', summary: 'Get Mythic issue', tags: ['Admin - AegisOneCloud'])]
     public function getIssue(Request $request, string $project, string $number): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_ISSUES_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_ISSUES_ENABLED)) {
             return ApiResponse::error('Issues module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
         return $this->proxy(
-            static fn (FeatherCloudClient $client): array => $client->getIssue($project, $number),
+            static fn (AegisOneCloudClient $client): array => $client->getIssue($project, $number),
             'Issue retrieved successfully'
         );
     }
 
-    #[OA\Post(path: '/api/admin/cloud/data/issues/{project}/{number}/comments', summary: 'Comment on Mythic issue', tags: ['Admin - FeatherCloud'])]
+    #[OA\Post(path: '/api/admin/cloud/data/issues/{project}/{number}/comments', summary: 'Comment on Mythic issue', tags: ['Admin - AegisOneCloud'])]
     public function commentOnIssue(Request $request, string $project, string $number): Response
     {
-        if (!$this->moduleEnabled(ConfigInterface::FEATHERCLOUD_ISSUES_ENABLED)) {
+        if (!$this->moduleEnabled(ConfigInterface::AEGISONECLOUD_ISSUES_ENABLED)) {
             return ApiResponse::error('Issues module is disabled', 'CLOUD_MODULE_DISABLED', 403);
         }
 
@@ -745,7 +745,7 @@ class CloudDataController
         }
 
         return $this->proxy(
-            function (FeatherCloudClient $client) use ($project, $number, $payload, $request): array {
+            function (AegisOneCloudClient $client) use ($project, $number, $payload, $request): array {
                 return $this->clientWithMember($client, $request)->commentOnIssue($project, $number, $payload);
             },
             'Comment created successfully'
@@ -753,12 +753,12 @@ class CloudDataController
     }
 
     /**
-     * @param callable(FeatherCloudClient): array $callback
+     * @param callable(AegisOneCloudClient): array $callback
      */
     private function proxy(callable $callback, string $successMessage, bool $requireAuth = true): Response
     {
         try {
-            $client = new FeatherCloudClient();
+            $client = new AegisOneCloudClient();
             if ($requireAuth && !$client->isConfigured()) {
                 return ApiResponse::error(
                     'Mythic Cloud credentials are not configured. Link your panel in Cloud Management.',
@@ -770,14 +770,14 @@ class CloudDataController
             $data = $callback($client);
 
             return ApiResponse::success($data, $successMessage, 200);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             return $this->cloudErrorResponse($e);
         } catch (\Exception $e) {
             return ApiResponse::error($e->getMessage(), 'INTERNAL_ERROR', 500);
         }
     }
 
-    private function clientWithMember(FeatherCloudClient $client, ?Request $request = null): FeatherCloudClient
+    private function clientWithMember(AegisOneCloudClient $client, ?Request $request = null): AegisOneCloudClient
     {
         $mapped = MythicMemberResolver::resolveFromRequest($request);
 
@@ -831,7 +831,7 @@ class CloudDataController
         ], $existing));
     }
 
-    private function cloudErrorResponse(FeatherCloudException $e): Response
+    private function cloudErrorResponse(AegisOneCloudException $e): Response
     {
         $status = $e->getHttpStatusCode();
         $code = $e->getErrorCode();

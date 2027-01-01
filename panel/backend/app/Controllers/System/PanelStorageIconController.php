@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * Legacy storage-icon proxy endpoint.
  *
- * Previously proxied marketplace icons from api.featherpanel.com (EOL / offline).
+ * Previously proxied marketplace icons from api.aegisone.com (EOL / offline).
  * Mythic icons are absolute CDN URLs and do not use this route.
  */
 class PanelStorageIconController
@@ -41,7 +41,7 @@ class PanelStorageIconController
         }
 
         return ApiResponse::error(
-            'Legacy icon CDN (api.featherpanel.com) is offline. Use absolute Mythic CDN icon URLs.',
+            'Legacy icon CDN (api.aegisone.com) is offline. Use absolute Mythic CDN icon URLs.',
             'LEGACY_ICON_CDN_GONE',
             410,
         );

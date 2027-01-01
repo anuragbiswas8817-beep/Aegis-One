@@ -7,8 +7,8 @@ import (
 
 	"github.com/docker/docker/api/types/container"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/events"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/events"
 )
 
 func TestInstallationWaitError(t *testing.T) {

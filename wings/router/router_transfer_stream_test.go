@@ -19,9 +19,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/server/filesystem"
-	"github.com/mythicalltd/featherwings/server/transfer"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/server/transfer"
 )
 
 // The checksum covers the whole archive, wherever the reads of the request end:

@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"golang.org/x/crypto/ssh"
 
-	"github.com/mythicalltd/featherwings/server"
+	"github.com/mythicalltd/aegisonewings/server"
 )
 
 const harnessUser = "3f1c2a4e-5b6d-4e7f-8a9b-0c1d2e3f4a5b"

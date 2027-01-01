@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import ThemeCustomizer from '@/components/layout/ThemeCustomizer';
 import BackgroundWrapper from '@/components/theme/BackgroundWrapper';
@@ -37,7 +37,7 @@ export default function NotFound() {
                 </div>
 
                 <div className='relative z-10 w-full max-w-md'>
-                    <div className='fp-surface rounded-lg border p-8'>
+                    <div className='aegisone-surface rounded-lg border p-8'>
                         <div className='flex flex-col items-center text-center'>
                             <div className='text-muted-foreground mb-4 flex items-center justify-center'>
                                 <FileQuestion className='h-6 w-6' strokeWidth={1.5} />

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Code2, Download, ExternalLink, Terminal } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/contexts/TranslationContext';
@@ -32,7 +32,7 @@ import { toast } from 'sonner';
 
 const MARKETPLACE_URL = 'https://marketplace.visualstudio.com/items?itemName=calagopus.calagopus';
 const OPENVSX_URL = 'https://open-vsx.org/extension/calagopus/calagopus';
-const SCHEME_STORAGE_KEY = 'featherpanel.calagopus.uriScheme';
+const SCHEME_STORAGE_KEY = 'aegisone.calagopus.uriScheme';
 
 type EditorScheme = 'vscode' | 'vscodium';
 
@@ -88,7 +88,7 @@ export function OpenInCalagopusDialog({ open, onOpenChange, serverUuid }: OpenIn
             <DialogContent className='sm:max-w-lg'>
                 <DialogHeader>
                     <div className='flex items-center gap-3'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg border'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg border'>
                             <Code2 className='h-5 w-5' />
                         </div>
                         <div>
@@ -99,7 +99,7 @@ export function OpenInCalagopusDialog({ open, onOpenChange, serverUuid }: OpenIn
                 </DialogHeader>
 
                 <div className='space-y-4 py-1'>
-                    <div className='fp-surface-inset rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset rounded-lg border p-4'>
                         <div className='mb-2 flex items-center gap-2'>
                             <Download className='text-primary h-4 w-4 shrink-0' />
                             <p className='text-sm font-medium'>{t('files.dialogs.calagopus.installTitle')}</p>

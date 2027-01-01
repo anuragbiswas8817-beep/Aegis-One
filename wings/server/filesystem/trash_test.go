@@ -68,13 +68,13 @@ func TestJoinTrashSource(t *testing.T) {
 }
 
 func TestHasPathPrefix(t *testing.T) {
-	if !hasPathPrefix(".featherpanel-trash", ".featherpanel-trash") {
+	if !hasPathPrefix(".aegisone-trash", ".aegisone-trash") {
 		t.Fatal("trash dir should match itself")
 	}
-	if !hasPathPrefix(".featherpanel-trash/items/id", ".featherpanel-trash") {
+	if !hasPathPrefix(".aegisone-trash/items/id", ".aegisone-trash") {
 		t.Fatal("trash subpath should match")
 	}
-	if hasPathPrefix("/cache", ".featherpanel-trash") {
+	if hasPathPrefix("/cache", ".aegisone-trash") {
 		t.Fatal("unrelated path should not match")
 	}
 }

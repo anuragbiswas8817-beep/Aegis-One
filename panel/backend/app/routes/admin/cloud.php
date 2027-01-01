@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -143,20 +143,20 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-featherpanel-premium-get',
-        '/api/admin/featherpanel-premium',
+        'admin-aegisone-premium-get',
+        '/api/admin/aegisone-premium',
         static function (Request $request) {
-            return (new \App\Controllers\Admin\FeatherPanelPremiumController())->show($request);
+            return (new \App\Controllers\Admin\AegisOnePremiumController())->show($request);
         },
         Permissions::ADMIN_SETTINGS_VIEW,
     );
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-featherpanel-premium-post',
-        '/api/admin/featherpanel-premium',
+        'admin-aegisone-premium-post',
+        '/api/admin/aegisone-premium',
         static function (Request $request) {
-            return (new \App\Controllers\Admin\FeatherPanelPremiumController())->update($request);
+            return (new \App\Controllers\Admin\AegisOnePremiumController())->update($request);
         },
         Permissions::ADMIN_SETTINGS_EDIT,
         ['POST'],
@@ -164,10 +164,10 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-featherpanel-premium-free-claim',
-        '/api/admin/featherpanel-premium/free-claim',
+        'admin-aegisone-premium-free-claim',
+        '/api/admin/aegisone-premium/free-claim',
         static function (Request $request) {
-            return (new \App\Controllers\Admin\FeatherPanelPremiumController())->claimFree($request);
+            return (new \App\Controllers\Admin\AegisOnePremiumController())->claimFree($request);
         },
         Permissions::ADMIN_SETTINGS_EDIT,
         ['POST'],

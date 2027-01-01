@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
  */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ import Link from 'next/link';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { CheckCircle2, CircleAlert, Clock, Loader2, RefreshCw, Rocket, Sparkles, Wrench } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
 import { useWebSpaceHostingMaturity } from '@/hooks/useWebSpaceHostingMaturity';
@@ -72,7 +72,7 @@ export function WebSpaceHostingMaturityPanel({
     };
 
     return (
-        <div className={cn('fp-surface overflow-hidden rounded-lg border', className)}>
+        <div className={cn('aegisone-surface overflow-hidden rounded-lg border', className)}>
             <div className='flex flex-col gap-4 p-5 sm:flex-row sm:items-start sm:justify-between'>
                 <div className='min-w-0 flex-1 space-y-2'>
                     <div className='flex flex-wrap items-center gap-2'>
@@ -184,7 +184,7 @@ export function WebSpaceHostingMaturityPanel({
                                 {data.builtin.map((item) => (
                                     <li
                                         key={item.id}
-                                        className='fp-surface-inset flex items-center gap-2 rounded-lg border px-3 py-2 text-sm'
+                                        className='aegisone-surface-inset flex items-center gap-2 rounded-lg border px-3 py-2 text-sm'
                                     >
                                         <CheckCircle2
                                             className={cn(
@@ -223,7 +223,7 @@ export function WebSpaceHostingMaturityPanel({
                                     {data.roadmap.map((item) => (
                                         <li
                                             key={item.id}
-                                            className='fp-surface-inset rounded-lg border px-3 py-2 text-sm'
+                                            className='aegisone-surface-inset rounded-lg border px-3 py-2 text-sm'
                                         >
                                             <p className='font-medium'>{label('webSpaces.hosting.roadmap', item.id)}</p>
                                             <p className='text-muted-foreground mt-0.5 text-xs'>

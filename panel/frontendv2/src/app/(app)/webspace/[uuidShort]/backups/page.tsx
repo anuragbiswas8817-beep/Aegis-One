@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import axios from 'axios';
@@ -34,14 +34,14 @@ import {
     AlertTriangle,
     FolderOpen,
 } from 'lucide-react';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { useClientPagination } from '@/hooks/useClientPagination';
 import { WebSpacePageHeader as PageHeader } from '@/components/webspace/WebSpacePageHeader';
 import { WebSpacePageTips } from '@/components/webspace/WebSpacePageTips';
-import { Button } from '@/components/featherui/Button';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { StatBand, type StatBandItem } from '@/components/featherui/StatBand';
+import { Button } from '@/components/aegisoneui/Button';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { StatBand, type StatBandItem } from '@/components/aegisoneui/StatBand';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
 import { formatDateTimeInTz, formatRelativeTime } from '@/lib/dateUtils';
 import {
@@ -389,7 +389,7 @@ export default function WebSpaceBackupsPage() {
                 ) : (
                     <>
                         <StatBand items={statItems} />
-                        <div className='fp-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
+                        <div className='aegisone-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
                             {pageBackups.paged.map((b) => {
                                 const running = ['pending', 'running', 'creating'].includes(b.status ?? '');
                                 return (
@@ -397,7 +397,7 @@ export default function WebSpaceBackupsPage() {
                                         key={b.uuid}
                                         className='flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:flex-nowrap'
                                     >
-                                        <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
+                                        <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
                                             {running ? (
                                                 <Loader2 className='h-4 w-4 animate-spin' />
                                             ) : (
@@ -511,7 +511,7 @@ export default function WebSpaceBackupsPage() {
                     </>
                 )}
                 {selectBackup && (
-                    <div className='fp-surface-solid space-y-3 rounded-lg border p-4'>
+                    <div className='aegisone-surface-solid space-y-3 rounded-lg border p-4'>
                         <div className='flex items-center justify-between gap-2'>
                             <p className='text-sm font-medium'>{t('webSpaces.backups.restoreSelected')}</p>
                             <Button variant='outline' size='sm' onClick={() => setSelectBackup(null)}>

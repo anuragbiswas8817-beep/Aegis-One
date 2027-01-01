@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,18 +16,18 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { AdminListToolbar } from '@/components/admin/AdminListToolbar';
-import { TipCard } from '@/components/featherui/TipCard';
+import { TipCard } from '@/components/aegisoneui/TipCard';
 import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from '@/components/ui/sheet';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select-native';
@@ -50,14 +50,14 @@ import { useFormBaseline } from '@/hooks/useFormBaseline';
 import { useDiscardConfirm } from '@/hooks/useUnsavedChangesGuard';
 import { Sensitive } from '@/components/common/Sensitive';
 import {
-    FEATHERNEST_DEFAULT_PORT,
-    FEATHERNEST_TYPE,
-    FeatherNestHostFields,
-    defaultFeatherNestSettings,
-    parseFeatherNestSettings,
-} from './FeatherNestHostFields';
-import { FeatherNestNodeStatus } from './FeatherNestNodeStatus';
-import { ListPagination } from '@/components/featherui/ListPagination';
+    AEGISONENEST_DEFAULT_PORT,
+    AEGISONENEST_TYPE,
+    AegisOneNestHostFields,
+    defaultAegisOneNestSettings,
+    parseAegisOneNestSettings,
+} from './AegisOneNestHostFields';
+import { AegisOneNestNodeStatus } from './AegisOneNestNodeStatus';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { formatApiDate } from '@/lib/dateUtils';
 
 interface Database {
@@ -72,7 +72,7 @@ interface Database {
     database_password?: string;
     database_host: string;
     database_subdomain?: string | null;
-    feathernest_settings?: string | null;
+    aegisonenest_settings?: string | null;
     created_at: string;
     updated_at: string;
     healthy?: boolean;
@@ -101,7 +101,7 @@ interface NodeDatabasesProps {
     nodeId?: number;
     slug?: string;
     /**
-     * `web` lists only the hosts webspaces can use (every host except FeatherNest ones, which serve
+     * `web` lists only the hosts webspaces can use (every host except AegisOneNest ones, which serve
      * game servers only), for the Database hosts tab of the Web hosting section.
      */
     scope?: 'all' | 'web';
@@ -144,9 +144,9 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
         database_port: 3306,
         database_username: '',
         database_password: '',
-        feathernest_settings: defaultFeatherNestSettings(),
+        aegisonenest_settings: defaultAegisOneNestSettings(),
     });
-    const isNestForm = formData.database_type === FEATHERNEST_TYPE;
+    const isNestForm = formData.database_type === AEGISONENEST_TYPE;
 
     /** all = any server node; single = restrict to one Wings node */
     const [hostScope, setHostScope] = useState<'all' | 'single'>('all');
@@ -251,7 +251,7 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                 allDbs = allDbs.filter((db: Database) => db.node_id == null || Number(db.node_id) === Number(nodeId));
             }
             if (webScope) {
-                allDbs = allDbs.filter((db: Database) => db.database_type !== FEATHERNEST_TYPE);
+                allDbs = allDbs.filter((db: Database) => db.database_type !== AEGISONENEST_TYPE);
             }
 
             const filteredDbs = allDbs.filter(
@@ -315,10 +315,10 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
         }
         setIsSubmitting(true);
         try {
-            const { feathernest_settings: nestSettings, ...createForm } = formData;
+            const { aegisonenest_settings: nestSettings, ...createForm } = formData;
             await axios.put('/api/admin/databases', {
                 ...createForm,
-                ...(isNestForm ? { feathernest_settings: nestSettings } : {}),
+                ...(isNestForm ? { aegisonenest_settings: nestSettings } : {}),
                 node_id: payloadNodeId,
                 web_node_id: webNodeId ? Number(webNodeId) : null,
             });
@@ -333,7 +333,7 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                 database_port: 3306,
                 database_username: '',
                 database_password: '',
-                feathernest_settings: defaultFeatherNestSettings(),
+                aegisonenest_settings: defaultAegisOneNestSettings(),
             });
             markHostFormClean();
             setRefreshKey((prev) => prev + 1);
@@ -355,10 +355,10 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
         }
         setIsSubmitting(true);
         try {
-            const { database_password: pwd, feathernest_settings: nestSettings, ...restForm } = formData;
+            const { database_password: pwd, aegisonenest_settings: nestSettings, ...restForm } = formData;
             const patchBody: Record<string, unknown> = {
                 ...restForm,
-                ...(isNestForm ? { feathernest_settings: nestSettings } : {}),
+                ...(isNestForm ? { aegisonenest_settings: nestSettings } : {}),
                 node_id: payloadNodeId,
                 web_node_id: webNodeId ? Number(webNodeId) : null,
             };
@@ -427,8 +427,8 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                 return 3306;
             case 'postgresql':
                 return 5432;
-            case FEATHERNEST_TYPE:
-                return FEATHERNEST_DEFAULT_PORT;
+            case AEGISONENEST_TYPE:
+                return AEGISONENEST_DEFAULT_PORT;
             default:
                 return 3306;
         }
@@ -524,7 +524,7 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                                           {
                                               label: t('admin.node_databases.status.all_nodes'),
                                               className:
-                                                  'bg-zinc-500/10 text-zinc-300 border-[var(--fp-surface-border)]',
+                                                  'bg-zinc-500/10 text-zinc-300 border-[var(--aegisone-surface-border)]',
                                           },
                                       ]
                                     : [
@@ -587,7 +587,7 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                                                 database_port: db.database_port,
                                                 database_username: db.database_username,
                                                 database_password: '',
-                                                feathernest_settings: parseFeatherNestSettings(db.feathernest_settings),
+                                                aegisonenest_settings: parseAegisOneNestSettings(db.aegisonenest_settings),
                                             });
                                             markHostFormClean();
                                             setEditOpen(true);
@@ -653,7 +653,7 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                         <SheetTitle>{t('admin.node_databases.form.create_title')}</SheetTitle>
                         <SheetDescription>{t('admin.node_databases.form.create_description')}</SheetDescription>
                     </SheetHeader>
-                    <form onSubmit={handleCreate} className='space-y-4 text-left' data-fp-save-shortcut>
+                    <form onSubmit={handleCreate} className='space-y-4 text-left' data-aegisone-save-shortcut>
                         <div className='space-y-2'>
                             <Label>{t('admin.node_databases.form.name')}</Label>
                             <Input
@@ -679,22 +679,22 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                                 <option value='mysql'>MySQL</option>
                                 <option value='mariadb'>MariaDB</option>
                                 <option value='postgresql'>PostgreSQL</option>
-                                {!webScope && <option value={FEATHERNEST_TYPE}>FeatherNest</option>}
+                                {!webScope && <option value={AEGISONENEST_TYPE}>AegisOneNest</option>}
                             </Select>
                             {isNestForm && (
                                 <p className='text-muted-foreground text-xs'>
-                                    {t('admin.node_databases.feathernest.type_help')}
+                                    {t('admin.node_databases.aegisonenest.type_help')}
                                 </p>
                             )}
                         </div>
                         <div className='space-y-2'>
                             <Label>
                                 {isNestForm
-                                    ? t('admin.node_databases.feathernest.api_host')
+                                    ? t('admin.node_databases.aegisonenest.api_host')
                                     : t('admin.node_databases.form.host')}
                             </Label>
                             <Input
-                                data-fp-sensitive=''
+                                data-aegisone-sensitive=''
                                 value={formData.database_host}
                                 onChange={(e) => setFormData({ ...formData, database_host: e.target.value })}
                                 placeholder={t('admin.node_databases.form.host_placeholder')}
@@ -727,11 +727,11 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                         <div className='space-y-2'>
                             <Label>
                                 {isNestForm
-                                    ? t('admin.node_databases.feathernest.token_id')
+                                    ? t('admin.node_databases.aegisonenest.token_id')
                                     : t('admin.node_databases.form.username')}
                             </Label>
                             <Input
-                                data-fp-sensitive=''
+                                data-aegisone-sensitive=''
                                 value={formData.database_username}
                                 onChange={(e) => setFormData({ ...formData, database_username: e.target.value })}
                                 placeholder={t('admin.node_databases.form.username_placeholder')}
@@ -741,12 +741,12 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                         <div className='space-y-2'>
                             <Label>
                                 {isNestForm
-                                    ? t('admin.node_databases.feathernest.token')
+                                    ? t('admin.node_databases.aegisonenest.token')
                                     : t('admin.node_databases.form.password')}
                             </Label>
                             <Input
                                 type='password'
-                                data-fp-sensitive=''
+                                data-aegisone-sensitive=''
                                 value={formData.database_password}
                                 onChange={(e) => setFormData({ ...formData, database_password: e.target.value })}
                                 placeholder={t('admin.node_databases.form.password_placeholder')}
@@ -754,9 +754,9 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                             />
                         </div>
                         {isNestForm && (
-                            <FeatherNestHostFields
-                                value={formData.feathernest_settings}
-                                onChange={(next) => setFormData({ ...formData, feathernest_settings: next })}
+                            <AegisOneNestHostFields
+                                value={formData.aegisonenest_settings}
+                                onChange={(next) => setFormData({ ...formData, aegisonenest_settings: next })}
                             />
                         )}
                         <div className='space-y-2'>
@@ -818,7 +818,7 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                                 ))}
                             </Select>
                             <p className='text-muted-foreground text-xs'>
-                                {t('ui.admin.databases.nodes.nodeDatabases.scopeThisHostToAFeatherQuilld')}
+                                {t('ui.admin.databases.nodes.nodeDatabases.scopeThisHostToAAegisOneQuilld')}
                             </p>
                         </div>
                         <SheetFooter>
@@ -837,7 +837,7 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                         <SheetDescription>{t('admin.node_databases.form.edit_description')}</SheetDescription>
                     </SheetHeader>
                     {editingDatabase && (
-                        <form onSubmit={handleUpdate} className='space-y-4 text-left' data-fp-save-shortcut>
+                        <form onSubmit={handleUpdate} className='space-y-4 text-left' data-aegisone-save-shortcut>
                             <div className='space-y-2'>
                                 <Label>{t('admin.node_databases.form.name')}</Label>
                                 <Input
@@ -858,17 +858,17 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                                     <option value='mysql'>MySQL</option>
                                     <option value='mariadb'>MariaDB</option>
                                     <option value='postgresql'>PostgreSQL</option>
-                                    {!webScope && <option value={FEATHERNEST_TYPE}>FeatherNest</option>}
+                                    {!webScope && <option value={AEGISONENEST_TYPE}>AegisOneNest</option>}
                                 </Select>
                             </div>
                             <div className='space-y-2'>
                                 <Label>
                                     {isNestForm
-                                        ? t('admin.node_databases.feathernest.api_host')
+                                        ? t('admin.node_databases.aegisonenest.api_host')
                                         : t('admin.node_databases.form.host')}
                                 </Label>
                                 <Input
-                                    data-fp-sensitive=''
+                                    data-aegisone-sensitive=''
                                     value={formData.database_host}
                                     onChange={(e) => setFormData({ ...formData, database_host: e.target.value })}
                                     required
@@ -896,11 +896,11 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                             <div className='space-y-2'>
                                 <Label>
                                     {isNestForm
-                                        ? t('admin.node_databases.feathernest.token_id')
+                                        ? t('admin.node_databases.aegisonenest.token_id')
                                         : t('admin.node_databases.form.username')}
                                 </Label>
                                 <Input
-                                    data-fp-sensitive=''
+                                    data-aegisone-sensitive=''
                                     value={formData.database_username}
                                     onChange={(e) => setFormData({ ...formData, database_username: e.target.value })}
                                     required
@@ -909,12 +909,12 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                             <div className='space-y-2'>
                                 <Label>
                                     {isNestForm
-                                        ? t('admin.node_databases.feathernest.token')
+                                        ? t('admin.node_databases.aegisonenest.token')
                                         : t('admin.node_databases.form.password')}
                                 </Label>
                                 <Input
                                     type='password'
-                                    data-fp-sensitive=''
+                                    data-aegisone-sensitive=''
                                     value={formData.database_password}
                                     onChange={(e) => setFormData({ ...formData, database_password: e.target.value })}
                                     placeholder={t('admin.node_databases.form.password_placeholder')}
@@ -925,9 +925,9 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                                 </p>
                             </div>
                             {isNestForm && (
-                                <FeatherNestHostFields
-                                    value={formData.feathernest_settings}
-                                    onChange={(next) => setFormData({ ...formData, feathernest_settings: next })}
+                                <AegisOneNestHostFields
+                                    value={formData.aegisonenest_settings}
+                                    onChange={(next) => setFormData({ ...formData, aegisonenest_settings: next })}
                                 />
                             )}
                             <div className='space-y-2'>
@@ -989,7 +989,7 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                                     ))}
                                 </Select>
                                 <p className='text-muted-foreground text-xs'>
-                                    {t('ui.admin.databases.nodes.nodeDatabases.scopeThisHostToAFeatherQuilld')}
+                                    {t('ui.admin.databases.nodes.nodeDatabases.scopeThisHostToAAegisOneQuilld')}
                                 </p>
                             </div>
                             <SheetFooter>
@@ -1047,8 +1047,8 @@ export function NodeDatabases({ nodeId, slug = 'admin-databases-nodes', scope = 
                                     <Sensitive>{selectedDatabase.database_username}</Sensitive>
                                 </div>
                             </div>
-                            {selectedDatabase.database_type === FEATHERNEST_TYPE && (
-                                <FeatherNestNodeStatus hostId={selectedDatabase.id} />
+                            {selectedDatabase.database_type === AEGISONENEST_TYPE && (
+                                <AegisOneNestNodeStatus hostId={selectedDatabase.id} />
                             )}
                             <div className='space-y-1'>
                                 <Label className='text-muted-foreground text-xs'>

@@ -1,5 +1,5 @@
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_server_imports` (
+	IF NOT EXISTS `aegisone_server_imports` (
 		`id` INT NOT NULL AUTO_INCREMENT,
 		`server_id` INT NOT NULL,
 		`user` VARCHAR(255) NOT NULL,
@@ -20,5 +20,5 @@ CREATE TABLE
 		KEY `server_imports_server_id_index` (`server_id`),
 		KEY `server_imports_status_index` (`status`),
 		KEY `server_imports_created_at_index` (`created_at`),
-		CONSTRAINT `server_imports_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `featherpanel_servers` (`id`) ON DELETE CASCADE
+		CONSTRAINT `server_imports_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `aegisone_servers` (`id`) ON DELETE CASCADE
 	) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;

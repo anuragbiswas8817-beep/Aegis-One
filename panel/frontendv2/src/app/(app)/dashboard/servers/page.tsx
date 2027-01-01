@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,8 +15,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { useState, useEffect, Fragment, useCallback, useRef } from 'react';
 
 import { Server, ServerFolder } from '@/types/server';
@@ -396,19 +396,19 @@ export default function ServersPage() {
                 actions={<WidgetRenderer widgets={getWidgets('dashboard-servers', 'after-header')} />}
             />
 
-            <div className='fp-list-toolbar flex flex-col gap-2'>
+            <div className='aegisone-list-toolbar flex flex-col gap-2'>
                 <div className='flex flex-wrap items-center gap-2 sm:flex-nowrap'>
                     <input
                         type='text'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder={t('servers.searchPlaceholder')}
-                        className='fp-surface-field border-border focus:ring-primary/15 focus:border-primary/60 h-9 min-w-0 flex-1 basis-full rounded-md border px-3 py-1.5 text-sm transition-colors focus:ring-2 focus:outline-none sm:basis-0'
+                        className='aegisone-surface-field border-border focus:ring-primary/15 focus:border-primary/60 h-9 min-w-0 flex-1 basis-full rounded-md border px-3 py-1.5 text-sm transition-colors focus:ring-2 focus:outline-none sm:basis-0'
                     />
 
                     <Listbox value={selectedSortOption} onChange={(option) => setSelectedSort(option.id)}>
                         <div className='relative shrink-0'>
-                            <ListboxButton className='fp-surface-field border-border focus:ring-primary/15 relative h-9 cursor-pointer rounded-md border py-1.5 pr-8 pl-3 text-left text-sm whitespace-nowrap focus:ring-2 focus:outline-none'>
+                            <ListboxButton className='aegisone-surface-field border-border focus:ring-primary/15 relative h-9 cursor-pointer rounded-md border py-1.5 pr-8 pl-3 text-left text-sm whitespace-nowrap focus:ring-2 focus:outline-none'>
                                 <span className='flex items-center gap-2'>
                                     <Filter className='text-muted-foreground h-4 w-4 shrink-0' />
                                     <span className='hidden truncate sm:block'>{selectedSortOption.name}</span>
@@ -425,7 +425,7 @@ export default function ServersPage() {
                             >
                                 <ListboxOptions
                                     anchor='bottom end'
-                                    className='fp-menu-surface z-50 max-h-60 min-w-[160px] overflow-auto rounded-lg border p-1 text-sm [--anchor-gap:4px] focus:outline-none'
+                                    className='aegisone-menu-surface z-50 max-h-60 min-w-[160px] overflow-auto rounded-lg border p-1 text-sm [--anchor-gap:4px] focus:outline-none'
                                 >
                                     {sortOptions.map((option) => (
                                         <ListboxOption
@@ -467,7 +467,7 @@ export default function ServersPage() {
                         onChange={(option) => setSelectedLayout(option.id as 'grid' | 'list')}
                         className='shrink-0'
                     >
-                        <div className='fp-surface-field border-border flex h-9 items-center gap-0.5 rounded-md border p-0.5'>
+                        <div className='aegisone-surface-field border-border flex h-9 items-center gap-0.5 rounded-md border p-0.5'>
                             {layoutOptions.map((option) => (
                                 <RadioGroupOption
                                     key={option.id}
@@ -518,7 +518,7 @@ export default function ServersPage() {
                                 : fetchServers(1, viewMode === 'folders' || activeGroup !== null)
                         }
                         disabled={loading}
-                        className='fp-surface-field border-border hover:bg-foreground/[0.05] ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-md border transition-colors disabled:opacity-50 sm:ml-0'
+                        className='aegisone-surface-field border-border hover:bg-foreground/[0.05] ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-md border transition-colors disabled:opacity-50 sm:ml-0'
                         title={t('servers.refresh')}
                         aria-label={t('servers.refresh')}
                     >
@@ -544,7 +544,7 @@ export default function ServersPage() {
                         {Array.from({ length: selectedLayout === 'grid' ? 6 : 4 }).map((_, i) => (
                             <div
                                 key={i}
-                                className='fp-surface overflow-hidden rounded-lg border'
+                                className='aegisone-surface overflow-hidden rounded-lg border'
                                 style={{ opacity: 1 - i * 0.1 }}
                             >
                                 {selectedLayout === 'grid' && (
@@ -593,7 +593,7 @@ export default function ServersPage() {
                             {canViewAllServers && (
                                 <div
                                     role='tablist'
-                                    className='fp-surface-field inline-flex w-fit gap-0.5 rounded-md border p-0.5'
+                                    className='aegisone-surface-field inline-flex w-fit gap-0.5 rounded-md border p-0.5'
                                 >
                                     <button
                                         type='button'
@@ -630,7 +630,7 @@ export default function ServersPage() {
                             {serverScope === 'mine' && (
                                 <div
                                     role='tablist'
-                                    className='fp-surface-field inline-flex w-fit gap-0.5 rounded-md border p-0.5'
+                                    className='aegisone-surface-field inline-flex w-fit gap-0.5 rounded-md border p-0.5'
                                 >
                                     <button
                                         type='button'

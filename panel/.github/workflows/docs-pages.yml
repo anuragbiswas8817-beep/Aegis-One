@@ -16,7 +16,7 @@ on:
       - "frontendv2/src/**"
       - "frontendv2/icanhas/**"
       - "installer/**"
-      - "permission_nodes.fpperm"
+      - "permission_nodes.aegisoneperm"
       - ".github/workflows/docs-pages.yml"
   workflow_dispatch:
 
@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build icanhasfeatherpanel site
+    name: Build icanhasaegisone site
     runs-on: ubuntu-latest
     steps:
       - name: Code Checkout

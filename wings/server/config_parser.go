@@ -9,8 +9,8 @@ import (
 
 	"emperror.dev/errors"
 	"github.com/gammazero/workerpool"
-	"github.com/mythicalltd/featherwings/internal/ufs"
-	"github.com/mythicalltd/featherwings/parser"
+	"github.com/mythicalltd/aegisonewings/internal/ufs"
+	"github.com/mythicalltd/aegisonewings/parser"
 )
 
 // Helper function to replace variables in the file path of the configuration parser

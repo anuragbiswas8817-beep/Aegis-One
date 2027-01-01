@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ class PushSubscription
 {
     public const MAX_PER_USER = 10;
 
-    private static string $table = 'featherpanel_push_subscriptions';
+    private static string $table = 'aegisone_push_subscriptions';
 
     /**
      * @return array<int, array<string, mixed>>

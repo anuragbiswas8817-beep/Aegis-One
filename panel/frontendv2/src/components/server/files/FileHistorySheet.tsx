@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ import type { Monaco } from '@monaco-editor/react';
 import { toast } from 'sonner';
 import { History, Loader2, RotateCcw, Camera, RefreshCw, User as UserIcon } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Badge } from '@/components/ui/badge';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
@@ -85,7 +85,7 @@ export function FileHistorySheet({
         const monaco = monacoRef.current;
         if (!open || !monaco) return;
         const models: { uri: { path: string }; dispose: () => void }[] = monaco.editor.getModels();
-        models.filter((model) => model.uri.path.includes('fp-history/')).forEach((model) => model.dispose());
+        models.filter((model) => model.uri.path.includes('aegisone-history/')).forEach((model) => model.dispose());
     }, [open]);
 
     const load = useCallback(async () => {
@@ -182,7 +182,7 @@ export function FileHistorySheet({
                         ) : loadError ? (
                             <p className='text-destructive text-sm'>{loadError}</p>
                         ) : revisions.length === 0 ? (
-                            <div className='fp-surface-inset text-muted-foreground rounded-lg border p-4 text-sm'>
+                            <div className='aegisone-surface-inset text-muted-foreground rounded-lg border p-4 text-sm'>
                                 {t('files.history.empty')}
                             </div>
                         ) : (
@@ -257,7 +257,7 @@ export function FileHistorySheet({
                                 </Button>
                             )}
                         </div>
-                        <div className='fp-surface-inset relative min-h-[50vh] flex-1 overflow-hidden rounded-lg border'>
+                        <div className='aegisone-surface-inset relative min-h-[50vh] flex-1 overflow-hidden rounded-lg border'>
                             {contentLoading ? (
                                 <div className='flex h-full items-center justify-center'>
                                     <Loader2 className='text-primary h-6 w-6 animate-spin' />
@@ -273,8 +273,8 @@ export function FileHistorySheet({
                                         monacoRef.current = instance;
                                     }}
                                     keepCurrentModifiedModel
-                                    originalModelPath={`fp-history/${selectedId ?? 0}/${path}`}
-                                    modifiedModelPath={`fp-history/current/${path}`}
+                                    originalModelPath={`aegisone-history/${selectedId ?? 0}/${path}`}
+                                    modifiedModelPath={`aegisone-history/current/${path}`}
                                     options={{
                                         readOnly: true,
                                         originalEditable: false,

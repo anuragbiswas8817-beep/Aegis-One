@@ -58,7 +58,7 @@ func frontendNotes(frontends []string) []string {
 	for _, f := range frontends {
 		switch f {
 		case BackendUfw:
-			notes = append(notes, "ufw is active. Its allow and deny rules apply to traffic for the host, not to published container ports, unless DOCKER-USER sends that traffic to ufw (ufw-docker setup). The FEATHER-ALLOC jump sits before the first DROP, REJECT or RETURN in DOCKER-USER.")
+			notes = append(notes, "ufw is active. Its allow and deny rules apply to traffic for the host, not to published container ports, unless DOCKER-USER sends that traffic to ufw (ufw-docker setup). The AEGISONE-ALLOC jump sits before the first DROP, REJECT or RETURN in DOCKER-USER.")
 		case BackendFirewalld:
 			notes = append(notes, "firewalld is running. Docker's docker-forwarding policy normally lets published ports through; a policy that blocks them is not changed by this version, which only writes to DOCKER-USER.")
 		}

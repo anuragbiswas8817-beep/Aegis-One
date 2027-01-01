@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -65,8 +65,8 @@ class WebSpaceBackupReconcilerPureTest extends TestCase
     {
         $db = new \PDO('sqlite::memory:');
         $db->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
-        $db->exec('CREATE TABLE featherpanel_webspace_backups (uuid TEXT, webspace_id INTEGER, status TEXT, completed_at TEXT)');
-        $db->exec("INSERT INTO featherpanel_webspace_backups VALUES
+        $db->exec('CREATE TABLE aegisone_webspace_backups (uuid TEXT, webspace_id INTEGER, status TEXT, completed_at TEXT)');
+        $db->exec("INSERT INTO aegisone_webspace_backups VALUES
             ('a', 1, 'pending', NULL),
             ('b', 1, 'running', NULL),
             ('c', 1, 'creating', NULL),
@@ -79,7 +79,7 @@ class WebSpaceBackupReconcilerPureTest extends TestCase
         WebSpaceBackupReconciler::markFailed($db, 1, 'd');
         WebSpaceBackupReconciler::markFailed($db, 1, 'e');
 
-        $rows = $db->query('SELECT uuid, status FROM featherpanel_webspace_backups ORDER BY uuid')->fetchAll(\PDO::FETCH_KEY_PAIR);
+        $rows = $db->query('SELECT uuid, status FROM aegisone_webspace_backups ORDER BY uuid')->fetchAll(\PDO::FETCH_KEY_PAIR);
         $this->assertSame([
             'a' => 'failed',
             'b' => 'failed',

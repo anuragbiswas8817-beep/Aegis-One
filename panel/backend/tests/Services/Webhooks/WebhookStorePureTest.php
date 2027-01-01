@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,8 +27,8 @@ class WebhookStorePureTest extends TestCase
 {
     public function testTableAndStatusConstants(): void
     {
-        $this->assertSame('featherpanel_webhooks', WebhookStore::TABLE);
-        $this->assertSame('featherpanel_webhook_deliveries', WebhookStore::DELIVERIES);
+        $this->assertSame('aegisone_webhooks', WebhookStore::TABLE);
+        $this->assertSame('aegisone_webhook_deliveries', WebhookStore::DELIVERIES);
         $this->assertSame('pending', WebhookStore::STATUS_PENDING);
         $this->assertSame('sending', WebhookStore::STATUS_SENDING);
         $this->assertSame('delivered', WebhookStore::STATUS_DELIVERED);

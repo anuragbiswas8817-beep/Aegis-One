@@ -28,8 +28,8 @@ use App\Chat\BlockedIp;
 use App\Chat\CommandSnippet;
 use App\Chat\DatabaseInstance;
 use App\Chat\DnsHost;
-use App\Chat\FeatherZeroTrustCronLog;
-use App\Chat\FeatherZeroTrustScanLog;
+use App\Chat\AegisOneZeroTrustCronLog;
+use App\Chat\AegisOneZeroTrustScanLog;
 use App\Chat\HostingPackage;
 use App\Chat\Image;
 use App\Chat\InstalledPlugin;
@@ -180,7 +180,7 @@ function ensure_real_server_database(array $server, array $host, string $suffix,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         ) ENGINE=InnoDB');
         $stmt = $pdo->prepare('INSERT INTO demo_meta (k, v) VALUES (?, ?), (?, ?)');
-        $stmt->execute(['server', (string) $server['name'], 'panel', 'FeatherPanel Demo']);
+        $stmt->execute(['server', (string) $server['name'], 'panel', 'AegisOne Demo']);
     } catch (Throwable $e) {
         bloat_log('WARNING: could not provision MariaDB ' . $dbName . ': ' . $e->getMessage());
 
@@ -265,13 +265,13 @@ function ensure_spell_and_server_variables(array $server, array $spell): void
     }
 
     $defs = [
-        ['Server Name', 'SERVER_NAME', 'Display name used by the sleep demo process', 'FeatherDemo'],
+        ['Server Name', 'SERVER_NAME', 'Display name used by the sleep demo process', 'AegisOneDemo'],
         ['Max Players', 'MAX_PLAYERS', 'Soft player cap for UI demos', '20'],
         ['Game Mode', 'GAME_MODE', 'survival / creative / adventure', 'survival'],
         ['Difficulty', 'DIFFICULTY', 'peaceful / easy / normal / hard', 'easy'],
-        ['MOTD', 'MOTD', 'Message of the day', 'Welcome to FeatherPanel Demo'],
+        ['MOTD', 'MOTD', 'Message of the day', 'Welcome to AegisOne Demo'],
         ['Enable Query', 'ENABLE_QUERY', 'true/false', 'true'],
-        ['Seed', 'LEVEL_SEED', 'World seed string', 'featherpanel'],
+        ['Seed', 'LEVEL_SEED', 'World seed string', 'aegisone'],
         ['View Distance', 'VIEW_DISTANCE', 'Chunks', '10'],
     ];
 
@@ -308,7 +308,7 @@ function ensure_spell_and_server_variables(array $server, array $spell): void
         'MAX_PLAYERS' => $server['name'] === 'Creative Sandbox' ? '50' : '20',
         'GAME_MODE' => str_contains(strtolower((string) $server['name']), 'creative') ? 'creative' : 'survival',
         'DIFFICULTY' => 'easy',
-        'MOTD' => '§a' . $server['name'] . ' §7· FeatherPanel Demo',
+        'MOTD' => '§a' . $server['name'] . ' §7· AegisOne Demo',
         'ENABLE_QUERY' => 'true',
         'LEVEL_SEED' => 'demo-' . (string) $server['uuidShort'],
         'VIEW_DISTANCE' => '12',
@@ -331,10 +331,10 @@ function ensure_spell_and_server_variables(array $server, array $spell): void
 
     $ownerId = (int) $server['owner_id'];
     $customs = [
-        ['Demo Flag', 'FP_DEMO', 'true', false],
-        ['Wipe Policy', 'FP_WIPE_HOURS', '6', false],
-        ['Support Tag', 'FP_SUPPORT_TAG', 'demo-public', false],
-        ['Secret Token', 'FP_DEMO_SECRET', 'demo-not-for-production-' . substr((string) $server['uuid'], 0, 8), true],
+        ['Demo Flag', 'AEGISONE_DEMO', 'true', false],
+        ['Wipe Policy', 'AEGISONE_WIPE_HOURS', '6', false],
+        ['Support Tag', 'AEGISONE_SUPPORT_TAG', 'demo-public', false],
+        ['Secret Token', 'AEGISONE_DEMO_SECRET', 'demo-not-for-production-' . substr((string) $server['uuid'], 0, 8), true],
         ['Java Opts', 'JAVA_TOOL_OPTIONS', '-Xms256M -Xmx512M', false],
         ['TZ', 'TZ', 'UTC', false],
     ];
@@ -422,7 +422,7 @@ function ensure_schedules(array $server): void
             'cron_minute' => '0',
             'only_when_online' => 1,
             'tasks' => [
-                ['action' => 'command', 'payload' => 'say FeatherPanel Demo: nightly restart in 60s', 'time_offset' => 0],
+                ['action' => 'command', 'payload' => 'say AegisOne Demo: nightly restart in 60s', 'time_offset' => 0],
                 ['action' => 'command', 'payload' => 'save-all', 'time_offset' => 30],
                 ['action' => 'power', 'payload' => 'restart', 'time_offset' => 60],
             ],
@@ -606,7 +606,7 @@ function ensure_imports(array $server): void
         ],
         [
             'user' => 'import',
-            'host' => 'backup.featherpanel.local',
+            'host' => 'backup.aegisone.local',
             'port' => 22,
             'source_location' => '/backups/survival.tar.gz',
             'destination_location' => '/',
@@ -701,8 +701,8 @@ function ensure_api_clients(): void
                 'user_uuid' => (string) $user['uuid'],
                 'name' => $name,
                 'description' => 'Demo API key - rotated on wipe. Not for production.',
-                'public_key' => 'fp_' . bin2hex(random_bytes(16)),
-                'private_key' => 'fp_' . bin2hex(random_bytes(32)),
+                'public_key' => 'aegisone_' . bin2hex(random_bytes(16)),
+                'private_key' => 'aegisone_' . bin2hex(random_bytes(32)),
                 'allowed_ips' => '',
                 'permissions' => json_encode(['*'], JSON_THROW_ON_ERROR),
             ]);
@@ -799,8 +799,8 @@ function ensure_ghost_and_web_bloat(): void
                 'status' => 'active',
                 'state' => 'stopped',
                 'domains' => json_encode([
-                    ['domain' => 'ghost.demo.featherpanel.local', 'type' => 'primary'],
-                    ['domain' => 'blog.demo.featherpanel.local', 'type' => 'alias'],
+                    ['domain' => 'ghost.demo.aegisone.local', 'type' => 'primary'],
+                    ['domain' => 'blog.demo.aegisone.local', 'type' => 'alias'],
                 ], JSON_THROW_ON_ERROR),
             ]);
             $ghost = $id ? WebSpace::getById((int) $id) : null;
@@ -810,8 +810,8 @@ function ensure_ghost_and_web_bloat(): void
         if (!empty($ghost['id'])) {
             try {
                 WebSpaceDomain::replaceForWebspace((int) $ghost['id'], [
-                    ['domain' => 'ghost.demo.featherpanel.local', 'type' => 'primary', 'document_root' => '/'],
-                    ['domain' => 'blog.demo.featherpanel.local', 'type' => 'alias', 'document_root' => '/'],
+                    ['domain' => 'ghost.demo.aegisone.local', 'type' => 'primary', 'document_root' => '/'],
+                    ['domain' => 'blog.demo.aegisone.local', 'type' => 'alias', 'document_root' => '/'],
                 ]);
             } catch (Throwable $e) {
                 bloat_log('WARNING: ghost domains: ' . $e->getMessage());
@@ -929,10 +929,10 @@ function ensure_ghost_and_web_bloat(): void
     if ($mailHost === null) {
         $id = MailHost::create([
             'name' => 'Demo Mail',
-            'hostname' => 'mail.demo.featherpanel.local',
-            'imap_host' => 'mail.demo.featherpanel.local',
+            'hostname' => 'mail.demo.aegisone.local',
+            'imap_host' => 'mail.demo.aegisone.local',
             'imap_port' => 993,
-            'smtp_host' => 'mail.demo.featherpanel.local',
+            'smtp_host' => 'mail.demo.aegisone.local',
             'smtp_port' => 587,
             'description' => 'Fake mail host for demo UI - not a real MTA',
         ]);
@@ -963,7 +963,7 @@ function ensure_ghost_and_web_bloat(): void
                     'webspace_id' => (int) $ws['id'],
                     'mail_host_id' => (int) $mailHost['id'],
                     'local_part' => substr($local, 0, 20) ?: 'info',
-                    'domain' => 'demo.featherpanel.local',
+                    'domain' => 'demo.aegisone.local',
                     'password' => env_str('DEMO_USER_PASSWORD', 'demoPassword'),
                     'quota_mb' => 1024,
                     'enabled' => 1,
@@ -1125,15 +1125,15 @@ function ensure_ssh_keys(): void
     $keys = [
         [
             'name' => 'Demo laptop',
-            'public_key' => 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAjXbYA431GymrYyFyAAKCfvDZ1Zxb6T5GROie0c1HmA demo@featherpanel',
+            'public_key' => 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAjXbYA431GymrYyFyAAKCfvDZ1Zxb6T5GROie0c1HmA demo@aegisone',
         ],
         [
             'name' => 'CI deploy key',
-            'public_key' => 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIInE5PRXzJWbD7vYbaz0rE8V92RwPXIZjgIExNi6XUjD laptop@featherpanel',
+            'public_key' => 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIInE5PRXzJWbD7vYbaz0rE8V92RwPXIZjgIExNi6XUjD laptop@aegisone',
         ],
         [
             'name' => 'Workstation RSA',
-            'public_key' => 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDRB9EPxIZU7dF2urWypEyvsWdpb/WVp9wb99CWV+/OWePCa9VTC2rXSaOxkleO6vSlhdxGhrZZQPl4kp5RDL2y7iUYvHzgm9b/Yr66FCDdDCJC0u2Z41hTQfAyABZs8krEilDPH3wUyfJDdVAcYnMhPuzZ9QlwHyD48JdHCjzIm/OhyWsP+3OhV0ajZJGVrDJsZ4Unq4oanpCmZwBP61ebTiaDp5qmf5yfvEkL9wzoTNebQvV/2oe7V9lqQQ46NpJdpUYMZviHWcVKPo2+PO6yWDdWcKRrEJjZYb9cKkS7Sd1IMod3VvIcbOBT0UpgZy96fZjZ0lrlYFeCABP3cJbD ci@featherpanel',
+            'public_key' => 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDRB9EPxIZU7dF2urWypEyvsWdpb/WVp9wb99CWV+/OWePCa9VTC2rXSaOxkleO6vSlhdxGhrZZQPl4kp5RDL2y7iUYvHzgm9b/Yr66FCDdDCJC0u2Z41hTQfAyABZs8krEilDPH3wUyfJDdVAcYnMhPuzZ9QlwHyD48JdHCjzIm/OhyWsP+3OhV0ajZJGVrDJsZ4Unq4oanpCmZwBP61ebTiaDp5qmf5yfvEkL9wzoTNebQvV/2oe7V9lqQQ46NpJdpUYMZviHWcVKPo2+PO6yWDdWcKRrEJjZYb9cKkS7Sd1IMod3VvIcbOBT0UpgZy96fZjZ0lrlYFeCABP3cJbD ci@aegisone',
         ],
     ];
 
@@ -1178,12 +1178,12 @@ function ensure_mail_lists_and_forwarders(): void
         if ($lists === []) {
             $slug = strtolower(preg_replace('/[^a-z0-9]+/', '', (string) $ws['name']) ?: 'site');
             foreach (['news', 'updates'] as $listLocal) {
-                foreach (['alice@example.com', 'bob@demo.featherpanel.local', 'moderator@demo.demo'] as $member) {
+                foreach (['alice@example.com', 'bob@demo.aegisone.local', 'moderator@demo.demo'] as $member) {
                     WebSpaceMailingList::create([
                         'webspace_id' => $wsId,
                         'mail_host_id' => (int) $mailHost['id'],
                         'list_local' => $listLocal . '-' . substr($slug, 0, 8),
-                        'domain' => 'demo.featherpanel.local',
+                        'domain' => 'demo.aegisone.local',
                         'member' => $member,
                         'enabled' => 1,
                     ]);
@@ -1198,7 +1198,7 @@ function ensure_mail_lists_and_forwarders(): void
                 'webspace_id' => $wsId,
                 'mail_host_id' => (int) $mailHost['id'],
                 'source_local' => 'contact',
-                'domain' => 'demo.featherpanel.local',
+                'domain' => 'demo.aegisone.local',
                 'destination' => 'demo@demo.demo',
                 'enabled' => 1,
             ]);
@@ -1206,7 +1206,7 @@ function ensure_mail_lists_and_forwarders(): void
                 'webspace_id' => $wsId,
                 'mail_host_id' => (int) $mailHost['id'],
                 'source_local' => 'abuse',
-                'domain' => 'demo.featherpanel.local',
+                'domain' => 'demo.aegisone.local',
                 'destination' => 'admin@demo.demo',
                 'enabled' => 1,
             ]);
@@ -1217,7 +1217,7 @@ function ensure_mail_lists_and_forwarders(): void
 
 function ensure_zero_trust_logs(array $servers): void
 {
-    if (FeatherZeroTrustCronLog::getCount() >= 3) {
+    if (AegisOneZeroTrustCronLog::getCount() >= 3) {
         bloat_log('Zero Trust logs already seeded');
 
         return;
@@ -1246,7 +1246,7 @@ function ensure_zero_trust_logs(array $servers): void
 
     foreach ($executions as $i => $spec) {
         $execId = 'fzt-demo-' . ($i + 1) . '-' . substr(md5((string) $i), 0, 8);
-        FeatherZeroTrustCronLog::create([
+        AegisOneZeroTrustCronLog::create([
             'execution_id' => $execId,
             'started_at' => date('Y-m-d H:i:s', time() - (86400 * ($i + 1))),
             'status' => $spec['status'],
@@ -1259,7 +1259,7 @@ function ensure_zero_trust_logs(array $servers): void
 
         foreach ($servers as $j => $server) {
             $detCount = ($i === 1 && $j === 0) ? 2 : 0;
-            FeatherZeroTrustScanLog::create([
+            AegisOneZeroTrustScanLog::create([
                 'execution_id' => $execId,
                 'server_uuid' => (string) $server['uuid'],
                 'server_name' => (string) $server['name'],
@@ -1392,15 +1392,15 @@ function ensure_installed_plugins(?array $spell = null): void
 function ensure_redirect_links(): void
 {
     $links = [
-        ['Demo Docs', 'docs', 'https://featherpanel.com/docs'],
-        ['Discord', 'discord', 'https://discord.gg/featherpanel'],
+        ['Demo Docs', 'docs', 'https://aegisone.com/docs'],
+        ['Discord', 'discord', 'https://discord.gg/aegisone'],
         ['Status', 'status', '/status'],
         ['Knowledgebase', 'kb', '/knowledgebase'],
-        ['GitHub', 'github', 'https://github.com/mythicalltd/featherpanel'],
+        ['GitHub', 'github', 'https://github.com/mythicalltd/aegisone'],
         ['Billing FAQ', 'billing', '/knowledgebase'],
         ['Support', 'support', '/tickets'],
-        ['API', 'api', 'https://featherpanel.com/docs/api'],
-        ['Changelog', 'changelog', 'https://featherpanel.com/changelog'],
+        ['API', 'api', 'https://aegisone.com/docs/api'],
+        ['Changelog', 'changelog', 'https://aegisone.com/changelog'],
         ['Careers', 'jobs', 'https://mythical.systems'],
     ];
     $now = date('Y-m-d H:i:s');
@@ -1430,7 +1430,7 @@ function ensure_command_snippets(): void
     }
 
     $snippets = [
-        [$demo, 'Say hello', 'say Hello from FeatherPanel Demo!'],
+        [$demo, 'Say hello', 'say Hello from AegisOne Demo!'],
         [$demo, 'Save world', 'save-all'],
         [$demo, 'List players', 'list'],
         [$admin ?? $demo, 'Reload demo', 'say Reloading demo configs…'],
@@ -1473,7 +1473,7 @@ function ensure_demo_proxies(array $servers): void
         $slug = strtolower(preg_replace('/[^a-z0-9]+/', '-', (string) $server['name']) ?: 'demo');
         $id = Proxy::create([
             'server_id' => (int) $server['id'],
-            'domain' => $slug . '.proxy.demo.featherpanel.local',
+            'domain' => $slug . '.proxy.demo.aegisone.local',
             'ip' => '0.0.0.0',
             'port' => 25565,
             'ssl' => 0,
@@ -1488,7 +1488,7 @@ function ensure_demo_proxies(array $servers): void
 function ensure_subdomain_domains(): void
 {
     foreach (SubdomainDomain::getDomains(1, 50) as $row) {
-        if (($row['domain'] ?? '') === 'demo.featherpanel.local') {
+        if (($row['domain'] ?? '') === 'demo.aegisone.local') {
             bloat_log('Subdomain domain already seeded');
 
             return;
@@ -1497,7 +1497,7 @@ function ensure_subdomain_domains(): void
 
     $id = SubdomainDomain::createDomain(
         [
-            'domain' => 'demo.featherpanel.local',
+            'domain' => 'demo.aegisone.local',
             'description' => 'Demo subdomain zone (fake Cloudflare IDs for UI)',
             'is_active' => 1,
             'cloudflare_zone_id' => 'demo-zone-not-real',
@@ -1505,7 +1505,7 @@ function ensure_subdomain_domains(): void
         ],
         [],
     );
-    bloat_log($id ? 'Subdomain domain demo.featherpanel.local' : 'WARNING: subdomain domain create failed');
+    bloat_log($id ? 'Subdomain domain demo.aegisone.local' : 'WARNING: subdomain domain create failed');
 }
 
 function ensure_mail_templates(): void
@@ -1513,8 +1513,8 @@ function ensure_mail_templates(): void
     $templates = [
         [
             'name' => 'demo_welcome',
-            'subject' => 'Welcome to FeatherPanel Demo',
-            'body' => "<p>Hi {{username}},</p><p>Welcome to the public FeatherPanel demo. This environment wipes on a schedule.</p><p>- The FeatherPanel Team</p>",
+            'subject' => 'Welcome to AegisOne Demo',
+            'body' => "<p>Hi {{username}},</p><p>Welcome to the public AegisOne demo. This environment wipes on a schedule.</p><p>- The AegisOne Team</p>",
         ],
         [
             'name' => 'demo_server_ready',
@@ -1546,11 +1546,11 @@ function ensure_mail_templates(): void
 function ensure_demo_images(): void
 {
     $images = [
-        ['Demo Logo', 'https://cdn.mythical.systems/featherpanel/logo.png'],
-        ['Demo Banner', 'https://cdn.mythical.systems/featherpanel/logo.png'],
-        ['Spell Placeholder', 'https://cdn.mythical.systems/featherpanel/logo.png'],
-        ['Node Icon', 'https://cdn.mythical.systems/featherpanel/logo.png'],
-        ['Webspace Hero', 'https://cdn.mythical.systems/featherpanel/logo.png'],
+        ['Demo Logo', 'https://cdn.mythical.systems/aegisone/logo.png'],
+        ['Demo Banner', 'https://cdn.mythical.systems/aegisone/logo.png'],
+        ['Spell Placeholder', 'https://cdn.mythical.systems/aegisone/logo.png'],
+        ['Node Icon', 'https://cdn.mythical.systems/aegisone/logo.png'],
+        ['Webspace Hero', 'https://cdn.mythical.systems/aegisone/logo.png'],
     ];
     foreach ($images as [$name, $url]) {
         if (Image::getByName($name) !== null) {
@@ -1675,10 +1675,10 @@ function ensure_ldap_demo_provider(): void
     $id = LdapProvider::createProvider([
         'uuid' => demo_uuid(),
         'name' => 'Demo LDAP',
-        'host' => 'ldap.demo.featherpanel.local',
+        'host' => 'ldap.demo.aegisone.local',
         'port' => 389,
-        'base_dn' => 'dc=demo,dc=featherpanel,dc=local',
-        'bind_dn' => 'cn=readonly,dc=demo,dc=featherpanel,dc=local',
+        'base_dn' => 'dc=demo,dc=aegisone,dc=local',
+        'bind_dn' => 'cn=readonly,dc=demo,dc=aegisone,dc=local',
         'bind_password' => 'demo-ldap-not-real',
         'user_filter' => '(uid={username})',
         'enabled' => 'true',
@@ -1703,7 +1703,7 @@ function ensure_even_more_schedules(array $server): void
             'cron_minute' => '0',
             'only_when_online' => 1,
             'tasks' => [
-                ['action' => 'command', 'payload' => 'say Good morning from FeatherPanel Demo!', 'time_offset' => 0],
+                ['action' => 'command', 'payload' => 'say Good morning from AegisOne Demo!', 'time_offset' => 0],
             ],
         ],
         [
@@ -1782,8 +1782,8 @@ function ensure_oidc_demo_provider(): void
     $id = OidcProvider::createProvider([
         'uuid' => demo_uuid(),
         'name' => 'Demo OIDC',
-        'issuer_url' => 'https://idp.demo.featherpanel.local',
-        'client_id' => 'featherpanel-demo',
+        'issuer_url' => 'https://idp.demo.aegisone.local',
+        'client_id' => 'aegisone-demo',
         'client_secret' => 'demo-oidc-secret-not-real',
         'scopes' => 'openid email profile',
         'email_claim' => 'email',
@@ -1811,8 +1811,8 @@ function ensure_more_api_keys(): void
             'user_uuid' => (string) $user['uuid'],
             'name' => 'Demo Integrations',
             'description' => 'Extra demo API key - wiped with the demo. Not for production.',
-            'public_key' => 'fp_' . bin2hex(random_bytes(16)),
-            'private_key' => 'fp_' . bin2hex(random_bytes(32)),
+            'public_key' => 'aegisone_' . bin2hex(random_bytes(16)),
+            'private_key' => 'aegisone_' . bin2hex(random_bytes(32)),
             'allowed_ips' => '10.0.0.0/8,192.168.0.0/16',
             'permissions' => json_encode(['servers.read', 'users.read'], JSON_THROW_ON_ERROR),
         ]);

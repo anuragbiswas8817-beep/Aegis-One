@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -49,7 +49,7 @@ export function HideIpsToggle({ className, hideExample = false }: { className?: 
 
     return (
         <div
-            className={cn('fp-surface-inset flex items-center justify-between gap-4 rounded-lg border p-4', className)}
+            className={cn('aegisone-surface-inset flex items-center justify-between gap-4 rounded-lg border p-4', className)}
         >
             <div className='min-w-0 space-y-1'>
                 <p className='text-foreground text-sm font-semibold'>{t('privacy.hideIpsLabel')}</p>

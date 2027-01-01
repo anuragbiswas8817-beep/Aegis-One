@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -125,8 +125,8 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-featherproxy-nodes',
-        '/api/admin/featherproxy/nodes',
+        'admin-aegisoneproxy-nodes',
+        '/api/admin/aegisoneproxy/nodes',
         function (Request $request, array $args) {
             return (new PrivateNetworksController())->nodes($request);
         },
@@ -136,8 +136,8 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-featherproxy-nodes-update',
-        '/api/admin/featherproxy/nodes/{id}',
+        'admin-aegisoneproxy-nodes-update',
+        '/api/admin/aegisoneproxy/nodes/{id}',
         function (Request $request, array $args) {
             if (!is_numeric($args['id'] ?? null) || (int) $args['id'] < 1) {
                 return ApiResponse::error('Missing or invalid ID', 'INVALID_ID', 400);
@@ -151,8 +151,8 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-featherproxy-nodes-refresh',
-        '/api/admin/featherproxy/nodes/{id}/refresh',
+        'admin-aegisoneproxy-nodes-refresh',
+        '/api/admin/aegisoneproxy/nodes/{id}/refresh',
         function (Request $request, array $args) {
             if (!is_numeric($args['id'] ?? null) || (int) $args['id'] < 1) {
                 return ApiResponse::error('Missing or invalid ID', 'INVALID_ID', 400);
@@ -166,8 +166,8 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-featherproxy-nodes-config',
-        '/api/admin/featherproxy/nodes/{id}/config',
+        'admin-aegisoneproxy-nodes-config',
+        '/api/admin/aegisoneproxy/nodes/{id}/config',
         function (Request $request, array $args) {
             if (!is_numeric($args['id'] ?? null) || (int) $args['id'] < 1) {
                 return ApiResponse::error('Missing or invalid ID', 'INVALID_ID', 400);
@@ -181,8 +181,8 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-featherproxy-push',
-        '/api/admin/featherproxy/push',
+        'admin-aegisoneproxy-push',
+        '/api/admin/aegisoneproxy/push',
         function (Request $request, array $args) {
             return (new PrivateNetworksController())->push($request);
         },
@@ -192,8 +192,8 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-featherproxy-topology',
-        '/api/admin/featherproxy/topology',
+        'admin-aegisoneproxy-topology',
+        '/api/admin/aegisoneproxy/topology',
         function (Request $request, array $args) {
             return (new PrivateNetworksController())->topology($request);
         },
@@ -203,8 +203,8 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-featherproxy-proxies',
-        '/api/admin/featherproxy/proxies',
+        'admin-aegisoneproxy-proxies',
+        '/api/admin/aegisoneproxy/proxies',
         function (Request $request, array $args) {
             return (new PrivateNetworksController())->proxies($request);
         },
@@ -214,8 +214,8 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-featherproxy-proxies-create',
-        '/api/admin/featherproxy/proxies',
+        'admin-aegisoneproxy-proxies-create',
+        '/api/admin/aegisoneproxy/proxies',
         function (Request $request, array $args) {
             return (new PrivateNetworksController())->createProxy($request);
         },
@@ -225,8 +225,8 @@ return function (RouteCollection $routes): void {
 
     App::getInstance(true)->registerAdminRoute(
         $routes,
-        'admin-featherproxy-proxies-delete',
-        '/api/admin/featherproxy/proxies/{id}',
+        'admin-aegisoneproxy-proxies-delete',
+        '/api/admin/aegisoneproxy/proxies/{id}',
         function (Request $request, array $args) {
             if (!is_numeric($args['id'] ?? null) || (int) $args['id'] < 1) {
                 return ApiResponse::error('Missing or invalid ID', 'INVALID_ID', 400);

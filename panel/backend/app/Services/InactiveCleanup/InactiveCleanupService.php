@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -289,7 +289,7 @@ class InactiveCleanupService
     {
         $pdo = Database::getPdoConnection();
         $stmt = $pdo->prepare('SELECT s.*, b.uuid AS b_uuid, b.disk AS b_disk, b.remote_ref, b.bytes, b.checksum, b.is_successful, b.completed_at
-            FROM featherpanel_servers s LEFT JOIN featherpanel_server_backups b ON b.id = s.inactivity_backup_id WHERE s.id = :id');
+            FROM aegisone_servers s LEFT JOIN aegisone_server_backups b ON b.id = s.inactivity_backup_id WHERE s.id = :id');
         $stmt->execute(['id' => $item['server_id']]);
         $row = $stmt->fetch(\PDO::FETCH_ASSOC);
         if (!$row) {
@@ -308,7 +308,7 @@ class InactiveCleanupService
             return 'archive backup still running';
         }
         $snapshot = array_intersect_key($row, array_flip(['uuid', 'uuidShort', 'name', 'description', 'owner_id', 'node_id', 'memory', 'swap', 'disk', 'io', 'cpu', 'threads', 'spell_id', 'realms_id', 'startup', 'image', 'database_limit', 'allocation_limit', 'backup_limit', 'created_at']));
-        $ins = $pdo->prepare('INSERT INTO featherpanel_server_archives (server_uuid, server_name, owner_id, node_id, spell_id, backup_uuid, backup_disk, remote_ref, bytes, checksum, server_snapshot, last_activity_at)
+        $ins = $pdo->prepare('INSERT INTO aegisone_server_archives (server_uuid, server_name, owner_id, node_id, spell_id, backup_uuid, backup_disk, remote_ref, bytes, checksum, server_snapshot, last_activity_at)
             VALUES (:uuid, :name, :owner, :node, :spell, :buuid, :disk, :ref, :bytes, :sum, :snap, :last)');
         $ins->execute([
             'uuid' => $row['uuid'], 'name' => $row['name'], 'owner' => $row['owner_id'], 'node' => $row['node_id'], 'spell' => $row['spell_id'],
@@ -346,9 +346,9 @@ class InactiveCleanupService
         $sql = 'SELECT s.id, s.uuidShort, s.name, s.owner_id, s.node_id, s.disk, s.suspended, s.inactivity_exempt,
                 s.inactivity_stage, s.inactivity_stage_at, u.username,
                 GREATEST(s.created_at, COALESCE(a.last_at, s.created_at)) AS last_activity_at
-            FROM featherpanel_servers s
-            LEFT JOIN (SELECT server_id, MAX(timestamp) AS last_at FROM featherpanel_server_activities WHERE user_id IS NOT NULL GROUP BY server_id) a ON a.server_id = s.id
-            LEFT JOIN featherpanel_users u ON u.id = s.owner_id
+            FROM aegisone_servers s
+            LEFT JOIN (SELECT server_id, MAX(timestamp) AS last_at FROM aegisone_server_activities WHERE user_id IS NOT NULL GROUP BY server_id) a ON a.server_id = s.id
+            LEFT JOIN aegisone_users u ON u.id = s.owner_id
             WHERE s.is_system = 0
             ORDER BY last_activity_at ASC';
 
@@ -371,7 +371,7 @@ class InactiveCleanupService
 
     protected function notifyOwner(array $item): string
     {
-        $stmt = Database::getPdoConnection()->prepare('SELECT id, uuid, email, username FROM featherpanel_users WHERE id = :id');
+        $stmt = Database::getPdoConnection()->prepare('SELECT id, uuid, email, username FROM aegisone_users WHERE id = :id');
         $stmt->execute(['id' => $item['owner_id']]);
         $user = $stmt->fetch(\PDO::FETCH_ASSOC);
         if (!$user) {
@@ -390,7 +390,7 @@ class InactiveCleanupService
         }
 
         $config = App::getInstance(true)->getConfig();
-        $appName = (string) $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
+        $appName = (string) $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
         $url = rtrim((string) $config->getSetting(ConfigInterface::APP_URL, ''), '/') . '/server/' . $item['uuid_short'];
         $esc = static fn (string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
         $what = [

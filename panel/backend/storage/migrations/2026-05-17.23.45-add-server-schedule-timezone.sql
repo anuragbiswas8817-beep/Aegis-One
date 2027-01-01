@@ -6,10 +6,10 @@
 SET @cnt := (
     SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
     WHERE TABLE_SCHEMA = DATABASE()
-      AND TABLE_NAME = 'featherpanel_server_schedules'
+      AND TABLE_NAME = 'aegisone_server_schedules'
       AND COLUMN_NAME = 'timezone'
 );
 SET @sql := IF(@cnt = 0,
-    "ALTER TABLE `featherpanel_server_schedules` ADD COLUMN `timezone` VARCHAR(64) NOT NULL DEFAULT 'UTC' AFTER `cron_minute`",
+    "ALTER TABLE `aegisone_server_schedules` ADD COLUMN `timezone` VARCHAR(64) NOT NULL DEFAULT 'UTC' AFTER `cron_minute`",
     'DO 0');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;

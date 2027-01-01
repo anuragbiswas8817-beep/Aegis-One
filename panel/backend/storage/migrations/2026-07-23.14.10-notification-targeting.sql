@@ -1,23 +1,23 @@
 -- Allow notifications to target a specific user and/or server (NULL = global / all servers).
-ALTER TABLE `featherpanel_notifications`
+ALTER TABLE `aegisone_notifications`
 	ADD COLUMN `user_id` INT NULL DEFAULT NULL AFTER `id`,
 	ADD COLUMN `server_id` INT NULL DEFAULT NULL AFTER `user_id`,
-	ADD KEY `featherpanel_notifications_user_id_index` (`user_id`),
-	ADD KEY `featherpanel_notifications_server_id_index` (`server_id`),
+	ADD KEY `aegisone_notifications_user_id_index` (`user_id`),
+	ADD KEY `aegisone_notifications_server_id_index` (`server_id`),
 	ADD CONSTRAINT `notifications_user_id_foreign`
 		FOREIGN KEY (`user_id`)
-		REFERENCES `featherpanel_users` (`id`)
+		REFERENCES `aegisone_users` (`id`)
 		ON DELETE CASCADE,
 	ADD CONSTRAINT `notifications_server_id_foreign`
 		FOREIGN KEY (`server_id`)
-		REFERENCES `featherpanel_servers` (`id`)
+		REFERENCES `aegisone_servers` (`id`)
 		ON DELETE CASCADE;
 
-DELETE FROM `featherpanel_mail_templates`
-WHERE `featherpanel_mail_templates`.`name` IN ('user_warning');
+DELETE FROM `aegisone_mail_templates`
+WHERE `aegisone_mail_templates`.`name` IN ('user_warning');
 
 INSERT INTO
-	`featherpanel_mail_templates` (
+	`aegisone_mail_templates` (
 		`name`,
 		`subject`,
 		`body`,

@@ -1,19 +1,19 @@
 using System.Text.RegularExpressions;
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 public enum WingsBackupMode { Volumes, Full, UserBackupsOnly }
 
 /// <summary>Node-level Wings backups and migration packages (port of the wings backup functions in install.bash).</summary>
 public static class WingsBackupService
 {
-    public const string BackupDir = "/var/lib/featherpanel/wings_backup";
-    public const string MigrationDir = "/var/lib/featherpanel/wings_migrations";
-    public const string ConfigFile = "/etc/featherpanel/config.yml";
+    public const string BackupDir = "/var/lib/aegisone/wings_backup";
+    public const string MigrationDir = "/var/lib/aegisone/wings_migrations";
+    public const string ConfigFile = "/etc/aegisone/config.yml";
 
-    public static string VolumesDir => ReadConfigValue("data") is { } d && Directory.Exists(d) ? d : "/var/lib/featherpanel/volumes";
-    public static string ServerBackupsDir => ReadConfigValue("backup_directory") ?? "/var/lib/featherpanel/backups";
+    public static string VolumesDir => ReadConfigValue("data") is { } d && Directory.Exists(d) ? d : "/var/lib/aegisone/volumes";
+    public static string ServerBackupsDir => ReadConfigValue("backup_directory") ?? "/var/lib/aegisone/backups";
 
     private static string? ReadConfigValue(string key)
     {
@@ -38,17 +38,17 @@ public static class WingsBackupService
     }
 
     private static async Task<bool> CliSupportsNodeBackupAsync() =>
-        Shell.CommandExists("featherwings") && await Shell.SucceedsAsync("featherwings", "node-backup", "--help");
+        Shell.CommandExists("aegisonewings") && await Shell.SucceedsAsync("aegisonewings", "node-backup", "--help");
 
     private static async Task<bool> StopAsync(Action<string> log)
     {
-        if (!await Shell.ServiceActiveAsync("featherwings")) return false;
-        log("Stopping featherwings for a consistent copy");
-        await Shell.RunAsync("systemctl", new[] { "stop", "featherwings" }, log);
+        if (!await Shell.ServiceActiveAsync("aegisonewings")) return false;
+        log("Stopping aegisonewings for a consistent copy");
+        await Shell.RunAsync("systemctl", new[] { "stop", "aegisonewings" }, log);
         return true;
     }
 
-    private static Task StartAsync(Action<string> log) => Shell.RunAsync("systemctl", new[] { "start", "featherwings" }, log);
+    private static Task StartAsync(Action<string> log) => Shell.RunAsync("systemctl", new[] { "start", "aegisonewings" }, log);
 
     public static async Task<string> CreateAsync(ArchiveKind kind, WingsBackupMode mode, bool stopService, Action<string> log, Action<string> note)
     {
@@ -62,18 +62,18 @@ public static class WingsBackupService
                 var args = kind == ArchiveKind.Backup
                     ? new[] { "node-backup", "create", "--mode", ModeArg(mode) }
                     : new[] { "node-backup", "export", "--out", MigrationDir };
-                if ((await Shell.RunAsync("featherwings", args, log)).Ok) return dir;
-                log("featherwings node-backup failed; falling back to tar");
+                if ((await Shell.RunAsync("aegisonewings", args, log)).Ok) return dir;
+                log("aegisonewings node-backup failed; falling back to tar");
             }
 
-            var name = $"featherwings_{(kind == ArchiveKind.Backup ? "backup" : "migration")}_{DateTime.Now:yyyyMMdd_HHmmss}.tar.gz";
+            var name = $"aegisonewings_{(kind == ArchiveKind.Backup ? "backup" : "migration")}_{DateTime.Now:yyyyMMdd_HHmmss}.tar.gz";
             var target = Path.Combine(dir, name);
-            var stage = Directory.CreateTempSubdirectory("featherwings-backup-").FullName;
+            var stage = Directory.CreateTempSubdirectory("aegisonewings-backup-").FullName;
             try
             {
                 if (kind == ArchiveKind.Migration) mode = WingsBackupMode.Full;
                 await File.WriteAllTextAsync(Path.Combine(stage, kind == ArchiveKind.Backup ? "backup_info.txt" : "migration_info.txt"),
-                    $"FeatherWings Node {(kind == ArchiveKind.Backup ? "Backup" : "Migration")}\nMode: {ModeArg(mode)}\nCreated: {DateTimeOffset.Now:O}\n" +
+                    $"AegisOneWings Node {(kind == ArchiveKind.Backup ? "Backup" : "Migration")}\nMode: {ModeArg(mode)}\nCreated: {DateTimeOffset.Now:O}\n" +
                     $"Hostname: {Environment.MachineName}\nVolumes: {VolumesDir}\nBackups: {ServerBackupsDir}\nConfig: {ConfigFile}\n");
 
                 // Symlink the sources into the staging dir and let tar follow them (-h): no full copy needed.
@@ -114,10 +114,10 @@ public static class WingsBackupService
         try
         {
             if (await CliSupportsNodeBackupAsync() &&
-                (await Shell.RunAsync("featherwings", new[] { "node-backup", "import", "--file", archive }, log)).Ok)
+                (await Shell.RunAsync("aegisonewings", new[] { "node-backup", "import", "--file", archive }, log)).Ok)
                 return;
 
-            var stage = Directory.CreateTempSubdirectory("featherwings-restore-").FullName;
+            var stage = Directory.CreateTempSubdirectory("aegisonewings-restore-").FullName;
             try
             {
                 note("extracting");

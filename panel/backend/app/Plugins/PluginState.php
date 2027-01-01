@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -47,7 +47,7 @@ class PluginState
 
         try {
             $pdo = Database::getPdoConnection();
-            $stmt = $pdo->query("SELECT name, enabled FROM featherpanel_addons WHERE deleted = 'false'");
+            $stmt = $pdo->query("SELECT name, enabled FROM aegisone_addons WHERE deleted = 'false'");
             if ($stmt === false) {
                 return [];
             }
@@ -156,17 +156,17 @@ class PluginState
     {
         $pdo = Database::getPdoConnection();
         $flag = $enabled ? 'true' : 'false';
-        $stmt = $pdo->prepare('SELECT id FROM featherpanel_addons WHERE name = :name LIMIT 1');
+        $stmt = $pdo->prepare('SELECT id FROM aegisone_addons WHERE name = :name LIMIT 1');
         $stmt->execute([':name' => $identifier]);
         $row = $stmt->fetch(\PDO::FETCH_ASSOC);
         if ($row) {
-            $update = $pdo->prepare("UPDATE featherpanel_addons SET enabled = :enabled, deleted = 'false', date = CURRENT_TIMESTAMP WHERE name = :name");
+            $update = $pdo->prepare("UPDATE aegisone_addons SET enabled = :enabled, deleted = 'false', date = CURRENT_TIMESTAMP WHERE name = :name");
             $update->execute([':enabled' => $flag, ':name' => $identifier]);
 
             return;
         }
 
-        $insert = $pdo->prepare("INSERT INTO featherpanel_addons (name, enabled, locked, deleted, date) VALUES (:name, :enabled, 'false', 'false', CURRENT_TIMESTAMP)");
+        $insert = $pdo->prepare("INSERT INTO aegisone_addons (name, enabled, locked, deleted, date) VALUES (:name, :enabled, 'false', 'false', CURRENT_TIMESTAMP)");
         $insert->execute([':name' => $identifier, ':enabled' => $flag]);
     }
 

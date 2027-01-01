@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -33,7 +33,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * FeatherQuilld → panel SFTP auth for WebSpaces (username.uuidShort).
+ * AegisOneQuilld → panel SFTP auth for WebSpaces (username.uuidShort).
  */
 class SftpAuthController
 {
@@ -161,7 +161,7 @@ class SftpAuthController
      * edit-capable staff get everything, staff holding only admin.webspaces.view may read,
      * and a subuser (or team member) needs file.sftp and gets the file permissions granted.
      *
-     * Only file.* names are returned: FeatherQuilld takes an empty list, "*" and
+     * Only file.* names are returned: AegisOneQuilld takes an empty list, "*" and
      * websocket.connect as write access.
      *
      * @param array<mixed> $granted subuser and team permissions

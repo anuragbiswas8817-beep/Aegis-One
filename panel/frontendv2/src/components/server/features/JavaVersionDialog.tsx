@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ import {
     DialogDescription,
     DialogFooter,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Label } from '@/components/ui/label';
 import { Server } from '@/types/server';
 
@@ -139,7 +139,7 @@ export function JavaVersionDialog({ isOpen, onClose, server, detectedIssue, onUp
                 <Button variant='outline' onClick={onClose} disabled={updating}>
                     {t('common.cancel')}
                 </Button>
-                <Button disabled={!selectedImage || updating} onClick={handleUpdate} data-fp-save-shortcut>
+                <Button disabled={!selectedImage || updating} onClick={handleUpdate} data-aegisone-save-shortcut>
                     {updating ? t('common.saving') : t('features.javaVersion.updateImage')}
                 </Button>
             </DialogFooter>

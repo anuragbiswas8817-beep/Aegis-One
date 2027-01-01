@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://featherpanel.com/schemas/plugin-overrides.json",
-  "title": "FeatherPanel Plugin Overrides",
+  "$id": "https://aegisone.com/schemas/plugin-overrides.json",
+  "title": "AegisOne Plugin Overrides",
   "type": "object",
   "description": "Frontend/overrides.json: hide/replace/actions for named PluginSlots.",
   "properties": {

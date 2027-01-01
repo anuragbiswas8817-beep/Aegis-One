@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@
 namespace App\Services\Dns;
 
 /**
- * DNS provider backed by FeatherQuilld PowerDNS on a web node.
+ * DNS provider backed by AegisOneQuilld PowerDNS on a web node.
  */
 class NodeDnsProvider implements DnsProviderInterface, AcmeDnsCapableInterface
 {
@@ -29,7 +29,7 @@ class NodeDnsProvider implements DnsProviderInterface, AcmeDnsCapableInterface
 
     public function listZones(): array
     {
-        $result = \App\Helpers\FeatherQuilldClient::listDnsZones($this->webNode);
+        $result = \App\Helpers\AegisOneQuilldClient::listDnsZones($this->webNode);
         if (!$result['ok']) {
             throw new \RuntimeException($result['error'] ?? 'Failed to list DNS zones');
         }
@@ -58,7 +58,7 @@ class NodeDnsProvider implements DnsProviderInterface, AcmeDnsCapableInterface
             }
         }
 
-        $created = \App\Helpers\FeatherQuilldClient::createDnsZone(
+        $created = \App\Helpers\AegisOneQuilldClient::createDnsZone(
             $this->webNode,
             $zoneName,
             \App\Helpers\DnsProvisioner::resolveNodeIps($this->webNode)[0] ?? null,
@@ -73,7 +73,7 @@ class NodeDnsProvider implements DnsProviderInterface, AcmeDnsCapableInterface
 
     public function listRecords(string $zoneId, ?string $type = null, ?string $name = null, int $page = 1, int $perPage = 100): array
     {
-        $result = \App\Helpers\FeatherQuilldClient::listDnsRecords($this->webNode, $zoneId, $type, $name, $page, $perPage);
+        $result = \App\Helpers\AegisOneQuilldClient::listDnsRecords($this->webNode, $zoneId, $type, $name, $page, $perPage);
         if (!$result['ok']) {
             throw new \RuntimeException($result['error'] ?? 'Failed to list DNS records');
         }
@@ -83,7 +83,7 @@ class NodeDnsProvider implements DnsProviderInterface, AcmeDnsCapableInterface
 
     public function createRecord(string $zoneId, array $payload): array
     {
-        $result = \App\Helpers\FeatherQuilldClient::createDnsRecord($this->webNode, $zoneId, $payload);
+        $result = \App\Helpers\AegisOneQuilldClient::createDnsRecord($this->webNode, $zoneId, $payload);
         if (!$result['ok']) {
             throw new \RuntimeException($result['error'] ?? 'Failed to create DNS record');
         }
@@ -93,7 +93,7 @@ class NodeDnsProvider implements DnsProviderInterface, AcmeDnsCapableInterface
 
     public function updateRecord(string $zoneId, string $recordId, array $payload): array
     {
-        $result = \App\Helpers\FeatherQuilldClient::updateDnsRecord($this->webNode, $zoneId, $recordId, $payload);
+        $result = \App\Helpers\AegisOneQuilldClient::updateDnsRecord($this->webNode, $zoneId, $recordId, $payload);
         if (!$result['ok']) {
             throw new \RuntimeException($result['error'] ?? 'Failed to update DNS record');
         }
@@ -103,7 +103,7 @@ class NodeDnsProvider implements DnsProviderInterface, AcmeDnsCapableInterface
 
     public function deleteRecord(string $zoneId, string $recordId): void
     {
-        $result = \App\Helpers\FeatherQuilldClient::deleteDnsRecord($this->webNode, $zoneId, $recordId);
+        $result = \App\Helpers\AegisOneQuilldClient::deleteDnsRecord($this->webNode, $zoneId, $recordId);
         if (!$result['ok']) {
             throw new \RuntimeException($result['error'] ?? 'Failed to delete DNS record');
         }
@@ -140,7 +140,7 @@ class NodeDnsProvider implements DnsProviderInterface, AcmeDnsCapableInterface
 
     public function createTxtRecord(string $zoneId, string $name, string $content, int $ttl = 120): array
     {
-        $result = \App\Helpers\FeatherQuilldClient::upsertDnsTxt($this->webNode, $zoneId, $name, $content, $ttl);
+        $result = \App\Helpers\AegisOneQuilldClient::upsertDnsTxt($this->webNode, $zoneId, $name, $content, $ttl);
         if (!$result['ok']) {
             return ['ok' => false, 'error' => $result['error'] ?? 'Failed to create TXT record'];
         }
@@ -188,7 +188,7 @@ class NodeDnsProvider implements DnsProviderInterface, AcmeDnsCapableInterface
 
     public function deleteTxtRecords(string $zoneId, string $name, ?string $content = null): array
     {
-        $result = \App\Helpers\FeatherQuilldClient::deleteDnsTxt($this->webNode, $zoneId, $name, $content);
+        $result = \App\Helpers\AegisOneQuilldClient::deleteDnsTxt($this->webNode, $zoneId, $name, $content);
         if (!$result['ok']) {
             return ['ok' => false, 'deleted' => 0, 'error' => $result['error'] ?? 'Failed to delete TXT records'];
         }

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -1295,7 +1295,7 @@ class VmUserInstanceController
 
         $vmid = (int) $vmInstance['vmid'];
 
-        $tmpDir = sys_get_temp_dir() . '/featherpanel-iso-upload';
+        $tmpDir = sys_get_temp_dir() . '/aegisone-iso-upload';
         if (!is_dir($tmpDir)) {
             @mkdir($tmpDir, 0700, true);
         }
@@ -2204,8 +2204,8 @@ class VmUserInstanceController
         $pdo = Database::getPdoConnection();
         $stmt = $pdo->prepare('
             SELECT i.*, n.name AS node_name, n.fqdn AS node_fqdn
-            FROM featherpanel_vm_instances i
-            LEFT JOIN featherpanel_vm_nodes n ON n.id = i.vm_node_id
+            FROM aegisone_vm_instances i
+            LEFT JOIN aegisone_vm_nodes n ON n.id = i.vm_node_id
             WHERE i.user_uuid = :user_uuid
             ORDER BY i.created_at DESC
         ');

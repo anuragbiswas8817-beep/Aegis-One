@@ -1,6 +1,6 @@
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 public enum ArchiveKind { Backup, Migration }
 
@@ -10,7 +10,7 @@ public sealed record ArchiveFile(string Path, ArchiveKind Kind, long Size, DateT
 }
 
 /// <summary>
-/// Panel backups and migration packages. Both are the same tarball: every featherpanel_* Docker volume
+/// Panel backups and migration packages. Both are the same tarball: every aegisone_* Docker volume
 /// (raw MariaDB files included) plus docker-compose.yml and .env. Format is compatible with install.bash.
 /// </summary>
 public static class PanelBackupService
@@ -18,8 +18,8 @@ public static class PanelBackupService
     public static readonly string MigrationDir = InstallerPaths.PanelRoot + "/migrations";
     private static readonly string[] KnownVolumes =
     {
-        "featherpanel_mariadb_data", "featherpanel_redis_data", "featherpanel_featherpanel_attachments",
-        "featherpanel_featherpanel_config", "featherpanel_featherpanel_snapshots", "featherpanel_featherpanel_data",
+        "aegisone_mariadb_data", "aegisone_redis_data", "aegisone_aegisone_attachments",
+        "aegisone_aegisone_config", "aegisone_aegisone_snapshots", "aegisone_aegisone_data",
     };
 
     public static IReadOnlyList<ArchiveFile> List(bool includeHomeDirs = false)
@@ -40,14 +40,14 @@ public static class PanelBackupService
             catch (UnauthorizedAccessException) { }
         }
 
-        Scan(InstallerPaths.BackupDir, "featherpanel_backup_*.tar.gz", ArchiveKind.Backup, SearchOption.TopDirectoryOnly);
-        Scan(MigrationDir, "featherpanel_migration_*.tar.gz", ArchiveKind.Migration, SearchOption.TopDirectoryOnly);
+        Scan(InstallerPaths.BackupDir, "aegisone_backup_*.tar.gz", ArchiveKind.Backup, SearchOption.TopDirectoryOnly);
+        Scan(MigrationDir, "aegisone_migration_*.tar.gz", ArchiveKind.Migration, SearchOption.TopDirectoryOnly);
         if (includeHomeDirs)
         {
-            Scan("/root", "featherpanel_migration_*.tar.gz", ArchiveKind.Migration, SearchOption.TopDirectoryOnly);
+            Scan("/root", "aegisone_migration_*.tar.gz", ArchiveKind.Migration, SearchOption.TopDirectoryOnly);
             if (Directory.Exists("/home"))
                 foreach (var home in Directory.GetDirectories("/home"))
-                    Scan(home, "featherpanel_migration_*.tar.gz", ArchiveKind.Migration, SearchOption.TopDirectoryOnly);
+                    Scan(home, "aegisone_migration_*.tar.gz", ArchiveKind.Migration, SearchOption.TopDirectoryOnly);
         }
         return found.OrderByDescending(f => f.Created).ToList();
     }
@@ -55,7 +55,7 @@ public static class PanelBackupService
     public static async Task<List<string>> VolumesAsync()
     {
         var volumes = new List<string>();
-        foreach (var container in new[] { "featherpanel_mysql", "featherpanel_backend", "featherpanel_redis" })
+        foreach (var container in new[] { "aegisone_mysql", "aegisone_backend", "aegisone_redis" })
         {
             var r = await Shell.RunAsync("docker", new[] { "inspect", container, "--format", "{{range .Mounts}}{{if eq .Type \"volume\"}}{{.Name}}\n{{end}}{{end}}" });
             if (r.Ok) volumes.AddRange(r.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
@@ -63,7 +63,7 @@ public static class PanelBackupService
         if (volumes.Count == 0)
         {
             var r = await Shell.RunAsync("docker", new[] { "volume", "ls", "--format", "{{.Name}}" });
-            volumes.AddRange(r.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Where(v => v.StartsWith("featherpanel_")));
+            volumes.AddRange(r.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Where(v => v.StartsWith("aegisone_")));
         }
         if (volumes.Count == 0) volumes.AddRange(KnownVolumes);
 
@@ -77,14 +77,14 @@ public static class PanelBackupService
     {
         progress ??= _ => { };
         var running = (await Shell.RunAsync("docker", new[] { "ps", "--format", "{{.Names}}" })).Output;
-        if (!running.Contains("featherpanel_backend") && !running.Contains("featherpanel_mysql"))
+        if (!running.Contains("aegisone_backend") && !running.Contains("aegisone_mysql"))
             throw new InstallerException("The panel containers are not running.", "Start the panel first so its volumes can be found.");
 
         var dir = kind == ArchiveKind.Backup ? InstallerPaths.BackupDir : MigrationDir;
         Directory.CreateDirectory(dir);
-        var name = $"featherpanel_{(kind == ArchiveKind.Backup ? "backup" : "migration")}_{DateTime.Now:yyyyMMdd_HHmmss}.tar.gz";
+        var name = $"aegisone_{(kind == ArchiveKind.Backup ? "backup" : "migration")}_{DateTime.Now:yyyyMMdd_HHmmss}.tar.gz";
         var target = Path.Combine(dir, name);
-        var temp = Directory.CreateTempSubdirectory("featherpanel-backup-").FullName;
+        var temp = Directory.CreateTempSubdirectory("aegisone-backup-").FullName;
         try
         {
             var volDir = Directory.CreateDirectory(Path.Combine(temp, "volumes")).FullName;
@@ -134,15 +134,15 @@ public static class PanelBackupService
 
             var version = System.Text.RegularExpressions.Regex.Match(
                 File.Exists(InstallerPaths.ComposeFile) ? await File.ReadAllTextAsync(InstallerPaths.ComposeFile) : "",
-                @"featherpanel-backend:(\S+)").Groups[1].Value;
+                @"aegisone-backend:(\S+)").Groups[1].Value;
             await File.WriteAllTextAsync(Path.Combine(temp, kind == ArchiveKind.Backup ? "backup_info.txt" : "migration_info.txt"),
-                $"FeatherPanel {(kind == ArchiveKind.Backup ? "Backup" : "Migration Package")}\nCreated: {DateTime.Now:R}\nName: {name}\n" +
+                $"AegisOne {(kind == ArchiveKind.Backup ? "Backup" : "Migration Package")}\nCreated: {DateTime.Now:R}\nName: {name}\n" +
                 $"Source Server: {Environment.MachineName}\nVersion: {(version.Length > 0 ? version : "unknown")}\n" +
-                "Backup Method: Volume-only backup\nCreated by: feathercli install\n");
+                "Backup Method: Volume-only backup\nCreated by: aegisonecli install\n");
             if (kind == ArchiveKind.Migration)
                 await File.WriteAllTextAsync(Path.Combine(temp, "README_MIGRATION.txt"),
-                    "Copy this file to the new server (scp/rsync/SFTP) into /var/www/featherpanel/migrations/ or /root,\n" +
-                    "then run: sudo feathercli install  →  Backups → Import migration package.\n");
+                    "Copy this file to the new server (scp/rsync/SFTP) into /var/www/aegisone/migrations/ or /root,\n" +
+                    "then run: sudo aegisonecli install  →  Backups → Import migration package.\n");
 
             note("packing the archive");
             var parts = Directory.EnumerateFiles(temp, "*", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length);
@@ -172,7 +172,7 @@ public static class PanelBackupService
     public static async Task RestoreAsync(string archive, bool restoreConfig, Action<string> log, Action<string> note, Action<double>? progress = null)
     {
         progress ??= _ => { };
-        var temp = Directory.CreateTempSubdirectory("featherpanel-restore-").FullName;
+        var temp = Directory.CreateTempSubdirectory("aegisone-restore-").FullName;
         try
         {
             note("extracting");
@@ -275,7 +275,7 @@ public static class PanelBackupService
     /// </summary>
     private static async Task<ShellResult> RunWatchedAsync(string[] runArgs, Action<string> log, Action<long> onRead)
     {
-        var name = $"featherpanel-backup-{Guid.NewGuid().ToString("N")[..8]}";
+        var name = $"aegisone-backup-{Guid.NewGuid().ToString("N")[..8]}";
         var task = Shell.RunAsync("docker", new[] { "run", "--rm", "--name", name }.Concat(runArgs), log);
         int? pid = null;
         while (!task.IsCompleted)

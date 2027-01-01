@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,15 +17,15 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ChevronRight, Code2, Download, ExternalLink, FileText, Search } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getSourceCodeUrl } from '@/lib/configured-links';
-import { FEATHERPANEL_REPO_URL } from '@/lib/premium-links';
+import { AEGISONE_REPO_URL } from '@/lib/premium-links';
 import { cn } from '@/lib/utils';
 
 const LICENSE_URL = 'https://www.gnu.org/licenses/agpl-3.0.html';
@@ -118,10 +118,10 @@ export default function OpenSourcePage() {
             .catch(() => setTextsFailed(true));
     }, [texts]);
 
-    const appName = settings?.app_name || 'FeatherPanel';
+    const appName = settings?.app_name || 'AegisOne';
     const version = (core?.version || settings?.app_version || '').replace(/^v/i, '');
     const sourceUrl = getSourceCodeUrl(settings);
-    const isFork = sourceUrl !== FEATHERPANEL_REPO_URL;
+    const isFork = sourceUrl !== AEGISONE_REPO_URL;
 
     const licenseCounts = useMemo(() => {
         const counts = new Map<string, number>();
@@ -157,13 +157,13 @@ export default function OpenSourcePage() {
             >
                 <div className='space-y-5'>
                     <dl className='grid grid-cols-2 gap-4 sm:grid-cols-4'>
-                        <Fact label={t('openSource.license.software')}>FeatherPanel</Fact>
+                        <Fact label={t('openSource.license.software')}>AegisOne</Fact>
                         <Fact label={t('openSource.license.version')}>{version ? `v${version}` : '—'}</Fact>
                         <Fact label={t('openSource.license.licenseLabel')}>AGPL-3.0-or-later</Fact>
                         <Fact label={t('openSource.license.copyright')}>MythicalSystems Studios</Fact>
                     </dl>
 
-                    <div className='fp-surface-inset space-y-2 rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset space-y-2 rounded-lg border p-4'>
                         <p className='text-foreground text-sm font-medium'>{t('openSource.license.rightsTitle')}</p>
                         <ul className='text-muted-foreground list-disc space-y-1 pl-5 text-sm leading-relaxed'>
                             <li>{t('openSource.license.rightUse')}</li>
@@ -248,7 +248,7 @@ export default function OpenSourcePage() {
                             />
                         </div>
 
-                        <div className='overflow-hidden rounded-lg border border-[var(--fp-surface-border)]'>
+                        <div className='overflow-hidden rounded-lg border border-[var(--aegisone-surface-border)]'>
                             {!data ? (
                                 <ul aria-busy='true'>
                                     {Array.from({ length: 6 }, (_, i) => (
@@ -311,7 +311,7 @@ export default function OpenSourcePage() {
                                                 {expanded && (
                                                     <div className='px-4 pb-4'>
                                                         {texts ? (
-                                                            <pre className='fp-surface-inset text-muted-foreground max-h-80 overflow-auto rounded-md border p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap'>
+                                                            <pre className='aegisone-surface-inset text-muted-foreground max-h-80 overflow-auto rounded-md border p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap'>
                                                                 {texts[pkg.text]}
                                                             </pre>
                                                         ) : textsFailed ? (

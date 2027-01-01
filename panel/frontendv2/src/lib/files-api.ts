@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -13,9 +13,9 @@ by the Free Software Foundation, either version 3 of the License, or
 See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
-import api, { getFeatherpanelApiErrorMessage } from './api';
+import api, { getAegisOneApiErrorMessage } from './api';
 import axios from 'axios';
-import { filterFeatherTrashFiles } from '@/lib/feather-trash';
+import { filterAegisOneTrashFiles } from '@/lib/aegisone-trash';
 import { FileObject, FilesResponse } from '@/types/server';
 import {
     chunkedUpload,
@@ -41,7 +41,7 @@ export interface UploadFileOptions {
     onStats?: (stats: UploadStats) => void;
 }
 
-/** Bare client for signed Wings URLs - no panel cookies / X-FP-UI-* headers (CORS). */
+/** Bare client for signed Wings URLs - no panel cookies / X-AEGISONE-UI-* headers (CORS). */
 const wingsUploadClient = axios.create({
     withCredentials: false,
 });
@@ -84,7 +84,7 @@ export interface TrashEntry {
 }
 
 /** DataTransfer type for dragging paths out of the archive browser into the file list. */
-export const ARCHIVE_EXTRACT_DRAG_MIME = 'application/x-featherpanel-archive-extract' as const;
+export const ARCHIVE_EXTRACT_DRAG_MIME = 'application/x-aegisone-archive-extract' as const;
 
 export interface ArchiveExtractDragPayload {
     /** Server directory that contains the archive (same as decompress `root`). */
@@ -223,7 +223,7 @@ export const filesApi = {
             };
         });
         return {
-            contents: filterFeatherTrashFiles(mapped),
+            contents: filterAegisOneTrashFiles(mapped),
             limited: Boolean(payload.limited),
             limit: payload.limit ?? 250,
             total: payload.total ?? mapped.length,
@@ -245,7 +245,7 @@ export const filesApi = {
                 mimetype: f.mime || f.mimetype,
             };
         });
-        return filterFeatherTrashFiles(mapped);
+        return filterAegisOneTrashFiles(mapped);
     },
 
     listArchiveDirectory: async (
@@ -287,9 +287,9 @@ export const filesApi = {
     saveFileContent: async (uuid: string, path: string, content: string): Promise<void> => {
         const { pluginActionHooks } = await import('@/lib/plugin-sdk/action-hooks');
         const { pluginEventBus } = await import('@/lib/plugin-sdk/event-bus');
-        const { FP_ACTIONS, FP_EVENTS } = await import('@/lib/plugin-sdk/ids');
+        const { AEGISONE_ACTIONS, AEGISONE_EVENTS } = await import('@/lib/plugin-sdk/ids');
 
-        const ctx = await pluginActionHooks.run(FP_ACTIONS.FILES_SAVE, {
+        const ctx = await pluginActionHooks.run(AEGISONE_ACTIONS.FILES_SAVE, {
             uuid,
             path: normalizePath(path),
             content,
@@ -307,7 +307,7 @@ export const filesApi = {
             },
         });
 
-        pluginEventBus.emit(FP_EVENTS.FILES_SAVED, { uuid, path: finalPath });
+        pluginEventBus.emit(AEGISONE_EVENTS.FILES_SAVED, { uuid, path: finalPath });
     },
 
     createFolder: async (uuid: string, root: string, name: string): Promise<void> => {
@@ -654,7 +654,7 @@ export const filesApi = {
             if (axios.isAxiosError(error)) {
                 const wingsError =
                     typeof error.response?.data?.error === 'string' ? error.response.data.error.trim() : '';
-                const panelMessage = getFeatherpanelApiErrorMessage(error);
+                const panelMessage = getAegisOneApiErrorMessage(error);
                 let message = wingsError || panelMessage;
                 if (!message && !error.response) {
                     message =
@@ -720,7 +720,7 @@ export function isFileNotFoundError(error: unknown): boolean {
     if (!axios.isAxiosError(error)) return false;
     if (error.response?.status === 404) return true;
 
-    let message = getFeatherpanelApiErrorMessage(error) ?? '';
+    let message = getAegisOneApiErrorMessage(error) ?? '';
     const data = error.response?.data;
     if (!message && typeof data === 'string') {
         try {

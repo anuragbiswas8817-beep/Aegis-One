@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -65,12 +65,12 @@ function isExternalUrl(url: string): boolean {
  * submenu stays hidden and an ordered one keeps its place.
  */
 const LEGACY_ADMIN_PARENTS: Record<string, string[]> = {
-    'admin-myfeatherpanel': [
-        'admin-myfeatherpanel-cloud',
-        'admin-myfeatherpanel-premium',
-        'admin-myfeatherpanel-report-issue',
-        'admin-myfeatherpanel-suggest',
-        'admin-myfeatherpanel-marketplace',
+    'admin-myaegisone': [
+        'admin-myaegisone-cloud',
+        'admin-myaegisone-premium',
+        'admin-myaegisone-report-issue',
+        'admin-myaegisone-suggest',
+        'admin-myaegisone-marketplace',
         'admin-plugins',
         'admin-updates',
         'admin-translations',
@@ -107,7 +107,7 @@ const LEGACY_ADMIN_PARENTS: Record<string, string[]> = {
         'admin-abuseipdb',
         'admin-subdomains',
         'admin-mail-templates',
-        'admin-feathercloud-ai-agent',
+        'admin-aegisonecloud-ai-agent',
     ],
 };
 

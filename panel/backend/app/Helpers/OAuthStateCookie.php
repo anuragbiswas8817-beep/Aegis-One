@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,8 +30,8 @@ use Symfony\Component\HttpFoundation\Response;
  */
 final class OAuthStateCookie
 {
-    public const STATE = 'fp_oauth_state';
-    public const HANDOFF = 'fp_sso_handoff';
+    public const STATE = 'aegisone_oauth_state';
+    public const HANDOFF = 'aegisone_sso_handoff';
     private const PATH = '/api/user/auth';
 
     public static function attach(Response $response, string $state, string $name = self::STATE): Response

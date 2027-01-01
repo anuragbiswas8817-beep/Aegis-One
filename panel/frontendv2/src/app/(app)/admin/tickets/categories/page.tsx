@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,20 +16,20 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { AdminListToolbar } from '@/components/admin/AdminListToolbar';
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import axios from 'axios';
 import { Plus, Pencil, Trash2, Ticket as TicketIcon, Tags, Info, HelpCircle } from 'lucide-react';
 import Image from 'next/image';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { TicketSettingsTabs } from '@/components/admin/TicketSettingsTabs';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Sheet, SheetDescription, SheetHeader, SheetTitle, SheetFooter } from '@/components/ui/sheet';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
@@ -279,7 +279,7 @@ export default function TicketCategoriesPage() {
                                                 unoptimized
                                             />
                                         ) : (
-                                            <div className='fp-icon-tile flex h-8 w-8 items-center justify-center rounded-lg'>
+                                            <div className='aegisone-icon-tile flex h-8 w-8 items-center justify-center rounded-lg'>
                                                 <TicketIcon className='h-4 w-4' />
                                             </div>
                                         )}
@@ -338,7 +338,7 @@ export default function TicketCategoriesPage() {
                             <SheetTitle>{t('admin.tickets.categories.create')}</SheetTitle>
                             <SheetDescription>{t('admin.tickets.categories.description')}</SheetDescription>
                         </SheetHeader>
-                        <form onSubmit={handleCreate} className='space-y-4' data-fp-save-shortcut>
+                        <form onSubmit={handleCreate} className='space-y-4' data-aegisone-save-shortcut>
                             <div className='space-y-2'>
                                 <Label>{t('admin.tickets.categories.form.name')}</Label>
                                 <Input
@@ -413,7 +413,7 @@ export default function TicketCategoriesPage() {
                             <SheetTitle>{t('admin.tickets.categories.edit')}</SheetTitle>
                             <SheetDescription>{t('admin.tickets.categories.description')}</SheetDescription>
                         </SheetHeader>
-                        <form onSubmit={handleUpdate} className='space-y-4' data-fp-save-shortcut>
+                        <form onSubmit={handleUpdate} className='space-y-4' data-aegisone-save-shortcut>
                             <div className='space-y-2'>
                                 <Label>{t('admin.tickets.categories.form.name')}</Label>
                                 <Input

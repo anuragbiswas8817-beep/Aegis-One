@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,9 +18,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { Loader2, Pencil, Play, Plus, Search, Settings2, Trash2, Zap } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { CheckboxField } from '@/components/ui/checkbox';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
@@ -157,7 +157,7 @@ export function CommandSnippetsBar({ spellUuid, canRun, onRun }: CommandSnippets
 
     return (
         <div
-            className='fp-surface-inset flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2'
+            className='aegisone-surface-inset flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2'
             data-testid='command-snippets-bar'
         >
             <span className='text-muted-foreground flex shrink-0 items-center gap-1.5 text-xs font-semibold'>
@@ -257,7 +257,7 @@ export function CommandSnippetsBar({ spellUuid, canRun, onRun }: CommandSnippets
                             managed.map((snippet) => (
                                 <li
                                     key={snippet.uuid}
-                                    className='fp-surface-inset flex items-start gap-3 rounded-lg border p-3'
+                                    className='aegisone-surface-inset flex items-start gap-3 rounded-lg border p-3'
                                     data-testid='command-snippet-row'
                                 >
                                     <div className='min-w-0 flex-1'>

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -68,7 +68,7 @@ class PterodactylImporterControllerTest extends TestCase
                 'email' => 'importeradmin@example.com',
                 'password' => password_hash('TestPassword123', PASSWORD_BCRYPT),
                 'role_id' => 4,
-                'avatar' => 'https://cdn.mythical.systems/featherpanel/logo.png',
+                'avatar' => 'https://cdn.mythical.systems/aegisone/logo.png',
                 'remember_token' => bin2hex(random_bytes(16)),
             ]);
         }
@@ -220,7 +220,7 @@ class PterodactylImporterControllerTest extends TestCase
                 'id' => 7,
                 'uuid' => $this->eggUuid,
                 'nest_id' => 3,
-                'author' => 'ci@featherpanel.test',
+                'author' => 'ci@aegisone.test',
                 'name' => 'CI Vanilla',
                 'description' => 'Importer egg fixture',
                 'docker_images' => json_encode(['ghcr.io/pterodactyl/yolks:java_21' => 'ghcr.io/pterodactyl/yolks:java_21']),

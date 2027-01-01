@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -90,7 +90,7 @@ class SpellVersionsController
 
     #[OA\Post(
         path: '/api/admin/spells/{id}/versions/check',
-        summary: 'Check FeatherCloud or the update URL for a newer version',
+        summary: 'Check AegisOneCloud or the update URL for a newer version',
         tags: ['Admin - Spells'],
         parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
         responses: [new OA\Response(response: 200, description: 'Version state')]
@@ -226,12 +226,12 @@ class SpellVersionsController
 
     #[OA\Patch(
         path: '/api/admin/spells/{id}/versions/settings',
-        summary: 'Pin a spell to its version or link it to a FeatherCloud egg',
+        summary: 'Pin a spell to its version or link it to a AegisOneCloud egg',
         tags: ['Admin - Spells'],
         parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
         requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(properties: [
             new OA\Property(property: 'pinned', type: 'boolean'),
-            new OA\Property(property: 'upstream_identifier', type: 'string', nullable: true, description: 'FeatherCloud egg id, null to unlink'),
+            new OA\Property(property: 'upstream_identifier', type: 'string', nullable: true, description: 'AegisOneCloud egg id, null to unlink'),
         ])),
         responses: [new OA\Response(response: 200, description: 'Saved')]
     )]
@@ -258,12 +258,12 @@ class SpellVersionsController
         if (array_key_exists('upstream_identifier', $body)) {
             $identifier = $body['upstream_identifier'];
             if ($identifier !== null && (!is_string($identifier) || !preg_match('/^[A-Za-z0-9._-]{1,191}$/', trim($identifier)))) {
-                return ApiResponse::error('upstream_identifier must be a FeatherCloud egg id', 'INVALID_REQUEST', 400);
+                return ApiResponse::error('upstream_identifier must be a AegisOneCloud egg id', 'INVALID_REQUEST', 400);
             }
             if (!SpellVersionService::setUpstreamIdentifier($id, $identifier)) {
                 return ApiResponse::error('Failed to save the update source', 'SPELL_UPDATE_FAILED', 500);
             }
-            self::log($admin, 'link_spell_source', 'Set FeatherCloud source of spell ' . $spell['name'] . ' to ' . ($identifier ?? 'none'));
+            self::log($admin, 'link_spell_source', 'Set AegisOneCloud source of spell ' . $spell['name'] . ' to ' . ($identifier ?? 'none'));
         }
 
         return ApiResponse::success(['status' => SpellVersionService::status(Spell::getSpellById($id) ?? $spell)], 'Saved', 200);

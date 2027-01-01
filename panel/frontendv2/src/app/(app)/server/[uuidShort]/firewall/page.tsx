@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,22 +15,22 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { BlockedState } from '@/components/featherui/BlockedState';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
 import * as React from 'react';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { Input } from '@/components/featherui/Input';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Info, Shield, RefreshCw, Plus, Pencil, Trash2, Loader2 } from 'lucide-react';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
 import { cn, isEnabled } from '@/lib/utils';
 import axios from 'axios';
 import { toast } from 'sonner';
@@ -47,7 +47,7 @@ import type {
 } from '@/types/server';
 import { safeBack } from '@/lib/safe-back';
 import { supportsDaemonFeature } from '@/lib/daemonCapabilities';
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import { formatApiDate } from '@/lib/dateUtils';
 
@@ -586,7 +586,7 @@ export default function ServerFirewallPage() {
                         <Button variant='outline' onClick={() => setIsModalOpen(false)} disabled={saving} type='button'>
                             {t('common.cancel')}
                         </Button>
-                        <Button onClick={handleSave} disabled={saving} type='button' data-fp-save-shortcut>
+                        <Button onClick={handleSave} disabled={saving} type='button' data-aegisone-save-shortcut>
                             {saving && <Loader2 className='mr-2 h-4 w-4 animate-spin' />}
                             {t('common.save')}
                         </Button>

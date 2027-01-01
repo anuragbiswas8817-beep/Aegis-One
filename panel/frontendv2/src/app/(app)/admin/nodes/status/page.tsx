@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import api from '@/lib/api';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import {
@@ -37,10 +37,10 @@ import {
     Timer,
     MapPin,
 } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { formatBytes } from '@/lib/format';
@@ -300,7 +300,7 @@ export default function NodeStatusPage() {
                         <PageCard
                             title={t('admin.nodes.memory_usage')}
                             icon={MemoryStick}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         >
                             <div className='space-y-4'>
                                 <div className='flex items-center justify-between text-sm'>
@@ -326,7 +326,7 @@ export default function NodeStatusPage() {
                                 </p>
                             </div>
                         </PageCard>
-                        <PageCard title={t('admin.nodes.disk_usage')} icon={HardDrive} className='fp-surface border'>
+                        <PageCard title={t('admin.nodes.disk_usage')} icon={HardDrive} className='aegisone-surface border'>
                             <div className='space-y-4'>
                                 <div className='flex items-center justify-between text-sm'>
                                     <span className='text-muted-foreground'>{t('admin.nodes.used_total')}</span>
@@ -384,7 +384,7 @@ export default function NodeStatusPage() {
                                         title={node.name}
                                         description={privacyMask.text(node.fqdn)}
                                         icon={Server}
-                                        className='fp-surface border'
+                                        className='aegisone-surface border'
                                         variant={node.status === 'healthy' ? 'default' : 'danger'}
                                         action={
                                             <Badge variant={node.status === 'healthy' ? 'default' : 'destructive'}>
@@ -544,7 +544,7 @@ export default function NodeStatusPage() {
                                             )}
 
                                             {(alerts?.failed_backups[node.id]?.count ?? 0) > 0 && (
-                                                <div className='fp-surface-inset mt-4 rounded-lg border p-3'>
+                                                <div className='aegisone-surface-inset mt-4 rounded-lg border p-3'>
                                                     <p className='text-foreground flex items-center gap-2 text-sm font-medium'>
                                                         <Archive className='h-4 w-4' />
                                                         {t('adminNodeAlerts.failedBackups', {

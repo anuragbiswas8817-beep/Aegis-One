@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -13,7 +13,7 @@ by the Free Software Foundation, either version 3 of the License, or
 See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
-export const SIDEBAR_COLLAPSED_KEY = 'featherpanel_sidebar_collapsed';
+export const SIDEBAR_COLLAPSED_KEY = 'aegisone_sidebar_collapsed';
 export const SIDEBAR_TOGGLE_EVENT = 'toggle-sidebar';
 
 export function readSidebarCollapsed(): boolean {

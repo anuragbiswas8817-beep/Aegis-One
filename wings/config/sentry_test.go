@@ -5,7 +5,7 @@ import (
 )
 
 func TestSentryDefaults(t *testing.T) {
-	c, err := NewAtPath("/tmp/featherwings-sentry-test.yml")
+	c, err := NewAtPath("/tmp/aegisonewings-sentry-test.yml")
 	if err != nil {
 		t.Fatalf("NewAtPath: %v", err)
 	}

@@ -11,7 +11,7 @@ pub fn normalize_cidr(raw: Option<i32>) -> i32 {
     }
 }
 
-/// Read `featherpanel_vm_ips.cidr` off a MySQL row.
+/// Read `aegisone_vm_ips.cidr` off a MySQL row.
 ///
 /// The column is `tinyint UNSIGNED`. sqlx will not decode that as `i32`, so
 /// `try_get::<i32>("cidr").unwrap_or(24)` always fell back to `/24` even when

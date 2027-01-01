@@ -1,8 +1,8 @@
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -44,14 +44,14 @@ export function getPluginIframeThemeOverrideCss(
                 continue;
             }
             tokenLines.push(`--${key}: ${value};`);
-            tokenLines.push(`--fp-${key}: hsl(${value});`);
+            tokenLines.push(`--aegisone-${key}: hsl(${value});`);
             tokenLines.push(`--color-${key}: hsl(${value});`);
         }
     }
     const tokenBlock =
         tokenLines.length > 0
             ? `
-                :root, html[data-fp-theme="${theme}"], html.${theme} {
+                :root, html[data-aegisone-theme="${theme}"], html.${theme} {
                     ${tokenLines.join('\n                    ')}
                 }
             `
@@ -66,34 +66,34 @@ export function getPluginIframeThemeOverrideCss(
     return `
                 ${colorSchemeBlock}
                 ${tokenBlock}
-                [data-fp-theme="light"] {
-                    --fp-bg: ${tokens?.background ? `hsl(${tokens.background})` : '#ffffff'};
-                    --fp-fg: ${tokens?.foreground ? `hsl(${tokens.foreground})` : '#0a0a0a'};
-                    --fp-card: ${tokens?.card ? `hsl(${tokens.card})` : '#ffffff'};
-                    --fp-card-fg: ${tokens?.['card-foreground'] ? `hsl(${tokens['card-foreground']})` : '#0a0a0a'};
-                    --fp-muted: ${tokens?.muted ? `hsl(${tokens.muted})` : '#f5f5f5'};
+                [data-aegisone-theme="light"] {
+                    --aegisone-bg: ${tokens?.background ? `hsl(${tokens.background})` : '#ffffff'};
+                    --aegisone-fg: ${tokens?.foreground ? `hsl(${tokens.foreground})` : '#0a0a0a'};
+                    --aegisone-card: ${tokens?.card ? `hsl(${tokens.card})` : '#ffffff'};
+                    --aegisone-card-fg: ${tokens?.['card-foreground'] ? `hsl(${tokens['card-foreground']})` : '#0a0a0a'};
+                    --aegisone-muted: ${tokens?.muted ? `hsl(${tokens.muted})` : '#f5f5f5'};
                 }
-                [data-fp-theme="dark"] {
-                    --fp-bg: ${tokens?.background ? `hsl(${tokens.background})` : '#0a0a0a'};
-                    --fp-fg: ${tokens?.foreground ? `hsl(${tokens.foreground})` : '#fafafa'};
-                    --fp-card: ${tokens?.card ? `hsl(${tokens.card})` : '#171717'};
-                    --fp-card-fg: ${tokens?.['card-foreground'] ? `hsl(${tokens['card-foreground']})` : '#fafafa'};
-                    --fp-muted: ${tokens?.muted ? `hsl(${tokens.muted})` : '#262626'};
+                [data-aegisone-theme="dark"] {
+                    --aegisone-bg: ${tokens?.background ? `hsl(${tokens.background})` : '#0a0a0a'};
+                    --aegisone-fg: ${tokens?.foreground ? `hsl(${tokens.foreground})` : '#fafafa'};
+                    --aegisone-card: ${tokens?.card ? `hsl(${tokens.card})` : '#171717'};
+                    --aegisone-card-fg: ${tokens?.['card-foreground'] ? `hsl(${tokens['card-foreground']})` : '#fafafa'};
+                    --aegisone-muted: ${tokens?.muted ? `hsl(${tokens.muted})` : '#262626'};
                 }
                 /* Strip the iframe's own page-level background so the panel's
                    custom backdrop (gradients, glass, etc.) shows through.
                    Safe only because color-scheme matches the parent above. */
                 html,
-                html[data-fp-theme="light"],
-                html[data-fp-theme="dark"],
+                html[data-aegisone-theme="light"],
+                html[data-aegisone-theme="dark"],
                 html.light,
                 html.dark {
                     background: transparent !important;
                     background-color: transparent !important;
                 }
                 html > body,
-                html[data-fp-theme="light"] > body,
-                html[data-fp-theme="dark"] > body,
+                html[data-aegisone-theme="light"] > body,
+                html[data-aegisone-theme="dark"] > body,
                 html.light > body,
                 html.dark > body {
                     background: transparent !important;
@@ -106,10 +106,10 @@ export function getPluginIframeThemeOverrideCss(
                 html #app,
                 html #__nuxt,
                 html #root,
-                html[data-fp-theme="dark"] #__next,
-                html[data-fp-theme="dark"] #app,
-                html[data-fp-theme="dark"] #__nuxt,
-                html[data-fp-theme="dark"] #root,
+                html[data-aegisone-theme="dark"] #__next,
+                html[data-aegisone-theme="dark"] #app,
+                html[data-aegisone-theme="dark"] #__nuxt,
+                html[data-aegisone-theme="dark"] #root,
                 html.dark #__next,
                 html.dark #app,
                 html.dark #__nuxt,

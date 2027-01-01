@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,16 +26,16 @@ use App\Cli\Support\CliException;
 
 class Developer extends App implements CommandBuilder
 {
-    private const PID_DIR = '/tmp/featherpanel-dev';
-    private const PID_FILE = '/tmp/featherpanel-dev/vscode-tunnel.pid';
-    private const LOG_FILE = '/tmp/featherpanel-dev/vscode-tunnel.log';
-    private const TUNNEL_INFO_FILE = '/tmp/featherpanel-dev/vscode-tunnel-info.txt';
+    private const PID_DIR = '/tmp/aegisone-dev';
+    private const PID_FILE = '/tmp/aegisone-dev/vscode-tunnel.pid';
+    private const LOG_FILE = '/tmp/aegisone-dev/vscode-tunnel.log';
+    private const TUNNEL_INFO_FILE = '/tmp/aegisone-dev/vscode-tunnel-info.txt';
 
     public static function execute(array $args): void
     {
         $inContainer = static fn (\Closure $run): \Closure => static function (Arguments $args) use ($run): void {
             if (!self::isInDockerContainer()) {
-                throw new CliException('This only works inside the FeatherPanel backend container (/var/www/html)');
+                throw new CliException('This only works inside the AegisOne backend container (/var/www/html)');
             }
             $run($args);
         };
@@ -68,7 +68,7 @@ class Developer extends App implements CommandBuilder
         if (self::isRunning()) {
             $pid = self::getPid();
             Output::line('Developer server is already running (PID: ' . $pid . ')');
-            Output::line('Use featherpanel developer stop to stop it first');
+            Output::line('Use aegisone developer stop to stop it first');
 
             return;
         }
@@ -84,7 +84,7 @@ class Developer extends App implements CommandBuilder
             $scriptPath = '/var/www/html/setup-code-prod.sh';
         }
         if (!file_exists($scriptPath)) {
-            $scriptPath = '/var/www/featherpanel/backend/setup-code-prod.sh';
+            $scriptPath = '/var/www/aegisone/backend/setup-code-prod.sh';
         }
 
         // Check if script exists
@@ -360,8 +360,8 @@ class Developer extends App implements CommandBuilder
         }
 
         Output::line();
-        Output::line('Use featherpanel developer start to start the server');
-        Output::line('Use featherpanel developer logs to view logs');
+        Output::line('Use aegisone developer start to start the server');
+        Output::line('Use aegisone developer logs to view logs');
     }
 
     private static function displayTunnelInfo(): void

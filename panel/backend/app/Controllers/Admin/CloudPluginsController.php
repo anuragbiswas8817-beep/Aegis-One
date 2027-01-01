@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,8 +30,8 @@ use App\CloudFlare\CloudFlareRealIP;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use App\Plugins\Events\Events\CloudPluginsEvent;
-use App\Services\FeatherCloud\FeatherCloudClient;
-use App\Services\FeatherCloud\FeatherCloudException;
+use App\Services\AegisOneCloud\AegisOneCloudClient;
+use App\Services\AegisOneCloud\AegisOneCloudException;
 
 #[OA\Schema(
     schema: 'OnlineAddon',
@@ -101,7 +101,7 @@ class CloudPluginsController
      *  1. You can open a ZIP file, and
      *  2. You love poking around in code that isn't yours.
      *
-     * Yes, .fpa files are literally password-protected ZIPs.
+     * Yes, .aegisone files are literally password-protected ZIPs.
      * No, this isn't Fort Knox-just a speed bump for script kiddies like you.
      *
      * If you're READING this, hats off: you're not just any skid, you're LEVEL 2.
@@ -112,7 +112,7 @@ class CloudPluginsController
      *
      * Now please enjoy your exclusive invite to the “Skid Hall of Fame.” 😉
      */
-    public const PASSWORD = 'featherpanel_development_kit_2025_addon_password';
+    public const PASSWORD = 'aegisone_development_kit_2025_addon_password';
 
     private static ?self $instance = null;
 
@@ -195,7 +195,7 @@ class CloudPluginsController
         }
 
         try {
-            $client = new FeatherCloudClient();
+            $client = new AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return $this->credentialsRequiredResponse();
             }
@@ -228,7 +228,7 @@ class CloudPluginsController
                     'has_prev' => $page > 1,
                 ],
             ], 'Online addons fetched', 200);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             return $this->mythicErrorResponse($e);
         } catch (\Exception $e) {
             App::getInstance(true)->getLogger()->error('Failed to fetch online addons: ' . $e->getMessage());
@@ -240,7 +240,7 @@ class CloudPluginsController
     #[OA\Get(
         path: '/api/admin/plugins/previously-installed',
         summary: 'Get previously installed plugins',
-        description: 'Retrieve a list of plugins that were previously installed (including uninstalled ones) to help users restore them after FeatherPanel updates.',
+        description: 'Retrieve a list of plugins that were previously installed (including uninstalled ones) to help users restore them after AegisOne updates.',
         tags: ['Admin - Plugins'],
         responses: [
             new OA\Response(
@@ -314,7 +314,7 @@ class CloudPluginsController
         }
 
         try {
-            $client = new FeatherCloudClient();
+            $client = new AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return $this->credentialsRequiredResponse();
             }
@@ -332,7 +332,7 @@ class CloudPluginsController
             $addons = array_slice($addons, 0, $limit);
 
             return ApiResponse::success(['addons' => array_values($addons)], 'Popular packages fetched', 200);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             return $this->mythicErrorResponse($e);
         } catch (\Exception $e) {
             App::getInstance(true)->getLogger()->error('Failed to fetch popular packages: ' . $e->getMessage());
@@ -379,7 +379,7 @@ class CloudPluginsController
         }
 
         try {
-            $client = new FeatherCloudClient();
+            $client = new AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return $this->credentialsRequiredResponse();
             }
@@ -397,7 +397,7 @@ class CloudPluginsController
                 'package' => $package,
                 'versions' => $formattedVersions,
             ], 'Package details fetched', 200);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             return $this->mythicErrorResponse($e);
         } catch (\Exception $e) {
             App::getInstance(true)->getLogger()->error('Failed to fetch package details for ' . $identifier . ': ' . $e->getMessage());
@@ -458,7 +458,7 @@ class CloudPluginsController
         }
 
         try {
-            $client = new FeatherCloudClient();
+            $client = new AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return $this->credentialsRequiredResponse();
             }
@@ -484,7 +484,7 @@ class CloudPluginsController
                     'has_prev' => $page > 1,
                 ],
             ], 'Packages by tag fetched', 200);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             return $this->mythicErrorResponse($e);
         } catch (\Exception $e) {
             App::getInstance(true)->getLogger()->error('Failed to fetch packages by tag ' . $tag . ': ' . $e->getMessage());
@@ -538,7 +538,7 @@ class CloudPluginsController
         }
 
         try {
-            $client = new FeatherCloudClient();
+            $client = new AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return $this->credentialsRequiredResponse();
             }
@@ -680,7 +680,7 @@ class CloudPluginsController
                     'max' => $maxPanelVersion,
                 ],
             ], 'Requirements check completed', 200);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             return $this->mythicErrorResponse($e);
         } catch (\Exception $e) {
             App::getInstance(true)->getLogger()->error('Failed to check requirements for ' . $identifier . ': ' . $e->getMessage());
@@ -753,7 +753,7 @@ class CloudPluginsController
                 return ApiResponse::error('Invalid identifier', 'INVALID_IDENTIFIER', 400);
             }
 
-            $installStack = $request->attributes->get('_fp_install_stack', []);
+            $installStack = $request->attributes->get('_aegisone_install_stack', []);
             if (!is_array($installStack)) {
                 $installStack = [];
             }
@@ -765,7 +765,7 @@ class CloudPluginsController
                 );
             }
             $installStack[$identifier] = true;
-            $request->attributes->set('_fp_install_stack', $installStack);
+            $request->attributes->set('_aegisone_install_stack', $installStack);
 
             $queuedIdentifiers = $this->normalizeQueuedPluginIdentifiers($body['queued_identifiers'] ?? []);
 
@@ -779,7 +779,7 @@ class CloudPluginsController
             }
 
             // Fetch product metadata + releases from Mythic Panel API
-            $client = new FeatherCloudClient();
+            $client = new AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return $this->credentialsRequiredResponse([
                     'premium_link' => null,
@@ -789,7 +789,7 @@ class CloudPluginsController
 
             try {
                 $resolved = $this->resolveMythicProduct($client, (string) $identifier);
-            } catch (FeatherCloudException $e) {
+            } catch (AegisOneCloudException $e) {
                 return $this->mythicErrorResponse($e);
             }
 
@@ -861,7 +861,7 @@ class CloudPluginsController
                     $nestedPayload
                 );
                 $nestedRequest->attributes->set('user', $request->attributes->get('user'));
-                $nestedRequest->attributes->set('_fp_install_stack', $request->attributes->get('_fp_install_stack', []));
+                $nestedRequest->attributes->set('_aegisone_install_stack', $request->attributes->get('_aegisone_install_stack', []));
 
                 $nestedResponse = $this->install($nestedRequest);
                 if ($nestedResponse->getStatusCode() >= 400) {
@@ -898,7 +898,7 @@ class CloudPluginsController
 
             try {
                 $fileContent = $client->downloadProductRelease($storeSlug, $latestVersionString);
-            } catch (FeatherCloudException $e) {
+            } catch (AegisOneCloudException $e) {
                 if ($e->getErrorCode() === 'CREDENTIALS_NOT_CONFIGURED') {
                     return $this->credentialsRequiredResponse([
                         'premium_link' => $premiumLink,
@@ -927,11 +927,11 @@ class CloudPluginsController
                 return ApiResponse::error('Failed to download addon package', 'ADDON_DOWNLOAD_FAILED', 500);
             }
 
-            $tempFile = sys_get_temp_dir() . '/' . uniqid('featherpanel_', true) . '.fpa';
+            $tempFile = sys_get_temp_dir() . '/' . uniqid('aegisone_', true) . '.aegisone';
             file_put_contents($tempFile, $fileContent);
 
             // Extract (ZipArchive: AES marketplace packages + legacy ZipCrypto)
-            $tempDir = sys_get_temp_dir() . '/' . uniqid('featherpanel_', true);
+            $tempDir = sys_get_temp_dir() . '/' . uniqid('aegisone_', true);
             $extracted = AddonPackageHelper::extract($tempFile, $tempDir, self::PASSWORD);
             @unlink($tempFile);
             if (!$extracted) {
@@ -1062,7 +1062,7 @@ class CloudPluginsController
                 // Without this, marketplace/plugin updates wipe user data under the addon tree.
                 $storageDir = $pluginDir . '/Storage';
                 if (is_dir($storageDir)) {
-                    $storageBackup = sys_get_temp_dir() . '/fp-plugin-storage-' . $identifier . '-' . bin2hex(random_bytes(8));
+                    $storageBackup = sys_get_temp_dir() . '/aegisone-plugin-storage-' . $identifier . '-' . bin2hex(random_bytes(8));
                     @exec('cp -a ' . escapeshellarg($storageDir) . ' ' . escapeshellarg($storageBackup));
                     if (!is_dir($storageBackup)) {
                         $storageBackup = null;
@@ -1400,13 +1400,13 @@ class CloudPluginsController
      *
      * @return array{checks: list<array<string, mixed>>, all_met: bool, missing: list<string>}
      */
-    private function evaluateConfDependencyChecksForProduct(FeatherCloudClient $client, string $slug, string $version): array
+    private function evaluateConfDependencyChecksForProduct(AegisOneCloudClient $client, string $slug, string $version): array
     {
         try {
             $fileContent = $client->downloadProductRelease($slug, $version);
 
             return $this->evaluateConfDependencyChecksFromBinary($fileContent);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             App::getInstance(true)->getLogger()->warning(
                 'Mythic dependency check download failed for ' . $slug . '@' . $version . ': ' . $e->getMessage()
             );
@@ -1434,10 +1434,10 @@ class CloudPluginsController
             return ['checks' => [], 'all_met' => true, 'missing' => []];
         }
 
-        $tempFile = sys_get_temp_dir() . '/' . uniqid('featherpanel_check_', true) . '.fpa';
+        $tempFile = sys_get_temp_dir() . '/' . uniqid('aegisone_check_', true) . '.aegisone';
         file_put_contents($tempFile, $fileContent);
 
-        $tempDir = sys_get_temp_dir() . '/' . uniqid('featherpanel_check_', true);
+        $tempDir = sys_get_temp_dir() . '/' . uniqid('aegisone_check_', true);
         $extracted = AddonPackageHelper::extract($tempFile, $tempDir, self::PASSWORD, ['conf.yml']);
 
         if ($extracted && file_exists($tempDir . '/conf.yml')) {
@@ -1517,7 +1517,7 @@ class CloudPluginsController
     /**
      * @return list<array<string, mixed>>
      */
-    private function listMythicAddons(FeatherCloudClient $client): array
+    private function listMythicAddons(AegisOneCloudClient $client): array
     {
         $rows = $this->fetchAllPurchases($client);
         $bySlug = [];
@@ -1534,7 +1534,7 @@ class CloudPluginsController
 
             try {
                 $releasesPayload = $client->getProductReleases($slug);
-            } catch (FeatherCloudException $e) {
+            } catch (AegisOneCloudException $e) {
                 // Only list products this panel can actually download.
                 if (in_array($e->getErrorCode(), ['PANEL_DOWNLOADS_DISABLED', 'ACCESS_DENIED', 'PRODUCT_NOT_FOUND', 'NO_RELEASES', 'NOT_FOUND'], true)) {
                     continue;
@@ -1566,7 +1566,7 @@ class CloudPluginsController
     /**
      * @return array{addon: array<string, mixed>, product: array<string, mixed>, releases: list<array<string, mixed>>}|null
      */
-    private function resolveMythicProduct(FeatherCloudClient $client, string $identifier): ?array
+    private function resolveMythicProduct(AegisOneCloudClient $client, string $identifier): ?array
     {
         $product = null;
         foreach ($this->fetchAllPurchases($client) as $row) {
@@ -1588,7 +1588,7 @@ class CloudPluginsController
         try {
             $releasesPayload = $client->getProductReleases($lookupSlug);
             $releases = $this->extractReleases($releasesPayload);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             if (
                 in_array($e->getErrorCode(), ['PRODUCT_NOT_FOUND', 'NOT_FOUND', 'PANEL_DOWNLOADS_DISABLED', 'ACCESS_DENIED', 'NO_RELEASES'], true)
                 || $e->getHttpStatusCode() === 404
@@ -1648,7 +1648,7 @@ class CloudPluginsController
     /**
      * @return list<array<string, mixed>>
      */
-    private function fetchAllPurchases(FeatherCloudClient $client): array
+    private function fetchAllPurchases(AegisOneCloudClient $client): array
     {
         $all = [];
         $page = 1;
@@ -1741,13 +1741,13 @@ class CloudPluginsController
     }
 
     /**
-     * Local FeatherPanel plugin identifier (conf.yml / addons folder).
+     * Local AegisOne plugin identifier (conf.yml / addons folder).
      *
      * @param array<string, mixed> $product
      */
     private function pluginIdentifier(array $product): string
     {
-        foreach (['featherpanel_plugin_identifier', 'identifier'] as $key) {
+        foreach (['aegisone_plugin_identifier', 'identifier'] as $key) {
             if (isset($product[$key]) && is_string($product[$key]) && trim($product[$key]) !== '') {
                 return trim($product[$key]);
             }
@@ -1892,7 +1892,7 @@ class CloudPluginsController
         }
 
         $pluginId = '';
-        foreach (['featherpanel_plugin_identifier', 'identifier'] as $key) {
+        foreach (['aegisone_plugin_identifier', 'identifier'] as $key) {
             if (isset($product[$key]) && is_string($product[$key]) && trim($product[$key]) !== '') {
                 $pluginId = trim($product[$key]);
                 break;
@@ -1933,10 +1933,10 @@ class CloudPluginsController
         return [
             'id' => $product['id'] ?? null,
             'identifier' => $pluginId,
-            'featherpanel_plugin_identifier' => isset($product['featherpanel_plugin_identifier'])
-                && is_string($product['featherpanel_plugin_identifier'])
-                && trim($product['featherpanel_plugin_identifier']) !== ''
-                    ? trim($product['featherpanel_plugin_identifier'])
+            'aegisone_plugin_identifier' => isset($product['aegisone_plugin_identifier'])
+                && is_string($product['aegisone_plugin_identifier'])
+                && trim($product['aegisone_plugin_identifier']) !== ''
+                    ? trim($product['aegisone_plugin_identifier'])
                     : null,
             'store_slug' => $storeSlug !== '' ? $storeSlug : self::extractStoreSlugFromPremiumLink($premiumLink),
             'name' => $product['display_name'] ?? ($product['name'] ?? $pluginId),
@@ -2015,7 +2015,7 @@ class CloudPluginsController
         );
     }
 
-    private function mythicErrorResponse(FeatherCloudException $e): Response
+    private function mythicErrorResponse(AegisOneCloudException $e): Response
     {
         $status = $e->getHttpStatusCode();
         $code = $e->getErrorCode();
@@ -2058,7 +2058,7 @@ class CloudPluginsController
 
     /**
      * Execute addon-provided SQL migrations from the addon's Migrations directory.
-     * Each script will be recorded in featherpanel_migrations with a unique key
+     * Each script will be recorded in aegisone_migrations with a unique key
      * in the form addon:{identifier}:{filename} to avoid collisions.
      *
      * @return array{executed:int,skipped:int,failed:int,lines:string[]}
@@ -2089,7 +2089,7 @@ class CloudPluginsController
             $pdo = $db->getPdo();
 
             // Ensure migrations table exists
-            $migrationsSql = "CREATE TABLE IF NOT EXISTS `featherpanel_migrations` (
+            $migrationsSql = "CREATE TABLE IF NOT EXISTS `aegisone_migrations` (
 				`id` INT NOT NULL AUTO_INCREMENT COMMENT 'The id of the migration!',
 				`script` TEXT NOT NULL COMMENT 'The script to be migrated!',
 				`migrated` ENUM('true','false') NOT NULL DEFAULT 'true' COMMENT 'Did we migrate this already?',
@@ -2112,7 +2112,7 @@ class CloudPluginsController
                     ++$skipped;
                     continue;
                 }
-                $stmt = $pdo->prepare("SELECT COUNT(*) FROM featherpanel_migrations WHERE script = :script AND migrated = 'true'");
+                $stmt = $pdo->prepare("SELECT COUNT(*) FROM aegisone_migrations WHERE script = :script AND migrated = 'true'");
                 $stmt->execute(['script' => $scriptKey]);
                 if ((int) $stmt->fetchColumn() > 0) {
                     $lines[] = '⏭️  Skipped (already executed): ' . $file;
@@ -2121,7 +2121,7 @@ class CloudPluginsController
                 }
                 try {
                     $pdo->exec($sql);
-                    $ins = $pdo->prepare('INSERT INTO featherpanel_migrations (script, migrated) VALUES (:script, :migrated)');
+                    $ins = $pdo->prepare('INSERT INTO aegisone_migrations (script, migrated) VALUES (:script, :migrated)');
                     $ins->execute(['script' => $scriptKey, 'migrated' => 'true']);
                     $lines[] = '✅ Executed: ' . $file;
                     ++$executed;

@@ -7,10 +7,10 @@ Your code: `backend/storage/addons/{identifier}/`
 
 | Folder | Role | Examples |
 |--------|------|----------|
-| `Routes/` | Auto-loaded route registrars | discordplus, featherimages, minecraftutils |
+| `Routes/` | Auto-loaded route registrars | discordplus, aegisoneimages, minecraftutils |
 | `Controllers/` | HTTP handlers (manual wire) | all feature plugins |
-| `Chat/` | PDO models | featherimages, billinglinks |
-| `Migrations/` | SQL | featherimages, billinglinks |
+| `Chat/` | PDO models | aegisoneimages, billinglinks |
+| `Migrations/` | SQL | aegisoneimages, billinglinks |
 | `Cron/` | Scheduled tasks | billinglinks |
 | `Commands/` | `php cli …` | devutils |
 | `Helpers/` / `Services/` / `Libs/` | Shared PHP | discordplus, minecraftutils |
@@ -76,8 +76,8 @@ return function (RouteCollection $routes): void {
 
 Helpers (via `App::getInstance(true)`):
 
-- `registerAuthRoute` - logged-in user APIs (`discordplus`, `featherimages`)
-- `registerAdminRoute` - admin + permission node (`featherimages` admin)
+- `registerAuthRoute` - logged-in user APIs (`discordplus`, `aegisoneimages`)
+- `registerAdminRoute` - admin + permission node (`aegisoneimages` admin)
 - `registerServerRoute` - server-scoped (`minecraftutils`, `bedrockaddoninstaller`, `fivemutils`)
 
 ### Auth route sketch (discordplus-style)

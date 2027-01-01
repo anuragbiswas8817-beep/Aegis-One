@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_webplates` (
+CREATE TABLE IF NOT EXISTS `aegisone_webplates` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`uuid` CHAR(36) NOT NULL,
 	`author` VARCHAR(191) NOT NULL DEFAULT 'system',
@@ -15,6 +15,6 @@ CREATE TABLE IF NOT EXISTS `featherpanel_webplates` (
 	`created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
 	`updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
-	UNIQUE KEY `featherpanel_webplates_uuid_unique` (`uuid`),
-	KEY `featherpanel_webplates_runtime` (`runtime`)
+	UNIQUE KEY `aegisone_webplates_uuid_unique` (`uuid`),
+	KEY `aegisone_webplates_runtime` (`runtime`)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

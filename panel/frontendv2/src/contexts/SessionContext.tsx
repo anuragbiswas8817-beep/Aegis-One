@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ import {
 } from 'react';
 import type { AxiosError } from 'axios';
 import { useRouter } from 'next/navigation';
-import api, { getFeatherpanelApiErrorMessage } from '@/lib/api';
+import api, { getAegisOneApiErrorMessage } from '@/lib/api';
 import PermissionsClass from '@/lib/permissions';
 import { getCachedPluginPublicPages } from '@/hooks/usePluginPublicPages';
 import { isCloudflareChallengeAxios, isCloudflareChallengeResponseData } from '@/lib/cloudflare-challenge';
@@ -89,7 +89,7 @@ interface SessionContextType {
 
 const SessionContext = createContext<SessionContextType | undefined>(undefined);
 
-const SESSION_CACHE_KEY = 'fp:session:snapshot:v1';
+const SESSION_CACHE_KEY = 'aegisone:session:snapshot:v1';
 
 type SessionSnapshot = {
     user: UserInfo;
@@ -355,11 +355,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             try {
                 await api.delete('/user/auth/logout');
             } catch (error) {
-                console.error('Error calling logout endpoint:', getFeatherpanelApiErrorMessage(error) || error);
+                console.error('Error calling logout endpoint:', getAegisOneApiErrorMessage(error) || error);
             }
             clearSession();
         } catch (error) {
-            console.error('Error during logout:', getFeatherpanelApiErrorMessage(error) || error);
+            console.error('Error during logout:', getAegisOneApiErrorMessage(error) || error);
         } finally {
             router.push('/auth/logout');
         }

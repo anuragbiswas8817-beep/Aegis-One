@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ import type { AxiosInstance } from 'axios';
 import { getAnalyticsConsent } from '@/lib/analytics-cookie';
 import { ANALYTICS_ROUTES } from '@/lib/analytics-routes';
 
-export const PANEL_ANALYTICS_EVENT = 'featherpanel:analytics-action';
+export const PANEL_ANALYTICS_EVENT = 'aegisone:analytics-action';
 export type PanelAnalyticsAction = {
     area: 'admin' | 'user';
     resource: string;
@@ -76,7 +76,7 @@ const resources = new Set([
     'notifications',
     'knowledgebase',
     'cloud-plugins',
-    'featherzerotrust',
+    'aegisonezerotrust',
     'webplates',
     'realms',
     'locations',
@@ -248,7 +248,7 @@ export function analyticsPowerAction(data: unknown): string | undefined {
     }
 }
 
-export const PANEL_ANALYTICS_UI_EVENT = 'featherpanel:analytics-interaction';
+export const PANEL_ANALYTICS_UI_EVENT = 'aegisone:analytics-interaction';
 const interactionEvents = new Set([
     'panel.download.start',
     'panel.clipboard.copy',
@@ -371,7 +371,7 @@ export function reportPanelInteraction(event: string, category = 'other'): void 
     }
 }
 
-export const PANEL_MONITORING_EVENT = 'featherpanel:monitoring-event';
+export const PANEL_MONITORING_EVENT = 'aegisone:monitoring-event';
 export type PanelObservation = { event: string; data: Record<string, string> };
 const observations = new Set([
     ...interactionEvents,

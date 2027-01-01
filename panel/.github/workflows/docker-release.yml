@@ -78,13 +78,13 @@ jobs:
           push: true
           pull: true
           cache-from: |
-            type=registry,ref=ghcr.io/mythicalltd/featherpanel-backend:buildcache-${{ matrix.cache-key }}
+            type=registry,ref=ghcr.io/mythicalltd/aegisone-backend:buildcache-${{ matrix.cache-key }}
             type=gha
           cache-to: |
-            type=registry,ref=ghcr.io/mythicalltd/featherpanel-backend:buildcache-${{ matrix.cache-key }},mode=max
+            type=registry,ref=ghcr.io/mythicalltd/aegisone-backend:buildcache-${{ matrix.cache-key }},mode=max
             type=gha,mode=max
           tags: |
-            ghcr.io/mythicalltd/featherpanel-backend:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
+            ghcr.io/mythicalltd/aegisone-backend:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
 
   manifest-backend:
     name: Create Multi-Arch Manifest - Backend
@@ -128,12 +128,12 @@ jobs:
 
       - name: Create and push manifest
         run: |
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/featherpanel-backend:${{ steps.version.outputs.tag }} \
-            ghcr.io/mythicalltd/featherpanel-backend:${{ steps.version.outputs.tag }}-linux-amd64 \
-            ghcr.io/mythicalltd/featherpanel-backend:${{ steps.version.outputs.tag }}-linux-arm64
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/featherpanel-backend:latest \
-            ghcr.io/mythicalltd/featherpanel-backend:${{ steps.version.outputs.tag }}-linux-amd64 \
-            ghcr.io/mythicalltd/featherpanel-backend:${{ steps.version.outputs.tag }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-backend:${{ steps.version.outputs.tag }} \
+            ghcr.io/mythicalltd/aegisone-backend:${{ steps.version.outputs.tag }}-linux-amd64 \
+            ghcr.io/mythicalltd/aegisone-backend:${{ steps.version.outputs.tag }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-backend:latest \
+            ghcr.io/mythicalltd/aegisone-backend:${{ steps.version.outputs.tag }}-linux-amd64 \
+            ghcr.io/mythicalltd/aegisone-backend:${{ steps.version.outputs.tag }}-linux-arm64
 
   build-frontendv2:
     name: Build & Push Frontend v2 (Release) - ${{ matrix.platform }}
@@ -226,8 +226,8 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm export:docs
-          test -f public/icanhasfeatherpanel/api/openapi.json
-          test -f public/icanhasfeatherpanel/api/oauth2.md
+          test -f public/icanhasaegisone/api/openapi.json
+          test -f public/icanhasaegisone/api/oauth2.md
 
       - name: Build & Push Frontend v2
         uses: docker/build-push-action@v5
@@ -238,13 +238,13 @@ jobs:
           push: true
           pull: true
           cache-from: |
-            type=registry,ref=ghcr.io/mythicalltd/featherpanel-frontendv2:buildcache-${{ matrix.cache-key }}
+            type=registry,ref=ghcr.io/mythicalltd/aegisone-frontendv2:buildcache-${{ matrix.cache-key }}
             type=gha
           cache-to: |
-            type=registry,ref=ghcr.io/mythicalltd/featherpanel-frontendv2:buildcache-${{ matrix.cache-key }},mode=max
+            type=registry,ref=ghcr.io/mythicalltd/aegisone-frontendv2:buildcache-${{ matrix.cache-key }},mode=max
             type=gha,mode=max
           tags: |
-            ghcr.io/mythicalltd/featherpanel-frontendv2:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
+            ghcr.io/mythicalltd/aegisone-frontendv2:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
 
   manifest-frontendv2:
     name: Create Multi-Arch Manifest - Frontend v2
@@ -288,12 +288,12 @@ jobs:
 
       - name: Create and push manifest
         run: |
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/featherpanel-frontendv2:${{ steps.version.outputs.tag }} \
-            ghcr.io/mythicalltd/featherpanel-frontendv2:${{ steps.version.outputs.tag }}-linux-amd64 \
-            ghcr.io/mythicalltd/featherpanel-frontendv2:${{ steps.version.outputs.tag }}-linux-arm64
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/featherpanel-frontendv2:latest \
-            ghcr.io/mythicalltd/featherpanel-frontendv2:${{ steps.version.outputs.tag }}-linux-amd64 \
-            ghcr.io/mythicalltd/featherpanel-frontendv2:${{ steps.version.outputs.tag }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-frontendv2:${{ steps.version.outputs.tag }} \
+            ghcr.io/mythicalltd/aegisone-frontendv2:${{ steps.version.outputs.tag }}-linux-amd64 \
+            ghcr.io/mythicalltd/aegisone-frontendv2:${{ steps.version.outputs.tag }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-frontendv2:latest \
+            ghcr.io/mythicalltd/aegisone-frontendv2:${{ steps.version.outputs.tag }}-linux-amd64 \
+            ghcr.io/mythicalltd/aegisone-frontendv2:${{ steps.version.outputs.tag }}-linux-arm64
 
   build-async-runner:
     name: Build & Push Async Runner (Release) - ${{ matrix.platform }}
@@ -366,13 +366,13 @@ jobs:
           push: true
           pull: true
           cache-from: |
-            type=registry,ref=ghcr.io/mythicalltd/featherpanel-async-runner:buildcache-${{ matrix.cache-key }}
+            type=registry,ref=ghcr.io/mythicalltd/aegisone-async-runner:buildcache-${{ matrix.cache-key }}
             type=gha,scope=async-runner-${{ matrix.cache-key }}
           cache-to: |
-            type=registry,ref=ghcr.io/mythicalltd/featherpanel-async-runner:buildcache-${{ matrix.cache-key }},mode=max
+            type=registry,ref=ghcr.io/mythicalltd/aegisone-async-runner:buildcache-${{ matrix.cache-key }},mode=max
             type=gha,mode=max,scope=async-runner-${{ matrix.cache-key }}
           tags: |
-            ghcr.io/mythicalltd/featherpanel-async-runner:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
+            ghcr.io/mythicalltd/aegisone-async-runner:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
 
   manifest-async-runner:
     name: Create Multi-Arch Manifest - Async Runner
@@ -418,7 +418,7 @@ jobs:
         env:
           VERSION_TAG: ${{ steps.version.outputs.tag }}
         run: |
-          IMAGE=ghcr.io/mythicalltd/featherpanel-async-runner
+          IMAGE=ghcr.io/mythicalltd/aegisone-async-runner
           SOURCE="$IMAGE:$VERSION_TAG"
           tags=(--tag "$SOURCE")
           if [[ "$VERSION_TAG" != latest ]]; then tags+=(--tag "$IMAGE:latest"); fi
@@ -484,13 +484,13 @@ jobs:
           push: true
           pull: true
           cache-from: |
-            type=registry,ref=ghcr.io/mythicalltd/featherpanel-mcp:buildcache-${{ matrix.cache-key }}
+            type=registry,ref=ghcr.io/mythicalltd/aegisone-mcp:buildcache-${{ matrix.cache-key }}
             type=gha,scope=mcp-${{ matrix.cache-key }}
           cache-to: |
-            type=registry,ref=ghcr.io/mythicalltd/featherpanel-mcp:buildcache-${{ matrix.cache-key }},mode=max
+            type=registry,ref=ghcr.io/mythicalltd/aegisone-mcp:buildcache-${{ matrix.cache-key }},mode=max
             type=gha,mode=max,scope=mcp-${{ matrix.cache-key }}
           tags: |
-            ghcr.io/mythicalltd/featherpanel-mcp:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
+            ghcr.io/mythicalltd/aegisone-mcp:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
 
   manifest-mcp:
     name: Create Multi-Arch Manifest - MCP
@@ -534,15 +534,15 @@ jobs:
 
       - name: Create and push manifest
         run: |
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/featherpanel-mcp:${{ steps.version.outputs.tag }} \
-            ghcr.io/mythicalltd/featherpanel-mcp:${{ steps.version.outputs.tag }}-linux-amd64 \
-            ghcr.io/mythicalltd/featherpanel-mcp:${{ steps.version.outputs.tag }}-linux-arm64
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/featherpanel-mcp:latest \
-            ghcr.io/mythicalltd/featherpanel-mcp:${{ steps.version.outputs.tag }}-linux-amd64 \
-            ghcr.io/mythicalltd/featherpanel-mcp:${{ steps.version.outputs.tag }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-mcp:${{ steps.version.outputs.tag }} \
+            ghcr.io/mythicalltd/aegisone-mcp:${{ steps.version.outputs.tag }}-linux-amd64 \
+            ghcr.io/mythicalltd/aegisone-mcp:${{ steps.version.outputs.tag }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-mcp:latest \
+            ghcr.io/mythicalltd/aegisone-mcp:${{ steps.version.outputs.tag }}-linux-amd64 \
+            ghcr.io/mythicalltd/aegisone-mcp:${{ steps.version.outputs.tag }}-linux-arm64
 
-  publish-feathercli:
-    name: Build & Publish FeatherCli (Release)
+  publish-aegisonecli:
+    name: Build & Publish AegisOneCli (Release)
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -575,8 +575,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.nuget/packages
-          key: feathercli-publish-nuget-${{ hashFiles('cli/FeatherCli.csproj') }}
-          restore-keys: feathercli-publish-nuget-
+          key: aegisonecli-publish-nuget-${{ hashFiles('cli/AegisOneCli.csproj') }}
+          restore-keys: aegisonecli-publish-nuget-
 
       - name: Build binaries and debs
         working-directory: cli
@@ -596,17 +596,17 @@ jobs:
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           files: |
-            cli/dist/feathercli-linux-x64
-            cli/dist/feathercli-linux-arm64
-            cli/dist/feathercli-linux-arm
-            cli/dist/feathercli-osx-x64
-            cli/dist/feathercli-osx-arm64
-            cli/dist/feathercli-win-x64.exe
-            cli/dist/feathercli-win-arm64.exe
-            cli/dist/feathercli-win-x86.exe
-            cli/dist/feathercli-version.json
-            cli/scripts/install-feathercli.sh
-            cli/scripts/Install-FeatherCLI.ps1
+            cli/dist/aegisonecli-linux-x64
+            cli/dist/aegisonecli-linux-arm64
+            cli/dist/aegisonecli-linux-arm
+            cli/dist/aegisonecli-osx-x64
+            cli/dist/aegisonecli-osx-arm64
+            cli/dist/aegisonecli-win-x64.exe
+            cli/dist/aegisonecli-win-arm64.exe
+            cli/dist/aegisonecli-win-x86.exe
+            cli/dist/aegisonecli-version.json
+            cli/scripts/install-aegisonecli.sh
+            cli/scripts/Install-AegisOneCLI.ps1
             cli/dist/*.deb
           fail_on_unmatched_files: true
         env:
@@ -626,7 +626,7 @@ jobs:
             exit 0
           fi
           shopt -s nullglob
-          for deb in dist/feathercli_*.deb; do
+          for deb in dist/aegisonecli_*.deb; do
             bash scripts/nexus-upload-deb.sh "$deb" || {
               code=$?
               if [ $code -eq 2 ]; then

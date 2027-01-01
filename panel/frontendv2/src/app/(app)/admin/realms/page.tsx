@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,20 +16,20 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { AdminListToolbar } from '@/components/admin/AdminListToolbar';
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from '@/components/ui/sheet';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
@@ -39,7 +39,7 @@ import { usePersistedListFilters } from '@/hooks/usePersistedListFilters';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 import { useDiscardConfirm } from '@/hooks/useUnsavedChangesGuard';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { formatApiDate } from '@/lib/dateUtils';
 
 interface Realm {
@@ -59,7 +59,7 @@ interface Pagination {
     hasPrev: boolean;
 }
 
-const REALMS_LIST_FILTERS_KEY = 'featherpanel_admin_realms_filters_v1';
+const REALMS_LIST_FILTERS_KEY = 'aegisone_admin_realms_filters_v1';
 const REALMS_LIST_FILTERS_DEFAULTS = {
     searchQuery: '',
     page: 1,
@@ -345,7 +345,7 @@ export default function RealmsPage() {
                         <SheetTitle>{t('admin.realms.form.create_title')}</SheetTitle>
                         <SheetDescription>{t('admin.realms.form.create_description')}</SheetDescription>
                     </SheetHeader>
-                    <form onSubmit={handleCreate} className='space-y-4' data-fp-save-shortcut>
+                    <form onSubmit={handleCreate} className='space-y-4' data-aegisone-save-shortcut>
                         <div className='space-y-2'>
                             <Label>{t('admin.realms.form.name')}</Label>
                             <Input
@@ -378,7 +378,7 @@ export default function RealmsPage() {
                         <SheetDescription>{t('admin.realms.form.edit_description')}</SheetDescription>
                     </SheetHeader>
                     {editingRealm && (
-                        <form onSubmit={handleUpdate} className='space-y-4' data-fp-save-shortcut>
+                        <form onSubmit={handleUpdate} className='space-y-4' data-aegisone-save-shortcut>
                             <div className='space-y-2'>
                                 <Label>{t('admin.realms.form.name')}</Label>
                                 <Input

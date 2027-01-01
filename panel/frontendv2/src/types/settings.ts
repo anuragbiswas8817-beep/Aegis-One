@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -99,7 +99,7 @@ export interface AppSettings {
     legal_tos: string;
     legal_privacy: string;
     registration_enabled: string;
-    /** When true, email domain blocking uses featherpanel_blocked_email_domains */
+    /** When true, email domain blocking uses aegisone_blocked_email_domains */
     email_domain_blocking_enabled?: string;
     require_two_fa_admins: string;
     telemetry: string;
@@ -133,7 +133,7 @@ export interface AppSettings {
     server_groups_enabled?: string;
     file_trash_max_size_mb: string;
     file_trash_retention_days: string;
-    /** Daily traffic stats and quotas per server (needs FeatherWings). */
+    /** Daily traffic stats and quotas per server (needs AegisOneWings). */
     server_bandwidth_enabled?: string;
     server_proxy_max_per_server: string;
     server_allow_cross_realm_spell_change: string;

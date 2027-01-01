@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_web_nodes` (
+CREATE TABLE IF NOT EXISTS `aegisone_web_nodes` (
 	`id` INT(11) NOT NULL AUTO_INCREMENT,
 	`uuid` CHAR(36) NOT NULL,
 	`public` SMALLINT(5) UNSIGNED NOT NULL DEFAULT 1,
@@ -17,12 +17,12 @@ CREATE TABLE IF NOT EXISTS `featherpanel_web_nodes` (
 	`daemon_token_id` TEXT NOT NULL,
 	`daemon_token` TEXT NOT NULL,
 	`daemonListen` SMALLINT(5) UNSIGNED NOT NULL DEFAULT 8080,
-	`daemonBase` VARCHAR(191) NOT NULL DEFAULT '/var/lib/featherquilld',
+	`daemonBase` VARCHAR(191) NOT NULL DEFAULT '/var/lib/aegisonequilld',
 	`created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
 	`updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
-	UNIQUE KEY `featherpanel_web_nodes_uuid_unique` (`uuid`),
-	UNIQUE KEY `featherpanel_web_nodes_daemon_token_id_unique` (`daemon_token_id`),
-	KEY `featherpanel_web_nodes_location_id_foreign` (`location_id`),
-	CONSTRAINT `featherpanel_web_nodes_location_id_foreign` FOREIGN KEY (`location_id`) REFERENCES `featherpanel_locations` (`id`) ON DELETE CASCADE
+	UNIQUE KEY `aegisone_web_nodes_uuid_unique` (`uuid`),
+	UNIQUE KEY `aegisone_web_nodes_daemon_token_id_unique` (`daemon_token_id`),
+	KEY `aegisone_web_nodes_location_id_foreign` (`location_id`),
+	CONSTRAINT `aegisone_web_nodes_location_id_foreign` FOREIGN KEY (`location_id`) REFERENCES `aegisone_locations` (`id`) ON DELETE CASCADE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

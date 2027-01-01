@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
  */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ import { AlertTriangle, Loader2, Wifi, WifiOff } from 'lucide-react';
 import ServerTerminal, { type ServerTerminalRef } from '@/components/server/ServerTerminal';
 import { useSystemPackageWebSocket, appendPackageTerminalOutput } from '@/hooks/useSystemPackageWebSocket';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 
 export interface SystemPackageTerminalPanelRef {
     clear: () => void;
@@ -49,12 +49,12 @@ export const SystemPackageTerminalPanel = forwardRef<SystemPackageTerminalPanelR
         }, []);
 
         const handleStarted = useCallback((packageId: string) => {
-            terminalRef.current?.writeln(`\u001b[33m[FeatherPanel] ${packageId} started...\u001b[0m`);
+            terminalRef.current?.writeln(`\u001b[33m[AegisOne] ${packageId} started...\u001b[0m`);
         }, []);
 
         const handleCompleted = useCallback(
             (packageId: string) => {
-                terminalRef.current?.writeln(`\u001b[32m[FeatherPanel] ${packageId} completed.\u001b[0m`);
+                terminalRef.current?.writeln(`\u001b[32m[AegisOne] ${packageId} completed.\u001b[0m`);
                 onCompleted?.(packageId);
             },
             [onCompleted],
@@ -62,7 +62,7 @@ export const SystemPackageTerminalPanel = forwardRef<SystemPackageTerminalPanelR
 
         const handleFailed = useCallback(
             (packageId: string, message: string) => {
-                terminalRef.current?.writeln(`\u001b[31m[FeatherPanel] ${packageId} failed: ${message}\u001b[0m`);
+                terminalRef.current?.writeln(`\u001b[31m[AegisOne] ${packageId} failed: ${message}\u001b[0m`);
                 onFailed?.(packageId, message);
             },
             [onFailed],

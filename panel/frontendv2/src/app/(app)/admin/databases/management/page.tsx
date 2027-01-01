@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,13 +15,13 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { useState, useEffect, useCallback, type ComponentType } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import axios from 'axios';
@@ -47,7 +47,7 @@ import {
     Users,
     Wrench,
 } from 'lucide-react';
-import { StatusDot } from '@/components/featherui/DataTable';
+import { StatusDot } from '@/components/aegisoneui/DataTable';
 import { formatBytes } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
@@ -230,10 +230,10 @@ export default function DatabaseManagementPage() {
 
             <WidgetRenderer widgets={getWidgets('admin-databases-management', 'after-header')} />
 
-            <section className='fp-surface relative overflow-hidden rounded-lg border p-5 sm:p-6'>
+            <section className='aegisone-surface relative overflow-hidden rounded-lg border p-5 sm:p-6'>
                 <div className='flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between'>
                     <div className='flex min-w-0 gap-4'>
-                        <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                             <TableProperties className='h-4 w-4' />
                         </div>
                         <div className='min-w-0 space-y-2'>
@@ -306,7 +306,7 @@ export default function DatabaseManagementPage() {
             {loading && !status ? (
                 <div className='grid grid-cols-2 gap-3 xl:grid-cols-4' aria-busy='true'>
                     {Array.from({ length: 4 }).map((_, i) => (
-                        <div key={i} className='fp-surface h-24 animate-pulse rounded-lg border' />
+                        <div key={i} className='aegisone-surface h-24 animate-pulse rounded-lg border' />
                     ))}
                 </div>
             ) : null}
@@ -366,7 +366,7 @@ export default function DatabaseManagementPage() {
                             ].map(([label, value]) => (
                                 <div
                                     key={String(label)}
-                                    className='flex items-center justify-between gap-4 border-b border-[var(--fp-surface-border)] py-2.5 text-sm'
+                                    className='flex items-center justify-between gap-4 border-b border-[var(--aegisone-surface-border)] py-2.5 text-sm'
                                 >
                                     <dt className='text-muted-foreground'>{label}</dt>
                                     <dd className='font-mono text-xs'>
@@ -399,7 +399,7 @@ export default function DatabaseManagementPage() {
             >
                 <pre
                     className={cn(
-                        'fp-surface-inset max-h-96 min-h-32 overflow-auto rounded-lg border p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap',
+                        'aegisone-surface-inset max-h-96 min-h-32 overflow-auto rounded-lg border p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap',
                         migOutput ? 'text-foreground/90' : 'text-muted-foreground',
                     )}
                 >
@@ -454,7 +454,7 @@ function MetricTile({
     hint?: string;
 }) {
     return (
-        <div className='fp-surface min-w-0 rounded-lg border p-4'>
+        <div className='aegisone-surface min-w-0 rounded-lg border p-4'>
             <div className='text-muted-foreground flex items-center gap-2 text-xs font-medium'>
                 <Icon className='text-primary h-4 w-4' />
                 {label}

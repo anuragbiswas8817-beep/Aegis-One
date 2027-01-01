@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,10 +20,10 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useSession } from '@/contexts/SessionContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { Description, Field, Fieldset, Label } from '@headlessui/react';
-import { Button } from '@/components/featherui/Button';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Button } from '@/components/aegisoneui/Button';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { Captcha } from '@/components/Captcha';
@@ -243,7 +243,7 @@ export default function ProfileTab() {
                 <p className='text-muted-foreground mt-1 text-sm'>{t('account.editProfileDescription')}</p>
             </div>
 
-            <form ref={formRef} onSubmit={handleSubmit} className='space-y-6' data-fp-save-shortcut>
+            <form ref={formRef} onSubmit={handleSubmit} className='space-y-6' data-aegisone-save-shortcut>
                 <Fieldset className='space-y-6'>
                     <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
                         {allowUsernameChange && (
@@ -264,7 +264,7 @@ export default function ProfileTab() {
                                 <Label className='text-foreground text-sm font-medium'>{t('account.email')}</Label>
                                 <Input
                                     type='email'
-                                    data-fp-sensitive=''
+                                    data-aegisone-sensitive=''
                                     value={formData.email}
                                     onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
                                     disabled={isSubmitting}
@@ -370,7 +370,7 @@ export default function ProfileTab() {
                         </Description>
                     </Field>
 
-                    <div className='fp-surface-inset space-y-3 rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset space-y-3 rounded-lg border p-4'>
                         <div>
                             <Label className='text-foreground text-sm font-medium'>{t('account.analytics')}</Label>
                             <p className='text-muted-foreground mt-0.5 text-xs'>{t('account.analyticsDescription')}</p>

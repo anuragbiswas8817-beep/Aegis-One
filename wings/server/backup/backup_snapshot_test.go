@@ -18,9 +18,9 @@ import (
 	"emperror.dev/errors"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/server/filesystem"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 const (
@@ -152,7 +152,7 @@ func newSnapshotTestEnv(t *testing.T, script string) *snapshotTestEnv {
 					Binary:      bin,
 					Repository:  "/srv/restic-repo",
 					Password:    snapTestSecret,
-					Host:        "featherwings",
+					Host:        "aegisonewings",
 					AutoInit:    true,
 					Compression: "auto",
 					Env:         map[string]string{"FAKE_DIR": fake},
@@ -215,7 +215,7 @@ func TestResticGenerateTagsExcludesAndReportsSnapshot(t *testing.T) {
 
 	args := e.read(t, "args.log")
 	require.Contains(t, args, "init", "the repository is initialized when it does not exist")
-	require.Contains(t, args, "backup . --json --host featherwings --tag server:"+snapTestServer+" --tag backup:"+snapTestBackup)
+	require.Contains(t, args, "backup . --json --host aegisonewings --tag server:"+snapTestServer+" --tag backup:"+snapTestBackup)
 	require.Contains(t, args, "--compression auto")
 	require.NotContains(t, args, snapTestSecret, "the password must never be passed as an argument")
 
@@ -413,7 +413,7 @@ func TestKopiaGenerateConnectsSetsPolicyAndReportsSnapshot(t *testing.T) {
 	require.Contains(t, args, "repository connect filesystem --path=/srv/kopia-repo")
 	require.Contains(t, args, "repository create filesystem --path=/srv/kopia-repo")
 	require.Contains(t, args, "snapshot create "+e.resolvedRoot()+" --json --tags=server:"+snapTestServer+" --tags=backup:"+snapTestBackup)
-	require.Contains(t, args, "--pin=featherpanel", "snapshots are pinned when no retention is configured")
+	require.Contains(t, args, "--pin=aegisone", "snapshots are pinned when no retention is configured")
 	require.Contains(t, args, "--config-file="+filepath.Join(config.Get().System.RootDirectory, "kopia", "repository.config"))
 	require.NotContains(t, args, snapTestSecret)
 	require.Contains(t, e.read(t, "env.log"), "KOPIA_PASSWORD="+snapTestSecret)
@@ -438,7 +438,7 @@ func TestKopiaGenerateIsInterruptedOnCancel(t *testing.T) {
 }
 
 const kopiaSnapshotsJSON = `[
- {"id":"k1","startTime":"2026-12-10T10:00:00Z","tags":{"tag:server":"` + snapTestServer + `","tag:backup":"` + snapTestBackup + `"},"pins":["featherpanel"],"stats":{"totalSize":10}},
+ {"id":"k1","startTime":"2026-12-10T10:00:00Z","tags":{"tag:server":"` + snapTestServer + `","tag:backup":"` + snapTestBackup + `"},"pins":["aegisone"],"stats":{"totalSize":10}},
  {"id":"k2","startTime":"2026-12-11T10:00:00Z","tags":{"tag:server":"` + snapTestServer + `","tag:backup":"` + snapTestBackup + `"},"stats":{"totalSize":20}},
  {"id":"k3","startTime":"2026-12-11T11:00:00Z","tags":{"tag:server":"` + snapTestServer + `","tag:backup":"` + snapTestOther + `"}}
 ]`
@@ -625,7 +625,7 @@ func TestResticRealBinarySmoke(t *testing.T) {
 		TmpDirectory:  t.TempDir(),
 		Backups: config.Backups{Restic: config.ResticBackups{
 			Enabled: true, Binary: bin, Repository: filepath.Join(base, "repo"), Password: "smoke-pass",
-			Host: "featherwings", AutoInit: true, Compression: "auto",
+			Host: "aegisonewings", AutoInit: true, Compression: "auto",
 			Env: map[string]string{"RESTIC_CACHE_DIR": filepath.Join(base, "cache")},
 		}},
 	}})

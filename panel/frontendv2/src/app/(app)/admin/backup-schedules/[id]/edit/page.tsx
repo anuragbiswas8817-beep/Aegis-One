@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,9 +20,9 @@ import { useParams, useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import { toast } from 'sonner';
 import { Archive, ArrowLeft, History } from 'lucide-react';
 import { safeBack } from '@/lib/safe-back';
@@ -32,7 +32,7 @@ import {
     emptyBackupScheduleForm,
     formFromPolicy,
 } from '@/components/admin/backup-schedules/BackupScheduleFormFields';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 
 export default function EditBackupSchedulePage() {
@@ -117,9 +117,9 @@ export default function EditBackupSchedulePage() {
                     </div>
                 }
             />
-            <form onSubmit={handleSubmit} className='space-y-6' data-fp-save-shortcut>
+            <form onSubmit={handleSubmit} className='space-y-6' data-aegisone-save-shortcut>
                 <BackupScheduleFormFields form={form} setForm={setForm} disabled={saving} />
-                <div className='fp-surface sticky bottom-4 z-10 flex flex-wrap justify-end gap-2 rounded-lg border p-4'>
+                <div className='aegisone-surface sticky bottom-4 z-10 flex flex-wrap justify-end gap-2 rounded-lg border p-4'>
                     <Button type='button' variant='outline' onClick={() => safeBack(router, '/admin/backup-schedules')}>
                         {t('common.cancel')}
                     </Button>

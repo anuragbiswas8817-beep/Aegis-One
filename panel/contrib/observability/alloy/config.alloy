@@ -1,7 +1,7 @@
-// Grafana Alloy pipeline for FeatherPanel structured logs.
+// Grafana Alloy pipeline for AegisOne structured logs.
 //
-// Source 1: storage/logs/featherpanel.json.log (JSON log target "file" or "both").
-// Source 2: container stderr of the FeatherPanel backend (target "stderr").
+// Source 1: storage/logs/aegisone.json.log (JSON log target "file" or "both").
+// Source 2: container stderr of the AegisOne backend (target "stderr").
 // Use one of them, not both, or every line arrives twice.
 
 loki.write "default" {
@@ -11,21 +11,21 @@ loki.write "default" {
 }
 
 // ---- Source 1: the JSON log file -----------------------------------------
-local.file_match "featherpanel" {
+local.file_match "aegisone" {
 	path_targets = [{
-		"__path__" = "/featherpanel/logs/featherpanel.json.log",
-		"job"      = "featherpanel",
-		"app"      = "featherpanel",
-		"instance" = sys.env("FEATHERPANEL_INSTANCE"),
+		"__path__" = "/aegisone/logs/aegisone.json.log",
+		"job"      = "aegisone",
+		"app"      = "aegisone",
+		"instance" = sys.env("AEGISONE_INSTANCE"),
 	}]
 }
 
-loki.source.file "featherpanel" {
-	targets    = local.file_match.featherpanel.targets
-	forward_to = [loki.process.featherpanel.receiver]
+loki.source.file "aegisone" {
+	targets    = local.file_match.aegisone.targets
+	forward_to = [loki.process.aegisone.receiver]
 }
 
-loki.process "featherpanel" {
+loki.process "aegisone" {
 	stage.json {
 		expressions = {
 			level     = "level",
@@ -50,19 +50,19 @@ loki.process "featherpanel" {
 //   host = "unix:///var/run/docker.sock"
 //   filter {
 //     name   = "name"
-//     values = ["featherpanel_backend"]
+//     values = ["aegisone_backend"]
 //   }
 // }
 //
-// discovery.relabel "featherpanel" {
+// discovery.relabel "aegisone" {
 //   targets = discovery.docker.containers.targets
 //   rule {
 //     target_label = "job"
-//     replacement  = "featherpanel"
+//     replacement  = "aegisone"
 //   }
 //   rule {
 //     target_label = "app"
-//     replacement  = "featherpanel"
+//     replacement  = "aegisone"
 //   }
 //   rule {
 //     source_labels = ["__meta_docker_container_name"]
@@ -71,16 +71,16 @@ loki.process "featherpanel" {
 //   }
 // }
 //
-// loki.source.docker "featherpanel" {
+// loki.source.docker "aegisone" {
 //   host       = "unix:///var/run/docker.sock"
-//   targets    = discovery.relabel.featherpanel.output
+//   targets    = discovery.relabel.aegisone.output
 //   forward_to = [loki.process.stderr.receiver]
 // }
 //
 // loki.process "stderr" {
 //   // Keep only the JSON lines, drop PHP/Caddy noise.
 //   stage.match {
-//     selector = "{job=\"featherpanel\"} !~ \"^\\\\{\""
+//     selector = "{job=\"aegisone\"} !~ \"^\\\\{\""
 //     action   = "drop"
 //   }
 //   stage.json {

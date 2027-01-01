@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ import type { NodesMapNode } from './NodesMap';
 
 export const NodesMapDynamic = dynamic(() => import('./NodesMap').then((m) => m.NodesMap), {
     ssr: false,
-    loading: () => <div className='fp-surface bg-muted/30 h-[280px] animate-pulse rounded-lg border sm:h-[360px]' />,
+    loading: () => <div className='aegisone-surface bg-muted/30 h-[280px] animate-pulse rounded-lg border sm:h-[360px]' />,
 });
 
 export type { NodesMapNode };

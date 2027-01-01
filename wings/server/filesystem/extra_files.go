@@ -15,8 +15,8 @@ import (
 	"emperror.dev/errors"
 	"github.com/klauspost/pgzip"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/internal/ufs"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/internal/ufs"
 )
 
 // ErrNotDirectory is returned when a directory was expected but the path is

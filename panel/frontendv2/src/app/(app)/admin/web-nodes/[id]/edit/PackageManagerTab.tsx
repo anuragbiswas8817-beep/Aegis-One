@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
  */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,8 +23,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { Box, Download, ExternalLink, Loader2, RefreshCw, Terminal, Trash2 } from 'lucide-react';
@@ -179,7 +179,7 @@ export function PackageManagerTab({ nodeId }: PackageManagerTabProps) {
                 )}
 
                 {activeProxyName && (
-                    <p className='text-muted-foreground fp-surface-inset mb-4 rounded-lg border px-3 py-2 text-xs'>
+                    <p className='text-muted-foreground aegisone-surface-inset mb-4 rounded-lg border px-3 py-2 text-xs'>
                         {t('admin.webNodes.packages.active_reverse_proxy', { name: activeProxyName })}
                     </p>
                 )}

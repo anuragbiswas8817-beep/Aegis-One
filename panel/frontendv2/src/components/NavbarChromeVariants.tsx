@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -419,7 +419,7 @@ export function NavbarModernChrome(props: NavbarChromeProps) {
         >
             <div
                 className={cn(
-                    'fp-chrome-surface mx-auto flex h-12 w-full max-w-(--fp-content-max,80rem) items-center gap-x-2 rounded-lg border px-2.5 sm:gap-x-3 sm:px-3',
+                    'aegisone-chrome-surface mx-auto flex h-12 w-full max-w-(--aegisone-content-max,80rem) items-center gap-x-2 rounded-lg border px-2.5 sm:gap-x-3 sm:px-3',
                     navbarGlowClass,
                 )}
             >

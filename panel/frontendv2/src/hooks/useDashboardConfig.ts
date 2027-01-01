@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ import axios from 'axios';
  * the interface settings sync (lib/ui-prefs-sync.ts) already carries to the user's account, so
  * the dashboard follows them across devices.
  */
-export const DASHBOARD_LAYOUT_STORAGE_KEY = 'featherpanel_dashboard_layout_v1';
+export const DASHBOARD_LAYOUT_STORAGE_KEY = 'aegisone_dashboard_layout_v1';
 
 /**
  * 7: widget list with sizes replaces the fixed two columns of version 6.

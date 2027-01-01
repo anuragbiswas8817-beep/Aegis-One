@@ -10,8 +10,8 @@ import (
 	"github.com/apex/log"
 	"github.com/apex/log/handlers/memory"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/events"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/events"
 )
 
 // setupMountTest creates a directory to hold mount sources and points the

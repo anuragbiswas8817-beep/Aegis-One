@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,12 +19,12 @@ import { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { AlertTriangle, CheckCircle2, EyeOff, Loader2, RotateCcw, XCircle } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/featherui/ResourceCard';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { Button } from '@/components/aegisoneui/Button';
+import { ResourceCard, ResourceTable, type ResourceBadge } from '@/components/aegisoneui/ResourceCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { formatBytes } from '@/lib/format';
@@ -169,7 +169,7 @@ export function FailedBackupDeletions({ search, canRetry, onTotalChange }: Faile
 
     return (
         <div className='space-y-4' data-testid='failed-deletions'>
-            <div className='fp-surface flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between'>
+            <div className='aegisone-surface flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between'>
                 <div className='flex items-start gap-3'>
                     <AlertTriangle className='mt-0.5 h-5 w-5 shrink-0 text-amber-500' />
                     <div>
@@ -196,7 +196,7 @@ export function FailedBackupDeletions({ search, canRetry, onTotalChange }: Faile
             </div>
 
             {batch && (
-                <div className='fp-surface space-y-3 rounded-lg border p-4' data-testid='failed-deletions-batch'>
+                <div className='aegisone-surface space-y-3 rounded-lg border p-4' data-testid='failed-deletions-batch'>
                     <div className='flex flex-wrap items-center justify-between gap-2'>
                         <p className='text-sm font-semibold'>{t('admin.serverBackups.failed.batchTitle')}</p>
                         <Button size='sm' variant='ghost' onClick={() => setBatch(null)}>

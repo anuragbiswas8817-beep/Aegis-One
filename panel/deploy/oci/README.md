@@ -1,4 +1,4 @@
-# FeatherPanel on a Linux VM
+# AegisOne on a Linux VM
 
 Use the all-in-one image on Linux hosts with Docker or another OCI-compatible runtime. The image includes the PHP backend, Next.js frontend, async runner, MCP server, MariaDB and Redis.
 
@@ -11,10 +11,10 @@ Use the all-in-one image on Linux hosts with Docker or another OCI-compatible ru
 
 Docker selects the matching image from the tag. Use `latest` or a version tag for stable, and `dev` for builds from `develop`.
 
-Set `FEATHERPANEL_ADMIN_PASSWORD` before first start to create the initial admin account. From the repository root:
+Set `AEGISONE_ADMIN_PASSWORD` before first start to create the initial admin account. From the repository root:
 
 ```bash
-export FEATHERPANEL_OCI_IMAGE=ghcr.io/mythicalltd/featherpanel-oci:latest
+export AEGISONE_OCI_IMAGE=ghcr.io/mythicalltd/aegisone-oci:latest
 docker compose -f deploy/oci/docker-compose.yml pull
 docker compose -f deploy/oci/docker-compose.yml up -d --no-build
 ```
@@ -23,6 +23,6 @@ On 32-bit hosts, use this all-in-one deployment rather than the root Compose sta
 
 For 32-bit x86 containers, use an up-to-date Docker Engine. [Docker 29.4.2 blocks networking for some 32-bit programs](https://docs.docker.com/engine/release-notes/29/#2942); Docker 29.4.3 restored compatibility.
 
-[FeatherCLI installation](../../cli/README.md) is separate. Its Windows and macOS installers can put both the stable and development commands on your PATH.
+[AegisOneCLI installation](../../cli/README.md) is separate. Its Windows and macOS installers can put both the stable and development commands on your PATH.
 
 The MCP endpoint is `/mcp`. Set `MCP_PUBLIC_URL` to the public panel origin if the proxy does not pass the public host and scheme. Set `ENABLE_MCP=false` to disable the service.

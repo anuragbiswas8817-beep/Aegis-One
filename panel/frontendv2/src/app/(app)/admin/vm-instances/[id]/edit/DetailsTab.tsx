@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,9 +16,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Server, Search as SearchIcon, Save } from 'lucide-react';
 import type { OwnerUser } from './types';
@@ -70,7 +70,7 @@ export function DetailsTab({
     const { t } = useTranslation();
 
     return (
-        <form onSubmit={onSave} data-fp-save-shortcut>
+        <form onSubmit={onSave} data-aegisone-save-shortcut>
             <PageCard title={t('admin.vmInstances.edit_tabs.details')} icon={Server}>
                 <div className='space-y-4'>
                     <div>
@@ -138,7 +138,7 @@ export function DetailsTab({
                         <div>
                             <Label>{t('admin.vmInstances.owner')}</Label>
                             <div className='mt-1 flex gap-2'>
-                                <div className='fp-surface-inset text-foreground flex h-9 flex-1 items-center rounded-md border px-3 text-sm'>
+                                <div className='aegisone-surface-inset text-foreground flex h-9 flex-1 items-center rounded-md border px-3 text-sm'>
                                     {selectedOwner ? (
                                         <span>
                                             {selectedOwner.username || selectedOwner.uuid}

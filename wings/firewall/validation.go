@@ -1,7 +1,7 @@
 package firewall
 
 import (
-	"github.com/mythicalltd/featherwings/environment"
+	"github.com/mythicalltd/aegisonewings/environment"
 )
 
 // ValidatePortForServer validates that a port is allocated to a server

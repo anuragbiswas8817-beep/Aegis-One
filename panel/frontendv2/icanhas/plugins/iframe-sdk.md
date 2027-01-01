@@ -3,17 +3,17 @@
 Plugin widgets and pages that run in an iframe can load the official client SDK from the panel:
 
 ```html
-<script src="/components/_sdk/featherpanel-plugin.js"></script>
+<script src="/components/_sdk/aegisone-plugin.js"></script>
 ```
 
-The same file is also available at `/api/system/plugin-sdk/featherpanel-plugin.js`. TypeScript typings ship next to this guide as `featherpanel-plugin.d.ts`.
+The same file is also available at `/api/system/plugin-sdk/aegisone-plugin.js`. TypeScript typings ship next to this guide as `aegisone-plugin.d.ts`.
 
-The script is backwards compatible with existing plugins. If a page already defines `window.FeatherPanelPlugin`, the official SDK will not overwrite it.
+The script is backwards compatible with existing plugins. If a page already defines `window.AegisOnePlugin`, the official SDK will not overwrite it.
 
 ## What it provides
 
 ```js
-const fp = window.FeatherPanelPlugin;
+const fp = window.AegisOnePlugin;
 
 fp.context(); // { theme, serverUuid, vdsId, webspaceUuid, userUuid, userId, username, route, area, ... }
 fp.getTheme();
@@ -33,6 +33,6 @@ Context is passed as query parameters by `WidgetRenderer` (`serverUuid`, `vdsId`
 
 ## Auto-resize and confirm
 
-The SDK reports its document height to the host with `featherpanel-resize` whenever the page size changes. The host sizes the iframe to that height so the widget does not show an inner scrollbar.
+The SDK reports its document height to the host with `aegisone-resize` whenever the page size changes. The host sizes the iframe to that height so the widget does not show an inner scrollbar.
 
 `fp.confirm()` asks the host to show a confirmation dialog and resolves to `true` or `false`.

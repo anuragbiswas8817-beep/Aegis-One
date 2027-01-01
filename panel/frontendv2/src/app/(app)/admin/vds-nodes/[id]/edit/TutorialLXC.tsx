@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { Info, ShieldAlert } from 'lucide-react';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useTranslation } from '@/contexts/TranslationContext';
 
@@ -69,7 +69,7 @@ export function TutorialLXC() {
                         <span className='font-semibold'>{t('ui.admin.vdsNodes.edit.tutorialLXC.network')}</span>{' '}
                         {t('ui.admin.vdsNodes.edit.tutorialLXC.set')} <code>Bridge = vmbr0</code> and leave IP settings
                         as <code>{t('ui.admin.vdsNodes.edit.tutorialLXC.static')}</code>{' '}
-                        {t('ui.admin.vdsNodes.edit.tutorialLXC.featherPanelWillOverrideTheseSettingsDuring')}
+                        {t('ui.admin.vdsNodes.edit.tutorialLXC.aegisonePanelWillOverrideTheseSettingsDuring')}
                     </li>
                     <li>
                         <span className='font-semibold'>{t('ui.admin.vdsNodes.edit.tutorialLXC.confirm')}</span>{' '}
@@ -109,7 +109,7 @@ apt upgrade -y
                 <p className='font-medium'>{t('admin.vdsNodes.tutorial.lxc.step5')}</p>
                 <p>
                     {t('ui.admin.vdsNodes.edit.tutorialLXC.inTheTemplatesTabOfYour')} <code>LXC</code> as the Guest
-                    Type. FeatherPanel will now be able to clone this template when creating new LXC instances.
+                    Type. AegisOne will now be able to clone this template when creating new LXC instances.
                 </p>
             </div>
         </PageCard>

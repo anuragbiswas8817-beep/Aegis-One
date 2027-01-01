@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -39,8 +39,8 @@ class Setup extends App implements CommandBuilder
 
         $host = $args->get('db-host') ?? Prompt::ask('Database host', '--db-host', '127.0.0.1');
         $port = $args->has('db-port') ? (string) $args->int('db-port', 3306, 1, 65535) : Prompt::ask('Database port', '--db-port', '3306');
-        $name = $args->get('db-name') ?? Prompt::ask('Database name', '--db-name', 'featherpanel');
-        $user = $args->get('db-user') ?? Prompt::ask('Database user', '--db-user', 'featherpanel');
+        $name = $args->get('db-name') ?? Prompt::ask('Database name', '--db-name', 'aegisone');
+        $user = $args->get('db-user') ?? Prompt::ask('Database user', '--db-user', 'aegisone');
         $password = $args->get('db-password') ?? Prompt::secret('Database password', '--db-password');
         $redisHost = $args->get('redis-host') ?? Prompt::ask('Redis host', '--redis-host', '127.0.0.1');
         $redisPassword = $args->get('redis-password') ?? Prompt::secret('Redis password (empty for none)', '--redis-password');

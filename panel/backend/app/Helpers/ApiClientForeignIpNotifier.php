@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -54,14 +54,14 @@ class ApiClientForeignIpNotifier
 
         Cache::put($cacheKey, '1', self::THROTTLE_MINUTES);
 
-        $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems');
+        $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
         if (!preg_match('#^https?://#i', $appUrl)) {
             $appUrl = 'https://' . ltrim($appUrl, '/');
         }
 
         ApiClientIpBlocked::send([
             'email' => $user['email'],
-            'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
+            'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
             'app_url' => $appUrl,
             'first_name' => $user['first_name'],
             'last_name' => $user['last_name'],

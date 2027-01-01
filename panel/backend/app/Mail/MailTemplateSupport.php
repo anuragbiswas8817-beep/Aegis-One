@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -64,7 +64,7 @@ final class MailTemplateSupport
         if (($merged['app_logo_html'] ?? '') === '') {
             $merged['app_logo_html'] = self::logoHtml(
                 (string) ($merged['app_logo'] ?? ''),
-                (string) ($merged['app_name'] ?? 'FeatherPanel')
+                (string) ($merged['app_name'] ?? 'AegisOne')
             );
         }
 
@@ -309,7 +309,7 @@ final class MailTemplateSupport
     private static function settings(): array
     {
         $defaults = [
-            'app_name' => 'FeatherPanel',
+            'app_name' => 'AegisOne',
             'app_url' => '',
             'support_url' => '',
             'app_logo' => '',
@@ -321,7 +321,7 @@ final class MailTemplateSupport
             $logoDark = trim((string) $config->getSetting(ConfigInterface::APP_LOGO_DARK, ''));
 
             return [
-                'app_name' => (string) $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
+                'app_name' => (string) $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
                 'app_url' => rtrim((string) $config->getSetting(ConfigInterface::APP_URL, ''), '/'),
                 'support_url' => (string) $config->getSetting(ConfigInterface::APP_SUPPORT_URL, ''),
                 'app_logo' => $logoWhite !== '' ? $logoWhite : $logoDark,

@@ -13,18 +13,18 @@ swagger:
 
 debug-swagger:
 	go generate ./router
-	go build -ldflags="-X github.com/mythicalltd/featherwings/system.Version=$(GIT_HEAD)"
-	sudo ./featherwings --debug --ignore-certificate-errors --config config.yml --pprof --pprof-block-rate 1
+	go build -ldflags="-X github.com/mythicalltd/aegisonewings/system.Version=$(GIT_HEAD)"
+	sudo ./aegisonewings --debug --ignore-certificate-errors --config config.yml --pprof --pprof-block-rate 1
 
 debug:
-	go build -ldflags="-X github.com/mythicalltd/featherwings/system.Version=$(GIT_HEAD)"
-	sudo ./featherwings --debug --ignore-certificate-errors --config config.yml --pprof --pprof-block-rate 1
+	go build -ldflags="-X github.com/mythicalltd/aegisonewings/system.Version=$(GIT_HEAD)"
+	sudo ./aegisonewings --debug --ignore-certificate-errors --config config.yml --pprof --pprof-block-rate 1
 
 # Runs a remotly debuggable session for Wings allowing an IDE to connect and target
 # different breakpoints.
 rmdebug:
-	go build -gcflags "all=-N -l" -ldflags="-X github.com/mythicalltd/featherwings/system.Version=$(GIT_HEAD)" -race
-	sudo dlv --listen=127.0.0.1:2345 --headless=true --api-version=2 --accept-multiclient exec ./featherwings -- --debug --ignore-certificate-errors --config config.yml
+	go build -gcflags "all=-N -l" -ldflags="-X github.com/mythicalltd/aegisonewings/system.Version=$(GIT_HEAD)" -race
+	sudo dlv --listen=127.0.0.1:2345 --headless=true --api-version=2 --accept-multiclient exec ./aegisonewings -- --debug --ignore-certificate-errors --config config.yml
 
 build-darwin:
 	GOOS=darwin GOARCH=arm64 go build -ldflags="-s -w" -gcflags "all=-trimpath=$(CURDIR)" -o build/wings_darwin_arm64 -v wings.go
@@ -34,19 +34,19 @@ cross-build: clean build build-darwin
 
 clean:
 	rm -rf build/wings_*
-	rm -rf dist/wings_linux_* dist/featherwings dist/*.deb dist/checksums.txt dist/.deb-*
+	rm -rf dist/wings_linux_* dist/aegisonewings dist/*.deb dist/checksums.txt dist/.deb-*
 
 deb:
 	./scripts/build-deb.sh
 
-deb-dev: ## Build featherwings-dev .deb for amd64 + arm64
+deb-dev: ## Build aegisonewings-dev .deb for amd64 + arm64
 	PACKAGE_CHANNEL=dev ./scripts/build-deb.sh
 
 package: deb
 	@if [ -n "$$NEXUS_USERNAME" ] && [ -n "$$NEXUS_PASSWORD" ]; then ./scripts/upload-debs.sh; fi
 
 configure:
-	go build -ldflags="-X github.com/mythicalltd/featherwings/system.Version=$(GIT_HEAD)"
-	sudo ./featherwings configure
+	go build -ldflags="-X github.com/mythicalltd/aegisonewings/system.Version=$(GIT_HEAD)"
+	sudo ./aegisonewings configure
 
 .PHONY: build build-darwin cross-build clean test debug rmdebug deb deb-dev package configure

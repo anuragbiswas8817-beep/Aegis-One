@@ -10,19 +10,19 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/huh"
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/mythicalltd/aegisonewings/config"
 	"github.com/shirou/gopsutil/v3/disk"
 	"github.com/shirou/gopsutil/v3/mem"
 )
 
-const defaultConfigureDaemonBase = "/var/lib/featherpanel/volumes"
+const defaultConfigureDaemonBase = "/var/lib/aegisone/volumes"
 
 var configureDataDirectoryOptions = []struct {
 	label string
 	path  string
 }{
-	{label: "FeatherPanel default (/var/lib/featherpanel/volumes)", path: defaultConfigureDaemonBase},
-	{label: "FeatherWings default (/var/lib/featherwings/volumes)", path: "/var/lib/featherwings/volumes"},
+	{label: "AegisOne default (/var/lib/aegisone/volumes)", path: defaultConfigureDaemonBase},
+	{label: "AegisOneWings default (/var/lib/aegisonewings/volumes)", path: "/var/lib/aegisonewings/volumes"},
 	{label: "Enter a custom path…", path: "custom"},
 }
 
@@ -100,7 +100,7 @@ func buildConfigureNodeRequest(form configureNodeForm) config.CreatePanelNodeReq
 		DaemonSFTP:         form.DaemonSFTP,
 		FastDLPort:         form.FastDLPort,
 		DaemonBase:         strings.TrimSpace(form.DaemonBase),
-		DaemonType:         "featherwings",
+		DaemonType:         "aegisonewings",
 	}
 	if ipv4 := strings.TrimSpace(form.PublicIPv4); ipv4 != "" {
 		req.PublicIPv4 = &ipv4
@@ -165,7 +165,7 @@ func promptConfigureNodeFields(ctx context.Context, panel *config.PanelAPI, loca
 		huh.NewGroup(
 			huh.NewInput().
 				Title("Daemon API port").
-				Description("Port FeatherPanel uses to talk to FeatherWings on this machine").
+				Description("Port AegisOne uses to talk to AegisOneWings on this machine").
 				Value(&daemonListen).
 				Validate(portNumber("daemon API port")),
 			huh.NewInput().
@@ -259,7 +259,7 @@ func promptConfigureNodeFields(ctx context.Context, panel *config.PanelAPI, loca
 		huh.NewGroup(
 			huh.NewInput().
 				Title("Node name").
-				Description("Display name shown in FeatherPanel").
+				Description("Display name shown in AegisOne").
 				Value(&form.Name).
 				Validate(requiredNonEmpty("node name")),
 			huh.NewInput().
@@ -278,7 +278,7 @@ func promptConfigureNodeFields(ctx context.Context, panel *config.PanelAPI, loca
 				Value(&publicChoice),
 			huh.NewInput().
 				Title("Public IPv4").
-				Description("This machine's public IP — must match what FeatherPanel uses to reach it").
+				Description("This machine's public IP — must match what AegisOne uses to reach it").
 				Placeholder("203.0.113.42").
 				Value(&form.PublicIPv4),
 			huh.NewInput().
@@ -343,7 +343,7 @@ func promptConfigureNodeNetwork(ctx context.Context, form *configureNodeForm, pa
 		huh.NewGroup(
 			huh.NewConfirm().
 				Title("Use a reverse proxy for this node?").
-				Description("Enable if Cloudflare, nginx, or another proxy terminates TLS in front of FeatherWings on this machine.").
+				Description("Enable if Cloudflare, nginx, or another proxy terminates TLS in front of AegisOneWings on this machine.").
 				Value(&behindProxy),
 		),
 	).Run()
@@ -378,7 +378,7 @@ func promptConfigureNodeNetwork(ctx context.Context, form *configureNodeForm, pa
 
 	form.Scheme = "https"
 	form.FQDN = ""
-	if err := promptConfigureNodeFQDN(form, "Domain for this node — FeatherPanel uses HTTPS, so provide a hostname with a valid TLS certificate on this machine."); err != nil {
+	if err := promptConfigureNodeFQDN(form, "Domain for this node — AegisOne uses HTTPS, so provide a hostname with a valid TLS certificate on this machine."); err != nil {
 		return err
 	}
 
@@ -417,7 +417,7 @@ func promptConfigureNodeFQDN(form *configureNodeForm, description string) error 
 func renderConfigurePanelInfoBanner(panelBaseURL string, info *config.PanelSystemInfo) string {
 	if info == nil {
 		return lipConfigureFrame().Width(72).Render(
-			lipConfigureMuted().Render("Connected to FeatherPanel"),
+			lipConfigureMuted().Render("Connected to AegisOne"),
 		)
 	}
 

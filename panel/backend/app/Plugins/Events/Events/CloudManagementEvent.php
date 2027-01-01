@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class CloudManagementEvent implements PluginEvent
      */
     public static function onCloudCredentialsRetrieved(): string
     {
-        return 'featherpanel:admin:cloud:credentials:retrieved';
+        return 'aegisone:admin:cloud:credentials:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class CloudManagementEvent implements PluginEvent
      */
     public static function onPanelCredentialsStored(): string
     {
-        return 'featherpanel:admin:cloud:panel:credentials:stored';
+        return 'aegisone:admin:cloud:panel:credentials:stored';
     }
 
     /**
@@ -43,7 +43,7 @@ class CloudManagementEvent implements PluginEvent
      */
     public static function onCloudCredentialsStored(): string
     {
-        return 'featherpanel:admin:cloud:cloud:credentials:stored';
+        return 'aegisone:admin:cloud:cloud:credentials:stored';
     }
 
     /**
@@ -51,7 +51,7 @@ class CloudManagementEvent implements PluginEvent
      */
     public static function onCloudCredentialsRotated(): string
     {
-        return 'featherpanel:admin:cloud:credentials:rotated';
+        return 'aegisone:admin:cloud:credentials:rotated';
     }
 
     // Cloud Management Error Events
@@ -60,6 +60,6 @@ class CloudManagementEvent implements PluginEvent
      */
     public static function onCloudManagementError(): string
     {
-        return 'featherpanel:admin:cloud:error';
+        return 'aegisone:admin:cloud:error';
     }
 }

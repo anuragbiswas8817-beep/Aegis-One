@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class ConfigFactory
     private \PDO $db;
     private array $cache = [];
 
-    private string $table_name = 'featherpanel_settings';
+    private string $table_name = 'aegisone_settings';
 
     /**
      * Settings of the current request, shared by every ConfigFactory instance

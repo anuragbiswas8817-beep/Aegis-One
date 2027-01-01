@@ -32,7 +32,7 @@ pub async fn connect(database_url: &str) -> Result<MySqlPool> {
 }
 
 pub async fn get_mail_queue(pool: &MySqlPool, queue_id: &str) -> Result<Option<MailQueueEntry>> {
-    let row = sqlx::query("SELECT subject, body FROM featherpanel_mail_queue WHERE id = ? AND status = 'pending'")
+    let row = sqlx::query("SELECT subject, body FROM aegisone_mail_queue WHERE id = ? AND status = 'pending'")
         .bind(queue_id)
         .fetch_optional(pool)
         .await?;
@@ -48,7 +48,7 @@ pub async fn get_mail_queue(pool: &MySqlPool, queue_id: &str) -> Result<Option<M
 
 pub async fn get_pending_mail_queue_ids(pool: &MySqlPool, limit: u32) -> Result<Vec<String>> {
     let rows = sqlx::query(
-        "SELECT CAST(id AS CHAR) AS id FROM featherpanel_mail_queue WHERE status = 'pending' ORDER BY created_at ASC LIMIT ?",
+        "SELECT CAST(id AS CHAR) AS id FROM aegisone_mail_queue WHERE status = 'pending' ORDER BY created_at ASC LIMIT ?",
     )
     .bind(limit)
     .fetch_all(pool)
@@ -63,7 +63,7 @@ pub async fn get_pending_mail_queue_ids(pool: &MySqlPool, limit: u32) -> Result<
 }
 
 pub async fn get_mail_list(pool: &MySqlPool, queue_id: &str) -> Result<Option<MailListEntry>> {
-    let row = sqlx::query("SELECT user_uuid FROM featherpanel_mail_list WHERE queue_id = ? AND deleted = 'false'")
+    let row = sqlx::query("SELECT user_uuid FROM aegisone_mail_list WHERE queue_id = ? AND deleted = 'false'")
         .bind(queue_id)
         .fetch_optional(pool)
         .await?;
@@ -77,7 +77,7 @@ pub async fn get_mail_list(pool: &MySqlPool, queue_id: &str) -> Result<Option<Ma
 }
 
 pub async fn get_user(pool: &MySqlPool, user_uuid: &str) -> Result<Option<UserEntry>> {
-    let row = sqlx::query("SELECT email FROM featherpanel_users WHERE uuid = ?")
+    let row = sqlx::query("SELECT email FROM aegisone_users WHERE uuid = ?")
         .bind(user_uuid)
         .fetch_optional(pool)
         .await?;
@@ -106,7 +106,7 @@ pub async fn get_smtp_config(_pool: &MySqlPool) -> Result<SmtpConfig> {
         from: crate::settings::get_setting("smtp_from").await.unwrap_or_default(),
         from_name: crate::settings::get_setting("app_name")
             .await
-            .unwrap_or_else(|| "FeatherPanel".to_string()),
+            .unwrap_or_else(|| "AegisOne".to_string()),
         encryption: crate::settings::get_setting("smtp_encryption")
             .await
             .unwrap_or_else(|| "tls".to_string()),
@@ -128,7 +128,7 @@ pub async fn get_smtp_config(_pool: &MySqlPool) -> Result<SmtpConfig> {
 
 pub async fn try_lock_mail(pool: &MySqlPool, queue_id: &str) -> Result<bool> {
     let result = sqlx::query(
-        "UPDATE featherpanel_mail_queue SET locked = 'true' WHERE id = ? AND status = 'pending' AND locked = 'false'",
+        "UPDATE aegisone_mail_queue SET locked = 'true' WHERE id = ? AND status = 'pending' AND locked = 'false'",
     )
     .bind(queue_id)
     .execute(pool)
@@ -139,7 +139,7 @@ pub async fn try_lock_mail(pool: &MySqlPool, queue_id: &str) -> Result<bool> {
 
 pub async fn release_stale_mail_locks(pool: &MySqlPool) -> Result<u64> {
     let result = sqlx::query(
-        "UPDATE featherpanel_mail_queue SET locked = 'false' WHERE status = 'pending' AND locked = 'true'",
+        "UPDATE aegisone_mail_queue SET locked = 'false' WHERE status = 'pending' AND locked = 'true'",
     )
     .execute(pool)
     .await?;
@@ -148,7 +148,7 @@ pub async fn release_stale_mail_locks(pool: &MySqlPool) -> Result<u64> {
 }
 
 pub async fn mark_sent(pool: &MySqlPool, queue_id: &str) -> Result<()> {
-    sqlx::query("UPDATE featherpanel_mail_queue SET status = 'sent', locked = 'false' WHERE id = ?")
+    sqlx::query("UPDATE aegisone_mail_queue SET status = 'sent', locked = 'false' WHERE id = ?")
         .bind(queue_id)
         .execute(pool)
         .await?;
@@ -156,7 +156,7 @@ pub async fn mark_sent(pool: &MySqlPool, queue_id: &str) -> Result<()> {
 }
 
 pub async fn mark_failed(pool: &MySqlPool, queue_id: &str) -> Result<()> {
-    sqlx::query("UPDATE featherpanel_mail_queue SET status = 'failed', locked = 'false' WHERE id = ?")
+    sqlx::query("UPDATE aegisone_mail_queue SET status = 'failed', locked = 'false' WHERE id = ?")
         .bind(queue_id)
         .execute(pool)
         .await?;

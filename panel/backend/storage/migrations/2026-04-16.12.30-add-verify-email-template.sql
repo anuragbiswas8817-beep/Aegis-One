@@ -1,9 +1,9 @@
-DELETE FROM featherpanel_mail_templates
+DELETE FROM aegisone_mail_templates
 WHERE
-	`featherpanel_mail_templates`.`name` = "verify_email";
+	`aegisone_mail_templates`.`name` = "verify_email";
 
 INSERT INTO
-	`featherpanel_mail_templates` (
+	`aegisone_mail_templates` (
 		`name`,
 		`subject`,
 		`body`,

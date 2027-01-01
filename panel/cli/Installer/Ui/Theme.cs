@@ -1,6 +1,6 @@
 using Spectre.Console;
 
-namespace FeatherCli.Installer.Ui;
+namespace AegisOneCli.Installer.Ui;
 
 /// <summary>A named colour scheme: a three-stop gradient for headings and highlights, plus the accent.</summary>
 public sealed record Palette(string Name, string Description, Color[] Gradient, Color Accent);
@@ -10,7 +10,7 @@ public static class Theme
     /// <summary>Colour schemes the TUI can switch between (F9). The first one is the default.</summary>
     public static readonly Palette[] Palettes =
     {
-        new("feather", "cyan → blue → violet", new Color[] { new(34, 211, 238), new(59, 130, 246), new(139, 92, 246) }, new(56, 189, 248)),
+        new("aegisone", "cyan → blue → violet", new Color[] { new(34, 211, 238), new(59, 130, 246), new(139, 92, 246) }, new(56, 189, 248)),
         new("aurora", "mint → teal → sky", new Color[] { new(134, 239, 172), new(45, 212, 191), new(56, 189, 248) }, new(45, 212, 191)),
         new("sunset", "amber → pink → purple", new Color[] { new(251, 191, 36), new(244, 114, 182), new(168, 85, 247) }, new(251, 146, 60)),
         new("rose", "rose → fuchsia → indigo", new Color[] { new(251, 113, 133), new(232, 121, 249), new(129, 140, 248) }, new(244, 114, 182)),

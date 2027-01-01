@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,8 +15,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { BlockedState } from '@/components/featherui/BlockedState';
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import { SubuserInviteManager } from '@/components/server/SubuserInviteManager';
 import { SubuserPresetPicker } from '@/components/server/SubuserPresetPicker';
 import { WEBSPACE_SUBUSER_PRESETS } from '@/lib/subuser-presets';
@@ -25,14 +25,14 @@ import { useParams } from 'next/navigation';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { Plus, Trash2, Users, Mail, RefreshCw, Shield } from 'lucide-react';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { useClientPagination } from '@/hooks/useClientPagination';
 import { WebSpacePageHeader as PageHeader } from '@/components/webspace/WebSpacePageHeader';
 import { WebSpacePageTips } from '@/components/webspace/WebSpacePageTips';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Dialog, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { useWebSpacePermissions } from '@/hooks/useWebSpacePermissions';
 import { WebSpaceSubuserPermissions } from '@/lib/webspace-permissions';
@@ -210,7 +210,7 @@ export default function WebSpaceUsersPage() {
                     />
                 ) : (
                     <>
-                        <div className='fp-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
+                        <div className='aegisone-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
                             {pageSubusers.paged.map((su) => {
                                 const name = su.username || su.email || '';
                                 const perms = su.permissions || [];

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ use App\Controllers\Admin\HealthController;
 class PanelHealth
 {
     /** Redis channels the async runner listens on. */
-    private const RUNNER_CHANNELS = ['featherpanel:mail:pending', 'featherpanel:vm:pending'];
+    private const RUNNER_CHANNELS = ['aegisone:mail:pending', 'aegisone:vm:pending'];
 
     /** @return list<array{check: string, status: string, message: string}> status is ok, warn or down */
     public static function checks(): array

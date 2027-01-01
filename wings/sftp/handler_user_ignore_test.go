@@ -11,7 +11,7 @@ import (
 
 	pkgsftp "github.com/pkg/sftp"
 
-	"github.com/mythicalltd/featherwings/router/tokens"
+	"github.com/mythicalltd/aegisonewings/router/tokens"
 )
 
 // newUserIgnoreTestHandler returns a handler for a user with the given

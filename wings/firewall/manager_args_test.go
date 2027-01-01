@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mythicalltd/featherwings/internal/models"
+	"github.com/mythicalltd/aegisonewings/internal/models"
 )
 
 // fakeChain models one iptables chain well enough to replay the commands the

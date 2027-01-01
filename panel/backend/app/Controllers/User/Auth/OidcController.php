@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -552,7 +552,7 @@ class OidcController
     private function findUserByOidcSubject(string $provider, string $subject): ?array
     {
         $pdo = \App\Chat\Database::getPdoConnection();
-        $stmt = $pdo->prepare('SELECT * FROM featherpanel_users WHERE oidc_provider = :provider AND oidc_subject = :subject LIMIT 1');
+        $stmt = $pdo->prepare('SELECT * FROM aegisone_users WHERE oidc_provider = :provider AND oidc_subject = :subject LIMIT 1');
         $stmt->execute([
             'provider' => $provider,
             'subject' => $subject,

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ import { cn, isEnabled } from '@/lib/utils';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { ArticleMarkdown } from '@/components/knowledgebase/ArticleMarkdown';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
@@ -176,7 +176,7 @@ export default function ArticlePage({ params }: { params: Promise<{ id: string }
             <div className={cn('grid gap-6', hasAside && 'lg:grid-cols-[minmax(0,1fr)_16rem]')}>
                 <div className='min-w-0 space-y-6'>
                     <WidgetRenderer widgets={getWidgets('dashboard-knowledgebase-article', 'before-article-content')} />
-                    <article className='fp-surface rounded-lg border p-5 sm:p-8'>
+                    <article className='aegisone-surface rounded-lg border p-5 sm:p-8'>
                         <ArticleMarkdown content={article.content} />
                     </article>
                     <WidgetRenderer widgets={getWidgets('dashboard-knowledgebase-article', 'after-article-content')} />
@@ -185,7 +185,7 @@ export default function ArticlePage({ params }: { params: Promise<{ id: string }
                 {hasAside && (
                     <aside className='space-y-4 lg:sticky lg:top-6 lg:self-start'>
                         {headings.length > 1 && (
-                            <nav className='fp-surface rounded-lg border' aria-labelledby='kb-toc'>
+                            <nav className='aegisone-surface rounded-lg border' aria-labelledby='kb-toc'>
                                 <h2 id='kb-toc' className='border-border/60 border-b px-4 py-3 text-sm font-medium'>
                                     {t('dashboard.knowledgebase.on_this_page')}
                                 </h2>
@@ -208,7 +208,7 @@ export default function ArticlePage({ params }: { params: Promise<{ id: string }
                         )}
 
                         {article.attachments && article.attachments.length > 0 && (
-                            <section className='fp-surface rounded-lg border'>
+                            <section className='aegisone-surface rounded-lg border'>
                                 <WidgetRenderer
                                     widgets={getWidgets('dashboard-knowledgebase-article', 'before-attachments')}
                                 />
@@ -243,7 +243,7 @@ export default function ArticlePage({ params }: { params: Promise<{ id: string }
                         )}
 
                         {article.tags && article.tags.length > 0 && (
-                            <section className='fp-surface rounded-lg border'>
+                            <section className='aegisone-surface rounded-lg border'>
                                 <h2 className='border-border/60 border-b px-4 py-3 text-sm font-medium'>
                                     {t('dashboard.knowledgebase.tags')}
                                 </h2>
@@ -261,7 +261,7 @@ export default function ArticlePage({ params }: { params: Promise<{ id: string }
                         )}
 
                         {ticketsEnabled && (
-                            <section className='fp-surface rounded-lg border p-4'>
+                            <section className='aegisone-surface rounded-lg border p-4'>
                                 <div className='flex items-center gap-2 text-sm font-semibold'>
                                     <LifeBuoy className='text-muted-foreground h-4 w-4' />
                                     {t('dashboard.knowledgebase.helpful_title')}

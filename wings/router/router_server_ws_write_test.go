@@ -14,7 +14,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/featherwings/router/websocket"
+	"github.com/mythicalltd/aegisonewings/router/websocket"
 )
 
 // blockingConn is a connection whose writes can be made to block until it is

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -32,7 +32,7 @@ const __dirname = path.dirname(__filename);
 
 const APP_DIR = path.join(__dirname, '../src/app');
 const COMPONENTS_DIR = path.join(__dirname, '../src/components');
-const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasfeatherpanel');
+const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasaegisone');
 const WIDGETS_DOCS_DIR = path.join(PUBLIC_DOCS_DIR, 'widgets');
 
 const SLUG_REGEX = /usePluginWidgets\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
@@ -125,7 +125,7 @@ function generateHomePage(widgetCount) {
         {
             href: `${DOCS_BASE}/cli/`,
             title: 'CLI',
-            body: 'All fuse/featherpanel commands and production usage.',
+            body: 'All fuse/aegisone commands and production usage.',
         },
         {
             href: `${DOCS_BASE}/settings/`,
@@ -159,8 +159,8 @@ function generateHomePage(widgetCount) {
         },
     ]
         .map(
-            (card) => `<a class="fp-card-link" href="${card.href}">
-  <div class="fp-card">
+            (card) => `<a class="aegisone-card-link" href="${card.href}">
+  <div class="aegisone-card">
     <h2>${escapeHtml(card.title)}</h2>
     <p>${escapeHtml(card.body)}</p>
   </div>
@@ -169,7 +169,7 @@ function generateHomePage(widgetCount) {
         .join('\n');
 
     const body = `${hero({
-        title: 'FeatherPanel Docs',
+        title: 'AegisOne Docs',
         subtitle: 'Developer reference. Also available as Markdown and JSON for RAG.',
         formats: [
             { href: `${DOCS_BASE}/llms.txt`, label: 'llms.txt' },
@@ -180,13 +180,13 @@ function generateHomePage(widgetCount) {
         ],
     })}
 
-<section class="fp-grid">
+<section class="aegisone-grid">
 ${cards}
 </section>`;
 
     return renderDocsPage({
         title: 'Home',
-        description: 'FeatherPanel developer documentation',
+        description: 'AegisOne developer documentation',
         active: 'home',
         body,
     });
@@ -199,16 +199,16 @@ function generateWidgetsListPage(widgets) {
             const ips = widget.injection_points.length
                 ? widget.injection_points
                       .slice(0, 4)
-                      .map((ip) => `<span class="fp-badge">${escapeHtml(ip)}</span>`)
+                      .map((ip) => `<span class="aegisone-badge">${escapeHtml(ip)}</span>`)
                       .join(' ')
-                : '<span class="fp-muted">See detail page</span>';
-            return `<li class="fp-item" data-fp-search-item data-fp-search-text="${escapeHtml(
+                : '<span class="aegisone-muted">See detail page</span>';
+            return `<li class="aegisone-item" data-aegisone-search-item data-aegisone-search-text="${escapeHtml(
                 `${widget.slug} ${widget.injection_points.join(' ')} ${widget.files.join(' ')}`,
             )}">
   <a href="${DOCS_BASE}/widgets/${widget.file_slug}.html"><h2><code>${escapeHtml(widget.slug)}</code></h2></a>
-  <p class="fp-muted">${widget.files.length} source file${widget.files.length === 1 ? '' : 's'} · ${widget.injection_points.length} injection point${widget.injection_points.length === 1 ? '' : 's'}</p>
-  <div class="fp-meta">${ips}</div>
-  <div class="fp-formats">
+  <p class="aegisone-muted">${widget.files.length} source file${widget.files.length === 1 ? '' : 's'} · ${widget.injection_points.length} injection point${widget.injection_points.length === 1 ? '' : 's'}</p>
+  <div class="aegisone-meta">${ips}</div>
+  <div class="aegisone-formats">
     <a href="${DOCS_BASE}/widgets/${widget.file_slug}.md">Markdown</a>
     <a href="${DOCS_BASE}/widgets/${widget.file_slug}.json">JSON</a>
   </div>
@@ -227,9 +227,9 @@ function generateWidgetsListPage(widgets) {
             { href: `${DOCS_BASE}/view.html?doc=widgets/index.md`, label: 'View Markdown' },
         ],
     })}
-<input class="fp-search" type="search" placeholder="Filter widgets by slug or injection point…" data-fp-search />
-<p class="fp-muted fp-hidden" data-fp-search-empty>No widgets match.</p>
-<ul class="fp-list">
+<input class="aegisone-search" type="search" placeholder="Filter widgets by slug or injection point…" data-aegisone-search />
+<p class="aegisone-muted aegisone-hidden" data-aegisone-search-empty>No widgets match.</p>
+<ul class="aegisone-list">
 ${items}
 </ul>`;
 
@@ -261,16 +261,16 @@ function generateWidgetDetailPage(widget) {
     const ips =
         widget.injection_points.length > 0
             ? widget.injection_points.map((ip) => `<li><code>${escapeHtml(ip)}</code></li>`).join('\n')
-            : '<li class="fp-muted">No static injection points found (may be dynamic).</li>';
+            : '<li class="aegisone-muted">No static injection points found (may be dynamic).</li>';
 
     const files = widget.files
         .map(
             (f) =>
-                `<li><code>${escapeHtml(path.basename(f))}</code> <span class="fp-muted">(${escapeHtml(f)})</span></li>`,
+                `<li><code>${escapeHtml(path.basename(f))}</code> <span class="aegisone-muted">(${escapeHtml(f)})</span></li>`,
         )
         .join('\n');
 
-    const body = `<a class="fp-back" href="${DOCS_BASE}/widgets/">&larr; All widgets</a>
+    const body = `<a class="aegisone-back" href="${DOCS_BASE}/widgets/">&larr; All widgets</a>
 ${hero({
     title: `<code>${escapeHtml(widget.slug)}</code>`,
     subtitle: 'Widget slug and injection point details',
@@ -279,17 +279,17 @@ ${hero({
         { href: `${DOCS_BASE}/widgets/${widget.file_slug}.json`, label: 'JSON' },
     ],
 })}
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>Injection points</h2>
   <ul>${ips}</ul>
 </section>
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>Source files</h2>
   <ul>${files}</ul>
 </section>
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>Plugin widget integration</h2>
-  <p class="fp-muted">Add an entry to your plugin <code>Frontend/widgets.json</code>:</p>
+  <p class="aegisone-muted">Add an entry to your plugin <code>Frontend/widgets.json</code>:</p>
   <pre><code>${escapeHtml(exampleConfig)}</code></pre>
 </section>`;
 
@@ -308,7 +308,7 @@ function widgetsIndexMarkdown(widgets) {
         )
         .join('\n');
 
-    return `# FeatherPanel Widget Injection Points
+    return `# AegisOne Widget Injection Points
 
 Total: **${widgets.length}** page slugs.
 
@@ -355,7 +355,7 @@ const widgets = toSerializable(documentation);
 writeText(path.join(PUBLIC_DOCS_DIR, 'index.html'), generateHomePage(widgets.length));
 writeText(path.join(WIDGETS_DOCS_DIR, 'index.html'), generateWidgetsListPage(widgets));
 writeJson(path.join(WIDGETS_DOCS_DIR, 'index.json'), {
-    type: 'featherpanel.widgets.index',
+    type: 'aegisone.widgets.index',
     total: widgets.length,
     widgets,
 });
@@ -364,7 +364,7 @@ writeMarkdown(path.join(WIDGETS_DOCS_DIR, 'index.md'), widgetsIndexMarkdown(widg
 widgets.forEach((widget) => {
     writeText(path.join(WIDGETS_DOCS_DIR, `${widget.file_slug}.html`), generateWidgetDetailPage(widget));
     writeJson(path.join(WIDGETS_DOCS_DIR, `${widget.file_slug}.json`), {
-        type: 'featherpanel.widgets.slug',
+        type: 'aegisone.widgets.slug',
         ...widget,
     });
     writeMarkdown(path.join(WIDGETS_DOCS_DIR, `${widget.file_slug}.md`), widgetMarkdown(widget));

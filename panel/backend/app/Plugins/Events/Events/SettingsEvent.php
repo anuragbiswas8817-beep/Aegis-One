@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class SettingsEvent implements PluginEvent
      */
     public static function onSettingsRetrieved(): string
     {
-        return 'featherpanel:admin:settings:retrieved';
+        return 'aegisone:admin:settings:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class SettingsEvent implements PluginEvent
      */
     public static function onSettingsByCategoryRetrieved(): string
     {
-        return 'featherpanel:admin:settings:category:retrieved';
+        return 'aegisone:admin:settings:category:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class SettingsEvent implements PluginEvent
      */
     public static function onSettingRetrieved(): string
     {
-        return 'featherpanel:admin:settings:setting:retrieved';
+        return 'aegisone:admin:settings:setting:retrieved';
     }
 
     /**
@@ -51,7 +51,7 @@ class SettingsEvent implements PluginEvent
      */
     public static function onSettingsUpdated(): string
     {
-        return 'featherpanel:admin:settings:updated';
+        return 'aegisone:admin:settings:updated';
     }
 
     /**
@@ -59,7 +59,7 @@ class SettingsEvent implements PluginEvent
      */
     public static function onSettingUpdated(): string
     {
-        return 'featherpanel:admin:settings:setting:updated';
+        return 'aegisone:admin:settings:setting:updated';
     }
 
     // Settings Error Events
@@ -68,7 +68,7 @@ class SettingsEvent implements PluginEvent
      */
     public static function onSettingsError(): string
     {
-        return 'featherpanel:admin:settings:error';
+        return 'aegisone:admin:settings:error';
     }
 
     /**
@@ -76,6 +76,6 @@ class SettingsEvent implements PluginEvent
      */
     public static function onSettingValidationError(): string
     {
-        return 'featherpanel:admin:settings:validation:error';
+        return 'aegisone:admin:settings:validation:error';
     }
 }

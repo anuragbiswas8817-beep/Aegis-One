@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/internal/selfupdate"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/internal/selfupdate"
+	"github.com/mythicalltd/aegisonewings/system"
 	"github.com/spf13/cobra"
 )
 
@@ -72,7 +72,7 @@ func selfupdateCmdRun(_ *cobra.Command, _ []string) {
 		repoName = cfg.System.Updates.RepoName
 	}
 	if repoName == "" {
-		repoName = "featherwings"
+		repoName = "aegisonewings"
 	}
 
 	preferredBinaryName, err := selfupdate.DetermineBinaryName(cfg.System.Updates.GitHubBinaryTemplate)

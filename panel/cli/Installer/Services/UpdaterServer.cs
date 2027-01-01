@@ -3,11 +3,11 @@ using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 /// <summary>One panel update started through the updater, persisted so it survives updater restarts.</summary>
 public sealed class UpdateJob
@@ -26,12 +26,12 @@ public sealed class UpdateJob
 
 public static class UpdateJobs
 {
-    public const string Dir = "/var/lib/featherpanel-updater";
-    public const string JobEnv = "FEATHERPANEL_UPDATE_JOB";
+    public const string Dir = "/var/lib/aegisone-updater";
+    public const string JobEnv = "AEGISONE_UPDATE_JOB";
 
     private static string JobFile(string id) => Path.Combine(Dir, $"{id}.json");
     public static string LogFile(string id) => Path.Combine(Dir, $"{id}.log");
-    public static string Unit(string id) => $"featherpanel-update-{id}";
+    public static string Unit(string id) => $"aegisone-update-{id}";
 
     public static void Save(UpdateJob job)
     {
@@ -97,17 +97,17 @@ public static class UpdateJobs
 /// networks, and requires DOCKER_UPDATER_TOKEN. Updates run as their own systemd unit, so they keep
 /// going while the panel containers and this service are recreated.
 ///
-/// API (all requests need the X-Featherpanel-Update-Token header):
+/// API (all requests need the X-AegisOne-Update-Token header):
 ///   POST /update     {"channel":"stable|dev","branch":"develop","sha":"abc1234","backup":true} → job
 ///   GET  /status     channel, branch, images, schedule, running job
 ///   GET  /job        latest job (or ?id=), with log lines from ?since=N
-///   GET  /branches   branches of MythicalLTD/FeatherPanel (cached)
+///   GET  /branches   branches of MythicalLTD/AegisOne (cached)
 /// </summary>
 public static class UpdaterServer
 {
     public const int Port = HostIntegrationService.UpdaterPort;
     private const int MaxBody = 64 * 1024;
-    private static readonly string[] PanelNetworkNames = { "featherpanel" };
+    private static readonly string[] PanelNetworkNames = { "aegisone" };
 
     private static (DateTime At, List<(IPAddress Net, int Bits)> Ranges) _allowed = (DateTime.MinValue, new());
     private static (DateTime At, JArray Branches) _branches = (DateTime.MinValue, new JArray());
@@ -125,8 +125,8 @@ public static class UpdaterServer
         var listener = new TcpListener(bind, Port);
         listener.Server.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
         listener.Start();
-        Console.WriteLine($"featherpanel updater listening on {bind}:{Port} (panel networks only)");
-        InstallLog.Info($"Host updater (feathercli) listening on {bind}:{Port}");
+        Console.WriteLine($"aegisone updater listening on {bind}:{Port} (panel networks only)");
+        InstallLog.Info($"Host updater (aegisonecli) listening on {bind}:{Port}");
 
         using var reg = ct.Register(listener.Stop);
         while (!ct.IsCancellationRequested)
@@ -158,9 +158,9 @@ public static class UpdaterServer
     {
         if (!force && DateTime.UtcNow - _allowed.At < TimeSpan.FromMinutes(1)) return _allowed.Ranges;
         var ranges = new List<(IPAddress, int)>();
-        // Networks the panel containers are attached to; before the first start, networks named featherpanel*.
+        // Networks the panel containers are attached to; before the first start, networks named aegisone*.
         var networkIds = new HashSet<string>();
-        var containers = (await Shell.RunAsync("docker", new[] { "ps", "-aq", "--filter", "name=^featherpanel_" })).Output
+        var containers = (await Shell.RunAsync("docker", new[] { "ps", "-aq", "--filter", "name=^aegisone_" })).Output
             .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (containers.Length > 0)
         {
@@ -228,7 +228,7 @@ public static class UpdaterServer
         {
             if (!await ClientAllowedAsync(remote, bind))
             {
-                await RespondAsync(stream, 403, Error("Requests are accepted from the FeatherPanel containers only"));
+                await RespondAsync(stream, 403, Error("Requests are accepted from the AegisOne containers only"));
                 return;
             }
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -239,7 +239,7 @@ public static class UpdaterServer
                 await RespondAsync(stream, 400, Error("Malformed request"));
                 return;
             }
-            if (!TokenValid(req.Headers.GetValueOrDefault("x-featherpanel-update-token")))
+            if (!TokenValid(req.Headers.GetValueOrDefault("x-aegisone-update-token")))
             {
                 await RespondAsync(stream, 403, Error("Invalid updater token"));
                 return;
@@ -368,11 +368,11 @@ public static class UpdaterServer
             UpdateJobs.Save(job);
             UpdateJobs.Prune();
 
-            var exe = HostIntegrationService.FeatherCliPath();
+            var exe = HostIntegrationService.AegisOneCliPath();
             var args = new List<string>
             {
                 $"--unit={UpdateJobs.Unit(job.Id)}", "--collect", "--quiet",
-                $"--setenv={UpdateJobs.JobEnv}={job.Id}", "--setenv=FEATHERCLI_NO_ANIMATION=1",
+                $"--setenv={UpdateJobs.JobEnv}={job.Id}", "--setenv=AEGISONECLI_NO_ANIMATION=1",
                 "--setenv=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
                 $"--property=StandardOutput=append:{UpdateJobs.LogFile(job.Id)}",
                 $"--property=StandardError=append:{UpdateJobs.LogFile(job.Id)}",
@@ -440,12 +440,12 @@ public static class UpdaterServer
         var config = InstallerConfig.Load();
         var images = new JObject();
         if (File.Exists(InstallerPaths.ComposeFile))
-            foreach (Match m in Regex.Matches(File.ReadAllText(InstallerPaths.ComposeFile), @"image:\s*(\S*mythicalltd/(featherpanel-[\w-]+):(\S+))"))
+            foreach (Match m in Regex.Matches(File.ReadAllText(InstallerPaths.ComposeFile), @"image:\s*(\S*mythicalltd/(aegisone-[\w-]+):(\S+))"))
                 images[m.Groups[2].Value] = m.Groups[3].Value;
         var job = await UpdateJobs.RefreshAsync(UpdateJobs.Latest());
         return new JObject
         {
-            ["updater"] = "feathercli",
+            ["updater"] = "aegisonecli",
             ["updater_version"] = typeof(UpdaterServer).Assembly.GetName().Version?.ToString(3),
             ["channel"] = DockerPanelService.ComposeUsesDev() ? "dev" : "stable",
             ["branch"] = DockerPanelService.ComposeDevBranch(),
@@ -463,8 +463,8 @@ public static class UpdaterServer
     {
         if (DateTime.UtcNow - _branches.At < TimeSpan.FromMinutes(10) && _branches.Branches.Count > 0) return _branches.Branches;
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("feathercli-updater");
-        var json = JArray.Parse(await http.GetStringAsync("https://api.github.com/repos/MythicalLTD/FeatherPanel/branches?per_page=100"));
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("aegisonecli-updater");
+        var json = JArray.Parse(await http.GetStringAsync("https://api.github.com/repos/MythicalLTD/AegisOne/branches?per_page=100"));
         var names = json.Select(b => b["name"]?.ToString()).Where(n => !string.IsNullOrEmpty(n)).ToList();
         // develop first: that is where the nightly images come from.
         var ordered = names.OrderBy(n => n switch { "develop" => 0, "main" => 1, _ => 2 }).ThenBy(n => n, StringComparer.Ordinal);

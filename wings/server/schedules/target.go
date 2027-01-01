@@ -10,8 +10,8 @@ import (
 
 	"emperror.dev/errors"
 
-	"github.com/mythicalltd/featherwings/internal/ufs"
-	"github.com/mythicalltd/featherwings/server/filesystem"
+	"github.com/mythicalltd/aegisonewings/internal/ufs"
+	"github.com/mythicalltd/aegisonewings/server/filesystem"
 )
 
 // Usage is the current resource usage of a server, in percent of its limits.

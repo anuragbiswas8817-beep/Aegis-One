@@ -18,8 +18,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/klauspost/pgzip"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 // Mode selects what is included in a node-level archive.
@@ -311,7 +311,7 @@ func fail(info *Info, err error) error {
 
 func writeInfoFile(tw *tar.Writer, info *Info) error {
 	cfg := config.Get()
-	body := fmt.Sprintf(`FeatherWings Node Backup
+	body := fmt.Sprintf(`AegisOneWings Node Backup
 UUID: %s
 Mode: %s
 Migration: %v
@@ -336,7 +336,7 @@ Config: %s
 }
 
 func writeMigrationExtras(tw *tar.Writer, info *Info) error {
-	mig := fmt.Sprintf(`FeatherWings Migration Package
+	mig := fmt.Sprintf(`AegisOneWings Migration Package
 UUID: %s
 Created: %s
 Source Host: %s
@@ -344,16 +344,16 @@ Source Host: %s
 	if err := writeBytes(tw, migrationInfo, []byte(mig)); err != nil {
 		return err
 	}
-	readme := `FeatherWings Node Migration
+	readme := `AegisOneWings Node Migration
 ===========================
 
 1. Copy this archive to the destination host (scp, rsync, or SFTP).
-2. Install FeatherWings on the destination (installer or apt package).
-3. Place the archive under /var/lib/featherpanel/wings_migrations/ (or pass the path).
-4. Stop featherwings, then restore:
-     featherwings node-backup import --file /path/to/archive.tar.gz
+2. Install AegisOneWings on the destination (installer or apt package).
+3. Place the archive under /var/lib/aegisone/wings_migrations/ (or pass the path).
+4. Stop aegisonewings, then restore:
+     aegisonewings node-backup import --file /path/to/archive.tar.gz
    or use the installer: Wings > Backup Manager > Import Migration
-5. Start featherwings and update the node FQDN/IP in FeatherPanel if it changed.
+5. Start aegisonewings and update the node FQDN/IP in AegisOne if it changed.
 `
 	return writeBytes(tw, migrationReadme, []byte(readme))
 }

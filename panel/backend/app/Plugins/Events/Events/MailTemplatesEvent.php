@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class MailTemplatesEvent implements PluginEvent
      */
     public static function onMailTemplatesRetrieved(): string
     {
-        return 'featherpanel:admin:mail_templates:retrieved';
+        return 'aegisone:admin:mail_templates:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class MailTemplatesEvent implements PluginEvent
      */
     public static function onMailTemplateRetrieved(): string
     {
-        return 'featherpanel:admin:mail_templates:template:retrieved';
+        return 'aegisone:admin:mail_templates:template:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class MailTemplatesEvent implements PluginEvent
      */
     public static function onMailTemplateCreated(): string
     {
-        return 'featherpanel:admin:mail_templates:template:created';
+        return 'aegisone:admin:mail_templates:template:created';
     }
 
     /**
@@ -51,7 +51,7 @@ class MailTemplatesEvent implements PluginEvent
      */
     public static function onMailTemplateUpdated(): string
     {
-        return 'featherpanel:admin:mail_templates:template:updated';
+        return 'aegisone:admin:mail_templates:template:updated';
     }
 
     /**
@@ -59,7 +59,7 @@ class MailTemplatesEvent implements PluginEvent
      */
     public static function onMailTemplateDeleted(): string
     {
-        return 'featherpanel:admin:mail_templates:template:deleted';
+        return 'aegisone:admin:mail_templates:template:deleted';
     }
 
     // Mail Templates Error Events
@@ -68,7 +68,7 @@ class MailTemplatesEvent implements PluginEvent
      */
     public static function onMailTemplatesError(): string
     {
-        return 'featherpanel:admin:mail_templates:error';
+        return 'aegisone:admin:mail_templates:error';
     }
 
     /**
@@ -76,6 +76,6 @@ class MailTemplatesEvent implements PluginEvent
      */
     public static function onMailTemplateNotFound(): string
     {
-        return 'featherpanel:admin:mail_templates:template:not:found';
+        return 'aegisone:admin:mail_templates:template:not:found';
     }
 }

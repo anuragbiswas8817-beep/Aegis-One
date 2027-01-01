@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,8 +16,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 module.exports = {
   apps: [
     {
-      name: "featherpanel-frontendv2",
-      cwd: "/var/www/featherpanel/frontendv2",
+      name: "aegisone-frontendv2",
+      cwd: "/var/www/aegisone/frontendv2",
 
       // Run Next.js directly
       script: "node_modules/next/dist/bin/next",

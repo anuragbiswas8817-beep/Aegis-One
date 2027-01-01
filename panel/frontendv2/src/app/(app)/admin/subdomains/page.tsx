@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,15 +20,15 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { PageCard } from '@/components/featherui/PageCard';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from '@/components/ui/sheet';
 import { Card } from '@/components/ui/card';
@@ -56,7 +56,7 @@ import axios from 'axios';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { usePersistedListFilters } from '@/hooks/usePersistedListFilters';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { formatApiDate } from '@/lib/dateUtils';
 
 export interface SubdomainSpellMapping {
@@ -129,7 +129,7 @@ interface Pagination {
     hasPrev: boolean;
 }
 
-const SUBDOMAINS_LIST_FILTERS_KEY = 'featherpanel_admin_subdomains_filters_v1';
+const SUBDOMAINS_LIST_FILTERS_KEY = 'aegisone_admin_subdomains_filters_v1';
 const SUBDOMAINS_LIST_FILTERS_DEFAULTS = {
     searchQuery: '',
     page: 1,
@@ -603,7 +603,7 @@ export default function AdminSubdomainsPage() {
                                             : t('admin.subdomains.statusInactive'),
                                         className: Number(domain.is_active)
                                             ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-400'
-                                            : 'bg-zinc-500/10 text-zinc-600 border-[var(--fp-surface-border)]',
+                                            : 'bg-zinc-500/10 text-zinc-600 border-[var(--aegisone-surface-border)]',
                                     },
                                     {
                                         label: `${t('admin.subdomains.mappingsColumn')}: ${domain.spells?.length || 0}`,
@@ -719,7 +719,7 @@ export default function AdminSubdomainsPage() {
                                     <Input
                                         id='cf-key'
                                         type='password'
-                                        data-fp-sensitive=''
+                                        data-aegisone-sensitive=''
                                         value={settingsForm.cloudflare_api_key}
                                         onChange={(e) =>
                                             setSettingsForm({ ...settingsForm, cloudflare_api_key: e.target.value })
@@ -755,7 +755,7 @@ export default function AdminSubdomainsPage() {
                                 <p className='text-muted-foreground text-xs'>{t('admin.subdomains.cloudflareHint')}</p>
                             </div>
                             <div className='flex justify-end'>
-                                <Button onClick={handleSaveSettings} loading={savingSettings} data-fp-save-shortcut>
+                                <Button onClick={handleSaveSettings} loading={savingSettings} data-aegisone-save-shortcut>
                                     {t('admin.subdomains.save')}
                                 </Button>
                             </div>
@@ -825,7 +825,7 @@ export default function AdminSubdomainsPage() {
                         </SheetTitle>
                         <SheetDescription>{t('admin.subdomains.drawerDescription')}</SheetDescription>
                     </SheetHeader>
-                    <form onSubmit={handleCreateEdit} className='space-y-6 pt-4' data-fp-save-shortcut>
+                    <form onSubmit={handleCreateEdit} className='space-y-6 pt-4' data-aegisone-save-shortcut>
                         <div className='space-y-4'>
                             <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
                                 <div className='space-y-2'>
@@ -877,7 +877,7 @@ export default function AdminSubdomainsPage() {
 
                             <div className='bg-border/50 h-px' />
 
-                            <div className='fp-surface space-y-4 rounded-lg border border-[var(--fp-surface-border)] p-6'>
+                            <div className='aegisone-surface space-y-4 rounded-lg border border-[var(--aegisone-surface-border)] p-6'>
                                 <div className='flex items-center justify-between'>
                                     <Label className='text-foreground/80 flex items-center gap-2 font-semibold'>
                                         <Cloud className='text-primary h-4 w-4' />
@@ -927,7 +927,7 @@ export default function AdminSubdomainsPage() {
                                     {domainForm.spells.map((mapping, idx) => (
                                         <div
                                             key={idx}
-                                            className='group/mapping bg-foreground/[0.02] rounded-lg border border-[var(--fp-surface-border)] p-6 transition-all hover:border-[var(--fp-surface-border)] hover:bg-white/4'
+                                            className='group/mapping bg-foreground/[0.02] rounded-lg border border-[var(--aegisone-surface-border)] p-6 transition-all hover:border-[var(--aegisone-surface-border)] hover:bg-white/4'
                                         >
                                             <div className='mb-6 flex items-start justify-between gap-4'>
                                                 <div className='flex-1'>
@@ -1016,7 +1016,7 @@ export default function AdminSubdomainsPage() {
                                         </div>
                                     ))}
                                     {domainForm.spells.length === 0 && (
-                                        <div className='rounded-lg border border-dashed border-[var(--fp-surface-border)] py-12 text-center'>
+                                        <div className='rounded-lg border border-dashed border-[var(--aegisone-surface-border)] py-12 text-center'>
                                             <Zap className='text-muted-foreground/20 mx-auto mb-3 h-8 w-8' />
                                             <p className='text-muted-foreground text-sm'>
                                                 {t('admin.subdomains.spellRequired')}
@@ -1051,7 +1051,7 @@ export default function AdminSubdomainsPage() {
                                 {domainEntries.map((entry) => (
                                     <div
                                         key={entry.uuid}
-                                        className='fp-surface-inset hover:bg-muted/50 flex items-center justify-between rounded-lg border p-4 transition-colors'
+                                        className='aegisone-surface-inset hover:bg-muted/50 flex items-center justify-between rounded-lg border p-4 transition-colors'
                                     >
                                         <div className='min-w-0 space-y-1'>
                                             <div className='text-primary flex items-center gap-2 truncate font-mono text-sm font-semibold'>

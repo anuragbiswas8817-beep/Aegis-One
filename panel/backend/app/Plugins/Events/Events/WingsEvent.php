@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsNodeUtilizationRetrieved(): string
     {
-        return 'featherpanel:wings:node:utilization:retrieved';
+        return 'aegisone:wings:node:utilization:retrieved';
     }
 
     /**
@@ -35,7 +35,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsDockerDiskUsageRetrieved(): string
     {
-        return 'featherpanel:wings:docker:disk:usage:retrieved';
+        return 'aegisone:wings:docker:disk:usage:retrieved';
     }
 
     /**
@@ -43,7 +43,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsDockerPruneCompleted(): string
     {
-        return 'featherpanel:wings:docker:prune:completed';
+        return 'aegisone:wings:docker:prune:completed';
     }
 
     /**
@@ -51,7 +51,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsNodeIpsRetrieved(): string
     {
-        return 'featherpanel:wings:node:ips:retrieved';
+        return 'aegisone:wings:node:ips:retrieved';
     }
 
     /**
@@ -59,7 +59,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsNodeSystemInfoRetrieved(): string
     {
-        return 'featherpanel:wings:node:system:info:retrieved';
+        return 'aegisone:wings:node:system:info:retrieved';
     }
 
     // Wings Server Events
@@ -68,7 +68,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsServerInfoRetrieved(): string
     {
-        return 'featherpanel:wings:server:info:retrieved';
+        return 'aegisone:wings:server:info:retrieved';
     }
 
     /**
@@ -76,7 +76,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsServerInstallRetrieved(): string
     {
-        return 'featherpanel:wings:server:install:retrieved';
+        return 'aegisone:wings:server:install:retrieved';
     }
 
     /**
@@ -84,7 +84,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsServerInstallCompleted(): string
     {
-        return 'featherpanel:wings:server:install:completed';
+        return 'aegisone:wings:server:install:completed';
     }
 
     /**
@@ -92,7 +92,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsRemoteServersRetrieved(): string
     {
-        return 'featherpanel:wings:servers:remote:retrieved';
+        return 'aegisone:wings:servers:remote:retrieved';
     }
 
     /**
@@ -100,7 +100,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsServersResetCompleted(): string
     {
-        return 'featherpanel:wings:servers:reset:completed';
+        return 'aegisone:wings:servers:reset:completed';
     }
 
     /**
@@ -108,7 +108,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsServerStatusUpdated(): string
     {
-        return 'featherpanel:wings:server:status:updated';
+        return 'aegisone:wings:server:status:updated';
     }
 
     /**
@@ -116,7 +116,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsServerStatusRetrieved(): string
     {
-        return 'featherpanel:wings:server:status:retrieved';
+        return 'aegisone:wings:server:status:retrieved';
     }
 
     // Wings Backup Events
@@ -125,7 +125,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsBackupUploadInfoRetrieved(): string
     {
-        return 'featherpanel:wings:backup:upload:info:retrieved';
+        return 'aegisone:wings:backup:upload:info:retrieved';
     }
 
     /**
@@ -133,7 +133,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsBackupCompletionReported(): string
     {
-        return 'featherpanel:wings:backup:completion:reported';
+        return 'aegisone:wings:backup:completion:reported';
     }
 
     /**
@@ -141,7 +141,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsBackupRestorationReported(): string
     {
-        return 'featherpanel:wings:backup:restoration:reported';
+        return 'aegisone:wings:backup:restoration:reported';
     }
 
     // Wings Activity Events
@@ -150,7 +150,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsActivityLogged(): string
     {
-        return 'featherpanel:wings:activity:logged';
+        return 'aegisone:wings:activity:logged';
     }
 
     // Wings SFTP Events
@@ -159,7 +159,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsSftpAuthentication(): string
     {
-        return 'featherpanel:wings:sftp:authentication';
+        return 'aegisone:wings:sftp:authentication';
     }
 
     // Wings Error Events
@@ -168,7 +168,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsError(): string
     {
-        return 'featherpanel:wings:error';
+        return 'aegisone:wings:error';
     }
 
     /**
@@ -176,7 +176,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsServerError(): string
     {
-        return 'featherpanel:wings:server:error';
+        return 'aegisone:wings:server:error';
     }
 
     /**
@@ -184,7 +184,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsNodeError(): string
     {
-        return 'featherpanel:wings:node:error';
+        return 'aegisone:wings:node:error';
     }
 
     // Wings Connection Events
@@ -193,7 +193,7 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsNodeConnectionStatus(): string
     {
-        return 'featherpanel:wings:node:connection:status';
+        return 'aegisone:wings:node:connection:status';
     }
 
     /**
@@ -201,6 +201,6 @@ class WingsEvent implements PluginEvent
      */
     public static function onWingsServerConnectionStatus(): string
     {
-        return 'featherpanel:wings:server:connection:status';
+        return 'aegisone:wings:server:connection:status';
     }
 }

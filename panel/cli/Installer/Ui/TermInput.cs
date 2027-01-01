@@ -1,9 +1,9 @@
 using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Installer.Ui;
+namespace AegisOneCli.Installer.Ui;
 
 /// <summary>A mouse event in 0-based screen cells. Wheel events have <see cref="Wheel"/> set to -1 (up) or 1 (down).</summary>
 public readonly record struct MouseEvent(int X, int Y, bool Press, int Button, int Wheel, bool Motion = false)
@@ -15,7 +15,7 @@ public readonly record struct MouseEvent(int X, int Y, bool Press, int Button, i
 /// Keyboard and mouse input for the TUI and the prompts. Mouse reporting uses xterm SGR mode (1000 + 1006):
 /// the terminal sends ESC [ &lt; b ; x ; y M|m, which Console.ReadKey hands over as Escape followed by plain
 /// characters; those are put back together here. A lone Escape (the key) stays an Escape.
-/// Set FEATHERCLI_NO_MOUSE=1 to keep the terminal's own text selection.
+/// Set AEGISONECLI_NO_MOUSE=1 to keep the terminal's own text selection.
 /// </summary>
 public static partial class TermInput
 {
@@ -38,7 +38,7 @@ public static partial class TermInput
     /// <param name="motion">Also report pointer movement without a button pressed (hover). Only the dashboard asks for it.</param>
     public static void EnableMouse(bool motion = false)
     {
-        if (Environment.GetEnvironmentVariable("FEATHERCLI_NO_MOUSE") == "1" || Console.IsOutputRedirected) return;
+        if (Environment.GetEnvironmentVariable("AEGISONECLI_NO_MOUSE") == "1" || Console.IsOutputRedirected) return;
         if (!MouseEnabled) Console.Write("\u001b[?1000h\u001b[?1006h");
         if (motion && !MotionEnabled) Console.Write("\u001b[?1003h");
         MouseEnabled = true;
@@ -53,8 +53,8 @@ public static partial class TermInput
     }
 
     /// <summary>Blocks for the next key or mouse event; returns a <see cref="ConsoleKeyInfo"/> or a <see cref="MouseEvent"/>.</summary>
-    /// <summary>FEATHERCLI_DEBUG_KEYS=1 writes every key as .NET sees it to install.log, for keys that don't type.</summary>
-    private static readonly bool DebugKeys = Environment.GetEnvironmentVariable("FEATHERCLI_DEBUG_KEYS") == "1";
+    /// <summary>AEGISONECLI_DEBUG_KEYS=1 writes every key as .NET sees it to install.log, for keys that don't type.</summary>
+    private static readonly bool DebugKeys = Environment.GetEnvironmentVariable("AEGISONECLI_DEBUG_KEYS") == "1";
 
     public static object Read()
     {

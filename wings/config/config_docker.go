@@ -38,11 +38,11 @@ type DockerNetworkConfiguration struct {
 	// The name of the network to use. If this network already exists it will not
 	// be created. If it is not found, a new network will be created using the interface
 	// defined.
-	Name   string `default:"featherpanel_nw"`
+	Name   string `default:"aegisone_nw"`
 	ISPN   bool   `default:"false" yaml:"ispn"`
 	IPv6   bool   `default:"true" yaml:"IPv6"`
 	Driver string `default:"bridge"`
-	Mode   string `default:"featherpanel_nw" yaml:"network_mode"`
+	Mode   string `default:"aegisone_nw" yaml:"network_mode"`
 	// IsInternal, when true, creates an internal-only network: containers cannot
 	// reach the internet (e.g. Minecraft auth to api.minecraftservices.com will fail).
 	// Leave false for game servers that need outbound access.
@@ -123,7 +123,7 @@ type DockerConfiguration struct {
 	// enabled.
 	//
 	// If the value is blank, the daemon's user namespace remapping configuration is used,
-	// if the value is "host", then the featherpanel containers are started with user namespace
+	// if the value is "host", then the aegisone containers are started with user namespace
 	// remapping disabled
 	UsernsMode string `default:"" json:"userns_mode" yaml:"userns_mode"`
 
@@ -179,7 +179,7 @@ func (l *DockerLogConfiguration) UnmarshalYAML(unmarshal func(interface{}) error
 }
 
 // RuntimeReconciliationConfiguration controls detection and recovery of Docker
-// runtime desynchronization (FeatherPanel#199).
+// runtime desynchronization (AegisOne#199).
 type RuntimeReconciliationConfiguration struct {
 	// Enabled turns on the periodic runtime reconciliation cron. Defaults to true.
 	Enabled bool `default:"true" json:"enabled" yaml:"enabled"`

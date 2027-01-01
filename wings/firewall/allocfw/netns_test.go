@@ -19,7 +19,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mythicalltd/featherwings/environment"
+	"github.com/mythicalltd/aegisonewings/environment"
 )
 
 func requireNetns(t *testing.T) Runner {
@@ -100,22 +100,22 @@ func TestNetnsReconcile(t *testing.T) {
 	}
 	parent := sh(t, r, "iptables", "-S", ParentChain)
 	t.Logf("DOCKER-USER after reconcile:\n%s", parent)
-	t.Logf("FEATHER-ALLOC:\n%s", sh(t, r, "iptables", "-S", "FEATHER-ALLOC"))
-	t.Logf("FEATHER-ALLOC6:\n%s", sh(t, r, "ip6tables", "-S", "FEATHER-ALLOC6"))
+	t.Logf("AEGISONE-ALLOC:\n%s", sh(t, r, "iptables", "-S", "AEGISONE-ALLOC"))
+	t.Logf("AEGISONE-ALLOC6:\n%s", sh(t, r, "ip6tables", "-S", "AEGISONE-ALLOC6"))
 	// The jump goes before the first rule that ends DOCKER-USER (here the
 	// RETURN for established traffic), so it is always reached before the DROP.
 	lines := strings.Split(strings.TrimSpace(parent), "\n")
-	if len(lines) != 4 || !strings.Contains(lines[1], "-j FEATHER-ALLOC") || !strings.Contains(lines[3], "-j DROP") {
+	if len(lines) != 4 || !strings.Contains(lines[1], "-j AEGISONE-ALLOC") || !strings.Contains(lines[3], "-j DROP") {
 		t.Fatalf("jump not placed before the DROP rule:\n%s", parent)
 	}
-	chain := sh(t, r, "iptables", "-S", "FEATHER-ALLOC")
-	for _, want := range []string{"-p tcp", "-p udp", "25565:25566", "203.0.113.5", "19132", "featherwings-alloc", "-j ACCEPT"} {
+	chain := sh(t, r, "iptables", "-S", "AEGISONE-ALLOC")
+	for _, want := range []string{"-p tcp", "-p udp", "25565:25566", "203.0.113.5", "19132", "aegisonewings-alloc", "-j ACCEPT"} {
 		if !strings.Contains(chain, want) {
-			t.Errorf("FEATHER-ALLOC misses %q:\n%s", want, chain)
+			t.Errorf("AEGISONE-ALLOC misses %q:\n%s", want, chain)
 		}
 	}
-	if !strings.Contains(sh(t, r, "ip6tables", "-S", "FEATHER-ALLOC6"), "--ctorigdstport 25565") {
-		t.Error("FEATHER-ALLOC6 misses port 25565")
+	if !strings.Contains(sh(t, r, "ip6tables", "-S", "AEGISONE-ALLOC6"), "--ctorigdstport 25565") {
+		t.Error("AEGISONE-ALLOC6 misses port 25565")
 	}
 
 	// Idempotent: a second run changes nothing.
@@ -128,16 +128,16 @@ func TestNetnsReconcile(t *testing.T) {
 	}
 
 	// Drift: jump deleted, a duplicate jump and a foreign rule in our chain.
-	sh(t, r, "iptables", "-D", ParentChain, "-m", "comment", "--comment", Comment, "-j", "FEATHER-ALLOC")
-	sh(t, r, "ip6tables", "-I", ParentChain, "1", "-m", "comment", "--comment", Comment, "-j", "FEATHER-ALLOC6")
-	sh(t, r, "iptables", "-A", "FEATHER-ALLOC", "-p", "tcp", "--dport", "3306", "-j", "ACCEPT")
+	sh(t, r, "iptables", "-D", ParentChain, "-m", "comment", "--comment", Comment, "-j", "AEGISONE-ALLOC")
+	sh(t, r, "ip6tables", "-I", ParentChain, "1", "-m", "comment", "--comment", Comment, "-j", "AEGISONE-ALLOC6")
+	sh(t, r, "iptables", "-A", "AEGISONE-ALLOC", "-p", "tcp", "--dport", "3306", "-j", "ACCEPT")
 	if p, err := rec.Reconcile(ctx, false); err != nil || !p.Changed {
 		t.Fatalf("heal: %v %+v", err, p)
 	}
 	if save(t, r, "iptables") != before4 {
 		t.Fatalf("ipv4 not healed:\n%s\nwant:\n%s", save(t, r, "iptables"), before4)
 	}
-	if n := strings.Count(sh(t, r, "ip6tables", "-S", ParentChain), "-j FEATHER-ALLOC6"); n != 1 {
+	if n := strings.Count(sh(t, r, "ip6tables", "-S", ParentChain), "-j AEGISONE-ALLOC6"); n != 1 {
 		t.Fatalf("ipv6 jumps after heal: %d", n)
 	}
 
@@ -146,7 +146,7 @@ func TestNetnsReconcile(t *testing.T) {
 	if _, err := rec.Reconcile(ctx, false); err != nil {
 		t.Fatal(err)
 	}
-	chain = sh(t, r, "iptables", "-S", "FEATHER-ALLOC")
+	chain = sh(t, r, "iptables", "-S", "AEGISONE-ALLOC")
 	if strings.Contains(chain, "25565") || !strings.Contains(chain, "30000") {
 		t.Fatalf("chain not updated:\n%s", chain)
 	}
@@ -162,7 +162,7 @@ func TestNetnsReconcile(t *testing.T) {
 			t.Errorf("%s: chain %s still exists", bin, spec.Chain)
 		}
 		parent := sh(t, r, bin, "-S", ParentChain)
-		if strings.Contains(parent, "FEATHER-ALLOC") || !strings.Contains(parent, "-j DROP") || !strings.Contains(parent, "RELATED,ESTABLISHED") {
+		if strings.Contains(parent, "AEGISONE-ALLOC") || !strings.Contains(parent, "-j DROP") || !strings.Contains(parent, "RELATED,ESTABLISHED") {
 			t.Errorf("%s: DOCKER-USER after disable:\n%s", bin, parent)
 		}
 	}

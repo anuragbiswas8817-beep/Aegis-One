@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,8 +19,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { Download, Loader2, Trash2, Upload } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -284,7 +284,7 @@ export function VdsMyIsosCard({ vmId, features, canSettings, onMounted }: VdsMyI
                                 </div>
                             )}
                             {canAdd && addMode !== null && iso && (
-                                <div className='fp-surface-inset space-y-3 rounded-lg border p-3'>
+                                <div className='aegisone-surface-inset space-y-3 rounded-lg border p-3'>
                                     {addMode === 'upload' ? (
                                         <div className='space-y-1.5'>
                                             <input

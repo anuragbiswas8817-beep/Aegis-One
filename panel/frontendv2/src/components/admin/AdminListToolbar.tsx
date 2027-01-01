@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useState, type ReactNode } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
-import { Input } from '@/components/featherui/Input';
+import { Input } from '@/components/aegisoneui/Input';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
@@ -57,7 +57,7 @@ export function AdminListToolbar({
     const [filtersOpen, setFiltersOpen] = useState(false);
 
     return (
-        <div className={cn('fp-list-toolbar', className)}>
+        <div className={cn('aegisone-list-toolbar', className)}>
             <div className={cn('flex flex-col items-stretch gap-2', !stacked && 'sm:flex-row sm:items-center')}>
                 <div className='flex w-full flex-1 items-center gap-2'>
                     <div className='group relative w-full flex-1'>
@@ -116,7 +116,7 @@ export function AdminListToolbar({
             {selectedCount > 0 && (
                 <div
                     role='status'
-                    className='fp-surface-solid mt-2 flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2'
+                    className='aegisone-surface-solid mt-2 flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2'
                 >
                     <span className='text-foreground text-sm font-semibold tabular-nums'>{selectedCount}</span>
                     <span className='text-muted-foreground text-sm'>{t('admin.list_toolbar.selected')}</span>

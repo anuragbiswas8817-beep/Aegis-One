@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class UserSshKeyEvent implements PluginEvent
      */
     public static function onUserSshKeyCreated(): string
     {
-        return 'featherpanel:user:ssh_key:created';
+        return 'aegisone:user:ssh_key:created';
     }
 
     /**
@@ -35,7 +35,7 @@ class UserSshKeyEvent implements PluginEvent
      */
     public static function onUserSshKeyUpdated(): string
     {
-        return 'featherpanel:user:ssh_key:updated';
+        return 'aegisone:user:ssh_key:updated';
     }
 
     /**
@@ -43,7 +43,7 @@ class UserSshKeyEvent implements PluginEvent
      */
     public static function onUserSshKeyDeleted(): string
     {
-        return 'featherpanel:user:ssh_key:deleted';
+        return 'aegisone:user:ssh_key:deleted';
     }
 
     // Error Events
@@ -52,6 +52,6 @@ class UserSshKeyEvent implements PluginEvent
      */
     public static function onUserSshKeyError(): string
     {
-        return 'featherpanel:user:ssh_key:error';
+        return 'aegisone:user:ssh_key:error';
     }
 }

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -35,7 +35,7 @@ use App\Plugins\Events\Events\WingsEvent;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use App\Services\Spells\SpellConfigurationResolver;
-use App\Services\FeatherProxy\FeatherProxySpellSync;
+use App\Services\AegisOneProxy\AegisOneProxySpellSync;
 
 #[OA\Schema(
     schema: 'WingsServerConfig',
@@ -181,8 +181,8 @@ class WingsServerInfoController
 
         // Private networks that add servers through spell configurations. Wings asks for this
         // configuration right before it creates the container, so a server that just joined is
-        // pushed to the FeatherProxy agents first and its container starts attached.
-        FeatherProxySpellSync::sync($server, $node);
+        // pushed to the AegisOneProxy agents first and its container starts attached.
+        AegisOneProxySpellSync::sync($server, $node);
         $spell = $scoped['spell'];
 
         // Get realm information
@@ -219,13 +219,13 @@ class WingsServerInfoController
         // Parse spell startup configuration (from spell.startup field)
         // Prefer server-specific startup command if set, otherwise fallback to spell startup
         if ($scoped['startup'] !== null) {
-            $startupCommand = $scoped['startup'] . ' # Added by FeatherPanel (Spell Configuration)';
+            $startupCommand = $scoped['startup'] . ' # Added by AegisOne (Spell Configuration)';
         } elseif (!empty($server['startup'])) {
-            $startupCommand = $server['startup'] . ' # Added by FeatherPanel (Server Startup)';
+            $startupCommand = $server['startup'] . ' # Added by AegisOne (Server Startup)';
         } elseif (!empty($spell['startup'])) {
-            $startupCommand = $spell['startup'] . ' # Added by FeatherPanel (Spell Startup)';
+            $startupCommand = $spell['startup'] . ' # Added by AegisOne (Spell Startup)';
         } else {
-            $startupCommand = '# Added by FeatherPanel (No Startup Command)';
+            $startupCommand = '# Added by AegisOne (No Startup Command)';
         }
 
         // Replace placeholders in startup command

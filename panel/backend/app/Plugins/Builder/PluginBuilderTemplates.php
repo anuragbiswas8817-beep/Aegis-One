@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -161,7 +161,7 @@ class PluginBuilderTemplates
                 'description' => $description,
                 'authors' => ['Plugin Builder'],
                 'website' => '',
-                'icon' => 'https://github.com/featherpanel-com.png',
+                'icon' => 'https://github.com/aegisone-com.png',
                 'min_panel_version' => '1.5.6',
                 'max_panel_version' => '',
                 'flags' => ['hasEvents'],
@@ -232,7 +232,7 @@ class PluginBuilderTemplates
             'widget_id' => 'stats_card',
         ]];
         $spec['assets'] = [
-            'css' => ".serverstats-compact .fp-stat { padding: 0.75rem; }\n",
+            'css' => ".serverstats-compact .aegisone-stat { padding: 0.75rem; }\n",
             'js' => '',
         ];
 
@@ -556,7 +556,7 @@ class PluginBuilderTemplates
             [
                 'id' => 'files_players',
                 'kind' => 'action',
-                'target' => 'fp:files:contextmenu',
+                'target' => 'aegisone:files:contextmenu',
                 'label' => 'Online players',
                 'graph_id' => '',
                 'route_id' => 'players',
@@ -1378,7 +1378,7 @@ class PluginBuilderTemplates
         );
         $spec['power_actions'] = [[
             'id' => 'confirm_kill',
-            'target' => 'fp:server:power',
+            'target' => 'aegisone:server:power',
             'when' => 'kill',
             'cancel_message' => 'Really kill this server? Unsaved progress may be lost.',
         ]];
@@ -1393,7 +1393,7 @@ class PluginBuilderTemplates
             'blocks' => [
                 ['id' => 'head', 'type' => 'heading', 'props' => ['text' => 'Power guard', 'level' => 1]],
                 ['id' => 'help', 'type' => 'text', 'props' => [
-                    'text' => 'Architecture → Power SDK guards registers a FeatherPanel action on fp:server:power. When the action matches "kill", the browser asks for confirmation before continuing.',
+                    'text' => 'Architecture → Power SDK guards registers a AegisOne action on aegisone:server:power. When the action matches "kill", the browser asks for confirmation before continuing.',
                 ]],
                 ['id' => 'alert', 'type' => 'alert', 'props' => [
                     'tone' => 'info',
@@ -1836,7 +1836,7 @@ foreach ($rows as $row) {
     }
     try {
         $ch = curl_init('https://api.modrinth.com/v2/project/' . rawurlencode($projectId) . '/version');
-        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_HTTPHEADER => ['Accept: application/json', 'User-Agent: FeatherPanel-Studio']]);
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_HTTPHEADER => ['Accept: application/json', 'User-Agent: AegisOne-Studio']]);
         $raw = curl_exec($ch);
         $versions = json_decode((string) $raw, true);
         if (!is_array($versions) || !isset($versions[0]) || !is_array($versions[0])) {
@@ -2019,7 +2019,7 @@ PHP;
                 'type' => 'text',
                 'description' => 'Sent to the server console after Start (power action = start).',
                 'required' => true,
-                'default' => 'say Hello from FeatherPanel plugin',
+                'default' => 'say Hello from AegisOne plugin',
                 'scope' => 'global',
                 'options' => [],
                 'validation' => [],
@@ -2043,9 +2043,9 @@ PHP;
             'id' => 'on_power',
             'name' => 'On power action',
             'nodes' => [
-                self::node('start', 'panel_event', 0, 100, ['event' => 'featherpanel:server:power:action']),
+                self::node('start', 'panel_event', 0, 100, ['event' => 'aegisone:server:power:action']),
                 self::node('note', 'comment', 0, 220, [
-                    'text' => 'Listens for featherpanel:server:power:action. Only continues when action is start.',
+                    'text' => 'Listens for aegisone:server:power:action. Only continues when action is start.',
                 ]),
                 self::node('action', 'object_op', 220, 220, ['op' => 'get', 'key' => 'action']),
                 self::node('want', 'literal', 220, 320, ['kind' => 'string', 'value' => 'start']),
@@ -2077,7 +2077,7 @@ PHP;
         ]];
         $spec['events'] = [[
             'id' => 'power',
-            'event' => 'featherpanel:server:power:action',
+            'event' => 'aegisone:server:power:action',
             'mode' => 'listen',
             'action' => 'graph',
             'message' => '',
@@ -2096,7 +2096,7 @@ PHP;
             'blocks' => [
                 ['id' => 'head', 'type' => 'heading', 'props' => ['text' => 'Power on → console command', 'level' => 1]],
                 ['id' => 'help', 'type' => 'text', 'props' => [
-                    'text' => "How it works:\n1. Someone presses Start on a server.\n2. FeatherPanel emits the power action event.\n3. This plugin checks that the action is start and that the setting is enabled.\n4. It sends your console command to that server.\n\nOpen Architecture → Events to see the listener, and Logic → On power action for the graph.",
+                    'text' => "How it works:\n1. Someone presses Start on a server.\n2. AegisOne emits the power action event.\n3. This plugin checks that the action is start and that the setting is enabled.\n4. It sends your console command to that server.\n\nOpen Architecture → Events to see the listener, and Logic → On power action for the graph.",
                 ]],
                 ['id' => 'alert', 'type' => 'alert', 'props' => [
                     'tone' => 'info',

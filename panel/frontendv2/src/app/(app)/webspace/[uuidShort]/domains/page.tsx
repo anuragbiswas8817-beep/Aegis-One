@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,8 +15,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { PageLoading } from '@/components/featherui/PageLoading';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import axios, { isAxiosError } from 'axios';
@@ -24,9 +24,9 @@ import { Globe, Save, Shield } from 'lucide-react';
 import { toast } from 'sonner';
 import { WebSpacePageHeader as PageHeader } from '@/components/webspace/WebSpacePageHeader';
 import { WebSpacePageTips } from '@/components/webspace/WebSpacePageTips';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select } from '@/components/ui/select-native';
@@ -325,7 +325,7 @@ export default function WebSpaceDomainsPage() {
                         {form.sslMode === 'dns01' && (
                             <p className='text-muted-foreground text-xs'>{t('webSpaces.settings.wildcardSslHelp')}</p>
                         )}
-                        <Button loading={saving} onClick={() => void saveDomains()} size='sm' data-fp-save-shortcut>
+                        <Button loading={saving} onClick={() => void saveDomains()} size='sm' data-aegisone-save-shortcut>
                             <Save className='mr-2 h-4 w-4' />
                             {t('webSpaces.settings.saveSettings')}
                         </Button>

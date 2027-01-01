@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -123,7 +123,7 @@ class ZCheckExpiredServers implements TimeTask
         // Find servers that have expired and are not already suspended
         $stmt = $pdo->prepare('
             SELECT id, uuid, name, owner_id, expires_at
-            FROM featherpanel_servers
+            FROM aegisone_servers
             WHERE expires_at IS NOT NULL
               AND expires_at <= NOW()
               AND suspended = 0
@@ -178,7 +178,7 @@ class ZCheckExpiredServers implements TimeTask
         // Find VM instances that have expired and are not already suspended
         $stmt = $pdo->prepare('
             SELECT id, vmid, vm_node_id, vm_type, hostname, user_uuid, expires_at
-            FROM featherpanel_vm_instances
+            FROM aegisone_vm_instances
             WHERE expires_at IS NOT NULL
               AND expires_at <= NOW()
               AND suspended = 0
@@ -247,10 +247,10 @@ class ZCheckExpiredServers implements TimeTask
         }
         $pdo = Database::getPdoConnection();
         $now = gmdate('Y-m-d H:i:s');
-        $stmt = $pdo->prepare('SELECT id, vmid, hostname, user_uuid, expires_at FROM featherpanel_vm_instances
+        $stmt = $pdo->prepare('SELECT id, vmid, hostname, user_uuid, expires_at FROM aegisone_vm_instances
             WHERE expires_at IS NOT NULL AND expires_at > :now AND expires_at <= :until AND suspended = 0 AND expiry_warned_at IS NULL');
         $stmt->execute(['now' => $now, 'until' => gmdate('Y-m-d H:i:s', time() + $days * 86400)]);
-        $mark = $pdo->prepare('UPDATE featherpanel_vm_instances SET expiry_warned_at = :now WHERE id = :id');
+        $mark = $pdo->prepare('UPDATE aegisone_vm_instances SET expiry_warned_at = :now WHERE id = :id');
         $count = 0;
         foreach ($stmt->fetchAll(\PDO::FETCH_ASSOC) as $vm) {
             $left = max(0, (int) ceil((strtotime((string) $vm['expires_at'] . ' UTC') - time()) / 86400));

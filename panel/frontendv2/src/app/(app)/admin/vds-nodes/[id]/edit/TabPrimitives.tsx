@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -79,8 +79,8 @@ interface TabBlankStateProps {
 
 export function TabBlankState({ title, description, icon: Icon = SearchX, action, className }: TabBlankStateProps) {
     return (
-        <div className={cn('fp-surface-inset rounded-lg border border-dashed px-6 py-12 text-center', className)}>
-            <div className='fp-icon-tile mx-auto mb-4 flex h-9 w-9 items-center justify-center rounded-lg'>
+        <div className={cn('aegisone-surface-inset rounded-lg border border-dashed px-6 py-12 text-center', className)}>
+            <div className='aegisone-icon-tile mx-auto mb-4 flex h-9 w-9 items-center justify-center rounded-lg'>
                 <Icon className='h-4 w-4' />
             </div>
             <h3 className='text-sm font-semibold tracking-tight'>{title}</h3>
@@ -101,7 +101,7 @@ interface TabHintCardProps {
 
 export function TabHintCard({ title, description, icon: Icon, className }: TabHintCardProps) {
     return (
-        <div className={cn('fp-surface-inset space-y-3 rounded-lg border p-4', className)}>
+        <div className={cn('aegisone-surface-inset space-y-3 rounded-lg border p-4', className)}>
             <div className='flex items-center gap-3'>
                 <div className='border-primary/20 bg-primary/10 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
                     <Icon className='text-primary h-4 w-4' />

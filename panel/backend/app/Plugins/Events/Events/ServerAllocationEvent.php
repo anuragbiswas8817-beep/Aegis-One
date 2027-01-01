@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class ServerAllocationEvent implements PluginEvent
      */
     public static function onServerAllocationDeleted(): string
     {
-        return 'featherpanel:user:server:allocation:deleted';
+        return 'aegisone:user:server:allocation:deleted';
     }
 
     /**
@@ -35,7 +35,7 @@ class ServerAllocationEvent implements PluginEvent
      */
     public static function onServerAllocationSetPrimary(): string
     {
-        return 'featherpanel:user:server:allocation:set_primary';
+        return 'aegisone:user:server:allocation:set_primary';
     }
 
     // Error Events
@@ -44,6 +44,6 @@ class ServerAllocationEvent implements PluginEvent
      */
     public static function onServerAllocationError(): string
     {
-        return 'featherpanel:user:server:allocation:error';
+        return 'aegisone:user:server:allocation:error';
     }
 }

@@ -8,10 +8,10 @@ import (
 	"emperror.dev/errors"
 	"github.com/goccy/go-json"
 
-	"github.com/mythicalltd/featherwings/events"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/events"
+	"github.com/mythicalltd/aegisonewings/system"
 
-	"github.com/mythicalltd/featherwings/server"
+	"github.com/mythicalltd/aegisonewings/server"
 )
 
 // RegisterListenerEvents will setup the server event listeners and expiration

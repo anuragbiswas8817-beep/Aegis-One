@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,8 +15,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { PageLoading } from '@/components/featherui/PageLoading';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import axios from 'axios';
@@ -37,16 +37,16 @@ import {
     Users,
     Shield,
 } from 'lucide-react';
-import { ResourceTable } from '@/components/featherui/ResourceCard';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ResourceTable } from '@/components/aegisoneui/ResourceCard';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { MailDnsProviderDialog } from '@/components/webspace/MailDnsProviderDialog';
 import { useClientPagination } from '@/hooks/useClientPagination';
 import { WebSpacePageHeader as PageHeader } from '@/components/webspace/WebSpacePageHeader';
 import { WebSpacePageTips } from '@/components/webspace/WebSpacePageTips';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import {
     DropdownMenu,
@@ -843,7 +843,7 @@ export default function WebSpaceEmailPage() {
                 )}
 
                 {dns?.client_settings && (
-                    <div className='fp-surface rounded-lg border p-4'>
+                    <div className='aegisone-surface rounded-lg border p-4'>
                         <h3 className='mb-2 text-sm font-medium'>{t('webSpaces.email.clientSettings')}</h3>
                         <p className='text-muted-foreground font-mono text-xs'>
                             {t('ui.webspace.email.iMAP')} {dns.client_settings.imap_host}:
@@ -860,7 +860,7 @@ export default function WebSpaceEmailPage() {
                         <p className='text-muted-foreground text-sm'>{t('webSpaces.email.deliverability.help')}</p>
                         <div className='grid grid-cols-1 gap-4'>
                             {deliverability.map((block) => (
-                                <div key={block.domain} className='fp-surface rounded-lg border p-4'>
+                                <div key={block.domain} className='aegisone-surface rounded-lg border p-4'>
                                     <div className='mb-3 flex flex-wrap items-center justify-between gap-2'>
                                         <p className='font-mono text-sm font-medium'>{block.domain}</p>
                                         <StatusBadge
@@ -917,7 +917,7 @@ export default function WebSpaceEmailPage() {
                         </div>
                         <div className='grid grid-cols-1 gap-4'>
                             {dns.domains.map((block) => (
-                                <div key={block.domain} className='fp-surface rounded-lg border p-4'>
+                                <div key={block.domain} className='aegisone-surface rounded-lg border p-4'>
                                     <div className='mb-2 flex flex-wrap items-center justify-between gap-2'>
                                         <p className='font-mono text-sm font-medium'>{block.domain}</p>
                                         <div className='flex flex-wrap items-center gap-2'>

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -400,7 +400,7 @@ class CreateScheduleTool implements ToolInterface
             'is_active' => 'Whether schedule is active (optional, default: true)',
             'only_when_online' => 'Only run when server is online (optional, default: false)',
             'command' => 'Command to execute (optional, creates a command task automatically)',
-            'tasks' => 'Array of tasks to create (optional). Each task object can have: action (required: power, backup, command, restart, kill, install, update, start, stop), payload (required for power/command; for backup use JSON {"type":"files","ignored_files":"*.log"} or {"type":"database","databases":"all"|[1,2],"directory":"/.featherpanel-database-backups"} or {"type":"full","databases":"all","include_metadata":true,"include_encrypted":false,"include_activities":false}), time_offset (optional, integer in minutes, default: 0 - delay before executing this task), continue_on_failure (optional, boolean, default: false - whether to continue executing subsequent tasks if this one fails). For power actions, you can use either {"action": "power", "payload": "start"} or {"action": "start"} directly.',
+            'tasks' => 'Array of tasks to create (optional). Each task object can have: action (required: power, backup, command, restart, kill, install, update, start, stop), payload (required for power/command; for backup use JSON {"type":"files","ignored_files":"*.log"} or {"type":"database","databases":"all"|[1,2],"directory":"/.aegisone-database-backups"} or {"type":"full","databases":"all","include_metadata":true,"include_encrypted":false,"include_activities":false}), time_offset (optional, integer in minutes, default: 0 - delay before executing this task), continue_on_failure (optional, boolean, default: false - whether to continue executing subsequent tasks if this one fails). For power actions, you can use either {"action": "power", "payload": "start"} or {"action": "start"} directly.',
         ];
     }
 }

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ class PluginSdkControllerCacheTest extends TestCase
     public function testJavascriptSetsEtagAndCacheHeaders(): void
     {
         $controller = new PluginSdkController();
-        $response = $controller->javascript(Request::create('/components/_sdk/featherpanel-plugin.js'));
+        $response = $controller->javascript(Request::create('/components/_sdk/aegisone-plugin.js'));
         $this->assertSame(200, $response->getStatusCode());
         $this->assertNotSame('', (string) $response->getEtag());
         $this->assertStringContainsString('max-age=3600', (string) $response->headers->get('Cache-Control'));
@@ -34,10 +34,10 @@ class PluginSdkControllerCacheTest extends TestCase
     public function testJavascriptReturnsNotModifiedWhenEtagMatches(): void
     {
         $controller = new PluginSdkController();
-        $first = $controller->javascript(Request::create('/components/_sdk/featherpanel-plugin.js'));
+        $first = $controller->javascript(Request::create('/components/_sdk/aegisone-plugin.js'));
         $etag = trim((string) $first->getEtag(), '"');
 
-        $request = Request::create('/components/_sdk/featherpanel-plugin.js');
+        $request = Request::create('/components/_sdk/aegisone-plugin.js');
         $request->headers->set('If-None-Match', '"' . $etag . '"');
         $second = $controller->javascript($request);
         $this->assertSame(304, $second->getStatusCode());

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,11 +18,11 @@
 namespace App\Chat;
 
 /**
- * MailList service/model for CRUD operations on the featherpanel_mail_list table.
+ * MailList service/model for CRUD operations on the aegisone_mail_list table.
  */
 class MailList
 {
-    private static string $table = 'featherpanel_mail_list';
+    private static string $table = 'aegisone_mail_list';
 
     public static function create(array $data): int | false
     {
@@ -142,7 +142,7 @@ class MailList
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT ml.id, ml.queue_id, mq.subject, mq.body, mq.status, mq.created_at 
                 FROM ' . self::$table . ' ml
-                INNER JOIN featherpanel_mail_queue mq ON ml.queue_id = mq.id
+                INNER JOIN aegisone_mail_queue mq ON ml.queue_id = mq.id
                 WHERE ml.user_uuid = :user_uuid';
         $params = ['user_uuid' => $userUuid];
 
@@ -171,7 +171,7 @@ class MailList
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT COUNT(*) 
                 FROM ' . self::$table . ' ml
-                INNER JOIN featherpanel_mail_queue mq ON ml.queue_id = mq.id
+                INNER JOIN aegisone_mail_queue mq ON ml.queue_id = mq.id
                 WHERE ml.user_uuid = :user_uuid';
         $params = ['user_uuid' => $userUuid];
 

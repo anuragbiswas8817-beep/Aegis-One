@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,9 +21,9 @@ import { GitBranch, History, Pin, RefreshCw, RotateCcw, ArrowUpCircle, Eye } fro
 import { toast } from 'sonner';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
@@ -86,7 +86,7 @@ export function SpellVersionsPanel({ spellId, onSpellChanged, hasUnsavedEdits = 
             setStatus(data.data.status);
             setRevisions(data.data.revisions ?? []);
             setSourceInput(
-                data.data.status?.source === 'feathercloud' ? (data.data.status.source_identifier ?? '') : '',
+                data.data.status?.source === 'aegisonecloud' ? (data.data.status.source_identifier ?? '') : '',
             );
         } catch (error) {
             toast.error(getApiErrorMessage(error, t, 'admin.spells.versions.load_failed'));
@@ -226,8 +226,8 @@ export function SpellVersionsPanel({ spellId, onSpellChanged, hasUnsavedEdits = 
     };
 
     const sourceLabel =
-        status?.source === 'feathercloud'
-            ? t('admin.spells.versions.source_feathercloud', { id: status.source_identifier ?? '' })
+        status?.source === 'aegisonecloud'
+            ? t('admin.spells.versions.source_aegisonecloud', { id: status.source_identifier ?? '' })
             : status?.source === 'url'
               ? t('admin.spells.versions.source_url', { url: status.source_identifier ?? '' })
               : t('admin.spells.versions.source_none');
@@ -312,14 +312,14 @@ export function SpellVersionsPanel({ spellId, onSpellChanged, hasUnsavedEdits = 
                             </div>
                             <div className='space-y-1'>
                                 <Label htmlFor='spell-version-source'>
-                                    {t('admin.spells.versions.feathercloud_link')}
+                                    {t('admin.spells.versions.aegisonecloud_link')}
                                 </Label>
                                 <div className='flex gap-2'>
                                     <Input
                                         id='spell-version-source'
                                         value={sourceInput}
                                         onChange={(e) => setSourceInput(e.target.value)}
-                                        placeholder={t('admin.spells.versions.feathercloud_placeholder')}
+                                        placeholder={t('admin.spells.versions.aegisonecloud_placeholder')}
                                     />
                                     <Button
                                         variant='outline'
@@ -335,7 +335,7 @@ export function SpellVersionsPanel({ spellId, onSpellChanged, hasUnsavedEdits = 
                                     </Button>
                                 </div>
                                 <p className='text-muted-foreground text-xs'>
-                                    {t('admin.spells.versions.feathercloud_help')}
+                                    {t('admin.spells.versions.aegisonecloud_help')}
                                 </p>
                             </div>
                         </div>

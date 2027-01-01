@@ -1,8 +1,8 @@
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ import { usePathname } from 'next/navigation';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
-import { PoweredByFeatherPanel } from '@/components/branding/PoweredByFeatherPanel';
+import { PoweredByAegisOne } from '@/components/branding/PoweredByAegisOne';
 import { ConfiguredLinks } from '@/components/branding/ConfiguredLinks';
 import { usePluginPublicPages } from '@/hooks/usePluginPublicPages';
 
@@ -151,7 +151,7 @@ export default function PublicSiteShell({ children, fillViewport = false }: Publ
                             </div>
                             <div className='flex flex-col items-start gap-3 md:items-end'>
                                 <ConfiguredLinks variant='footer' />
-                                <PoweredByFeatherPanel variant='footer' className='md:text-right' />
+                                <PoweredByAegisOne variant='footer' className='md:text-right' />
                             </div>
                         </div>
                     </div>

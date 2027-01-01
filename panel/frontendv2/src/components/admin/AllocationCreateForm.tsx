@@ -4,10 +4,10 @@
  */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,9 +24,9 @@ import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Label } from '@/components/ui/label';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { SheetFooter } from '@/components/ui/sheet';
@@ -177,7 +177,7 @@ export function AllocationCreateForm({ nodeId, onCreated, onCancel, showFooter =
                     <div className='flex gap-2'>
                         <Input
                             placeholder='0.0.0.0'
-                            data-fp-sensitive=''
+                            data-aegisone-sensitive=''
                             value={createForm.ip}
                             className='font-mono'
                             onChange={(e) => setCreateForm((prev) => ({ ...prev, ip: e.target.value }))}
@@ -219,7 +219,7 @@ export function AllocationCreateForm({ nodeId, onCreated, onCancel, showFooter =
                             onChange={(e) => setPresetPortCount(Number(e.target.value))}
                         />
                     </div>
-                    <div className='fp-surface-inset flex items-center gap-2 rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset flex items-center gap-2 rounded-lg border p-4'>
                         <input
                             type='checkbox'
                             id='includeDefaultAllocationCreate'
@@ -302,7 +302,7 @@ export function AllocationCreateForm({ nodeId, onCreated, onCancel, showFooter =
                         type='button'
                         onClick={() => void handleCreate()}
                         loading={submitting}
-                        data-fp-save-shortcut
+                        data-aegisone-save-shortcut
                     >
                         {t('common.create')}
                     </Button>

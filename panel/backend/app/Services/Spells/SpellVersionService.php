@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,14 +27,14 @@ use App\Config\ConfigInterface;
 use App\Helpers\SafeUrlFetcher;
 use App\Services\Placement\PlacementLock;
 use App\Controllers\Admin\SpellsController;
-use App\Services\FeatherCloud\MythicEggsClient;
+use App\Services\AegisOneCloud\MythicEggsClient;
 
 /**
  * Version history, update checks, safe updates, pinning and rollback for spells.
  */
 class SpellVersionService
 {
-    public const SOURCE_FEATHERCLOUD = 'feathercloud';
+    public const SOURCE_AEGISONECLOUD = 'aegisonecloud';
     public const SOURCE_URL = 'url';
 
     /** Columns only this service writes; the regular spell editor must not set them. */
@@ -137,7 +137,7 @@ class SpellVersionService
     {
         $identifier = trim((string) ($spell['upstream_identifier'] ?? ''));
         if ($identifier !== '') {
-            return ['type' => self::SOURCE_FEATHERCLOUD, 'identifier' => $identifier];
+            return ['type' => self::SOURCE_AEGISONECLOUD, 'identifier' => $identifier];
         }
         $url = trim((string) ($spell['update_url'] ?? ''));
         if ($url !== '' && preg_match('#^https?://#i', $url)) {
@@ -163,7 +163,7 @@ class SpellVersionService
         $latestHash = null;
         $latestVersion = null;
         $upstream = null;
-        if ($source['type'] === self::SOURCE_FEATHERCLOUD) {
+        if ($source['type'] === self::SOURCE_AEGISONECLOUD) {
             $meta = self::cloudEggMeta($source['identifier']);
             $latestHash = $meta['hash'];
             $latestVersion = $meta['version'];
@@ -313,7 +313,7 @@ class SpellVersionService
             $revision = self::record(
                 $spellId,
                 'update',
-                $changelog !== '' ? $changelog : 'Updated from ' . ($upstream['source'] === self::SOURCE_FEATHERCLOUD ? 'FeatherCloud' : 'update URL') . ': ' . SpellSnapshot::summarize($diff),
+                $changelog !== '' ? $changelog : 'Updated from ' . ($upstream['source'] === self::SOURCE_AEGISONECLOUD ? 'AegisOneCloud' : 'update URL') . ': ' . SpellSnapshot::summarize($diff),
                 $upstream['version'],
                 $userUuid,
                 ['upstream_hash' => $upstream['hash'], 'upstream_version' => $upstream['version'], 'source' => $upstream['source']] + $result['metadata'],
@@ -469,7 +469,7 @@ class SpellVersionService
     }
 
     /**
-     * Link a spell to a FeatherCloud catalog egg (or unlink with null). The known version is
+     * Link a spell to a AegisOneCloud catalog egg (or unlink with null). The known version is
      * forgotten so the next check compares content.
      */
     public static function setUpstreamIdentifier(int $spellId, ?string $identifier): bool
@@ -537,19 +537,19 @@ class SpellVersionService
     {
         $source = self::upstreamSource($spell);
         if ($source === null) {
-            throw new SpellVersionException('This spell has no update source. Link it to a FeatherCloud egg or set an update URL.', 'SPELL_NO_UPDATE_SOURCE', 400);
+            throw new SpellVersionException('This spell has no update source. Link it to a AegisOneCloud egg or set an update URL.', 'SPELL_NO_UPDATE_SOURCE', 400);
         }
 
         $version = null;
         $hash = null;
-        if ($source['type'] === self::SOURCE_FEATHERCLOUD) {
+        if ($source['type'] === self::SOURCE_AEGISONECLOUD) {
             $meta = self::cloudEggMeta($source['identifier']);
             $hash = $meta['hash'];
             $version = $meta['version'];
             try {
                 $content = (new MythicEggsClient())->downloadEgg($source['identifier']);
             } catch (\Throwable $e) {
-                throw new SpellVersionException('Could not download the egg from FeatherCloud: ' . $e->getMessage(), 'SPELL_UPSTREAM_FETCH_FAILED', 502, $e);
+                throw new SpellVersionException('Could not download the egg from AegisOneCloud: ' . $e->getMessage(), 'SPELL_UPSTREAM_FETCH_FAILED', 502, $e);
             }
         } else {
             if (!SafeUrlFetcher::isAllowedUrl($source['identifier'])) {
@@ -573,7 +573,7 @@ class SpellVersionService
     }
 
     /**
-     * Parse egg file content (PTDL, Pelican, FeatherPanel export) into a snapshot.
+     * Parse egg file content (PTDL, Pelican, AegisOne export) into a snapshot.
      */
     public static function snapshotFromContent(string $content, int $realmId): array
     {
@@ -618,7 +618,7 @@ class SpellVersionService
      */
     public static function lockSpell(int $spellId): ?PlacementLock
     {
-        return PlacementLock::acquire(Database::getPdoConnection(), 'fp_spell_versions_' . $spellId, 15);
+        return PlacementLock::acquire(Database::getPdoConnection(), 'aegisone_spell_versions_' . $spellId, 15);
     }
 
     /**
@@ -716,7 +716,7 @@ class SpellVersionService
                 throw new SpellVersionException('Failed to update the spell', 'SPELL_UPDATE_FAILED', 500);
             }
 
-            $insertValue = $pdo->prepare('INSERT INTO featherpanel_server_variables (`server_id`, `variable_id`, `variable_value`) VALUES (:server_id, :variable_id, :variable_value)');
+            $insertValue = $pdo->prepare('INSERT INTO aegisone_server_variables (`server_id`, `variable_id`, `variable_value`) VALUES (:server_id, :variable_id, :variable_value)');
             foreach (SpellSnapshot::normalizeVariables($target['variables'] ?? []) as $variable) {
                 $env = $variable['env_variable'];
                 $row = [
@@ -825,8 +825,8 @@ class SpellVersionService
         if ($values === []) {
             return [$values, $names];
         }
-        $stmt = Database::getPdoConnection()->prepare('SELECT sv.server_id, sv.variable_id, sv.variable_value FROM featherpanel_server_variables sv
-            INNER JOIN featherpanel_servers s ON s.id = sv.server_id WHERE s.spell_id = :spell_id');
+        $stmt = Database::getPdoConnection()->prepare('SELECT sv.server_id, sv.variable_id, sv.variable_value FROM aegisone_server_variables sv
+            INNER JOIN aegisone_servers s ON s.id = sv.server_id WHERE s.spell_id = :spell_id');
         $stmt->execute(['spell_id' => $spellId]);
         foreach ($stmt->fetchAll(\PDO::FETCH_ASSOC) as $row) {
             $values[(int) $row['server_id']][(int) $row['variable_id']] = (string) $row['variable_value'];
@@ -843,7 +843,7 @@ class SpellVersionService
             'summary' => $summary,
             'at' => date('c'),
         ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-        $stmt = Database::getPdoConnection()->prepare('UPDATE featherpanel_servers SET spell_change_notice = :notice WHERE spell_id = :spell_id');
+        $stmt = Database::getPdoConnection()->prepare('UPDATE aegisone_servers SET spell_change_notice = :notice WHERE spell_id = :spell_id');
         $stmt->execute(['notice' => $notice, 'spell_id' => $spellId]);
     }
 
@@ -852,14 +852,14 @@ class SpellVersionService
      */
     private static function cloudEggMeta(string $identifier): array
     {
-        $enabled = App::getInstance(true)->getConfig()->getSetting(ConfigInterface::FEATHERCLOUD_EGGS_ENABLED, 'true') ?? 'true';
+        $enabled = App::getInstance(true)->getConfig()->getSetting(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED, 'true') ?? 'true';
         if ($enabled !== 'true') {
-            throw new SpellVersionException('FeatherCloud eggs are turned off in the settings.', 'FEATHERCLOUD_EGGS_DISABLED', 400);
+            throw new SpellVersionException('AegisOneCloud eggs are turned off in the settings.', 'AEGISONECLOUD_EGGS_DISABLED', 400);
         }
         try {
             $egg = (new MythicEggsClient())->getEgg($identifier)['data'];
         } catch (\Throwable $e) {
-            throw new SpellVersionException('Could not reach FeatherCloud for egg ' . $identifier . ': ' . $e->getMessage(), 'SPELL_UPSTREAM_FETCH_FAILED', 502, $e);
+            throw new SpellVersionException('Could not reach AegisOneCloud for egg ' . $identifier . ': ' . $e->getMessage(), 'SPELL_UPSTREAM_FETCH_FAILED', 502, $e);
         }
         $hash = is_string($egg['hash'] ?? null) && preg_match('/^[a-f0-9]{64}$/i', $egg['hash']) ? strtolower($egg['hash']) : null;
         $version = is_string($egg['version'] ?? null) && $egg['version'] !== '' ? $egg['version'] : null;
@@ -878,7 +878,7 @@ class SpellVersionService
         } catch (\Throwable) {
             return null;
         }
-        foreach ([$data['exported_at'] ?? null, $data['_featherpanel']['export_info']['exported_at'] ?? null] as $candidate) {
+        foreach ([$data['exported_at'] ?? null, $data['_aegisone']['export_info']['exported_at'] ?? null] as $candidate) {
             if (is_string($candidate) && $candidate !== '') {
                 return mb_substr($candidate, 0, 191);
             }
@@ -937,7 +937,7 @@ class SpellVersionService
      */
     private static function assertPreviewIsCurrent(int $spellId, mixed $expectedLocalHash, \PDO $pdo): void
     {
-        $stmt = $pdo->prepare('SELECT `id` FROM featherpanel_spells WHERE `id` = :id FOR UPDATE');
+        $stmt = $pdo->prepare('SELECT `id` FROM aegisone_spells WHERE `id` = :id FOR UPDATE');
         $stmt->execute(['id' => $spellId]);
         if (!is_string($expectedLocalHash) || $expectedLocalHash === '') {
             return;

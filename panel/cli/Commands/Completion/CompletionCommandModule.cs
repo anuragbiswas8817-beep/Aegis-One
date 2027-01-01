@@ -1,15 +1,15 @@
 using System.CommandLine;
 using System.Reflection;
 
-namespace FeatherCli.Commands.Completion;
+namespace AegisOneCli.Commands.Completion;
 
 /// <summary>
-/// `feathercli completion bash|zsh|fish|powershell` prints a tab-completion script. Every script asks the
+/// `aegisonecli completion bash|zsh|fish|powershell` prints a tab-completion script. Every script asks the
 /// binary for suggestions through System.CommandLine's [suggest:position] directive, so they never go stale.
 /// </summary>
 public static class CompletionCommandModule
 {
-    private const string Names = "feathercli feathercli-dev";
+    private const string Names = "aegisonecli aegisonecli-dev";
 
     public static Command Create()
     {
@@ -21,17 +21,17 @@ public static class CompletionCommandModule
         };
         command.Description =
             "Print a tab-completion script for your shell.\n\n" +
-            "  bash        source <(feathercli completion bash)        (the .deb installs it already)\n" +
-            "  zsh         source <(feathercli completion zsh)         (add to ~/.zshrc)\n" +
-            "  fish        feathercli completion fish > ~/.config/fish/completions/feathercli.fish\n" +
-            "  powershell  feathercli completion powershell | Out-String | Invoke-Expression   (add to $PROFILE)";
+            "  bash        source <(aegisonecli completion bash)        (the .deb installs it already)\n" +
+            "  zsh         source <(aegisonecli completion zsh)         (add to ~/.zshrc)\n" +
+            "  fish        aegisonecli completion fish > ~/.config/fish/completions/aegisonecli.fish\n" +
+            "  powershell  aegisonecli completion powershell | Out-String | Invoke-Expression   (add to $PROFILE)";
         command.SetHandler(ctx =>
         {
             var name = ctx.ParseResult.GetValueForArgument(shell).ToLowerInvariant();
             var script = name switch
             {
                 "bash" => Bash(),
-                "zsh" => "# zsh completion for feathercli (uses the bash completion through bashcompinit)\n" +
+                "zsh" => "# zsh completion for aegisonecli (uses the bash completion through bashcompinit)\n" +
                          "autoload -U +X compinit && compinit\nautoload -U +X bashcompinit && bashcompinit\n" + Bash(),
                 "fish" => Fish(),
                 "powershell" or "pwsh" => PowerShell(),
@@ -51,14 +51,14 @@ public static class CompletionCommandModule
     /// <summary>The same file the .deb installs into /usr/share/bash-completion/completions.</summary>
     private static string Bash()
     {
-        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("FeatherCli.Completion.feathercli.bash")
+        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("AegisOneCli.Completion.aegisonecli.bash")
                            ?? throw new InvalidOperationException("bash completion resource missing");
         return new StreamReader(stream).ReadToEnd();
     }
 
     private static string Fish()
     {
-        var lines = new List<string> { "# fish completion for feathercli and feathercli-dev" };
+        var lines = new List<string> { "# fish completion for aegisonecli and aegisonecli-dev" };
         foreach (var name in Names.Split(' '))
             lines.Add($"complete -c {name} -f -a '(set -l a (string replace -r \"^\\S+\\s*\" \"\" -- (commandline -cp)); " +
                       $"{name} \"[suggest:\"(string length -- \"$a\")\"]\" \"$a\" 2>/dev/null | string match -rv \"^/\")'");
@@ -66,8 +66,8 @@ public static class CompletionCommandModule
     }
 
     private static string PowerShell() => """
-        # PowerShell completion for feathercli and feathercli-dev
-        Register-ArgumentCompleter -Native -CommandName feathercli, feathercli-dev, feathercli.exe, feathercli-dev.exe -ScriptBlock {
+        # PowerShell completion for aegisonecli and aegisonecli-dev
+        Register-ArgumentCompleter -Native -CommandName aegisonecli, aegisonecli-dev, aegisonecli.exe, aegisonecli-dev.exe -ScriptBlock {
             param($wordToComplete, $commandAst, $cursorPosition)
             $exe = $commandAst.CommandElements[0].ToString()
             $typed = $commandAst.ToString().Substring(0, [Math]::Min($commandAst.ToString().Length, $cursorPosition - $commandAst.Extent.StartOffset))

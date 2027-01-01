@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -30,8 +30,8 @@ import {
     Settings2,
     Zap,
 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
@@ -43,10 +43,10 @@ import { supportsDaemonFeature } from '@/lib/daemonCapabilities';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { FormSection } from '@/components/featherui/FormSection';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { FormSection } from '@/components/aegisoneui/FormSection';
 import { safeBack } from '@/lib/safe-back';
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 
 export default function CreateServerImportPage() {
@@ -222,7 +222,7 @@ export default function CreateServerImportPage() {
                     <div className='grid grid-cols-1 gap-8 md:grid-cols-2'>
                         <FormSection>
                             <div className='border-border/10 flex items-center gap-4 border-b pb-6'>
-                                <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                                <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                                     <Globe className='h-4 w-4' />
                                 </div>
                                 <div className='space-y-0.5'>
@@ -292,7 +292,7 @@ export default function CreateServerImportPage() {
 
                         <FormSection>
                             <div className='border-border/10 flex items-center gap-4 border-b pb-6'>
-                                <div className='fp-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
+                                <div className='aegisone-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
                                     <User className='h-5 w-5 text-sky-500' />
                                 </div>
                                 <div className='space-y-0.5'>
@@ -345,7 +345,7 @@ export default function CreateServerImportPage() {
 
                     <FormSection className='relative space-y-8 overflow-hidden'>
                         <div className='border-border/10 flex items-center gap-5 border-b pb-8'>
-                            <div className='fp-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
+                            <div className='aegisone-surface-inset flex h-10 w-10 items-center justify-center rounded-lg border'>
                                 <FolderUp className='h-5 w-5 text-emerald-500' />
                             </div>
                             <div className='space-y-1'>
@@ -527,7 +527,7 @@ export default function CreateServerImportPage() {
                         {form.wipeAllFiles && (
                             <div className='animate-in zoom-in-95 relative z-10 mt-4 rounded-lg border border-red-500/20 bg-red-500/10 p-5 duration-500'>
                                 <div className='flex gap-3'>
-                                    <div className='fp-surface-inset flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border'>
+                                    <div className='aegisone-surface-inset flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border'>
                                         <AlertTriangle className='h-4 w-4 text-red-500' />
                                     </div>
                                     <div className='space-y-0.5'>

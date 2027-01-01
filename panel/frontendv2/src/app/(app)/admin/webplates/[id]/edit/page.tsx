@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,17 +21,17 @@ import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { useSaveShortcut } from '@/hooks/useSaveShortcut';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { SaveShortcutHint } from '@/components/featherui/SaveShortcutHint';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { SaveShortcutHint } from '@/components/aegisoneui/SaveShortcutHint';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { Select } from '@/components/ui/select-native';
 import { Tabs, TabsContent, TabsTrigger } from '@/components/ui/tabs';
 import { ScrollableTabsList } from '@/components/ui/scrollable-tabs-list';
 import { Label } from '@/components/ui/label';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { toast } from 'sonner';
 import { ArrowLeft, LayoutTemplate, Container, Terminal, FileCode, Clock } from 'lucide-react';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
@@ -48,7 +48,7 @@ import {
 } from '../../types';
 import { WebPlateDefaultSchedulesEditor } from '@/components/webspace/WebPlateDefaultSchedulesEditor';
 import type { WebSpaceScheduleDraft } from '@/lib/webspace-schedules';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 
 export default function EditWebPlatePage() {

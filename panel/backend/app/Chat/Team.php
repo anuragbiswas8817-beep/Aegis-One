@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ namespace App\Chat;
 use App\Helpers\UUIDUtils;
 
 /**
- * Teams: featherpanel_teams plus the queries that span its child tables.
+ * Teams: aegisone_teams plus the queries that span its child tables.
  */
 class Team
 {
@@ -29,7 +29,7 @@ class Team
     public const MAX_ROLES = 25;
     public const MAX_SERVERS = 200;
 
-    private static string $table = 'featherpanel_teams';
+    private static string $table = 'aegisone_teams';
 
     public static function create(int $ownerId, string $name, ?string $description): ?array
     {
@@ -105,13 +105,13 @@ class Team
     {
         $sql = 'SELECT t.*, m.id AS member_id, m.role_id AS member_role_id, m.custom_permissions AS member_custom_permissions,
                 r.name AS role_name, r.priority AS role_priority, r.permissions AS role_permissions,
-                (SELECT COUNT(*) FROM featherpanel_team_members mm WHERE mm.team_id = t.id AND mm.status = \'active\') AS member_count,
-                (SELECT COUNT(*) FROM featherpanel_team_servers ts WHERE ts.team_id = t.id) AS server_count,
-                (SELECT COUNT(*) FROM featherpanel_team_vm_instances tv WHERE tv.team_id = t.id) AS vds_count,
-                (SELECT COUNT(*) FROM featherpanel_team_webspaces tw WHERE tw.team_id = t.id) AS webspace_count
+                (SELECT COUNT(*) FROM aegisone_team_members mm WHERE mm.team_id = t.id AND mm.status = \'active\') AS member_count,
+                (SELECT COUNT(*) FROM aegisone_team_servers ts WHERE ts.team_id = t.id) AS server_count,
+                (SELECT COUNT(*) FROM aegisone_team_vm_instances tv WHERE tv.team_id = t.id) AS vds_count,
+                (SELECT COUNT(*) FROM aegisone_team_webspaces tw WHERE tw.team_id = t.id) AS webspace_count
             FROM ' . self::$table . ' t
-            LEFT JOIN featherpanel_team_members m ON m.team_id = t.id AND m.user_id = :uid AND m.status = \'active\'
-            LEFT JOIN featherpanel_team_roles r ON r.id = m.role_id
+            LEFT JOIN aegisone_team_members m ON m.team_id = t.id AND m.user_id = :uid AND m.status = \'active\'
+            LEFT JOIN aegisone_team_roles r ON r.id = m.role_id
             WHERE t.owner_id = :uid2 OR m.id IS NOT NULL
             ORDER BY t.name ASC';
         $stmt = Database::getPdoConnection()->prepare($sql);
@@ -135,18 +135,18 @@ class Team
             $params['s'] = '%' . $search . '%';
             $params['s2'] = '%' . $search . '%';
         }
-        $count = $pdo->prepare('SELECT COUNT(*) FROM ' . self::$table . ' t LEFT JOIN featherpanel_users u ON u.id = t.owner_id ' . $where);
+        $count = $pdo->prepare('SELECT COUNT(*) FROM ' . self::$table . ' t LEFT JOIN aegisone_users u ON u.id = t.owner_id ' . $where);
         $count->execute($params);
         $total = (int) $count->fetchColumn();
 
         $offset = max(0, ($page - 1) * $limit);
         $sql = 'SELECT t.id, t.uuid, t.name, t.description, t.created_at, t.updated_at,
                 u.uuid AS owner_uuid, u.username AS owner_username, u.email AS owner_email,
-                (SELECT COUNT(*) FROM featherpanel_team_members mm WHERE mm.team_id = t.id AND mm.status = \'active\') AS member_count,
-                (SELECT COUNT(*) FROM featherpanel_team_servers ts WHERE ts.team_id = t.id) AS server_count,
-                (SELECT COUNT(*) FROM featherpanel_team_vm_instances tv WHERE tv.team_id = t.id) AS vds_count,
-                (SELECT COUNT(*) FROM featherpanel_team_webspaces tw WHERE tw.team_id = t.id) AS webspace_count
-            FROM ' . self::$table . ' t LEFT JOIN featherpanel_users u ON u.id = t.owner_id ' . $where . '
+                (SELECT COUNT(*) FROM aegisone_team_members mm WHERE mm.team_id = t.id AND mm.status = \'active\') AS member_count,
+                (SELECT COUNT(*) FROM aegisone_team_servers ts WHERE ts.team_id = t.id) AS server_count,
+                (SELECT COUNT(*) FROM aegisone_team_vm_instances tv WHERE tv.team_id = t.id) AS vds_count,
+                (SELECT COUNT(*) FROM aegisone_team_webspaces tw WHERE tw.team_id = t.id) AS webspace_count
+            FROM ' . self::$table . ' t LEFT JOIN aegisone_users u ON u.id = t.owner_id ' . $where . '
             ORDER BY t.id DESC LIMIT ' . (int) $limit . ' OFFSET ' . (int) $offset;
         $stmt = $pdo->prepare($sql);
         $stmt->execute($params);

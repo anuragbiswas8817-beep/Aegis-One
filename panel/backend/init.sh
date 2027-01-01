@@ -51,13 +51,13 @@ else
 	cat >"$ENV_FILE" <<EOF
 DATABASE_HOST=mysql
 DATABASE_PORT=3306
-DATABASE_DATABASE=${DATABASE_DATABASE:-featherpanel}
-DATABASE_USER=${DATABASE_USER:-featherpanel}
-DATABASE_PASSWORD=${DATABASE_PASSWORD:-featherpanel_password}
+DATABASE_DATABASE=${DATABASE_DATABASE:-aegisone}
+DATABASE_USER=${DATABASE_USER:-aegisone}
+DATABASE_PASSWORD=${DATABASE_PASSWORD:-aegisone_password}
 DATABASE_ENCRYPTION="xchacha20"
 DATABASE_ENCRYPTION_KEY="$ENC_KEY"
 REDIS_HOST=redis
-REDIS_PASSWORD=${REDIS_PASSWORD:-featherpanel_redis}
+REDIS_PASSWORD=${REDIS_PASSWORD:-aegisone_redis}
 EOF
 fi
 
@@ -155,7 +155,7 @@ echo "Cron jobs setup completed."
 # Note: The main cron execution will be handled by supervisord using cron-runner.sh
 
 echo ""
-echo "🚀 FeatherPanel Docker is ready to work! 🚀"
+echo "🚀 AegisOne Docker is ready to work! 🚀"
 echo ""
 
 # PHP mode (worker by default, FRANKENPHP_WORKER=false for classic) and worker pool sizes.

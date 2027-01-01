@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -37,7 +37,7 @@ class UserStorageDestination
     public const STATUS_ERROR = 'error';
     public const STATUS_REVOKED = 'revoked';
 
-    private static string $table = 'featherpanel_user_storage_destinations';
+    private static string $table = 'aegisone_user_storage_destinations';
 
     /**
      * @param array<string, mixed> $config
@@ -165,7 +165,7 @@ class UserStorageDestination
 
     public static function countBackups(int $id): int
     {
-        $stmt = Database::getPdoConnection()->prepare('SELECT COUNT(*) FROM featherpanel_server_backups WHERE destination_id = :id AND is_successful = 1 AND deleted_at IS NULL');
+        $stmt = Database::getPdoConnection()->prepare('SELECT COUNT(*) FROM aegisone_server_backups WHERE destination_id = :id AND is_successful = 1 AND deleted_at IS NULL');
         $stmt->execute(['id' => $id]);
 
         return (int) $stmt->fetchColumn();

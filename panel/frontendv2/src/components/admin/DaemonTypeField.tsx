@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -59,7 +59,7 @@ export function DaemonTypeField({
                         }
                     }}
                 >
-                    <option value='featherwings'>{t('admin.node.form.daemon_type_featherwings')}</option>
+                    <option value='aegisonewings'>{t('admin.node.form.daemon_type_aegisonewings')}</option>
                     <option value='wings_rs'>{t('admin.node.form.daemon_type_wings_rs')}</option>
                 </Select>
             </div>
@@ -80,7 +80,7 @@ export function DaemonTypeField({
                 </div>
             ) : (
                 <div className='space-y-3'>
-                    <div className='fp-surface-inset rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset rounded-lg border p-4'>
                         <div className='flex gap-3'>
                             <Zap className='mt-0.5 h-5 w-5 shrink-0 text-amber-500' />
                             <div className='space-y-1'>

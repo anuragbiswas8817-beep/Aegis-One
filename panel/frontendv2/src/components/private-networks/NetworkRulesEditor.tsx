@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,8 +16,8 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { Plus, Trash2 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select-native';
 import { useTranslation } from '@/contexts/TranslationContext';
@@ -77,7 +77,7 @@ export function NetworkRulesEditor({
                             onChange={(e) => update(i, { to: e.target.value.toLowerCase() })}
                         />
                         <select
-                            className='fp-field'
+                            className='aegisone-field'
                             value={rule.protocol}
                             aria-label={t('privateNetworks.rules.protocol')}
                             onChange={(e) => update(i, { protocol: e.target.value as RuleProtocol })}

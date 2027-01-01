@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ import axios from 'axios';
 import { CheckCircle2, XCircle, MinusCircle, RefreshCw, ChevronRight, History } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { Sheet, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { cn } from '@/lib/utils';
 import { StatusBadge } from '@/components/servers/StatusBadge';
 import { getApiErrorMessage } from '@/lib/api-errors';

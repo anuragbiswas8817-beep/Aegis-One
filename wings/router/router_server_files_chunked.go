@@ -19,11 +19,11 @@ import (
 	"github.com/apex/log"
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/internal/models"
-	"github.com/mythicalltd/featherwings/router/middleware"
-	"github.com/mythicalltd/featherwings/router/tokens"
-	"github.com/mythicalltd/featherwings/server"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/internal/models"
+	"github.com/mythicalltd/aegisonewings/router/middleware"
+	"github.com/mythicalltd/aegisonewings/router/tokens"
+	"github.com/mythicalltd/aegisonewings/server"
 )
 
 // Chunked, resumable uploads.
@@ -72,7 +72,7 @@ func (m chunkedUploadMeta) destination() string {
 // to the server volumes so it is on the same disk, but it is not inside any
 // server's directory.
 func chunkedUploadsRoot() string {
-	return filepath.Join(config.Get().System.Data, ".featherwings-uploads")
+	return filepath.Join(config.Get().System.Data, ".aegisonewings-uploads")
 }
 
 // chunkedUploadDir returns the staging directory for one upload. The client id

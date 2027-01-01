@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -889,7 +889,7 @@ class TicketsController
 
             // Fetch all attachments for this ticket (no pagination limit)
             // We need to delete files before database records are removed by cascade
-            $stmt = $pdo->prepare('SELECT * FROM featherpanel_ticket_attachments WHERE ticket_id = :ticket_id');
+            $stmt = $pdo->prepare('SELECT * FROM aegisone_ticket_attachments WHERE ticket_id = :ticket_id');
             $stmt->execute(['ticket_id' => $ticketId]);
             $attachments = $stmt->fetchAll(\PDO::FETCH_ASSOC);
 
@@ -909,7 +909,7 @@ class TicketsController
             }
 
             // Delete ticket - this will cascade delete messages and attachment records via foreign keys
-            $stmt = $pdo->prepare('DELETE FROM featherpanel_tickets WHERE id = :id');
+            $stmt = $pdo->prepare('DELETE FROM aegisone_tickets WHERE id = :id');
             if (!$stmt->execute(['id' => $ticketId])) {
                 throw new \Exception('Failed to delete ticket from database');
             }

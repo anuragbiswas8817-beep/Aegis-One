@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,7 +31,7 @@ use Firebase\JWT\JWT;
  * working unchanged.
  *
  * Environment:
- *  - FEATHERPANEL_MERCURE=on        set by caddy/frankenphp-env.sh when the hub is mounted
+ *  - AEGISONE_MERCURE=on        set by caddy/frankenphp-env.sh when the hub is mounted
  *  - MERCURE_SUBSCRIBER_JWT_KEY     HS256 secret for subscriber tokens (hub + panel)
  *  - MERCURE_PUBLISHER_JWT_KEY      HS256 secret for publisher tokens (only used by the HTTP fallback)
  *  - MERCURE_PUBLISH_URL            optional; hub URL to POST to when mercure_publish() is unavailable
@@ -51,8 +51,8 @@ final class Mercure
     public const TOKEN_TTL = 3600;
 
     /** Must match the issuer / resource_identifier in caddy/mercure-on.caddyfile. */
-    public const ISSUER = 'https://featherpanel.internal';
-    public const AUDIENCE = 'https://featherpanel.internal/.well-known/mercure';
+    public const ISSUER = 'https://aegisone.internal';
+    public const AUDIENCE = 'https://aegisone.internal/.well-known/mercure';
 
     private const AUTHORIZATION_DETAIL = 'https://mercure.rocks/authorization-detail';
 
@@ -68,7 +68,7 @@ final class Mercure
 
     public static function isEnabled(): bool
     {
-        $flag = strtolower(trim((string) self::env('FEATHERPANEL_MERCURE', 'off')));
+        $flag = strtolower(trim((string) self::env('AEGISONE_MERCURE', 'off')));
         if (!in_array($flag, ['on', '1', 'true', 'yes'], true)) {
             return false;
         }
@@ -175,7 +175,7 @@ final class Mercure
      */
     private static function publishOverHttp(string $url, array $topics, string $payload): bool
     {
-        $token = self::sign('MERCURE_PUBLISHER_JWT_KEY', 'publish', $topics, 'featherpanel', 60);
+        $token = self::sign('MERCURE_PUBLISHER_JWT_KEY', 'publish', $topics, 'aegisone', 60);
         if ($token === null || !function_exists('curl_init')) {
             return false;
         }

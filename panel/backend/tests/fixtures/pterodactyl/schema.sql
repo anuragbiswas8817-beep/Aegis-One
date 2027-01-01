@@ -1,4 +1,4 @@
--- Minimal Pterodactyl/Pelican-shaped schema for FeatherCli migrate CI.
+-- Minimal Pterodactyl/Pelican-shaped schema for AegisOneCli migrate CI.
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 

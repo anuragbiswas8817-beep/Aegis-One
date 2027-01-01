@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ use App\Chat\DatabaseInstance;
 use App\Chat\WebSpaceDatabase;
 use App\Helpers\WebSpaceGateway;
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\WebSpacePluginEvents;
 use App\Helpers\WebSpaceActivityLogger;
 use App\Helpers\CheckWebSpacePermission;
@@ -308,12 +308,12 @@ class WebSpaceDatabaseController
         if ($webNode) {
             $file = \App\Helpers\WebSpaceDatabaseDumpService::DUMPS_DIR . '/'
                 . \App\Helpers\WebSpaceDatabaseDumpService::safeFileName((string) $record['database']) . '.sql';
-            FeatherQuilldClient::createWebSpaceDirectory(
+            AegisOneQuilldClient::createWebSpaceDirectory(
                 $webNode,
                 (string) $resolved['space']['uuid'],
                 \App\Helpers\WebSpaceDatabaseDumpService::DUMPS_DIR,
             );
-            FeatherQuilldClient::writeWebSpaceFile($webNode, (string) $resolved['space']['uuid'], $file, $sql);
+            AegisOneQuilldClient::writeWebSpaceFile($webNode, (string) $resolved['space']['uuid'], $file, $sql);
         }
 
         WebSpaceActivityLogger::log($resolved['space'], $resolved['user'], 'webspace.database.dumped', [

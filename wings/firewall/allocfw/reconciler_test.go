@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mythicalltd/featherwings/environment"
+	"github.com/mythicalltd/aegisonewings/environment"
 )
 
 type testEnv struct {
@@ -57,22 +57,22 @@ func TestReconcileCreatesChainAndJump(t *testing.T) {
 	}
 	wantParent := []string{
 		"-s 198.51.100.0/24 -j ACCEPT",
-		"-m comment --comment featherwings-alloc -j FEATHER-ALLOC",
+		"-m comment --comment aegisonewings-alloc -j AEGISONE-ALLOC",
 		"-i eth0 -j DROP",
 	}
 	if !reflect.DeepEqual(v4.chains[ParentChain], wantParent) {
 		t.Fatalf("DOCKER-USER = %v", v4.chains[ParentChain])
 	}
 	wantChain := []string{
-		"-p tcp -m conntrack --ctstate DNAT --ctorigdstport 25565:25566 -m comment --comment featherwings-alloc -j ACCEPT",
-		"-p udp -m conntrack --ctstate DNAT --ctorigdstport 25565:25566 -m comment --comment featherwings-alloc -j ACCEPT",
+		"-p tcp -m conntrack --ctstate DNAT --ctorigdstport 25565:25566 -m comment --comment aegisonewings-alloc -j ACCEPT",
+		"-p udp -m conntrack --ctstate DNAT --ctorigdstport 25565:25566 -m comment --comment aegisonewings-alloc -j ACCEPT",
 	}
-	if !reflect.DeepEqual(v4.chains["FEATHER-ALLOC"], wantChain) {
-		t.Fatalf("FEATHER-ALLOC = %v", v4.chains["FEATHER-ALLOC"])
+	if !reflect.DeepEqual(v4.chains["AEGISONE-ALLOC"], wantChain) {
+		t.Fatalf("AEGISONE-ALLOC = %v", v4.chains["AEGISONE-ALLOC"])
 	}
 	v6 := e.fake.families["ip6tables"]
-	if len(v6.chains["FEATHER-ALLOC6"]) != 2 || !strings.Contains(v6.chains["FEATHER-ALLOC6"][0], "--ctorigdst 2001:db8::5 --ctorigdstport 27015") {
-		t.Fatalf("FEATHER-ALLOC6 = %v", v6.chains["FEATHER-ALLOC6"])
+	if len(v6.chains["AEGISONE-ALLOC6"]) != 2 || !strings.Contains(v6.chains["AEGISONE-ALLOC6"][0], "--ctorigdst 2001:db8::5 --ctorigdstport 27015") {
+		t.Fatalf("AEGISONE-ALLOC6 = %v", v6.chains["AEGISONE-ALLOC6"])
 	}
 	if _, err := os.Stat(e.state); err != nil {
 		t.Fatalf("state file not written: %v", err)
@@ -110,16 +110,16 @@ func TestReconcileFollowsAllocations(t *testing.T) {
 	if !reflect.DeepEqual(fp.Add, []string{"tcp 30000", "udp 30000"}) || len(fp.Remove) != 4 {
 		t.Fatalf("dry run diff add=%v remove=%v", fp.Add, fp.Remove)
 	}
-	if got := e.fake.families["iptables"].chains["FEATHER-ALLOC"]; len(got) != 2 || !strings.Contains(got[0], "25565:25566") {
+	if got := e.fake.families["iptables"].chains["AEGISONE-ALLOC"]; len(got) != 2 || !strings.Contains(got[0], "25565:25566") {
 		t.Fatalf("dry run changed the chain: %v", got)
 	}
 
 	e.reconcile(t, false)
-	got := e.fake.families["iptables"].chains["FEATHER-ALLOC"]
+	got := e.fake.families["iptables"].chains["AEGISONE-ALLOC"]
 	if len(got) != 2 || !strings.Contains(got[0], "--ctorigdstport 30000 ") {
 		t.Fatalf("chain not updated: %v", got)
 	}
-	if n := len(e.fake.families["ip6tables"].chains["FEATHER-ALLOC6"]); n != 0 {
+	if n := len(e.fake.families["ip6tables"].chains["AEGISONE-ALLOC6"]); n != 0 {
 		t.Fatalf("ipv6 rules left for a removed allocation: %d", n)
 	}
 }
@@ -131,7 +131,7 @@ func TestReconcileHealsDrift(t *testing.T) {
 
 	// Someone removed the jump, added a duplicate in ip6tables and edited our chain.
 	v4.chains[ParentChain] = nil
-	v4.chains["FEATHER-ALLOC"] = append(v4.chains["FEATHER-ALLOC"][:1:1], "-p tcp --dport 22 -j ACCEPT")
+	v4.chains["AEGISONE-ALLOC"] = append(v4.chains["AEGISONE-ALLOC"][:1:1], "-p tcp --dport 22 -j ACCEPT")
 	v6 := e.fake.families["ip6tables"]
 	v6.chains[ParentChain] = append(v6.chains[ParentChain], v6.chains[ParentChain][0])
 
@@ -139,8 +139,8 @@ func TestReconcileHealsDrift(t *testing.T) {
 	if !p.Changed {
 		t.Fatal("drift was not healed")
 	}
-	if len(v4.chains[ParentChain]) != 1 || len(v4.chains["FEATHER-ALLOC"]) != 2 || strings.Contains(strings.Join(v4.chains["FEATHER-ALLOC"], "\n"), "--dport 22") {
-		t.Fatalf("ipv4 not healed: parent=%v chain=%v", v4.chains[ParentChain], v4.chains["FEATHER-ALLOC"])
+	if len(v4.chains[ParentChain]) != 1 || len(v4.chains["AEGISONE-ALLOC"]) != 2 || strings.Contains(strings.Join(v4.chains["AEGISONE-ALLOC"], "\n"), "--dport 22") {
+		t.Fatalf("ipv4 not healed: parent=%v chain=%v", v4.chains[ParentChain], v4.chains["AEGISONE-ALLOC"])
 	}
 	if len(v6.chains[ParentChain]) != 1 {
 		t.Fatalf("duplicate ipv6 jump left: %v", v6.chains[ParentChain])
@@ -162,7 +162,7 @@ func TestDisableRemovesOnlyOurRules(t *testing.T) {
 	if dry.InSync || dry.Changed {
 		t.Fatalf("dry run of disable: %+v", dry)
 	}
-	if _, ok := v4.chains["FEATHER-ALLOC"]; !ok {
+	if _, ok := v4.chains["AEGISONE-ALLOC"]; !ok {
 		t.Fatal("dry run removed the chain")
 	}
 
@@ -172,12 +172,12 @@ func TestDisableRemovesOnlyOurRules(t *testing.T) {
 	}
 	for bin, fam := range e.fake.families {
 		for chain := range fam.chains {
-			if strings.HasPrefix(chain, "FEATHER-ALLOC") {
+			if strings.HasPrefix(chain, "AEGISONE-ALLOC") {
 				t.Errorf("%s: chain %s left", bin, chain)
 			}
 		}
 		for _, r := range fam.chains[ParentChain] {
-			if strings.Contains(r, "FEATHER-ALLOC") {
+			if strings.Contains(r, "AEGISONE-ALLOC") {
 				t.Errorf("%s: jump left: %s", bin, r)
 			}
 		}
@@ -229,7 +229,7 @@ func TestUnsupportedBackendRemovesRules(t *testing.T) {
 	if p.EffectiveBackend != "" || !strings.Contains(p.Reason, "ufw") {
 		t.Fatalf("plan: %+v", p)
 	}
-	if _, ok := e.fake.families["iptables"].chains["FEATHER-ALLOC"]; ok {
+	if _, ok := e.fake.families["iptables"].chains["AEGISONE-ALLOC"]; ok {
 		t.Fatal("rules kept for an unsupported backend")
 	}
 }

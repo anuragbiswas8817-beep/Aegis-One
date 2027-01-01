@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -113,7 +113,7 @@ class TicketNotificationService
     {
         $app = App::getInstance(false, true);
         $config = $app->getConfig();
-        $appUrl = (string) $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems');
+        $appUrl = (string) $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
         if (!preg_match('#^https?://#i', $appUrl)) {
             $appUrl = 'https://' . ltrim($appUrl, '/');
         }
@@ -125,7 +125,7 @@ class TicketNotificationService
             'first_name' => (string) $owner['first_name'],
             'last_name' => (string) $owner['last_name'],
             'username' => (string) $owner['username'],
-            'app_name' => (string) $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
+            'app_name' => (string) $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
             'app_url' => $appUrl,
             'app_support_url' => (string) $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
             'enabled' => (string) $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),

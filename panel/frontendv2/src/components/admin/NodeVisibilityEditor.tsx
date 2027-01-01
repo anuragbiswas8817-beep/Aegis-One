@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,9 +22,9 @@ import { toast } from 'sonner';
 import { useSession } from '@/contexts/SessionContext';
 import { useTranslation } from '@/contexts/TranslationContext';
 import Permissions from '@/lib/permissions';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Switch } from '@/components/ui/switch';
 import { CheckboxField } from '@/components/ui/checkbox';
 
@@ -273,7 +273,7 @@ export function NodeVisibilityEditor({ subjectType, subjectId }: NodeVisibilityE
                     return (
                         <section
                             key={kind.id}
-                            className='space-y-3 rounded-lg border border-[var(--fp-surface-border)] p-4'
+                            className='space-y-3 rounded-lg border border-[var(--aegisone-surface-border)] p-4'
                         >
                             <div className='flex flex-wrap items-start justify-between gap-3'>
                                 <div className='min-w-0 flex-1'>
@@ -333,7 +333,7 @@ export function NodeVisibilityEditor({ subjectType, subjectId }: NodeVisibilityE
                                         disabled={state.loadFailed}
                                         className='h-9'
                                     />
-                                    <div className='max-h-64 space-y-3 overflow-y-auto rounded-lg border border-[var(--fp-surface-border)] p-3'>
+                                    <div className='max-h-64 space-y-3 overflow-y-auto rounded-lg border border-[var(--aegisone-surface-border)] p-3'>
                                         {filteredNodes.length === 0 ? (
                                             <p className='text-muted-foreground py-3 text-center text-sm'>
                                                 {state.nodes.length === 0

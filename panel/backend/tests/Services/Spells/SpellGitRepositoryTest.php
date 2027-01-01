@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -64,16 +64,16 @@ class SpellGitRepositoryTest extends TestCase
         $this->setLocal(true);
 
         $this->suffix = bin2hex(random_bytes(4));
-        $this->pdo->prepare('INSERT INTO featherpanel_realms (name) VALUES (?)')->execute(['git-realm-' . $this->suffix]);
+        $this->pdo->prepare('INSERT INTO aegisone_realms (name) VALUES (?)')->execute(['git-realm-' . $this->suffix]);
         $this->realmId = (int) $this->pdo->lastInsertId();
-        $admin = $this->pdo->query('SELECT * FROM featherpanel_users ORDER BY id ASC LIMIT 1')->fetch(\PDO::FETCH_ASSOC);
+        $admin = $this->pdo->query('SELECT * FROM aegisone_users ORDER BY id ASC LIMIT 1')->fetch(\PDO::FETCH_ASSOC);
         if (!is_array($admin)) {
             // A freshly migrated database (as in CI) has no users yet, so create one to act as.
             $uuid = sprintf('%s-%s-%s-%s-%s', bin2hex(random_bytes(4)), bin2hex(random_bytes(2)), bin2hex(random_bytes(2)), bin2hex(random_bytes(2)), bin2hex(random_bytes(6)));
-            $this->pdo->prepare('INSERT INTO featherpanel_users (username, first_name, last_name, email, password, remember_token, uuid, role_id) VALUES (?, ?, ?, ?, ?, ?, ?, 1)')
+            $this->pdo->prepare('INSERT INTO aegisone_users (username, first_name, last_name, email, password, remember_token, uuid, role_id) VALUES (?, ?, ?, ?, ?, ?, ?, 1)')
                 ->execute(['git-admin-' . $this->suffix, 'Git', 'Admin', 'git-admin-' . $this->suffix . '@example.com', 'x', bin2hex(random_bytes(16)), $uuid]);
             $this->createdAdminId = (int) $this->pdo->lastInsertId();
-            $admin = $this->pdo->query('SELECT * FROM featherpanel_users WHERE id = ' . $this->createdAdminId)->fetch(\PDO::FETCH_ASSOC);
+            $admin = $this->pdo->query('SELECT * FROM aegisone_users WHERE id = ' . $this->createdAdminId)->fetch(\PDO::FETCH_ASSOC);
         }
         $this->admin = (array) $admin;
         $this->assertNotEmpty($this->admin['uuid'] ?? null, 'Admin user must have a uuid');
@@ -98,17 +98,17 @@ class SpellGitRepositoryTest extends TestCase
     {
         if (isset($this->pdo)) {
             foreach ($this->repoIds as $id) {
-                $this->pdo->prepare('DELETE FROM featherpanel_spells WHERE id IN (SELECT spell_id FROM ' . SpellGitEntry::getTableName() . ' WHERE repository_id = ? AND spell_id IS NOT NULL)')->execute([$id]);
+                $this->pdo->prepare('DELETE FROM aegisone_spells WHERE id IN (SELECT spell_id FROM ' . SpellGitEntry::getTableName() . ' WHERE repository_id = ? AND spell_id IS NOT NULL)')->execute([$id]);
                 SpellGitRepository::delete($id);
             }
             if ($this->createdAdminId !== null) {
-                $this->pdo->prepare('DELETE FROM featherpanel_activity WHERE user_uuid IN (SELECT uuid FROM featherpanel_users WHERE id = ?)')->execute([$this->createdAdminId]);
-                $this->pdo->prepare('DELETE FROM featherpanel_users WHERE id = ?')->execute([$this->createdAdminId]);
+                $this->pdo->prepare('DELETE FROM aegisone_activity WHERE user_uuid IN (SELECT uuid FROM aegisone_users WHERE id = ?)')->execute([$this->createdAdminId]);
+                $this->pdo->prepare('DELETE FROM aegisone_users WHERE id = ?')->execute([$this->createdAdminId]);
                 $this->createdAdminId = null;
             }
             if ($this->realmId > 0) {
-                $this->pdo->prepare('DELETE FROM featherpanel_spells WHERE realm_id = ?')->execute([$this->realmId]);
-                $this->pdo->prepare('DELETE FROM featherpanel_realms WHERE id = ?')->execute([$this->realmId]);
+                $this->pdo->prepare('DELETE FROM aegisone_spells WHERE realm_id = ?')->execute([$this->realmId]);
+                $this->pdo->prepare('DELETE FROM aegisone_realms WHERE id = ?')->execute([$this->realmId]);
             }
         }
         if ($this->fixtureDir !== '') {
@@ -275,13 +275,13 @@ class SpellGitRepositoryTest extends TestCase
         $this->assertContains((string) $repo['id'], array_map('strval', $due));
 
         require_once __DIR__ . '/../../../storage/cron/php/BSpellGitRepositorySync.php';
-        putenv('FP_CRON_FORCE=1');
+        putenv('AEGISONE_CRON_FORCE=1');
         ob_start();
         try {
             (new \App\Cron\BSpellGitRepositorySync())->run();
         } finally {
             ob_end_clean();
-            putenv('FP_CRON_FORCE');
+            putenv('AEGISONE_CRON_FORCE');
         }
         $row = SpellGitRepository::getById($repo['id']);
         $this->assertSame('ok', $row['last_sync_status']);
@@ -295,7 +295,7 @@ class SpellGitRepositoryTest extends TestCase
         file_put_contents($script, SpellGitSync::askpassScript());
         chmod($script, 0700);
         try {
-            $env = ['FP_GIT_ASKPASS_USERNAME' => 'alice', 'FP_GIT_ASKPASS_SECRET' => 's3cr$t value', 'PATH' => '/usr/bin:/bin'];
+            $env = ['AEGISONE_GIT_ASKPASS_USERNAME' => 'alice', 'AEGISONE_GIT_ASKPASS_SECRET' => 's3cr$t value', 'PATH' => '/usr/bin:/bin'];
             $run = static function (string $prompt) use ($script, $env): string {
                 $p = proc_open([$script, $prompt], [1 => ['pipe', 'w']], $pipes, null, $env);
                 $out = (string) stream_get_contents($pipes[1]);

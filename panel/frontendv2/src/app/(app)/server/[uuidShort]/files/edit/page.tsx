@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ import { useFileEditorEngine } from '@/hooks/useFileEditorEngine';
 import { getSaveShortcutLabel, useSaveShortcut } from '@/hooks/useSaveShortcut';
 import { EditorFileInfo } from '@/components/server/files/EditorFileInfo';
 import { useTheme } from '@/contexts/ThemeContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
@@ -56,7 +56,7 @@ import { CollaborativeFileEditor } from '@/components/server/files/Collaborative
 import { CollabPresenceBar } from '@/components/server/files/CollabPresenceBar';
 import { useFileCollaboration } from '@/hooks/useFileCollaboration';
 
-const COLLAB_PREF_KEY = 'featherpanel:file-collab-enabled';
+const COLLAB_PREF_KEY = 'aegisone:file-collab-enabled';
 
 export default function FileEditorPage({
     params,
@@ -473,7 +473,7 @@ function FileEditor({
                     <div className='bg-muted/40 h-4 w-96 rounded-lg' />
                 </div>
 
-                <div className='fp-surface relative flex min-h-[600px] flex-1 items-center justify-center overflow-hidden rounded-lg border p-1'>
+                <div className='aegisone-surface relative flex min-h-[600px] flex-1 items-center justify-center overflow-hidden rounded-lg border p-1'>
                     <div className='relative z-10 flex flex-col items-center gap-3' role='status' aria-busy='true'>
                         <Loader2 className='text-muted-foreground h-5 w-5 animate-spin' aria-hidden />
                         <div className='space-y-2 text-center'>
@@ -566,7 +566,7 @@ function FileEditor({
                     onSwitchToRaw={handleSwitchToRawEditor}
                 />
             ) : (
-                <div className='fp-surface group hover:border-border/80 relative flex shrink-0 grow basis-auto flex-col overflow-hidden rounded-lg border p-1 transition-all'>
+                <div className='aegisone-surface group hover:border-border/80 relative flex shrink-0 grow basis-auto flex-col overflow-hidden rounded-lg border p-1 transition-all'>
                     <div className='border-border/40 bg-muted/30 flex shrink-0 flex-col gap-3 border-b p-3 sm:flex-row sm:items-center sm:justify-between'>
                         <EditorFileInfo
                             fileName={fileName}

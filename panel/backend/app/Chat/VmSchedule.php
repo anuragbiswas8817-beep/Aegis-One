@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class VmSchedule
 
     private const COLUMNS = ['vm_instance_id', 'name', 'action', 'frequency', 'minute', 'hour', 'weekday', 'keep', 'enabled', 'next_run_at', 'last_run_at', 'last_status', 'last_error', 'created_by'];
 
-    private static string $table = 'featherpanel_vm_schedules';
+    private static string $table = 'aegisone_vm_schedules';
 
     public static function create(array $data): ?int
     {

@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/server"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/server"
 )
 
 func startTimeoutTestServer(t *testing.T) string {

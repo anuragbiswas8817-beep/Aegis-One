@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -38,15 +38,15 @@ export type DockSize = 'sm' | 'md' | 'lg';
 export type SidebarTogglePlacement = 'sidebar' | 'navbar' | 'both';
 export type SidebarGlow = 'none' | 'subtle' | 'accent';
 
-const DENSITY_KEY = 'featherpanel_sidebar_density';
-const STYLE_KEY = 'featherpanel_sidebar_style';
-const POSITION_KEY = 'featherpanel_sidebar_position';
-const DOCK_DISPLAY_KEY = 'featherpanel_dock_display';
-const DOCK_SIZE_KEY = 'featherpanel_dock_size';
-const TOGGLE_PLACEMENT_KEY = 'featherpanel_sidebar_toggle_placement';
-const SIDEBAR_GLOW_KEY = 'featherpanel_chrome_glow';
-const ICON_LIBRARY_KEY = 'featherpanel_icon_library';
-const EVENT_NAME = 'featherpanel-sidebar-preferences-change';
+const DENSITY_KEY = 'aegisone_sidebar_density';
+const STYLE_KEY = 'aegisone_sidebar_style';
+const POSITION_KEY = 'aegisone_sidebar_position';
+const DOCK_DISPLAY_KEY = 'aegisone_dock_display';
+const DOCK_SIZE_KEY = 'aegisone_dock_size';
+const TOGGLE_PLACEMENT_KEY = 'aegisone_sidebar_toggle_placement';
+const SIDEBAR_GLOW_KEY = 'aegisone_chrome_glow';
+const ICON_LIBRARY_KEY = 'aegisone_icon_library';
+const EVENT_NAME = 'aegisone-sidebar-preferences-change';
 const COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
 
 const listeners = new Set<() => void>();

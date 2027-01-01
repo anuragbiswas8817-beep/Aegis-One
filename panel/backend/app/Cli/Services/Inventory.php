@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -66,9 +66,9 @@ class Inventory
 
         return [
             'users' => User::getCount(''),
-            'banned' => (int) $pdo->query("SELECT COUNT(*) FROM featherpanel_users WHERE banned = 'true' AND deleted = 'false'")->fetchColumn(),
+            'banned' => (int) $pdo->query("SELECT COUNT(*) FROM aegisone_users WHERE banned = 'true' AND deleted = 'false'")->fetchColumn(),
             'servers' => Server::getCount(),
-            'suspended' => (int) $pdo->query('SELECT COUNT(*) FROM featherpanel_servers WHERE suspended = 1')->fetchColumn(),
+            'suspended' => (int) $pdo->query('SELECT COUNT(*) FROM aegisone_servers WHERE suspended = 1')->fetchColumn(),
             'vds' => VmInstance::countAll(),
             'webspaces' => WebSpace::countAll(),
             'game_nodes' => Node::getNodesCount(),

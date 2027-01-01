@@ -1,10 +1,10 @@
 using System.Net.Http.Headers;
 using System.Text;
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
 using Newtonsoft.Json.Linq;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 public sealed record CfAccount(string Id, string Name);
 
@@ -148,7 +148,7 @@ public sealed class CloudflareService
     }
 
     public static string TunnelNameFor(string hostname) =>
-        "FeatherPanel-" + new string(hostname.ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) || c == '-' ? c : '-').ToArray());
+        "AegisOne-" + new string(hostname.ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) || c == '-' ? c : '-').ToArray());
 
     // ---- cloudflared on this host ------------------------------------------------------------
 

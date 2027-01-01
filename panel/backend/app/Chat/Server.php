@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ namespace App\Chat;
 use App\App;
 
 /**
- * Server service/model for CRUD operations on the featherpanel_servers table.
+ * Server service/model for CRUD operations on the aegisone_servers table.
  */
 class Server
 {
@@ -62,7 +62,7 @@ class Server
     /**
      * @var string The servers table name
      */
-    private static string $table = 'featherpanel_servers';
+    private static string $table = 'aegisone_servers';
 
     /** @return list<string> */
     public static function statusFilters(): array
@@ -784,10 +784,10 @@ class Server
                        r.name as realm_name, r.description as realm_description,
                        sp.name as spell_name, sp.description as spell_description
                 FROM ' . self::$table . ' s
-                LEFT JOIN featherpanel_users u ON s.owner_id = u.id
-                LEFT JOIN featherpanel_nodes n ON s.node_id = n.id
-                LEFT JOIN featherpanel_realms r ON s.realms_id = r.id
-                LEFT JOIN featherpanel_spells sp ON s.spell_id = sp.id
+                LEFT JOIN aegisone_users u ON s.owner_id = u.id
+                LEFT JOIN aegisone_nodes n ON s.node_id = n.id
+                LEFT JOIN aegisone_realms r ON s.realms_id = r.id
+                LEFT JOIN aegisone_spells sp ON s.spell_id = sp.id
                 WHERE s.id = :id LIMIT 1';
         $stmt = $pdo->prepare($sql);
         $stmt->execute(['id' => $id]);
@@ -807,10 +807,10 @@ class Server
                        r.name as realm_name, r.description as realm_description,
                        sp.name as spell_name, sp.description as spell_description
                 FROM ' . self::$table . ' s
-                LEFT JOIN featherpanel_users u ON s.owner_id = u.id
-                LEFT JOIN featherpanel_nodes n ON s.node_id = n.id
-                LEFT JOIN featherpanel_realms r ON s.realms_id = r.id
-                LEFT JOIN featherpanel_spells sp ON s.spell_id = sp.id';
+                LEFT JOIN aegisone_users u ON s.owner_id = u.id
+                LEFT JOIN aegisone_nodes n ON s.node_id = n.id
+                LEFT JOIN aegisone_realms r ON s.realms_id = r.id
+                LEFT JOIN aegisone_spells sp ON s.spell_id = sp.id';
         $stmt = $pdo->query($sql);
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
@@ -1175,7 +1175,7 @@ class Server
         }
 
         if ($locationId !== null) {
-            $where[] = 'node_id IN (SELECT id FROM featherpanel_nodes WHERE location_id = :location_id)';
+            $where[] = 'node_id IN (SELECT id FROM aegisone_nodes WHERE location_id = :location_id)';
             $params['location_id'] = $locationId;
         }
 

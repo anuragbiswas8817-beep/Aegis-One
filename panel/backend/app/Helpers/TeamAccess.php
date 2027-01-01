@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -210,9 +210,9 @@ class TeamAccess
     public static function unshareFromAllTeams(string $kind, int $resourceId, string $name, ?int $actorId): int
     {
         [$table, $column] = match ($kind) {
-            'server' => ['featherpanel_team_servers', 'server_id'],
-            'vds' => ['featherpanel_team_vm_instances', 'vm_instance_id'],
-            'webspace' => ['featherpanel_team_webspaces', 'webspace_id'],
+            'server' => ['aegisone_team_servers', 'server_id'],
+            'vds' => ['aegisone_team_vm_instances', 'vm_instance_id'],
+            'webspace' => ['aegisone_team_webspaces', 'webspace_id'],
             default => throw new \InvalidArgumentException('Unknown team resource kind: ' . $kind),
         };
         try {
@@ -246,7 +246,7 @@ class TeamAccess
             return null;
         }
 
-        return self::resourceQuery('featherpanel_team_vm_instances', 'vm_instance_id', $userId, $vmInstanceId, TeamPermissions::onlyVds(...))[$vmInstanceId] ?? null;
+        return self::resourceQuery('aegisone_team_vm_instances', 'vm_instance_id', $userId, $vmInstanceId, TeamPermissions::onlyVds(...))[$vmInstanceId] ?? null;
     }
 
     /**
@@ -256,7 +256,7 @@ class TeamAccess
      */
     public static function vdsGrantsForUser(int $userId): array
     {
-        return $userId > 0 ? self::resourceQuery('featherpanel_team_vm_instances', 'vm_instance_id', $userId, null, TeamPermissions::onlyVds(...)) : [];
+        return $userId > 0 ? self::resourceQuery('aegisone_team_vm_instances', 'vm_instance_id', $userId, null, TeamPermissions::onlyVds(...)) : [];
     }
 
     /**
@@ -270,7 +270,7 @@ class TeamAccess
             return null;
         }
 
-        return self::resourceQuery('featherpanel_team_webspaces', 'webspace_id', $userId, $webspaceId, TeamPermissions::onlyWebspace(...))[$webspaceId] ?? null;
+        return self::resourceQuery('aegisone_team_webspaces', 'webspace_id', $userId, $webspaceId, TeamPermissions::onlyWebspace(...))[$webspaceId] ?? null;
     }
 
     /**
@@ -280,7 +280,7 @@ class TeamAccess
      */
     public static function webspaceGrantsForUser(int $userId): array
     {
-        return $userId > 0 ? self::resourceQuery('featherpanel_team_webspaces', 'webspace_id', $userId, null, TeamPermissions::onlyWebspace(...)) : [];
+        return $userId > 0 ? self::resourceQuery('aegisone_team_webspaces', 'webspace_id', $userId, null, TeamPermissions::onlyWebspace(...)) : [];
     }
 
     /**
@@ -288,7 +288,7 @@ class TeamAccess
      */
     private static function query(int $userId, ?int $serverId): array
     {
-        return self::resourceQuery('featherpanel_team_servers', 'server_id', $userId, $serverId, TeamPermissions::onlyServer(...));
+        return self::resourceQuery('aegisone_team_servers', 'server_id', $userId, $serverId, TeamPermissions::onlyServer(...));
     }
 
     /**
@@ -303,9 +303,9 @@ class TeamAccess
         try {
             $sql = 'SELECT ts.' . $column . ' AS resource_id, t.uuid, t.name, t.owner_id, m.custom_permissions, r.permissions AS role_permissions, m.id AS member_id
                 FROM ' . $linkTable . ' ts
-                JOIN featherpanel_teams t ON t.id = ts.team_id
-                LEFT JOIN featherpanel_team_members m ON m.team_id = t.id AND m.user_id = :uid AND m.status = \'active\'
-                LEFT JOIN featherpanel_team_roles r ON r.id = m.role_id
+                JOIN aegisone_teams t ON t.id = ts.team_id
+                LEFT JOIN aegisone_team_members m ON m.team_id = t.id AND m.user_id = :uid AND m.status = \'active\'
+                LEFT JOIN aegisone_team_roles r ON r.id = m.role_id
                 WHERE (t.owner_id = :uid2 OR m.id IS NOT NULL)';
             $params = ['uid' => $userId, 'uid2' => $userId];
             if ($resourceId !== null) {

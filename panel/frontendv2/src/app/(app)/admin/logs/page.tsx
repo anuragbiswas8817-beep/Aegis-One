@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,8 +22,8 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import axios from 'axios';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { Badge } from '@/components/ui/badge';
 import { HeadlessSelect } from '@/components/ui/headless-select';
@@ -244,7 +244,7 @@ function SearchBar({
                     onChange={(e) => onSearchChange(e.target.value)}
                     placeholder={t('admin.logs.filter_placeholder')}
                     aria-label={t('admin.logs.filter_placeholder')}
-                    className='fp-surface-field placeholder:text-muted-foreground/60 focus:border-primary/50 h-8 w-full rounded-md border pr-7 pl-8 text-[13px] transition-colors focus:outline-none'
+                    className='aegisone-surface-field placeholder:text-muted-foreground/60 focus:border-primary/50 h-8 w-full rounded-md border pr-7 pl-8 text-[13px] transition-colors focus:outline-none'
                 />
                 {searchQuery && (
                     <button
@@ -751,7 +751,7 @@ export default function AdminLogsPage() {
                 />
 
                 {/* Mode switcher tabs */}
-                <div className='fp-surface-field flex h-9 w-fit items-center gap-0.5 rounded-md border p-0.5'>
+                <div className='aegisone-surface-field flex h-9 w-fit items-center gap-0.5 rounded-md border p-0.5'>
                     <button
                         type='button'
                         aria-pressed={viewMode === 'panel'}
@@ -786,11 +786,11 @@ export default function AdminLogsPage() {
 
                 {/* Panel logs view */}
                 {viewMode === 'panel' && (
-                    <div className='fp-surface overflow-hidden rounded-lg border'>
+                    <div className='aegisone-surface overflow-hidden rounded-lg border'>
                         {/* Panel toolbar */}
                         <div className='border-border/60 flex flex-wrap items-center gap-2 border-b px-3 py-2.5'>
                             {/* Log type pills */}
-                            <div className='fp-surface-field flex h-9 items-center gap-0.5 self-start rounded-md border p-0.5'>
+                            <div className='aegisone-surface-field flex h-9 items-center gap-0.5 self-start rounded-md border p-0.5'>
                                 {(Object.entries(LOG_TYPE_META) as [LogType, (typeof LOG_TYPE_META)[LogType]][]).map(
                                     ([type, meta]) => {
                                         const Icon = meta.icon;
@@ -913,7 +913,7 @@ export default function AdminLogsPage() {
 
                 {/* Panel log file inventory */}
                 {viewMode === 'panel' && logFiles.length > 0 && (
-                    <div className='fp-surface overflow-hidden rounded-lg border'>
+                    <div className='aegisone-surface overflow-hidden rounded-lg border'>
                         <div className='border-border/30 flex items-center gap-2 border-b px-4 py-2.5'>
                             <HardDrive className='text-muted-foreground h-3.5 w-3.5' />
                             <span className='text-muted-foreground text-xs font-medium'>
@@ -966,7 +966,7 @@ export default function AdminLogsPage() {
 
                 {/* Wings node logs view */}
                 {viewMode === 'wings' && (
-                    <div className='fp-surface overflow-hidden rounded-lg border'>
+                    <div className='aegisone-surface overflow-hidden rounded-lg border'>
                         {/* Wings toolbar */}
                         <div className='border-border/60 flex flex-wrap items-center gap-2 border-b px-3 py-2.5'>
                             {/* Node picker */}
@@ -1125,7 +1125,7 @@ export default function AdminLogsPage() {
 
                 {/* Wings node switcher grid */}
                 {viewMode === 'wings' && nodes.length > 0 && (
-                    <div className='fp-surface overflow-hidden rounded-lg border'>
+                    <div className='aegisone-surface overflow-hidden rounded-lg border'>
                         <div className='border-border/30 flex items-center gap-2 border-b px-4 py-2.5'>
                             <Server className='text-muted-foreground h-3.5 w-3.5' />
                             <span className='text-muted-foreground text-xs font-medium'>

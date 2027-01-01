@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -66,7 +66,7 @@ class NodeAlertWebhookTest extends TestCase
                 'node_id' => 3,
                 'details' => ['node' => 'edge-1'],
             ],
-            'FeatherPanel',
+            'AegisOne',
             'https://panel.example',
             '2026-01-01T00:00:00+00:00'
         );
@@ -75,7 +75,7 @@ class NodeAlertWebhookTest extends TestCase
         $this->assertSame(9, $payload['alert']['id']);
         $this->assertSame('disk', $payload['alert']['type']);
         $this->assertSame(['node' => 'edge-1'], $payload['alert']['details']);
-        $this->assertSame(['name' => 'FeatherPanel', 'url' => 'https://panel.example'], $payload['panel']);
+        $this->assertSame(['name' => 'AegisOne', 'url' => 'https://panel.example'], $payload['panel']);
         $this->assertSame('2026-01-01T00:00:00+00:00', $payload['sent_at']);
     }
 

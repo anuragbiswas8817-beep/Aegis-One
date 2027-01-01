@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="AegisOne logo">
+  <title>AegisOne</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e7490"/>
+      <stop offset="1" stop-color="#082f49"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#g)" d="M29 19h182v88c0 43-21 83-91 114C50 190 29 150 29 107Z"/>
+  <path fill="none" stroke="#ffffff" stroke-width="9" d="M85 137 120 56l35 81"/>
+  <path fill="none" stroke="#ffffff" stroke-width="9" d="M100 113h40"/>
+  <circle cx="120" cy="89" r="7" fill="#7dd3fc"/>
+</svg>

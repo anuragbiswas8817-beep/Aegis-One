@@ -1,8 +1,8 @@
 using System.Net.Sockets;
 using System.Runtime.InteropServices;
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Installer.Platform;
+namespace AegisOneCli.Installer.Platform;
 
 public enum EolStatus { Supported, Warning, Extended, Eol, Unknown }
 

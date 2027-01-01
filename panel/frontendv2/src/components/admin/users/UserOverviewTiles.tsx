@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -141,7 +141,7 @@ export function UserOverviewTiles({ overview, onOpenTab }: UserOverviewTilesProp
                     const Icon = tile.icon;
                     const inner = (
                         <>
-                            <div className='fp-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-lg'>
+                            <div className='aegisone-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-lg'>
                                 <Icon className='h-4 w-4' />
                             </div>
                             <div className='min-w-0 flex-1 text-left'>
@@ -160,9 +160,9 @@ export function UserOverviewTiles({ overview, onOpenTab }: UserOverviewTilesProp
                         </>
                     );
                     const className = cn(
-                        'fp-surface-inset flex min-w-0 items-center gap-2.5 rounded-lg border px-2.5 py-2',
+                        'aegisone-surface-inset flex min-w-0 items-center gap-2.5 rounded-lg border px-2.5 py-2',
                         tile.target &&
-                            'focus-visible:ring-primary/40 cursor-pointer transition-colors hover:border-[var(--fp-surface-border)] focus-visible:ring-2 focus-visible:outline-none',
+                            'focus-visible:ring-primary/40 cursor-pointer transition-colors hover:border-[var(--aegisone-surface-border)] focus-visible:ring-2 focus-visible:outline-none',
                     );
                     return tile.target ? (
                         <button

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,18 +15,18 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
-import { DataTable, RowActionsMenu, StatusDot, TableIdentity } from '@/components/featherui/DataTable';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
+import { DataTable, RowActionsMenu, StatusDot, TableIdentity } from '@/components/aegisoneui/DataTable';
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSession } from '@/contexts/SessionContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { copyToClipboard, isEnabledUnlessExplicitlyFalse } from '@/lib/utils';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import Permissions from '@/lib/permissions';
@@ -358,7 +358,7 @@ export default function ApiKeysTab({ slug = 'account-api-keys' }: ApiKeysTabProp
     const headerActions = (
         <>
             <Button
-                onClick={() => window.open('/icanhasfeatherpanel/api/index.html', '_blank')}
+                onClick={() => window.open('/icanhasaegisone/api/index.html', '_blank')}
                 variant='outline'
                 size='sm'
             >
@@ -423,7 +423,7 @@ export default function ApiKeysTab({ slug = 'account-api-keys' }: ApiKeysTabProp
             </div>
 
             {legacyClients.length > 0 && (
-                <div className='fp-surface-inset rounded-lg border p-4'>
+                <div className='aegisone-surface-inset rounded-lg border p-4'>
                     <div className='flex items-start gap-3'>
                         <TriangleAlert className='mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400' />
                         <div className='min-w-0 space-y-1 text-sm'>
@@ -580,7 +580,7 @@ export default function ApiKeysTab({ slug = 'account-api-keys' }: ApiKeysTabProp
                 {selectedClient && (
                     <div className='custom-scrollbar max-h-[70vh] space-y-4 overflow-y-auto pr-1'>
                         <div className='grid gap-3 sm:grid-cols-3'>
-                            <div className='fp-surface rounded-lg border p-3'>
+                            <div className='aegisone-surface rounded-lg border p-3'>
                                 <p className='text-muted-foreground text-xs font-medium'>
                                     {t('account.apiKeys.v2.accessColumn')}
                                 </p>
@@ -588,7 +588,7 @@ export default function ApiKeysTab({ slug = 'account-api-keys' }: ApiKeysTabProp
                                     <ApiKeyModeBadge client={selectedClient} />
                                 </div>
                             </div>
-                            <div className='fp-surface rounded-lg border p-3'>
+                            <div className='aegisone-surface rounded-lg border p-3'>
                                 <p className='text-muted-foreground text-xs font-medium'>
                                     {t('account.apiKeys.v2.expiryLabel')}
                                 </p>
@@ -597,7 +597,7 @@ export default function ApiKeysTab({ slug = 'account-api-keys' }: ApiKeysTabProp
                                         t('account.apiKeys.v2.expiryPresets.never')}
                                 </p>
                             </div>
-                            <div className='fp-surface rounded-lg border p-3'>
+                            <div className='aegisone-surface rounded-lg border p-3'>
                                 <p className='text-muted-foreground text-xs font-medium'>
                                     {t('account.apiKeys.v2.lastUsedColumn')}
                                 </p>
@@ -640,7 +640,7 @@ export default function ApiKeysTab({ slug = 'account-api-keys' }: ApiKeysTabProp
                             </div>
                         )}
                         {usesLegacyPublicKeyAuth(selectedClient) && (
-                            <div className='fp-surface-inset rounded-md border p-3 text-xs'>
+                            <div className='aegisone-surface-inset rounded-md border p-3 text-xs'>
                                 <p className='text-foreground font-medium'>
                                     {t('account.apiKeys.badges.publicKeyAuth')}
                                 </p>

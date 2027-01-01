@@ -3,7 +3,7 @@ using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace FeatherCli.Core.Helpers;
+namespace AegisOneCli.Core.Helpers;
 
 /// <summary>
 /// Upload logs to MythicalSystems Paste API (mclo.gs-compatible).
@@ -18,14 +18,14 @@ public static class LoggerHelper
     private const int MaxPasteLines = 25_000;
 
     /// <summary>
-    /// Optional team API key. Set FEATHERCLI_PASTE_API_KEY for higher limits / retention.
+    /// Optional team API key. Set AEGISONECLI_PASTE_API_KEY for higher limits / retention.
     /// </summary>
     public static string? ApiKey { get; set; } =
-        Environment.GetEnvironmentVariable("FEATHERCLI_PASTE_API_KEY");
+        Environment.GetEnvironmentVariable("AEGISONECLI_PASTE_API_KEY");
 
     public static async Task<PasteUploadResult> UploadLogsFromFileAsync(
         string path,
-        string source = "feathercli",
+        string source = "aegisonecli",
         CancellationToken cancellationToken = default)
     {
         if (!File.Exists(path))
@@ -43,12 +43,12 @@ public static class LoggerHelper
     }
 
     /// <summary>Synchronous wrapper for UploadLogsFromFileAsync.</summary>
-    public static PasteUploadResult UploadLogsToSupport(string path, string source = "feathercli")
+    public static PasteUploadResult UploadLogsToSupport(string path, string source = "aegisonecli")
         => UploadLogsFromFileAsync(path, source).GetAwaiter().GetResult();
 
     public static async Task<PasteUploadResult> UploadPasteAsync(
         string content,
-        string source = "feathercli",
+        string source = "aegisonecli",
         CancellationToken cancellationToken = default)
     {
         content = TruncateForPaste(content);

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ namespace App\Chat;
 use App\App;
 
 /**
- * Per-node settings for reading daemon metrics (FeatherWings and FeatherQuilld nodes).
+ * Per-node settings for reading daemon metrics (AegisOneWings and AegisOneQuilld nodes).
  *
  * metrics_url overrides where /metrics is scraped (for a dedicated metrics listener),
  * metrics_token is the daemon's scrape token and is stored encrypted. The token is
@@ -31,7 +31,7 @@ class NodeMetricsSetting
     public const KIND_WINGS = 'wings';
     public const KIND_WEB = 'web';
 
-    private static string $table = 'featherpanel_node_metrics_settings';
+    private static string $table = 'aegisone_node_metrics_settings';
 
     public static function getTableName(): string
     {

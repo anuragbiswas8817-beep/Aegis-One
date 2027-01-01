@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,15 +21,15 @@ import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Badge } from '@/components/ui/badge';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Sheet, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import {
     DropdownMenu,
@@ -63,7 +63,7 @@ import {
     Loader2,
     LayoutTemplate,
 } from 'lucide-react';
-import type { ResourceBadge } from '@/components/featherui/ResourceCard';
+import type { ResourceBadge } from '@/components/aegisoneui/ResourceCard';
 
 interface Plugin {
     name: string;
@@ -336,7 +336,7 @@ export default function PluginManagerPage() {
             const url = URL.createObjectURL(new Blob([response.data]));
             const a = document.createElement('a');
             a.href = url;
-            a.download = `${plugin.identifier}.fpa`;
+            a.download = `${plugin.identifier}.aegisone`;
             document.body.appendChild(a);
             a.click();
             a.remove();
@@ -783,33 +783,33 @@ export default function PluginManagerPage() {
                                         <Info className='text-primary h-5 w-5' />
                                         {t('admin.dev.plugins.details.info')}
                                     </h4>
-                                    <p className='fp-surface-inset text-muted-foreground rounded-lg border p-5 text-sm leading-relaxed whitespace-pre-wrap'>
+                                    <p className='aegisone-surface-inset text-muted-foreground rounded-lg border p-5 text-sm leading-relaxed whitespace-pre-wrap'>
                                         {selectedPlugin.description || t('admin.dev.plugins.no_description')}
                                     </p>
                                 </div>
 
                                 <div className='grid grid-cols-2 gap-4'>
-                                    <div className='fp-surface-inset space-y-1 rounded-lg border p-5'>
+                                    <div className='aegisone-surface-inset space-y-1 rounded-lg border p-5'>
                                         <p className='text-muted-foreground text-xs font-semibold'>
                                             {t('admin.dev.plugins.details.author')}
                                         </p>
                                         <p className='font-semibold'>{selectedPlugin.author.join(', ')}</p>
                                     </div>
-                                    <div className='fp-surface-inset space-y-1 rounded-lg border p-5'>
+                                    <div className='aegisone-surface-inset space-y-1 rounded-lg border p-5'>
                                         <p className='text-muted-foreground text-xs font-semibold'>
                                             {t('admin.dev.plugins.details.version')}
                                         </p>
                                         <p className='font-semibold'>{selectedPlugin.version}</p>
                                     </div>
                                     {selectedPlugin.target && (
-                                        <div className='fp-surface-inset space-y-1 rounded-lg border p-5'>
+                                        <div className='aegisone-surface-inset space-y-1 rounded-lg border p-5'>
                                             <p className='text-muted-foreground text-xs font-semibold'>
                                                 {t('ui.admin.dev.plugins.target')}
                                             </p>
                                             <p className='font-semibold'>{selectedPlugin.target}</p>
                                         </div>
                                     )}
-                                    <div className='fp-surface-inset space-y-1 rounded-lg border p-5'>
+                                    <div className='aegisone-surface-inset space-y-1 rounded-lg border p-5'>
                                         <p className='text-muted-foreground text-xs font-semibold'>
                                             {t('admin.dev.plugins.details.status')}
                                         </p>
@@ -843,7 +843,7 @@ export default function PluginManagerPage() {
                                             {selectedPlugin.dependencies.map((dep, idx) => (
                                                 <div
                                                     key={idx}
-                                                    className='fp-surface-inset rounded-lg border p-3 text-sm'
+                                                    className='aegisone-surface-inset rounded-lg border p-3 text-sm'
                                                 >
                                                     {dep}
                                                 </div>
@@ -872,7 +872,7 @@ export default function PluginManagerPage() {
                                                         )}
                                                     </div>
                                                     {field.type === 'boolean' ? (
-                                                        <div className='fp-surface-inset flex items-center gap-2 rounded-lg border p-3'>
+                                                        <div className='aegisone-surface-inset flex items-center gap-2 rounded-lg border p-3'>
                                                             <input
                                                                 type='checkbox'
                                                                 checked={settingsForm[field.name] === 'true'}
@@ -991,7 +991,7 @@ export default function PluginManagerPage() {
                                         </Label>
                                         {field.type === 'file' && (
                                             <div className='mb-2'>
-                                                <div className='text-foreground fp-surface-inset mb-2 flex items-center gap-2 rounded-lg border p-3 text-xs [&_svg]:text-amber-500'>
+                                                <div className='text-foreground aegisone-surface-inset mb-2 flex items-center gap-2 rounded-lg border p-3 text-xs [&_svg]:text-amber-500'>
                                                     <AlertCircle className='h-4 w-4 shrink-0 font-semibold' />
                                                     <span>{t('admin.dev.plugins.create_action.file_warning')}</span>
                                                 </div>

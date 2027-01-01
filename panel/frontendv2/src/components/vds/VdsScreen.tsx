@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import { Keyboard, Loader2, Lock, Maximize2, Minimize2, Monitor, Plug, PowerOff, Send, X } from 'lucide-react';
 import { useElementFullscreen } from '@/hooks/useElementFullscreen';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { cn } from '@/lib/utils';
@@ -139,7 +139,7 @@ export function VdsScreen({
                 };
         placeholder = (
             <div className='flex h-full flex-col items-center justify-center gap-3 p-6 text-center'>
-                <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                     <Icon className='h-4 w-4' aria-hidden />
                 </div>
                 <div className='max-w-sm space-y-1'>
@@ -274,7 +274,7 @@ export function VdsScreen({
                 >
                     <div
                         className={cn(
-                            'fp-surface-inset focus-within:border-primary/40 focus-within:ring-primary/15 flex h-9 min-w-0 flex-1 items-center gap-2 rounded-lg border px-2.5 transition-all focus-within:ring-2',
+                            'aegisone-surface-inset focus-within:border-primary/40 focus-within:ring-primary/15 flex h-9 min-w-0 flex-1 items-center gap-2 rounded-lg border px-2.5 transition-all focus-within:ring-2',
                             !connected && 'opacity-60',
                         )}
                     >

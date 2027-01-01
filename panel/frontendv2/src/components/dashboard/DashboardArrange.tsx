@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -93,9 +93,9 @@ export function ArrangeBar({
             aria-label={t('dashboard.arrange.title')}
             className='animate-in fade-in slide-in-from-top-2 sticky top-2 z-30 duration-200'
         >
-            <div className='fp-surface flex flex-col gap-3 rounded-lg border p-3 shadow-lg lg:flex-row lg:items-center lg:gap-4 lg:px-4'>
+            <div className='aegisone-surface flex flex-col gap-3 rounded-lg border p-3 shadow-lg lg:flex-row lg:items-center lg:gap-4 lg:px-4'>
                 <div className='flex min-w-0 flex-1 items-start gap-3'>
-                    <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                    <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                         <LayoutGrid className='h-4 w-4' aria-hidden />
                     </span>
                     <div className='min-w-0'>
@@ -174,7 +174,7 @@ export interface ArrangeFrameProps {
     children: ReactNode;
 }
 
-const DRAG_TYPE = 'application/x-featherpanel-widget';
+const DRAG_TYPE = 'application/x-aegisone-widget';
 
 /** Dashed outline around a card while arranging, with a handle and the per-card controls. */
 export function ArrangeFrame({
@@ -284,7 +284,7 @@ export function ArrangeFrame({
             <div className='pointer-events-none relative max-h-80 overflow-hidden rounded-lg select-none' inert>
                 {children}
                 <span
-                    className='fp-fade-t pointer-events-none absolute inset-x-0 bottom-0 h-10 [--fp-fade:var(--background)]'
+                    className='aegisone-fade-t pointer-events-none absolute inset-x-0 bottom-0 h-10 [--aegisone-fade:var(--background)]'
                     aria-hidden
                 />
             </div>
@@ -296,7 +296,7 @@ export function ArrangeFrame({
 export function ArrangePlaceholder() {
     const { t } = useTranslation();
     return (
-        <div className='fp-surface text-muted-foreground rounded-lg border px-4 py-6 text-center text-xs'>
+        <div className='aegisone-surface text-muted-foreground rounded-lg border px-4 py-6 text-center text-xs'>
             {t('dashboard.arrange.nothing_now')}
         </div>
     );
@@ -319,7 +319,7 @@ export function HiddenTray({ items, onAdd }: { items: { id: string; label: strin
                             key={item.id}
                             type='button'
                             onClick={() => onAdd(item.id)}
-                            className='fp-surface-inset hover:border-primary/50 hover:text-primary inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors'
+                            className='aegisone-surface-inset hover:border-primary/50 hover:text-primary inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors'
                         >
                             <Plus className='h-3.5 w-3.5' aria-hidden />
                             {item.label}

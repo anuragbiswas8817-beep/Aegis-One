@@ -5,8 +5,8 @@ endpoint. The repository includes an example Prometheus config, alert rules
 and a Grafana dashboard:
 
 - `contrib/prometheus/prometheus.yml`: scrape config
-- `contrib/prometheus/featherwings-alerts.yml`: alert rules
-- `contrib/grafana/featherwings.json`: Grafana dashboard (Dashboards → Import)
+- `contrib/prometheus/aegisonewings-alerts.yml`: alert rules
+- `contrib/grafana/aegisonewings.json`: Grafana dashboard (Dashboards → Import)
 
 ## Health checks
 
@@ -93,28 +93,28 @@ health:
 | Metric | Type | Labels |
 |---|---|---|
 | `go_*`, `process_*` | Go runtime and process metrics | |
-| `featherwings_http_requests_total` | counter | `method`, `route`, `status` |
-| `featherwings_http_request_duration_seconds` | histogram | `method`, `route` |
-| `featherwings_http_requests_in_flight` | gauge | |
-| `featherwings_servers` | gauge | `state` (offline, starting, running, stopping) |
-| `featherwings_server_state` | gauge (1 for the current state) | `server`, `state` |
-| `featherwings_server_cpu_absolute_percent` | gauge | `server` |
-| `featherwings_server_memory_bytes` | gauge | `server` |
-| `featherwings_server_memory_limit_bytes` | gauge | `server` |
-| `featherwings_server_disk_bytes` | gauge | `server` |
-| `featherwings_server_network_rx_bytes_total` | counter (resets when the container restarts) | `server` |
-| `featherwings_server_network_tx_bytes_total` | counter (resets when the container restarts) | `server` |
-| `featherwings_server_uptime_seconds` | gauge | `server` |
-| `featherwings_backups_in_progress` | gauge | |
-| `featherwings_backups_total` | counter | `result` (success, failure) |
-| `featherwings_transfers_in_progress` | gauge | `direction` (incoming, outgoing) |
-| `featherwings_transfers_total` | counter | `direction`, `result` |
-| `featherwings_sftp_sessions` | gauge | |
-| `featherwings_sftp_listening` | gauge | |
-| `featherwings_websocket_connections` | gauge | |
-| `featherwings_docker_up` | gauge | |
-| `featherwings_panel_requests_total` | counter | `result` (success, client_error, server_error, network_error) |
-| `featherwings_panel_last_contact_timestamp_seconds` | gauge | |
+| `aegisonewings_http_requests_total` | counter | `method`, `route`, `status` |
+| `aegisonewings_http_request_duration_seconds` | histogram | `method`, `route` |
+| `aegisonewings_http_requests_in_flight` | gauge | |
+| `aegisonewings_servers` | gauge | `state` (offline, starting, running, stopping) |
+| `aegisonewings_server_state` | gauge (1 for the current state) | `server`, `state` |
+| `aegisonewings_server_cpu_absolute_percent` | gauge | `server` |
+| `aegisonewings_server_memory_bytes` | gauge | `server` |
+| `aegisonewings_server_memory_limit_bytes` | gauge | `server` |
+| `aegisonewings_server_disk_bytes` | gauge | `server` |
+| `aegisonewings_server_network_rx_bytes_total` | counter (resets when the container restarts) | `server` |
+| `aegisonewings_server_network_tx_bytes_total` | counter (resets when the container restarts) | `server` |
+| `aegisonewings_server_uptime_seconds` | gauge | `server` |
+| `aegisonewings_backups_in_progress` | gauge | |
+| `aegisonewings_backups_total` | counter | `result` (success, failure) |
+| `aegisonewings_transfers_in_progress` | gauge | `direction` (incoming, outgoing) |
+| `aegisonewings_transfers_total` | counter | `direction`, `result` |
+| `aegisonewings_sftp_sessions` | gauge | |
+| `aegisonewings_sftp_listening` | gauge | |
+| `aegisonewings_websocket_connections` | gauge | |
+| `aegisonewings_docker_up` | gauge | |
+| `aegisonewings_panel_requests_total` | counter | `result` (success, client_error, server_error, network_error) |
+| `aegisonewings_panel_last_contact_timestamp_seconds` | gauge | |
 
 `route` is the route template (for example `/api/servers/:server/files/contents`),
 so server UUIDs and file paths never become label values. Per-server metrics
@@ -126,8 +126,8 @@ the label count matters.
 
 1. Enable metrics as above and restart Wings.
 2. Add a job from `contrib/prometheus/prometheus.yml` and, optionally, the
-   rules in `contrib/prometheus/featherwings-alerts.yml`.
-3. In Grafana, import `contrib/grafana/featherwings.json` and pick your
+   rules in `contrib/prometheus/aegisonewings-alerts.yml`.
+3. In Grafana, import `contrib/grafana/aegisonewings.json` and pick your
    Prometheus data source. The dashboard has `job`, `instance` and `server`
    filters.
 
@@ -135,5 +135,5 @@ Quick check from the node:
 
 ```sh
 curl -s http://127.0.0.1:9101/health/ready | jq
-curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:9101/metrics | grep ^featherwings_
+curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:9101/metrics | grep ^aegisonewings_
 ```

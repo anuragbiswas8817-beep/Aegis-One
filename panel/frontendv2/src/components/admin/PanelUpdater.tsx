@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,9 +18,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Download, GitBranch, Loader2, RotateCcw, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
-import { FormDialog, FormField } from '@/components/featherui/FormDialog';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { FormDialog, FormField } from '@/components/aegisoneui/FormDialog';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Select } from '@/components/ui/select-native';
 import { Switch } from '@/components/ui/switch';
 import { Progress } from '@/components/ui/progress';
@@ -140,19 +140,19 @@ export function PanelUpdateDialog({ open, onOpenChange, onStarted }: PanelUpdate
             submitDisabled={!shaValid || (channel === 'dev' && !branch)}
         >
             {statusError ? (
-                <p className='fp-surface-inset flex gap-2 rounded-md border px-3 py-2.5 text-sm'>
+                <p className='aegisone-surface-inset flex gap-2 rounded-md border px-3 py-2.5 text-sm'>
                     <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0 text-amber-500' />
                     {statusError}
                 </p>
             ) : null}
             {legacy ? (
-                <p className='fp-surface-inset flex gap-2 rounded-md border px-3 py-2.5 text-sm'>
+                <p className='aegisone-surface-inset flex gap-2 rounded-md border px-3 py-2.5 text-sm'>
                     <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0 text-amber-500' />
                     {t('admin_updates.updater.legacy_notice')}
                 </p>
             ) : null}
             {status?.rollback_pinned ? (
-                <p className='fp-surface-inset flex gap-2 rounded-md border px-3 py-2.5 text-sm'>
+                <p className='aegisone-surface-inset flex gap-2 rounded-md border px-3 py-2.5 text-sm'>
                     <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0 text-amber-500' />
                     {t('admin_updates.updater.rollback_pinned')}
                 </p>
@@ -172,7 +172,7 @@ export function PanelUpdateDialog({ open, onOpenChange, onStarted }: PanelUpdate
                                 'rounded-lg border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50',
                                 channel === value
                                     ? 'border-primary bg-primary/[0.04] ring-primary/20 ring-2'
-                                    : 'hover:border-foreground/20 border-[var(--fp-surface-border)]',
+                                    : 'hover:border-foreground/20 border-[var(--aegisone-surface-border)]',
                             )}
                         >
                             <span className='block text-sm font-medium'>
@@ -229,7 +229,7 @@ export function PanelUpdateDialog({ open, onOpenChange, onStarted }: PanelUpdate
             ) : null}
 
             {!legacy ? (
-                <label className='flex items-start justify-between gap-4 rounded-lg border border-[var(--fp-surface-border)] p-3'>
+                <label className='flex items-start justify-between gap-4 rounded-lg border border-[var(--aegisone-surface-border)] p-3'>
                     <span>
                         <span className='block text-sm font-medium'>{t('admin_updates.updater.backup')}</span>
                         <span className='text-muted-foreground block text-xs'>
@@ -245,7 +245,7 @@ export function PanelUpdateDialog({ open, onOpenChange, onStarted }: PanelUpdate
                     <GitBranch className='h-3.5 w-3.5' />
                     {t('admin_updates.updater.running_now', {
                         channel: status.channel,
-                        image: status.images['featherpanel-backend'] ?? '?',
+                        image: status.images['aegisone-backend'] ?? '?',
                     })}
                 </p>
             ) : null}
@@ -343,13 +343,13 @@ export function PanelUpdateProgress({ startedJob, startedAt }: PanelUpdateProgre
             : 'stable';
 
     const tone = running
-        ? { icon: <Loader2 className='h-5 w-5 animate-spin' />, cls: 'fp-icon-tile' }
+        ? { icon: <Loader2 className='h-5 w-5 animate-spin' />, cls: 'aegisone-icon-tile' }
         : job.state === 'succeeded'
-          ? { icon: <CheckCircle2 className='h-5 w-5' />, cls: 'fp-icon-tile !text-emerald-500' }
-          : { icon: <XCircle className='h-5 w-5' />, cls: 'fp-icon-tile !text-red-500' };
+          ? { icon: <CheckCircle2 className='h-5 w-5' />, cls: 'aegisone-icon-tile !text-emerald-500' }
+          : { icon: <XCircle className='h-5 w-5' />, cls: 'aegisone-icon-tile !text-red-500' };
 
     return (
-        <section className='fp-surface space-y-4 rounded-lg border p-5' aria-live='polite'>
+        <section className='aegisone-surface space-y-4 rounded-lg border p-5' aria-live='polite'>
             <div className='flex flex-wrap items-start justify-between gap-3'>
                 <div className='flex min-w-0 gap-3'>
                     <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-lg', tone.cls)}>
@@ -388,7 +388,7 @@ export function PanelUpdateProgress({ startedJob, startedAt }: PanelUpdateProgre
             {log.length > 0 ? (
                 <div
                     ref={logBoxRef}
-                    className='custom-scrollbar bg-foreground/[0.03] max-h-64 overflow-y-auto rounded-md border border-[var(--fp-surface-border)] p-3 font-mono text-xs leading-relaxed'
+                    className='custom-scrollbar bg-foreground/[0.03] max-h-64 overflow-y-auto rounded-md border border-[var(--aegisone-surface-border)] p-3 font-mono text-xs leading-relaxed'
                 >
                     {log.map((line, i) => (
                         <div key={i} className='break-all whitespace-pre-wrap'>

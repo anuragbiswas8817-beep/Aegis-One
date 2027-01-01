@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,8 +31,8 @@ use GuzzleHttp\Client;
  */
 final class LokiShipper
 {
-    public const QUEUE_KEY = 'featherpanel:obs:loki:queue';
-    public const STATS_KEY = 'featherpanel:obs:loki:stats';
+    public const QUEUE_KEY = 'aegisone:obs:loki:queue';
+    public const STATS_KEY = 'aegisone:obs:loki:stats';
     public const MAX_QUEUE = 20000;
     public const BATCH_SIZE = 1000;
     private const SPOOL_FILE = 'loki-spool.ndjson';
@@ -162,7 +162,7 @@ final class LokiShipper
     public static function test(?array $config = null): array
     {
         $config ??= ObservabilityConfig::get();
-        $entry = StructuredLog::entry('info', 'FeatherPanel Loki connection test', ['type' => 'test'], 'observability');
+        $entry = StructuredLog::entry('info', 'AegisOne Loki connection test', ['type' => 'test'], 'observability');
         $item = (string) json_encode([(string) $entry['_ts_ns'], 'info', StructuredLog::encode($entry)]);
 
         return self::pushItems([$item], $config, false);
@@ -230,7 +230,7 @@ final class LokiShipper
         foreach ($byLevel as $level => $values) {
             usort($values, static fn (array $a, array $b): int => strcmp(str_pad($a[0], 20, '0', STR_PAD_LEFT), str_pad($b[0], 20, '0', STR_PAD_LEFT)));
             $streams[] = [
-                'stream' => ['app' => 'featherpanel', 'job' => 'featherpanel', 'instance' => $instance, 'level' => $level] + $extraLabels,
+                'stream' => ['app' => 'aegisone', 'job' => 'aegisone', 'instance' => $instance, 'level' => $level] + $extraLabels,
                 'values' => $values,
             ];
         }
@@ -252,12 +252,12 @@ final class LokiShipper
             return ['ok' => false, 'status' => null, 'error' => 'Loki URL is not set or is not an http(s) URL', 'took_ms' => 0];
         }
 
-        $payload = self::buildPayload($items, (array) $config['loki_labels'], (string) (getenv('FEATHERPANEL_INSTANCE') ?: gethostname() ?: 'featherpanel'));
+        $payload = self::buildPayload($items, (array) $config['loki_labels'], (string) (getenv('AEGISONE_INSTANCE') ?: gethostname() ?: 'aegisone'));
         if ($payload['streams'] === []) {
             return ['ok' => true, 'status' => null, 'error' => null, 'took_ms' => 0];
         }
 
-        $headers = ['Content-Type' => 'application/json', 'User-Agent' => 'FeatherPanel/' . (defined('APP_VERSION') ? APP_VERSION : 'dev')];
+        $headers = ['Content-Type' => 'application/json', 'User-Agent' => 'AegisOne/' . (defined('APP_VERSION') ? APP_VERSION : 'dev')];
         if ((string) $config['loki_tenant'] !== '') {
             $headers['X-Scope-OrgID'] = (string) $config['loki_tenant'];
         }

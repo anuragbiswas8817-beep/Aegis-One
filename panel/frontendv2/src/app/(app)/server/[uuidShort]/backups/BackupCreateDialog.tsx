@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,9 +21,9 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { Archive, Plus, FileX, HardDrive, Database, Check, Layers, X } from 'lucide-react';
 import { toast } from 'sonner';
 
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { FormDialog, FormField } from '@/components/featherui/FormDialog';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { FormDialog, FormField } from '@/components/aegisoneui/FormDialog';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { cn } from '@/lib/utils';
@@ -316,7 +316,7 @@ export function BackupCreateDialog({ uuidShort, open, onOpenChange, initialKind,
                                     'flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-sm transition-colors',
                                     selected
                                         ? 'border-primary/60 bg-primary/10 text-foreground'
-                                        : 'hover:bg-muted/60 text-muted-foreground border-[var(--fp-surface-border)]',
+                                        : 'hover:bg-muted/60 text-muted-foreground border-[var(--aegisone-surface-border)]',
                                 )}
                             >
                                 <Icon className={cn('h-4 w-4 shrink-0', selected && 'text-primary')} />
@@ -344,7 +344,7 @@ export function BackupCreateDialog({ uuidShort, open, onOpenChange, initialKind,
             {(kind === 'files' || kind === 'full') && (
                 <>
                     {(filesBlocked || limitOnlyForHost) && (
-                        <p className='text-foreground fp-surface-inset rounded-lg border px-3 py-2 text-sm [&_svg]:text-amber-500'>
+                        <p className='text-foreground aegisone-surface-inset rounded-lg border px-3 py-2 text-sm [&_svg]:text-amber-500'>
                             {backupsDisabled
                                 ? t('serverBackups.noBackupsNoLimit')
                                 : filesBlocked
@@ -426,7 +426,7 @@ export function BackupCreateDialog({ uuidShort, open, onOpenChange, initialKind,
             )}
 
             {(kind === 'database' || kind === 'full') && (
-                <div className='space-y-3 rounded-lg border border-[var(--fp-surface-border)] p-3 sm:p-4'>
+                <div className='space-y-3 rounded-lg border border-[var(--aegisone-surface-border)] p-3 sm:p-4'>
                     <span className='block text-sm font-medium'>
                         {kind === 'full' ? t('serverTasks.fullMetadataSection') : t('serverTasks.backupTypeDatabases')}
                     </span>

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -70,7 +70,7 @@ final class TicketAttachmentSecurityTest extends TestCase
             mkdir($directory, 0750, true);
         }
         $name = 'security-test-' . bin2hex(random_bytes(8));
-        $outside = tempnam(sys_get_temp_dir(), 'fp-attachment-');
+        $outside = tempnam(sys_get_temp_dir(), 'aegisone-attachment-');
         file_put_contents($directory . $name, 'fixture');
         symlink($outside, $directory . $name . '-link');
         try {
@@ -86,18 +86,18 @@ final class TicketAttachmentSecurityTest extends TestCase
     public function testDownloadControllerEnforcesOwnershipAndPrivateHeaders(): void
     {
         $pdo = new \PDO('sqlite::memory:', null, null, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
-        $pdo->exec('CREATE TABLE featherpanel_tickets (id INTEGER, user_uuid TEXT)');
-        $pdo->exec('CREATE TABLE featherpanel_ticket_messages (id INTEGER, ticket_id INTEGER, is_internal INTEGER)');
-        $pdo->exec('CREATE TABLE featherpanel_ticket_attachments (id INTEGER, ticket_id INTEGER, message_id INTEGER, user_downloadable INTEGER, file_path TEXT, file_name TEXT, file_type TEXT)');
-        $pdo->exec("INSERT INTO featherpanel_tickets VALUES (10, 'owner')");
-        $pdo->exec('INSERT INTO featherpanel_ticket_messages VALUES (20, 10, 0)');
+        $pdo->exec('CREATE TABLE aegisone_tickets (id INTEGER, user_uuid TEXT)');
+        $pdo->exec('CREATE TABLE aegisone_ticket_messages (id INTEGER, ticket_id INTEGER, is_internal INTEGER)');
+        $pdo->exec('CREATE TABLE aegisone_ticket_attachments (id INTEGER, ticket_id INTEGER, message_id INTEGER, user_downloadable INTEGER, file_path TEXT, file_name TEXT, file_type TEXT)');
+        $pdo->exec("INSERT INTO aegisone_tickets VALUES (10, 'owner')");
+        $pdo->exec('INSERT INTO aegisone_ticket_messages VALUES (20, 10, 0)');
         $directory = TicketAttachment::storageDirectory();
         if (!is_dir($directory)) {
             mkdir($directory, 0750, true);
         }
         $name = 'security-test-' . bin2hex(random_bytes(8)) . '.txt';
         file_put_contents($directory . $name, 'fixture');
-        $pdo->prepare('INSERT INTO featherpanel_ticket_attachments VALUES (1, 10, 20, 1, ?, ?, ?)')
+        $pdo->prepare('INSERT INTO aegisone_ticket_attachments VALUES (1, 10, 20, 1, ?, ?, ?)')
             ->execute(['ticket-attachments/' . $name, 'report.txt', 'text/plain']);
         $property = new \ReflectionProperty(Database::class, 'sharedPdo');
         $previous = $property->getValue();
@@ -119,10 +119,10 @@ final class TicketAttachmentSecurityTest extends TestCase
             ob_start();
             $response->sendContent();
             self::assertSame('fixture', ob_get_clean());
-            $pdo->exec('UPDATE featherpanel_ticket_messages SET is_internal = 1');
+            $pdo->exec('UPDATE aegisone_ticket_messages SET is_internal = 1');
             self::assertSame(404, $controller->download($request, 1)->getStatusCode());
-            $pdo->exec('UPDATE featherpanel_ticket_messages SET is_internal = 0');
-            $pdo->exec('UPDATE featherpanel_ticket_attachments SET user_downloadable = 0');
+            $pdo->exec('UPDATE aegisone_ticket_messages SET is_internal = 0');
+            $pdo->exec('UPDATE aegisone_ticket_attachments SET user_downloadable = 0');
             self::assertSame(404, $controller->download($request, 1)->getStatusCode());
         } finally {
             $property->setValue(null, $previous);

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,8 +19,8 @@ import { test, expect, ok } from './support/fixtures';
 import { mockBuilderStudioProjects, openBuilderEditorFromPreset } from './support/builder-studio';
 
 function screenshotPath(name: string): string {
-    const preferred = '/workspace/fp-plugin-isolation-shots';
-    const fallback = path.join(process.cwd(), 'test-results', 'fp-plugin-isolation-shots');
+    const preferred = '/workspace/aegisone-plugin-isolation-shots';
+    const fallback = path.join(process.cwd(), 'test-results', 'aegisone-plugin-isolation-shots');
     try {
         mkdirSync(preferred, { recursive: true });
         const probe = path.join(preferred, `.write-test-${process.pid}`);
@@ -84,7 +84,7 @@ const serverStatsSpec = {
         description: 'CPU, memory, disk and player counts for the current server.',
         authors: ['Plugin Builder'],
         website: '',
-        icon: 'https://github.com/featherpanel-com.png',
+        icon: 'https://github.com/aegisone-com.png',
         min_panel_version: '1.5.6',
         max_panel_version: '',
         flags: ['hasEvents'],
@@ -154,7 +154,7 @@ const serverStatsSpec = {
         },
     ],
     mail_templates: [],
-    assets: { css: '.serverstats-compact .fp-stat { padding: 0.75rem; }', js: '' },
+    assets: { css: '.serverstats-compact .aegisone-stat { padding: 0.75rem; }', js: '' },
 };
 
 const catalog = {
@@ -185,7 +185,7 @@ test('the template gallery loads a plugin that runs in the preview', async ({ pa
     api.get(
         '/api/system/settings',
         ok({
-            settings: { app_developer_mode: 'true', app_name: 'FeatherPanel', app_url: 'https://panel.example.com' },
+            settings: { app_developer_mode: 'true', app_name: 'AegisOne', app_url: 'https://panel.example.com' },
             core: { version: '1.5.6' },
         }),
     );
@@ -215,7 +215,7 @@ test('the template gallery loads a plugin that runs in the preview', async ({ pa
     await expect(page.getByTestId('plugin-builder-rendered-page')).toBeVisible();
     await expect(page.getByTestId('plugin-builder-rendered-page').getByTestId('plugin-builder-surface')).toBeVisible();
     await expect(page.getByTestId('plugin-builder-rendered-page')).toContainText('Server stats');
-    await expect(page.getByTestId('plugin-builder-preview-theme')).toHaveAttribute('data-fp-theme', 'light');
+    await expect(page.getByTestId('plugin-builder-preview-theme')).toHaveAttribute('data-aegisone-theme', 'light');
     await expect(page.getByText('The requested resource was not found.')).toHaveCount(0);
     await page.screenshot({ path: screenshotPath('template-plugin-running.png'), fullPage: true });
 
@@ -226,7 +226,7 @@ test('the template gallery loads a plugin that runs in the preview', async ({ pa
     await expect(page.getByTestId('plugin-builder-native-preview')).toContainText('Server stats');
     await page.getByTestId('builder-studio-preview-toggle').click({ noWaitAfter: true });
     await expect(page.getByTestId('plugin-builder-rendered-page')).toContainText('Server stats');
-    await expect(page.getByTestId('plugin-builder-preview-theme')).toHaveAttribute('data-fp-theme', 'dark');
+    await expect(page.getByTestId('plugin-builder-preview-theme')).toHaveAttribute('data-aegisone-theme', 'dark');
     await expect(page.getByText('The requested resource was not found.')).toHaveCount(0);
     await page.screenshot({ path: screenshotPath('template-plugin-running-dark.png'), fullPage: true });
 });

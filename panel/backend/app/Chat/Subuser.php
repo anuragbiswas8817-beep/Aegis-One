@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,14 +21,14 @@ use App\App;
 use App\SubuserPermissions;
 
 /**
- * Subuser service/model for CRUD operations on the featherpanel_server_subusers table.
+ * Subuser service/model for CRUD operations on the aegisone_server_subusers table.
  */
 class Subuser
 {
     /**
      * @var string The server subusers table name
      */
-    private static string $table = 'featherpanel_server_subusers';
+    private static string $table = 'aegisone_server_subusers';
 
     /**
      * Create a new subuser.
@@ -537,8 +537,8 @@ class Subuser
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT su.*, u.username, u.email, u.first_name, u.last_name, s.name as server_name, s.uuid as server_uuid 
                 FROM ' . self::$table . ' su 
-                LEFT JOIN featherpanel_users u ON su.user_id = u.id 
-                LEFT JOIN featherpanel_servers s ON su.server_id = s.id 
+                LEFT JOIN aegisone_users u ON su.user_id = u.id 
+                LEFT JOIN aegisone_servers s ON su.server_id = s.id 
                 WHERE su.id = :id LIMIT 1';
         $stmt = $pdo->prepare($sql);
         $stmt->execute(['id' => $id]);
@@ -557,8 +557,8 @@ class Subuser
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT su.*, u.username, u.email, u.first_name, u.last_name, s.name as server_name, s.uuid as server_uuid 
                 FROM ' . self::$table . ' su 
-                LEFT JOIN featherpanel_users u ON su.user_id = u.id 
-                LEFT JOIN featherpanel_servers s ON su.server_id = s.id 
+                LEFT JOIN aegisone_users u ON su.user_id = u.id 
+                LEFT JOIN aegisone_servers s ON su.server_id = s.id 
                 WHERE su.server_id = :server_id 
                 ORDER BY u.username ASC';
         $stmt = $pdo->prepare($sql);
@@ -578,8 +578,8 @@ class Subuser
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT su.*, u.username, u.email, u.first_name, u.last_name, s.name as server_name, s.uuid as server_uuid 
                 FROM ' . self::$table . ' su 
-                LEFT JOIN featherpanel_users u ON su.user_id = u.id 
-                LEFT JOIN featherpanel_servers s ON su.server_id = s.id 
+                LEFT JOIN aegisone_users u ON su.user_id = u.id 
+                LEFT JOIN aegisone_servers s ON su.server_id = s.id 
                 WHERE su.user_id = :user_id 
                 ORDER BY s.name ASC';
         $stmt = $pdo->prepare($sql);

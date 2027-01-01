@@ -73,8 +73,8 @@ restore_golden_snapshot() {
 
 	php "$CLI" saas setsetting app_demo_yes true >/dev/null 2>&1 || true
 	/bin/bash /demo/wings-reset.sh
-	DEMO_WINGS_CONFIG_PATH=/etc/featherpanel/config.yml php /demo/write-wings-config.php
-	DEMO_QUILL_CONFIG_PATH=/etc/featherquilld/config.yml php /demo/write-quilld-config.php || true
+	DEMO_WINGS_CONFIG_PATH=/etc/aegisone/config.yml php /demo/write-wings-config.php
+	DEMO_QUILL_CONFIG_PATH=/etc/aegisonequilld/config.yml php /demo/write-quilld-config.php || true
 	/bin/bash /demo/restart-wings.sh || true
 	/bin/bash /demo/restart-quilld.sh || true
 	sleep 8
@@ -84,7 +84,7 @@ restore_golden_snapshot() {
 	log "Demo reset complete. Next reset in ${INTERVAL}s."
 }
 
-log "FeatherPanel demo reset service starting (interval: ${INTERVAL}s)."
+log "AegisOne demo reset service starting (interval: ${INTERVAL}s)."
 wait_for_panel
 /bin/bash /demo/bootstrap.sh
 

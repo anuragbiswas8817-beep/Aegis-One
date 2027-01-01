@@ -1,11 +1,11 @@
 using System.CommandLine;
 using System.Text;
 using Microsoft.Extensions.DependencyInjection;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
 using Spectre.Console;
 
-namespace FeatherCli.Commands.Server.Commands;
+namespace AegisOneCli.Commands.Server.Commands;
 
 public class ServerFileCommands : BaseServerCommand
 {
@@ -30,7 +30,7 @@ public class ServerFileCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid, string path) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 
@@ -87,7 +87,7 @@ public class ServerFileCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid, string path, string? outPath) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 
@@ -131,7 +131,7 @@ public class ServerFileCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid, string path, string file) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 
@@ -173,7 +173,7 @@ public class ServerFileCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid, string[] paths, string root, bool force) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 
@@ -211,7 +211,7 @@ public class ServerFileCommands : BaseServerCommand
 
         cmd.SetHandler(async (string? uuid, string path, string name) =>
         {
-            var api = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var api = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var config = serviceProvider.GetRequiredService<ConfigManager>();
             if (!await ValidateConfigurationAsync(config, api)) return;
 

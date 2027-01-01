@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -37,13 +37,13 @@ import { getApiErrorMessage } from '@/lib/api-errors';
 import Permissions from '@/lib/permissions';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { DataTable } from '@/components/featherui/DataTable';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ListPagination } from '@/components/featherui/ListPagination';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { SizeInput } from '@/components/featherui/SizeInput';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { DataTable } from '@/components/aegisoneui/DataTable';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { SizeInput } from '@/components/aegisoneui/SizeInput';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Select } from '@/components/ui/select-native';
 import { Switch } from '@/components/ui/switch';
@@ -711,7 +711,7 @@ export function InactiveCleanupPanel() {
     const changed = useCallback(() => setRefreshKey((k) => k + 1), []);
 
     return (
-        <section className='fp-surface rounded-lg border p-4 sm:p-5'>
+        <section className='aegisone-surface rounded-lg border p-4 sm:p-5'>
             <Tabs value={tab} onValueChange={setTab}>
                 <ScrollableTabsList wrapperClassName='mb-4 max-w-full'>
                     <TabsTrigger value='preview'>

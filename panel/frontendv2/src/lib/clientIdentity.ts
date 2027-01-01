@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,8 +21,8 @@ import { DEVICE_ID_COOKIE_NAME, DEVICE_ID_STORAGE_KEY, hasOptionalCookieConsent 
  */
 export const CLIENT_SYNC_STORAGE_KEY = DEVICE_ID_STORAGE_KEY;
 export const CLIENT_SYNC_COOKIE_NAME = DEVICE_ID_COOKIE_NAME;
-export const CLIENT_SYNC_HEADER = 'X-FP-UI-Sync';
-export const CLIENT_META_HEADER = 'X-FP-UI-Meta';
+export const CLIENT_SYNC_HEADER = 'X-AEGISONE-UI-Sync';
+export const CLIENT_META_HEADER = 'X-AEGISONE-UI-Meta';
 
 const COOKIE_MAX_AGE_SECONDS = 365 * 24 * 60 * 60;
 

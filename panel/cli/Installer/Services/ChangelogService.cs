@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
-/// <summary>One FeatherPanel release with its changelog, grouped the way mythicalsystems.org/changelogs shows it.</summary>
+/// <summary>One AegisOne release with its changelog, grouped the way mythicalsystems.org/changelogs shows it.</summary>
 public sealed record PanelRelease(
     string Version,
     DateTime? Published,
@@ -29,8 +29,8 @@ public sealed record PanelRelease(
 /// </summary>
 public static class ChangelogService
 {
-    public const string PageUrl = "https://www.mythicalsystems.org/changelogs?project=featherpanel";
-    private const string GitHubApi = "https://api.github.com/repos/MythicalLTD/FeatherPanel/releases?per_page=30";
+    public const string PageUrl = "https://www.mythicalsystems.org/changelogs?project=aegisone";
+    private const string GitHubApi = "https://api.github.com/repos/MythicalLTD/AegisOne/releases?per_page=30";
 
     private static (DateTime At, IReadOnlyList<PanelRelease> Releases)? _cache;
 
@@ -41,7 +41,7 @@ public static class ChangelogService
     {
         if (_cache is { } c && DateTime.UtcNow - c.At < TimeSpan.FromHours(1)) return c.Releases;
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("feathercli");
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("aegisonecli");
         IReadOnlyList<PanelRelease> releases = Array.Empty<PanelRelease>();
         try
         {

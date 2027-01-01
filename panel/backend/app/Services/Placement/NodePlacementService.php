@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,7 +30,7 @@ use App\Helpers\NodeStatusHelper;
  *
  * Reads what the panel already knows: nodes and their limits, what servers have been promised on each,
  * free allocations, and the last health reading stored by the node health cron
- * (featherpanel_node_health). Nodes without a fresh reading are probed live (same probe as the status
+ * (aegisone_node_health). Nodes without a fresh reading are probed live (same probe as the status
  * page); nodes that cannot be probed or report no usage are ranked by their promised share only.
  * The ranking itself is in {@see NodePlacement}.
  */
@@ -40,7 +40,7 @@ final class NodePlacementService
     public const DEFAULT_MAX_METRICS_AGE = 300;
     public const MIN_METRICS_AGE = 30;
     public const MAX_METRICS_AGE = 3600;
-    public const LOCK_NAME = 'featherpanel_auto_node_placement';
+    public const LOCK_NAME = 'aegisone_auto_node_placement';
 
     /** @var (callable(array<int, array<string, mixed>>): array<int, array<string, mixed>>)|null test hook for the live probe */
     private static $prober;
@@ -181,7 +181,7 @@ final class NodePlacementService
         $pdo = Database::getPdoConnection();
         $in = implode(',', array_fill(0, count($ids), '?'));
         $stmt = $pdo->prepare('SELECT node_id, COUNT(*) AS servers, COALESCE(SUM(memory), 0) AS memory, COALESCE(SUM(disk), 0) AS disk
-            FROM featherpanel_servers WHERE node_id IN (' . $in . ') GROUP BY node_id');
+            FROM aegisone_servers WHERE node_id IN (' . $in . ') GROUP BY node_id');
         $stmt->execute($ids);
         $out = [];
         foreach ($stmt->fetchAll(\PDO::FETCH_ASSOC) as $row) {
@@ -200,7 +200,7 @@ final class NodePlacementService
     {
         $pdo = Database::getPdoConnection();
         $in = implode(',', array_fill(0, count($ids), '?'));
-        $stmt = $pdo->prepare('SELECT node_id, COUNT(*) AS free FROM featherpanel_allocations WHERE server_id IS NULL AND node_id IN (' . $in . ') GROUP BY node_id');
+        $stmt = $pdo->prepare('SELECT node_id, COUNT(*) AS free FROM aegisone_allocations WHERE server_id IS NULL AND node_id IN (' . $in . ') GROUP BY node_id');
         $stmt->execute($ids);
         $out = [];
         foreach ($stmt->fetchAll(\PDO::FETCH_ASSOC) as $row) {
@@ -223,7 +223,7 @@ final class NodePlacementService
         $in = implode(',', array_fill(0, count($ids), '?'));
         try {
             $stmt = $pdo->prepare('SELECT node_id, online, TIMESTAMPDIFF(SECOND, last_checked_at, NOW()) AS age, cpu_percent, memory_used, memory_total, disk_used, disk_total
-                FROM featherpanel_node_health WHERE last_checked_at IS NOT NULL AND node_id IN (' . $in . ')');
+                FROM aegisone_node_health WHERE last_checked_at IS NOT NULL AND node_id IN (' . $in . ')');
             $stmt->execute($ids);
             $rows = $stmt->fetchAll(\PDO::FETCH_ASSOC);
         } catch (\PDOException) {

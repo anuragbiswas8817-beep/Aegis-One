@@ -3,10 +3,10 @@ using System.Net.Security;
 using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 public enum CertSource { LetsEncrypt, SelfSigned }
 
@@ -35,7 +35,7 @@ public enum WebServer { None, Nginx, Apache }
 /// <summary>Let's Encrypt (certbot) and self-signed certificates for the panel and for Wings nodes.</summary>
 public static class CertificateService
 {
-    private const string DeployHook = "/etc/letsencrypt/renewal-hooks/deploy/featherpanel-reload.sh";
+    private const string DeployHook = "/etc/letsencrypt/renewal-hooks/deploy/aegisone-reload.sh";
 
     // ---- inventory -------------------------------------------------------------------------
 
@@ -244,8 +244,8 @@ public static class CertificateService
         Directory.CreateDirectory(Path.GetDirectoryName(DeployHook)!);
         await File.WriteAllTextAsync(DeployHook, """
             #!/bin/sh
-            # Installed by feathercli install: reload whatever serves FeatherPanel certificates.
-            for unit in nginx apache2 featherwings; do
+            # Installed by aegisonecli install: reload whatever serves AegisOne certificates.
+            for unit in nginx apache2 aegisonewings; do
                 if systemctl is-active --quiet "$unit"; then
                     systemctl reload "$unit" 2>/dev/null || systemctl restart "$unit"
                 fi
@@ -295,12 +295,12 @@ public static class CertificateService
 
     /// <summary>
     /// ECDSA P-256 certificate for LAN / IP-only setups where Let's Encrypt can't be used.
-    /// Files land in /etc/featherpanel/certs/&lt;name&gt;/ with the same names certbot uses.
+    /// Files land in /etc/aegisone/certs/&lt;name&gt;/ with the same names certbot uses.
     /// </summary>
     public static CertInfo CreateSelfSigned(string name, IReadOnlyList<string> hosts, int days)
     {
         using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
-        var request = new CertificateRequest($"CN={hosts[0]}, O=FeatherPanel self-signed", key, HashAlgorithmName.SHA256);
+        var request = new CertificateRequest($"CN={hosts[0]}, O=AegisOne self-signed", key, HashAlgorithmName.SHA256);
 
         var san = new SubjectAlternativeNameBuilder();
         foreach (var h in hosts)

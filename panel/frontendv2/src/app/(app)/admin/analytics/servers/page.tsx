@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -27,8 +27,8 @@ import {
     ResourceTrendChart,
 } from '@/components/admin/analytics/ServerCharts';
 import { RankedList } from '@/components/admin/analytics/SharedCharts';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import {
     Server,
@@ -43,7 +43,7 @@ import {
     MemoryStick,
     Infinity as InfinityIcon,
 } from 'lucide-react';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 
 interface ServerOverview {
     total_servers: number;
@@ -388,7 +388,7 @@ export default function ServerAnalyticsPage() {
                             subtitle={t('admin.analytics.servers.total')}
                             description={t('admin.analytics.servers.active_servers')}
                             icon={Server}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={overview.running.toString()}
@@ -397,7 +397,7 @@ export default function ServerAnalyticsPage() {
                                 percentage: String(overview.percentage_running),
                             })}
                             icon={Cpu}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={overview.suspended.toString()}
@@ -406,14 +406,14 @@ export default function ServerAnalyticsPage() {
                                 percentage: String(overview.percentage_suspended),
                             })}
                             icon={Archive}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={overview.installing.toString()}
                             subtitle={t('admin.analytics.servers.installing')}
                             description={t('admin.analytics.servers.being_installed')}
                             icon={HardDrive}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                     </div>
                 )}
@@ -428,7 +428,7 @@ export default function ServerAnalyticsPage() {
                                     count: String(backupStats.avg_backups_per_server),
                                 })}
                                 icon={Archive}
-                                className='fp-surface border'
+                                className='aegisone-surface border'
                             />
                         )}
                         {scheduleStats && (
@@ -439,7 +439,7 @@ export default function ServerAnalyticsPage() {
                                     count: String(scheduleStats.avg_schedules_per_server),
                                 })}
                                 icon={Clock}
-                                className='fp-surface border'
+                                className='aegisone-surface border'
                             />
                         )}
                         {subuserStats && (
@@ -450,7 +450,7 @@ export default function ServerAnalyticsPage() {
                                     count: String(subuserStats.avg_subusers_per_server),
                                 })}
                                 icon={Users}
-                                className='fp-surface border'
+                                className='aegisone-surface border'
                             />
                         )}
                         {installationStats && (
@@ -461,7 +461,7 @@ export default function ServerAnalyticsPage() {
                                     minutes: String(installationStats.avg_installation_time_minutes),
                                 })}
                                 icon={Clock}
-                                className='fp-surface border'
+                                className='aegisone-surface border'
                             />
                         )}
                     </div>
@@ -477,7 +477,7 @@ export default function ServerAnalyticsPage() {
                                     count: String(limitStats.avg_backup_limit),
                                 })}
                                 icon={HardDrive}
-                                className='fp-surface border'
+                                className='aegisone-surface border'
                             />
                         )}
                         {configurationStats && (
@@ -488,7 +488,7 @@ export default function ServerAnalyticsPage() {
                                     count: String(configurationStats.oom_disabled),
                                 })}
                                 icon={Settings}
-                                className='fp-surface border'
+                                className='aegisone-surface border'
                             />
                         )}
                         {variableStats && (
@@ -497,7 +497,7 @@ export default function ServerAnalyticsPage() {
                                 subtitle={t('admin.analytics.servers.server_variables')}
                                 description={t('admin.analytics.servers.custom_runtime_variables')}
                                 icon={ShieldAlert}
-                                className='fp-surface border'
+                                className='aegisone-surface border'
                             />
                         )}
                         {serverActivityStats && (
@@ -506,7 +506,7 @@ export default function ServerAnalyticsPage() {
                                 subtitle={t('admin.analytics.servers.server_activity_events')}
                                 description={t('admin.analytics.servers.operational_events')}
                                 icon={Activity}
-                                className='fp-surface border'
+                                className='aegisone-surface border'
                             />
                         )}
                     </div>
@@ -521,7 +521,7 @@ export default function ServerAnalyticsPage() {
                                 value: formatMegabytes(resourceUsage.avg_memory_mb),
                             })}
                             icon={MemoryStick}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={formatMegabytes(resourceUsage.total_disk_mb)}
@@ -530,7 +530,7 @@ export default function ServerAnalyticsPage() {
                                 value: formatMegabytes(resourceUsage.avg_disk_mb),
                             })}
                             icon={HardDrive}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={`${resourceUsage.total_cpu_percent}%`}
@@ -539,14 +539,14 @@ export default function ServerAnalyticsPage() {
                                 value: `${resourceUsage.avg_cpu_percent}%`,
                             })}
                             icon={Cpu}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                         <ResourceCard
                             title={String(resourceUsage.servers_with_unlimited)}
                             subtitle={t('admin.analytics.servers.unlimited_servers')}
                             description={t('admin.analytics.servers.unlimited_desc')}
                             icon={InfinityIcon}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                     </div>
                 )}

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ class SsoToken
     /**
      * @var string The SSO tokens table name
      */
-    private static string $table = 'featherpanel_sso_tokens';
+    private static string $table = 'aegisone_sso_tokens';
 
     /**
      * Create a new SSO token for a user.

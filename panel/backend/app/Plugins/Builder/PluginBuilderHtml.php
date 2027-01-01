@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ namespace App\Plugins\Builder;
 
 /**
  * Compiles builder blocks into a self-contained iframe page that loads the
- * official FeatherPanel plugin SDK. All user text is escaped here; the small
+ * official AegisOne plugin SDK. All user text is escaped here; the small
  * runtime only reads the JSON config embedded in the page.
  */
 class PluginBuilderHtml
@@ -59,11 +59,11 @@ class PluginBuilderHtml
             . '<head>' . "\n"
             . '<meta charset="UTF-8">' . "\n"
             . '<meta name="viewport" content="width=device-width, initial-scale=1">' . "\n"
-            . '<meta name="generator" content="FeatherPanel Plugin Builder">' . "\n"
+            . '<meta name="generator" content="AegisOne Plugin Builder">' . "\n"
             . '<title>' . $safeTitle . '</title>' . "\n"
             . '<style>' . self::css() . '</style>' . "\n"
             . self::PREVIEW_MARKER . "\n"
-            . '<script src="/components/_sdk/featherpanel-plugin.js"></script>' . "\n"
+            . '<script src="/components/_sdk/aegisone-plugin.js"></script>' . "\n"
             . '</head>' . "\n"
             . '<body>' . "\n"
             . '<main class="' . $wrapperClass . '">' . "\n" . $body . "\n</main>\n"
@@ -516,7 +516,7 @@ CSS;
   var cfg = {};
   try { cfg = JSON.parse(cfgEl ? cfgEl.textContent : '{}') || {}; } catch (e) { cfg = {}; }
   var preview = window.__FPB_PREVIEW__ === true;
-  var fp = window.FeatherPanelPlugin || null;
+  var fp = window.AegisOnePlugin || null;
   var params = new URLSearchParams(window.location.search);
 
   function ctx() {

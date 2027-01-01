@@ -26,27 +26,27 @@ import (
 	"github.com/docker/docker/client"
 	"github.com/gammazero/workerpool"
 	"github.com/mitchellh/colorstring"
-	"github.com/mythicalltd/featherwings/server/filesystem/quotas"
+	"github.com/mythicalltd/aegisonewings/server/filesystem/quotas"
 	"github.com/spf13/cobra"
 	"golang.org/x/crypto/acme"
 	"golang.org/x/crypto/acme/autocert"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/fastdl"
-	"github.com/mythicalltd/featherwings/firewall"
-	"github.com/mythicalltd/featherwings/firewall/allocfw"
-	"github.com/mythicalltd/featherwings/internal/bandwidth"
-	"github.com/mythicalltd/featherwings/internal/cron"
-	"github.com/mythicalltd/featherwings/internal/database"
-	"github.com/mythicalltd/featherwings/internal/network"
-	"github.com/mythicalltd/featherwings/loggers/cli"
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/router"
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/server/backup"
-	"github.com/mythicalltd/featherwings/sftp"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/fastdl"
+	"github.com/mythicalltd/aegisonewings/firewall"
+	"github.com/mythicalltd/aegisonewings/firewall/allocfw"
+	"github.com/mythicalltd/aegisonewings/internal/bandwidth"
+	"github.com/mythicalltd/aegisonewings/internal/cron"
+	"github.com/mythicalltd/aegisonewings/internal/database"
+	"github.com/mythicalltd/aegisonewings/internal/network"
+	"github.com/mythicalltd/aegisonewings/loggers/cli"
+	"github.com/mythicalltd/aegisonewings/remote"
+	"github.com/mythicalltd/aegisonewings/router"
+	"github.com/mythicalltd/aegisonewings/server"
+	"github.com/mythicalltd/aegisonewings/server/backup"
+	"github.com/mythicalltd/aegisonewings/sftp"
+	"github.com/mythicalltd/aegisonewings/system"
 )
 
 var (
@@ -56,7 +56,7 @@ var (
 
 var rootCommand = &cobra.Command{
 	Use:   "wings",
-	Short: "Runs the API server allowing programmatic control of game servers for FeatherPanel Panel.",
+	Short: "Runs the API server allowing programmatic control of game servers for AegisOne Panel.",
 	PreRun: func(cmd *cobra.Command, args []string) {
 		initConfig()
 		initLogging()
@@ -148,9 +148,9 @@ func rootCmdRun(cmd *cobra.Command, _ []string) {
 		}
 	}
 
-	err := os.MkdirAll("/etc/featherpanel", 0755)
+	err := os.MkdirAll("/etc/aegisone", 0755)
 	if err != nil {
-		log.WithField("error", err).Fatal("failed to create /etc/featherpanel directory")
+		log.WithField("error", err).Fatal("failed to create /etc/aegisone directory")
 		return
 	}
 
@@ -160,11 +160,11 @@ func rootCmdRun(cmd *cobra.Command, _ []string) {
 	}
 	log.WithField("timezone", config.Get().System.Timezone).Info("configured wings with system timezone")
 	if err := config.ConfigureDirectories(); err != nil {
-		log.WithField("error", err).Fatal("failed to configure system directories for featherpanel!")
+		log.WithField("error", err).Fatal("failed to configure system directories for aegisone!")
 		return
 	}
-	if err := config.EnsureFeatherUser(); err != nil {
-		log.WithField("error", err).Fatal("failed to create featherpanel system user")
+	if err := config.EnsureAegisOneUser(); err != nil {
+		log.WithField("error", err).Fatal("failed to create aegisone system user")
 		return
 	}
 	if err := config.ConfigurePasswd(); err != nil {
@@ -691,7 +691,7 @@ func (h hue) fg(m bannerColor) string {
 	}
 }
 
-// Soft plume palette — cool silver → seafoam, matching FeatherPanel's dark UI.
+// Soft plume palette — cool silver → seafoam, matching AegisOne's dark UI.
 var (
 	hueTip   = hue{226, 232, 240, 255} // #E2E8F0 tip
 	hueVane  = hue{148, 163, 184, 249} // #94A3B8 outer vanes
@@ -710,7 +710,7 @@ func padRunes(s string, width int) string {
 	return s + strings.Repeat(" ", width-n)
 }
 
-// printLogo renders a FeatherWings startup banner: a feather glyph beside
+// printLogo renders a AegisOneWings startup banner: a aegisone glyph beside
 // clean brand typography. Nothing like a figlet wordmark wall — just the
 // mark and the name. Color depth adapts to the terminal.
 func printLogo() {
@@ -734,14 +734,14 @@ func printLogo() {
 
 	b.WriteByte('\n')
 
-	// Feather on the left, brand on the right.
-	row(`       ·`, hueTip, hueMute.fg(m)+"  FeatherPanel")
-	row(`      ╱│╲`, hueVane, "  "+hueInk.fg(m)+bold+"FeatherWings"+reset+"  "+hueMute.fg(m)+dim+"v"+system.Version)
+	// AegisOne on the left, brand on the right.
+	row(`       ·`, hueTip, hueMute.fg(m)+"  AegisOne")
+	row(`      ╱│╲`, hueVane, "  "+hueInk.fg(m)+bold+"AegisOneWings"+reset+"  "+hueMute.fg(m)+dim+"v"+system.Version)
 	row(`     ╱╱│╲╲`, hueShaft, "")
-	row(`    ╱╱ │ ╲╲`, hueShaft, hueSoft.fg(m)+"  Light as a feather. Built for flight.")
+	row(`    ╱╱ │ ╲╲`, hueShaft, hueSoft.fg(m)+"  Light as a aegisone. Built for flight.")
 	row(`   ╱─╱──│──╲`, hueQuill, "")
-	row(`      ╱│╲`, hueQuill, hueMute.fg(m)+"  featherpanel.com  ·  docs.featherpanel.com")
-	row(`       │`, hueQuill, hueMute.fg(m)+"  github.com/mythicalltd/featherwings")
+	row(`      ╱│╲`, hueQuill, hueMute.fg(m)+"  aegisone.com  ·  docs.aegisone.com")
+	row(`       │`, hueQuill, hueMute.fg(m)+"  github.com/mythicalltd/aegisonewings")
 
 	b.WriteByte('\n')
 	fmt.Print(b.String())

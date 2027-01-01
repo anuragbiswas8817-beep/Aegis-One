@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -123,19 +123,19 @@ export function PluginIframeHost({
                 try {
                     const doc = iframe.contentDocument;
                     if (!doc) return;
-                    let style = doc.getElementById('featherpanel-theme-override') as HTMLStyleElement | null;
+                    let style = doc.getElementById('aegisone-theme-override') as HTMLStyleElement | null;
                     if (!style) {
                         style = doc.createElement('style');
-                        style.id = 'featherpanel-theme-override';
+                        style.id = 'aegisone-theme-override';
                         doc.head.appendChild(style);
                     }
                     style.textContent = getPluginIframeThemeOverrideCss(theme, tokens);
-                    doc.documentElement.dataset.fpTheme = theme;
+                    doc.documentElement.dataset.aegisoneTheme = theme;
                     doc.documentElement.classList.remove('light', 'dark');
                     doc.documentElement.classList.add(theme);
                     iframe.contentWindow?.postMessage(
                         {
-                            type: 'featherpanel-theme',
+                            type: 'aegisone-theme',
                             version: 1,
                             theme,
                             themePackId: themePack?.id ?? 'default',

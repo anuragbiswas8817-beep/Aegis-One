@@ -1729,8 +1729,8 @@ export const ADMIN_ROUTES: AdminRoute[] = [
     "file": "dns-hosts.php"
   },
   {
-    "name": "admin-featherpanel-premium-get",
-    "path": "/api/admin/featherpanel-premium",
+    "name": "admin-aegisone-premium-get",
+    "path": "/api/admin/aegisone-premium",
     "methods": [
       "GET"
     ],
@@ -1738,8 +1738,8 @@ export const ADMIN_ROUTES: AdminRoute[] = [
     "file": "cloud.php"
   },
   {
-    "name": "admin-featherpanel-premium-post",
-    "path": "/api/admin/featherpanel-premium",
+    "name": "admin-aegisone-premium-post",
+    "path": "/api/admin/aegisone-premium",
     "methods": [
       "GET"
     ],
@@ -1747,8 +1747,8 @@ export const ADMIN_ROUTES: AdminRoute[] = [
     "file": "cloud.php"
   },
   {
-    "name": "admin-featherpanel-premium-free-claim",
-    "path": "/api/admin/featherpanel-premium/free-claim",
+    "name": "admin-aegisone-premium-free-claim",
+    "path": "/api/admin/aegisone-premium/free-claim",
     "methods": [
       "GET"
     ],
@@ -1756,139 +1756,139 @@ export const ADMIN_ROUTES: AdminRoute[] = [
     "file": "cloud.php"
   },
   {
-    "name": "admin-featherzerotrust-config",
-    "path": "/api/admin/featherzerotrust/config",
+    "name": "admin-aegisonezerotrust-config",
+    "path": "/api/admin/aegisonezerotrust/config",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
-    "name": "admin-featherzerotrust-config-update",
-    "path": "/api/admin/featherzerotrust/config",
+    "name": "admin-aegisonezerotrust-config-update",
+    "path": "/api/admin/aegisonezerotrust/config",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
-    "name": "admin-featherzerotrust-hashes",
-    "path": "/api/admin/featherzerotrust/hashes",
+    "name": "admin-aegisonezerotrust-hashes",
+    "path": "/api/admin/aegisonezerotrust/hashes",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
-    "name": "admin-featherzerotrust-hashes-add",
-    "path": "/api/admin/featherzerotrust/hashes",
+    "name": "admin-aegisonezerotrust-hashes-add",
+    "path": "/api/admin/aegisonezerotrust/hashes",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
-    "name": "admin-featherzerotrust-hashes-bulk-confirm",
-    "path": "/api/admin/featherzerotrust/hashes/bulk/confirm",
+    "name": "admin-aegisonezerotrust-hashes-bulk-confirm",
+    "path": "/api/admin/aegisonezerotrust/hashes/bulk/confirm",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
-    "name": "admin-featherzerotrust-hashes-bulk-delete",
-    "path": "/api/admin/featherzerotrust/hashes/bulk/delete",
+    "name": "admin-aegisonezerotrust-hashes-bulk-delete",
+    "path": "/api/admin/aegisonezerotrust/hashes/bulk/delete",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
-    "name": "admin-featherzerotrust-hashes-check",
-    "path": "/api/admin/featherzerotrust/hashes/check",
+    "name": "admin-aegisonezerotrust-hashes-check",
+    "path": "/api/admin/aegisonezerotrust/hashes/check",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
-    "name": "admin-featherzerotrust-hashes-import-malwarebazaar",
-    "path": "/api/admin/featherzerotrust/hashes/import/malwarebazaar",
+    "name": "admin-aegisonezerotrust-hashes-import-malwarebazaar",
+    "path": "/api/admin/aegisonezerotrust/hashes/import/malwarebazaar",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
-    "name": "admin-featherzerotrust-hashes-stats",
-    "path": "/api/admin/featherzerotrust/hashes/stats",
+    "name": "admin-aegisonezerotrust-hashes-stats",
+    "path": "/api/admin/aegisonezerotrust/hashes/stats",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
-    "name": "admin-featherzerotrust-hashes-delete",
-    "path": "/api/admin/featherzerotrust/hashes/{hash}",
+    "name": "admin-aegisonezerotrust-hashes-delete",
+    "path": "/api/admin/aegisonezerotrust/hashes/{hash}",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
-    "name": "admin-featherzerotrust-hashes-confirm",
-    "path": "/api/admin/featherzerotrust/hashes/{hash}/confirm",
+    "name": "admin-aegisonezerotrust-hashes-confirm",
+    "path": "/api/admin/aegisonezerotrust/hashes/{hash}/confirm",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
-    "name": "admin-featherzerotrust-logs",
-    "path": "/api/admin/featherzerotrust/logs",
+    "name": "admin-aegisonezerotrust-logs",
+    "path": "/api/admin/aegisonezerotrust/logs",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
-    "name": "admin-featherzerotrust-logs-details",
-    "path": "/api/admin/featherzerotrust/logs/{executionId}",
+    "name": "admin-aegisonezerotrust-logs-details",
+    "path": "/api/admin/aegisonezerotrust/logs/{executionId}",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
-    "name": "admin-featherzerotrust-scan",
-    "path": "/api/admin/featherzerotrust/scan",
+    "name": "admin-aegisonezerotrust-scan",
+    "path": "/api/admin/aegisonezerotrust/scan",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
-    "name": "admin-featherzerotrust-scan-batch",
-    "path": "/api/admin/featherzerotrust/scan/batch",
+    "name": "admin-aegisonezerotrust-scan-batch",
+    "path": "/api/admin/aegisonezerotrust/scan/batch",
     "methods": [
       "GET"
     ],
     "permission": null,
-    "file": "featherzerotrust.php"
+    "file": "aegisonezerotrust.php"
   },
   {
     "name": "admin-file-manager-browse",
@@ -5644,8 +5644,8 @@ export const ADMIN_ROUTES: AdminRoute[] = [
     "file": "vm-nodes.php"
   },
   {
-    "name": "admin-vm-nodes-feathertail-leases-assign",
-    "path": "/api/admin/vm-nodes/{id}/feathertail/leases",
+    "name": "admin-vm-nodes-aegisonetail-leases-assign",
+    "path": "/api/admin/vm-nodes/{id}/aegisonetail/leases",
     "methods": [
       "GET"
     ],
@@ -5653,8 +5653,8 @@ export const ADMIN_ROUTES: AdminRoute[] = [
     "file": "vm-nodes.php"
   },
   {
-    "name": "admin-vm-nodes-feathertail-leases-list",
-    "path": "/api/admin/vm-nodes/{id}/feathertail/leases",
+    "name": "admin-vm-nodes-aegisonetail-leases-list",
+    "path": "/api/admin/vm-nodes/{id}/aegisonetail/leases",
     "methods": [
       "GET"
     ],
@@ -5662,8 +5662,8 @@ export const ADMIN_ROUTES: AdminRoute[] = [
     "file": "vm-nodes.php"
   },
   {
-    "name": "admin-vm-nodes-feathertail-leases-delete",
-    "path": "/api/admin/vm-nodes/{id}/feathertail/leases/vm/{vmid}",
+    "name": "admin-vm-nodes-aegisonetail-leases-delete",
+    "path": "/api/admin/vm-nodes/{id}/aegisonetail/leases/vm/{vmid}",
     "methods": [
       "GET"
     ],
@@ -5671,8 +5671,8 @@ export const ADMIN_ROUTES: AdminRoute[] = [
     "file": "vm-nodes.php"
   },
   {
-    "name": "admin-vm-nodes-feathertail-reset-token",
-    "path": "/api/admin/vm-nodes/{id}/feathertail/reset-token",
+    "name": "admin-vm-nodes-aegisonetail-reset-token",
+    "path": "/api/admin/vm-nodes/{id}/aegisonetail/reset-token",
     "methods": [
       "GET"
     ],
@@ -5680,8 +5680,8 @@ export const ADMIN_ROUTES: AdminRoute[] = [
     "file": "vm-nodes.php"
   },
   {
-    "name": "admin-vm-nodes-feathertail-test",
-    "path": "/api/admin/vm-nodes/{id}/feathertail/test",
+    "name": "admin-vm-nodes-aegisonetail-test",
+    "path": "/api/admin/vm-nodes/{id}/aegisonetail/test",
     "methods": [
       "GET"
     ],

@@ -34,15 +34,15 @@ VERSION="${VERSION#v}"
 
 case "${PACKAGE_CHANNEL}" in
   dev)
-    NFPM_NAME="feathercli-dev"
-    FEATHER_CHANNEL="dev"
+    NFPM_NAME="aegisonecli-dev"
+    AEGISONE_CHANNEL="dev"
     ;;
   prod|*)
-    NFPM_NAME="feathercli"
-    FEATHER_CHANNEL="stable"
+    NFPM_NAME="aegisonecli"
+    AEGISONE_CHANNEL="stable"
     ;;
 esac
-FEATHER_COMMIT="$(git -C "${ROOT}/.." rev-parse HEAD 2>/dev/null || echo unknown)"
+AEGISONE_COMMIT="$(git -C "${ROOT}/.." rev-parse HEAD 2>/dev/null || echo unknown)"
 
 rid_for_arch() {
   case "$1" in
@@ -73,14 +73,14 @@ ensure_nfpm() {
 }
 
 if ! command -v dotnet >/dev/null 2>&1; then
-  echo ".NET SDK is required to build FeatherCli." >&2
+  echo ".NET SDK is required to build AegisOneCli." >&2
   exit 1
 fi
 
 mkdir -p "${OUT_DIR}"
 ensure_nfpm
 
-echo "Building FeatherCli ${VERSION} (${NFPM_NAME}) for: ${ARCHES}"
+echo "Building AegisOneCli ${VERSION} (${NFPM_NAME}) for: ${ARCHES}"
 
 : > "${OUT_DIR}/.deb-manifest"
 dotnet_version="${VERSION/\~/-}"
@@ -90,7 +90,7 @@ for arch in ${ARCHES}; do
   echo "==> ${arch}"
   rid="$(rid_for_arch "${arch}")"
 
-  dotnet publish FeatherCli.csproj \
+  dotnet publish AegisOneCli.csproj \
     -c "${DOTNET_CONFIG}" \
     -r "${rid}" \
     --self-contained true \
@@ -100,24 +100,24 @@ for arch in ${ARCHES}; do
     /p:IncludeNativeLibrariesForSelfExtract=true \
     /p:RuntimeIdentifiers="${rid}" \
     /p:Version="${dotnet_version}" \
-    /p:FeatherChannel="${FEATHER_CHANNEL}" \
-    /p:FeatherCommit="${FEATHER_COMMIT}" \
+    /p:AegisOneChannel="${AEGISONE_CHANNEL}" \
+    /p:AegisOneCommit="${AEGISONE_COMMIT}" \
     -o "${OUT_DIR}/publish-${rid}"
 
-  published="${OUT_DIR}/publish-${rid}/FeatherCli"
+  published="${OUT_DIR}/publish-${rid}/AegisOneCli"
   if [[ ! -f "${published}" ]]; then
     echo "Published binary not found: ${published}" >&2
     exit 1
   fi
 
-  cp "${published}" "${OUT_DIR}/feathercli"
-  chmod 755 "${OUT_DIR}/feathercli"
-  cp "${OUT_DIR}/feathercli" "${OUT_DIR}/feathercli-linux-${arch}"
+  cp "${published}" "${OUT_DIR}/aegisonecli"
+  chmod 755 "${OUT_DIR}/aegisonecli"
+  cp "${OUT_DIR}/aegisonecli" "${OUT_DIR}/aegisonecli-linux-${arch}"
   # Installer / GH release naming uses x64 not amd64
   case "${arch}" in
-    amd64) cp "${OUT_DIR}/feathercli" "${OUT_DIR}/feathercli-linux-x64" ;;
-    arm64) cp "${OUT_DIR}/feathercli" "${OUT_DIR}/feathercli-linux-arm64" ;;
-    armhf|arm) cp "${OUT_DIR}/feathercli" "${OUT_DIR}/feathercli-linux-arm" ;;
+    amd64) cp "${OUT_DIR}/aegisonecli" "${OUT_DIR}/aegisonecli-linux-x64" ;;
+    arm64) cp "${OUT_DIR}/aegisonecli" "${OUT_DIR}/aegisonecli-linux-arm64" ;;
+    armhf|arm) cp "${OUT_DIR}/aegisonecli" "${OUT_DIR}/aegisonecli-linux-arm" ;;
   esac
 
   NFPM_NAME="${NFPM_NAME}" \
@@ -137,11 +137,11 @@ echo "${NFPM_NAME}" > "${OUT_DIR}/.deb-package"
 
 echo ""
 echo "Built packages:"
-ls -lh "${OUT_DIR}"/*.deb "${OUT_DIR}"/feathercli-linux-* 2>/dev/null || true
+ls -lh "${OUT_DIR}"/*.deb "${OUT_DIR}"/aegisonecli-linux-* 2>/dev/null || true
 
 if command -v sha256sum >/dev/null 2>&1; then
   (
     cd "${OUT_DIR}"
-    sha256sum -- feathercli-linux-* *.deb > checksums.txt 2>/dev/null || true
+    sha256sum -- aegisonecli-linux-* *.deb > checksums.txt 2>/dev/null || true
   )
 fi

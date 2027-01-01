@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ use App\App;
 use App\Config\ConfigInterface;
 
 /**
- * File trash settings pushed to FeatherWings in server configuration (SFTP, etc.).
+ * File trash settings pushed to AegisOneWings in server configuration (SFTP, etc.).
  */
 class WingsFileTrashConfig
 {

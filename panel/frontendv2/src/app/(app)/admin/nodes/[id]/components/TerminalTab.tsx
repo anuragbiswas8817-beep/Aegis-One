@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -22,9 +22,9 @@ import { WebLinksAddon } from '@xterm/addon-web-links';
 import '@xterm/xterm/css/xterm.css';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Terminal as TerminalIcon, Zap, Trash2, AlertTriangle, Maximize2, Minimize2 } from 'lucide-react';
 import { useElementFullscreen } from '@/hooks/useElementFullscreen';
 import { NodeData, CommandExecutionResponse } from '../types';
@@ -92,7 +92,7 @@ export function TerminalTab({ node }: TerminalTabProps) {
         fitAddonRef.current = fitAddon;
 
         terminal.writeln('\x1b[1;36m╔' + '═'.repeat(58) + '╗\x1b[0m');
-        terminal.writeln('\x1b[1;36m║       Welcome to FeatherPanel Host Terminal            ║\x1b[0m');
+        terminal.writeln('\x1b[1;36m║       Welcome to AegisOne Host Terminal            ║\x1b[0m');
         terminal.writeln('\x1b[1;36m╚' + '═'.repeat(58) + '╝\x1b[0m');
         terminal.writeln('');
         terminal.writeln('\x1b[90mHost: ' + (node?.fqdn || 'Unknown') + '\x1b[0m');
@@ -190,8 +190,8 @@ export function TerminalTab({ node }: TerminalTabProps) {
                 description={t('admin.node.view.terminal.description')}
                 icon={TerminalIcon}
             >
-                <div ref={frameRef} className='fp-fullscreen-frame flex flex-col gap-4'>
-                    <div className='fp-fullscreen-fill border-border relative overflow-hidden rounded-lg border bg-black'>
+                <div ref={frameRef} className='aegisone-fullscreen-frame flex flex-col gap-4'>
+                    <div className='aegisone-fullscreen-fill border-border relative overflow-hidden rounded-lg border bg-black'>
                         <div ref={terminalRef} data-fullscreen-grow className='h-[450px] w-full bg-black p-2' />
                         <Button
                             type='button'
@@ -240,7 +240,7 @@ export function TerminalTab({ node }: TerminalTabProps) {
                 </div>
             </PageCard>
 
-            <div className='fp-surface-inset flex items-start gap-3 rounded-lg border px-4 py-3'>
+            <div className='aegisone-surface-inset flex items-start gap-3 rounded-lg border px-4 py-3'>
                 <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0 text-amber-500' />
                 <div className='min-w-0'>
                     <p className='text-sm font-medium'>{t('admin.node.view.terminal.warning_title')}</p>

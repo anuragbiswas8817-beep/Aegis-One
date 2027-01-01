@@ -1,5 +1,5 @@
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_vm_instance_ips` (
+	IF NOT EXISTS `aegisone_vm_instance_ips` (
 		`id` int (11) NOT NULL AUTO_INCREMENT,
 		`vm_instance_id` int (11) NOT NULL,
 		`vm_ip_id` int (11) NOT NULL,
@@ -15,11 +15,11 @@ CREATE TABLE
 		UNIQUE KEY `vm_instance_ips_ip_unique` (`vm_ip_id`),
 		UNIQUE KEY `vm_instance_ips_instance_network_key_unique` (`vm_instance_id`, `network_key`),
 		KEY `vm_instance_ips_instance_idx` (`vm_instance_id`),
-		CONSTRAINT `vm_instance_ips_instance_foreign` FOREIGN KEY (`vm_instance_id`) REFERENCES `featherpanel_vm_instances` (`id`) ON DELETE CASCADE,
-		CONSTRAINT `vm_instance_ips_ip_foreign` FOREIGN KEY (`vm_ip_id`) REFERENCES `featherpanel_vm_ips` (`id`) ON DELETE CASCADE
+		CONSTRAINT `vm_instance_ips_instance_foreign` FOREIGN KEY (`vm_instance_id`) REFERENCES `aegisone_vm_instances` (`id`) ON DELETE CASCADE,
+		CONSTRAINT `vm_instance_ips_ip_foreign` FOREIGN KEY (`vm_ip_id`) REFERENCES `aegisone_vm_ips` (`id`) ON DELETE CASCADE
 	) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;
 
-INSERT IGNORE INTO `featherpanel_vm_instance_ips` (
+INSERT IGNORE INTO `aegisone_vm_instance_ips` (
 	`vm_instance_id`,
 	`vm_ip_id`,
 	`network_key`,
@@ -37,6 +37,6 @@ SELECT
 	1,
 	0
 FROM
-	`featherpanel_vm_instances`
+	`aegisone_vm_instances`
 WHERE
 	`vm_ip_id` IS NOT NULL;

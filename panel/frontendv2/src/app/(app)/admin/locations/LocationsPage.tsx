@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,19 +16,19 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { AdminListToolbar } from '@/components/admin/AdminListToolbar';
-import { TipCard, TipGrid } from '@/components/featherui/TipCard';
+import { TipCard, TipGrid } from '@/components/aegisoneui/TipCard';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
-import { ListEmptyState } from '@/components/featherui/ListEmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
+import { ListEmptyState } from '@/components/aegisoneui/ListEmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from '@/components/ui/sheet';
 import { Select } from '@/components/ui/select-native';
 import { Label } from '@/components/ui/label';
@@ -58,7 +58,7 @@ import {
 import NextImage from 'next/image';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 import { useDiscardConfirm } from '@/hooks/useUnsavedChangesGuard';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 import { formatApiDate } from '@/lib/dateUtils';
 
 export type LocationType = 'game' | 'vps' | 'web';
@@ -84,10 +84,10 @@ interface Pagination {
     hasPrev: boolean;
 }
 
-/** Set to false to allow selecting Web hosting (FeatherQuilld). */
+/** Set to false to allow selecting Web hosting (AegisOneQuilld). */
 const NO_WEBHOSTING = false;
 
-const LOCATIONS_LIST_FILTERS_KEY = 'featherpanel_admin_locations_filters_v1';
+const LOCATIONS_LIST_FILTERS_KEY = 'aegisone_admin_locations_filters_v1';
 const LOCATIONS_LIST_FILTERS_DEFAULTS = {
     searchQuery: '',
     typeFilter: 'all' as LocationType | 'all',
@@ -730,7 +730,7 @@ export function LocationsPage({ fixedType }: { fixedType?: LocationType } = {}) 
                                 : ''}
                         </SheetDescription>
                     </SheetHeader>
-                    <form onSubmit={handleUpdate} className='mt-6 space-y-5' data-fp-save-shortcut>
+                    <form onSubmit={handleUpdate} className='mt-6 space-y-5' data-aegisone-save-shortcut>
                         <div className='space-y-2'>
                             <Label htmlFor='edit-name'>
                                 {t('admin.locations.form.name')} <span className='font-semibold text-red-500'>*</span>
@@ -827,7 +827,7 @@ export function LocationsPage({ fixedType }: { fixedType?: LocationType } = {}) 
                         <SheetTitle>{t('admin.locations.form.create_title')}</SheetTitle>
                         <SheetDescription>{t('admin.locations.form.create_description')}</SheetDescription>
                     </SheetHeader>
-                    <form onSubmit={handleCreate} className='mt-6 space-y-5' data-fp-save-shortcut>
+                    <form onSubmit={handleCreate} className='mt-6 space-y-5' data-aegisone-save-shortcut>
                         <div className='space-y-2'>
                             <Label htmlFor='create-name'>
                                 {t('admin.locations.form.name')} <span className='font-semibold text-red-500'>*</span>

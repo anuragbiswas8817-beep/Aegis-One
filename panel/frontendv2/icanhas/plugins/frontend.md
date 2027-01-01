@@ -6,7 +6,7 @@ Frontend integration is mostly **declarative JSON** under `Frontend/`, plus stat
 
 | File | Purpose | Live examples |
 |------|---------|---------------|
-| `sidebar.json` | Nav entries | discordplus, featherimages, minecraftutils, billing* |
+| `sidebar.json` | Nav entries | discordplus, aegisoneimages, minecraftutils, billing* |
 | `widgets.json` | Page injections | discordplus, billingcore, … |
 | `public.json` | Unauthenticated pages | billingplans, billingfilesstore → [public-pages.md](./public-pages.md) |
 | `theme.json` + `theme.css` | Theme packs | scaffold only → [themes.md](./themes.md) |
@@ -15,7 +15,7 @@ Frontend integration is mostly **declarative JSON** under `Frontend/`, plus stat
 | `index.js` | Boot / Power SDK / gates | discordplus, widgetbot, billingreferrals |
 | `index.css` | Global plugin CSS | discordplus, widgetbot |
 | `Components/**` | Served static UI | symlink → `/components/{id}/` |
-| `App/**` | Optional Vite/React/Vue source | featherimages, minecraftutils, discordplus |
+| `App/**` | Optional Vite/React/Vue source | aegisoneimages, minecraftutils, discordplus |
 
 ## Asset publishing
 
@@ -28,7 +28,7 @@ On install/update:
 
 Widget iframes load component URLs with theme/route/context query params.
 
-### Vite / SPA pattern (featherimages, minecraftutils, discordplus)
+### Vite / SPA pattern (aegisoneimages, minecraftutils, discordplus)
 
 ```
 Frontend/App/           # package.json, vite.config, src/
@@ -38,7 +38,7 @@ Frontend/Components/    # build output (or symlink/copy dist here)
 Point JSON `component` fields at built HTML, e.g.:
 
 - `/discordplus/dist/admin.html`
-- `/featherimages/dist/client.html`
+- `/aegisoneimages/dist/client.html`
 - `/mcutils/dist/index.html` (note: component path may use a short folder name if that is how Components are laid out)
 
 Runtime resolves under `/components/…`.
@@ -155,11 +155,11 @@ const res = await fetch('/api/user/discordplus/status', {
 });
 ```
 
-Or use `window.FeatherPanel.api` / postMessage bridge - [power-sdk.md](./power-sdk.md).
+Or use `window.AegisOne.api` / postMessage bridge - [power-sdk.md](./power-sdk.md).
 
 ## `index.js` patterns (real)
 
-**discordplus:** wait for `FeatherPanel.api`, poll status, show link gate overlay.  
+**discordplus:** wait for `AegisOne.api`, poll status, show link gate overlay.  
 **billingreferrals:** DOM hooks on `/auth/register`.  
 **UI-pack scaffold:** full Power SDK (`events`, `actions`, `search`, `shortcuts`).
 
@@ -170,22 +170,22 @@ Or use `window.FeatherPanel.api` / postMessage bridge - [power-sdk.md](./power-s
 
 ## Official iframe SDK
 
-Widget and page iframes can load `/components/_sdk/featherpanel-plugin.js` for theme sync, host toasts, navigation, confirm dialogs, context, and automatic height reporting. See [iframe-sdk.md](./iframe-sdk.md).
+Widget and page iframes can load `/components/_sdk/aegisone-plugin.js` for theme sync, host toasts, navigation, confirm dialogs, context, and automatic height reporting. See [iframe-sdk.md](./iframe-sdk.md).
 
 
 ## File manager context menu
 
-Host plugins can append items to a file row's context menu by registering a middleware hook on `fp:files:contextmenu` (`FP_ACTIONS.FILES_CONTEXTMENU`) from `Frontend/index.js`:
+Host plugins can append items to a file row's context menu by registering a middleware hook on `aegisone:files:contextmenu` (`AEGISONE_ACTIONS.FILES_CONTEXTMENU`) from `Frontend/index.js`:
 
 ```js
-window.FeatherPanel.actions.register('fp:files:contextmenu', {
+window.AegisOne.actions.register('aegisone:files:contextmenu', {
   id: 'myplugin-file-action',
   handler: async (ctx, next) => {
     const items = Array.isArray(ctx.items) ? ctx.items : [];
     items.push({
       key: 'plugin-myplugin-scan',
       label: 'Scan file',
-      onSelect: () => window.FeatherPanel.toast.info('Scanning ' + (ctx.path || '')),
+      onSelect: () => window.AegisOne.toast.info('Scanning ' + (ctx.path || '')),
     });
     ctx.items = items;
     await next();

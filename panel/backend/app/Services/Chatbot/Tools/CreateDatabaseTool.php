@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,8 +24,8 @@ use App\Chat\ServerDatabase;
 use App\Chat\DatabaseInstance;
 use App\Helpers\RemoteDatabaseProvisioner;
 use App\Plugins\Events\Events\ServerEvent;
-use App\Services\FeatherNest\FeatherNestHost;
-use App\Services\FeatherNest\FeatherNestInstances;
+use App\Services\AegisOneNest\AegisOneNestHost;
+use App\Services\AegisOneNest\AegisOneNestInstances;
 
 /**
  * Tool to create a database for a server.
@@ -147,11 +147,11 @@ class CreateDatabaseTool implements ToolInterface
         }
         $databaseName = $this->normalizeDatabaseName((string) $databaseName, (int) $server['id']);
 
-        if (FeatherNestHost::isFeatherNest($databaseHost)) {
-            $engines = FeatherNestHost::settings($databaseHost)['engines'];
+        if (AegisOneNestHost::isAegisOneNest($databaseHost)) {
+            $engines = AegisOneNestHost::settings($databaseHost)['engines'];
             $engine = (string) ($params['engine'] ?? ($engines[0] ?? 'mariadb'));
             try {
-                $row = FeatherNestInstances::provision($server, $databaseHost, $engine, $databaseName);
+                $row = AegisOneNestInstances::provision($server, $databaseHost, $engine, $databaseName);
             } catch (\Throwable $e) {
                 return [
                     'error' => 'Failed to create database instance: ' . $e->getMessage(),

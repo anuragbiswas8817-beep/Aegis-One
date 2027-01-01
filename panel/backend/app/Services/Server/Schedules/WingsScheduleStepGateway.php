@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -147,7 +147,7 @@ final class WingsScheduleStepGateway implements ScheduleStepGateway
         if ($pin === null) {
             throw new \RuntimeException(str_replace('webhook', 'request', WebhookSender::errorMessage($error)));
         }
-        $headerMap = ['User-Agent' => 'FeatherPanel-Schedules/1.0'];
+        $headerMap = ['User-Agent' => 'AegisOne-Schedules/1.0'];
         foreach ($headers as $header) {
             $headerMap[$header['name']] = $header['value'];
         }

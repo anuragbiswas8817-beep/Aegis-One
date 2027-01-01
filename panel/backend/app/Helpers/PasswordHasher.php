@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -99,7 +99,7 @@ class PasswordHasher
         try {
             $newHash = self::hash($password);
             $stmt = Database::getPdoConnection()->prepare(
-                'UPDATE featherpanel_users SET password = :new_hash WHERE id = :id AND password = :old_hash'
+                'UPDATE aegisone_users SET password = :new_hash WHERE id = :id AND password = :old_hash'
             );
             $stmt->execute(['new_hash' => $newHash, 'id' => $userId, 'old_hash' => $storedHash]);
 

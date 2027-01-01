@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -65,7 +65,7 @@ final class MetricsAuth
         $provided = self::bearerToken($request);
         if ($provided === null || !self::tokenMatches($provided, $config['metrics_token_hash'])) {
             $response = ApiResponse::error('A valid metrics bearer token is required', 'METRICS_UNAUTHORIZED', 401);
-            $response->headers->set('WWW-Authenticate', 'Bearer realm="featherpanel-metrics"');
+            $response->headers->set('WWW-Authenticate', 'Bearer realm="aegisone-metrics"');
 
             return $response;
         }

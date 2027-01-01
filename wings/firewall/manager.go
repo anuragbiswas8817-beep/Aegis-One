@@ -14,8 +14,8 @@ import (
 	"github.com/apex/log"
 	"gorm.io/gorm"
 
-	"github.com/mythicalltd/featherwings/internal/database"
-	"github.com/mythicalltd/featherwings/internal/models"
+	"github.com/mythicalltd/aegisonewings/internal/database"
+	"github.com/mythicalltd/aegisonewings/internal/models"
 )
 
 // Manager handles firewall rule management and iptables operations

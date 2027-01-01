@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -54,7 +54,7 @@ use App\Plugins\Events\Events\PluginsSettingsEvent;
             new OA\Property(property: 'identifier', type: 'string', description: 'Plugin identifier'),
             new OA\Property(property: 'description', type: 'string', description: 'Plugin description'),
             new OA\Property(property: 'version', type: 'string', description: 'Plugin version'),
-            new OA\Property(property: 'target', type: 'string', description: 'Target FeatherPanel version'),
+            new OA\Property(property: 'target', type: 'string', description: 'Target AegisOne version'),
             new OA\Property(property: 'author', type: 'array', items: new OA\Items(type: 'string'), description: 'Plugin authors'),
             new OA\Property(property: 'icon', type: 'string', description: 'Plugin icon URL'),
             new OA\Property(property: 'flags', type: 'array', items: new OA\Items(type: 'string'), description: 'Plugin flags'),
@@ -727,13 +727,13 @@ class PluginsController
                 return ApiResponse::error('Addon not found', 'ADDON_NOT_FOUND', 404);
             }
 
-            $tempDir = sys_get_temp_dir() . '/' . uniqid('featherpanel_', true);
+            $tempDir = sys_get_temp_dir() . '/' . uniqid('aegisone_', true);
             @mkdir($tempDir, 0755, true);
-            $exportFile = $tempDir . '/' . $identifier . '.fpa';
+            $exportFile = $tempDir . '/' . $identifier . '.aegisone';
             $pwd = CloudPluginsController::PASSWORD;
 
-            $exclusions = $this->parseFeatherExportIgnore($pluginDir);
-            $exclusions[] = '.featherexport';
+            $exclusions = $this->parseAegisOneExportIgnore($pluginDir);
+            $exclusions[] = '.aegisoneexport';
 
             $zipCmd = sprintf(
                 'cd %s && zip -r -P %s %s *',
@@ -776,7 +776,7 @@ class PluginsController
                 200,
                 [
                     'Content-Type' => 'application/zip',
-                    'Content-Disposition' => 'attachment; filename="' . $identifier . '.fpa"',
+                    'Content-Disposition' => 'attachment; filename="' . $identifier . '.aegisone"',
                 ]
             );
         } catch (\Exception $e) {
@@ -787,7 +787,7 @@ class PluginsController
     #[OA\Post(
         path: '/api/admin/plugins/upload/install',
         summary: 'Install addon from uploaded file',
-        description: 'Upload and install an addon from a .fpa file. Extracts the password-protected archive and installs the addon.',
+        description: 'Upload and install an addon from a .aegisone file. Extracts the password-protected archive and installs the addon.',
         tags: ['Admin - Plugins'],
         requestBody: new OA\RequestBody(
             required: true,
@@ -796,7 +796,7 @@ class PluginsController
                 schema: new OA\Schema(
                     required: ['file'],
                     properties: [
-                        new OA\Property(property: 'file', type: 'string', format: 'binary', description: 'Addon .fpa file to upload'),
+                        new OA\Property(property: 'file', type: 'string', format: 'binary', description: 'Addon .aegisone file to upload'),
                     ]
                 )
             )
@@ -837,8 +837,8 @@ class PluginsController
             }
 
             $originalName = (string) $file->getClientOriginalName();
-            if (!preg_match('/\.fpa$/i', $originalName)) {
-                return ApiResponse::error('Invalid file type, expected .fpa', 'INVALID_FILE_TYPE', 400);
+            if (!preg_match('/\.aegisone$/i', $originalName)) {
+                return ApiResponse::error('Invalid file type, expected .aegisone', 'INVALID_FILE_TYPE', 400);
             }
 
             if (!defined('APP_ADDONS_DIR')) {
@@ -849,11 +849,11 @@ class PluginsController
             }
 
             // Move to a temp file
-            $tempFile = sys_get_temp_dir() . '/' . uniqid('featherpanel_', true) . '.fpa';
+            $tempFile = sys_get_temp_dir() . '/' . uniqid('aegisone_', true) . '.aegisone';
             $file->move(dirname($tempFile), basename($tempFile));
 
             // Extract (ZipArchive: AES marketplace packages + legacy ZipCrypto)
-            $tempDir = sys_get_temp_dir() . '/' . uniqid('featherpanel_', true);
+            $tempDir = sys_get_temp_dir() . '/' . uniqid('aegisone_', true);
             $extracted = AddonPackageHelper::extract($tempFile, $tempDir, CloudPluginsController::PASSWORD);
             @unlink($tempFile);
             if (!$extracted) {
@@ -919,10 +919,10 @@ class PluginsController
             if ($fileContent === false) {
                 return ApiResponse::error('Failed to download file from URL', 'DOWNLOAD_FAILED', 500);
             }
-            $tempFile = sys_get_temp_dir() . '/' . uniqid('featherpanel_', true) . '.fpa';
+            $tempFile = sys_get_temp_dir() . '/' . uniqid('aegisone_', true) . '.aegisone';
             file_put_contents($tempFile, $fileContent);
 
-            $tempDir = sys_get_temp_dir() . '/' . uniqid('featherpanel_', true);
+            $tempDir = sys_get_temp_dir() . '/' . uniqid('aegisone_', true);
             $extracted = AddonPackageHelper::extract($tempFile, $tempDir, CloudPluginsController::PASSWORD);
             @unlink($tempFile);
             if (!$extracted) {
@@ -1489,7 +1489,7 @@ class PluginsController
     #[OA\Get(
         path: '/api/admin/plugins/{identifier}/export',
         summary: 'Export addon',
-        description: 'Export an installed addon as a password-protected .fpa file for backup or distribution purposes.',
+        description: 'Export an installed addon as a password-protected .aegisone file for backup or distribution purposes.',
         tags: ['Admin - Plugins'],
         parameters: [
             new OA\Parameter(
@@ -1512,7 +1512,7 @@ class PluginsController
                     new OA\Header(
                         header: 'Content-Disposition',
                         description: 'Attachment filename',
-                        schema: new OA\Schema(type: 'string', example: 'attachment; filename="addon-name.fpa"')
+                        schema: new OA\Schema(type: 'string', example: 'attachment; filename="addon-name.aegisone"')
                     ),
                 ]
             ),
@@ -1524,14 +1524,14 @@ class PluginsController
         ]
     )]
     /**
-     * Parse .featherexport file to get exclusion patterns.
+     * Parse .aegisoneexport file to get exclusion patterns.
      * Supports comments (lines starting with #), blank lines, and glob patterns.
      *
      * @return array<string> Array of exclusion patterns
      */
-    private function parseFeatherExportIgnore(string $pluginDir): array
+    private function parseAegisOneExportIgnore(string $pluginDir): array
     {
-        $ignoreFile = rtrim($pluginDir, '/') . '/.featherexport';
+        $ignoreFile = rtrim($pluginDir, '/') . '/.aegisoneexport';
         if (!file_exists($ignoreFile)) {
             return [];
         }

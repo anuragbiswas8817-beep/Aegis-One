@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,9 +16,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Select } from '@/components/ui/select-native';
 import { Label } from '@/components/ui/label';
 import { Settings2, FolderTree, Braces, Cloud } from 'lucide-react';
@@ -43,7 +43,7 @@ export function ConfigurationTab({ form, setForm, errors }: ConfigurationTabProp
                 <div className='space-y-6'>
                     <div className='max-w-md space-y-2'>
                         <Label className='text-sm font-medium'>{t('admin.webNodes.form.daemon_type')}</Label>
-                        <Input value='FeatherQuilld' disabled readOnly />
+                        <Input value='AegisOneQuilld' disabled readOnly />
                         <p className='text-muted-foreground text-xs'>
                             {t('admin.webNodes.form.daemon_type_immutable_help')}
                         </p>
@@ -130,7 +130,7 @@ export function ConfigurationTab({ form, setForm, errors }: ConfigurationTabProp
                     <div className='space-y-2 md:col-span-2'>
                         <Label className='text-sm font-medium'>{t('admin.webNodes.form.daemon_base')}</Label>
                         <Input
-                            placeholder='/var/lib/featherquilld'
+                            placeholder='/var/lib/aegisonequilld'
                             value={form.daemonBase}
                             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                                 setForm({ ...form, daemonBase: e.target.value })
@@ -143,7 +143,7 @@ export function ConfigurationTab({ form, setForm, errors }: ConfigurationTabProp
                     <div className='space-y-2'>
                         <Label className='text-sm font-medium'>{t('admin.webNodes.form.websites_path')}</Label>
                         <Input
-                            placeholder='/var/lib/featherquilld/volumes'
+                            placeholder='/var/lib/aegisonequilld/volumes'
                             value={form.websitesPath}
                             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                                 setForm({ ...form, websitesPath: e.target.value })
@@ -154,7 +154,7 @@ export function ConfigurationTab({ form, setForm, errors }: ConfigurationTabProp
                     <div className='space-y-2'>
                         <Label className='text-sm font-medium'>{t('admin.webNodes.form.backups_path')}</Label>
                         <Input
-                            placeholder='/var/lib/featherquilld/backups'
+                            placeholder='/var/lib/aegisonequilld/backups'
                             value={form.backupsPath}
                             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                                 setForm({ ...form, backupsPath: e.target.value })
@@ -165,7 +165,7 @@ export function ConfigurationTab({ form, setForm, errors }: ConfigurationTabProp
                     <div className='space-y-2 md:col-span-2'>
                         <Label className='text-sm font-medium'>{t('admin.webNodes.form.addons_path')}</Label>
                         <Input
-                            placeholder='/var/lib/featherquilld/plugins'
+                            placeholder='/var/lib/aegisonequilld/plugins'
                             value={form.addonsPath}
                             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                                 setForm({ ...form, addonsPath: e.target.value })
@@ -230,7 +230,7 @@ export function ConfigurationTab({ form, setForm, errors }: ConfigurationTabProp
                                     {t('admin.webNodes.form.backups_s3_bucket')}
                                 </Label>
                                 <Input
-                                    placeholder='featherquilld-backups'
+                                    placeholder='aegisonequilld-backups'
                                     value={form.backupsS3Bucket}
                                     onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                                         setForm({ ...form, backupsS3Bucket: e.target.value })

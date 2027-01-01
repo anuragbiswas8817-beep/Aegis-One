@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import Link from 'next/link';
 import { Rocket } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSetupStatus } from '@/lib/setup-wizard';
 
@@ -28,8 +28,8 @@ export function SetupBanner() {
     if (!pending) return null;
 
     return (
-        <section className='fp-surface border-border flex flex-col gap-4 rounded-lg border p-4 sm:flex-row sm:items-center sm:p-5'>
-            <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+        <section className='aegisone-surface border-border flex flex-col gap-4 rounded-lg border p-4 sm:flex-row sm:items-center sm:p-5'>
+            <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                 <Rocket className='h-4 w-4' />
             </div>
             <div className='min-w-0 flex-1'>

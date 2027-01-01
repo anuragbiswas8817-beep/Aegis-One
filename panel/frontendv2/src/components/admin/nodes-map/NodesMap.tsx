@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -104,7 +104,7 @@ export function NodesMap({ nodes, variant = 'admin' }: { nodes: NodesMapNode[]; 
     }
 
     return (
-        <div className='fp-surface space-y-3 rounded-lg border p-3 sm:p-4'>
+        <div className='aegisone-surface space-y-3 rounded-lg border p-3 sm:p-4'>
             <div className='flex flex-wrap items-start justify-between gap-2'>
                 <div className='min-w-0'>
                     <h2 className='text-base font-semibold tracking-tight sm:text-lg'>{t('admin.nodes.map_title')}</h2>
@@ -123,7 +123,7 @@ export function NodesMap({ nodes, variant = 'admin' }: { nodes: NodesMapNode[]; 
             </div>
 
             {mapped.length === 0 ? (
-                <div className='fp-surface-inset text-muted-foreground rounded-lg border border-dashed p-6 text-center text-sm'>
+                <div className='aegisone-surface-inset text-muted-foreground rounded-lg border border-dashed p-6 text-center text-sm'>
                     <p>{t('admin.nodes.map_empty')}</p>
                     <Link
                         href='/admin/locations'

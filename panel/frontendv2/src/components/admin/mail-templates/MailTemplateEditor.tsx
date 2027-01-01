@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,9 +20,9 @@ import type { OnMount } from '@monaco-editor/react';
 import axios from 'axios';
 import { Monitor, Smartphone } from 'lucide-react';
 import MailHtmlFrame from '@/components/common/MailHtmlFrame';
-import { FeatherIDE } from '@/components/featherui/FeatherIDE';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { AegisOneIDE } from '@/components/aegisoneui/AegisOneIDE';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { MailTemplateBuilder } from '@/components/admin/mail-templates/MailTemplateBuilder';
 import { PlaceholderPicker } from '@/components/admin/mail-templates/PlaceholderPicker';
@@ -285,7 +285,7 @@ export function MailTemplateEditor({
                 )}
 
                 {customHtmlWarning && (
-                    <div className='text-foreground fp-surface-inset rounded-lg border px-3 py-2 text-sm'>
+                    <div className='text-foreground aegisone-surface-inset rounded-lg border px-3 py-2 text-sm'>
                         {t('admin.mail_templates.editor.custom_html_warning')}
                     </div>
                 )}
@@ -309,7 +309,7 @@ export function MailTemplateEditor({
                             focusPath.current = 'html';
                         }}
                     >
-                        <FeatherIDE
+                        <AegisOneIDE
                             height='520px'
                             defaultLanguage='html'
                             value={body}

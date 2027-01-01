@@ -1,12 +1,12 @@
 using System.CommandLine;
 using Microsoft.Extensions.DependencyInjection;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Api;
-using FeatherCli.Core.Models;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Api;
+using AegisOneCli.Core.Models;
 using Spectre.Console;
-using ServerModel = FeatherCli.Core.Models.Server;
+using ServerModel = AegisOneCli.Core.Models.Server;
 
-namespace FeatherCli.Commands.Server.Commands;
+namespace AegisOneCli.Commands.Server.Commands;
 
 public class ServerLogsCommand : BaseServerCommand
 {
@@ -22,7 +22,7 @@ public class ServerLogsCommand : BaseServerCommand
         
         logsCommand.SetHandler(async (string? uuid, int lines, bool upload) =>
         {
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
 
             if (!await ValidateConfigurationAsync(configManager, apiClient))
@@ -139,7 +139,7 @@ public class ServerLogsCommand : BaseServerCommand
         
         installLogsCommand.SetHandler(async (string? uuid, bool upload) =>
         {
-            var apiClient = serviceProvider.GetRequiredService<FeatherPanelApiClient>();
+            var apiClient = serviceProvider.GetRequiredService<AegisOneApiClient>();
             var configManager = serviceProvider.GetRequiredService<ConfigManager>();
 
             if (!await ValidateConfigurationAsync(configManager, apiClient))

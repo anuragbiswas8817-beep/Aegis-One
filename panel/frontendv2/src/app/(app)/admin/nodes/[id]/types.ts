@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -114,7 +114,7 @@ export interface NodeData {
     allocation_firewall_enabled?: number | boolean;
     allocation_firewall_backend?: string;
     daemonBase: string;
-    daemon_type?: 'featherwings' | 'wings_rs';
+    daemon_type?: 'aegisonewings' | 'wings_rs';
     capabilities?: Record<string, boolean>;
     public_ip_v4?: string | null;
     public_ip_v6?: string | null;

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -29,7 +29,7 @@ import AnalyticsConsentBanner from '@/components/common/AnalyticsConsentBanner';
 
 export const UMAMI_SCRIPT_URL = 'https://dynhost.mythical.systems/script.js';
 export const UMAMI_WEBSITE_ID = '71281b01-8c95-4fac-9f58-6d68aac179d7';
-export const UMAMI_TRACKER_ID = 'featherpanel-umami-tracker';
+export const UMAMI_TRACKER_ID = 'aegisone-umami-tracker';
 
 type UmamiPayload = Record<string, unknown>;
 type UmamiWindow = Window & { umami?: { track: (payload: (props: UmamiPayload) => UmamiPayload) => void } };

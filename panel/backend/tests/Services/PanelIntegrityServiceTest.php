@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class PanelIntegrityServiceTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->root = sys_get_temp_dir() . '/fp_integrity_' . uniqid('', true);
+        $this->root = sys_get_temp_dir() . '/aegisone_integrity_' . uniqid('', true);
         mkdir($this->root . '/app', 0755, true);
         mkdir($this->root . '/storage/config', 0755, true);
         file_put_contents($this->root . '/app/hello.php', "<?php echo 'ok';\n");
@@ -158,7 +158,7 @@ class PanelIntegrityServiceTest extends TestCase
 
     public function testWriteBaselineRequiresConfigDir(): void
     {
-        $orphan = sys_get_temp_dir() . '/fp_integrity_missing_' . uniqid('', true);
+        $orphan = sys_get_temp_dir() . '/aegisone_integrity_missing_' . uniqid('', true);
         mkdir($orphan, 0755, true);
         $svc = new PanelIntegrityService($orphan);
         $this->expectException(\RuntimeException::class);

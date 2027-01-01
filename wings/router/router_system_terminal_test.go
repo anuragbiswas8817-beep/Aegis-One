@@ -13,7 +13,7 @@ import (
 	"github.com/apex/log/handlers/discard"
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/mythicalltd/aegisonewings/config"
 )
 
 func newTestLogger() *log.Entry {

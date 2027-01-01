@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -51,7 +51,7 @@ final class WebSpaceBackupReconciler
 
     public static function markFailed(\PDO $db, int $spaceId, string $uuid): void
     {
-        $q = $db->prepare("UPDATE featherpanel_webspace_backups SET status = 'failed', completed_at = CURRENT_TIMESTAMP WHERE uuid = :uuid AND webspace_id = :space AND status IN ('pending', 'running', 'creating')");
+        $q = $db->prepare("UPDATE aegisone_webspace_backups SET status = 'failed', completed_at = CURRENT_TIMESTAMP WHERE uuid = :uuid AND webspace_id = :space AND status IN ('pending', 'running', 'creating')");
         $q->execute(['uuid' => $uuid, 'space' => $spaceId]);
     }
 

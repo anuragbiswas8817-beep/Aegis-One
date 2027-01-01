@@ -1,40 +1,40 @@
-using FeatherCli.Core.Update;
+using AegisOneCli.Core.Update;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherCli.Installer.Ui;
+namespace AegisOneCli.Installer.Ui;
 
 public static class Banner
 {
-    private static readonly string[] Feather =
+    private static readonly string[] Logo =
     {
-        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⠀⠀⣀⣀⡀",
-        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣤⣶⣿⣽⣶⣾⣿⣿⣿⣿⠀",
-        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠂⣰⣿⣿⡿⠟⠋⣿⣿⣿⣿⣿⣿⠏⠀",
-        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣶⣿⣣⣾⡿⠛⢉⣤⣶⣿⣿⣿⣿⣿⡿⠃⠀⠀",
-        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡄⣿⣿⣿⠟⢁⣤⣾⣿⣿⣿⣿⣿⣭⠥⠀⠀⠀⠀⠀",
-        "⠀⠀⠀⠀⠀⠀⠀⣠⣾⣿⣷⡿⠋⣀⣴⣿⣿⣿⣿⣿⣷⠌⠉⠁⠀⠀⠀⠀⠀⠀",
-        "⠀⠀⠀⠀⠀⢀⣼⣿⣿⣿⠟⢀⣼⣿⣿⣿⣿⣿⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
-        "⠀⠀⠀⠀⢀⣾⣿⣿⡿⠃⣰⣿⣿⣿⣿⣿⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
-        "⠀⠀⠰⣄⣾⣿⣿⡿⠁⣼⣿⣿⣿⣿⣿⡟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
-        "⠀⠀⣀⢻⣿⣿⡟⢀⣾⣿⢻⣿⠻⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
-        "⠀⠀⠙⢿⣿⡿⠀⣾⣿⣿⠈⠟⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
-        "⠀⠀⠀⠀⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
-        "⠀⠀⠀⢰⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
-        "⠀⠀⠀⣼⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+        "⠀⠀⠀⠀⣀⣀⣀⣀⣀⣀⣠⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣄⣀⣀⣀⣀⣀⣀",
+        "⠀⠀⠀⣿⣿⠿⠿⠿⠿⠿⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠿⠿⠿⠿⠿⣿⣿",
+        "⠀⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿",
+        "⠀⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣼⣿⣾⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿",
+        "⠀⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣾⣿⠏⠘⢿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿",
+        "⠀⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣠⣿⡿⠃⠀⠀⠈⢿⣿⣦⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿",
+        "⠀⠀⠀⣿⣿⡀⠀⠀⠀⠀⠀⠀⣴⣿⣿⣷⣶⣶⣶⣶⣶⣿⣿⣧⡀⠀⠀⠀⠀⠀⢀⣿⣿",
+        "⠀⠀⠀⢸⣿⣇⠀⠀⠀⠀⢀⣾⣿⠟⠈⠉⠉⠉⠉⠉⠉⠁⠹⣿⣷⡀⠀⠀⠀⠀⣸⣿⡇",
+        "⠀⠀⠀⠀⢻⢿⣄⠀⠀⠀⠀⠈⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠁⠀⠀⠀⠀⣠⡿⡟",
+        "⠀⠀⠀⠀⠀⠙⢿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣾⡿⠋",
+        "⠀⠀⠀⠀⠀⠀⠀⠙⢿⣷⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣾⡿⠋",
+        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⢿⣷⣶⣤⣀⠀⠀⠀⠀⣀⣤⣶⣾⡿⠟⠋",
+        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠛⠿⣿⣶⢶⣿⠿⠛⠉⠉",
+        "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠈",
     };
 
-    private const string Title = "FeatherPanel Installer";
+    private const string Title = "AegisOne Installer";
 
     /// <summary>
-    /// Draws the feather "growing" from the quill tip upwards while the gradient sweeps across it,
+    /// Draws the shield logo "growing" from the bottom point upwards while the gradient sweeps across it,
     /// then types out the title. Falls back to a static banner when the terminal can't animate.
     /// </summary>
     public static async Task ShowAsync(bool animate)
     {
         if (!animate || !Theme.Interactive)
         {
-            AnsiConsole.Write(Frame(Feather.Length, 0.15, Title.Length));
+            AnsiConsole.Write(Frame(Logo.Length, 0.15, Title.Length));
             return;
         }
 
@@ -47,7 +47,7 @@ public static class Banner
                 for (var f = 0; f <= frames; f++)
                 {
                     var progress = (double)f / frames;
-                    var rows = (int)Math.Ceiling(Ease(Math.Min(progress * 1.6, 1)) * Feather.Length);
+                    var rows = (int)Math.Ceiling(Ease(Math.Min(progress * 1.6, 1)) * Logo.Length);
                     var chars = (int)(Math.Clamp((progress - 0.45) / 0.45, 0, 1) * Title.Length);
                     ctx.UpdateTarget(Frame(rows, progress * 0.9, chars));
                     await Task.Delay(35);
@@ -60,15 +60,15 @@ public static class Banner
     private static IRenderable Frame(int visibleRows, double phase, int titleChars)
     {
         var lines = new List<IRenderable>();
-        var hidden = Feather.Length - visibleRows;
-        for (var i = 0; i < Feather.Length; i++)
+        var hidden = Logo.Length - visibleRows;
+        for (var i = 0; i < Logo.Length; i++)
         {
             if (i < hidden)
             {
                 lines.Add(new Text(" "));
                 continue;
             }
-            var line = Feather[i];
+            var line = Logo[i];
             var markup = new System.Text.StringBuilder("  ");
             for (var x = 0; x < line.Length; x++)
             {

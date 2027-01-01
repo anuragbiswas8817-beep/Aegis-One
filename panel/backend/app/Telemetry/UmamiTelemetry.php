@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ use GuzzleHttp\ClientInterface;
 /** Daily aggregate statistics without installation IDs. Never runs in the HTTP request path. */
 final class UmamiTelemetry
 {
-    // Shared FeatherPanel collector for every installation.
+    // Shared AegisOne collector for every installation.
     private const ENDPOINT = 'https://dynhost.mythical.systems';
     private const WEBSITE_ID = '71281b01-8c95-4fac-9f58-6d68aac179d7';
 
@@ -114,7 +114,7 @@ final class UmamiTelemetry
                         'type' => 'event',
                         'payload' => [
                             'website' => $this->websiteId,
-                            'hostname' => 'featherpanel',
+                            'hostname' => 'aegisone',
                             'url' => '/telemetry',
                             'name' => 'telemetry.daily',
                             'language' => 'en',

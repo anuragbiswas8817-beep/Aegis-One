@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -26,11 +26,11 @@ import { DemoModeBanner } from '@/components/common/DemoModeBanner';
 export default function AppContent({ children }: { children: React.ReactNode }) {
     const { ready } = useTranslation();
     const pathname = usePathname();
-    // FeatherOS owns the full viewport; skip panel chrome (loading bar, page transitions).
+    // AegisOneOS owns the full viewport; skip panel chrome (loading bar, page transitions).
     const isOs = pathname === '/os' || pathname?.startsWith('/os/');
 
     useEffect(() => {
-        document.documentElement.dataset.fpHydrated = '1';
+        document.documentElement.dataset.aegisoneHydrated = '1';
     }, []);
 
     // Cold start only (no translation cache yet). Cached visits paint immediately.

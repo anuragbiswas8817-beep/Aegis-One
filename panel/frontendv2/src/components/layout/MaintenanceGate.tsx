@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,7 @@ import { parseApiDate } from '@/lib/dateUtils';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useSession } from '@/contexts/SessionContext';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import Permissions from '@/lib/permissions';
 
 /**
@@ -51,7 +51,7 @@ export function MaintenanceGate({ children }: { children: React.ReactNode }) {
     // Grace period: 2FA is required soon, keep working but show how long is left.
     const graceUntil = parseApiDate(user?.two_fa_grace_until ?? null);
     const graceBanner = graceUntil ? (
-        <div className='fp-surface-inset mb-5 flex shrink-0 flex-col gap-3 rounded-lg border px-4 py-3 text-sm sm:flex-row sm:items-center'>
+        <div className='aegisone-surface-inset mb-5 flex shrink-0 flex-col gap-3 rounded-lg border px-4 py-3 text-sm sm:flex-row sm:items-center'>
             <div className='flex min-w-0 flex-1 items-start gap-3'>
                 <KeyRound className='mt-0.5 h-4 w-4 shrink-0 text-amber-500' />
                 <div className='min-w-0'>
@@ -83,7 +83,7 @@ export function MaintenanceGate({ children }: { children: React.ReactNode }) {
         return (
             <>
                 {graceBanner}
-                <div className='fp-surface-inset mb-5 flex shrink-0 items-start gap-3 rounded-lg border px-4 py-3 text-sm'>
+                <div className='aegisone-surface-inset mb-5 flex shrink-0 items-start gap-3 rounded-lg border px-4 py-3 text-sm'>
                     <Wrench className='mt-0.5 h-4 w-4 shrink-0 text-amber-500' />
                     <div className='min-w-0'>
                         <p className='font-semibold'>{t('maintenance.adminBanner')}</p>
@@ -99,7 +99,7 @@ export function MaintenanceGate({ children }: { children: React.ReactNode }) {
 
     return (
         <div className='flex min-h-[60vh] items-center justify-center px-4'>
-            <div className='fp-surface w-full max-w-lg rounded-lg border p-8 text-center'>
+            <div className='aegisone-surface w-full max-w-lg rounded-lg border p-8 text-center'>
                 <Wrench className='mx-auto mb-3 h-6 w-6 text-amber-500' />
                 <h1 className='text-xl font-semibold'>{t('maintenance.title')}</h1>
                 <p className='text-muted-foreground mt-2 text-sm whitespace-pre-line'>{message}</p>

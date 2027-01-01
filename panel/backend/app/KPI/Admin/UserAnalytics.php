@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -37,22 +37,22 @@ class UserAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total users
-        $stmt = $pdo->query("SELECT COUNT(*) FROM featherpanel_users WHERE deleted = 'false'");
+        $stmt = $pdo->query("SELECT COUNT(*) FROM aegisone_users WHERE deleted = 'false'");
         $total = (int) $stmt->fetchColumn();
 
         // Banned users
-        $stmt = $pdo->query("SELECT COUNT(*) FROM featherpanel_users WHERE banned = 'true' AND deleted = 'false'");
+        $stmt = $pdo->query("SELECT COUNT(*) FROM aegisone_users WHERE banned = 'true' AND deleted = 'false'");
         $banned = (int) $stmt->fetchColumn();
 
         // Active users (not banned)
         $active = $total - $banned;
 
         // Verified users (mail_verify column stores verification code, empty means verified)
-        $stmt = $pdo->query("SELECT COUNT(*) FROM featherpanel_users WHERE (mail_verify = '' OR mail_verify IS NULL) AND deleted = 'false'");
+        $stmt = $pdo->query("SELECT COUNT(*) FROM aegisone_users WHERE (mail_verify = '' OR mail_verify IS NULL) AND deleted = 'false'");
         $verified = (int) $stmt->fetchColumn();
 
         // 2FA enabled users
-        $stmt = $pdo->query("SELECT COUNT(*) FROM featherpanel_users WHERE two_fa_enabled = 'true' AND deleted = 'false'");
+        $stmt = $pdo->query("SELECT COUNT(*) FROM aegisone_users WHERE two_fa_enabled = 'true' AND deleted = 'false'");
         $twoFaEnabled = (int) $stmt->fetchColumn();
 
         return [
@@ -85,8 +85,8 @@ class UserAnalytics
                 r.display_name as role_display_name,
                 r.color as role_color,
                 COUNT(u.id) as user_count
-            FROM featherpanel_roles r
-            LEFT JOIN featherpanel_users u ON r.id = u.role_id AND u.deleted = 'false'
+            FROM aegisone_roles r
+            LEFT JOIN aegisone_users u ON r.id = u.role_id AND u.deleted = 'false'
             GROUP BY r.id, r.name, r.display_name, r.color
             ORDER BY user_count DESC
         ");
@@ -116,7 +116,7 @@ class UserAnalytics
      */
     public static function getRegistrationTrend(int $days = 30): array
     {
-        $results = self::dailyCounts('featherpanel_users', 'first_seen', $days, "AND deleted = 'false'");
+        $results = self::dailyCounts('aegisone_users', 'first_seen', $days, "AND deleted = 'false'");
 
         return [
             'period_days' => $days,
@@ -149,9 +149,9 @@ class UserAnalytics
                 r.display_name as role_display_name,
                 r.color as role_color,
                 COUNT(s.id) as server_count
-            FROM featherpanel_users u
-            LEFT JOIN featherpanel_servers s ON u.id = s.owner_id
-            LEFT JOIN featherpanel_roles r ON u.role_id = r.id
+            FROM aegisone_users u
+            LEFT JOIN aegisone_servers s ON u.id = s.owner_id
+            LEFT JOIN aegisone_roles r ON u.role_id = r.id
             WHERE u.deleted = 'false'
             GROUP BY u.id, u.uuid, u.username, u.email, u.first_name, u.last_name, u.role_id, r.name, r.display_name, r.color
             ORDER BY server_count DESC
@@ -186,7 +186,7 @@ class UserAnalytics
         // New users in last X hours (using first_seen)
         $stmt = $pdo->prepare("
             SELECT COUNT(*) 
-            FROM featherpanel_users 
+            FROM aegisone_users 
             WHERE first_seen >= DATE_SUB(NOW(), INTERVAL :hours HOUR)
             AND deleted = 'false'
         ");
@@ -196,7 +196,7 @@ class UserAnalytics
         // Users with recent activity (using last_seen)
         $stmt = $pdo->prepare("
             SELECT COUNT(*) 
-            FROM featherpanel_users 
+            FROM aegisone_users 
             WHERE last_seen >= DATE_SUB(NOW(), INTERVAL :hours HOUR)
             AND deleted = 'false'
         ");
@@ -240,7 +240,7 @@ class UserAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total banned count
-        $stmt = $pdo->query("SELECT COUNT(*) FROM featherpanel_users WHERE banned = 'true' AND deleted = 'false'");
+        $stmt = $pdo->query("SELECT COUNT(*) FROM aegisone_users WHERE banned = 'true' AND deleted = 'false'");
         $totalBanned = (int) $stmt->fetchColumn();
 
         // Get recent banned users with role information
@@ -258,8 +258,8 @@ class UserAnalytics
                 r.color as role_color,
                 u.first_seen,
                 u.last_seen
-            FROM featherpanel_users u
-            LEFT JOIN featherpanel_roles r ON u.role_id = r.id
+            FROM aegisone_users u
+            LEFT JOIN aegisone_roles r ON u.role_id = r.id
             WHERE u.banned = 'true' AND u.deleted = 'false'
             ORDER BY u.last_seen DESC
             LIMIT :limit
@@ -273,7 +273,7 @@ class UserAnalytics
             SELECT 
                 DATE(last_seen) as date,
                 COUNT(*) as count
-            FROM featherpanel_users
+            FROM aegisone_users
             WHERE banned = 'true' 
             AND deleted = 'false'
             AND last_seen >= DATE_SUB(NOW(), INTERVAL 30 DAY)
@@ -299,23 +299,23 @@ class UserAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total users
-        $stmt = $pdo->query("SELECT COUNT(*) FROM featherpanel_users WHERE deleted = 'false'");
+        $stmt = $pdo->query("SELECT COUNT(*) FROM aegisone_users WHERE deleted = 'false'");
         $total = (int) $stmt->fetchColumn();
 
         // 2FA enabled
-        $stmt = $pdo->query("SELECT COUNT(*) FROM featherpanel_users WHERE two_fa_enabled = 'true' AND deleted = 'false'");
+        $stmt = $pdo->query("SELECT COUNT(*) FROM aegisone_users WHERE two_fa_enabled = 'true' AND deleted = 'false'");
         $twoFaEnabled = (int) $stmt->fetchColumn();
 
         // Email verified (mail_verify column stores verification code, empty means verified)
-        $stmt = $pdo->query("SELECT COUNT(*) FROM featherpanel_users WHERE (mail_verify = '' OR mail_verify IS NULL) AND deleted = 'false'");
+        $stmt = $pdo->query("SELECT COUNT(*) FROM aegisone_users WHERE (mail_verify = '' OR mail_verify IS NULL) AND deleted = 'false'");
         $emailVerified = (int) $stmt->fetchColumn();
 
         // Both 2FA and email verified
-        $stmt = $pdo->query("SELECT COUNT(*) FROM featherpanel_users WHERE two_fa_enabled = 'true' AND (mail_verify = '' OR mail_verify IS NULL) AND deleted = 'false'");
+        $stmt = $pdo->query("SELECT COUNT(*) FROM aegisone_users WHERE two_fa_enabled = 'true' AND (mail_verify = '' OR mail_verify IS NULL) AND deleted = 'false'");
         $fullySecured = (int) $stmt->fetchColumn();
 
         // Neither 2FA nor email verified
-        $stmt = $pdo->query("SELECT COUNT(*) FROM featherpanel_users WHERE two_fa_enabled = 'false' AND mail_verify IS NOT NULL AND mail_verify != '' AND deleted = 'false'");
+        $stmt = $pdo->query("SELECT COUNT(*) FROM aegisone_users WHERE two_fa_enabled = 'false' AND mail_verify IS NOT NULL AND mail_verify != '' AND deleted = 'false'");
         $notSecured = (int) $stmt->fetchColumn();
 
         return [
@@ -343,7 +343,7 @@ class UserAnalytics
         // Users created in last 7 days (using first_seen)
         $stmt = $pdo->query("
             SELECT COUNT(*) 
-            FROM featherpanel_users 
+            FROM aegisone_users 
             WHERE first_seen >= DATE_SUB(NOW(), INTERVAL 7 DAY)
             AND deleted = 'false'
         ");
@@ -352,7 +352,7 @@ class UserAnalytics
         // Users created 7-14 days ago
         $stmt = $pdo->query("
             SELECT COUNT(*) 
-            FROM featherpanel_users 
+            FROM aegisone_users 
             WHERE first_seen >= DATE_SUB(NOW(), INTERVAL 14 DAY)
             AND first_seen < DATE_SUB(NOW(), INTERVAL 7 DAY)
             AND deleted = 'false'
@@ -362,7 +362,7 @@ class UserAnalytics
         // Users created in last 30 days
         $stmt = $pdo->query("
             SELECT COUNT(*) 
-            FROM featherpanel_users 
+            FROM aegisone_users 
             WHERE first_seen >= DATE_SUB(NOW(), INTERVAL 30 DAY)
             AND deleted = 'false'
         ");
@@ -371,7 +371,7 @@ class UserAnalytics
         // Users created 30-60 days ago
         $stmt = $pdo->query("
             SELECT COUNT(*) 
-            FROM featherpanel_users 
+            FROM aegisone_users 
             WHERE first_seen >= DATE_SUB(NOW(), INTERVAL 60 DAY)
             AND first_seen < DATE_SUB(NOW(), INTERVAL 30 DAY)
             AND deleted = 'false'
@@ -412,7 +412,7 @@ class UserAnalytics
      */
     public static function getActivityTrend(int $days = 7): array
     {
-        $results = self::dailyCounts('featherpanel_activity', 'created_at', $days);
+        $results = self::dailyCounts('aegisone_activity', 'created_at', $days);
 
         return [
             'period_days' => $days,
@@ -436,7 +436,7 @@ class UserAnalytics
             SELECT 
                 name,
                 COUNT(*) as count
-            FROM featherpanel_activity
+            FROM aegisone_activity
             GROUP BY name
             ORDER BY count DESC
             LIMIT :limit
@@ -469,8 +469,8 @@ class UserAnalytics
             SELECT 
                 name,
                 COUNT(*) as count,
-                ROUND((COUNT(*) * 100.0 / (SELECT COUNT(*) FROM featherpanel_activity)), 2) as percentage
-            FROM featherpanel_activity
+                ROUND((COUNT(*) * 100.0 / (SELECT COUNT(*) FROM aegisone_activity)), 2) as percentage
+            FROM aegisone_activity
             GROUP BY name
             ORDER BY count DESC
             LIMIT 10
@@ -512,9 +512,9 @@ class UserAnalytics
                 u.avatar,
                 r.display_name as role_name,
                 r.color as role_color
-            FROM featherpanel_activity a
-            LEFT JOIN featherpanel_users u ON a.user_uuid = u.uuid
-            LEFT JOIN featherpanel_roles r ON u.role_id = r.id
+            FROM aegisone_activity a
+            LEFT JOIN aegisone_users u ON a.user_uuid = u.uuid
+            LEFT JOIN aegisone_roles r ON u.role_id = r.id
             ORDER BY a.created_at DESC
             LIMIT :limit
         ');
@@ -538,13 +538,13 @@ class UserAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total activities
-        $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_activity');
+        $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_activity');
         $total = (int) $stmt->fetchColumn();
 
         // Activities today
         $stmt = $pdo->query('
             SELECT COUNT(*) 
-            FROM featherpanel_activity 
+            FROM aegisone_activity 
             WHERE created_at >= CURDATE() AND created_at < CURDATE() + INTERVAL 1 DAY
         ');
         $today = (int) $stmt->fetchColumn();
@@ -552,7 +552,7 @@ class UserAnalytics
         // Activities this week
         $stmt = $pdo->query('
             SELECT COUNT(*) 
-            FROM featherpanel_activity 
+            FROM aegisone_activity 
             WHERE created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)
         ');
         $thisWeek = (int) $stmt->fetchColumn();
@@ -560,7 +560,7 @@ class UserAnalytics
         // Activities this month
         $stmt = $pdo->query('
             SELECT COUNT(*) 
-            FROM featherpanel_activity 
+            FROM aegisone_activity 
             WHERE created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)
         ');
         $thisMonth = (int) $stmt->fetchColumn();
@@ -568,7 +568,7 @@ class UserAnalytics
         // Unique users with activity today
         $stmt = $pdo->query('
             SELECT COUNT(DISTINCT user_uuid) 
-            FROM featherpanel_activity 
+            FROM aegisone_activity 
             WHERE created_at >= CURDATE() AND created_at < CURDATE() + INTERVAL 1 DAY
         ');
         $activeUsersToday = (int) $stmt->fetchColumn();
@@ -578,7 +578,7 @@ class UserAnalytics
             SELECT 
                 HOUR(created_at) as hour,
                 COUNT(*) as count
-            FROM featherpanel_activity
+            FROM aegisone_activity
             WHERE created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)
             GROUP BY HOUR(created_at)
             ORDER BY count DESC
@@ -612,7 +612,7 @@ class UserAnalytics
             SELECT 
                 HOUR(created_at) as hour,
                 COUNT(*) as count
-            FROM featherpanel_activity
+            FROM aegisone_activity
             WHERE created_at >= DATE_SUB(NOW(), INTERVAL :days DAY)
             GROUP BY HOUR(created_at)
             ORDER BY hour ASC

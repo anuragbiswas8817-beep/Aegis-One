@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useCallback, useEffect, useState } from 'react';
 import { Download, Share, X } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -30,7 +30,7 @@ interface BeforeInstallPromptEvent extends Event {
     userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 }
 
-const DISMISS_KEY = 'fp:pwa:install-dismissed';
+const DISMISS_KEY = 'aegisone:pwa:install-dismissed';
 
 function isIosDevice(): boolean {
     if (typeof navigator === 'undefined') return false;
@@ -153,7 +153,7 @@ export function PwaInstaller() {
     return (
         <div
             className={cn(
-                'fp-surface animate-fade-in-up fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 z-[80] mx-auto max-w-md rounded-lg border p-4 shadow-sm sm:right-4 sm:left-auto',
+                'aegisone-surface animate-fade-in-up fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 z-[80] mx-auto max-w-md rounded-lg border p-4 shadow-sm sm:right-4 sm:left-auto',
             )}
             role='dialog'
             aria-label={t('pwa.installTitle', { name: appName })}

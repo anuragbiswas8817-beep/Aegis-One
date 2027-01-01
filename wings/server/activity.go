@@ -6,8 +6,8 @@ import (
 
 	"emperror.dev/errors"
 
-	"github.com/mythicalltd/featherwings/internal/database"
-	"github.com/mythicalltd/featherwings/internal/models"
+	"github.com/mythicalltd/aegisonewings/internal/database"
+	"github.com/mythicalltd/aegisonewings/internal/models"
 )
 
 const ActivityPowerPrefix = "server:power."

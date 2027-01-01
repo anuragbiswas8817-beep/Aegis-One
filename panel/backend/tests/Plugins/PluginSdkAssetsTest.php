@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -32,16 +32,16 @@ class PluginSdkAssetsTest extends TestCase
 
     public function testJavascriptExposesApiSurface(): void
     {
-        $js = (string) file_get_contents($this->sdkDir . '/featherpanel-plugin.js');
+        $js = (string) file_get_contents($this->sdkDir . '/aegisone-plugin.js');
         $this->assertNotSame('', $js);
-        $this->assertStringContainsString('FeatherPanelPlugin', $js);
+        $this->assertStringContainsString('AegisOnePlugin', $js);
         $this->assertStringContainsString('function readContext', $js);
         $this->assertStringContainsString('function applyTheme', $js);
         $this->assertStringContainsString('function toast', $js);
         $this->assertStringContainsString('function navigate', $js);
         $this->assertStringContainsString('function modal', $js);
         $this->assertStringContainsString('function confirm', $js);
-        $this->assertStringContainsString('featherpanel-resize', $js);
+        $this->assertStringContainsString('aegisone-resize', $js);
         $this->assertStringContainsString('serverUuid', $js);
         $this->assertStringContainsString('getTheme:', $js);
         $this->assertStringContainsString('onThemeChange:', $js);
@@ -51,21 +51,21 @@ class PluginSdkAssetsTest extends TestCase
 
     public function testTypingsMatchJavascriptApi(): void
     {
-        $dts = (string) file_get_contents($this->sdkDir . '/featherpanel-plugin.d.ts');
-        $this->assertStringContainsString('export interface FeatherPanelPluginApi', $dts);
-        $this->assertStringContainsString('export interface FeatherPanelPluginContext', $dts);
+        $dts = (string) file_get_contents($this->sdkDir . '/aegisone-plugin.d.ts');
+        $this->assertStringContainsString('export interface AegisOnePluginApi', $dts);
+        $this->assertStringContainsString('export interface AegisOnePluginContext', $dts);
         foreach (['serverUuid', 'vdsId', 'webspaceUuid', 'userUuid', 'theme', 'widgetId', 'area'] as $field) {
             $this->assertStringContainsString($field, $dts);
         }
         foreach (['context', 'getTheme', 'onThemeChange', 'toast', 'navigate', 'modal', 'confirm', 'resize', 'ready'] as $member) {
             $this->assertStringContainsString($member, $dts);
         }
-        $this->assertStringContainsString('FeatherPanelPlugin?: FeatherPanelPluginApi', $dts);
+        $this->assertStringContainsString('AegisOnePlugin?: AegisOnePluginApi', $dts);
     }
 
     public function testSdkIsIdempotentGuardPresent(): void
     {
-        $js = (string) file_get_contents($this->sdkDir . '/featherpanel-plugin.js');
-        $this->assertStringContainsString('if (global.FeatherPanelPlugin)', $js);
+        $js = (string) file_get_contents($this->sdkDir . '/aegisone-plugin.js');
+        $this->assertStringContainsString('if (global.AegisOnePlugin)', $js);
     }
 }

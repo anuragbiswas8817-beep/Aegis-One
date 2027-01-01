@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ namespace App\Services\Quilld;
 use App\Helpers\WingsUrlHelper;
 
 /**
- * Compact HS256 JWT for FeatherQuilld WebSpace console WebSockets.
+ * Compact HS256 JWT for AegisOneQuilld WebSpace console WebSockets.
  *
  * Signed with the web node's daemon_token; kid is daemon_token_id so Quilld
  * can verify against its local Config.Token / TokenId.

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,11 +24,11 @@ use App\Chat\PrivateNetwork;
 use App\Chat\ServerActivity;
 use App\Helpers\ApiResponse;
 use OpenApi\Attributes as OA;
-use App\Services\FeatherProxy\Ipam;
-use App\Services\FeatherProxy\NetworkAccess;
+use App\Services\AegisOneProxy\Ipam;
+use App\Services\AegisOneProxy\NetworkAccess;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Services\FeatherProxy\FeatherProxyService;
+use App\Services\AegisOneProxy\AegisOneProxyService;
 use App\Controllers\Admin\PrivateNetworksController;
 
 /**
@@ -96,7 +96,7 @@ class ServerPrivateNetworksController
             'available' => $available,
             'supported' => NodeMeshKey::isActive((int) $server['node_id']),
             'max' => PrivateNetwork::MAX_PER_SERVER,
-            'env' => ['FEATHERPROXY_IP', 'FEATHERPROXY_HOSTNAME', 'FEATHERPROXY_NETWORK', 'FEATHERPROXY_DNS'],
+            'env' => ['AEGISONEPROXY_IP', 'AEGISONEPROXY_HOSTNAME', 'AEGISONEPROXY_NETWORK', 'AEGISONEPROXY_DNS'],
         ], 'Private networks retrieved', 200);
     }
 
@@ -154,7 +154,7 @@ class ServerPrivateNetworksController
             }
             PrivateNetwork::detach($network['id'], $serverId);
         }
-        $results = FeatherProxyService::pushQuietly();
+        $results = AegisOneProxyService::pushQuietly();
         $synced = isset($results[(int) $server['node_id']]) && $results[(int) $server['node_id']]['ok'];
 
         ServerActivity::createActivity([

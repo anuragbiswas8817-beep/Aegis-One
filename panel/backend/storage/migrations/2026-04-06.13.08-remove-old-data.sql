@@ -1,1 +1,1 @@
-TRUNCATE TABLE `featherpanel_user_preferences`;
+TRUNCATE TABLE `aegisone_user_preferences`;

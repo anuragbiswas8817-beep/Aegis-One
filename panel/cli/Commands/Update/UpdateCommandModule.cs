@@ -1,16 +1,16 @@
 using System.CommandLine;
 using Microsoft.Extensions.DependencyInjection;
-using FeatherCli.Core.Commands;
-using FeatherCli.Core.Configuration;
-using FeatherCli.Core.Update;
+using AegisOneCli.Core.Commands;
+using AegisOneCli.Core.Configuration;
+using AegisOneCli.Core.Update;
 using Spectre.Console;
 
-namespace FeatherCli.Commands.Update;
+namespace AegisOneCli.Commands.Update;
 
 public class UpdateCommandModule : ICommandModule
 {
     public string Name => "update";
-    public string Description => "Update FeatherCLI to the newest build of its channel";
+    public string Description => "Update AegisOneCLI to the newest build of its channel";
 
     public Command CreateCommand(IServiceProvider serviceProvider)
     {
@@ -48,7 +48,7 @@ public class UpdateCommandModule : ICommandModule
             AnsiConsole.MarkupLine($"Latest {channel}: [bold]{Markup.Escape(result.Manifest.Version)}[/]");
             if (!result.UpdateAvailable && !force)
             {
-                AnsiConsole.MarkupLine("[green]✓ FeatherCLI is up to date.[/]");
+                AnsiConsole.MarkupLine("[green]✓ AegisOneCLI is up to date.[/]");
                 return;
             }
             if (check)

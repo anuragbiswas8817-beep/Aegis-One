@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ use App\App;
 
 class VmIp
 {
-    private static string $table = 'featherpanel_vm_ips';
+    private static string $table = 'aegisone_vm_ips';
 
     /**
      * Get all IPs for a VM node with optional pagination.
@@ -64,10 +64,10 @@ class VmIp
             WHERE ip.vm_node_id = :vm_node_id
             AND ip.is_primary = \'false\'
             AND ip.id NOT IN (
-                SELECT vm_ip_id FROM featherpanel_vm_instances
+                SELECT vm_ip_id FROM aegisone_vm_instances
                 WHERE vm_ip_id IS NOT NULL
                 UNION
-                SELECT vm_ip_id FROM featherpanel_vm_instance_ips
+                SELECT vm_ip_id FROM aegisone_vm_instance_ips
             )
         ';
         $params = ['vm_node_id' => $vmNodeId];
@@ -95,12 +95,12 @@ class VmIp
             SELECT DISTINCT used.vm_ip_id
             FROM (
                 SELECT vm_ip_id
-                FROM featherpanel_vm_instances
+                FROM aegisone_vm_instances
                 WHERE vm_node_id = :vm_node_id AND vm_ip_id IS NOT NULL
                 UNION
                 SELECT vii.vm_ip_id
-                FROM featherpanel_vm_instance_ips vii
-                INNER JOIN featherpanel_vm_instances vi ON vi.id = vii.vm_instance_id
+                FROM aegisone_vm_instance_ips vii
+                INNER JOIN aegisone_vm_instances vi ON vi.id = vii.vm_instance_id
                 WHERE vi.vm_node_id = :vm_node_id
             ) used
         ');

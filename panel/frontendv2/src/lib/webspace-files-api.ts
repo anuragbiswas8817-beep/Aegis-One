@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import axios from 'axios';
 import api from './api';
-import { getFeatherpanelApiErrorMessage } from './api';
+import { getAegisOneApiErrorMessage } from './api';
 import {
     chunkedUpload,
     discardChunkedUpload,
@@ -222,7 +222,7 @@ function chunkErrorMessage(error: unknown): string {
     if (axios.isAxiosError(error)) {
         const data = error.response?.data as { error?: unknown } | undefined;
         if (data && typeof data.error === 'string' && data.error.trim()) return data.error;
-        return getFeatherpanelApiErrorMessage(error) || error.message;
+        return getAegisOneApiErrorMessage(error) || error.message;
     }
     return error instanceof Error ? error.message : '';
 }
@@ -636,7 +636,7 @@ export const webspaceFilesApi = {
                 });
             } catch (error) {
                 if (axios.isAxiosError(error)) {
-                    throw new Error(getFeatherpanelApiErrorMessage(error) || 'Upload failed');
+                    throw new Error(getAegisOneApiErrorMessage(error) || 'Upload failed');
                 }
                 throw error;
             }

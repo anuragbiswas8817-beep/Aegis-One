@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -33,7 +33,7 @@ const __dirname = path.dirname(__filename);
 
 const CONFIG_INTERFACE = path.join(__dirname, '../../backend/app/Config/ConfigInterface.php');
 const SETTINGS_CONTROLLER = path.join(__dirname, '../../backend/app/Controllers/Admin/SettingsController.php');
-const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasfeatherpanel');
+const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasaegisone');
 const SETTINGS_DOCS_DIR = path.join(PUBLIC_DOCS_DIR, 'settings');
 
 function parseConfigConstants(source) {
@@ -167,13 +167,13 @@ function parseSensitiveList(controllerSource, constants) {
 }
 
 function settingsGuideMarkdown(categories, settings, constants) {
-    return `# FeatherPanel admin settings & configuration
+    return `# AegisOne admin settings & configuration
 
 This documents every setting exposed by \`SettingsController\` (Admin → Settings) and every \`ConfigInterface\` key.
 
 ## How settings work
 
-- Stored in DB table \`featherpanel_settings\` as name/value strings.
+- Stored in DB table \`aegisone_settings\` as name/value strings.
 - Keys are defined in \`backend/app/Config/ConfigInterface.php\`.
 - Admin UI metadata (type, options, category, validation) lives in \`SettingsController\`.
 - Public/read APIs never return sensitive values (secrets are redacted).
@@ -201,10 +201,10 @@ Requires \`admin.settings.view\` / \`admin.settings.edit\` (or \`admin.root\`).
 ### CLI (production)
 
 \`\`\`bash
-featherpanel settings                 # interactive editor
-featherpanel saas listsettings
-featherpanel saas getsetting app_name
-featherpanel saas setsetting app_name "My Panel"
+aegisone settings                 # interactive editor
+aegisone saas listsettings
+aegisone saas getsetting app_name
+aegisone saas setsetting app_name "My Panel"
 \`\`\`
 
 See [../cli/usage.md](../cli/usage.md).
@@ -273,8 +273,8 @@ ${setting.options.length ? setting.options.map((o) => `- \`${o}\``).join('\n') :
 ## Change via CLI
 
 \`\`\`bash
-featherpanel saas getsetting ${setting.key}
-featherpanel saas setsetting ${setting.key} "<value>"
+aegisone saas getsetting ${setting.key}
+aegisone saas setsetting ${setting.key} "<value>"
 \`\`\`
 
 ## Change via API
@@ -296,7 +296,7 @@ function indexMarkdown(categories, settings) {
         )
         .join('\n');
 
-    return `# FeatherPanel settings
+    return `# AegisOne settings
 
 - [AI / ops guide](./guide.md)
 - [all.json](./all.json)
@@ -324,12 +324,12 @@ ${Object.values(settings)
 function generateListPage(categories, settings) {
     const items = categories
         .map(
-            (c) => `<li class="fp-item" data-fp-search-item data-fp-search-text="${escapeHtml(
+            (c) => `<li class="aegisone-item" data-aegisone-search-item data-aegisone-search-text="${escapeHtml(
                 `${c.id} ${c.name} ${c.description} ${c.setting_keys.join(' ')}`,
             )}">
   <a href="${DOCS_BASE}/settings/category-${c.id}.html"><h2>${escapeHtml(c.name)}</h2></a>
-  <p class="fp-muted"><code>${escapeHtml(c.id)}</code> · ${c.settings_count} settings · ${escapeHtml(c.description)}</p>
-  <div class="fp-formats">
+  <p class="aegisone-muted"><code>${escapeHtml(c.id)}</code> · ${c.settings_count} settings · ${escapeHtml(c.description)}</p>
+  <div class="aegisone-formats">
     <a href="${DOCS_BASE}/settings/category-${c.id}.md">Markdown</a>
     <a href="${DOCS_BASE}/settings/category-${c.id}.json">JSON</a>
   </div>
@@ -348,9 +348,9 @@ function generateListPage(categories, settings) {
             { href: `${DOCS_BASE}/settings/index.md`, label: 'index.md' },
         ],
     })}
-<input class="fp-search" type="search" placeholder="Filter categories…" data-fp-search />
-<p class="fp-muted fp-hidden" data-fp-search-empty>No categories match.</p>
-<ul class="fp-list">
+<input class="aegisone-search" type="search" placeholder="Filter categories…" data-aegisone-search />
+<p class="aegisone-muted aegisone-hidden" data-aegisone-search-empty>No categories match.</p>
+<ul class="aegisone-list">
 ${items}
 </ul>`;
 
@@ -366,7 +366,7 @@ function generateCategoryPage(category, settingsByKey) {
     const rows = category.setting_keys
         .map((key) => {
             const s = settingsByKey[key];
-            return `<tr data-fp-search-item data-fp-search-text="${escapeHtml(
+            return `<tr data-aegisone-search-item data-aegisone-search-text="${escapeHtml(
                 `${key} ${s?.description || ''} ${s?.type || ''}`,
             )}">
   <td><a href="${DOCS_BASE}/settings/${escapeHtml(key)}.html"><code>${escapeHtml(key)}</code></a></td>
@@ -376,7 +376,7 @@ function generateCategoryPage(category, settingsByKey) {
         })
         .join('\n');
 
-    const body = `<a class="fp-back" href="${DOCS_BASE}/settings/">&larr; All settings</a>
+    const body = `<a class="aegisone-back" href="${DOCS_BASE}/settings/">&larr; All settings</a>
 ${hero({
     title: escapeHtml(category.name),
     subtitle: escapeHtml(category.description),
@@ -386,8 +386,8 @@ ${hero({
         { href: `${DOCS_BASE}/settings/category-${category.id}.json`, label: 'JSON' },
     ],
 })}
-<input class="fp-search" type="search" placeholder="Filter keys…" data-fp-search />
-<table class="fp-table">
+<input class="aegisone-search" type="search" placeholder="Filter keys…" data-aegisone-search />
+<table class="aegisone-table">
   <thead><tr><th>Key</th><th>Type</th><th>Description</th></tr></thead>
   <tbody>${rows}</tbody>
 </table>`;
@@ -401,7 +401,7 @@ ${hero({
 }
 
 function generateSettingPage(setting) {
-    const body = `<a class="fp-back" href="${DOCS_BASE}/settings/category-${escapeHtml(setting.category)}.html">&larr; ${escapeHtml(setting.category)}</a>
+    const body = `<a class="aegisone-back" href="${DOCS_BASE}/settings/category-${escapeHtml(setting.category)}.html">&larr; ${escapeHtml(setting.category)}</a>
 ${hero({
     title: `<code>${escapeHtml(setting.key)}</code>`,
     subtitle: escapeHtml(setting.description || 'Admin setting'),
@@ -415,7 +415,7 @@ ${hero({
         { href: `${DOCS_BASE}/settings/${setting.key}.json`, label: 'JSON' },
     ],
 })}
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>Details</h2>
   <ul>
     <li>Category: <code>${escapeHtml(setting.category)}</code></li>
@@ -429,10 +429,10 @@ ${hero({
           : ''
   }
 </section>
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>CLI</h2>
-  <pre><code>featherpanel saas getsetting ${escapeHtml(setting.key)}
-featherpanel saas setsetting ${escapeHtml(setting.key)} "&lt;value&gt;"</code></pre>
+  <pre><code>aegisone saas getsetting ${escapeHtml(setting.key)}
+aegisone saas setsetting ${escapeHtml(setting.key)} "&lt;value&gt;"</code></pre>
 </section>`;
 
     return renderDocsPage({
@@ -465,12 +465,12 @@ writeText(path.join(SETTINGS_DOCS_DIR, 'index.html'), generateListPage(categorie
 writeMarkdown(path.join(SETTINGS_DOCS_DIR, 'index.md'), indexMarkdown(categories, settings));
 writeMarkdown(path.join(SETTINGS_DOCS_DIR, 'guide.md'), settingsGuideMarkdown(categories, settings, constants));
 writeJson(path.join(SETTINGS_DOCS_DIR, 'categories.json'), {
-    type: 'featherpanel.settings.categories',
+    type: 'aegisone.settings.categories',
     total: categories.length,
     categories,
 });
 writeJson(path.join(SETTINGS_DOCS_DIR, 'constants.json'), {
-    type: 'featherpanel.settings.constants',
+    type: 'aegisone.settings.constants',
     total: Object.keys(constants).length,
     constants: Object.entries(constants)
         .map(([constant, key]) => ({ constant, key }))
@@ -478,7 +478,7 @@ writeJson(path.join(SETTINGS_DOCS_DIR, 'constants.json'), {
     without_ui_metadata: orphanKeys,
 });
 writeJson(path.join(SETTINGS_DOCS_DIR, 'all.json'), {
-    type: 'featherpanel.settings.all',
+    type: 'aegisone.settings.all',
     generated_at: new Date().toISOString(),
     totals: {
         categories: categories.length,
@@ -495,10 +495,10 @@ writeJson(path.join(SETTINGS_DOCS_DIR, 'all.json'), {
         update: 'PATCH /api/admin/settings',
     },
     cli: {
-        interactive: 'featherpanel settings',
-        list: 'featherpanel saas listsettings',
-        get: 'featherpanel saas getsetting <key>',
-        set: 'featherpanel saas setsetting <key> <value>',
+        interactive: 'aegisone settings',
+        list: 'aegisone saas listsettings',
+        get: 'aegisone saas getsetting <key>',
+        set: 'aegisone saas setsetting <key> <value>',
     },
     categories,
     settings: Object.values(settings).sort((a, b) => a.key.localeCompare(b.key)),
@@ -506,7 +506,7 @@ writeJson(path.join(SETTINGS_DOCS_DIR, 'all.json'), {
     constants,
 });
 writeJson(path.join(SETTINGS_DOCS_DIR, 'index.json'), {
-    type: 'featherpanel.settings.index',
+    type: 'aegisone.settings.index',
     total: Object.keys(settings).length,
     categories: categories.map((c) => ({
         id: c.id,
@@ -518,7 +518,7 @@ writeJson(path.join(SETTINGS_DOCS_DIR, 'index.json'), {
 categories.forEach((category) => {
     writeText(path.join(SETTINGS_DOCS_DIR, `category-${category.id}.html`), generateCategoryPage(category, settings));
     writeJson(path.join(SETTINGS_DOCS_DIR, `category-${category.id}.json`), {
-        type: 'featherpanel.settings.category',
+        type: 'aegisone.settings.category',
         ...category,
         settings: category.setting_keys.map((key) => settings[key]).filter(Boolean),
     });
@@ -528,7 +528,7 @@ categories.forEach((category) => {
 Object.values(settings).forEach((setting) => {
     writeText(path.join(SETTINGS_DOCS_DIR, `${setting.key}.html`), generateSettingPage(setting));
     writeJson(path.join(SETTINGS_DOCS_DIR, `${setting.key}.json`), {
-        type: 'featherpanel.settings.key',
+        type: 'aegisone.settings.key',
         ...setting,
     });
     writeMarkdown(path.join(SETTINGS_DOCS_DIR, `${setting.key}.md`), settingMarkdown(setting));

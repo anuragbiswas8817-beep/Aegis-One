@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,10 +17,10 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select } from '@/components/ui/select-native';
 import { Activity, ArrowLeft, FileText, Gauge, Layers, Save, Settings2 } from 'lucide-react';
@@ -309,7 +309,7 @@ export function BukkitConfigurationEditor({
     };
 
     return (
-        <Card className='fp-surface flex flex-col overflow-hidden rounded-lg border'>
+        <Card className='aegisone-surface flex flex-col overflow-hidden rounded-lg border'>
             <CardHeader className='border-border/10 shrink-0 border-b pb-6'>
                 <div className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
                     <div className='space-y-2'>
@@ -325,7 +325,7 @@ export function BukkitConfigurationEditor({
                             <ArrowLeft className='mr-2 h-4 w-4' />
                             {t('files.editors.bukkitConfig.actions.switchToRaw')}
                         </Button>
-                        <Button size='sm' disabled={readonly || saving} onClick={handleSave} data-fp-save-shortcut>
+                        <Button size='sm' disabled={readonly || saving} onClick={handleSave} data-aegisone-save-shortcut>
                             <Save className='mr-2 h-4 w-4' />
                             {saving
                                 ? t('files.editors.bukkitConfig.actions.saving')
@@ -337,7 +337,7 @@ export function BukkitConfigurationEditor({
             <div className='flex-1 space-y-10 overflow-y-auto p-8'>
                 <section className='space-y-6'>
                     <div className='border-border/10 flex items-center gap-4 border-b pb-6'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                             <Settings2 className='text-primary h-5 w-5' />
                         </div>
                         <div className='space-y-0.5'>
@@ -350,7 +350,7 @@ export function BukkitConfigurationEditor({
                         </div>
                     </div>
                     <div className='grid grid-cols-1 gap-6 xl:grid-cols-2'>
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <div className='flex items-start justify-between gap-4'>
                                 <div className='space-y-1'>
                                     <label className='text-sm font-medium'>
@@ -368,7 +368,7 @@ export function BukkitConfigurationEditor({
                             </div>
                         </div>
 
-                        <div className='fp-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
+                        <div className='aegisone-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
                             <div className='flex items-start justify-between gap-4'>
                                 <div className='space-y-1'>
                                     <label className='text-sm font-medium'>
@@ -386,7 +386,7 @@ export function BukkitConfigurationEditor({
                             </div>
                         </div>
 
-                        <div className='fp-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
+                        <div className='aegisone-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
                             <div className='space-y-2'>
                                 <label className='text-sm font-medium'>
                                     {t('files.editors.bukkitConfig.fields.permissionsFile.label')}
@@ -404,7 +404,7 @@ export function BukkitConfigurationEditor({
                             </div>
                         </div>
 
-                        <div className='fp-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
+                        <div className='aegisone-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
                             <div className='space-y-2'>
                                 <label className='text-sm font-medium'>
                                     {t('files.editors.bukkitConfig.fields.updateFolder.label')}
@@ -422,7 +422,7 @@ export function BukkitConfigurationEditor({
                             </div>
                         </div>
 
-                        <div className='fp-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
+                        <div className='aegisone-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
                             <div className='flex items-start justify-between gap-4'>
                                 <div className='space-y-1'>
                                     <label className='text-sm font-medium'>
@@ -440,7 +440,7 @@ export function BukkitConfigurationEditor({
                             </div>
                         </div>
 
-                        <div className='fp-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
+                        <div className='aegisone-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
                             <div className='space-y-2'>
                                 <label className='text-sm font-medium'>
                                     {t('files.editors.bukkitConfig.fields.connectionThrottle.label')}
@@ -460,7 +460,7 @@ export function BukkitConfigurationEditor({
                             </div>
                         </div>
 
-                        <div className='fp-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
+                        <div className='aegisone-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
                             <div className='flex items-start justify-between gap-4'>
                                 <div className='space-y-1'>
                                     <label className='text-sm font-medium'>
@@ -478,7 +478,7 @@ export function BukkitConfigurationEditor({
                             </div>
                         </div>
 
-                        <div className='fp-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
+                        <div className='aegisone-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
                             <div className='space-y-2'>
                                 <label className='text-sm font-medium'>
                                     {t('files.editors.bukkitConfig.fields.deprecatedVerbose.label')}
@@ -506,7 +506,7 @@ export function BukkitConfigurationEditor({
                             </div>
                         </div>
 
-                        <div className='fp-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all xl:col-span-2'>
+                        <div className='aegisone-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all xl:col-span-2'>
                             <div className='space-y-2'>
                                 <label className='text-sm font-medium'>
                                     {t('files.editors.bukkitConfig.fields.shutdownMessage.label')}
@@ -523,7 +523,7 @@ export function BukkitConfigurationEditor({
                             </div>
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <div className='space-y-3'>
                                 <label className='text-sm font-medium'>
                                     {t('files.editors.bukkitConfig.fields.minimumApi.label')}
@@ -541,7 +541,7 @@ export function BukkitConfigurationEditor({
                             </div>
                         </div>
 
-                        <div className='fp-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
+                        <div className='aegisone-surface-inset hover:border-border/40 space-y-3 rounded-lg border p-5 transition-all'>
                             <div className='flex items-start justify-between gap-4'>
                                 <div className='space-y-1'>
                                     <label className='text-sm font-medium'>
@@ -563,7 +563,7 @@ export function BukkitConfigurationEditor({
 
                 <section className='space-y-4'>
                     <div className='flex items-center gap-3'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                             <Activity className='h-4 w-4' />
                         </div>
                         <div>
@@ -576,7 +576,7 @@ export function BukkitConfigurationEditor({
                         </div>
                     </div>
                     <div className='grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3'>
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.spawnLimits.monsters.label')}
                             </label>
@@ -594,7 +594,7 @@ export function BukkitConfigurationEditor({
                             </p>
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.spawnLimits.animals.label')}
                             </label>
@@ -612,7 +612,7 @@ export function BukkitConfigurationEditor({
                             </p>
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.spawnLimits.waterAnimals.label')}
                             </label>
@@ -633,7 +633,7 @@ export function BukkitConfigurationEditor({
                             </p>
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.spawnLimits.waterAmbient.label')}
                             </label>
@@ -654,7 +654,7 @@ export function BukkitConfigurationEditor({
                             </p>
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.spawnLimits.waterUndergroundCreature.label')}
                             </label>
@@ -677,7 +677,7 @@ export function BukkitConfigurationEditor({
                             </p>
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.spawnLimits.axolotls.label')}
                             </label>
@@ -695,7 +695,7 @@ export function BukkitConfigurationEditor({
                             </p>
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.spawnLimits.ambient.label')}
                             </label>
@@ -717,7 +717,7 @@ export function BukkitConfigurationEditor({
 
                 <section className='space-y-4'>
                     <div className='flex items-center gap-3'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                             <Gauge className='h-4 w-4' />
                         </div>
                         <div>
@@ -730,7 +730,7 @@ export function BukkitConfigurationEditor({
                         </div>
                     </div>
                     <div className='grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3'>
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.ticksPer.animalSpawns.label')}
                             </label>
@@ -748,7 +748,7 @@ export function BukkitConfigurationEditor({
                             </p>
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.ticksPer.monsterSpawns.label')}
                             </label>
@@ -766,7 +766,7 @@ export function BukkitConfigurationEditor({
                             </p>
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.ticksPer.waterSpawns.label')}
                             </label>
@@ -784,7 +784,7 @@ export function BukkitConfigurationEditor({
                             </p>
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.ticksPer.waterAmbientSpawns.label')}
                             </label>
@@ -805,7 +805,7 @@ export function BukkitConfigurationEditor({
                             </p>
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.ticksPer.waterUndergroundCreatureSpawns.label')}
                             </label>
@@ -828,7 +828,7 @@ export function BukkitConfigurationEditor({
                             </p>
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.ticksPer.axolotlSpawns.label')}
                             </label>
@@ -846,7 +846,7 @@ export function BukkitConfigurationEditor({
                             </p>
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.ticksPer.ambientSpawns.label')}
                             </label>
@@ -864,7 +864,7 @@ export function BukkitConfigurationEditor({
                             </p>
                         </div>
 
-                        <div className='fp-surface-inset space-y-3 rounded-lg border p-6'>
+                        <div className='aegisone-surface-inset space-y-3 rounded-lg border p-6'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.ticksPer.autosave.label')}
                             </label>
@@ -886,7 +886,7 @@ export function BukkitConfigurationEditor({
 
                 <section className='space-y-4'>
                     <div className='flex items-center gap-3'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                             <Layers className='h-4 w-4' />
                         </div>
                         <div>
@@ -899,7 +899,7 @@ export function BukkitConfigurationEditor({
                         </div>
                     </div>
                     <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-                        <div className='fp-surface-inset hover:border-border/40 space-y-2 rounded-lg border p-5 transition-all'>
+                        <div className='aegisone-surface-inset hover:border-border/40 space-y-2 rounded-lg border p-5 transition-all'>
                             <label className='text-sm font-medium'>
                                 {t('files.editors.bukkitConfig.fields.chunkGc.periodInTicks.label')}
                             </label>
@@ -921,7 +921,7 @@ export function BukkitConfigurationEditor({
 
                 <section className='space-y-4'>
                     <div className='flex items-center gap-3'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg'>
                             <FileText className='h-4 w-4' />
                         </div>
                         <div>
@@ -933,7 +933,7 @@ export function BukkitConfigurationEditor({
                             </p>
                         </div>
                     </div>
-                    <div className='fp-surface-inset hover:border-border/40 space-y-2 rounded-lg border p-5 transition-all'>
+                    <div className='aegisone-surface-inset hover:border-border/40 space-y-2 rounded-lg border p-5 transition-all'>
                         <label className='text-sm font-medium'>
                             {t('files.editors.bukkitConfig.fields.aliases.label')}
                         </label>

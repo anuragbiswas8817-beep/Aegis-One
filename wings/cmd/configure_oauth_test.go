@@ -20,7 +20,7 @@ func TestBuildConfigureOAuthConsentURL(t *testing.T) {
 	if !strings.Contains(url, "callbackurl=http%3A%2F%2F203.0.113.42%3A3847%2Fcallback") {
 		t.Fatal("expected encoded public callback URL in consent URL")
 	}
-	if !strings.Contains(url, "appName=FeatherWings") {
+	if !strings.Contains(url, "appName=AegisOneWings") {
 		t.Fatal("expected appName in consent URL")
 	}
 

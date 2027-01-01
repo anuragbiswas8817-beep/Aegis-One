@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -33,13 +33,13 @@ import {
     UserCog,
     Users,
 } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageLoading } from '@/components/featherui/PageLoading';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
     Dialog,
@@ -65,8 +65,8 @@ import { TEAM_PERMISSIONS, teamCan, type TeamDetail } from '@/lib/teams';
 
 function StatTile({ icon: Icon, label, value }: { icon: typeof Users; label: string; value: string }) {
     return (
-        <div className='fp-surface flex items-center gap-3 rounded-lg border p-4'>
-            <div className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+        <div className='aegisone-surface flex items-center gap-3 rounded-lg border p-4'>
+            <div className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                 <Icon className='h-4 w-4' />
             </div>
             <div className='min-w-0'>

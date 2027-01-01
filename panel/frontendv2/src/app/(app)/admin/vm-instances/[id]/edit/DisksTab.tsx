@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,10 +16,10 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { SizeInput } from '@/components/featherui/SizeInput';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { SizeInput } from '@/components/aegisoneui/SizeInput';
 import { Label } from '@/components/ui/label';
 import { HeadlessSelect } from '@/components/ui/headless-select';
 import { HardDrive, Plus, Trash2 } from 'lucide-react';
@@ -112,7 +112,7 @@ export function DisksTab({
                             {diskKeys.map((k) => (
                                 <li
                                     key={k}
-                                    className='fp-surface-inset text-foreground flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm'
+                                    className='aegisone-surface-inset text-foreground flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm'
                                 >
                                     <span className='font-mono'>{k}</span>
                                     <span className='text-foreground/90 min-w-0 flex-1 truncate'>
@@ -141,8 +141,8 @@ export function DisksTab({
                 )}
                 <form
                     onSubmit={onCreateDisk}
-                    className='fp-surface-inset flex flex-wrap items-end gap-3 rounded-lg border p-4'
-                    data-fp-save-shortcut
+                    className='aegisone-surface-inset flex flex-wrap items-end gap-3 rounded-lg border p-4'
+                    data-aegisone-save-shortcut
                 >
                     <div className='min-w-[160px]'>
                         <Label className='text-xs'>{t('admin.vmInstances.disk_storage')}</Label>
@@ -182,7 +182,7 @@ export function DisksTab({
                 </form>
                 <div>
                     <Label className='mb-2 block'>{t('admin.vmInstances.resize_disk')}</Label>
-                    <form onSubmit={onResizeDisk} className='flex flex-wrap items-end gap-3' data-fp-save-shortcut>
+                    <form onSubmit={onResizeDisk} className='flex flex-wrap items-end gap-3' data-aegisone-save-shortcut>
                         <div className='min-w-[160px]'>
                             <Label className='text-xs'>{t('admin.vmInstances.resize_disk_label')}</Label>
                             <HeadlessSelect

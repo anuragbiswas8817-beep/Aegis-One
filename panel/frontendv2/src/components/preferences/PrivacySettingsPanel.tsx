@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -29,7 +29,7 @@ export default function PrivacySettingsPanel() {
         <div className='space-y-4'>
             <HideIpsToggle />
 
-            <div className='fp-surface-inset rounded-lg border p-4'>
+            <div className='aegisone-surface-inset rounded-lg border p-4'>
                 <p className='text-muted-foreground mb-2 text-xs font-semibold'>{t('privacy.example')}</p>
                 <div className='text-muted-foreground flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-sm'>
                     <span>

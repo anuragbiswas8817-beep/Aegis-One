@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_timed_tasks` (
+CREATE TABLE IF NOT EXISTS `aegisone_timed_tasks` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
     `task_name` varchar(191) NOT NULL,
     `last_run_at` timestamp NULL DEFAULT NULL,

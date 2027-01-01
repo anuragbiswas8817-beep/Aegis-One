@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -151,7 +151,7 @@ function Thumb({ banner, icon, small }: { banner?: string | null; icon: ReactNod
         );
     }
     return (
-        <span className={cn('fp-icon-tile flex shrink-0 items-center justify-center rounded-lg', box)} aria-hidden>
+        <span className={cn('aegisone-icon-tile flex shrink-0 items-center justify-center rounded-lg', box)} aria-hidden>
             {icon}
         </span>
     );
@@ -478,7 +478,7 @@ export function DashboardServerGaugeCard({
     return (
         <div
             className={cn(
-                'fp-surface group relative flex min-w-0 flex-col overflow-hidden rounded-lg border transition-colors',
+                'aegisone-surface group relative flex min-w-0 flex-col overflow-hidden rounded-lg border transition-colors',
                 selected ? 'border-primary ring-primary/30 ring-2' : 'hover:border-primary/40',
                 !accessible && 'opacity-75',
             )}
@@ -505,7 +505,7 @@ export function DashboardServerGaugeCard({
                 }
             >
                 {images && banner ? (
-                    <span className='fp-fade-t absolute inset-0 [--fp-fade-from:0.9]' aria-hidden />
+                    <span className='aegisone-fade-t absolute inset-0 [--aegisone-fade-from:0.9]' aria-hidden />
                 ) : null}
                 {tag && (
                     <span className='bg-background absolute top-2.5 left-2.5 max-w-[60%] truncate rounded-md px-2 py-0.5 text-[11px] font-medium'>
@@ -537,7 +537,7 @@ export function DashboardServerGaugeCard({
             </div>
             <div className='relative flex min-w-0 flex-1 flex-col gap-3 px-4 pb-3'>
                 <div className='-mt-5 flex min-w-0 items-end gap-3'>
-                    <span className='fp-icon-tile border-background flex h-9 w-9 shrink-0 items-center justify-center rounded-md border-2'>
+                    <span className='aegisone-icon-tile border-background flex h-9 w-9 shrink-0 items-center justify-center rounded-md border-2'>
                         <ServerIcon className='h-4 w-4' aria-hidden />
                     </span>
                     <span className='mb-0.5 ml-auto'>

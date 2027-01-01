@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -37,46 +37,46 @@ class UserOverviewService
      * @var array<string, array{0: string, 1: string, 2: string, 3?: string|null, 4?: array{0: string, 1: string}}>
      */
     private const COUNTERS = [
-        'servers_owned' => ['featherpanel_servers t', 't.owner_id', 'id', null, ['wings', 't.node_id']],
+        'servers_owned' => ['aegisone_servers t', 't.owner_id', 'id', null, ['wings', 't.node_id']],
         'servers_subuser' => [
-            'featherpanel_server_subusers t INNER JOIN featherpanel_servers r ON r.id = t.server_id',
+            'aegisone_server_subusers t INNER JOIN aegisone_servers r ON r.id = t.server_id',
             't.user_id',
             'id',
             null,
             ['wings', 'r.node_id'],
         ],
-        'vds_owned' => ['featherpanel_vm_instances t', 't.user_uuid', 'uuid', null, ['vm', 't.vm_node_id']],
+        'vds_owned' => ['aegisone_vm_instances t', 't.user_uuid', 'uuid', null, ['vm', 't.vm_node_id']],
         'vds_subuser' => [
-            'featherpanel_vm_subusers t INNER JOIN featherpanel_vm_instances r ON r.id = t.vm_instance_id',
+            'aegisone_vm_subusers t INNER JOIN aegisone_vm_instances r ON r.id = t.vm_instance_id',
             't.user_id',
             'id',
             null,
             ['vm', 'r.vm_node_id'],
         ],
-        'webspaces_owned' => ['featherpanel_webspaces t', 't.owner_id', 'id', null, ['web', 't.web_node_id']],
+        'webspaces_owned' => ['aegisone_webspaces t', 't.owner_id', 'id', null, ['web', 't.web_node_id']],
         'webspaces_subuser' => [
-            'featherpanel_webspace_subusers t INNER JOIN featherpanel_webspaces r ON r.id = t.webspace_id',
+            'aegisone_webspace_subusers t INNER JOIN aegisone_webspaces r ON r.id = t.webspace_id',
             't.user_id',
             'id',
             null,
             ['web', 'r.web_node_id'],
         ],
-        'ssh_keys' => ['featherpanel_user_ssh_keys t', 't.user_id', 'id', 't.deleted_at IS NULL'],
-        'vds_ssh_keys' => ['featherpanel_vm_ssh_keys t', 't.user_id', 'id'],
-        'api_keys' => ['featherpanel_apikeys_client t', 't.user_uuid', 'uuid'],
-        'passkeys' => ['featherpanel_user_passkeys t', 't.user_uuid', 'uuid'],
-        'sso_identities' => ['featherpanel_user_sso_identities t', 't.user_id', 'id'],
-        'devices' => ['featherpanel_user_devices t', 't.user_uuid', 'uuid'],
-        'tickets' => ['featherpanel_tickets t', 't.user_uuid', 'uuid'],
-        'mails' => ['featherpanel_mail_queue t', 't.user_uuid', 'uuid', "t.deleted = 'false'"],
-        'activities' => ['featherpanel_activity t', 't.user_uuid', 'uuid'],
-        'notifications_unread' => ['featherpanel_user_notifications t', 't.user_id', 'id', 't.read_at IS NULL'],
-        'push_subscriptions' => ['featherpanel_push_subscriptions t', 't.user_id', 'id'],
-        'app_authorizations' => ['featherpanel_oauth2_api_authorizations t', 't.user_uuid', 'uuid', "t.status = 'approved'"],
-        'storage_destinations' => ['featherpanel_user_storage_destinations t', 't.user_id', 'id', 't.deleted_at IS NULL'],
-        'data_exports' => ['featherpanel_user_data_exports t', 't.user_uuid', 'uuid'],
-        'command_snippets' => ['featherpanel_command_snippets t', 't.user_uuid', 'uuid'],
-        'chat_conversations' => ['featherpanel_chatbot_conversations t', 't.user_uuid', 'uuid'],
+        'ssh_keys' => ['aegisone_user_ssh_keys t', 't.user_id', 'id', 't.deleted_at IS NULL'],
+        'vds_ssh_keys' => ['aegisone_vm_ssh_keys t', 't.user_id', 'id'],
+        'api_keys' => ['aegisone_apikeys_client t', 't.user_uuid', 'uuid'],
+        'passkeys' => ['aegisone_user_passkeys t', 't.user_uuid', 'uuid'],
+        'sso_identities' => ['aegisone_user_sso_identities t', 't.user_id', 'id'],
+        'devices' => ['aegisone_user_devices t', 't.user_uuid', 'uuid'],
+        'tickets' => ['aegisone_tickets t', 't.user_uuid', 'uuid'],
+        'mails' => ['aegisone_mail_queue t', 't.user_uuid', 'uuid', "t.deleted = 'false'"],
+        'activities' => ['aegisone_activity t', 't.user_uuid', 'uuid'],
+        'notifications_unread' => ['aegisone_user_notifications t', 't.user_id', 'id', 't.read_at IS NULL'],
+        'push_subscriptions' => ['aegisone_push_subscriptions t', 't.user_id', 'id'],
+        'app_authorizations' => ['aegisone_oauth2_api_authorizations t', 't.user_uuid', 'uuid', "t.status = 'approved'"],
+        'storage_destinations' => ['aegisone_user_storage_destinations t', 't.user_id', 'id', 't.deleted_at IS NULL'],
+        'data_exports' => ['aegisone_user_data_exports t', 't.user_uuid', 'uuid'],
+        'command_snippets' => ['aegisone_command_snippets t', 't.user_uuid', 'uuid'],
+        'chat_conversations' => ['aegisone_chatbot_conversations t', 't.user_uuid', 'uuid'],
     ];
 
     /**
@@ -171,7 +171,7 @@ class UserOverviewService
     {
         try {
             $stmt = $pdo->prepare(
-                'SELECT provider, email, last_login_at, created_at FROM featherpanel_user_sso_identities'
+                'SELECT provider, email, last_login_at, created_at FROM aegisone_user_sso_identities'
                 . ' WHERE user_id = :user_id ORDER BY created_at ASC LIMIT 20'
             );
             $stmt->execute(['user_id' => $userId]);

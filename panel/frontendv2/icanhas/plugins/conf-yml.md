@@ -53,7 +53,7 @@ dependencies:
 
 ## `config:` admin settings
 
-`config:` is a list of fields. The admin plugin page (Admin → Plugins → {plugin} → Settings) renders one input per field and saves each value with `POST /api/admin/plugins/{identifier}/settings/set`. Values are stored as strings in `featherpanel_addons_settings` and read with `PluginSettings::getSetting($identifier, $name)`.
+`config:` is a list of fields. The admin plugin page (Admin → Plugins → {plugin} → Settings) renders one input per field and saves each value with `POST /api/admin/plugins/{identifier}/settings/set`. Values are stored as strings in `aegisone_addons_settings` and read with `PluginSettings::getSetting($identifier, $name)`.
 
 Use `config: {}` or leave it out when the plugin has no settings.
 
@@ -82,7 +82,7 @@ config:
 | `display_name`, `description` | Label and help text in the admin form. `display_name` is also used in error messages. |
 | `type` | Picks the input. `number` must be numeric, `boolean` must be `true`/`false`/`1`/`0`, `email` must be an email address, `url` must be an `http` or `https` URL, `select` must be one of `options`. The other types accept any text. `textarea` and `file` currently render as a text input. `password` and `secret` are stored encrypted at rest when `DATABASE_ENCRYPTION_KEY` is set, and are masked as `********` in admin and user APIs. Saving the mask leaves the stored value unchanged. |
 | `options` | For `type: select` only. A list of strings, or objects with `value`/`id`/`name` and optional `label`/`display_name`. |
-| `scope` | `global` (default) is edited on Admin → Plugins. `server` is stored per server in `featherpanel_addons_server_settings` and edited with `GET`/`PUT /api/user/servers/{uuidShort}/plugins/{identifier}/settings` (`startup.read` / `startup.update`). Server-scoped fields are hidden from the admin form. |
+| `scope` | `global` (default) is edited on Admin → Plugins. `server` is stored per server in `aegisone_addons_server_settings` and edited with `GET`/`PUT /api/user/servers/{uuidShort}/plugins/{identifier}/settings` (`startup.read` / `startup.update`). Server-scoped fields are hidden from the admin form. |
 | `required` | `true` means the value cannot be saved empty (empty or only whitespace). The API rejects it and the admin form refuses to save until it is filled in. A required field without a value also makes the plugin "Not configured" (see below). |
 | `default` | Saved as the value when the setting does not exist yet. Defaults are written after install and after every update (only for keys that are not stored yet, existing values are never overwritten), and when the admin opens the plugin settings page. `true`/`false` are stored as `"true"`/`"false"`, numbers as their string form. Leave it out or use `null` for no default. |
 | `validation` | Extra rules, listed below. `validation: {}` means no extra rules. |
@@ -158,13 +158,13 @@ Give every key in `requiredConfigs` a matching `config:` field, otherwise the ad
 
 ## Real manifests
 
-### featherimages (minimal)
+### aegisoneimages (minimal)
 
 ```yaml
 plugin:
-  name: FeatherImages
-  identifier: featherimages
-  description: 'Light as a feather image hosting inside FeatherPanel!'
+  name: AegisOneImages
+  identifier: aegisoneimages
+  description: 'Light as a aegisone image hosting inside AegisOne!'
   flags: [hasEvents]
   version: 2.0.3
   target: v2
@@ -234,7 +234,7 @@ By default, uninstalling a plugin only removes its files and runs `pluginUninsta
 ```yaml
 cleanup:
   tables:
-    - fp_myplugin_custom_commands
+    - aegisone_myplugin_custom_commands
 ```
 
 ## Enable and disable

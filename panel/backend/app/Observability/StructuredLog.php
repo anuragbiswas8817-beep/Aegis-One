@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ use Symfony\Component\HttpFoundation\Response;
  *
  * Runs next to the classic .fplog files (which the panel log viewer reads), never instead
  * of them. Every entry carries the request id, user, route and method of the current
- * request. Output goes to storage/logs/featherpanel.json.log, to stderr (container logs)
+ * request. Output goes to storage/logs/aegisone.json.log, to stderr (container logs)
  * or both, and is queued for the direct Loki push when that is enabled.
  *
  * Nothing here may throw or call the panel logger: a broken log pipeline must never
@@ -36,7 +36,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 final class StructuredLog
 {
-    public const FILE_NAME = 'featherpanel.json.log';
+    public const FILE_NAME = 'aegisone.json.log';
 
     /** The JSON file is rotated to .1 once it grows past this size. */
     private const MAX_FILE_BYTES = 52428800;
@@ -135,7 +135,7 @@ final class StructuredLog
             'level' => $level,
             'message' => $message,
             'logger' => $logger,
-            'app' => 'featherpanel',
+            'app' => 'aegisone',
             'version' => defined('APP_VERSION') ? (string) APP_VERSION : null,
             'instance' => self::instance(),
             'request_id' => RequestContext::id(),
@@ -232,7 +232,7 @@ final class StructuredLog
     {
         static $instance = null;
         if ($instance === null) {
-            $instance = (string) (getenv('FEATHERPANEL_INSTANCE') ?: gethostname() ?: 'featherpanel');
+            $instance = (string) (getenv('AEGISONE_INSTANCE') ?: gethostname() ?: 'aegisone');
         }
 
         return $instance;

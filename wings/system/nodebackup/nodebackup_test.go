@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/klauspost/pgzip"
-	"github.com/mythicalltd/featherwings/config"
+	"github.com/mythicalltd/aegisonewings/config"
 )
 
 func TestValidateMode(t *testing.T) {

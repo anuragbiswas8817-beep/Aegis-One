@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,9 +17,9 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import { useSettings } from '@/contexts/SettingsContext';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { FEATHERPANEL_MARKETING_URL, shouldShowPoweredBy } from '@/lib/branding';
+import { AEGISONE_MARKETING_URL, shouldShowPoweredBy } from '@/lib/branding';
 import { cn } from '@/lib/utils';
-import { PoweredByFeatherPanel } from '@/components/branding/PoweredByFeatherPanel';
+import { PoweredByAegisOne } from '@/components/branding/PoweredByAegisOne';
 import { ConfiguredLinks } from '@/components/branding/ConfiguredLinks';
 import { getConfiguredLinks } from '@/lib/configured-links';
 
@@ -61,12 +61,12 @@ export function PanelBrandingFooter({ appName, className, align = 'center' }: Pa
                     <span aria-hidden className='opacity-50'>
                         ·
                     </span>
-                    <PoweredByFeatherPanel variant='inline' className='inline' />
+                    <PoweredByAegisOne variant='inline' className='inline' />
                     <span aria-hidden className='opacity-50'>
                         ·
                     </span>
                     <a
-                        href={FEATHERPANEL_MARKETING_URL}
+                        href={AEGISONE_MARKETING_URL}
                         target='_blank'
                         rel='noopener noreferrer'
                         className='hover:text-foreground underline-offset-4 transition-colors hover:underline'

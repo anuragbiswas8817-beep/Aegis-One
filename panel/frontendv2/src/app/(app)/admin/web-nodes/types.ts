@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -160,7 +160,7 @@ export function defaultWebNodeForm(): WebNodeForm {
         disk_overallocate: 0,
         upload_size: 100,
         daemonListen: 8989,
-        daemonBase: '/var/lib/featherquilld',
+        daemonBase: '/var/lib/aegisonequilld',
         websitesPath: '',
         backupsPath: '',
         backupsProvider: 'local',

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,16 +24,16 @@ use App\Helpers\WingsUrlHelper;
 use App\Runtime\RequestContext;
 use App\Chat\NodeMetricsSetting;
 use App\Helpers\NodeStatusHelper;
-use App\Helpers\FeatherQuilldProbe;
+use App\Helpers\AegisOneQuilldProbe;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * Reads the health and Prometheus endpoints of FeatherWings and FeatherQuilld nodes
+ * Reads the health and Prometheus endpoints of AegisOneWings and AegisOneQuilld nodes
  * so the admin area can show node status and live metrics.
  *
  * - /health/ready is read with the node token, which unlocks per-check messages.
- * - /metrics is read with the node's scrape token when one is saved. FeatherWings
- *   never accepts its node token there; FeatherQuilld does, so for web nodes the
+ * - /metrics is read with the node's scrape token when one is saved. AegisOneWings
+ *   never accepts its node token there; AegisOneQuilld does, so for web nodes the
  *   node token is the fallback. The node token is only ever sent to the node's
  *   own host.
  * - Daemons older than these endpoints answer 404: the node is reported as
@@ -60,7 +60,7 @@ final class NodeDaemonObservability
     public const MAX_BODY_BYTES = 8388608;
     public const TOP_ITEMS = 10;
 
-    private const CACHE_PREFIX = 'featherpanel:obs:daemon:';
+    private const CACHE_PREFIX = 'aegisone:obs:daemon:';
 
     /**
      * Full report for one node: health checks, metrics summary and (for Wings) host utilization.
@@ -408,7 +408,7 @@ final class NodeDaemonObservability
         }
 
         $parser = PrometheusParser::parse(self::readBody($response, self::MAX_BODY_BYTES));
-        $prefix = $kind === self::KIND_WINGS ? 'featherwings_' : 'featherquilld_';
+        $prefix = $kind === self::KIND_WINGS ? 'aegisonewings_' : 'aegisonequilld_';
         $result['samples'] = $parser->count();
         if (!$parser->hasPrefix($prefix)) {
             $result['state'] = 'unsupported';
@@ -429,25 +429,25 @@ final class NodeDaemonObservability
     public static function summarizeWings(PrometheusParser $p): array
     {
         $byState = ['running' => 0, 'starting' => 0, 'stopping' => 0, 'offline' => 0];
-        foreach ($p->sumBy('featherwings_servers', 'state') as $state => $count) {
+        foreach ($p->sumBy('aegisonewings_servers', 'state') as $state => $count) {
             $byState[$state] = (int) $count;
         }
 
         $servers = [];
-        foreach ($p->samples('featherwings_server_state') as $s) {
+        foreach ($p->samples('aegisonewings_server_state') as $s) {
             $uuid = $s['labels']['server'] ?? '';
             if ($uuid !== '' && $s['value'] >= 1) {
                 $servers[$uuid]['state'] = $s['labels']['state'] ?? 'unknown';
             }
         }
         $perServer = [
-            'featherwings_server_cpu_absolute_percent' => 'cpu_percent',
-            'featherwings_server_memory_bytes' => 'memory_bytes',
-            'featherwings_server_memory_limit_bytes' => 'memory_limit_bytes',
-            'featherwings_server_disk_bytes' => 'disk_bytes',
-            'featherwings_server_network_rx_bytes_total' => 'network_rx_bytes',
-            'featherwings_server_network_tx_bytes_total' => 'network_tx_bytes',
-            'featherwings_server_uptime_seconds' => 'uptime_seconds',
+            'aegisonewings_server_cpu_absolute_percent' => 'cpu_percent',
+            'aegisonewings_server_memory_bytes' => 'memory_bytes',
+            'aegisonewings_server_memory_limit_bytes' => 'memory_limit_bytes',
+            'aegisonewings_server_disk_bytes' => 'disk_bytes',
+            'aegisonewings_server_network_rx_bytes_total' => 'network_rx_bytes',
+            'aegisonewings_server_network_tx_bytes_total' => 'network_tx_bytes',
+            'aegisonewings_server_uptime_seconds' => 'uptime_seconds',
         ];
         $totals = array_fill_keys(array_values($perServer), 0.0);
         foreach ($perServer as $metric => $field) {
@@ -479,13 +479,13 @@ final class NodeDaemonObservability
         $top = self::attachServerNames(array_slice($top, 0, self::TOP_ITEMS));
 
         $started = $p->value('process_start_time_seconds');
-        $lastContact = $p->value('featherwings_panel_last_contact_timestamp_seconds');
+        $lastContact = $p->value('aegisonewings_panel_last_contact_timestamp_seconds');
         $panel = [];
-        foreach ($p->sumBy('featherwings_panel_requests_total', 'result') as $result => $count) {
+        foreach ($p->sumBy('aegisonewings_panel_requests_total', 'result') as $result => $count) {
             $panel[$result] = (int) $count;
         }
         $http5xx = 0;
-        foreach ($p->samples('featherwings_http_requests_total') as $s) {
+        foreach ($p->samples('aegisonewings_http_requests_total') as $s) {
             if (str_starts_with($s['labels']['status'] ?? '', '5')) {
                 $http5xx += (int) $s['value'];
             }
@@ -507,25 +507,25 @@ final class NodeDaemonObservability
             ],
             'top_servers' => $top,
             'backups' => [
-                'in_progress' => (int) ($p->sum('featherwings_backups_in_progress') ?? 0),
-                'succeeded_total' => (int) ($p->sum('featherwings_backups_total', ['result' => 'success']) ?? 0),
-                'failed_total' => (int) ($p->sum('featherwings_backups_total', ['result' => 'failure']) ?? 0),
+                'in_progress' => (int) ($p->sum('aegisonewings_backups_in_progress') ?? 0),
+                'succeeded_total' => (int) ($p->sum('aegisonewings_backups_total', ['result' => 'success']) ?? 0),
+                'failed_total' => (int) ($p->sum('aegisonewings_backups_total', ['result' => 'failure']) ?? 0),
             ],
             'transfers' => [
-                'incoming' => (int) ($p->sum('featherwings_transfers_in_progress', ['direction' => 'incoming']) ?? 0),
-                'outgoing' => (int) ($p->sum('featherwings_transfers_in_progress', ['direction' => 'outgoing']) ?? 0),
-                'succeeded_total' => (int) ($p->sum('featherwings_transfers_total', ['result' => 'success']) ?? 0),
-                'failed_total' => (int) ($p->sum('featherwings_transfers_total', ['result' => 'failure']) ?? 0),
+                'incoming' => (int) ($p->sum('aegisonewings_transfers_in_progress', ['direction' => 'incoming']) ?? 0),
+                'outgoing' => (int) ($p->sum('aegisonewings_transfers_in_progress', ['direction' => 'outgoing']) ?? 0),
+                'succeeded_total' => (int) ($p->sum('aegisonewings_transfers_total', ['result' => 'success']) ?? 0),
+                'failed_total' => (int) ($p->sum('aegisonewings_transfers_total', ['result' => 'failure']) ?? 0),
             ],
             'sftp' => [
-                'sessions' => (int) ($p->sum('featherwings_sftp_sessions') ?? 0),
-                'listening' => self::flag($p->value('featherwings_sftp_listening')),
+                'sessions' => (int) ($p->sum('aegisonewings_sftp_sessions') ?? 0),
+                'listening' => self::flag($p->value('aegisonewings_sftp_listening')),
             ],
-            'websockets' => (int) ($p->sum('featherwings_websocket_connections') ?? 0),
-            'docker_up' => self::flag($p->value('featherwings_docker_up')),
+            'websockets' => (int) ($p->sum('aegisonewings_websocket_connections') ?? 0),
+            'docker_up' => self::flag($p->value('aegisonewings_docker_up')),
             'http' => [
-                'in_flight' => (int) ($p->sum('featherwings_http_requests_in_flight') ?? 0),
-                'requests_total' => (int) ($p->sum('featherwings_http_requests_total') ?? 0),
+                'in_flight' => (int) ($p->sum('aegisonewings_http_requests_in_flight') ?? 0),
+                'requests_total' => (int) ($p->sum('aegisonewings_http_requests_total') ?? 0),
                 'errors_5xx_total' => $http5xx,
             ],
             'panel' => [
@@ -547,7 +547,7 @@ final class NodeDaemonObservability
     public static function summarizeQuilld(PrometheusParser $p): array
     {
         $names = [];
-        foreach ($p->samples('featherquilld_webspace_info') as $s) {
+        foreach ($p->samples('aegisonequilld_webspace_info') as $s) {
             $uuid = $s['labels']['webspace'] ?? '';
             if ($uuid !== '') {
                 $names[$uuid] = (string) ($s['labels']['name'] ?? $uuid);
@@ -556,26 +556,26 @@ final class NodeDaemonObservability
 
         $proxies = [];
         $providers = array_unique(array_merge(
-            array_keys($p->sumBy('featherquilld_proxy_enabled', 'provider')),
-            array_keys($p->sumBy('featherquilld_proxy_running', 'provider')),
+            array_keys($p->sumBy('aegisonequilld_proxy_enabled', 'provider')),
+            array_keys($p->sumBy('aegisonequilld_proxy_running', 'provider')),
         ));
         foreach ($providers as $provider) {
             $match = ['provider' => (string) $provider];
-            $lastAt = $p->value('featherquilld_proxy_last_reload_timestamp_seconds', $match);
+            $lastAt = $p->value('aegisonequilld_proxy_last_reload_timestamp_seconds', $match);
             $proxies[] = [
                 'provider' => (string) $provider,
-                'enabled' => self::flag($p->value('featherquilld_proxy_enabled', $match)),
-                'running' => self::flag($p->value('featherquilld_proxy_running', $match)),
-                'last_reload_success' => self::flag($p->value('featherquilld_proxy_last_reload_success', $match)),
+                'enabled' => self::flag($p->value('aegisonequilld_proxy_enabled', $match)),
+                'running' => self::flag($p->value('aegisonequilld_proxy_running', $match)),
+                'last_reload_success' => self::flag($p->value('aegisonequilld_proxy_last_reload_success', $match)),
                 'last_reload_at' => $lastAt !== null && $lastAt > 0 ? (int) $lastAt : null,
-                'reloads_succeeded_total' => (int) ($p->sum('featherquilld_proxy_reloads_total', $match + ['result' => 'success']) ?? 0),
-                'reloads_failed_total' => (int) ($p->sum('featherquilld_proxy_reloads_total', $match + ['result' => 'failure']) ?? 0),
+                'reloads_succeeded_total' => (int) ($p->sum('aegisonequilld_proxy_reloads_total', $match + ['result' => 'success']) ?? 0),
+                'reloads_failed_total' => (int) ($p->sum('aegisonequilld_proxy_reloads_total', $match + ['result' => 'failure']) ?? 0),
             ];
         }
 
-        $byCategory = $p->sumBy('featherquilld_waf_events_total', 'category');
+        $byCategory = $p->sumBy('aegisonequilld_waf_events_total', 'category');
         arsort($byCategory);
-        $byWebspace = $p->sumBy('featherquilld_waf_events_total', 'webspace');
+        $byWebspace = $p->sumBy('aegisonequilld_waf_events_total', 'webspace');
         arsort($byWebspace);
         $topWebspaces = [];
         foreach (array_slice($byWebspace, 0, self::TOP_ITEMS, true) as $uuid => $count) {
@@ -591,13 +591,13 @@ final class NodeDaemonObservability
             return $out;
         };
 
-        $diskTotal = $p->sum('featherquilld_data_disk_total_bytes');
-        $diskFree = $p->sum('featherquilld_data_disk_free_bytes');
-        $memTotal = $p->value('featherquilld_host_memory_total_bytes');
-        $memUsed = $p->value('featherquilld_host_memory_used_bytes');
-        $cpu = $p->value('featherquilld_host_cpu_percent');
+        $diskTotal = $p->sum('aegisonequilld_data_disk_total_bytes');
+        $diskFree = $p->sum('aegisonequilld_data_disk_free_bytes');
+        $memTotal = $p->value('aegisonequilld_host_memory_total_bytes');
+        $memUsed = $p->value('aegisonequilld_host_memory_used_bytes');
+        $cpu = $p->value('aegisonequilld_host_cpu_percent');
         $version = null;
-        foreach ($p->samples('featherquilld_build_info') as $s) {
+        foreach ($p->samples('aegisonequilld_build_info') as $s) {
             $version = $s['labels']['version'] ?? null;
             break;
         }
@@ -607,43 +607,43 @@ final class NodeDaemonObservability
             $host = [
                 'source' => 'metrics',
                 'cpu_percent' => $cpu !== null ? round($cpu, 2) : null,
-                'cpu_threads' => self::intOrNull($p->value('featherquilld_host_cpu_threads')),
+                'cpu_threads' => self::intOrNull($p->value('aegisonequilld_host_cpu_threads')),
                 'memory_total' => self::intOrNull($memTotal),
                 'memory_used' => self::intOrNull($memUsed),
-                'swap_total' => self::intOrNull($p->value('featherquilld_host_swap_total_bytes')),
-                'swap_used' => self::intOrNull($p->value('featherquilld_host_swap_used_bytes')),
+                'swap_total' => self::intOrNull($p->value('aegisonequilld_host_swap_total_bytes')),
+                'swap_used' => self::intOrNull($p->value('aegisonequilld_host_swap_used_bytes')),
                 'disk_total' => self::intOrNull($diskTotal),
                 'disk_used' => $diskTotal !== null && $diskFree !== null ? (int) max(0, $diskTotal - $diskFree) : null,
-                'load_average1' => $p->value('featherquilld_host_load', ['window' => '1m']),
-                'load_average5' => $p->value('featherquilld_host_load', ['window' => '5m']),
-                'load_average15' => $p->value('featherquilld_host_load', ['window' => '15m']),
+                'load_average1' => $p->value('aegisonequilld_host_load', ['window' => '1m']),
+                'load_average5' => $p->value('aegisonequilld_host_load', ['window' => '5m']),
+                'load_average15' => $p->value('aegisonequilld_host_load', ['window' => '15m']),
             ];
         }
 
         return [
             'version' => $version,
-            'uptime_seconds' => self::intOrNull($p->value('featherquilld_uptime_seconds')),
-            'maintenance_mode' => self::flag($p->value('featherquilld_maintenance_mode')),
-            'panel_reachable' => self::flag($p->value('featherquilld_panel_reachable')),
+            'uptime_seconds' => self::intOrNull($p->value('aegisonequilld_uptime_seconds')),
+            'maintenance_mode' => self::flag($p->value('aegisonequilld_maintenance_mode')),
+            'panel_reachable' => self::flag($p->value('aegisonequilld_panel_reachable')),
             'webspaces' => [
-                'total' => (int) ($p->value('featherquilld_webspaces') ?? count($names)),
-                'by_state' => $intMap($p->sumBy('featherquilld_webspaces_by_state', 'state')),
-                'by_status' => $intMap($p->sumBy('featherquilld_webspaces_by_status', 'status')),
-                'suspended' => (int) ($p->value('featherquilld_webspaces_suspended') ?? 0),
-                'waf_enabled' => (int) ($p->value('featherquilld_webspaces_waf_enabled') ?? 0),
+                'total' => (int) ($p->value('aegisonequilld_webspaces') ?? count($names)),
+                'by_state' => $intMap($p->sumBy('aegisonequilld_webspaces_by_state', 'state')),
+                'by_status' => $intMap($p->sumBy('aegisonequilld_webspaces_by_status', 'status')),
+                'suspended' => (int) ($p->value('aegisonequilld_webspaces_suspended') ?? 0),
+                'waf_enabled' => (int) ($p->value('aegisonequilld_webspaces_waf_enabled') ?? 0),
             ],
-            'domains' => (int) ($p->value('featherquilld_domains') ?? 0),
+            'domains' => (int) ($p->value('aegisonequilld_domains') ?? 0),
             'proxies' => $proxies,
             'firewall' => [
-                'events_total' => (int) ($p->sum('featherquilld_waf_events_total') ?? 0),
-                'blocked_total' => (int) ($p->sum('featherquilld_waf_events_total', ['action' => 'blocked']) ?? 0),
-                'detected_total' => (int) ($p->sum('featherquilld_waf_events_total', ['action' => 'detected']) ?? 0),
+                'events_total' => (int) ($p->sum('aegisonequilld_waf_events_total') ?? 0),
+                'blocked_total' => (int) ($p->sum('aegisonequilld_waf_events_total', ['action' => 'blocked']) ?? 0),
+                'detected_total' => (int) ($p->sum('aegisonequilld_waf_events_total', ['action' => 'detected']) ?? 0),
                 'by_category' => $intMap(array_slice($byCategory, 0, self::TOP_ITEMS, true)),
                 'top_webspaces' => $topWebspaces,
             ],
             'sftp' => [
-                'auth_failures_total' => (int) ($p->sum('featherquilld_sftp_auth_failures_total') ?? 0),
-                'lockouts_total' => (int) ($p->sum('featherquilld_sftp_lockouts_total') ?? 0),
+                'auth_failures_total' => (int) ($p->sum('aegisonequilld_sftp_auth_failures_total') ?? 0),
+                'lockouts_total' => (int) ($p->sum('aegisonequilld_sftp_lockouts_total') ?? 0),
             ],
             'host' => $host,
         ];
@@ -710,7 +710,7 @@ final class NodeDaemonObservability
             return ['token' => (string) $settings['metrics_token'], 'source' => 'metrics_token'];
         }
         if ($kind === self::KIND_WEB) {
-            // FeatherQuilld accepts the node token on /metrics; only send it to the node itself,
+            // AegisOneQuilld accepts the node token on /metrics; only send it to the node itself,
             // over the same scheme (an https node must not leak its token over plain http).
             $url = $settings['metrics_url'] ?? null;
             $sameHost = $url === null
@@ -784,7 +784,7 @@ final class NodeDaemonObservability
             return ['online' => true, 'error' => null];
         }
         if ($kind === self::KIND_WEB) {
-            $probe = FeatherQuilldProbe::probeHealth($node, self::TIMEOUT);
+            $probe = AegisOneQuilldProbe::probeHealth($node, self::TIMEOUT);
             $online = $probe['http_status'] !== null && (int) $probe['http_status'] < 500;
 
             return ['online' => $online, 'error' => $online ? null : ($probe['error'] ?? null)];
@@ -814,7 +814,7 @@ final class NodeDaemonObservability
         try {
             $pdo = Database::getPdoConnection();
             $placeholders = implode(',', array_fill(0, count($uuids), '?'));
-            $stmt = $pdo->prepare('SELECT id, uuid, uuidShort, name FROM featherpanel_servers WHERE uuid IN (' . $placeholders . ')');
+            $stmt = $pdo->prepare('SELECT id, uuid, uuidShort, name FROM aegisone_servers WHERE uuid IN (' . $placeholders . ')');
             $stmt->execute($uuids);
             foreach ($stmt->fetchAll(\PDO::FETCH_ASSOC) as $row) {
                 $map[(string) $row['uuid']] = $row;
@@ -879,7 +879,7 @@ final class NodeDaemonObservability
     {
         $headers = [
             'Accept' => $accept,
-            'User-Agent' => 'FeatherPanel/v1.0.0',
+            'User-Agent' => 'AegisOne/v1.0.0',
             'X-Request-Id' => RequestContext::id(),
         ];
         if ($bearer !== null && $bearer !== '') {

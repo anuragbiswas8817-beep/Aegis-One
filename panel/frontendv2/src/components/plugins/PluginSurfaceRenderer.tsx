@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -26,9 +26,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Switch } from '@/components/ui/switch';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Select } from '@/components/ui/select-native';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
@@ -421,7 +421,7 @@ function BlockView({
                     )}
                     {!state?.loading &&
                         rows.map((row, index) => (
-                            <li key={index} className='fp-surface rounded-lg border p-3'>
+                            <li key={index} className='aegisone-surface rounded-lg border p-3'>
                                 <div className='text-sm font-medium'>{asText(row[str(p.title_key) || 'name'])}</div>
                                 {str(p.subtitle_key) && (
                                     <div className='text-muted-foreground text-xs'>
@@ -440,7 +440,7 @@ function BlockView({
         }
         case 'keyvalue':
             return wrap(
-                <dl className='fp-surface divide-border rounded-lg border'>
+                <dl className='aegisone-surface divide-border rounded-lg border'>
                     {(Array.isArray(p.items) ? p.items : []).map((item, index) => {
                         const row = item as { key?: string; value?: string };
                         return (
@@ -478,7 +478,7 @@ function BlockView({
             );
         case 'code':
             return wrap(
-                <figure className='fp-surface overflow-hidden rounded-lg border'>
+                <figure className='aegisone-surface overflow-hidden rounded-lg border'>
                     {str(p.title) && (
                         <figcaption className='text-muted-foreground border-b px-3 py-2 text-xs'>
                             {str(p.title)}
@@ -668,7 +668,7 @@ function ChartBlock({
     if (rows.length === 0) return <p className='text-muted-foreground text-sm'>{state?.error || emptyLabel}</p>;
     const kind = str(props.chart) || 'bar';
     return (
-        <div className='fp-surface h-56 rounded-lg border p-3' data-testid='plugin-builder-chart'>
+        <div className='aegisone-surface h-56 rounded-lg border p-3' data-testid='plugin-builder-chart'>
             <PluginSurfaceChart kind={kind} rows={rows} />
         </div>
     );
@@ -694,7 +694,7 @@ function FormBlock({
     }[];
     return (
         <form
-            className='fp-surface space-y-4 rounded-lg border p-4'
+            className='aegisone-surface space-y-4 rounded-lg border p-4'
             onSubmit={(event: FormEvent<HTMLFormElement>) => {
                 event.preventDefault();
                 if (disabled) return;

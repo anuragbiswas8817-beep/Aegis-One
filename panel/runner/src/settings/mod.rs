@@ -43,7 +43,7 @@ pub async fn load_settings(pool: &MySqlPool, encryption_key: &str) -> Result<Set
     info!("✅ Encryption layer initialized successfully");
 
     info!("📊 Loading settings from database...");
-    let rows = sqlx::query("SELECT `name`, `value` FROM featherpanel_settings")
+    let rows = sqlx::query("SELECT `name`, `value` FROM aegisone_settings")
         .fetch_all(pool)
         .await?;
 
@@ -74,7 +74,7 @@ pub async fn load_settings(pool: &MySqlPool, encryption_key: &str) -> Result<Set
         }
     }
 
-    let app_name = settings.get("app_name").unwrap_or_else(|| "FeatherPanel".to_string());
+    let app_name = settings.get("app_name").unwrap_or_else(|| "AegisOne".to_string());
     
     info!("✅ XChaCha20 bridge: Processed {} settings from table", processed_count);
     info!("🚀 Running for: {}", app_name);

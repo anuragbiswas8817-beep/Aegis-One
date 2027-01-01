@@ -7,7 +7,7 @@ import (
 
 	. "github.com/franela/goblin"
 
-	"github.com/mythicalltd/featherwings/environment"
+	"github.com/mythicalltd/aegisonewings/environment"
 )
 
 func TestRuntimeReconciliationHelpers(t *testing.T) {

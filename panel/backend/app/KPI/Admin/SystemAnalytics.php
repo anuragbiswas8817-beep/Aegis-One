@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -35,7 +35,7 @@ class SystemAnalytics
         $pdo = Database::getPdoConnection();
 
         // Total emails
-        $stmt = $pdo->query("SELECT COUNT(*) FROM featherpanel_mail_queue WHERE deleted = 'false'");
+        $stmt = $pdo->query("SELECT COUNT(*) FROM aegisone_mail_queue WHERE deleted = 'false'");
         $total = (int) $stmt->fetchColumn();
 
         // By status
@@ -43,7 +43,7 @@ class SystemAnalytics
             SELECT 
                 status,
                 COUNT(*) as count
-            FROM featherpanel_mail_queue
+            FROM aegisone_mail_queue
             WHERE deleted = 'false'
             GROUP BY status
         ");
@@ -65,13 +65,13 @@ class SystemAnalytics
         }
 
         // Locked emails
-        $stmt = $pdo->query("SELECT COUNT(*) FROM featherpanel_mail_queue WHERE locked = 'true' AND deleted = 'false'");
+        $stmt = $pdo->query("SELECT COUNT(*) FROM aegisone_mail_queue WHERE locked = 'true' AND deleted = 'false'");
         $locked = (int) $stmt->fetchColumn();
 
         // Emails today
         $stmt = $pdo->query("
             SELECT COUNT(*) 
-            FROM featherpanel_mail_queue 
+            FROM aegisone_mail_queue 
             WHERE created_at >= CURDATE() AND created_at < CURDATE() + INTERVAL 1 DAY AND deleted = 'false'
         ");
         $today = (int) $stmt->fetchColumn();
@@ -84,8 +84,8 @@ class SystemAnalytics
                 mq.subject, 
                 mq.status, 
                 mq.created_at
-            FROM featherpanel_mail_queue mq
-            LEFT JOIN featherpanel_users u ON mq.user_uuid = u.uuid
+            FROM aegisone_mail_queue mq
+            LEFT JOIN aegisone_users u ON mq.user_uuid = u.uuid
             WHERE mq.deleted = 'false'
             ORDER BY mq.created_at DESC
             LIMIT 10
@@ -124,41 +124,41 @@ class SystemAnalytics
             'oidc_enabled_providers' => 0,
         ];
 
-        if (self::tableExists($pdo, 'featherpanel_chatbot_conversations')) {
-            $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_chatbot_conversations');
+        if (self::tableExists($pdo, 'aegisone_chatbot_conversations')) {
+            $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_chatbot_conversations');
             $metrics['chatbot_conversations'] = (int) $stmt->fetchColumn();
 
             $stmt = $pdo->query('
                 SELECT COUNT(DISTINCT user_uuid)
-                FROM featherpanel_chatbot_conversations
+                FROM aegisone_chatbot_conversations
                 WHERE updated_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)
             ');
             $metrics['chatbot_active_users_30d'] = (int) $stmt->fetchColumn();
         }
 
-        if (self::tableExists($pdo, 'featherpanel_chatbot_messages')) {
-            $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_chatbot_messages');
+        if (self::tableExists($pdo, 'aegisone_chatbot_messages')) {
+            $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_chatbot_messages');
             $metrics['chatbot_messages'] = (int) $stmt->fetchColumn();
         }
 
-        if (self::tableExists($pdo, 'featherpanel_apikeys_client')) {
-            $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_apikeys_client');
+        if (self::tableExists($pdo, 'aegisone_apikeys_client')) {
+            $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_apikeys_client');
             $metrics['api_clients'] = (int) $stmt->fetchColumn();
         }
 
-        if (self::tableExists($pdo, 'featherpanel_oauth2_api_authorizations')) {
-            $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_oauth2_api_authorizations');
+        if (self::tableExists($pdo, 'aegisone_oauth2_api_authorizations')) {
+            $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_oauth2_api_authorizations');
             $metrics['oauth2_authorizations'] = (int) $stmt->fetchColumn();
 
-            $stmt = $pdo->query("SELECT COUNT(*) FROM featherpanel_oauth2_api_authorizations WHERE status = 'pending'");
+            $stmt = $pdo->query("SELECT COUNT(*) FROM aegisone_oauth2_api_authorizations WHERE status = 'pending'");
             $metrics['oauth2_pending_authorizations'] = (int) $stmt->fetchColumn();
         }
 
-        if (self::tableExists($pdo, 'featherpanel_oidc_providers')) {
-            $stmt = $pdo->query('SELECT COUNT(*) FROM featherpanel_oidc_providers');
+        if (self::tableExists($pdo, 'aegisone_oidc_providers')) {
+            $stmt = $pdo->query('SELECT COUNT(*) FROM aegisone_oidc_providers');
             $metrics['oidc_providers'] = (int) $stmt->fetchColumn();
 
-            $stmt = $pdo->query("SELECT COUNT(*) FROM featherpanel_oidc_providers WHERE enabled = 'true'");
+            $stmt = $pdo->query("SELECT COUNT(*) FROM aegisone_oidc_providers WHERE enabled = 'true'");
             $metrics['oidc_enabled_providers'] = (int) $stmt->fetchColumn();
         }
 

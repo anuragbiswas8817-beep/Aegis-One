@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -73,7 +73,7 @@ export function ActivityFeed({ activities, formatDate, compact = false }: Activi
                         key={activity.id}
                         className={cn(
                             'flex min-w-0 items-start gap-3 rounded-lg',
-                            compact ? 'px-1 py-2' : 'fp-surface-inset border p-3',
+                            compact ? 'px-1 py-2' : 'aegisone-surface-inset border p-3',
                         )}
                     >
                         <span

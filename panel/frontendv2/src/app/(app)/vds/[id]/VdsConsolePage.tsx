@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,9 +20,9 @@ import { useParams, useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useVmInstance } from '@/contexts/VmInstanceContext';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { PageCard } from '@/components/featherui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { PluginSlot } from '@/components/plugins/PluginSlot';
@@ -496,7 +496,7 @@ export default function VdsConsolePage() {
             {statusError && (
                 <div
                     role='status'
-                    className='fp-surface-inset flex items-start gap-2.5 rounded-lg border px-3 py-2.5 text-sm'
+                    className='aegisone-surface-inset flex items-start gap-2.5 rounded-lg border px-3 py-2.5 text-sm'
                 >
                     <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400' aria-hidden />
                     <p className='min-w-0'>
@@ -618,7 +618,7 @@ export default function VdsConsolePage() {
                         variant='warning'
                     >
                         <div className='flex items-center gap-2'>
-                            <div className='fp-surface-field flex h-10 min-w-0 flex-1 items-center rounded-lg border px-3'>
+                            <div className='aegisone-surface-field flex h-10 min-w-0 flex-1 items-center rounded-lg border px-3'>
                                 <span
                                     className={cn(
                                         'truncate font-mono text-sm font-medium tracking-wide transition-all duration-200',

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,11 +20,11 @@ import { useParams, useRouter } from 'next/navigation';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { ArrowLeft, HardDrive, History } from 'lucide-react';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { PageCard } from '@/components/featherui/PageCard';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { safeBack } from '@/lib/safe-back';

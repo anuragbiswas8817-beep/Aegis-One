@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ use App\App;
 
 class IAsyncRunnerService
 {
-    private const CHANELL_BASE = 'featherpanel:';
+    private const CHANELL_BASE = 'aegisone:';
 
     /**
      * Dispatches an event to the rust async runner.

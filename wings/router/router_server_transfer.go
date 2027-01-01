@@ -2,7 +2,7 @@ package router
 
 import (
 	"context"
-	"github.com/mythicalltd/featherwings/internal/metrics"
+	"github.com/mythicalltd/aegisonewings/internal/metrics"
 	"net/http"
 	"strings"
 	"time"
@@ -10,11 +10,11 @@ import (
 	"emperror.dev/errors"
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/firewall"
-	"github.com/mythicalltd/featherwings/router/middleware"
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/server/transfer"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/firewall"
+	"github.com/mythicalltd/aegisonewings/router/middleware"
+	"github.com/mythicalltd/aegisonewings/server"
+	"github.com/mythicalltd/aegisonewings/server/transfer"
 )
 
 // postServerTransfer handles the start of a transfer for a server.

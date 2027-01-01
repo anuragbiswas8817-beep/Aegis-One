@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,12 +17,12 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import * as React from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { HeadlessSelect } from '@/components/ui/headless-select';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { HardDrive, KeyRound, Server } from 'lucide-react';
 
 export type DestinationType = 'sftp' | 's3';
@@ -237,7 +237,7 @@ export function DestinationFormFields({ form, setForm, disabled = false, editMod
                     className='duration-300'
                 >
                     <Textarea
-                        data-fp-sensitive=''
+                        data-aegisone-sensitive=''
                         value={form.credentials.private_key}
                         disabled={disabled}
                         onChange={(e) => setCred({ private_key: e.target.value })}
@@ -321,7 +321,7 @@ export function DestinationFormFields({ form, setForm, disabled = false, editMod
                                 </Label>
                                 <Input
                                     type='password'
-                                    data-fp-sensitive=''
+                                    data-aegisone-sensitive=''
                                     value={form.credentials.secret_key}
                                     disabled={disabled}
                                     onChange={(e) => setCred({ secret_key: e.target.value })}

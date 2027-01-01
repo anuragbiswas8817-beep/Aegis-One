@@ -18,8 +18,8 @@ import (
 	"github.com/klauspost/compress/zip"
 	"github.com/mholt/archives"
 
-	"github.com/mythicalltd/featherwings/internal/ufs"
-	"github.com/mythicalltd/featherwings/server/filesystem/archiverext"
+	"github.com/mythicalltd/aegisonewings/internal/ufs"
+	"github.com/mythicalltd/aegisonewings/server/filesystem/archiverext"
 )
 
 // CompressFiles compresses all the files matching the given paths in the

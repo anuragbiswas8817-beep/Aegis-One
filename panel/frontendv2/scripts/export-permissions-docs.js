@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -31,8 +31,8 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PERMISSIONS_FILE = path.join(__dirname, '../../permission_nodes.fpperm');
-const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasfeatherpanel');
+const PERMISSIONS_FILE = path.join(__dirname, '../../permission_nodes.aegisoneperm');
+const PUBLIC_DOCS_DIR = path.join(__dirname, '../public/icanhasaegisone');
 const PERMISSIONS_DOCS_DIR = path.join(PUBLIC_DOCS_DIR, 'permissions');
 
 function parsePermissionsFile() {
@@ -87,10 +87,10 @@ function generateMainPage(categories, grouped, totalPermissions) {
         .map((category) => {
             const sanitized = sanitizeCategory(category);
             const count = grouped[category]?.length || 0;
-            return `<li class="fp-item" data-fp-search-item data-fp-search-text="${escapeHtml(`${category} ${sanitized}`)}">
+            return `<li class="aegisone-item" data-aegisone-search-item data-aegisone-search-text="${escapeHtml(`${category} ${sanitized}`)}">
   <a href="${DOCS_BASE}/permissions/${sanitized}.html"><h2>${escapeHtml(category)}</h2></a>
-  <p class="fp-muted">${count} permission${count === 1 ? '' : 's'}</p>
-  <div class="fp-formats">
+  <p class="aegisone-muted">${count} permission${count === 1 ? '' : 's'}</p>
+  <div class="aegisone-formats">
     <a href="${DOCS_BASE}/permissions/${sanitized}.md">Markdown</a>
     <a href="${DOCS_BASE}/permissions/${sanitized}.json">JSON</a>
     <a href="${DOCS_BASE}/view.html?doc=permissions/${sanitized}.md">View MD</a>
@@ -112,18 +112,18 @@ function generateMainPage(categories, grouped, totalPermissions) {
         ],
     })}
 
-<section class="fp-section">
+<section class="aegisone-section">
   <h2>Categories</h2>
-  <input class="fp-search" type="search" placeholder="Filter categories…" data-fp-search />
-  <p class="fp-muted fp-hidden" data-fp-search-empty>No categories match.</p>
-  <ul class="fp-list">
+  <input class="aegisone-search" type="search" placeholder="Filter categories…" data-aegisone-search />
+  <p class="aegisone-muted aegisone-hidden" data-aegisone-search-empty>No categories match.</p>
+  <ul class="aegisone-list">
 ${items}
   </ul>
 </section>
 
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>About permissions</h2>
-  <p class="fp-muted">Permissions use hierarchical dot notation (<code>admin.users.view</code>). <code>admin.root</code> grants full access.</p>
+  <p class="aegisone-muted">Permissions use hierarchical dot notation (<code>admin.users.view</code>). <code>admin.root</code> grants full access.</p>
   <pre><code>use App\\Helpers\\PermissionHelper;
 use App\\Permissions;
 
@@ -134,7 +134,7 @@ if (PermissionHelper::hasPermission($userUuid, Permissions::ADMIN_USERS_VIEW)) {
 
     return renderDocsPage({
         title: 'Permissions',
-        description: 'FeatherPanel permission nodes reference',
+        description: 'AegisOne permission nodes reference',
         active: 'permissions',
         body,
         includeSearchScript: true,
@@ -147,17 +147,17 @@ function generateCategoryPage(category, permissions) {
 
     const items = permissions
         .map((perm) => {
-            return `<article class="fp-item" data-fp-search-item data-fp-search-text="${escapeHtml(
+            return `<article class="aegisone-item" data-aegisone-search-item data-aegisone-search-text="${escapeHtml(
                 `${perm.node} ${perm.constant} ${perm.description}`,
             )}">
   <h2><code>${escapeHtml(perm.node)}</code></h2>
-  <p class="fp-muted"><strong>Constant:</strong> <code>${escapeHtml(perm.constant)}</code></p>
-  <p class="fp-muted">${escapeHtml(perm.description)}</p>
+  <p class="aegisone-muted"><strong>Constant:</strong> <code>${escapeHtml(perm.constant)}</code></p>
+  <p class="aegisone-muted">${escapeHtml(perm.description)}</p>
 </article>`;
         })
         .join('\n');
 
-    const body = `<a class="fp-back" href="${DOCS_BASE}/permissions/">&larr; All permission categories</a>
+    const body = `<a class="aegisone-back" href="${DOCS_BASE}/permissions/">&larr; All permission categories</a>
 ${hero({
         title: escapeHtml(category),
         subtitle: `${permissions.length} permission${permissions.length === 1 ? '' : 's'} in this category.`,
@@ -166,12 +166,12 @@ ${hero({
             { href: `${DOCS_BASE}/permissions/${sanitized}.json`, label: 'JSON' },
         ],
     })}
-<input class="fp-search" type="search" placeholder="Filter permissions…" data-fp-search />
-<p class="fp-muted fp-hidden" data-fp-search-empty>No permissions match.</p>
-<div class="fp-list">
+<input class="aegisone-search" type="search" placeholder="Filter permissions…" data-aegisone-search />
+<p class="aegisone-muted aegisone-hidden" data-aegisone-search-empty>No permissions match.</p>
+<div class="aegisone-list">
 ${items}
 </div>
-<section class="fp-section fp-card">
+<section class="aegisone-section aegisone-card">
   <h2>Usage</h2>
   <pre><code>use App\\Permissions;
 use App\\Helpers\\PermissionHelper;
@@ -213,7 +213,7 @@ function indexMarkdown(categories, grouped, permissions) {
         })
         .join('\n');
 
-    return `# FeatherPanel Permission Nodes
+    return `# AegisOne Permission Nodes
 
 Total: **${permissions.length}** permissions across **${categories.length}** categories.
 
@@ -237,7 +237,7 @@ writeText(path.join(PERMISSIONS_DOCS_DIR, 'index.html'), generateMainPage(catego
 console.log('✓ permissions/index.html');
 
 writeJson(path.join(PERMISSIONS_DOCS_DIR, 'index.json'), {
-    type: 'featherpanel.permissions.index',
+    type: 'aegisone.permissions.index',
     total: permissions.length,
     categories: categories.map((category) => ({
         name: category,
@@ -254,7 +254,7 @@ writeJson(path.join(PERMISSIONS_DOCS_DIR, 'index.json'), {
 });
 
 writeJson(path.join(PERMISSIONS_DOCS_DIR, 'all.json'), {
-    type: 'featherpanel.permissions.all',
+    type: 'aegisone.permissions.all',
     total: permissions.length,
     permissions,
 });
@@ -266,7 +266,7 @@ categories.forEach((category) => {
     const list = grouped[category];
     writeText(path.join(PERMISSIONS_DOCS_DIR, `${sanitized}.html`), generateCategoryPage(category, list));
     writeJson(path.join(PERMISSIONS_DOCS_DIR, `${sanitized}.json`), {
-        type: 'featherpanel.permissions.category',
+        type: 'aegisone.permissions.category',
         category,
         slug: sanitized,
         total: list.length,

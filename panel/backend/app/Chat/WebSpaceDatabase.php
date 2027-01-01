@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,11 +20,11 @@ namespace App\Chat;
 use App\App;
 
 /**
- * WebSpace database records (featherpanel_webspace_databases).
+ * WebSpace database records (aegisone_webspace_databases).
  */
 class WebSpaceDatabase
 {
-    private static string $table = 'featherpanel_webspace_databases';
+    private static string $table = 'aegisone_webspace_databases';
 
     /**
      * @param array<string, mixed> $data
@@ -93,7 +93,7 @@ class WebSpaceDatabase
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT wd.*, dh.name as database_host_name, dh.database_type, dh.database_host, dh.database_port
                 FROM ' . self::$table . ' wd
-                LEFT JOIN featherpanel_databases dh ON wd.database_host_id = dh.id
+                LEFT JOIN aegisone_databases dh ON wd.database_host_id = dh.id
                 WHERE wd.id = :id LIMIT 1';
         $stmt = $pdo->prepare($sql);
         $stmt->execute(['id' => $id]);
@@ -114,7 +114,7 @@ class WebSpaceDatabase
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT wd.*, dh.name as database_host_name, dh.database_type, dh.database_host, dh.database_port
                 FROM ' . self::$table . ' wd
-                LEFT JOIN featherpanel_databases dh ON wd.database_host_id = dh.id
+                LEFT JOIN aegisone_databases dh ON wd.database_host_id = dh.id
                 WHERE wd.webspace_id = :webspace_id
                 ORDER BY wd.created_at DESC';
         $stmt = $pdo->prepare($sql);

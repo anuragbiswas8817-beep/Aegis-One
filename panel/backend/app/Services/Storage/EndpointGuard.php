@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,8 +30,8 @@ use App\Helpers\SafeUrlFetcher;
  */
 final class EndpointGuard
 {
-    /** Local development only: FEATHERPANEL_BYO_ALLOW_PRIVATE_ENDPOINTS=true lifts the https/public-IP rule. */
-    public const ENV_ALLOW_PRIVATE = 'FEATHERPANEL_BYO_ALLOW_PRIVATE_ENDPOINTS';
+    /** Local development only: AEGISONE_BYO_ALLOW_PRIVATE_ENDPOINTS=true lifts the https/public-IP rule. */
+    public const ENV_ALLOW_PRIVATE = 'AEGISONE_BYO_ALLOW_PRIVATE_ENDPOINTS';
 
     /** @var (callable(string): list<string>)|null test seam for DNS */
     public static $resolver;

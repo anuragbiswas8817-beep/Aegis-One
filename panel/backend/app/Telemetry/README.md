@@ -40,8 +40,8 @@ also distinguish small installations, so administrators can disable reporting.
 ## Optional cookies and device recognition
 
 Every visitor sees a cookie banner, whether or not telemetry is on. Until they accept,
-the browser creates no `_fp_ui_sid` device ID and sends no `X-FP-UI-Sync` or
-`X-FP-UI-Meta` headers. `UserDeviceTracker` also checks the consent cookie and the
+the browser creates no `_aegisone_ui_sid` device ID and sends no `X-AEGISONE-UI-Sync` or
+`X-AEGISONE-UI-Meta` headers. `UserDeviceTracker` also checks the consent cookie and the
 `Sec-GPC` header itself, so a declined or unanswered visitor is never written to
 `user_devices`, and the registration device limit cannot recognise them. Declining
 deletes the device ID from the cookie and local storage. Rows stored before a visitor
@@ -52,7 +52,7 @@ the cookies and only mentions the usage stats below while telemetry is on.
 
 When the administrator telemetry setting is on, the cookie banner also asks for usage statistics.
 Nothing is loaded or sent from the browser until the visitor accepts; declining is
-stored in the `featherpanel_analytics_consent_v2` cookie for 180 days, after which
+stored in the `aegisone_analytics_consent_v2` cookie for 180 days, after which
 the visitor is asked again. Global Privacy Control counts as declining. Choices from
 the older `_v1` cookie are discarded, so earlier answers do not enable the tracker.
 Development builds and localhost never load it.

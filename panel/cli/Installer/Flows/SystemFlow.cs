@@ -1,13 +1,13 @@
 using System.Net;
 using System.Net.NetworkInformation;
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
-using FeatherCli.Installer.Services;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
+using AegisOneCli.Installer.Services;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 
-namespace FeatherCli.Installer.Flows;
+namespace AegisOneCli.Installer.Flows;
 
 public static class SystemFlow
 {
@@ -82,7 +82,7 @@ public static class SystemFlow
         {
             AnsiConsole.Write(new Panel(new Markup(
                     $"[bold]{Markup.Escape(s.OsPrettyName)}[/] no longer receives security updates.\n" +
-                    "FeatherPanel may not work and the host is exposed to known vulnerabilities.\n" +
+                    "AegisOne may not work and the host is exposed to known vulnerabilities.\n" +
                     "[bold]Upgrade the OS before installing.[/]"))
                 .Header("[red] end of life [/]").BorderColor(Theme.Bad).Border(BoxBorder.Rounded));
             if (!Ask.TypeToConfirm("Continue anyway?", "yes")) return false;
@@ -159,7 +159,7 @@ public static class SystemFlow
         var listeners = IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Select(e => e.Port).ToHashSet();
         foreach (var port in new[] { 80, 443, config.PanelPort })
             Add(listeners.Contains(port) ? (port == config.PanelPort && DockerPanelService.IsInstalled ? true : null) : true, $"Port {port}",
-                listeners.Contains(port) ? "in use (fine if it's FeatherPanel / your web server)" : "free");
+                listeners.Contains(port) ? "in use (fine if it's AegisOne / your web server)" : "free");
 
         var (v4, v6) = await SystemInfo.DetectPublicIpsAsync();
         Add(v4 != null || v6 != null, "Public IP", $"{v4 ?? "no IPv4"} · {v6 ?? "no IPv6"}");

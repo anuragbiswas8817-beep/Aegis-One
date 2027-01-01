@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -258,7 +258,7 @@ class TokenGenerator
      * Generate a WebSocket token.
      *
      * Prefer JwtService::generateWebSocketToken() so iss/aud/sub are set for Calagopus.
-     * This helper keeps FeatherWings-compatible claims when used without panel/wings URLs.
+     * This helper keeps AegisOneWings-compatible claims when used without panel/wings URLs.
      *
      * @param string $serverUuid The server UUID
      * @param string $userUuid The user UUID
@@ -321,7 +321,7 @@ class TokenGenerator
             // Standard JWT claims
             'iss' => $panelUrl, // Issuer (panel URL)
             // Audience must be an array: Calagopus wings-rs deserializes `aud` as Vec.
-            // FeatherWings accepts both string and array forms.
+            // AegisOneWings accepts both string and array forms.
             'aud' => $wingsUrl !== '' ? [$wingsUrl] : [],
             'sub' => $serverUuid, // Subject (server UUID) - standard JWT claim
             'iat' => $currentTime, // Issued at

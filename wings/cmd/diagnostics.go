@@ -9,8 +9,8 @@ import (
 	"github.com/charmbracelet/huh"
 	"github.com/spf13/cobra"
 
-	"github.com/mythicalltd/featherwings/internal/diagnostics"
-	"github.com/mythicalltd/featherwings/loggers/cli"
+	"github.com/mythicalltd/aegisonewings/internal/diagnostics"
+	"github.com/mythicalltd/aegisonewings/loggers/cli"
 )
 
 const (

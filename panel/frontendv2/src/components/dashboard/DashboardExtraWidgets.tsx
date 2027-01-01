@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -184,7 +184,7 @@ export function NotesWidget({ value, onChange }: { value: string; onChange: (val
     };
 
     return (
-        <section className='fp-surface min-w-0 overflow-hidden rounded-lg border'>
+        <section className='aegisone-surface min-w-0 overflow-hidden rounded-lg border'>
             <header className='flex items-center justify-between gap-3 px-4 pt-3.5 pb-2.5'>
                 <div className='flex min-w-0 items-center gap-2'>
                     <NotebookPen className='text-muted-foreground h-4 w-4 shrink-0' aria-hidden />
@@ -273,7 +273,7 @@ export function QuickLinksWidget({
     };
 
     return (
-        <section className='fp-surface min-w-0 overflow-hidden rounded-lg border'>
+        <section className='aegisone-surface min-w-0 overflow-hidden rounded-lg border'>
             <header className='flex items-center justify-between gap-3 px-4 pt-3.5 pb-2.5'>
                 <div className='flex min-w-0 items-center gap-2'>
                     <Link2 className='text-muted-foreground h-4 w-4 shrink-0' aria-hidden />
@@ -318,7 +318,7 @@ export function QuickLinksWidget({
                                         <a
                                             href={link.url}
                                             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                                            className='fp-surface-inset hover:border-primary/40 hover:text-primary inline-flex max-w-full items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition-colors'
+                                            className='aegisone-surface-inset hover:border-primary/40 hover:text-primary inline-flex max-w-full items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition-colors'
                                             title={link.url}
                                         >
                                             <span className='truncate'>{link.label}</span>
@@ -474,7 +474,7 @@ export function HeatmapWidget({ cells, loading }: { cells: HeatmapCell[]; loadin
     const [metric, setMetric] = useState<HeatmapMetric>('cpu');
     if (loading && cells.length === 0) return <WidgetSkeleton rows={2} />;
     return (
-        <section className='fp-surface min-w-0 overflow-hidden rounded-lg border'>
+        <section className='aegisone-surface min-w-0 overflow-hidden rounded-lg border'>
             <header className='flex flex-wrap items-center justify-between gap-2 px-4 pt-3.5 pb-2.5'>
                 <div className='flex min-w-0 items-center gap-2'>
                     <Flame className='text-muted-foreground h-4 w-4 shrink-0' aria-hidden />

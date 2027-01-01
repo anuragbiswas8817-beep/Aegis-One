@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -67,7 +67,7 @@ class AvatarHelper
 
         $config = App::getInstance(true)->getConfig();
         $knownDefaults = [
-            'https://github.com/featherpanel-com.png',
+            'https://github.com/aegisone-com.png',
             $config->getSetting(ConfigInterface::APP_LOGO_WHITE, ''),
             $config->getSetting(ConfigInterface::APP_LOGO_DARK, ''),
         ];
@@ -92,7 +92,7 @@ class AvatarHelper
 
         switch ($provider) {
             case self::PROVIDER_PANEL_LOGO:
-                return $config->getSetting(ConfigInterface::APP_LOGO_WHITE, 'https://github.com/featherpanel-com.png');
+                return $config->getSetting(ConfigInterface::APP_LOGO_WHITE, 'https://github.com/aegisone-com.png');
 
             case self::PROVIDER_UI_AVATARS:
                 $name = self::buildDisplayName($username, $firstName, $lastName, $email);

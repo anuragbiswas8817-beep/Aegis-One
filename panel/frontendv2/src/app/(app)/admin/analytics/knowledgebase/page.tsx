@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,9 +23,9 @@ import React, { useEffect, useState } from 'react';
 import api from '@/lib/api';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
 import { SimplePieChart, SimpleBarChart } from '@/components/admin/analytics/SharedCharts';
 import { BookOpen, FolderTree, Paperclip, Tags } from 'lucide-react';
 
@@ -67,28 +67,28 @@ export default function KnowledgebaseAnalyticsPage() {
                 />
                 <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-4'>
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={String(data.knowledgebase.categories ?? 0)}
                         subtitle={t('admin.analytics.knowledgebase.categories')}
                         description={t('admin.analytics.knowledgebase.category_entries')}
                         icon={FolderTree}
                     />
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={String(data.knowledgebase.articles ?? 0)}
                         subtitle={t('admin.analytics.knowledgebase.articles')}
                         description={t('admin.analytics.knowledgebase.published_articles')}
                         icon={BookOpen}
                     />
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={String(data.knowledgebase.attachments ?? 0)}
                         subtitle={t('admin.analytics.knowledgebase.attachments')}
                         description={t('admin.analytics.knowledgebase.uploaded_attachments')}
                         icon={Paperclip}
                     />
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={String(data.totals.knowledgebase_objects ?? 0)}
                         subtitle={t('admin.analytics.knowledgebase.total_kb_objects')}
                         description={t('admin.analytics.knowledgebase.all_entities')}

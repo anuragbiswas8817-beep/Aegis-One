@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -136,7 +136,7 @@ final class ValidationMessages
             'ulid' => 'The :attribute field must be a valid ULID.',
             'uuid' => 'The :attribute field must be a valid UUID.',
 
-            // FeatherPanel rules (see RequestValidator::registerCustomRules()).
+            // AegisOne rules (see RequestValidator::registerCustomRules()).
             'hostname' => 'The :attribute field must be a valid hostname.',
             'host' => 'The :attribute field must be a valid hostname or IP address.',
             'port' => 'The :attribute field must be a port between 1 and 65535.',

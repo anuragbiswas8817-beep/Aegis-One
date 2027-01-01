@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -57,8 +57,8 @@ class Activity extends App implements CommandBuilder
             $params['name'] = $args->get('name');
         }
         $stmt = Database::getPdoConnection()->prepare(
-            'SELECT a.created_at, u.username, a.name, a.context, a.ip_address FROM featherpanel_activity a'
-            . ' LEFT JOIN featherpanel_users u ON u.uuid = a.user_uuid'
+            'SELECT a.created_at, u.username, a.name, a.context, a.ip_address FROM aegisone_activity a'
+            . ' LEFT JOIN aegisone_users u ON u.uuid = a.user_uuid'
             . ($where === [] ? '' : ' WHERE ' . implode(' AND ', $where))
             . ' ORDER BY a.id DESC LIMIT ' . $args->int('limit', 25, 1, 1000)
         );

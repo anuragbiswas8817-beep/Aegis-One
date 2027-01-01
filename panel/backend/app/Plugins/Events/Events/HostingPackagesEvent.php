@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class HostingPackagesEvent implements PluginEvent
      */
     public static function onHostingPackageCreated(): string
     {
-        return 'featherpanel:admin:hosting_packages:package:created';
+        return 'aegisone:admin:hosting_packages:package:created';
     }
 
     /**
@@ -34,7 +34,7 @@ class HostingPackagesEvent implements PluginEvent
      */
     public static function onHostingPackageUpdated(): string
     {
-        return 'featherpanel:admin:hosting_packages:package:updated';
+        return 'aegisone:admin:hosting_packages:package:updated';
     }
 
     /**
@@ -42,6 +42,6 @@ class HostingPackagesEvent implements PluginEvent
      */
     public static function onHostingPackageDeleted(): string
     {
-        return 'featherpanel:admin:hosting_packages:package:deleted';
+        return 'aegisone:admin:hosting_packages:package:deleted';
     }
 }

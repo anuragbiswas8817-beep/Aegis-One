@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,28 +20,28 @@ export const ANALYTICS_ROUTES = [
     '/dashboard/account/oauth2/api/device',
     '/admin/wings-backups/policies/new',
     '/dashboard/account/oauth2/api/new',
-    '/admin/feathercloud/translations',
+    '/admin/aegisonecloud/translations',
     '/admin/analytics/infrastructure',
-    '/admin/feathercloud/marketplace',
-    '/admin/feathercloud/suggestions',
+    '/admin/aegisonecloud/marketplace',
+    '/admin/aegisonecloud/suggestions',
     '/admin/knowledgebase/categories',
     '/dashboard/account/login-device',
     '/admin/analytics/knowledgebase',
     '/admin/cloud-management/finish',
     '/admin/blocked-email-domains',
-    '/admin/feathercloud/products',
-    '/admin/featherpanel-ai-agent',
+    '/admin/aegisonecloud/products',
+    '/admin/aegisone-ai-agent',
     '/admin/backup-schedules/new',
     '/admin/databases/management',
-    '/admin/feathercloud/plugins',
-    '/admin/featherpanel-premium',
+    '/admin/aegisonecloud/plugins',
+    '/admin/aegisone-premium',
     '/admin/pterodactyl-importer',
     '/admin/spell-configurations',
     '/dashboard/webspaces/create',
     '/admin/analytics/languages',
     '/admin/dev/plugins/builder',
-    '/admin/feathercloud/issues',
-    '/admin/feathercloud/spells',
+    '/admin/aegisonecloud/issues',
+    '/admin/aegisonecloud/spells',
     '/admin/oauth-role-mappings',
     '/admin/vds-nodes/locations',
     '/admin/vm-instances/create',
@@ -63,7 +63,7 @@ export const ANALYTICS_ROUTES = [
     '/admin/analytics/system',
     '/admin/backup-schedules',
     '/admin/cloud-management',
-    '/admin/featherzerotrust',
+    '/admin/aegisonezerotrust',
     '/admin/hosting-packages',
     '/admin/inactive-servers',
     '/admin/private-networks',
@@ -172,7 +172,7 @@ export const ANALYTICS_ROUTES = [
     '/dashboard/knowledgebase/category/[id]',
     '/dashboard/knowledgebase/article/[id]',
     '/admin/dev/plugins/[identifier]/edit',
-    '/admin/feathercloud/products/[slug]',
+    '/admin/aegisonecloud/products/[slug]',
     '/server/[uuidShort]/lifecycle-hooks',
     '/webspace/[uuidShort]/databases/new',
     '/webspace/[uuidShort]/email/webmail',

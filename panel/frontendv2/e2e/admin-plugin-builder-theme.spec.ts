@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { test, expect, ok } from './support/fixtures';
 import { mockBuilderStudioProjects, openBlankBuilderEditor } from './support/builder-studio';
 
 function screenshotPath(name: string): string {
-    const preferred = '/workspace/fp-plugin-isolation-shots';
+    const preferred = '/workspace/aegisone-plugin-isolation-shots';
     try {
         mkdirSync(preferred, { recursive: true });
     } catch {
@@ -28,7 +28,7 @@ function screenshotPath(name: string): string {
     if (existsSync(preferred)) {
         return path.join(preferred, name);
     }
-    const fallback = path.join(process.cwd(), 'test-results', 'fp-plugin-isolation-shots');
+    const fallback = path.join(process.cwd(), 'test-results', 'aegisone-plugin-isolation-shots');
     mkdirSync(fallback, { recursive: true });
     return path.join(fallback, name);
 }
@@ -108,7 +108,7 @@ async function mockBuilder(api: {
     api.get(
         '/api/system/settings',
         ok({
-            settings: { app_developer_mode: 'true', app_name: 'FeatherPanel', app_url: 'https://panel.example.com' },
+            settings: { app_developer_mode: 'true', app_name: 'AegisOne', app_url: 'https://panel.example.com' },
             core: { version: '1.5.6' },
         }),
     );
@@ -169,7 +169,7 @@ test('the native preview follows the panel theme and the light/dark toggle actua
     await page.getByTestId('builder-studio-preview-toggle').click();
     const themeFrame = page.getByTestId('plugin-builder-preview-theme');
     const rendered = page.getByTestId('plugin-builder-rendered-page');
-    await expect(themeFrame).toHaveAttribute('data-fp-theme', 'light');
+    await expect(themeFrame).toHaveAttribute('data-aegisone-theme', 'light');
     await expect(page.getByTestId('plugin-builder-preview-light')).toBeVisible();
     const lightBg = luminance(await rendered.evaluate((el) => getComputedStyle(el).backgroundColor));
     expect(lightBg).toBeGreaterThan(200);
@@ -177,7 +177,7 @@ test('the native preview follows the panel theme and the light/dark toggle actua
     await page.screenshot({ path: screenshotPath('after-preview-light-on-light.png'), fullPage: true });
 
     await page.getByTestId('plugin-builder-preview-dark').click();
-    await expect(themeFrame).toHaveAttribute('data-fp-theme', 'dark');
+    await expect(themeFrame).toHaveAttribute('data-aegisone-theme', 'dark');
     const darkBg = luminance(await rendered.evaluate((el) => getComputedStyle(el).backgroundColor));
     expect(darkBg).toBeGreaterThanOrEqual(0);
     expect(darkBg).toBeLessThan(80);
@@ -189,9 +189,9 @@ test('the native preview follows the panel theme and the light/dark toggle actua
     await addDemoPage(page);
     await page.getByTestId('builder-studio-preview-toggle').click();
     const darkPanelFrame = page.getByTestId('plugin-builder-preview-theme');
-    await expect(darkPanelFrame).toHaveAttribute('data-fp-theme', 'dark');
+    await expect(darkPanelFrame).toHaveAttribute('data-aegisone-theme', 'dark');
     await page.getByTestId('plugin-builder-preview-light').click();
-    await expect(darkPanelFrame).toHaveAttribute('data-fp-theme', 'light');
+    await expect(darkPanelFrame).toHaveAttribute('data-aegisone-theme', 'light');
     const lightOnDark = luminance(
         await page.getByTestId('plugin-builder-rendered-page').evaluate((el) => getComputedStyle(el).backgroundColor),
     );

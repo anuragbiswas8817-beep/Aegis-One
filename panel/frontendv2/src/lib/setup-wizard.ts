@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,10 +21,10 @@ import { useSession } from '@/contexts/SessionContext';
 import Permissions from '@/lib/permissions';
 
 /** Set when an admin chose "Finish later"; the wizard then only shows as a banner on Admin Home. */
-export const SETUP_DEFER_KEY = 'fp-setup-deferred';
+export const SETUP_DEFER_KEY = 'aegisone-setup-deferred';
 /** Last step an admin reached, so leaving to create a node resumes at the same place. */
-export const SETUP_STEP_KEY = 'fp-setup-step';
-const COMPLETED_CACHE_KEY = 'fp-setup-completed';
+export const SETUP_STEP_KEY = 'aegisone-setup-step';
+const COMPLETED_CACHE_KEY = 'aegisone-setup-completed';
 
 export function isSetupDeferred(): boolean {
     if (typeof window === 'undefined') return false;

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -29,12 +29,12 @@ use App\Helpers\FeatureFlags;
 use OpenApi\Attributes as OA;
 use App\Helpers\WingsUrlHelper;
 use App\Chat\NodeMetricsSetting;
-use App\Helpers\FeatherQuilldProbe;
+use App\Helpers\AegisOneQuilldProbe;
 use App\CloudFlare\CloudFlareRealIP;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Services\NodeVisibilityService;
-use App\Helpers\FeatherQuilldCapabilities;
-use App\Helpers\FeatherQuilldConfigBuilder;
+use App\Helpers\AegisOneQuilldCapabilities;
+use App\Helpers\AegisOneQuilldConfigBuilder;
 use App\Plugins\Events\Events\WebNodeEvent;
 use Symfony\Component\HttpFoundation\Request;
 use App\Observability\NodeDaemonObservability;
@@ -49,7 +49,7 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'name', type: 'string', description: 'Web Node name'),
         new OA\Property(property: 'description', type: 'string', nullable: true, description: 'Web Node description'),
         new OA\Property(property: 'location_id', type: 'integer', description: 'Location ID (must be type=web)'),
-        new OA\Property(property: 'fqdn', type: 'string', description: 'FeatherQuilld host FQDN or IP'),
+        new OA\Property(property: 'fqdn', type: 'string', description: 'AegisOneQuilld host FQDN or IP'),
         new OA\Property(property: 'scheme', type: 'string', enum: ['http', 'https'], description: 'Connection scheme'),
         new OA\Property(property: 'public', type: 'integer', description: 'Whether the node is publicly visible'),
         new OA\Property(property: 'behind_proxy', type: 'integer', description: 'Whether the node is behind a reverse proxy'),
@@ -59,10 +59,10 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'disk', type: 'integer', description: 'Disk allocation in MB'),
         new OA\Property(property: 'disk_overallocate', type: 'integer', description: 'Disk overallocation percentage'),
         new OA\Property(property: 'upload_size', type: 'integer', description: 'Max upload size in MB'),
-        new OA\Property(property: 'daemon_token_id', type: 'string', description: 'FeatherQuilld daemon token ID'),
-        new OA\Property(property: 'daemon_token', type: 'string', description: 'FeatherQuilld daemon authentication token'),
-        new OA\Property(property: 'daemonListen', type: 'integer', description: 'FeatherQuilld daemon listen port'),
-        new OA\Property(property: 'daemonBase', type: 'string', description: 'FeatherQuilld daemon base path'),
+        new OA\Property(property: 'daemon_token_id', type: 'string', description: 'AegisOneQuilld daemon token ID'),
+        new OA\Property(property: 'daemon_token', type: 'string', description: 'AegisOneQuilld daemon authentication token'),
+        new OA\Property(property: 'daemonListen', type: 'integer', description: 'AegisOneQuilld daemon listen port'),
+        new OA\Property(property: 'daemonBase', type: 'string', description: 'AegisOneQuilld daemon base path'),
         new OA\Property(property: 'websitesPath', type: 'string', nullable: true, description: 'Volumes path (system.data); defaults to {daemonBase}/volumes'),
         new OA\Property(property: 'backupsPath', type: 'string', nullable: true, description: 'Backup path (system.backup_directory); defaults to {daemonBase}/backups'),
         new OA\Property(property: 'backupsProvider', type: 'string', nullable: true, description: 'Backup storage provider: local or s3', default: 'local'),
@@ -74,7 +74,7 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'backupsS3Prefix', type: 'string', nullable: true, description: 'S3 object key prefix', default: 'webspaces/'),
         new OA\Property(property: 'backupsS3ForcePathStyle', type: 'boolean', nullable: true, description: 'Force path-style S3 addressing (MinIO, etc.)'),
         new OA\Property(property: 'addonsPath', type: 'string', nullable: true, description: 'Plugins path (plugins.directory); only emitted in config when explicitly set'),
-        new OA\Property(property: 'quilldConfigOverrides', type: 'string', nullable: true, description: 'Optional JSON object merged into generated FeatherQuilld config (docker, api.ssl, etc.)'),
+        new OA\Property(property: 'quilldConfigOverrides', type: 'string', nullable: true, description: 'Optional JSON object merged into generated AegisOneQuilld config (docker, api.ssl, etc.)'),
         new OA\Property(property: 'remoteTimeout', type: 'integer', description: 'Panel API request timeout in seconds', default: 30),
         new OA\Property(property: 'remoteRetryLimit', type: 'integer', description: 'Panel API retry limit', default: 10),
         new OA\Property(property: 'remoteCustomHeaders', type: 'string', nullable: true, description: 'Optional JSON object of custom HTTP headers sent to the panel (remote.custom_headers)'),
@@ -82,7 +82,7 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'sftpKeyAlgorithm', type: 'string', description: 'SSH key algorithm for SFTP host keys', default: 'ssh-ed25519'),
         new OA\Property(property: 'sftpPort', type: 'integer', description: 'SFTP listen port', default: 2222),
         new OA\Property(property: 'sftpDisablePasswordAuth', type: 'integer', description: 'Whether SFTP password authentication is disabled'),
-        new OA\Property(property: 'proxyEnabled', type: 'boolean', nullable: true, description: 'Whether FeatherQuilld terminates HTTP(S) for WebSpaces'),
+        new OA\Property(property: 'proxyEnabled', type: 'boolean', nullable: true, description: 'Whether AegisOneQuilld terminates HTTP(S) for WebSpaces'),
         new OA\Property(property: 'proxyProvider', type: 'string', nullable: true, description: 'Reverse proxy provider: caddy, nginx, or traefik'),
         new OA\Property(property: 'acmeEmail', type: 'string', nullable: true, description: 'Optional ACME fallback email (site owner account email is preferred)'),
         new OA\Property(property: 'acmeStaging', type: 'boolean', nullable: true, description: 'Use Let’s Encrypt staging ACME directory'),
@@ -114,7 +114,7 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'name', type: 'string', description: 'Web Node name', minLength: 1, maxLength: 191),
         new OA\Property(property: 'description', type: 'string', nullable: true, description: 'Web Node description'),
         new OA\Property(property: 'location_id', type: 'integer', description: 'Location ID (must be type=web)'),
-        new OA\Property(property: 'fqdn', type: 'string', description: 'FeatherQuilld host FQDN or IP'),
+        new OA\Property(property: 'fqdn', type: 'string', description: 'AegisOneQuilld host FQDN or IP'),
         new OA\Property(property: 'scheme', type: 'string', enum: ['http', 'https'], description: 'Connection scheme', default: 'https'),
         new OA\Property(property: 'public', type: 'boolean', description: 'Whether the node is publicly visible', default: true),
         new OA\Property(property: 'behind_proxy', type: 'boolean', description: 'Whether the node is behind a reverse proxy', default: false),
@@ -124,8 +124,8 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'disk', type: 'integer', description: 'Disk allocation in MB', default: 4096),
         new OA\Property(property: 'disk_overallocate', type: 'integer', description: 'Disk overallocation percentage', default: 0),
         new OA\Property(property: 'upload_size', type: 'integer', description: 'Max upload size in MB', default: 100),
-        new OA\Property(property: 'daemonListen', type: 'integer', description: 'FeatherQuilld daemon listen port', default: 8989),
-        new OA\Property(property: 'daemonBase', type: 'string', description: 'FeatherQuilld daemon base path', default: '/var/lib/featherquilld'),
+        new OA\Property(property: 'daemonListen', type: 'integer', description: 'AegisOneQuilld daemon listen port', default: 8989),
+        new OA\Property(property: 'daemonBase', type: 'string', description: 'AegisOneQuilld daemon base path', default: '/var/lib/aegisonequilld'),
         new OA\Property(property: 'websitesPath', type: 'string', nullable: true, description: 'Path where hosted websites are stored (defaults to {daemonBase}/websites)'),
         new OA\Property(property: 'backupsPath', type: 'string', nullable: true, description: 'Path where website backups are stored (defaults to {daemonBase}/backups)'),
         new OA\Property(property: 'backupsProvider', type: 'string', nullable: true, description: 'Backup storage provider: local or s3', default: 'local'),
@@ -137,7 +137,7 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'backupsS3Prefix', type: 'string', nullable: true, description: 'S3 object key prefix', default: 'webspaces/'),
         new OA\Property(property: 'backupsS3ForcePathStyle', type: 'boolean', nullable: true, description: 'Force path-style S3 addressing (MinIO, etc.)'),
         new OA\Property(property: 'addonsPath', type: 'string', nullable: true, description: 'Plugins path; only emitted in config when explicitly set'),
-        new OA\Property(property: 'quilldConfigOverrides', type: 'string', nullable: true, description: 'Optional JSON merged into generated FeatherQuilld config'),
+        new OA\Property(property: 'quilldConfigOverrides', type: 'string', nullable: true, description: 'Optional JSON merged into generated AegisOneQuilld config'),
         new OA\Property(property: 'remoteTimeout', type: 'integer', description: 'Panel API request timeout in seconds', default: 30),
         new OA\Property(property: 'remoteRetryLimit', type: 'integer', description: 'Panel API retry limit', default: 10),
         new OA\Property(property: 'remoteCustomHeaders', type: 'string', nullable: true, description: 'Optional JSON object of custom HTTP headers (remote.custom_headers)'),
@@ -145,7 +145,7 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'sftpKeyAlgorithm', type: 'string', description: 'SSH key algorithm for SFTP', default: 'ssh-ed25519'),
         new OA\Property(property: 'sftpPort', type: 'integer', description: 'SFTP listen port', default: 2222),
         new OA\Property(property: 'sftpDisablePasswordAuth', type: 'boolean', description: 'Disable SFTP password authentication', default: false),
-        new OA\Property(property: 'proxyEnabled', type: 'boolean', nullable: true, description: 'Whether FeatherQuilld terminates HTTP(S) for WebSpaces'),
+        new OA\Property(property: 'proxyEnabled', type: 'boolean', nullable: true, description: 'Whether AegisOneQuilld terminates HTTP(S) for WebSpaces'),
         new OA\Property(property: 'proxyProvider', type: 'string', nullable: true, description: 'Reverse proxy provider: caddy, nginx, or traefik'),
         new OA\Property(property: 'acmeEmail', type: 'string', nullable: true, description: 'Optional ACME fallback email (site owner account email is preferred)'),
         new OA\Property(property: 'acmeStaging', type: 'boolean', nullable: true, description: 'Use Let’s Encrypt staging ACME directory'),
@@ -161,7 +161,7 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'name', type: 'string', description: 'Web Node name', minLength: 1, maxLength: 191),
         new OA\Property(property: 'description', type: 'string', nullable: true, description: 'Web Node description'),
         new OA\Property(property: 'location_id', type: 'integer', description: 'Location ID (must be type=web)'),
-        new OA\Property(property: 'fqdn', type: 'string', description: 'FeatherQuilld host FQDN or IP'),
+        new OA\Property(property: 'fqdn', type: 'string', description: 'AegisOneQuilld host FQDN or IP'),
         new OA\Property(property: 'scheme', type: 'string', enum: ['http', 'https'], description: 'Connection scheme'),
         new OA\Property(property: 'public', type: 'boolean', description: 'Whether the node is publicly visible'),
         new OA\Property(property: 'behind_proxy', type: 'boolean', description: 'Whether the node is behind a reverse proxy'),
@@ -171,8 +171,8 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'disk', type: 'integer', description: 'Disk allocation in MB'),
         new OA\Property(property: 'disk_overallocate', type: 'integer', description: 'Disk overallocation percentage'),
         new OA\Property(property: 'upload_size', type: 'integer', description: 'Max upload size in MB'),
-        new OA\Property(property: 'daemonListen', type: 'integer', description: 'FeatherQuilld daemon listen port'),
-        new OA\Property(property: 'daemonBase', type: 'string', description: 'FeatherQuilld daemon base path'),
+        new OA\Property(property: 'daemonListen', type: 'integer', description: 'AegisOneQuilld daemon listen port'),
+        new OA\Property(property: 'daemonBase', type: 'string', description: 'AegisOneQuilld daemon base path'),
         new OA\Property(property: 'websitesPath', type: 'string', nullable: true, description: 'Volumes path (system.data); defaults to {daemonBase}/volumes'),
         new OA\Property(property: 'backupsPath', type: 'string', nullable: true, description: 'Backup path (system.backup_directory); defaults to {daemonBase}/backups'),
         new OA\Property(property: 'backupsProvider', type: 'string', nullable: true, description: 'Backup storage provider: local or s3', default: 'local'),
@@ -184,7 +184,7 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'backupsS3Prefix', type: 'string', nullable: true, description: 'S3 object key prefix', default: 'webspaces/'),
         new OA\Property(property: 'backupsS3ForcePathStyle', type: 'boolean', nullable: true, description: 'Force path-style S3 addressing (MinIO, etc.)'),
         new OA\Property(property: 'addonsPath', type: 'string', nullable: true, description: 'Plugins path; only emitted in config when explicitly set'),
-        new OA\Property(property: 'quilldConfigOverrides', type: 'string', nullable: true, description: 'Optional JSON merged into generated FeatherQuilld config'),
+        new OA\Property(property: 'quilldConfigOverrides', type: 'string', nullable: true, description: 'Optional JSON merged into generated AegisOneQuilld config'),
         new OA\Property(property: 'remoteTimeout', type: 'integer', description: 'Panel API request timeout in seconds'),
         new OA\Property(property: 'remoteRetryLimit', type: 'integer', description: 'Panel API retry limit'),
         new OA\Property(property: 'remoteCustomHeaders', type: 'string', nullable: true, description: 'Optional JSON object of custom HTTP headers (remote.custom_headers)'),
@@ -192,7 +192,7 @@ use Symfony\Component\HttpFoundation\Response;
         new OA\Property(property: 'sftpKeyAlgorithm', type: 'string', description: 'SSH key algorithm for SFTP'),
         new OA\Property(property: 'sftpPort', type: 'integer', description: 'SFTP listen port'),
         new OA\Property(property: 'sftpDisablePasswordAuth', type: 'boolean', description: 'Disable SFTP password authentication'),
-        new OA\Property(property: 'proxyEnabled', type: 'boolean', nullable: true, description: 'Whether FeatherQuilld terminates HTTP(S) for WebSpaces'),
+        new OA\Property(property: 'proxyEnabled', type: 'boolean', nullable: true, description: 'Whether AegisOneQuilld terminates HTTP(S) for WebSpaces'),
         new OA\Property(property: 'proxyProvider', type: 'string', nullable: true, description: 'Reverse proxy provider: caddy, nginx, or traefik'),
         new OA\Property(property: 'acmeEmail', type: 'string', nullable: true, description: 'Optional ACME fallback email (site owner account email is preferred)'),
         new OA\Property(property: 'acmeStaging', type: 'boolean', nullable: true, description: 'Use Let’s Encrypt staging ACME directory'),
@@ -204,8 +204,8 @@ class WebNodesController
 {
     #[OA\Get(
         path: '/api/admin/web-nodes',
-        summary: 'Get all FeatherQuilld web nodes',
-        description: 'Retrieve a paginated list of all web nodes (FeatherQuilld daemons) with optional search and web-location filtering.',
+        summary: 'Get all AegisOneQuilld web nodes',
+        description: 'Retrieve a paginated list of all web nodes (AegisOneQuilld daemons) with optional search and web-location filtering.',
         tags: ['Admin - Web Nodes'],
         parameters: [
             new OA\Parameter(name: 'page', in: 'query', description: 'Page number for pagination', required: false, schema: new OA\Schema(type: 'integer', minimum: 1, default: 1)),
@@ -300,7 +300,7 @@ class WebNodesController
     #[OA\Put(
         path: '/api/admin/web-nodes',
         summary: 'Create new web node',
-        description: 'Create a new web node (FeatherQuilld daemon) associated with a web hosting location. Daemon tokens are auto-generated.',
+        description: 'Create a new web node (AegisOneQuilld daemon) associated with a web hosting location. Daemon tokens are auto-generated.',
         tags: ['Admin - Web Nodes'],
         requestBody: new OA\RequestBody(
             required: true,
@@ -366,7 +366,7 @@ class WebNodesController
         }
 
         if (!isset($data['daemonBase']) || trim((string) $data['daemonBase']) === '') {
-            $data['daemonBase'] = '/var/lib/featherquilld';
+            $data['daemonBase'] = '/var/lib/aegisonequilld';
         }
 
         if (isset($data['id'])) {
@@ -501,7 +501,7 @@ class WebNodesController
     #[OA\Delete(
         path: '/api/admin/web-nodes/{id}',
         summary: 'Delete web node',
-        description: 'Permanently delete a web node from the database. This does not touch the FeatherQuilld daemon itself.',
+        description: 'Permanently delete a web node from the database. This does not touch the AegisOneQuilld daemon itself.',
         tags: ['Admin - Web Nodes'],
         parameters: [
             new OA\Parameter(name: 'id', in: 'path', description: 'Web Node ID', required: true, schema: new OA\Schema(type: 'integer')),
@@ -553,8 +553,8 @@ class WebNodesController
 
     #[OA\Post(
         path: '/api/admin/web-nodes/{id}/reset-token',
-        summary: 'Reset FeatherQuilld daemon token',
-        description: 'Generate a new daemon token ID and secret for the web node. The FeatherQuilld daemon must be reconfigured with the new credentials.',
+        summary: 'Reset AegisOneQuilld daemon token',
+        description: 'Generate a new daemon token ID and secret for the web node. The AegisOneQuilld daemon must be reconfigured with the new credentials.',
         tags: ['Admin - Web Nodes'],
         parameters: [
             new OA\Parameter(name: 'id', in: 'path', description: 'Web Node ID', required: true, schema: new OA\Schema(type: 'integer')),
@@ -609,7 +609,7 @@ class WebNodesController
 
     #[OA\Get(
         path: '/api/admin/web-nodes/{id}/setup-command',
-        summary: 'Get FeatherQuilld setup command',
+        summary: 'Get AegisOneQuilld setup command',
         description: 'Returns install command (step 1) and setup command (step 2) to configure the web node. Step 2 embeds full panel-generated config via join-data (Calagopus-style) or fetches from the panel.',
         tags: ['Admin - Web Nodes'],
         parameters: [
@@ -630,16 +630,16 @@ class WebNodesController
         }
 
         $panelUrl = AppUrlHelper::wingsRemoteUrl();
-        $configUrl = $panelUrl . FeatherQuilldConfigBuilder::REMOTE_CONFIG_PATH;
-        $healthUrl = $panelUrl . FeatherQuilldConfigBuilder::REMOTE_HEALTH_PATH;
+        $configUrl = $panelUrl . AegisOneQuilldConfigBuilder::REMOTE_CONFIG_PATH;
+        $healthUrl = $panelUrl . AegisOneQuilldConfigBuilder::REMOTE_HEALTH_PATH;
         $tokenId = $webNode['daemon_token_id'] ?? '';
         $tokenSecret = $webNode['daemon_token'] ?? '';
         $bearer = $tokenId . '.' . $tokenSecret;
 
-        $joinYaml = WebNode::generateFeatherQuilldJoinConfigYaml($webNode, $panelUrl);
-        $runtimeYaml = WebNode::generateFeatherQuilldRuntimeConfigYaml($webNode, $panelUrl);
-        $commands = FeatherQuilldCapabilities::buildSetupCommands($configUrl, $bearer, $joinYaml);
-        $defaults = FeatherQuilldCapabilities::defaults();
+        $joinYaml = WebNode::generateAegisOneQuilldJoinConfigYaml($webNode, $panelUrl);
+        $runtimeYaml = WebNode::generateAegisOneQuilldRuntimeConfigYaml($webNode, $panelUrl);
+        $commands = AegisOneQuilldCapabilities::buildSetupCommands($configUrl, $bearer, $joinYaml);
+        $defaults = AegisOneQuilldCapabilities::defaults();
 
         $payload = [
             'panel_url' => $panelUrl,
@@ -648,7 +648,7 @@ class WebNodesController
             'install_command' => $commands['install_command'],
             'setup_command' => $commands['setup_command'],
             'config_path_hint' => $commands['config_path_hint'],
-            'daemon_type' => 'featherquilld',
+            'daemon_type' => 'aegisonequilld',
             'daemon_display_name' => $defaults['display_name'],
             'systemd_unit' => $defaults['systemd_unit'],
             'join_config' => $joinYaml,
@@ -665,14 +665,14 @@ class WebNodesController
 
     #[OA\Get(
         path: '/api/admin/web-nodes/{id}/config',
-        summary: 'Get FeatherQuilld config YAML',
-        description: 'Returns the full FeatherQuilld config.yml content for this web node (for manual copy or inspection).',
+        summary: 'Get AegisOneQuilld config YAML',
+        description: 'Returns the full AegisOneQuilld config.yml content for this web node (for manual copy or inspection).',
         tags: ['Admin - Web Nodes'],
         parameters: [
             new OA\Parameter(name: 'id', in: 'path', description: 'Web Node ID', required: true, schema: new OA\Schema(type: 'integer')),
         ],
         responses: [
-            new OA\Response(response: 200, description: 'FeatherQuilld config YAML'),
+            new OA\Response(response: 200, description: 'AegisOneQuilld config YAML'),
             new OA\Response(response: 401, description: 'Unauthorized'),
             new OA\Response(response: 403, description: 'Forbidden'),
             new OA\Response(response: 404, description: 'Web node not found'),
@@ -686,20 +686,20 @@ class WebNodesController
         }
 
         $panelUrl = AppUrlHelper::wingsRemoteUrl();
-        $joinYaml = WebNode::generateFeatherQuilldJoinConfigYaml($webNode, $panelUrl);
-        $runtimeYaml = WebNode::generateFeatherQuilldRuntimeConfigYaml($webNode, $panelUrl);
+        $joinYaml = WebNode::generateAegisOneQuilldJoinConfigYaml($webNode, $panelUrl);
+        $runtimeYaml = WebNode::generateAegisOneQuilldRuntimeConfigYaml($webNode, $panelUrl);
 
         return ApiResponse::success([
             'join_config' => $joinYaml,
             'runtime_config' => $runtimeYaml,
             'config' => $runtimeYaml,
-            'config_path_hint' => FeatherQuilldCapabilities::defaults()['config_path'],
-        ], 'FeatherQuilld config retrieved successfully', 200);
+            'config_path_hint' => AegisOneQuilldCapabilities::defaults()['config_path'],
+        ], 'AegisOneQuilld config retrieved successfully', 200);
     }
 
     #[OA\Get(
         path: '/api/admin/web-nodes/{id}/health',
-        summary: 'Probe FeatherQuilld daemon health',
+        summary: 'Probe AegisOneQuilld daemon health',
         description: 'Calls GET /api/system/health on the web node daemon using its stored credentials.',
         tags: ['Admin - Web Nodes'],
         parameters: [
@@ -719,7 +719,7 @@ class WebNodesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $probe = FeatherQuilldProbe::probeHealth($webNode);
+        $probe = AegisOneQuilldProbe::probeHealth($webNode);
 
         return ApiResponse::success([
             'health' => $probe,
@@ -738,10 +738,10 @@ class WebNodesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $result = FeatherQuilldClient::getSystem($webNode);
+        $result = AegisOneQuilldClient::getSystem($webNode);
         if (!$result['ok']) {
             return ApiResponse::error(
-                $result['error'] ?? 'Failed to reach FeatherQuilld system endpoint',
+                $result['error'] ?? 'Failed to reach AegisOneQuilld system endpoint',
                 'DAEMON_SYSTEM_FAILED',
                 502,
                 ['daemon' => $result],
@@ -765,10 +765,10 @@ class WebNodesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $result = FeatherQuilldClient::getUtilization($webNode);
+        $result = AegisOneQuilldClient::getUtilization($webNode);
         if (!$result['ok']) {
             return ApiResponse::error(
-                $result['error'] ?? 'Failed to reach FeatherQuilld utilization endpoint',
+                $result['error'] ?? 'Failed to reach AegisOneQuilld utilization endpoint',
                 'DAEMON_UTILIZATION_FAILED',
                 502,
                 ['daemon' => $result],
@@ -799,10 +799,10 @@ class WebNodesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $result = FeatherQuilldClient::getDiagnostics($webNode);
+        $result = AegisOneQuilldClient::getDiagnostics($webNode);
         if (!$result['ok']) {
             return ApiResponse::error(
-                $result['error'] ?? 'Failed to reach FeatherQuilld diagnostics endpoint',
+                $result['error'] ?? 'Failed to reach AegisOneQuilld diagnostics endpoint',
                 'DAEMON_DIAGNOSTICS_FAILED',
                 502,
                 ['daemon' => $result],
@@ -831,10 +831,10 @@ class WebNodesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $result = FeatherQuilldClient::getSystemLogs($webNode);
+        $result = AegisOneQuilldClient::getSystemLogs($webNode);
         if (!$result['ok']) {
             return ApiResponse::error(
-                $result['error'] ?? 'Failed to reach FeatherQuilld logs endpoint',
+                $result['error'] ?? 'Failed to reach AegisOneQuilld logs endpoint',
                 'DAEMON_LOGS_FAILED',
                 502,
                 ['daemon' => $result],
@@ -859,10 +859,10 @@ class WebNodesController
         }
 
         $lines = (int) $request->query->get('lines', 200);
-        $result = FeatherQuilldClient::getSystemLogFile($webNode, $file, $lines);
+        $result = AegisOneQuilldClient::getSystemLogFile($webNode, $file, $lines);
         if (!$result['ok']) {
             return ApiResponse::error(
-                $result['error'] ?? 'Failed to fetch log file from FeatherQuilld',
+                $result['error'] ?? 'Failed to fetch log file from AegisOneQuilld',
                 'DAEMON_LOG_FILE_FAILED',
                 502,
                 ['daemon' => $result],
@@ -888,10 +888,10 @@ class WebNodesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $result = FeatherQuilldClient::getPackages($webNode);
+        $result = AegisOneQuilldClient::getPackages($webNode);
         if (!$result['ok']) {
             return ApiResponse::error(
-                $result['error'] ?? 'Failed to list packages on FeatherQuilld',
+                $result['error'] ?? 'Failed to list packages on AegisOneQuilld',
                 'DAEMON_PACKAGES_FAILED',
                 502,
                 ['daemon' => $result],
@@ -943,7 +943,7 @@ class WebNodesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $result = FeatherQuilldClient::installPackage($webNode, $packageId);
+        $result = AegisOneQuilldClient::installPackage($webNode, $packageId);
         if (!$result['ok']) {
             $body = is_array($result['body']) ? $result['body'] : [];
             $message = is_string($body['message'] ?? null) ? $body['message'] : ($result['error'] ?? 'Package install failed');
@@ -956,7 +956,7 @@ class WebNodesController
 
         $mailHostId = null;
         // Both mail stacks sit behind the same daemon API (/api/mail/*), so a node's mail host is
-        // registered for either package. Which backend FeatherQuilld drives is a node setting
+        // registered for either package. Which backend AegisOneQuilld drives is a node setting
         // (system.mail.backend), not a panel one.
         if (in_array(strtolower($packageId), ['mailserver', 'mailcow'], true)) {
             $mailHostId = MailHost::ensureNodeMailHost($id, $webNode);
@@ -967,7 +967,7 @@ class WebNodesController
                 $fqdn = trim((string) ($webNode['fqdn'] ?? ''));
                 if ($fqdn !== '') {
                     $hostname = 'webmail.' . strtolower($fqdn);
-                    $configure = FeatherQuilldClient::configureWebmail($webNode, $hostname);
+                    $configure = AegisOneQuilldClient::configureWebmail($webNode, $hostname);
                     $cfgBody = is_array($configure['body'] ?? null) ? $configure['body'] : [];
                     $url = is_string($cfgBody['url'] ?? null) && $cfgBody['url'] !== ''
                         ? (string) $cfgBody['url']
@@ -1007,7 +1007,7 @@ class WebNodesController
         }
 
         $purge = filter_var($request->query->get('purge_config', false), FILTER_VALIDATE_BOOLEAN);
-        $result = FeatherQuilldClient::removePackage($webNode, $packageId, $purge);
+        $result = AegisOneQuilldClient::removePackage($webNode, $packageId, $purge);
         if (!$result['ok']) {
             $body = is_array($result['body']) ? $result['body'] : [];
             $message = is_string($body['message'] ?? null) ? $body['message'] : ($result['error'] ?? 'Package removal failed');
@@ -1035,10 +1035,10 @@ class WebNodesController
             return ApiResponse::error('Web node not found', 'WEB_NODE_NOT_FOUND', 404);
         }
 
-        $system = FeatherQuilldClient::getSystem($webNode);
+        $system = AegisOneQuilldClient::getSystem($webNode);
         if (!$system['ok']) {
             return ApiResponse::error(
-                $system['error'] ?? 'Failed to reach FeatherQuilld',
+                $system['error'] ?? 'Failed to reach AegisOneQuilld',
                 'DAEMON_VERSION_FAILED',
                 502,
             );
@@ -1048,10 +1048,10 @@ class WebNodesController
             ? (string) ($system['body']['version'] ?? '')
             : '';
         if ($currentVersion === '') {
-            return ApiResponse::error('Failed to retrieve FeatherQuilld version', 'VERSION_RETRIEVAL_FAILED', 500);
+            return ApiResponse::error('Failed to retrieve AegisOneQuilld version', 'VERSION_RETRIEVAL_FAILED', 500);
         }
 
-        $status = FeatherQuilldClient::getVersionStatus($webNode);
+        $status = AegisOneQuilldClient::getVersionStatus($webNode);
         if (!$status['ok'] || !is_array($status['body'])) {
             return ApiResponse::success([
                 'current_version' => $currentVersion,
@@ -1059,7 +1059,7 @@ class WebNodesController
                 'is_up_to_date' => true,
                 'update_available' => false,
                 'github_owner' => 'mythicalltd',
-                'github_repo' => 'featherquilld',
+                'github_repo' => 'aegisonequilld',
                 'github_error' => $status['error'] ?? 'Upstream check failed',
             ], 'OK', 200);
         }
@@ -1072,7 +1072,7 @@ class WebNodesController
             'is_up_to_date' => (bool) ($body['is_up_to_date'] ?? true),
             'update_available' => (bool) ($body['update_available'] ?? false),
             'github_owner' => (string) ($body['github_owner'] ?? 'mythicalltd'),
-            'github_repo' => (string) ($body['github_repo'] ?? 'featherquilld'),
+            'github_repo' => (string) ($body['github_repo'] ?? 'aegisonequilld'),
             'github_error' => $body['github_error'] ?? null,
         ], 'OK', 200);
     }
@@ -1128,7 +1128,7 @@ class WebNodesController
             $cleanPayload['source'] = 'github';
         }
 
-        $result = FeatherQuilldClient::triggerSelfUpdate($webNode, $cleanPayload);
+        $result = AegisOneQuilldClient::triggerSelfUpdate($webNode, $cleanPayload);
         if (!$result['ok']) {
             $body = is_array($result['body']) ? $result['body'] : [];
             $message = is_string($body['message'] ?? null) ? $body['message'] : ($result['error'] ?? 'Self-update failed');
@@ -1139,7 +1139,7 @@ class WebNodesController
         Activity::createActivity([
             'user_uuid' => $admin['uuid'] ?? null,
             'name' => 'trigger_web_node_self_update',
-            'context' => 'Triggered FeatherQuilld self-update for web node: ' . ($webNode['name'] ?? $id),
+            'context' => 'Triggered AegisOneQuilld self-update for web node: ' . ($webNode['name'] ?? $id),
             'ip_address' => CloudFlareRealIP::getRealIP(),
         ]);
 

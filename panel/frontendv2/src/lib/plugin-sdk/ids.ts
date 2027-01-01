@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -14,35 +14,35 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
 /** Canonical Frontend Power SDK event / action IDs. */
-export const FP_EVENTS = {
-    HOST_READY: 'fp:host:ready',
-    ROUTE_CHANGE: 'fp:route:change',
-    PAGE_MOUNT: 'fp:page:mount',
-    PAGE_UNMOUNT: 'fp:page:unmount',
-    THEME_CHANGE: 'fp:theme:change',
-    UI_PACK_CHANGE: 'fp:uipack:change',
-    SESSION_CHANGE: 'fp:session:change',
-    SERVER_CONTEXT: 'fp:server:context',
-    SERVER_POWER_RESULT: 'fp:server:power:result',
-    SERVER_CONSOLE_READY: 'fp:server:console:ready',
-    FILES_SAVED: 'fp:files:saved',
-    FILES_SELECTION: 'fp:files:selection',
-    API_ERROR: 'fp:api:error',
+export const AEGISONE_EVENTS = {
+    HOST_READY: 'aegisone:host:ready',
+    ROUTE_CHANGE: 'aegisone:route:change',
+    PAGE_MOUNT: 'aegisone:page:mount',
+    PAGE_UNMOUNT: 'aegisone:page:unmount',
+    THEME_CHANGE: 'aegisone:theme:change',
+    UI_PACK_CHANGE: 'aegisone:uipack:change',
+    SESSION_CHANGE: 'aegisone:session:change',
+    SERVER_CONTEXT: 'aegisone:server:context',
+    SERVER_POWER_RESULT: 'aegisone:server:power:result',
+    SERVER_CONSOLE_READY: 'aegisone:server:console:ready',
+    FILES_SAVED: 'aegisone:files:saved',
+    FILES_SELECTION: 'aegisone:files:selection',
+    API_ERROR: 'aegisone:api:error',
 } as const;
 
-export const FP_ACTIONS = {
-    SERVER_POWER: 'fp:server:power',
-    FILES_SAVE: 'fp:files:save',
-    FILES_UPLOAD: 'fp:files:upload',
-    FILES_CONTEXTMENU: 'fp:files:contextmenu',
-    NAV_PUSH: 'fp:nav:push',
-    FORM_SUBMIT: 'fp:form:submit',
-    UI_CONFIRM: 'fp:ui:confirm',
-    API_REQUEST: 'fp:api:request',
-    SEARCH_QUERY: 'fp:search:query',
-    SHORTCUT_INVOKE: 'fp:shortcut:invoke',
-    DATA_ACTION: 'fp:data:action',
+export const AEGISONE_ACTIONS = {
+    SERVER_POWER: 'aegisone:server:power',
+    FILES_SAVE: 'aegisone:files:save',
+    FILES_UPLOAD: 'aegisone:files:upload',
+    FILES_CONTEXTMENU: 'aegisone:files:contextmenu',
+    NAV_PUSH: 'aegisone:nav:push',
+    FORM_SUBMIT: 'aegisone:form:submit',
+    UI_CONFIRM: 'aegisone:ui:confirm',
+    API_REQUEST: 'aegisone:api:request',
+    SEARCH_QUERY: 'aegisone:search:query',
+    SHORTCUT_INVOKE: 'aegisone:shortcut:invoke',
+    DATA_ACTION: 'aegisone:data:action',
 } as const;
 
-export type FpEventId = (typeof FP_EVENTS)[keyof typeof FP_EVENTS] | string;
-export type FpActionId = (typeof FP_ACTIONS)[keyof typeof FP_ACTIONS] | string;
+export type AegisOneEventId = (typeof AEGISONE_EVENTS)[keyof typeof AEGISONE_EVENTS] | string;
+export type AegisOneActionId = (typeof AEGISONE_ACTIONS)[keyof typeof AEGISONE_ACTIONS] | string;

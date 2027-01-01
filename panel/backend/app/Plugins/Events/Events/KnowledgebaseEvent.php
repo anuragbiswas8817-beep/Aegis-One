@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseCategoriesRetrieved(): string
     {
-        return 'featherpanel:admin:knowledgebase:categories:retrieved';
+        return 'aegisone:admin:knowledgebase:categories:retrieved';
     }
 
     /**
@@ -36,7 +36,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseCategoryRetrieved(): string
     {
-        return 'featherpanel:admin:knowledgebase:category:retrieved';
+        return 'aegisone:admin:knowledgebase:category:retrieved';
     }
 
     /**
@@ -44,7 +44,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseCategoryCreated(): string
     {
-        return 'featherpanel:admin:knowledgebase:category:created';
+        return 'aegisone:admin:knowledgebase:category:created';
     }
 
     /**
@@ -52,7 +52,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseCategoryUpdated(): string
     {
-        return 'featherpanel:admin:knowledgebase:category:updated';
+        return 'aegisone:admin:knowledgebase:category:updated';
     }
 
     /**
@@ -60,7 +60,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseCategoryDeleted(): string
     {
-        return 'featherpanel:admin:knowledgebase:category:deleted';
+        return 'aegisone:admin:knowledgebase:category:deleted';
     }
 
     // Admin - articles
@@ -70,7 +70,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseArticlesRetrieved(): string
     {
-        return 'featherpanel:admin:knowledgebase:articles:retrieved';
+        return 'aegisone:admin:knowledgebase:articles:retrieved';
     }
 
     /**
@@ -78,7 +78,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseArticleRetrieved(): string
     {
-        return 'featherpanel:admin:knowledgebase:article:retrieved';
+        return 'aegisone:admin:knowledgebase:article:retrieved';
     }
 
     /**
@@ -86,7 +86,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseArticleCreated(): string
     {
-        return 'featherpanel:admin:knowledgebase:article:created';
+        return 'aegisone:admin:knowledgebase:article:created';
     }
 
     /**
@@ -94,7 +94,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseArticleUpdated(): string
     {
-        return 'featherpanel:admin:knowledgebase:article:updated';
+        return 'aegisone:admin:knowledgebase:article:updated';
     }
 
     /**
@@ -102,7 +102,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseArticleDeleted(): string
     {
-        return 'featherpanel:admin:knowledgebase:article:deleted';
+        return 'aegisone:admin:knowledgebase:article:deleted';
     }
 
     /**
@@ -110,7 +110,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseArticlesReordered(): string
     {
-        return 'featherpanel:admin:knowledgebase:articles:reordered';
+        return 'aegisone:admin:knowledgebase:articles:reordered';
     }
 
     // Admin - files & attachments
@@ -120,7 +120,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseIconUploaded(): string
     {
-        return 'featherpanel:admin:knowledgebase:icon:uploaded';
+        return 'aegisone:admin:knowledgebase:icon:uploaded';
     }
 
     /**
@@ -128,7 +128,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseAttachmentUploaded(): string
     {
-        return 'featherpanel:admin:knowledgebase:attachment:uploaded';
+        return 'aegisone:admin:knowledgebase:attachment:uploaded';
     }
 
     /**
@@ -136,7 +136,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseAttachmentsRetrieved(): string
     {
-        return 'featherpanel:admin:knowledgebase:attachments:retrieved';
+        return 'aegisone:admin:knowledgebase:attachments:retrieved';
     }
 
     /**
@@ -144,7 +144,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseAttachmentDeleted(): string
     {
-        return 'featherpanel:admin:knowledgebase:attachment:deleted';
+        return 'aegisone:admin:knowledgebase:attachment:deleted';
     }
 
     // Admin - tags
@@ -154,7 +154,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseTagsRetrieved(): string
     {
-        return 'featherpanel:admin:knowledgebase:tags:retrieved';
+        return 'aegisone:admin:knowledgebase:tags:retrieved';
     }
 
     /**
@@ -162,7 +162,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseTagCreated(): string
     {
-        return 'featherpanel:admin:knowledgebase:tag:created';
+        return 'aegisone:admin:knowledgebase:tag:created';
     }
 
     /**
@@ -170,7 +170,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onKnowledgebaseTagDeleted(): string
     {
-        return 'featherpanel:admin:knowledgebase:tag:deleted';
+        return 'aegisone:admin:knowledgebase:tag:deleted';
     }
 
     // User - knowledgebase
@@ -180,7 +180,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onUserKnowledgebaseCategoriesRetrieved(): string
     {
-        return 'featherpanel:user:knowledgebase:categories:retrieved';
+        return 'aegisone:user:knowledgebase:categories:retrieved';
     }
 
     /**
@@ -188,7 +188,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onUserKnowledgebaseCategoryRetrieved(): string
     {
-        return 'featherpanel:user:knowledgebase:category:retrieved';
+        return 'aegisone:user:knowledgebase:category:retrieved';
     }
 
     /**
@@ -196,7 +196,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onUserKnowledgebaseArticlesRetrieved(): string
     {
-        return 'featherpanel:user:knowledgebase:articles:retrieved';
+        return 'aegisone:user:knowledgebase:articles:retrieved';
     }
 
     /**
@@ -204,7 +204,7 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onUserKnowledgebaseArticleRetrieved(): string
     {
-        return 'featherpanel:user:knowledgebase:article:retrieved';
+        return 'aegisone:user:knowledgebase:article:retrieved';
     }
 
     /**
@@ -212,6 +212,6 @@ class KnowledgebaseEvent implements PluginEvent
      */
     public static function onUserKnowledgebaseCategoryArticlesRetrieved(): string
     {
-        return 'featherpanel:user:knowledgebase:category:articles:retrieved';
+        return 'aegisone:user:knowledgebase:category:articles:retrieved';
     }
 }

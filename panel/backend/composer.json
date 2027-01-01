@@ -1,8 +1,8 @@
 {
-	"name": "mythicalsystems/featherpanel",
-	"description": "The next generation of FeatherPanel",
+	"name": "mythicalsystems/aegisone",
+	"description": "The next generation of AegisOne",
 	"type": "project",
-	"homepage": "https://github.com/mythicalltd/featherpanel",
+	"homepage": "https://github.com/mythicalltd/aegisone",
 	"license": "MIT",
 	"autoload": {
 		"psr-4": {
@@ -61,7 +61,7 @@
 	"support": {
 		"wiki": "https://docs.mythical.systems",
 		"chat": "https://discord.mythical.systems",
-		"issues": "https://github.com/mythicalltd/featherpanel/issues",
+		"issues": "https://github.com/mythicalltd/aegisone/issues",
 		"docs": "https://docs.mythical.systems",
 		"forum": "https://discord.mythical.systems"
 	},

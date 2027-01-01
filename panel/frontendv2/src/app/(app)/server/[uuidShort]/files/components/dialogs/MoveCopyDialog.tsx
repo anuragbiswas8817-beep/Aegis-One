@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,8 +24,8 @@ import {
     DialogFooter,
     DialogDescription,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { toast } from 'sonner';
 import { useFileManagerApi } from '@/contexts/FileManagerApiContext';
 import { Move, Copy } from 'lucide-react';
@@ -140,7 +140,7 @@ export function MoveCopyDialog({ open, onOpenChange, uuid, root, files, action, 
             <DialogContent className='sm:max-w-md'>
                 <DialogHeader>
                     <div className='flex items-center gap-3'>
-                        <div className='fp-icon-tile flex h-9 w-9 items-center justify-center rounded-lg border'>
+                        <div className='aegisone-icon-tile flex h-9 w-9 items-center justify-center rounded-lg border'>
                             {action === 'move' ? <Move className='h-4 w-4' /> : <Copy className='h-5 w-5' />}
                         </div>
                         <div>
@@ -236,7 +236,7 @@ export function MoveCopyDialog({ open, onOpenChange, uuid, root, files, action, 
                                     onChange={(e) => setNewName(e.target.value)}
                                 />
                             ) : (
-                                <p className='fp-surface-inset text-muted-foreground rounded-md border px-3 py-2 text-sm'>
+                                <p className='aegisone-surface-inset text-muted-foreground rounded-md border px-3 py-2 text-sm'>
                                     {t('files.dialogs.move_copy.new_name_multi_hint')}
                                 </p>
                             )}

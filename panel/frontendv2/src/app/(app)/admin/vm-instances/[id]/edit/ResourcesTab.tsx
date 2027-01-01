@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,10 +16,10 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { SizeInput } from '@/components/featherui/SizeInput';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { SizeInput } from '@/components/aegisoneui/SizeInput';
 import { Label } from '@/components/ui/label';
 import { Cpu, Loader2, Save } from 'lucide-react';
 
@@ -101,7 +101,7 @@ export function ResourcesTab({
         vmBackupLimit !== undefined && setVmBackupLimit && vmBackupRetention !== undefined && setVmBackupRetention;
 
     return (
-        <form onSubmit={onSave} data-fp-save-shortcut>
+        <form onSubmit={onSave} data-aegisone-save-shortcut>
             <PageCard title={t('admin.vmInstances.edit_tabs.resources')} icon={Cpu}>
                 {config ? (
                     <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
@@ -152,7 +152,7 @@ export function ResourcesTab({
                                 <div className='space-y-2'>
                                     <Label>{t('admin.vmInstances.bios_mode')}</Label>
                                     <select
-                                        className='fp-field mt-1'
+                                        className='aegisone-field mt-1'
                                         value={biosMode}
                                         onChange={(e) => setBiosMode(e.target.value)}
                                     >
@@ -177,7 +177,7 @@ export function ResourcesTab({
                                         <Label htmlFor='efi-enabled'>{t('admin.vmInstances.efi_enable')}</Label>
                                     </div>
                                     {efiEnabled && (
-                                        <select className='fp-field mt-1' value={nodeEfiStorageDefault} disabled>
+                                        <select className='aegisone-field mt-1' value={nodeEfiStorageDefault} disabled>
                                             {!storageList.includes(nodeEfiStorageDefault) && (
                                                 <option value={nodeEfiStorageDefault}>{nodeEfiStorageDefault}</option>
                                             )}
@@ -202,7 +202,7 @@ export function ResourcesTab({
                                         <Label htmlFor='tpm-enabled'>{t('admin.vmInstances.tpm_enable')}</Label>
                                     </div>
                                     {tpmEnabled && (
-                                        <select className='fp-field mt-1' value={nodeTpmStorageDefault} disabled>
+                                        <select className='aegisone-field mt-1' value={nodeTpmStorageDefault} disabled>
                                             {!storageList.includes(nodeTpmStorageDefault) && (
                                                 <option value={nodeTpmStorageDefault}>{nodeTpmStorageDefault}</option>
                                             )}
@@ -245,7 +245,7 @@ export function ResourcesTab({
                                 <div className='space-y-3'>
                                     <Label>{t('admin.vmInstances.backups.retention_label_edit')}</Label>
                                     <select
-                                        className='fp-field w-full'
+                                        className='aegisone-field w-full'
                                         value={vmBackupRetention}
                                         onChange={(e) =>
                                             setVmBackupRetention(
@@ -299,7 +299,7 @@ export function ResourcesTab({
                                     <div className='space-y-3'>
                                         <Label>{t('admin.vmInstances.iso_mode')}</Label>
                                         <select
-                                            className='fp-field w-full'
+                                            className='aegisone-field w-full'
                                             value={isoMode}
                                             onChange={(e) => setIsoMode(e.target.value)}
                                         >

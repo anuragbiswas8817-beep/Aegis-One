@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -282,7 +282,7 @@ class CreateTaskTool implements ToolInterface
             'schedule_id' => 'Schedule ID (required if schedule_name not provided)',
             'schedule_name' => 'Schedule name (required if schedule_id not provided)',
             'action' => 'Task action (required: power, backup, command, restart, kill, install, update, start, stop)',
-            'payload' => 'Task payload. Required for power/command. For backup use JSON: {"type":"files","ignored_files":"*.log"} or {"type":"database","databases":"all"|[1,2],"directory":"/.featherpanel-database-backups"} or {"type":"full","databases":"all","include_metadata":true,"include_encrypted":false,"include_activities":false}',
+            'payload' => 'Task payload. Required for power/command. For backup use JSON: {"type":"files","ignored_files":"*.log"} or {"type":"database","databases":"all"|[1,2],"directory":"/.aegisone-database-backups"} or {"type":"full","databases":"all","include_metadata":true,"include_encrypted":false,"include_activities":false}',
             'time_offset' => 'Time offset in minutes (optional, default: 0)',
             'continue_on_failure' => 'Continue on failure (optional, boolean, default: false)',
         ];

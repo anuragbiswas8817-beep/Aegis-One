@@ -1,25 +1,25 @@
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Platform;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Platform;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 public enum InstallMethod { Apt, Direct }
 
-/// <summary>FeatherWings game-server daemon (port of install_wings / update_wings / uninstall_wings).</summary>
+/// <summary>AegisOneWings game-server daemon (port of install_wings / update_wings / uninstall_wings).</summary>
 public static class WingsService
 {
-    private const string Binary = "/usr/local/bin/featherwings";
+    private const string Binary = "/usr/local/bin/aegisonewings";
     private const string LegacyBinary = "/usr/local/bin/wings";
-    private const string Unit = "/etc/systemd/system/featherwings.service";
+    private const string Unit = "/etc/systemd/system/aegisonewings.service";
     private const string LegacyUnit = "/etc/systemd/system/wings.service";
 
-    public static bool IsInstalled => File.Exists(Binary) || Shell.CommandExists("featherwings");
+    public static bool IsInstalled => File.Exists(Binary) || Shell.CommandExists("aegisonewings");
     public static bool CanMigrateToApt => Apt.Available && File.Exists(Binary) && File.Exists(WingsBackupService.ConfigFile);
 
     public static async Task<string?> AptPackageAsync()
     {
-        if (await Apt.IsInstalledAsync("featherwings-dev")) return "featherwings-dev";
-        if (await Apt.IsInstalledAsync("featherwings")) return "featherwings";
+        if (await Apt.IsInstalledAsync("aegisonewings-dev")) return "aegisonewings-dev";
+        if (await Apt.IsInstalledAsync("aegisonewings")) return "aegisonewings";
         return null;
     }
 
@@ -27,20 +27,20 @@ public static class WingsService
     {
         foreach (var dir in new[]
                  {
-                     "/etc/featherpanel", "/var/lib/featherpanel/volumes", "/var/lib/featherpanel/archives",
-                     "/var/lib/featherpanel/backups", "/var/lib/featherpanel/wings_backup", "/var/lib/featherpanel/wings_migrations",
-                     "/var/log/featherpanel", "/tmp/featherpanel", "/var/run/featherwings",
+                     "/etc/aegisone", "/var/lib/aegisone/volumes", "/var/lib/aegisone/archives",
+                     "/var/lib/aegisone/backups", "/var/lib/aegisone/wings_backup", "/var/lib/aegisone/wings_migrations",
+                     "/var/log/aegisone", "/tmp/aegisone", "/var/run/aegisonewings",
                  })
             Directory.CreateDirectory(dir);
     }
 
     public static async Task InstallAptAsync(bool nightly, Action<string> log)
     {
-        var pkg = nightly ? "featherwings-dev" : "featherwings";
+        var pkg = nightly ? "aegisonewings-dev" : "aegisonewings";
         await Apt.EnsureMythicalRepoAsync(log);
 
         // The package ships its own unit; a leftover hand-written one from a direct install would shadow it.
-        await Shell.RunAsync("systemctl", new[] { "stop", "featherwings" });
+        await Shell.RunAsync("systemctl", new[] { "stop", "aegisonewings" });
         await Shell.RunAsync("systemctl", new[] { "stop", "wings" });
         foreach (var unit in new[] { Unit, LegacyUnit })
             if (File.Exists(unit)) File.Delete(unit);
@@ -48,22 +48,22 @@ public static class WingsService
 
         var r = await Shell.RunAsync("apt-get", new[] { "install", "-y", pkg }, log, Shell.AptEnv);
         if (!r.Ok) throw new InstallerException($"Could not install {pkg} from the MythicalSystems repository.");
-        await Shell.RunAsync("systemctl", new[] { "enable", "featherwings" }, log);
+        await Shell.RunAsync("systemctl", new[] { "enable", "aegisonewings" }, log);
     }
 
     public static async Task MigrateToAptAsync(bool nightly, Action<string> log)
     {
         if (!OperatingSystem.IsLinux() || !CanMigrateToApt)
-            throw new InstallerException("APT migration needs an existing FeatherWings binary and node config on an APT host.");
+            throw new InstallerException("APT migration needs an existing AegisOneWings binary and node config on an APT host.");
 
-        using var migrationLock = new FileStream("/run/lock/feathercli-wings-apt.lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+        using var migrationLock = new FileStream("/run/lock/aegisonecli-wings-apt.lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
         if (await AptPackageAsync() != null)
-            throw new InstallerException("FeatherWings is already managed by APT.");
+            throw new InstallerException("AegisOneWings is already managed by APT.");
 
-        var featherWingsActive = await Shell.ServiceActiveAsync("featherwings");
+        var aegisoneWingsActive = await Shell.ServiceActiveAsync("aegisonewings");
         var legacyActive = await Shell.ServiceActiveAsync("wings");
-        if (!featherWingsActive && !legacyActive)
-            throw new InstallerException("Start the existing FeatherWings service before migrating to APT.");
+        if (!aegisoneWingsActive && !legacyActive)
+            throw new InstallerException("Start the existing AegisOneWings service before migrating to APT.");
         if (legacyActive)
         {
             var command = await Shell.RunAsync("systemctl", new[] { "show", "wings", "--property=Id", "--property=ExecStart" });
@@ -71,14 +71,14 @@ public static class WingsService
             var legacyAlias = legacyFile.LinkTarget != null && legacyFile.ResolveLinkTarget(returnFinalTarget: true)?.FullName == Binary;
             if (!command.Ok || !(command.Output.Contains($"path={Binary} ", StringComparison.Ordinal) ||
                                  (legacyAlias && command.Output.Contains($"path={LegacyBinary} ", StringComparison.Ordinal))))
-                throw new InstallerException("The running wings.service does not use the installed FeatherWings binary. It was not changed.");
-            if (featherWingsActive && !command.Output.Split('\n').Contains("Id=featherwings.service"))
+                throw new InstallerException("The running wings.service does not use the installed AegisOneWings binary. It was not changed.");
+            if (aegisoneWingsActive && !command.Output.Split('\n').Contains("Id=aegisonewings.service"))
                 throw new InstallerException("Two separate Wings services are running. Stop one before migrating to APT.");
         }
-        var oldService = featherWingsActive ? "featherwings" : "wings";
+        var oldService = aegisoneWingsActive ? "aegisonewings" : "wings";
         var wasEnabled = await Shell.SucceedsAsync("systemctl", "is-enabled", "--quiet", oldService);
 
-        var pkg = nightly ? "featherwings-dev" : "featherwings";
+        var pkg = nightly ? "aegisonewings-dev" : "aegisonewings";
         await Apt.EnsureMythicalRepoAsync(log);
         var download = await Shell.RunAsync("apt-get", new[] { "install", "--download-only", "--no-remove", "-y", pkg }, log, Shell.AptEnv);
         if (!download.Ok) throw new InstallerException($"Could not prepare {pkg}. The running service was not changed.");
@@ -105,10 +105,10 @@ public static class WingsService
             installing = true;
             await RunCheckedAsync("apt-get", new[] { "install", "--no-remove", "-y", pkg }, log, Shell.AptEnv);
             if (!await Apt.IsInstalledAsync(pkg)) throw new InstallerException($"APT did not register {pkg} as installed.");
-            await RunCheckedAsync("systemctl", new[] { "enable", "--now", "featherwings" }, log);
+            await RunCheckedAsync("systemctl", new[] { "enable", "--now", "aegisonewings" }, log);
             await Task.Delay(TimeSpan.FromSeconds(3));
-            if (!await Shell.ServiceActiveAsync("featherwings"))
-                throw new InstallerException("The APT-managed FeatherWings service did not stay running.");
+            if (!await Shell.ServiceActiveAsync("aegisonewings"))
+                throw new InstallerException("The APT-managed AegisOneWings service did not stay running.");
         }
         catch (Exception failure)
         {
@@ -118,7 +118,7 @@ public static class WingsService
                 ShellResult? removal = null;
                 if (installing)
                 {
-                    await Shell.RunAsync("systemctl", new[] { "disable", "--now", "featherwings" }, log);
+                    await Shell.RunAsync("systemctl", new[] { "disable", "--now", "aegisonewings" }, log);
                     removal = await Shell.RunAsync("dpkg", new[] { "--remove", pkg }, log, Shell.AptEnv);
                 }
 
@@ -155,22 +155,22 @@ public static class WingsService
     public static async Task InstallDirectAsync(SystemInfo sys, Action<string> log, Action<string> note)
     {
         var arch = sys.IsX64 ? "amd64" : sys.IsArm64 ? "arm64"
-            : throw new InstallerException($"No FeatherWings binary is published for {sys.Machine}.");
-        var url = $"https://github.com/MythicalLTD/FeatherWings/releases/latest/download/wings_linux_{arch}";
+            : throw new InstallerException($"No AegisOneWings binary is published for {sys.Machine}.");
+        var url = $"https://github.com/MythicalLTD/AegisOneWings/releases/latest/download/wings_linux_{arch}";
         await Download.ToFileAsync(url, Binary, log, note);
         Unix.Chmod(Binary, (UnixFileMode)0b111_101_101);
 
         await File.WriteAllTextAsync(Unit, """
             [Unit]
-            Description=FeatherWings Daemon
+            Description=AegisOneWings Daemon
             After=docker.service
             Requires=docker.service
             PartOf=docker.service
 
             [Service]
             User=root
-            WorkingDirectory=/etc/featherpanel
-            ExecStart=/usr/local/bin/featherwings
+            WorkingDirectory=/etc/aegisone
+            ExecStart=/usr/local/bin/aegisonewings
             Restart=always
             RestartSec=5
             StartLimitInterval=180
@@ -183,7 +183,7 @@ public static class WingsService
 
             """);
         await Shell.RunAsync("systemctl", new[] { "daemon-reload" }, log);
-        await Shell.RunAsync("systemctl", new[] { "enable", "featherwings" }, log);
+        await Shell.RunAsync("systemctl", new[] { "enable", "aegisonewings" }, log);
     }
 
     public static async Task UpdateAsync(SystemInfo sys, Action<string> log, Action<string> note)
@@ -197,21 +197,21 @@ public static class WingsService
         }
         else
         {
-            await Shell.RunAsync("systemctl", new[] { "stop", "featherwings" }, log);
+            await Shell.RunAsync("systemctl", new[] { "stop", "aegisonewings" }, log);
             await InstallDirectAsync(sys, log, note);
         }
-        await Shell.RunAsync("systemctl", new[] { "restart", "featherwings" }, log);
+        await Shell.RunAsync("systemctl", new[] { "restart", "aegisonewings" }, log);
     }
 
     public static async Task UninstallAsync(Action<string> log)
     {
-        await Shell.RunAsync("systemctl", new[] { "disable", "--now", "featherwings" }, log);
+        await Shell.RunAsync("systemctl", new[] { "disable", "--now", "aegisonewings" }, log);
         var pkg = await AptPackageAsync();
         if (pkg != null) await Apt.RemoveAsync(pkg, log);
         foreach (var f in new[] { Binary, Unit })
             if (File.Exists(f)) File.Delete(f);
         await Shell.RunAsync("systemctl", new[] { "daemon-reload" }, log);
-        log("Server data in /var/lib/featherpanel was left in place.");
+        log("Server data in /var/lib/aegisone was left in place.");
     }
 
     public static string KernelSwapAdvice(string kernel)
@@ -230,7 +230,7 @@ public static class Download
     {
         log($"Downloading {url}");
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("FeatherCli-Installer");
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("AegisOneCli-Installer");
         using var res = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);
         if (!res.IsSuccessStatusCode)
             throw new InstallerException($"Download failed ({(int)res.StatusCode}): {url}");

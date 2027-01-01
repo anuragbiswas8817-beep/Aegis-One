@@ -4,11 +4,11 @@ using System.Text;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Spectre.Console;
-using FeatherCli.Core.Api.Models;
-using FeatherCli.Core.Api.Services;
-using FeatherCli.Core.Commands;
+using AegisOneCli.Core.Api.Models;
+using AegisOneCli.Core.Api.Services;
+using AegisOneCli.Core.Commands;
 
-namespace FeatherCli.Commands.OAuth2;
+namespace AegisOneCli.Commands.OAuth2;
 
 public class OAuth2CommandModule : ICommandModule
 {
@@ -224,11 +224,11 @@ public class OAuth2CommandModule : ICommandModule
 
         AnsiConsole.MarkupLine("[bold]Callback Responses[/]");
         AnsiConsole.MarkupLine("[yellow]User Mode (URL Fragment):[/]");
-        AnsiConsole.MarkupLine("[cyan]Approve:[/] callbackurl#public_key=fp_...&private_key=fp_...&token_type=featherpanel_api_key&issued_at=...&authorization_code=fpoauthcode_...");
+        AnsiConsole.MarkupLine("[cyan]Approve:[/] callbackurl#public_key=aegisone_...&private_key=aegisone_...&token_type=aegisone_api_key&issued_at=...&authorization_code=fpoauthcode_...");
         AnsiConsole.MarkupLine("[cyan]Deny:[/] callbackurl#error=access_denied&error_description=The resource owner denied the request\n");
 
         AnsiConsole.MarkupLine("[yellow]Server Mode (JSON):[/]");
-        AnsiConsole.MarkupLine("[cyan]{\"success\":true,\"token_type\":\"featherpanel_api_key\",\"public_key\":\"fp_...\",\"private_key\":\"fp_...\",\"authorization_code\":\"fpoauthcode_...\",\"issued_at\":\"...\"}[/]\n");
+        AnsiConsole.MarkupLine("[cyan]{\"success\":true,\"token_type\":\"aegisone_api_key\",\"public_key\":\"aegisone_...\",\"private_key\":\"aegisone_...\",\"authorization_code\":\"fpoauthcode_...\",\"issued_at\":\"...\"}[/]\n");
 
         AnsiConsole.MarkupLine("[bold]Validation Endpoints[/]");
         AnsiConsole.MarkupLine("[yellow]Client-side validation (before opening consent):[/]");
@@ -243,7 +243,7 @@ public class OAuth2CommandModule : ICommandModule
         AnsiConsole.MarkupLine("[yellow]Credential Validation:[/]");
         AnsiConsole.MarkupLine("POST /api/user/api-clients/validate");
         AnsiConsole.MarkupLine("[dim]Content-Type: application/json[/]");
-        AnsiConsole.MarkupLine("[dim]{\"public_key\":\"fp_...\"}[/]\n");
+        AnsiConsole.MarkupLine("[dim]{\"public_key\":\"aegisone_...\"}[/]\n");
     }
 
     private async Task RunPlaygroundAsync(

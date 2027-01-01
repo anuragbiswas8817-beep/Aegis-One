@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@ import {
     Zap,
     type LucideIcon,
 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useTranslation } from '@/contexts/TranslationContext';
 import type { CatalogItem } from '@/lib/plugin-builder';
@@ -128,7 +128,7 @@ function GallerySection({
                             type='button'
                             data-testid={`plugin-builder-template-${preset.id}`}
                             onClick={() => onSelect(preset.id)}
-                            className='fp-surface hover:border-foreground/20 flex flex-col items-start gap-3 rounded-lg border p-4 text-left transition-colors'
+                            className='aegisone-surface hover:border-foreground/20 flex flex-col items-start gap-3 rounded-lg border p-4 text-left transition-colors'
                         >
                             <div className='bg-muted flex h-10 w-10 items-center justify-center rounded-lg'>
                                 <Icon className='h-5 w-5' />

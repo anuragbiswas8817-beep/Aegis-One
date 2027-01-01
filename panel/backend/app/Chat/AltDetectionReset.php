@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ use App\App;
  */
 class AltDetectionReset
 {
-    public const TABLE = 'featherpanel_alt_detection_resets';
+    public const TABLE = 'aegisone_alt_detection_resets';
     public const GLOBAL_KEY = '__global__';
     public const EPOCH = '1970-01-02 00:00:00';
 

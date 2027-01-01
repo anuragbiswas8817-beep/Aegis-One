@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,7 +19,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { ChevronRight, Download, File as FileIcon, Folder, FolderOpen, Loader2, RefreshCw } from 'lucide-react';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { filesApi } from '@/lib/files-api';
@@ -157,7 +157,7 @@ export function BackupBrowseSheet({
                 </div>
 
                 <div
-                    className='fp-surface-inset mt-3 overflow-hidden rounded-lg border'
+                    className='aegisone-surface-inset mt-3 overflow-hidden rounded-lg border'
                     data-testid='backup-browse-list'
                 >
                     {loading ? (

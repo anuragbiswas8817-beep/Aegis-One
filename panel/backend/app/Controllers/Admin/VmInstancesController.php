@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -35,7 +35,7 @@ use App\Chat\VmInstanceBackup;
 use App\Config\ConfigInterface;
 use App\Helpers\ExternalIdLock;
 use App\Chat\VmInstanceActivity;
-use App\Helpers\FeatherTailClient;
+use App\Helpers\AegisOneTailClient;
 use App\Mail\templates\VmSuspended;
 use App\Services\Vm\VmInstanceUtil;
 use App\CloudFlare\CloudFlareRealIP;
@@ -528,23 +528,23 @@ class VmInstancesController
         if ($usesDhcp) {
             if ($vmType !== 'qemu') {
                 return ApiResponse::error(
-                    'DHCP-assigned IPs require a QEMU/KVM guest (FeatherTail resolves MAC from QEMU config)',
+                    'DHCP-assigned IPs require a QEMU/KVM guest (AegisOneTail resolves MAC from QEMU config)',
                     'DHCP_LXC_UNSUPPORTED',
                     400
                 );
             }
-            if ((int) ($vmNode['feathertail_enabled'] ?? 0) !== 1) {
+            if ((int) ($vmNode['aegisonetail_enabled'] ?? 0) !== 1) {
                 return ApiResponse::error(
-                    'Enable FeatherTail on this VDS node before assigning DHCP IPs',
-                    'FEATHERTAIL_REQUIRED',
+                    'Enable AegisOneTail on this VDS node before assigning DHCP IPs',
+                    'AEGISONETAIL_REQUIRED',
                     400
                 );
             }
-            $tailHealth = FeatherTailClient::health($vmNode);
+            $tailHealth = AegisOneTailClient::health($vmNode);
             if (($tailHealth['status'] ?? '') !== 'healthy') {
                 return ApiResponse::error(
-                    'FeatherTail is unreachable: ' . ($tailHealth['error'] ?? 'unknown error'),
-                    'FEATHERTAIL_UNREACHABLE',
+                    'AegisOneTail is unreachable: ' . ($tailHealth['error'] ?? 'unknown error'),
+                    'AEGISONETAIL_UNREACHABLE',
                     502
                 );
             }
@@ -588,7 +588,7 @@ class VmInstancesController
                 ];
             }, $networkAssignments),
             'uses_dhcp' => $usesDhcp,
-            'feathertail_enabled' => (int) ($vmNode['feathertail_enabled'] ?? 0) === 1,
+            'aegisonetail_enabled' => (int) ($vmNode['aegisonetail_enabled'] ?? 0) === 1,
             'notes' => $notesRaw,
             'vm_type' => $vmType,
             'memory' => $memory,
@@ -2839,7 +2839,7 @@ class VmInstancesController
 
         try {
             $pdo = Database::getPdoConnection();
-            $sql = 'UPDATE featherpanel_vm_instances SET backup_limit = :limit' . $retentionSqlPart . ' WHERE id = :id';
+            $sql = 'UPDATE aegisone_vm_instances SET backup_limit = :limit' . $retentionSqlPart . ' WHERE id = :id';
             $stmt = $pdo->prepare($sql);
             $exec = ['limit' => $limit, 'id' => $id];
             if ($retentionParam !== null && $retentionParam !== '__null__') {
@@ -3002,9 +3002,9 @@ class VmInstancesController
             try {
                 VmSuspended::send([
                     'email' => $user['email'],
-                    'subject' => 'VM suspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems'),
+                    'subject' => 'VM suspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
                     'first_name' => $user['first_name'],
                     'last_name' => $user['last_name'],
                     'username' => $user['username'],
@@ -3104,9 +3104,9 @@ class VmInstancesController
             try {
                 VmUnsuspended::send([
                     'email' => $user['email'],
-                    'subject' => 'VM unsuspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel'),
-                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems'),
+                    'subject' => 'VM unsuspended on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                    'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
+                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
                     'first_name' => $user['first_name'],
                     'last_name' => $user['last_name'],
                     'username' => $user['username'],

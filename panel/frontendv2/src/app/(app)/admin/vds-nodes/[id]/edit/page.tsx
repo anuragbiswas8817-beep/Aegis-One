@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,9 +21,9 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import axios, { isAxiosError } from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Tabs, TabsContent, TabsTrigger } from '@/components/ui/tabs';
 import { ScrollableTabsList } from '@/components/ui/scrollable-tabs-list';
@@ -58,7 +58,7 @@ import { StorageConfigurationTab } from './StorageConfigurationTab';
 import { DhcpAgentTab } from './DhcpAgentTab';
 import { FirewallTab } from './FirewallTab';
 import { InfoTab } from './InfoTab';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 
 interface Location {
@@ -98,9 +98,9 @@ export interface VdsNodeForm {
     vnc_upstream_host: string;
     vnc_upstream_port: number;
     vnc_upstream_scheme: 'http' | 'https' | '';
-    feathertail_enabled: boolean;
-    feathertail_url: string;
-    feathertail_tls_no_verify: boolean;
+    aegisonetail_enabled: boolean;
+    aegisonetail_url: string;
+    aegisonetail_tls_no_verify: boolean;
 }
 
 export default function EditVdsNodePage() {
@@ -130,9 +130,9 @@ export default function EditVdsNodePage() {
         vnc_upstream_host: '',
         vnc_upstream_port: 8006,
         vnc_upstream_scheme: '',
-        feathertail_enabled: false,
-        feathertail_url: '',
-        feathertail_tls_no_verify: false,
+        aegisonetail_enabled: false,
+        aegisonetail_url: '',
+        aegisonetail_tls_no_verify: false,
     });
     const { dirty: unsaved, markClean, restore: restoreForm } = useFormBaseline(form);
     const [errors, setErrors] = useState<Record<string, string>>({});
@@ -251,9 +251,9 @@ export default function EditVdsNodePage() {
                     vnc_upstream_host: vncHost,
                     vnc_upstream_port: vncPort,
                     vnc_upstream_scheme: vncScheme,
-                    feathertail_enabled: Boolean(Number(node.feathertail_enabled ?? 0)),
-                    feathertail_url: node.feathertail_url ?? '',
-                    feathertail_tls_no_verify: Boolean(Number(node.feathertail_tls_no_verify ?? 0)),
+                    aegisonetail_enabled: Boolean(Number(node.aegisonetail_enabled ?? 0)),
+                    aegisonetail_url: node.aegisonetail_url ?? '',
+                    aegisonetail_tls_no_verify: Boolean(Number(node.aegisonetail_tls_no_verify ?? 0)),
                 });
                 setQueryParams(otherParams);
                 markClean();
@@ -303,8 +303,8 @@ export default function EditVdsNodePage() {
             delete formRest.vnc_upstream_scheme;
             const payload: Record<string, unknown> = {
                 ...formRest,
-                feathertail_enabled: form.feathertail_enabled ? 1 : 0,
-                feathertail_tls_no_verify: form.feathertail_tls_no_verify ? 1 : 0,
+                aegisonetail_enabled: form.aegisonetail_enabled ? 1 : 0,
+                aegisonetail_tls_no_verify: form.aegisonetail_tls_no_verify ? 1 : 0,
                 addional_headers: Object.keys(headersMap).length ? JSON.stringify(headersMap) : null,
                 additional_params: Object.keys(paramsMap).length ? JSON.stringify(paramsMap) : null,
             };
@@ -373,7 +373,7 @@ export default function EditVdsNodePage() {
         { value: 'storage', label: t('admin.vdsNodes.tabs.storage'), icon: HardDrive },
         { value: 'ip-pool', label: t('admin.vdsNodes.tabs.ip_pool'), icon: Globe },
         { value: 'templates', label: t('admin.vdsNodes.tabs.templates'), icon: Layers },
-        { value: 'dhcp', label: t('admin.vdsNodes.tabs.feathertail'), icon: Zap },
+        { value: 'dhcp', label: t('admin.vdsNodes.tabs.aegisonetail'), icon: Zap },
         { value: 'firewall', label: t('admin.vdsNodes.tabs.firewall'), icon: Shield },
         { value: 'info', label: t('admin.vdsNodes.tabs.info'), icon: Activity },
     ] as const;
@@ -402,7 +402,7 @@ export default function EditVdsNodePage() {
                             <Wifi className='mr-2 h-4 w-4' />
                             {t('admin.vdsNodes.connection.test_button')}
                         </Button>
-                        <Button size='sm' onClick={handleSave} loading={saving} data-fp-save-shortcut>
+                        <Button size='sm' onClick={handleSave} loading={saving} data-aegisone-save-shortcut>
                             <Save className='mr-2 h-4 w-4' />
                             {t('common.save')}
                         </Button>

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -78,8 +78,8 @@ class TicketAdminNotifier
             return;
         }
 
-        $appName = $config->getSetting(ConfigInterface::APP_NAME, 'FeatherPanel');
-        $appUrl = rtrim($config->getSetting(ConfigInterface::APP_URL, 'https://featherpanel.mythical.systems'), '/');
+        $appName = $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
+        $appUrl = rtrim($config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'), '/');
         $supportUrl = $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems');
 
         $roleIds = Permission::getRoleIdsWithPermission(Permissions::ADMIN_TICKETS_VIEW);

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -14,7 +14,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
 import type { ReactNode } from 'react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import {
     RefreshCw,
     Upload,
@@ -291,7 +291,7 @@ export function FileSelectionBar({
             <div
                 role='toolbar'
                 aria-label={t('files.footer.selected', { count: String(selectedCount) })}
-                className='fp-menu-surface animate-in fade-in slide-in-from-bottom-2 pointer-events-auto flex max-w-full items-center gap-1 rounded-xl border p-1.5 shadow-lg duration-200 motion-reduce:animate-none'
+                className='aegisone-menu-surface animate-in fade-in slide-in-from-bottom-2 pointer-events-auto flex max-w-full items-center gap-1 rounded-xl border p-1.5 shadow-lg duration-200 motion-reduce:animate-none'
             >
                 <button
                     type='button'

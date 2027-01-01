@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -196,7 +196,7 @@ class VdsContextBuilder
         }
 
         // Fallback default prompt
-        return 'You are FeatherPanel VDS AI, an intelligent assistant for FeatherPanel - a modern server management panel with Virtual Dedicated Server (VDS) support. Help users manage their VDS instances, configure settings, and troubleshoot issues.';
+        return 'You are AegisOne VDS AI, an intelligent assistant for AegisOne - a modern server management panel with Virtual Dedicated Server (VDS) support. Help users manage their VDS instances, configure settings, and troubleshoot issues.';
     }
 
     /**

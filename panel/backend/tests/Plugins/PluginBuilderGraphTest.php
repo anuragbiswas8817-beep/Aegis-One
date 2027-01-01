@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -82,8 +82,8 @@ class PluginBuilderGraphTest extends TestCase
         $php = PluginBuilderGraph::compile($spec, 'welcome', 'route');
         $this->assertStringContainsString('PluginGraphRuntime::run', $php);
         $this->assertStringContainsString("'welcome'", $php);
-        $wrapped = "<?php\nfunction _fp_graph_compile_check(\$request = null, \$uuidShort = null, \$args = null, \$value = null) {\n" . $php . "\n}\n";
-        $file = tempnam(sys_get_temp_dir(), 'fp-graph-') . '.php';
+        $wrapped = "<?php\nfunction _aegisone_graph_compile_check(\$request = null, \$uuidShort = null, \$args = null, \$value = null) {\n" . $php . "\n}\n";
+        $file = tempnam(sys_get_temp_dir(), 'aegisone-graph-') . '.php';
         file_put_contents($file, $wrapped);
         $output = [];
         $code = 0;
@@ -121,7 +121,7 @@ class PluginBuilderGraphTest extends TestCase
                 'version' => '1.0.0',
                 'flags' => ['hasEvents'],
                 'target' => 'v1.5.6',
-                'icon' => 'https://github.com/featherpanel-com.png',
+                'icon' => 'https://github.com/aegisone-com.png',
                 'dependencies' => [],
                 'requiredConfigs' => [],
             ],
@@ -349,7 +349,7 @@ class PluginBuilderGraphTest extends TestCase
                 'version' => '1.0.0',
                 'flags' => ['hasEvents'],
                 'target' => 'v1.5.6',
-                'icon' => 'https://github.com/featherpanel-com.png',
+                'icon' => 'https://github.com/aegisone-com.png',
                 'dependencies' => [],
                 'requiredConfigs' => [],
             ],
@@ -384,7 +384,7 @@ class PluginBuilderGraphTest extends TestCase
                 'version' => '1.0.0',
                 'flags' => ['hasEvents'],
                 'target' => 'v1.5.6',
-                'icon' => 'https://github.com/featherpanel-com.png',
+                'icon' => 'https://github.com/aegisone-com.png',
                 'dependencies' => [],
                 'requiredConfigs' => [],
             ],
@@ -447,7 +447,7 @@ class PluginBuilderGraphTest extends TestCase
                 'version' => '1.0.0',
                 'flags' => ['hasEvents'],
                 'target' => 'v1.5.6',
-                'icon' => 'https://github.com/featherpanel-com.png',
+                'icon' => 'https://github.com/aegisone-com.png',
                 'dependencies' => [],
                 'requiredConfigs' => [],
             ],

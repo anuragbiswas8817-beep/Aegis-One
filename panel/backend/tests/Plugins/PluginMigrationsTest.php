@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ class PluginMigrationsTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->tmpDir = sys_get_temp_dir() . '/fp-plugin-mig-' . uniqid('', true);
+        $this->tmpDir = sys_get_temp_dir() . '/aegisone-plugin-mig-' . uniqid('', true);
         mkdir($this->tmpDir . '/Migrations', 0777, true);
         file_put_contents($this->tmpDir . '/Migrations/001_init.sql', 'SELECT 1;');
         file_put_contents($this->tmpDir . '/Migrations/002_next.sql', 'SELECT 2;');
@@ -73,7 +73,7 @@ class PluginMigrationsTest extends TestCase
 
         $identifier = 'testmig' . substr(sha1($this->tmpDir), 0, 8);
         $pdo = Database::getPdoConnection();
-        $pdo->prepare('DELETE FROM featherpanel_migrations WHERE script LIKE :prefix')->execute([
+        $pdo->prepare('DELETE FROM aegisone_migrations WHERE script LIKE :prefix')->execute([
             ':prefix' => 'addon:' . $identifier . ':%',
         ]);
 
@@ -93,7 +93,7 @@ class PluginMigrationsTest extends TestCase
         $this->assertSame(2, $cleanup['migrations']);
         $this->assertSame(['001_init.sql', '002_next.sql'], PluginMigrations::pending($identifier, $this->tmpDir, $pdo));
 
-        $pdo->prepare('DELETE FROM featherpanel_migrations WHERE script LIKE :prefix')->execute([
+        $pdo->prepare('DELETE FROM aegisone_migrations WHERE script LIKE :prefix')->execute([
             ':prefix' => 'addon:' . $identifier . ':%',
         ]);
     }

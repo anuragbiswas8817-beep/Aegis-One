@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,9 +24,9 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { Button } from '@/components/aegisoneui/Button';
 import type { BandwidthDay } from '@/components/bandwidth/BandwidthDailyChart';
 import { BandwidthPeriodSummary, type BandwidthReport } from '@/components/bandwidth/BandwidthPeriodSummary';
 import { supportsDaemonFeature } from '@/lib/daemonCapabilities';
@@ -155,7 +155,7 @@ export default function ServerBandwidthPage() {
             {report && (
                 <>
                     {report.node.state === 'unavailable' && (
-                        <div className='fp-surface-inset flex items-start gap-3 rounded-lg border p-4'>
+                        <div className='aegisone-surface-inset flex items-start gap-3 rounded-lg border p-4'>
                             <Info className='mt-0.5 h-5 w-5 shrink-0 text-amber-500' />
                             <p className='text-muted-foreground text-sm'>{t('bandwidth.node_unavailable')}</p>
                         </div>

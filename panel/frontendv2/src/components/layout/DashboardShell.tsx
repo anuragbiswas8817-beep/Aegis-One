@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -35,7 +35,7 @@ import PanelDebugConsole from '@/components/global-search/DeferredPanelDebugCons
 import { GlobalSearchProvider } from '@/contexts/GlobalSearchContext';
 import { PanelDebugProvider } from '@/contexts/PanelDebugContext';
 import { PluginSlot } from '@/components/plugins/PluginSlot';
-import { PluginPageOverrideGate } from '@/components/plugins/FeatherPanelHost';
+import { PluginPageOverrideGate } from '@/components/plugins/AegisOneHost';
 
 import { usePluginRoutes, getPluginPaths } from '@/hooks/usePluginRoutes';
 
@@ -144,19 +144,19 @@ export default function DashboardShell({ children }: { children: React.ReactNode
                                     ? 'overflow-clip'
                                     : 'custom-scrollbar overflow-x-hidden overflow-y-auto overscroll-y-contain',
                             )}
-                            data-fp-dashboard-shell
+                            data-aegisone-dashboard-shell
                         >
                             <div
                                 className={cn(
-                                    'fp-chrome-motion flex min-h-0 min-w-0 flex-1 flex-col',
+                                    'aegisone-chrome-motion flex min-h-0 min-w-0 flex-1 flex-col',
                                     // One width token shared by the page column and the navbar so their edges line up.
                                     useFullBleedLayout
-                                        ? '[--fp-content-max:none]'
+                                        ? '[--aegisone-content-max:none]'
                                         : isServerOrWebSpacePage
-                                          ? '[--fp-content-max:100rem]'
+                                          ? '[--aegisone-content-max:100rem]'
                                           : isTicketDetailPage
-                                            ? '[--fp-content-max:112rem]'
-                                            : '[--fp-content-max:80rem]',
+                                            ? '[--aegisone-content-max:112rem]'
+                                            : '[--aegisone-content-max:80rem]',
                                     !hideAppChrome &&
                                         getShellContentInset({
                                             chromeLayout,
@@ -187,7 +187,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
                                 >
                                     <main
                                         className={cn(
-                                            'fp-shell-main flex min-h-0 flex-1 flex-col',
+                                            'aegisone-shell-main flex min-h-0 flex-1 flex-col',
                                             useFullBleedLayout
                                                 ? 'overflow-hidden p-0'
                                                 : cn(
@@ -205,7 +205,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
                                             className={cn(
                                                 'flex w-full flex-col',
                                                 useFullBleedLayout ? 'h-full min-h-0 flex-1' : 'min-h-full flex-1',
-                                                !useFullBleedLayout && 'mx-auto max-w-(--fp-content-max)',
+                                                !useFullBleedLayout && 'mx-auto max-w-(--aegisone-content-max)',
                                             )}
                                         >
                                             <PluginSlot id='shell.page-header' className='contents'>

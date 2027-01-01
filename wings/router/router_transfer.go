@@ -6,7 +6,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
-	"github.com/mythicalltd/featherwings/internal/metrics"
+	"github.com/mythicalltd/aegisonewings/internal/metrics"
 	"io"
 	"mime"
 	"mime/multipart"
@@ -20,14 +20,14 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/firewall"
-	"github.com/mythicalltd/featherwings/router/middleware"
-	"github.com/mythicalltd/featherwings/router/tokens"
-	"github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/server/filesystem/quotas"
-	"github.com/mythicalltd/featherwings/server/installer"
-	"github.com/mythicalltd/featherwings/server/transfer"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/firewall"
+	"github.com/mythicalltd/aegisonewings/router/middleware"
+	"github.com/mythicalltd/aegisonewings/router/tokens"
+	"github.com/mythicalltd/aegisonewings/server"
+	"github.com/mythicalltd/aegisonewings/server/filesystem/quotas"
+	"github.com/mythicalltd/aegisonewings/server/installer"
+	"github.com/mythicalltd/aegisonewings/server/transfer"
 )
 
 // incomingClaims holds the IDs of servers an incoming transfer request is working
@@ -382,7 +382,7 @@ out:
 			case name == "checksum", strings.HasPrefix(name, "checksum_archive"):
 				trnsfr.Log().Debug("received archive checksum")
 				// Always consume the checksum part if present so the body is fully read.
-				// Calagopus sends "checksum"; FeatherWings historically sent "checksum_archive".
+				// Calagopus sends "checksum"; AegisOneWings historically sent "checksum_archive".
 				checksumData, err := readTransferChecksum(p)
 				if err != nil {
 					if errors.Is(err, errChecksumTooLarge) {

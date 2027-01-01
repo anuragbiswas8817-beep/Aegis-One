@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -36,7 +36,7 @@ export function DropdownMenuContent({
             transition
             anchor={align === 'end' ? 'bottom end' : 'bottom start'}
             className={cn(
-                'fp-menu-surface fp-menu-anim z-50 min-w-32 overflow-hidden rounded-lg border p-1 focus:outline-none',
+                'aegisone-menu-surface aegisone-menu-anim z-50 min-w-32 overflow-hidden rounded-lg border p-1 focus:outline-none',
                 className,
             )}
         >
@@ -77,7 +77,7 @@ export function DropdownMenuItem({
 }
 
 export function DropdownMenuSeparator({ className }: { className?: string }) {
-    return <div className={cn('-mx-1 my-1 h-px bg-[var(--fp-surface-border)]', className)} />;
+    return <div className={cn('-mx-1 my-1 h-px bg-[var(--aegisone-surface-border)]', className)} />;
 }
 
 export function DropdownMenuLabel({ children, className }: { children: React.ReactNode; className?: string }) {

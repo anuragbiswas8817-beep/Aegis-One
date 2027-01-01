@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
  */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import axios from 'axios';
 import { WebSpaceInstallConsole } from '@/components/webspace/WebSpaceInstallConsole';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 
 export default function AdminWebSpaceInstallPage() {
     const params = useParams();

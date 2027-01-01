@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -21,11 +21,11 @@ import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Select } from '@/components/ui/select-native';
 import { Label } from '@/components/ui/label';
 import { WebHostingAlphaNotice } from '@/components/admin/WebHostingAlphaNotice';
@@ -66,7 +66,7 @@ import {
     getFirstWebNodeErrorTab,
     getWebNodeTabLabelKey,
 } from '../types';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 
 interface Location {
@@ -284,7 +284,7 @@ export default function CreateWebNodePage() {
                             <ArrowLeft className='mr-2 h-4 w-4' />
                             {t('common.back')}
                         </Button>
-                        <Button onClick={() => handleSubmit()} loading={loading} data-fp-save-shortcut>
+                        <Button onClick={() => handleSubmit()} loading={loading} data-aegisone-save-shortcut>
                             <Save className='mr-2 h-4 w-4' />
                             {t('admin.webNodes.form.submit_create')}
                         </Button>
@@ -492,7 +492,7 @@ export default function CreateWebNodePage() {
                             )}
                         </div>
                     ) : (
-                        <form onSubmit={handleCreateLocationInline} className='mt-4 space-y-4' data-fp-save-shortcut>
+                        <form onSubmit={handleCreateLocationInline} className='mt-4 space-y-4' data-aegisone-save-shortcut>
                             <p className='text-muted-foreground text-xs'>
                                 {t('admin.webNodes.form.create_location_hint')}
                             </p>

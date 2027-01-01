@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,15 +25,15 @@ use App\Config\ConfigInterface;
 use App\Helpers\DemoCloudHelper;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Services\FeatherCloud\FeatherCloudClient;
-use App\Services\FeatherCloud\FeatherPanelPremium;
-use App\Services\FeatherCloud\MythicMemberResolver;
-use App\Services\FeatherCloud\FeatherCloudException;
+use App\Services\AegisOneCloud\AegisOneCloudClient;
+use App\Services\AegisOneCloud\AegisOnePremium;
+use App\Services\AegisOneCloud\MythicMemberResolver;
+use App\Services\AegisOneCloud\AegisOneCloudException;
 
 class CloudV1Controller
 {
-    public const CACHE_SUMMARY = 'feathercloud:sync:summary';
-    public const CACHE_PRODUCTS = 'feathercloud:sync:products';
+    public const CACHE_SUMMARY = 'aegisonecloud:sync:summary';
+    public const CACHE_PRODUCTS = 'aegisonecloud:sync:products';
 
     #[OA\Get(
         path: '/api/cloud/v1/status',
@@ -63,14 +63,14 @@ class CloudV1Controller
 
         $config = App::getInstance(true)->getConfig();
 
-        $teamUuid = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_TEAM_UUID, '') ?? ''));
-        $mythicUserId = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_AUTHORIZER_MYTHIC_USER_ID, '') ?? ''));
-        $linkedAt = $config->getSetting(ConfigInterface::FEATHERCLOUD_LINKED_AT, null);
-        $lastSyncedAt = $config->getSetting(ConfigInterface::FEATHERCLOUD_LAST_SYNCED_AT, null);
-        $hasIdentity = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PUBLIC_KEY, '') ?? '')) !== ''
-            && trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_PRIVATE_KEY, '') ?? '')) !== '';
-        $hasAccess = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PUBLIC_KEY, '') ?? '')) !== ''
-            && trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_ACCESS_PRIVATE_KEY, '') ?? '')) !== '';
+        $teamUuid = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_TEAM_UUID, '') ?? ''));
+        $mythicUserId = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_MYTHIC_USER_ID, '') ?? ''));
+        $linkedAt = $config->getSetting(ConfigInterface::AEGISONECLOUD_LINKED_AT, null);
+        $lastSyncedAt = $config->getSetting(ConfigInterface::AEGISONECLOUD_LAST_SYNCED_AT, null);
+        $hasIdentity = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, '') ?? '')) !== ''
+            && trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, '') ?? '')) !== '';
+        $hasAccess = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, '') ?? '')) !== ''
+            && trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, '') ?? '')) !== '';
 
         $linked = $hasIdentity && ($linkedAt || ($teamUuid !== '' && $mythicUserId !== ''));
 
@@ -79,10 +79,10 @@ class CloudV1Controller
             'has_identity_keys' => $hasIdentity,
             'has_access_keys' => $hasAccess,
             'team_uuid' => $teamUuid !== '' ? $teamUuid : null,
-            'team_name' => $config->getSetting(ConfigInterface::FEATHERCLOUD_TEAM_NAME, '') ?: null,
+            'team_name' => $config->getSetting(ConfigInterface::AEGISONECLOUD_TEAM_NAME, '') ?: null,
             'mythic_user_id' => $mythicUserId !== '' ? $mythicUserId : null,
-            'cloud_id' => $config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_ID, '') ?: null,
-            'cloud_name' => $config->getSetting(ConfigInterface::FEATHERCLOUD_CLOUD_NAME, '') ?: null,
+            'cloud_id' => $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_ID, '') ?: null,
+            'cloud_name' => $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_NAME, '') ?: null,
             'linked_at' => $linkedAt,
             'last_sync_at' => $lastSyncedAt,
             'panel_version' => defined('APP_VERSION') ? (string) APP_VERSION : null,
@@ -101,7 +101,7 @@ class CloudV1Controller
             $result = self::runSync();
 
             return ApiResponse::success($result, 'Cloud sync completed', 200);
-        } catch (FeatherCloudException $e) {
+        } catch (AegisOneCloudException $e) {
             $status = $e->getHttpStatusCode();
             if ($status === 401) {
                 $status = 503;
@@ -118,7 +118,7 @@ class CloudV1Controller
     /**
      * Shared sync used by Mythic → panel and admin UI.
      *
-     * @throws FeatherCloudException
+     * @throws AegisOneCloudException
      *
      * @return array<string, mixed>
      */
@@ -127,27 +127,27 @@ class CloudV1Controller
         DemoCloudHelper::assertAllowed();
 
         $config = App::getInstance(true)->getConfig();
-        $client = new FeatherCloudClient();
+        $client = new AegisOneCloudClient();
 
         if (!$client->isConfigured()) {
-            throw new FeatherCloudException(
+            throw new AegisOneCloudException(
                 'Mythic Panel API identity keys (FCPUB/FCPRIV) are not configured.',
                 'CLOUD_CREDENTIALS_NOT_CONFIGURED',
                 503
             );
         }
 
-        $mythicUserId = trim((string) ($config->getSetting(ConfigInterface::FEATHERCLOUD_AUTHORIZER_MYTHIC_USER_ID, '') ?? ''));
+        $mythicUserId = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_MYTHIC_USER_ID, '') ?? ''));
         if ($mythicUserId !== '') {
             $client = $client->withMemberUserUuid($mythicUserId);
         }
 
         try {
             $summary = $client->getSummary();
-            FeatherPanelPremium::persistFromSummary($summary);
-        } catch (FeatherCloudException $e) {
+            AegisOnePremium::persistFromSummary($summary);
+        } catch (AegisOneCloudException $e) {
             // Keep cached Premium through Mythic outages until expires_at.
-            FeatherPanelPremium::retainOnUpstreamFailure($e);
+            AegisOnePremium::retainOnUpstreamFailure($e);
             throw $e;
         }
 
@@ -166,7 +166,7 @@ class CloudV1Controller
         }
 
         $timestamp = gmdate('c');
-        $config->setSetting(ConfigInterface::FEATHERCLOUD_LAST_SYNCED_AT, $timestamp);
+        $config->setSetting(ConfigInterface::AEGISONECLOUD_LAST_SYNCED_AT, $timestamp);
 
         $purchaseCount = 0;
         if (isset($products['purchases']) && is_array($products['purchases'])) {
@@ -183,9 +183,9 @@ class CloudV1Controller
             'summary' => $summary,
             'purchases_count' => $purchaseCount,
             'members_synced' => $membersSynced,
-            'team_uuid' => $config->getSetting(ConfigInterface::FEATHERCLOUD_TEAM_UUID, '') ?: null,
+            'team_uuid' => $config->getSetting(ConfigInterface::AEGISONECLOUD_TEAM_UUID, '') ?: null,
             'mythic_user_id' => $mythicUserId !== '' ? $mythicUserId : null,
-            'premium' => FeatherPanelPremium::statusPayload(),
+            'premium' => AegisOnePremium::statusPayload(),
         ];
     }
 }

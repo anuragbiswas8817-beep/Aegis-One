@@ -1,4 +1,4 @@
-namespace FeatherCli.Commands.Migrate.Models;
+namespace AegisOneCli.Commands.Migrate.Models;
 
 public class PterodactylLocation
 {

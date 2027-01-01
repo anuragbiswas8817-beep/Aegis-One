@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ use App\Services\Mail\NodeMailProvisioner;
  * Modes:
  * - inventory: panel is source of truth (no remote call)
  * - webhook: POST JSON actions to provision_url with Bearer API key
- * - node: FeatherQuilld docker-mailserver on the linked web node
+ * - node: AegisOneQuilld docker-mailserver on the linked web node
  */
 class RemoteMailProvisioner
 {
@@ -165,7 +165,7 @@ class RemoteMailProvisioner
         $headers = [
             'Content-Type: application/json',
             'Accept: application/json',
-            'User-Agent: FeatherPanel-MailProvisioner/1.0',
+            'User-Agent: AegisOne-MailProvisioner/1.0',
         ];
         $apiKey = trim((string) ($mailHost['provision_api_key'] ?? ''));
         if ($apiKey !== '') {

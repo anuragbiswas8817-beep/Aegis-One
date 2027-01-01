@@ -1,18 +1,18 @@
 #!/bin/bash
-# LEGACY: only installer/install.bash still runs this. FeatherCli installs, updates and removes
+# LEGACY: only installer/install.bash still runs this. AegisOneCli installs, updates and removes
 # source installs natively (cli/Installer/Services/SourcePanelService.cs); change both until install.bash is retired.
 
 set -euo pipefail
 
-PANEL_DIR="${PANEL_DIR:-/var/www/featherpanel}"
-NEXT_SERVICE_NAME="${NEXT_SERVICE_NAME:-featherpanel-next}"
-RUNNER_SERVICE_NAME="${RUNNER_SERVICE_NAME:-featherpanel-async-runner}"
-MCP_SERVICE_NAME="${MCP_SERVICE_NAME:-featherpanel-mcp}"
-BACKEND_SERVICE_NAME="${BACKEND_SERVICE_NAME:-featherpanel-backend}"
-NGINX_SITE_NAME="${NGINX_SITE_NAME:-FeatherPanel.conf}"
+PANEL_DIR="${PANEL_DIR:-/var/www/aegisone}"
+NEXT_SERVICE_NAME="${NEXT_SERVICE_NAME:-aegisone-next}"
+RUNNER_SERVICE_NAME="${RUNNER_SERVICE_NAME:-aegisone-async-runner}"
+MCP_SERVICE_NAME="${MCP_SERVICE_NAME:-aegisone-mcp}"
+BACKEND_SERVICE_NAME="${BACKEND_SERVICE_NAME:-aegisone-backend}"
+NGINX_SITE_NAME="${NGINX_SITE_NAME:-AegisOne.conf}"
 NGINX_SITE_AVAILABLE="/etc/nginx/sites-available/${NGINX_SITE_NAME}"
 NGINX_SITE_ENABLED="/etc/nginx/sites-enabled/${NGINX_SITE_NAME}"
-CRON_FILE="${CRON_FILE:-/etc/cron.d/featherpanel}"
+CRON_FILE="${CRON_FILE:-/etc/cron.d/aegisone}"
 
 REMOVE_DATA="${REMOVE_DATA:-false}"
 
@@ -41,8 +41,8 @@ remove_services() {
     rm -f "/etc/systemd/system/${RUNNER_SERVICE_NAME}.service"
     rm -f "/etc/systemd/system/${MCP_SERVICE_NAME}.service"
     rm -f "/etc/systemd/system/${BACKEND_SERVICE_NAME}.service"
-    rm -f /etc/featherpanel/backend.env /etc/php-zts/conf.d/99-featherpanel.ini
-    rmdir /etc/featherpanel 2>/dev/null || true
+    rm -f /etc/aegisone/backend.env /etc/php-zts/conf.d/99-aegisone.ini
+    rmdir /etc/aegisone 2>/dev/null || true
     systemctl daemon-reload
 }
 

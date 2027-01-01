@@ -1,11 +1,11 @@
-using FeatherCli.Installer.Core;
-using FeatherCli.Installer.Flows;
-using FeatherCli.Installer.Platform;
-using FeatherCli.Installer.Services;
-using FeatherCli.Installer.Ui;
+using AegisOneCli.Installer.Core;
+using AegisOneCli.Installer.Flows;
+using AegisOneCli.Installer.Platform;
+using AegisOneCli.Installer.Services;
+using AegisOneCli.Installer.Ui;
 using Spectre.Console;
 
-namespace FeatherCli.Installer.Tui;
+namespace AegisOneCli.Installer.Tui;
 
 /// <summary>Interactive operations behind TUI actions (run in normal terminal mode).</summary>
 public static class Ops
@@ -35,30 +35,30 @@ public static class Ops
         AnsiConsole.Write(new Panel(new Markup(
                 "Source installs put PHP (FrankenPHP), Node.js, MariaDB, Redis and Rust directly on this server\n" +
                 "and build the panel from its git repository.\n" +
-                "[yellow]They get best-effort support only.[/] Docker is the recommended way to run FeatherPanel."))
+                "[yellow]They get best-effort support only.[/] Docker is the recommended way to run AegisOne."))
             .Header("[yellow] source install [/]").BorderColor(Theme.Warn).Border(BoxBorder.Rounded));
         if (!o.Yes && !Ask.Confirm("Continue with a source install?", false)) return null;
 
         var plan = new SourcePlan();
-        var devEnv = InstallerOptions.Env("FP_DEV");
+        var devEnv = InstallerOptions.Env("AEGISONE_DEV");
         plan.UseDev = o.UseDev || devEnv is "true" or "1" || (devEnv == null && Ask.Select("Version", new List<Choice<bool>>
         {
             new(false, "Latest stable release"),
             new(true, "Development branch"),
         }, false));
-        if (plan.UseDev) plan.Branch = o.DevBranch ?? InstallerOptions.Env("FP_DEV_BRANCH") ?? Ask.Text("Branch", "develop");
+        if (plan.UseDev) plan.Branch = o.DevBranch ?? InstallerOptions.Env("AEGISONE_DEV_BRANCH") ?? Ask.Text("Branch", "develop");
 
-        var access = InstallerOptions.Env("FP_ACCESS_METHOD");
+        var access = InstallerOptions.Env("AEGISONE_ACCESS_METHOD");
         plan.CloudflareTunnel = access == "1" || (access == null && Ask.Confirm("Serve the panel through a Cloudflare Tunnel?", false));
         if (plan.CloudflareTunnel)
         {
-            plan.TunnelToken = InstallerOptions.Env("FP_CF_TUNNEL_TOKEN") ?? Ask.Secret("Cloudflare Tunnel token");
+            plan.TunnelToken = InstallerOptions.Env("AEGISONE_CF_TUNNEL_TOKEN") ?? Ask.Secret("Cloudflare Tunnel token");
             return plan;
         }
-        plan.Domain = InstallerOptions.Env("FP_DOMAIN") ?? Ask.Text("Panel domain (e.g. panel.example.com)", validate: Ask.Domain);
-        var ssl = InstallerOptions.Env("FP_SSL")?.ToLowerInvariant();
+        plan.Domain = InstallerOptions.Env("AEGISONE_DOMAIN") ?? Ask.Text("Panel domain (e.g. panel.example.com)", validate: Ask.Domain);
+        var ssl = InstallerOptions.Env("AEGISONE_SSL")?.ToLowerInvariant();
         plan.Ssl = ssl != null ? ssl is "y" or "yes" or "true" or "1" : Ask.Confirm("Get a free Let's Encrypt certificate (HTTPS)?", true);
-        if (plan.Ssl) plan.Email = InstallerOptions.Env("FP_EMAIL") ?? Ask.Text("Email for certificate notices", $"admin@{plan.Domain}", Ask.Email);
+        if (plan.Ssl) plan.Email = InstallerOptions.Env("AEGISONE_EMAIL") ?? Ask.Text("Email for certificate notices", $"admin@{plan.Domain}", Ask.Email);
         return plan;
     }
 
@@ -66,12 +66,12 @@ public static class Ops
     {
         if (File.Exists(InstallerPaths.ComposeFile))
         {
-            AnsiConsole.MarkupLine($"[red]A Docker install of FeatherPanel lives in {InstallerPaths.PanelRoot}.[/] Uninstall it before installing from source.");
+            AnsiConsole.MarkupLine($"[red]A Docker install of AegisOne lives in {InstallerPaths.PanelRoot}.[/] Uninstall it before installing from source.");
             return false;
         }
         var plan = AskSourcePlan(app.Options);
         if (plan == null) return false;
-        return await Run("Installing FeatherPanel from source", SourcePanelService.InstallSteps(app.System, plan).ToArray());
+        return await Run("Installing AegisOne from source", SourcePanelService.InstallSteps(app.System, plan).ToArray());
     }
 
     public static async Task<bool> SourceUpdateAsync(InstallerOptions o)
@@ -99,7 +99,7 @@ public static class Ops
             }
             discard = true;
         }
-        return await Run("Updating FeatherPanel (source)", SourcePanelService.UpdateSteps(plan, discard).ToArray());
+        return await Run("Updating AegisOne (source)", SourcePanelService.UpdateSteps(plan, discard).ToArray());
     }
 
     public static async Task UpdatePanelAsync(AppState app)
@@ -116,22 +116,22 @@ public static class Ops
     {
         if (SourcePanelService.Mode() == "source")
         {
-            if (!Ask.TypeToConfirm("Remove the source install of FeatherPanel?", "yes")) return;
+            if (!Ask.TypeToConfirm("Remove the source install of AegisOne?", "yes")) return;
             var removeFiles = Ask.Confirm($"Also delete {InstallerPaths.PanelRoot} (code, uploads, .env)? The database is kept either way.", false, "Delete", "Keep", danger: true);
-            await Run("Uninstalling FeatherPanel (source)", SourcePanelService.RemoveSteps(removeFiles).ToArray());
+            await Run("Uninstalling AegisOne (source)", SourcePanelService.RemoveSteps(removeFiles).ToArray());
             return;
         }
 
         AnsiConsole.Write(new Panel(new Markup(
-                "This permanently deletes:\n  [red]•[/] all FeatherPanel containers [bold]and their volumes (database, uploads)[/]\n" +
+                "This permanently deletes:\n  [red]•[/] all AegisOne containers [bold]and their volumes (database, uploads)[/]\n" +
                 "  [red]•[/] .env secrets and docker-compose.yml\n  [red]•[/] the Cloudflare Tunnel and its DNS record (if set up here)\n" +
-                "  [red]•[/] the host updater service and the 'featherpanel' command\n\n" +
-                "[grey]backups/ and migrations/ in /var/www/featherpanel are kept.[/]"))
+                "  [red]•[/] the host updater service and the 'aegisone' command\n\n" +
+                "[grey]backups/ and migrations/ in /var/www/aegisone are kept.[/]"))
             .Header("[red] uninstall [/]").BorderColor(Theme.Bad).Border(BoxBorder.Rounded));
         if (Ask.Confirm("Create a backup first?", true))
             await Run("Backup before uninstall", new InstallStep("Create panel backup", async ctx => ctx.Note(Path.GetFileName(await PanelBackupService.CreateAsync(ArchiveKind.Backup, ctx.Log, ctx.Note, ctx.Progress)))) { Optional = true });
-        if (!Ask.TypeToConfirm("Really uninstall FeatherPanel?", "uninstall")) return;
-        await Run("Uninstalling FeatherPanel", new InstallStep("Remove containers, volumes and files", ctx => DockerPanelService.UninstallAsync(ctx.Log)));
+        if (!Ask.TypeToConfirm("Really uninstall AegisOne?", "uninstall")) return;
+        await Run("Uninstalling AegisOne", new InstallStep("Remove containers, volumes and files", ctx => DockerPanelService.UninstallAsync(ctx.Log)));
     }
 
     public static Task ComposeAsync(string action) =>
@@ -162,9 +162,9 @@ public static class Ops
 
     public static async Task<bool> TunnelSetupAsync(AppState app)
     {
-        // FP_CF_MODE / FP_TUNNEL_TOKEN match install.bash, so panel-generated commands keep working.
-        var envToken = InstallerOptions.Env("FP_TUNNEL_TOKEN");
-        var mode = InstallerOptions.Env("FP_CF_MODE") switch
+        // AEGISONE_CF_MODE / AEGISONE_TUNNEL_TOKEN match install.bash, so panel-generated commands keep working.
+        var envToken = InstallerOptions.Env("AEGISONE_TUNNEL_TOKEN");
+        var mode = InstallerOptions.Env("AEGISONE_CF_MODE") switch
         {
             "1" => 1,
             "2" => 2,
@@ -199,9 +199,9 @@ public static class Ops
             .Header(" requirements ").BorderColor(Theme.Accent).Border(BoxBorder.Rounded));
 
         var saved = EnvFile.Read();
-        var email = InstallerOptions.Env("FP_EMAIL") ?? Ask.Text("Cloudflare account email", saved.GetValueOrDefault("CF_EMAIL"), Ask.Email);
-        var key = InstallerOptions.Env("FP_API_KEY") ?? Ask.Secret("Global API key");
-        var host = InstallerOptions.Env("FP_HOSTNAME") ?? Ask.Text("Hostname for the panel", saved.GetValueOrDefault("CF_HOSTNAME") ?? ReverseProxyService.FindConfiguredDomain(), Ask.Domain);
+        var email = InstallerOptions.Env("AEGISONE_EMAIL") ?? Ask.Text("Cloudflare account email", saved.GetValueOrDefault("CF_EMAIL"), Ask.Email);
+        var key = InstallerOptions.Env("AEGISONE_API_KEY") ?? Ask.Secret("Global API key");
+        var host = InstallerOptions.Env("AEGISONE_HOSTNAME") ?? Ask.Text("Hostname for the panel", saved.GetValueOrDefault("CF_HOSTNAME") ?? ReverseProxyService.FindConfiguredDomain(), Ask.Domain);
         var cf = new CloudflareService(email, key);
 
         IReadOnlyList<CfAccount> accounts = Array.Empty<CfAccount>();
@@ -432,8 +432,8 @@ public static class Ops
     public static async Task<bool> DaemonInstallAsync(Daemon d, bool configure = true)
     {
         // install.bash names for the panel's quick-install commands.
-        if (InstallerOptions.Env($"FP_{d.Id.ToUpperInvariant()}_SKIP_CONFIGURE") is "1" or "true" or "yes") configure = false;
-        var channelEnv = InstallerOptions.Env($"FP_{d.Id.ToUpperInvariant()}_CHANNEL")?.ToLowerInvariant();
+        if (InstallerOptions.Env($"AEGISONE_{d.Id.ToUpperInvariant()}_SKIP_CONFIGURE") is "1" or "true" or "yes") configure = false;
+        var channelEnv = InstallerOptions.Env($"AEGISONE_{d.Id.ToUpperInvariant()}_CHANNEL")?.ToLowerInvariant();
         var nightly = channelEnv is "nightly" or "dev" || (channelEnv == null && Ask.Select("Channel", new List<Choice<bool>>
         {
             new(false, "Stable", "(published releases)"),
@@ -445,17 +445,17 @@ public static class Ops
         if (!await new StepRunner($"Installing {d.Title}", steps).RunAsync()) return false;
         if (!configure) return true;
 
-        if (d == Daemon.Quilld && Theme.Interactive && Ask.Confirm("Run the FeatherQuilld setup wizard now?", true))
+        if (d == Daemon.Quilld && Theme.Interactive && Ask.Confirm("Run the AegisOneQuilld setup wizard now?", true))
             await DaemonConfigureAsync(d);
-        if (d == Daemon.Tail && InstallerOptions.Env("FP_TAIL_TOKEN") == null && Theme.Interactive)
+        if (d == Daemon.Tail && InstallerOptions.Env("AEGISONE_TAIL_TOKEN") == null && Theme.Interactive)
             await TailTokenAsync();
         if (d == Daemon.Nest && !DaemonService.NestConfigured()
-            && (InstallerOptions.Env("FP_NEST_PUBLIC_HOST") != null || (Theme.Interactive && Ask.Confirm("Configure FeatherNest now?", true))))
+            && (InstallerOptions.Env("AEGISONE_NEST_PUBLIC_HOST") != null || (Theme.Interactive && Ask.Confirm("Configure AegisOneNest now?", true))))
             await NestConfigureAsync();
         if (d == Daemon.Proxy)
         {
-            if (DaemonService.ProxyConfigured()) await Shell.RunAsync("systemctl", new[] { "enable", "--now", "featherproxy" });
-            else if (Theme.Interactive && Ask.Confirm("Set up this node for FeatherProxy now?", true)) await ProxyConfigureAsync();
+            if (DaemonService.ProxyConfigured()) await Shell.RunAsync("systemctl", new[] { "enable", "--now", "aegisoneproxy" });
+            else if (Theme.Interactive && Ask.Confirm("Set up this node for AegisOneProxy now?", true)) await ProxyConfigureAsync();
         }
         return true;
     }
@@ -470,22 +470,22 @@ public static class Ops
 
     public static async Task TailTokenAsync()
     {
-        AnsiConsole.MarkupLine("[grey]Create the Proxmox node in the panel; it shows the API token for FeatherTail.[/]");
-        var token = Ask.Text("FeatherTail API token (empty to skip)", "");
+        AnsiConsole.MarkupLine("[grey]Create the Proxmox node in the panel; it shows the API token for AegisOneTail.[/]");
+        var token = Ask.Text("AegisOneTail API token (empty to skip)", "");
         if (token.Length == 0) return;
         var bind = Ask.Text("Listen address", "0.0.0.0:8686");
         DaemonService.ConfigureTailFromEnv(m => AnsiConsole.MarkupLine($"[grey]{Markup.Escape(m)}[/]"), token, bind);
-        await Shell.RunAsync("systemctl", new[] { "restart", "feathertail" });
-        AnsiConsole.MarkupLine("[green]✓[/] FeatherTail restarted with the new token.");
+        await Shell.RunAsync("systemctl", new[] { "restart", "aegisonetail" });
+        AnsiConsole.MarkupLine("[green]✓[/] AegisOneTail restarted with the new token.");
     }
 
     /// <summary>
-    /// `feathernest configure --public-host H` writes config.yml with a fresh API token; then the agent starts.
-    /// The host is what game servers and users connect to (FP_NEST_PUBLIC_HOST for unattended installs).
+    /// `aegisonenest configure --public-host H` writes config.yml with a fresh API token; then the agent starts.
+    /// The host is what game servers and users connect to (AEGISONE_NEST_PUBLIC_HOST for unattended installs).
     /// </summary>
     public static async Task NestConfigureAsync()
     {
-        var host = InstallerOptions.Env("FP_NEST_PUBLIC_HOST");
+        var host = InstallerOptions.Env("AEGISONE_NEST_PUBLIC_HOST");
         if (host == null)
         {
             var guess = (await SystemInfo.DetectPublicIpsAsync()).V4 ?? Environment.MachineName;
@@ -494,36 +494,36 @@ public static class Ops
         }
         if (DaemonService.NestConfigured() && !Ask.Confirm($"{DaemonService.NestConfig} exists. Write a new one (new API token)?", false))
         {
-            await Shell.RunAsync("systemctl", new[] { "enable", "--now", "feathernest" });
+            await Shell.RunAsync("systemctl", new[] { "enable", "--now", "aegisonenest" });
             return;
         }
-        var ok = await Run("Configuring FeatherNest",
-            new InstallStep($"feathernest configure --public-host {host}", async ctx =>
+        var ok = await Run("Configuring AegisOneNest",
+            new InstallStep($"aegisonenest configure --public-host {host}", async ctx =>
             {
-                var r = await Shell.RunAsync("feathernest", new[] { "configure", "--public-host", host }, ctx.Log);
-                if (!r.Ok) throw new InstallerException("feathernest configure failed.", r.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries).LastOrDefault());
+                var r = await Shell.RunAsync("aegisonenest", new[] { "configure", "--public-host", host }, ctx.Log);
+                if (!r.Ok) throw new InstallerException("aegisonenest configure failed.", r.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries).LastOrDefault());
             }),
-            new InstallStep("Enable and start feathernest", async ctx =>
+            new InstallStep("Enable and start aegisonenest", async ctx =>
             {
-                await Shell.RunAsync("systemctl", new[] { "enable", "feathernest" }, ctx.Log);
-                await Shell.RunAsync("systemctl", new[] { "restart", "feathernest" }, ctx.Log);
-                if (!await Shell.ServiceActiveAsync("feathernest"))
-                    throw new InstallerException("feathernest did not start.", "Check 'journalctl -u feathernest -n 50'.");
+                await Shell.RunAsync("systemctl", new[] { "enable", "aegisonenest" }, ctx.Log);
+                await Shell.RunAsync("systemctl", new[] { "restart", "aegisonenest" }, ctx.Log);
+                if (!await Shell.ServiceActiveAsync("aegisonenest"))
+                    throw new InstallerException("aegisonenest did not start.", "Check 'journalctl -u aegisonenest -n 50'.");
             }));
         if (ok)
-            AnsiConsole.MarkupLine($"[green]✓[/] FeatherNest runs. Add this node in FeatherPanel with the API token from [bold]{DaemonService.NestConfig}[/] [grey](api section)[/].");
+            AnsiConsole.MarkupLine($"[green]✓[/] AegisOneNest runs. Add this node in AegisOne with the API token from [bold]{DaemonService.NestConfig}[/] [grey](api section)[/].");
     }
 
     /// <summary>Shows the node's WireGuard key, opens config.yml in an editor, opens UDP 51830 and starts the agent.</summary>
     public static async Task ProxyConfigureAsync()
     {
-        var key = (await Shell.RunAsync("featherproxy", new[] { "key" })).Output.Trim().Split('\n').LastOrDefault() ?? "";
+        var key = (await Shell.RunAsync("aegisoneproxy", new[] { "key" })).Output.Trim().Split('\n').LastOrDefault() ?? "";
         AnsiConsole.Write(new Panel(new Markup(
-                "1. In FeatherPanel open [bold]Admin → Private networks → Mesh nodes[/] and add this node.\n" +
-                (key.Length > 0 ? $"2. Paste this node's WireGuard public key there:\n   [bold]{Markup.Escape(key)}[/]\n" : "2. Run [bold]featherproxy key[/] and paste the key into the panel.\n") +
+                "1. In AegisOne open [bold]Admin → Private networks → Mesh nodes[/] and add this node.\n" +
+                (key.Length > 0 ? $"2. Paste this node's WireGuard public key there:\n   [bold]{Markup.Escape(key)}[/]\n" : "2. Run [bold]aegisoneproxy key[/] and paste the key into the panel.\n") +
                 $"3. Copy the config the panel shows into [bold]{DaemonService.ProxyConfig}[/] (the editor opens next).\n" +
                 $"[grey]Nodes talk over UDP {DaemonService.ProxyWireGuardPort}; the agent API stays on 127.0.0.1:8443 unless you change api.host.[/]"))
-            .Header(" FeatherProxy node setup ").BorderColor(Theme.Accent).Padding(1, 0).Border(BoxBorder.Rounded));
+            .Header(" AegisOneProxy node setup ").BorderColor(Theme.Accent).Padding(1, 0).Border(BoxBorder.Rounded));
 
         DaemonService.PrepareProxyConfig(_ => { });
         if (Ask.Confirm($"Open {DaemonService.ProxyConfig} in an editor now?", true))
@@ -534,22 +534,22 @@ public static class Ops
         }
         if (!DaemonService.ProxyConfigured())
         {
-            AnsiConsole.MarkupLine("[yellow]config.yml has no node_id yet.[/] Paste the panel's node config, then use Daemons → FeatherProxy → Set up node.");
+            AnsiConsole.MarkupLine("[yellow]config.yml has no node_id yet.[/] Paste the panel's node config, then use Daemons → AegisOneProxy → Set up node.");
             return;
         }
-        await Run("Starting FeatherProxy",
+        await Run("Starting AegisOneProxy",
             new InstallStep($"Allow UDP {DaemonService.ProxyWireGuardPort} (WireGuard)", async ctx =>
             {
                 if (!Shell.CommandExists("ufw") || !(await Shell.RunAsync("ufw", new[] { "status" })).Output.Contains("Status: active"))
                     StepContext.Skip("no active ufw; open the port at your provider if it filters traffic");
                 await Shell.RunAsync("ufw", new[] { "allow", $"{DaemonService.ProxyWireGuardPort}/udp" }, ctx.Log);
             }) { Optional = true },
-            new InstallStep("Enable and start featherproxy", async ctx =>
+            new InstallStep("Enable and start aegisoneproxy", async ctx =>
             {
-                await Shell.RunAsync("systemctl", new[] { "enable", "featherproxy" }, ctx.Log);
-                var r = await Shell.RunAsync("systemctl", new[] { "restart", "featherproxy" }, ctx.Log);
-                if (!r.Ok || !await Shell.ServiceActiveAsync("featherproxy"))
-                    throw new InstallerException("featherproxy did not start.", "Check 'journalctl -u featherproxy -n 50' for the config error.");
+                await Shell.RunAsync("systemctl", new[] { "enable", "aegisoneproxy" }, ctx.Log);
+                var r = await Shell.RunAsync("systemctl", new[] { "restart", "aegisoneproxy" }, ctx.Log);
+                if (!r.Ok || !await Shell.ServiceActiveAsync("aegisoneproxy"))
+                    throw new InstallerException("aegisoneproxy did not start.", "Check 'journalctl -u aegisoneproxy -n 50' for the config error.");
             }));
     }
 
@@ -651,10 +651,10 @@ public static class Ops
     public static async Task RemoteDatabaseAsync()
     {
         AnsiConsole.Write(new Panel(new Markup(
-                "Prepares this server as a [bold]Database Host[/] for FeatherPanel:\n" +
+                "Prepares this server as a [bold]Database Host[/] for AegisOne:\n" +
                 "  • MySQL/MariaDB listens on all interfaces (0.0.0.0)\n" +
                 "  • optionally opens 3306/tcp in the firewall\n" +
-                "  • creates a [bold]featherworker[/] user with full privileges for the panel\n\n" +
+                "  • creates a [bold]aegisoneworker[/] user with full privileges for the panel\n\n" +
                 "[yellow]Only expose 3306 to the networks your nodes are on.[/]"))
             .Header(" remote databases ").BorderColor(Theme.Accent).Border(BoxBorder.Rounded));
         var service = await RemoteDatabaseService.ServiceAsync();
@@ -671,7 +671,7 @@ public static class Ops
 
         RemoteDbResult? result = null;
         var ok = await Run("Remote database host",
-            new InstallStep("Configure server and create featherworker", async ctx => result = await RemoteDatabaseService.SetupAsync(install, firewall, rootPassword, ctx.Log)));
+            new InstallStep("Configure server and create aegisoneworker", async ctx => result = await RemoteDatabaseService.SetupAsync(install, firewall, rootPassword, ctx.Log)));
         if (!ok || result == null) return;
         AnsiConsole.Write(new Panel(Draw.KeyValues(
                 ("host", $"[bold]{Markup.Escape(result.Host)}[/]"), ("port", "3306"),

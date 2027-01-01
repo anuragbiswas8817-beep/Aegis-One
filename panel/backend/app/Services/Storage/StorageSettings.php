@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -74,7 +74,7 @@ final class StorageSettings
             [self::S3_USE_BY_DEFAULT, 'false', 'select', 'Store new server backups on this S3 bucket by default instead of the node disk (users can still pick their own destination when bring-your-own storage is enabled).', $bool, 'required|string|in:true,false', 'false'],
             [self::S3_ENDPOINT, '', 'text', 'S3 endpoint URL. Leave empty for AWS (https://s3.<region>.amazonaws.com). Examples: https://<account>.r2.cloudflarestorage.com, https://s3.eu-central-003.backblazeb2.com, https://minio.example.com', [], 'nullable|string|max:255', 'https://s3.eu-central-1.amazonaws.com'],
             [self::S3_REGION, 'us-east-1', 'text', 'Bucket region (use "auto" for Cloudflare R2).', [], 'nullable|string|max:64', 'us-east-1'],
-            [self::S3_BUCKET, '', 'text', 'Bucket name.', [], 'nullable|string|max:255', 'featherpanel-backups'],
+            [self::S3_BUCKET, '', 'text', 'Bucket name.', [], 'nullable|string|max:255', 'aegisone-backups'],
             [self::S3_PREFIX, 'backups', 'text', 'Optional key prefix (folder) inside the bucket.', [], 'nullable|string|max:255', 'backups'],
             [self::S3_ACCESS_KEY, '', 'text', 'Access key ID.', [], 'nullable|string|max:255', 'AKIA...'],
             [self::S3_SECRET_KEY, '', 'password', 'Secret access key (stored encrypted, never sent to nodes).', [], 'nullable|string|max:255', 'Enter secret to change'],
@@ -83,7 +83,7 @@ final class StorageSettings
             [self::MAX_CONCURRENT_UPLOADS, '4', 'number', 'How many parts Wings may upload in parallel (sent to Wings as max_concurrent_uploads).', [], 'required|integer|min:1|max:32', '4'],
             [self::PRESIGN_TTL_MINUTES, '60', 'number', 'How long presigned upload/download URLs stay valid, in minutes.', [], 'required|integer|min:5|max:10080', '60'],
             [self::BYO_ENABLED, 'false', 'select', 'Let users add their own backup storage (Account, Storage) and pick it when creating a backup or schedule. Backups on their own storage do not count toward the server backup limit unless you enable the option below. Custom S3 endpoints must use https and a public address.', $bool, 'required|string|in:true,false', 'false'],
-            [self::BYO_PROVIDERS, 's3', 'text', 'Comma separated providers users may connect. Available: s3, gdrive (Google Drive), dropbox, onedrive, sftp, webdav. OAuth providers also need their client ID and secret below; sftp and webdav also need the relay switch below. Everything except s3 needs FeatherWings with resumable backup uploads on the node.', [], 'nullable|string|max:255', 's3'],
+            [self::BYO_PROVIDERS, 's3', 'text', 'Comma separated providers users may connect. Available: s3, gdrive (Google Drive), dropbox, onedrive, sftp, webdav. OAuth providers also need their client ID and secret below; sftp and webdav also need the relay switch below. Everything except s3 needs AegisOneWings with resumable backup uploads on the node.', [], 'nullable|string|max:255', 's3'],
             [self::BYO_MAX_PER_USER, '3', 'number', 'Maximum storage destinations per user.', [], 'required|integer|min:1|max:50', '3'],
             [self::BYO_COUNT_TOWARD_LIMIT, 'false', 'select', 'Count backups stored on a user\'s own storage toward the server backup limit. Off by default: they use no host disk or bucket space. Rotation never removes a backup from a different storage than the new one.', $bool, 'required|string|in:true,false', 'false'],
             [self::GOOGLE_CLIENT_ID, '', 'text', 'Google Drive: OAuth client ID (Google Cloud console, OAuth client of type "Web application", Drive API enabled). Authorized redirect URI: <panel URL>/api/user/storage-destinations/oauth/gdrive/callback. Only the drive.file scope is requested, so the panel sees just the files it created.', [], 'nullable|string|max:255', '1234-abc.apps.googleusercontent.com'],

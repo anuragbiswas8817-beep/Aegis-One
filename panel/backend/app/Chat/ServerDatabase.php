@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,14 +20,14 @@ namespace App\Chat;
 use App\App;
 
 /**
- * ServerDatabase service/model for CRUD operations on the featherpanel_server_databases table.
+ * ServerDatabase service/model for CRUD operations on the aegisone_server_databases table.
  */
 class ServerDatabase
 {
     /**
      * @var string The server_databases table name
      */
-    private static string $table = 'featherpanel_server_databases';
+    private static string $table = 'aegisone_server_databases';
 
     /**
      * Create a new server database.
@@ -362,8 +362,8 @@ class ServerDatabase
                        COALESCE(sd.nest_host, dh.database_host) as database_host,
                        COALESCE(sd.nest_port, dh.database_port) as database_port
                 FROM ' . self::$table . ' sd
-                LEFT JOIN featherpanel_servers s ON sd.server_id = s.id
-                LEFT JOIN featherpanel_databases dh ON sd.database_host_id = dh.id
+                LEFT JOIN aegisone_servers s ON sd.server_id = s.id
+                LEFT JOIN aegisone_databases dh ON sd.database_host_id = dh.id
                 WHERE sd.id = :id LIMIT 1';
         $stmt = $pdo->prepare($sql);
         $stmt->execute(['id' => $id]);
@@ -387,8 +387,8 @@ class ServerDatabase
                        COALESCE(sd.nest_host, dh.database_host) as database_host,
                        COALESCE(sd.nest_port, dh.database_port) as database_port
                 FROM ' . self::$table . ' sd
-                LEFT JOIN featherpanel_servers s ON sd.server_id = s.id
-                LEFT JOIN featherpanel_databases dh ON sd.database_host_id = dh.id
+                LEFT JOIN aegisone_servers s ON sd.server_id = s.id
+                LEFT JOIN aegisone_databases dh ON sd.database_host_id = dh.id
                 WHERE sd.server_id = :server_id
                 ORDER BY sd.created_at DESC';
         $stmt = $pdo->prepare($sql);
@@ -413,8 +413,8 @@ class ServerDatabase
                        COALESCE(sd.nest_host, dh.database_host) as database_host,
                        COALESCE(sd.nest_port, dh.database_port) as database_port
                 FROM ' . self::$table . ' sd
-                LEFT JOIN featherpanel_servers s ON sd.server_id = s.id
-                LEFT JOIN featherpanel_databases dh ON sd.database_host_id = dh.id
+                LEFT JOIN aegisone_servers s ON sd.server_id = s.id
+                LEFT JOIN aegisone_databases dh ON sd.database_host_id = dh.id
                 WHERE sd.database_host_id = :database_host_id
                 ORDER BY sd.created_at DESC';
         $stmt = $pdo->prepare($sql);

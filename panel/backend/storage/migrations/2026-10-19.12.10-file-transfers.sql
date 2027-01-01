@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_file_transfers` (
+CREATE TABLE IF NOT EXISTS `aegisone_file_transfers` (
 	`id` INT (11) NOT NULL AUTO_INCREMENT,
 	`uuid` CHAR(36) NOT NULL,
 	`user_id` INT (11) NOT NULL,
@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS `featherpanel_file_transfers` (
 	PRIMARY KEY (`id`),
 	UNIQUE KEY `uniq_file_transfer_uuid` (`uuid`),
 	KEY `idx_file_transfer_user` (`user_id`, `created_at`),
-	CONSTRAINT `fk_file_transfer_user` FOREIGN KEY (`user_id`) REFERENCES `featherpanel_users` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `fk_file_transfer_source` FOREIGN KEY (`source_server_id`) REFERENCES `featherpanel_servers` (`id`) ON DELETE CASCADE,
-	CONSTRAINT `fk_file_transfer_target` FOREIGN KEY (`target_server_id`) REFERENCES `featherpanel_servers` (`id`) ON DELETE CASCADE
+	CONSTRAINT `fk_file_transfer_user` FOREIGN KEY (`user_id`) REFERENCES `aegisone_users` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `fk_file_transfer_source` FOREIGN KEY (`source_server_id`) REFERENCES `aegisone_servers` (`id`) ON DELETE CASCADE,
+	CONSTRAINT `fk_file_transfer_target` FOREIGN KEY (`target_server_id`) REFERENCES `aegisone_servers` (`id`) ON DELETE CASCADE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,11 +27,11 @@ use App\Helpers\ClickHouseHttp;
 use App\CloudFlare\CloudFlareRealIP;
 use App\Services\NodeVisibilityService;
 use App\Plugins\Events\Events\DatabasesEvent;
-use App\Services\FeatherNest\FeatherNestHost;
+use App\Services\AegisOneNest\AegisOneNestHost;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Services\FeatherNest\FeatherNestClient;
-use App\Services\FeatherNest\FeatherNestException;
+use App\Services\AegisOneNest\AegisOneNestClient;
+use App\Services\AegisOneNest\AegisOneNestException;
 
 #[OA\Schema(
     schema: 'Database',
@@ -40,7 +40,7 @@ use App\Services\FeatherNest\FeatherNestException;
         new OA\Property(property: 'id', type: 'integer', description: 'Database ID'),
         new OA\Property(property: 'name', type: 'string', description: 'Database name'),
         new OA\Property(property: 'node_id', type: 'integer', nullable: true, description: 'Node ID (optional)'),
-        new OA\Property(property: 'database_type', type: 'string', description: 'Database type', enum: ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', 'feathernest']),
+        new OA\Property(property: 'database_type', type: 'string', description: 'Database type', enum: ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', 'aegisonenest']),
         new OA\Property(property: 'database_port', type: 'integer', description: 'Database port', minimum: 1, maximum: 65535),
         new OA\Property(property: 'database_username', type: 'string', description: 'Database username'),
         new OA\Property(property: 'database_host', type: 'string', description: 'Database host'),
@@ -61,7 +61,7 @@ use App\Services\FeatherNest\FeatherNestException;
     properties: [
         new OA\Property(property: 'name', type: 'string', description: 'Database name', minLength: 1, maxLength: 255),
         new OA\Property(property: 'node_id', type: 'integer', nullable: true, description: 'Node ID (optional)', minimum: 1),
-        new OA\Property(property: 'database_type', type: 'string', description: 'Database type', enum: ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', 'feathernest']),
+        new OA\Property(property: 'database_type', type: 'string', description: 'Database type', enum: ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', 'aegisonenest']),
         new OA\Property(property: 'database_port', type: 'integer', description: 'Database port', minimum: 1, maximum: 65535),
         new OA\Property(property: 'database_username', type: 'string', description: 'Database username', minLength: 1, maxLength: 255),
         new OA\Property(property: 'database_password', type: 'string', description: 'Database password', minLength: 1, maxLength: 255),
@@ -83,7 +83,7 @@ use App\Services\FeatherNest\FeatherNestException;
     properties: [
         new OA\Property(property: 'name', type: 'string', description: 'Database name', minLength: 1, maxLength: 255),
         new OA\Property(property: 'node_id', type: 'integer', description: 'Node ID', minimum: 1),
-        new OA\Property(property: 'database_type', type: 'string', description: 'Database type', enum: ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', 'feathernest']),
+        new OA\Property(property: 'database_type', type: 'string', description: 'Database type', enum: ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', 'aegisonenest']),
         new OA\Property(property: 'database_port', type: 'integer', description: 'Database port', minimum: 1, maximum: 65535),
         new OA\Property(property: 'database_username', type: 'string', description: 'Database username', minLength: 1, maxLength: 255),
         new OA\Property(property: 'database_password', type: 'string', description: 'Database password', minLength: 1, maxLength: 255),
@@ -103,7 +103,7 @@ use App\Services\FeatherNest\FeatherNestException;
     type: 'object',
     required: ['database_type', 'database_port', 'database_username', 'database_password', 'database_host'],
     properties: [
-        new OA\Property(property: 'database_type', type: 'string', description: 'Database type', enum: ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', 'feathernest']),
+        new OA\Property(property: 'database_type', type: 'string', description: 'Database type', enum: ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', 'aegisonenest']),
         new OA\Property(property: 'database_port', type: 'integer', description: 'Database port', minimum: 1, maximum: 65535),
         new OA\Property(property: 'database_username', type: 'string', description: 'Database username'),
         new OA\Property(property: 'database_password', type: 'string', description: 'Database password'),
@@ -418,19 +418,19 @@ class DatabasesController
         }
 
         // Validate database_type
-        $allowedTypes = ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', FeatherNestHost::TYPE];
+        $allowedTypes = ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', AegisOneNestHost::TYPE];
         if (!in_array($data['database_type'], $allowedTypes)) {
             return ApiResponse::error('Invalid database type. Allowed types: ' . implode(', ', $allowedTypes), 'INVALID_DATABASE_TYPE');
         }
 
-        if ($data['database_type'] === FeatherNestHost::TYPE) {
-            $settingsError = FeatherNestHost::validateSettings($data['feathernest_settings'] ?? null);
+        if ($data['database_type'] === AegisOneNestHost::TYPE) {
+            $settingsError = AegisOneNestHost::validateSettings($data['aegisonenest_settings'] ?? null);
             if ($settingsError !== null) {
-                return ApiResponse::error($settingsError, 'INVALID_FEATHERNEST_SETTINGS', 400);
+                return ApiResponse::error($settingsError, 'INVALID_AEGISONENEST_SETTINGS', 400);
             }
-            $data['feathernest_settings'] = FeatherNestHost::normalizeSettings(is_array($data['feathernest_settings'] ?? null) ? $data['feathernest_settings'] : []);
+            $data['aegisonenest_settings'] = AegisOneNestHost::normalizeSettings(is_array($data['aegisonenest_settings'] ?? null) ? $data['aegisonenest_settings'] : []);
         } else {
-            unset($data['feathernest_settings']);
+            unset($data['aegisonenest_settings']);
         }
 
         // Check if node exists (only if node_id is provided)
@@ -634,31 +634,31 @@ class DatabasesController
 
         // Validate database_type if updating
         if (isset($data['database_type'])) {
-            $allowedTypes = ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', FeatherNestHost::TYPE];
+            $allowedTypes = ['mysql', 'postgresql', 'mariadb', 'mongodb', 'redis', 'clickhouse', AegisOneNestHost::TYPE];
             if (!in_array($data['database_type'], $allowedTypes)) {
                 return ApiResponse::error('Invalid database type. Allowed types: ' . implode(', ', $allowedTypes), 'INVALID_DATABASE_TYPE');
             }
         }
 
-        $wasNest = FeatherNestHost::isFeatherNest($database);
-        $isNest = isset($data['database_type']) ? $data['database_type'] === FeatherNestHost::TYPE : $wasNest;
+        $wasNest = AegisOneNestHost::isAegisOneNest($database);
+        $isNest = isset($data['database_type']) ? $data['database_type'] === AegisOneNestHost::TYPE : $wasNest;
         if ($wasNest !== $isNest && ServerDatabase::count(['database_host_id' => $id]) > 0) {
-            return ApiResponse::error('Cannot switch a database host to or from a FeatherNest node while servers have databases on it', 'DATABASE_HAS_SERVERS', 400);
+            return ApiResponse::error('Cannot switch a database host to or from a AegisOneNest node while servers have databases on it', 'DATABASE_HAS_SERVERS', 400);
         }
         if ($isNest) {
-            if (array_key_exists('feathernest_settings', $data)) {
-                $settingsError = FeatherNestHost::validateSettings($data['feathernest_settings']);
+            if (array_key_exists('aegisonenest_settings', $data)) {
+                $settingsError = AegisOneNestHost::validateSettings($data['aegisonenest_settings']);
                 if ($settingsError !== null) {
-                    return ApiResponse::error($settingsError, 'INVALID_FEATHERNEST_SETTINGS', 400);
+                    return ApiResponse::error($settingsError, 'INVALID_AEGISONENEST_SETTINGS', 400);
                 }
                 // Merge onto the stored settings so partial updates keep the rest.
-                $data['feathernest_settings'] = FeatherNestHost::normalizeSettings(array_replace(
-                    FeatherNestHost::settings($database),
-                    is_array($data['feathernest_settings']) ? $data['feathernest_settings'] : []
+                $data['aegisonenest_settings'] = AegisOneNestHost::normalizeSettings(array_replace(
+                    AegisOneNestHost::settings($database),
+                    is_array($data['aegisonenest_settings']) ? $data['aegisonenest_settings'] : []
                 ));
             }
         } else {
-            unset($data['feathernest_settings']);
+            unset($data['aegisonenest_settings']);
         }
 
         $updated = DatabaseInstance::updateDatabase($id, $data);
@@ -1010,17 +1010,17 @@ class DatabasesController
      * @return int Default port
      */
     /**
-     * GET /api/admin/databases/{id}/feathernest - live status of a FeatherNest node:
+     * GET /api/admin/databases/{id}/aegisonenest - live status of a AegisOneNest node:
      * agent info (version, engines, port pool) and its instances matched to panel servers.
      */
-    public function featherNestStatus(Request $request, int $id): Response
+    public function aegisoneNestStatus(Request $request, int $id): Response
     {
         $host = DatabaseInstance::getDatabaseById($id);
         if (!$host || !$this->canReadHost($request, $host)) {
             return ApiResponse::error('Database not found', 'DATABASE_NOT_FOUND', 404);
         }
-        if (!FeatherNestHost::isFeatherNest($host)) {
-            return ApiResponse::error('This database host is not a FeatherNest node', 'NOT_A_FEATHERNEST_NODE', 400);
+        if (!AegisOneNestHost::isAegisOneNest($host)) {
+            return ApiResponse::error('This database host is not a AegisOneNest node', 'NOT_A_AEGISONENEST_NODE', 400);
         }
 
         $rows = [];
@@ -1031,13 +1031,13 @@ class DatabasesController
         }
 
         try {
-            $client = FeatherNestClient::forHost($host, 15);
+            $client = AegisOneNestClient::forHost($host, 15);
             $system = $client->system();
             $instances = [];
             foreach ($client->listInstances() as $instance) {
                 $row = $rows[(string) ($instance['id'] ?? '')] ?? null;
                 unset($instance['connection'], $instance['password']);
-                $instance['engine'] = FeatherNestHost::toPanelEngine((string) ($instance['engine'] ?? ''));
+                $instance['engine'] = AegisOneNestHost::toPanelEngine((string) ($instance['engine'] ?? ''));
                 $instance['server_database_id'] = $row ? (int) $row['id'] : null;
                 $instance['server_name'] = $row['server_name'] ?? null;
                 $instance['database'] = $row['database'] ?? null;
@@ -1045,12 +1045,12 @@ class DatabasesController
                 $instance['orphaned'] = $row === null;
                 $instances[] = $instance;
             }
-        } catch (FeatherNestException $e) {
-            return ApiResponse::error($e->getMessage(), 'FEATHERNEST_UNREACHABLE', 502);
+        } catch (AegisOneNestException $e) {
+            return ApiResponse::error($e->getMessage(), 'AEGISONENEST_UNREACHABLE', 502);
         }
 
         return ApiResponse::success([
-            'settings' => FeatherNestHost::settings($host),
+            'settings' => AegisOneNestHost::settings($host),
             'system' => $system,
             'instances' => $instances,
             'missing' => array_values(array_map(
@@ -1069,8 +1069,8 @@ class DatabasesController
 
         try {
             switch ($data['database_type']) {
-                case FeatherNestHost::TYPE:
-                    return $this->testFeatherNestConnection($data, $startTime);
+                case AegisOneNestHost::TYPE:
+                    return $this->testAegisOneNestConnection($data, $startTime);
 
                 case 'mysql':
                 case 'mariadb':
@@ -1253,30 +1253,30 @@ class DatabasesController
     }
 
     /**
-     * Reach the FeatherNest agent API with the node token.
+     * Reach the AegisOneNest agent API with the node token.
      *
      * @param array<string, mixed> $data host row or test-connection input
      */
-    private function testFeatherNestConnection(array $data, float $startTime): array
+    private function testAegisOneNestConnection(array $data, float $startTime): array
     {
-        if (isset($data['feathernest_settings']) && is_array($data['feathernest_settings'])) {
-            $data['feathernest_settings'] = json_encode($data['feathernest_settings']);
+        if (isset($data['aegisonenest_settings']) && is_array($data['aegisonenest_settings'])) {
+            $data['aegisonenest_settings'] = json_encode($data['aegisonenest_settings']);
         }
         try {
-            $info = FeatherNestClient::forHost($data, 10)->system();
+            $info = AegisOneNestClient::forHost($data, 10)->system();
             $engines = [];
             foreach (($info['engines'] ?? []) as $name => $engine) {
                 if (!empty($engine['enabled'])) {
-                    $engines[] = FeatherNestHost::toPanelEngine((string) $name);
+                    $engines[] = AegisOneNestHost::toPanelEngine((string) $name);
                 }
             }
 
             return [
                 'success' => true,
-                'message' => 'Connected to FeatherNest ' . ($info['version'] ?? '') . ' (' . (int) ($info['instances'] ?? 0) . ' instances, engines: ' . implode(', ', $engines) . ')',
+                'message' => 'Connected to AegisOneNest ' . ($info['version'] ?? '') . ' (' . (int) ($info['instances'] ?? 0) . ' instances, engines: ' . implode(', ', $engines) . ')',
                 'response_time' => round((microtime(true) - $startTime) * 1000, 2),
             ];
-        } catch (FeatherNestException $e) {
+        } catch (AegisOneNestException $e) {
             return [
                 'success' => false,
                 'message' => $e->getMessage(),
@@ -1292,7 +1292,7 @@ class DatabasesController
             'postgresql' => 5432,
             'mongodb' => 27017,
             'clickhouse' => 8123,
-            FeatherNestHost::TYPE => FeatherNestHost::DEFAULT_API_PORT,
+            AegisOneNestHost::TYPE => AegisOneNestHost::DEFAULT_API_PORT,
             default => 3306,
         };
     }

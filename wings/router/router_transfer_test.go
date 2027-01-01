@@ -21,12 +21,12 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/featherwings/config"
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/remote"
-	"github.com/mythicalltd/featherwings/router/tokens"
-	wserver "github.com/mythicalltd/featherwings/server"
-	"github.com/mythicalltd/featherwings/server/transfer"
+	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/remote"
+	"github.com/mythicalltd/aegisonewings/router/tokens"
+	wserver "github.com/mythicalltd/aegisonewings/server"
+	"github.com/mythicalltd/aegisonewings/server/transfer"
 )
 
 // transferTestUUID is a lowercase version 4 UUID, as the installer requires.

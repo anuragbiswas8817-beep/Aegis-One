@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,7 @@ import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-err
 import axios from 'axios';
 import { toast } from 'sonner';
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 
 function param(searchParams: URLSearchParams, ...keys: string[]): string | null {
     for (const key of keys) {
@@ -96,7 +96,7 @@ export default function CloudManagementFinishPage() {
                 ['mythic_user_name', param(searchParams, 'mythic_user_name')],
                 ['team_name', param(searchParams, 'team_name')],
                 ['team_slug', param(searchParams, 'team_slug')],
-                ['featherpanel_url', param(searchParams, 'featherpanel_url')],
+                ['aegisone_url', param(searchParams, 'aegisone_url')],
             ];
 
             for (const [key, value] of optionalKeys) {

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,7 @@ use App\Chat\BlockedEmailDomain;
 
 /**
  * When email_domain_blocking_enabled is true, rejects addresses whose domain matches a row
- * in featherpanel_blocked_email_domains (suffix match, e.g. sub.test.com matches test.com).
+ * in aegisone_blocked_email_domains (suffix match, e.g. sub.test.com matches test.com).
  */
 final class EmailDomainValidator
 {

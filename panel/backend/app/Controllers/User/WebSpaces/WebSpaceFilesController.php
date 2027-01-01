@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ use App\Helpers\WebSpaceGateway;
 use App\Helpers\WebSpaceFileShare;
 use App\Helpers\ChunkedUploadStore;
 use App\WebSpaceSubuserPermissions;
-use App\Helpers\FeatherQuilldClient;
+use App\Helpers\AegisOneQuilldClient;
 use App\Helpers\WebSpacePluginEvents;
 use App\Helpers\WebSpacePathValidator;
 use App\Helpers\CheckWebSpacePermission;
@@ -36,7 +36,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
- * User WebSpace file browser (proxied to FeatherQuilld).
+ * User WebSpace file browser (proxied to AegisOneQuilld).
  */
 class WebSpaceFilesController
 {
@@ -58,7 +58,7 @@ class WebSpaceFilesController
         if ($perPage > 0) {
             $query['per_page'] = $perPage;
         }
-        $daemon = FeatherQuilldClient::listWebSpaceFiles($resolved['webNode'], $resolved['uuid'], $query);
+        $daemon = AegisOneQuilldClient::listWebSpaceFiles($resolved['webNode'], $resolved['uuid'], $query);
 
         return $this->daemonResponse($daemon, 'DAEMON_LIST_FAILED');
     }
@@ -97,7 +97,7 @@ class WebSpaceFilesController
             return $rejected;
         }
 
-        $daemon = FeatherQuilldClient::getWebSpaceFileContents($resolved['webNode'], $resolved['uuid'], $file);
+        $daemon = AegisOneQuilldClient::getWebSpaceFileContents($resolved['webNode'], $resolved['uuid'], $file);
 
         return $this->daemonResponse($daemon, 'DAEMON_CONTENTS_FAILED');
     }
@@ -124,7 +124,7 @@ class WebSpaceFilesController
         }
 
         $contents = array_key_exists('contents', $content) ? (string) $content['contents'] : '';
-        $daemon = FeatherQuilldClient::writeWebSpaceFile($resolved['webNode'], $resolved['uuid'], $file, $contents);
+        $daemon = AegisOneQuilldClient::writeWebSpaceFile($resolved['webNode'], $resolved['uuid'], $file, $contents);
 
         return $this->daemonResponse($daemon, 'DAEMON_WRITE_FAILED', $resolved, 'webspace.file.updated', ['file' => $file]);
     }
@@ -150,7 +150,7 @@ class WebSpaceFilesController
             return $rejected;
         }
 
-        $daemon = FeatherQuilldClient::createWebSpaceDirectory($resolved['webNode'], $resolved['uuid'], $name);
+        $daemon = AegisOneQuilldClient::createWebSpaceDirectory($resolved['webNode'], $resolved['uuid'], $name);
 
         $response = $this->daemonResponse($daemon, 'DAEMON_CREATE_DIRECTORY_FAILED', $resolved, 'webspace.file.created', ['name' => $name]);
         if ($daemon['ok']) {
@@ -192,7 +192,7 @@ class WebSpaceFilesController
             return $rejected;
         }
 
-        $daemon = FeatherQuilldClient::renameWebSpaceFile($resolved['webNode'], $resolved['uuid'], $from, $to);
+        $daemon = AegisOneQuilldClient::renameWebSpaceFile($resolved['webNode'], $resolved['uuid'], $from, $to);
 
         return $this->daemonResponse($daemon, 'DAEMON_RENAME_FAILED', $resolved, 'webspace.file.renamed', [
             'from' => $from,
@@ -225,7 +225,7 @@ class WebSpaceFilesController
             return $rejected;
         }
 
-        $daemon = FeatherQuilldClient::copyWebSpaceFile(
+        $daemon = AegisOneQuilldClient::copyWebSpaceFile(
             $resolved['webNode'],
             $resolved['uuid'],
             $from,
@@ -269,7 +269,7 @@ class WebSpaceFilesController
             return $rejected;
         }
 
-        $daemon = FeatherQuilldClient::copyManyWebSpaceFiles(
+        $daemon = AegisOneQuilldClient::copyManyWebSpaceFiles(
             $resolved['webNode'],
             $resolved['uuid'],
             $paths,
@@ -307,7 +307,7 @@ class WebSpaceFilesController
             return $rejected;
         }
 
-        $daemon = FeatherQuilldClient::createWebSpaceSymlink(
+        $daemon = AegisOneQuilldClient::createWebSpaceSymlink(
             $resolved['webNode'],
             $resolved['uuid'],
             $link,
@@ -359,7 +359,7 @@ class WebSpaceFilesController
             return ApiResponse::error('algorithm must be sha1 or sha256', 'INVALID_ALGORITHM', 400);
         }
 
-        $daemon = FeatherQuilldClient::fingerprintWebSpaceFiles(
+        $daemon = AegisOneQuilldClient::fingerprintWebSpaceFiles(
             $resolved['webNode'],
             $resolved['uuid'],
             $paths,
@@ -404,7 +404,7 @@ class WebSpaceFilesController
             $useTrash = false;
         }
 
-        $daemon = FeatherQuilldClient::deleteWebSpaceFiles(
+        $daemon = AegisOneQuilldClient::deleteWebSpaceFiles(
             $resolved['webNode'],
             $resolved['uuid'],
             $paths,
@@ -467,7 +467,7 @@ class WebSpaceFilesController
             $extension = 'tar.gz';
         }
 
-        $daemon = FeatherQuilldClient::compressWebSpaceFiles(
+        $daemon = AegisOneQuilldClient::compressWebSpaceFiles(
             $resolved['webNode'],
             $resolved['uuid'],
             $root !== '' ? $root : '/',
@@ -506,7 +506,7 @@ class WebSpaceFilesController
             return $rejected;
         }
 
-        $daemon = FeatherQuilldClient::decompressWebSpaceFile(
+        $daemon = AegisOneQuilldClient::decompressWebSpaceFile(
             $resolved['webNode'],
             $resolved['uuid'],
             $file,
@@ -556,7 +556,7 @@ class WebSpaceFilesController
             return ApiResponse::error('files must include file and mode', 'MISSING_FILES', 400);
         }
 
-        $daemon = FeatherQuilldClient::chmodWebSpaceFiles($resolved['webNode'], $resolved['uuid'], $normalized);
+        $daemon = AegisOneQuilldClient::chmodWebSpaceFiles($resolved['webNode'], $resolved['uuid'], $normalized);
 
         return $this->daemonResponse($daemon, 'DAEMON_CHMOD_FAILED', $resolved, 'webspace.file.chmod', [
             'files' => $normalized,
@@ -578,7 +578,7 @@ class WebSpaceFilesController
 
         $directory = (string) $request->query->get('directory', '/');
         $limit = (int) $request->query->get('limit', 100);
-        $daemon = FeatherQuilldClient::searchWebSpaceFiles(
+        $daemon = AegisOneQuilldClient::searchWebSpaceFiles(
             $resolved['webNode'],
             $resolved['uuid'],
             $query,
@@ -617,7 +617,7 @@ class WebSpaceFilesController
         }
 
         if (!empty($content['background'])) {
-            $daemon = FeatherQuilldClient::pullWebSpaceFileBackground(
+            $daemon = AegisOneQuilldClient::pullWebSpaceFileBackground(
                 $resolved['webNode'],
                 $resolved['uuid'],
                 $url,
@@ -632,7 +632,7 @@ class WebSpaceFilesController
             return ApiResponse::success($body, 'Pull started', 202);
         }
 
-        $daemon = FeatherQuilldClient::pullWebSpaceFile(
+        $daemon = AegisOneQuilldClient::pullWebSpaceFile(
             $resolved['webNode'],
             $resolved['uuid'],
             $url,
@@ -662,7 +662,7 @@ class WebSpaceFilesController
             return $rejected;
         }
 
-        $daemon = FeatherQuilldClient::downloadWebSpaceFile($resolved['webNode'], $resolved['uuid'], $file);
+        $daemon = AegisOneQuilldClient::downloadWebSpaceFile($resolved['webNode'], $resolved['uuid'], $file);
         if (!$daemon['ok']) {
             return ApiResponse::error(
                 $daemon['error'] ?? 'Daemon download failed',
@@ -711,7 +711,7 @@ class WebSpaceFilesController
                     if (!WebSpacePathValidator::isSafeFilename($originalName)) {
                         return ApiResponse::error("Invalid uploaded filename: {$originalName}", 'INVALID_FILENAME', 400);
                     }
-                    $last = FeatherQuilldClient::uploadWebSpaceFile(
+                    $last = AegisOneQuilldClient::uploadWebSpaceFile(
                         $resolved['webNode'],
                         $resolved['uuid'],
                         $directory !== '' ? $directory : '/',
@@ -732,7 +732,7 @@ class WebSpaceFilesController
             if (!WebSpacePathValidator::isSafeFilename($originalName)) {
                 return ApiResponse::error("Invalid uploaded filename: {$originalName}", 'INVALID_FILENAME', 400);
             }
-            $last = FeatherQuilldClient::uploadWebSpaceFile(
+            $last = AegisOneQuilldClient::uploadWebSpaceFile(
                 $resolved['webNode'],
                 $resolved['uuid'],
                 $directory !== '' ? $directory : '/',
@@ -756,9 +756,9 @@ class WebSpaceFilesController
 
     /**
      * Resumable chunked upload (status / append / cancel). Speaks the same
-     * protocol as FeatherWings' /upload/chunk so the frontend reuses
+     * protocol as AegisOneWings' /upload/chunk so the frontend reuses
      * lib/chunked-upload.ts. Parts are staged on the panel and the finished
-     * file is forwarded to FeatherQuilld, which keeps every upload under
+     * file is forwarded to AegisOneQuilld, which keeps every upload under
      * Cloudflare's 100 MB request limit.
      */
     public function uploadChunk(Request $request, string $uuidShort): Response
@@ -841,7 +841,7 @@ class WebSpaceFilesController
             if (WebSpacePathValidator::reject($directory, 'directory') !== null || !WebSpacePathValidator::isSafeFilename((string) $meta['file_name'])) {
                 return [400, ['error' => 'Invalid destination.']];
             }
-            $daemon = FeatherQuilldClient::uploadWebSpaceFile($resolved['webNode'], $resolved['uuid'], $directory, (string) $meta['file_name'], $path, 'application/octet-stream');
+            $daemon = AegisOneQuilldClient::uploadWebSpaceFile($resolved['webNode'], $resolved['uuid'], $directory, (string) $meta['file_name'], $path, 'application/octet-stream');
             if (!$daemon['ok']) {
                 $code = (int) $daemon['status'];
 
@@ -867,7 +867,7 @@ class WebSpaceFilesController
         }
 
         $limits = $this->getTrashLimits();
-        $daemon = FeatherQuilldClient::listWebSpaceTrash(
+        $daemon = AegisOneQuilldClient::listWebSpaceTrash(
             $resolved['webNode'],
             $resolved['uuid'],
             (int) $limits['max_size_bytes'],
@@ -898,7 +898,7 @@ class WebSpaceFilesController
             return ApiResponse::error('ids must be a non-empty array', 'MISSING_IDS', 400);
         }
 
-        $daemon = FeatherQuilldClient::restoreWebSpaceTrash(
+        $daemon = AegisOneQuilldClient::restoreWebSpaceTrash(
             $resolved['webNode'],
             $resolved['uuid'],
             array_map('strval', $ids),
@@ -931,7 +931,7 @@ class WebSpaceFilesController
             return ApiResponse::error('ids must be a non-empty array', 'MISSING_IDS', 400);
         }
 
-        $daemon = FeatherQuilldClient::deleteWebSpaceTrashEntries(
+        $daemon = AegisOneQuilldClient::deleteWebSpaceTrashEntries(
             $resolved['webNode'],
             $resolved['uuid'],
             array_map('strval', $ids),
@@ -953,7 +953,7 @@ class WebSpaceFilesController
             return ApiResponse::error('File trash is disabled on this panel', 'TRASH_DISABLED', 403);
         }
 
-        $daemon = FeatherQuilldClient::emptyWebSpaceTrash($resolved['webNode'], $resolved['uuid']);
+        $daemon = AegisOneQuilldClient::emptyWebSpaceTrash($resolved['webNode'], $resolved['uuid']);
 
         return $this->daemonResponse($daemon, 'DAEMON_TRASH_EMPTY_FAILED', $resolved, 'webspace.trash.emptied');
     }
@@ -974,7 +974,7 @@ class WebSpaceFilesController
             return $rejected;
         }
 
-        $daemon = FeatherQuilldClient::downloadWebSpaceDirectory(
+        $daemon = AegisOneQuilldClient::downloadWebSpaceDirectory(
             $resolved['webNode'],
             $resolved['uuid'],
             $directory,
@@ -1015,7 +1015,7 @@ class WebSpaceFilesController
             return $rejected;
         }
 
-        $daemon = FeatherQuilldClient::listWebSpaceArchive(
+        $daemon = AegisOneQuilldClient::listWebSpaceArchive(
             $resolved['webNode'],
             $resolved['uuid'],
             $directory,
@@ -1056,7 +1056,7 @@ class WebSpaceFilesController
             return $rejected;
         }
 
-        $daemon = FeatherQuilldClient::extractWebSpaceArchiveSelection(
+        $daemon = AegisOneQuilldClient::extractWebSpaceArchiveSelection(
             $resolved['webNode'],
             $resolved['uuid'],
             $root,
@@ -1092,7 +1092,7 @@ class WebSpaceFilesController
             $filters['max_size'] = (int) $request->query->get('max_size');
         }
 
-        $daemon = FeatherQuilldClient::searchWebSpaceFilesAdvanced($resolved['webNode'], $resolved['uuid'], $filters);
+        $daemon = AegisOneQuilldClient::searchWebSpaceFilesAdvanced($resolved['webNode'], $resolved['uuid'], $filters);
 
         return $this->daemonResponse($daemon, 'DAEMON_SEARCH_FAILED');
     }
@@ -1104,7 +1104,7 @@ class WebSpaceFilesController
             return $resolved;
         }
 
-        $daemon = FeatherQuilldClient::wipeWebSpaceFiles($resolved['webNode'], $resolved['uuid']);
+        $daemon = AegisOneQuilldClient::wipeWebSpaceFiles($resolved['webNode'], $resolved['uuid']);
 
         return $this->daemonResponse($daemon, 'DAEMON_WIPE_FAILED', $resolved, 'webspace.files.wiped');
     }
@@ -1124,7 +1124,7 @@ class WebSpaceFilesController
         if ($fileName !== '' && !WebSpacePathValidator::isSafeFilename($fileName)) {
             return ApiResponse::error("Invalid file_name: must not contain '/', '\\', or be '.'/'..'", 'INVALID_NAME', 400);
         }
-        $token = FeatherQuilldClient::createWebSpaceUploadToken(
+        $token = AegisOneQuilldClient::createWebSpaceUploadToken(
             $resolved['webNode'],
             $resolved['uuid'],
             $directory !== '' ? $directory : '/',
@@ -1213,7 +1213,7 @@ class WebSpaceFilesController
             return $resolved;
         }
 
-        $daemon = FeatherQuilldClient::listWebSpacePullJobs($resolved['webNode'], $resolved['uuid']);
+        $daemon = AegisOneQuilldClient::listWebSpacePullJobs($resolved['webNode'], $resolved['uuid']);
         if (!$daemon['ok']) {
             return $this->daemonResponse($daemon, 'DAEMON_PULL_JOBS_FAILED');
         }
@@ -1230,7 +1230,7 @@ class WebSpaceFilesController
             return $resolved;
         }
 
-        $daemon = FeatherQuilldClient::cancelWebSpacePullJob($resolved['webNode'], $resolved['uuid'], $identifier);
+        $daemon = AegisOneQuilldClient::cancelWebSpacePullJob($resolved['webNode'], $resolved['uuid'], $identifier);
 
         return $this->daemonResponse($daemon, 'DAEMON_PULL_CANCEL_FAILED', $resolved, 'webspace.file.pull_cancelled');
     }
@@ -1332,7 +1332,7 @@ class WebSpaceFilesController
             $this->logFileActivity($resolved, $activityEvent, $activityMeta);
         }
 
-        // FeatherQuilld daemon endpoints are inconsistent: some return a bare payload
+        // AegisOneQuilld daemon endpoints are inconsistent: some return a bare payload
         // (e.g. {"ok": true}, or {"ok": true, "data": {"path": ...}}), others wrap their
         // *entire* payload in a "data" key with nothing else alongside it, as a list or object
         // (list/search/pull-jobs return {"data": [...]} or {"data": {"entries": [...]}}).

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studio
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -23,10 +23,10 @@ import { useVmInstance } from '@/contexts/VmInstanceContext';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { VdsPageHeader } from '@/components/vds/VdsPageHeader';
 import { VdsPageLoading } from '@/components/vds/VdsPageLoading';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { PageCard } from '@/components/featherui/PageCard';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import { Select } from '@/components/ui/select-native';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
@@ -50,7 +50,7 @@ import { usePluginWidgets } from '@/hooks/usePluginWidgets';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
 import { isReauthCancelled, useVdsReauth } from '@/components/vds/VdsReauth';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 
 interface ReinstallTemplate {
@@ -449,9 +449,9 @@ export default function VdsSettingsPage() {
             {isQemu && (
                 <Link
                     href={`/vds/${id}/boot`}
-                    className='fp-surface group hover:bg-muted/20 focus-visible:ring-primary flex items-center gap-3 rounded-lg border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none sm:p-5'
+                    className='aegisone-surface group hover:bg-muted/20 focus-visible:ring-primary flex items-center gap-3 rounded-lg border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none sm:p-5'
                 >
-                    <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
+                    <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg'>
                         <HardDrive className='h-4 w-4' />
                     </span>
                     <span className='min-w-0 flex-1'>
@@ -631,7 +631,7 @@ export default function VdsSettingsPage() {
                                         onChange={(e) => setCiSshKeys(e.target.value)}
                                         placeholder={t('vds.settings.reinstall.cloud_init.ssh_keys_placeholder')}
                                         rows={3}
-                                        className='fp-surface-inset focus:border-primary focus:ring-primary/20 w-full resize-y rounded-lg border px-4 py-3 font-mono text-sm focus:ring-4 focus:outline-none'
+                                        className='aegisone-surface-inset focus:border-primary focus:ring-primary/20 w-full resize-y rounded-lg border px-4 py-3 font-mono text-sm focus:ring-4 focus:outline-none'
                                     />
                                 </div>
                             </div>

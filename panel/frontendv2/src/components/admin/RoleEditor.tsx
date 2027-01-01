@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -36,16 +36,16 @@ import {
     ImageIcon,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { TableSkeleton } from '@/components/featherui/TableSkeleton';
+import { TableSkeleton } from '@/components/aegisoneui/TableSkeleton';
 import Permissions from '@/lib/permissions';
 import { NodeVisibilityEditor } from '@/components/admin/NodeVisibilityEditor';
 import { cn } from '@/lib/utils';
@@ -53,7 +53,7 @@ import { RoleBadge, RoleIconAvatar } from '@/components/RoleBadge';
 import { ROLE_COLOR_PRESETS, randomRoleColor, type RoleForm } from '@/lib/role-utils';
 import { toast } from 'sonner';
 import { getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 
 interface PermissionNode {
     constant: string;
@@ -401,7 +401,7 @@ export function RoleEditor({
                         <Button
                             loading={isSubmitting}
                             onClick={(e) => onSave(e as unknown as React.FormEvent)}
-                            data-fp-save-shortcut
+                            data-aegisone-save-shortcut
                         >
                             <Save className='mr-2 h-4 w-4' />
                             {mode === 'create'
@@ -413,7 +413,7 @@ export function RoleEditor({
             />
 
             <div
-                className='fp-surface relative overflow-hidden rounded-lg border p-4 sm:p-5'
+                className='aegisone-surface relative overflow-hidden rounded-lg border p-4 sm:p-5'
                 style={{ borderLeft: `3px solid ${form.color}` }}
             >
                 <div className='flex flex-wrap items-center gap-4'>
@@ -438,15 +438,15 @@ export function RoleEditor({
                     </div>
                     {canEditPermissions && (
                         <div className='grid w-full grid-cols-3 gap-3 sm:ml-auto sm:w-auto sm:min-w-[280px]'>
-                            <div className='fp-surface rounded-lg border px-3 py-2 text-center sm:text-left'>
+                            <div className='aegisone-surface rounded-lg border px-3 py-2 text-center sm:text-left'>
                                 <p className='text-muted-foreground text-xs'>{t('admin.roles.stats.assigned')}</p>
                                 <p className='text-lg font-semibold tabular-nums'>{assignedCount}</p>
                             </div>
-                            <div className='fp-surface rounded-lg border px-3 py-2 text-center sm:text-left'>
+                            <div className='aegisone-surface rounded-lg border px-3 py-2 text-center sm:text-left'>
                                 <p className='text-muted-foreground text-xs'>{t('admin.roles.stats.total')}</p>
                                 <p className='text-lg font-semibold tabular-nums'>{totalCount}</p>
                             </div>
-                            <div className='fp-surface rounded-lg border px-3 py-2 text-center sm:text-left'>
+                            <div className='aegisone-surface rounded-lg border px-3 py-2 text-center sm:text-left'>
                                 <p className='text-muted-foreground text-xs'>{t('admin.roles.stats.coverage')}</p>
                                 <p className='text-lg font-semibold tabular-nums'>{coveragePercent}%</p>
                             </div>
@@ -474,7 +474,7 @@ export function RoleEditor({
 
                 <TabsContent value='details' className='mt-6 space-y-6'>
                     <PageCard title={t('admin.roles.tabs.details')} icon={Settings2}>
-                        <form onSubmit={onSave} className='space-y-5' data-fp-save-shortcut>
+                        <form onSubmit={onSave} className='space-y-5' data-aegisone-save-shortcut>
                             <div className='grid gap-5 lg:grid-cols-2'>
                                 <div className='space-y-2'>
                                     <Label htmlFor='editor-display-name'>{t('admin.roles.form.display_name')}</Label>
@@ -596,7 +596,7 @@ export function RoleEditor({
                                             className={cn(
                                                 'aspect-square rounded-lg border-2 transition-all',
                                                 form.color.toLowerCase() === preset.toLowerCase()
-                                                    ? 'scale-105 border-[var(--fp-surface-border)] shadow-md'
+                                                    ? 'scale-105 border-[var(--aegisone-surface-border)] shadow-md'
                                                     : 'border-transparent opacity-90 hover:opacity-100',
                                             )}
                                             style={{ backgroundColor: preset }}
@@ -620,7 +620,7 @@ export function RoleEditor({
                             </div>
 
                             <div
-                                className='fp-surface-inset flex items-center gap-4 rounded-lg border p-4'
+                                className='aegisone-surface-inset flex items-center gap-4 rounded-lg border p-4'
                                 style={{ borderColor: `${form.color}55` }}
                             >
                                 <div
@@ -660,7 +660,7 @@ export function RoleEditor({
                             </div>
 
                             {!hasAdminRoot && (
-                                <div className='fp-surface-inset space-y-2 rounded-lg border p-3'>
+                                <div className='aegisone-surface-inset space-y-2 rounded-lg border p-3'>
                                     <div>
                                         <p className='text-sm font-semibold'>{t('admin.roles.presets.title')}</p>
                                         <p className='text-muted-foreground text-xs'>
@@ -757,7 +757,7 @@ export function RoleEditor({
                                         return (
                                             <div
                                                 key={category}
-                                                className='fp-surface overflow-hidden rounded-lg border'
+                                                className='aegisone-surface overflow-hidden rounded-lg border'
                                             >
                                                 <button
                                                     type='button'

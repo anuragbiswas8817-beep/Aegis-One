@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -470,7 +470,7 @@ return function (RouteCollection $routes): void {
         'user-server-databases-browser'
     );
 
-    // Dedicated FeatherNest instances: state, power, password, logs, backups, restore.
+    // Dedicated AegisOneNest instances: state, power, password, logs, backups, restore.
     $instanceRoutes = [
         ['session-server-databases-instance', '', ['GET'], 60, 'show', false],
         ['session-server-databases-instance-power', '/power', ['POST'], 20, 'power', false],

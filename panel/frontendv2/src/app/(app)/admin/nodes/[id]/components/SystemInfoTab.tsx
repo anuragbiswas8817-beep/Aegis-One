@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,8 +17,8 @@ import { toast } from 'sonner';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { useState, useEffect } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Button } from '@/components/featherui/Button';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Button } from '@/components/aegisoneui/Button';
 import { Badge } from '@/components/ui/badge';
 import { AlertTriangle, Check, RefreshCw, Cpu, LayoutGrid, Shield } from 'lucide-react';
 import { formatBytes } from '@/lib/format';
@@ -117,7 +117,7 @@ export function SystemInfoTab({ nodeId, loading, data, error, onRefresh }: Syste
                             </span>
                         </div>
                     ) : versionStatus?.update_available ? (
-                        <div className='fp-surface-inset flex items-start gap-4 rounded-lg border p-4'>
+                        <div className='aegisone-surface-inset flex items-start gap-4 rounded-lg border p-4'>
                             <div className='h-fit rounded-lg bg-amber-500/20 p-2'>
                                 <AlertTriangle className='h-5 w-5 text-amber-500' />
                             </div>
@@ -137,7 +137,7 @@ export function SystemInfoTab({ nodeId, loading, data, error, onRefresh }: Syste
                             </div>
                         </div>
                     ) : versionStatus?.is_up_to_date ? (
-                        <div className='fp-surface flex items-center gap-4 rounded-lg border p-4'>
+                        <div className='aegisone-surface flex items-center gap-4 rounded-lg border p-4'>
                             <div className='h-fit rounded-lg bg-emerald-500/20 p-2'>
                                 <Check className='h-5 w-5 text-emerald-500' />
                             </div>

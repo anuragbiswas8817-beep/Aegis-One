@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class PluginUiEvent implements PluginEvent
      */
     public static function onSidebarRetrieved(): string
     {
-        return 'featherpanel:system:plugins:ui:sidebar:retrieved';
+        return 'aegisone:system:plugins:ui:sidebar:retrieved';
     }
 
     /**
@@ -34,7 +34,7 @@ class PluginUiEvent implements PluginEvent
      */
     public static function onWidgetsRetrieved(): string
     {
-        return 'featherpanel:system:plugins:ui:widgets:retrieved';
+        return 'aegisone:system:plugins:ui:widgets:retrieved';
     }
 
     /**
@@ -42,7 +42,7 @@ class PluginUiEvent implements PluginEvent
      */
     public static function onPublicPagesRetrieved(): string
     {
-        return 'featherpanel:system:plugins:ui:public-pages:retrieved';
+        return 'aegisone:system:plugins:ui:public-pages:retrieved';
     }
 
     /**
@@ -50,7 +50,7 @@ class PluginUiEvent implements PluginEvent
      */
     public static function onUiError(): string
     {
-        return 'featherpanel:system:plugins:ui:error';
+        return 'aegisone:system:plugins:ui:error';
     }
 
     /**
@@ -58,7 +58,7 @@ class PluginUiEvent implements PluginEvent
      */
     public static function onThemesRetrieved(): string
     {
-        return 'featherpanel:system:plugins:ui:themes:retrieved';
+        return 'aegisone:system:plugins:ui:themes:retrieved';
     }
 
     /**
@@ -66,7 +66,7 @@ class PluginUiEvent implements PluginEvent
      */
     public static function onOverridesRetrieved(): string
     {
-        return 'featherpanel:system:plugins:ui:overrides:retrieved';
+        return 'aegisone:system:plugins:ui:overrides:retrieved';
     }
 
     /**
@@ -74,6 +74,6 @@ class PluginUiEvent implements PluginEvent
      */
     public static function onUiPacksRetrieved(): string
     {
-        return 'featherpanel:system:plugins:ui:packs:retrieved';
+        return 'aegisone:system:plugins:ui:packs:retrieved';
     }
 }

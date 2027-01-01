@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class DnsHostsEvent implements PluginEvent
      */
     public static function onDnsHostCreated(): string
     {
-        return 'featherpanel:admin:dns_hosts:host:created';
+        return 'aegisone:admin:dns_hosts:host:created';
     }
 
     /**
@@ -34,7 +34,7 @@ class DnsHostsEvent implements PluginEvent
      */
     public static function onDnsHostUpdated(): string
     {
-        return 'featherpanel:admin:dns_hosts:host:updated';
+        return 'aegisone:admin:dns_hosts:host:updated';
     }
 
     /**
@@ -42,6 +42,6 @@ class DnsHostsEvent implements PluginEvent
      */
     public static function onDnsHostDeleted(): string
     {
-        return 'featherpanel:admin:dns_hosts:host:deleted';
+        return 'aegisone:admin:dns_hosts:host:deleted';
     }
 }

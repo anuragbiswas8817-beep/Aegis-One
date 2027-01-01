@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { useCallback, useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { useParams } from 'next/navigation';
 import axios from 'axios';
@@ -361,7 +361,7 @@ export default function WebSpaceConsolePage() {
             <WebSpaceHealthBanners util={mergedUtil} space={space} />
 
             {(transfer?.phase === 'running' || space.status === 'transferring') && (
-                <div className='fp-surface rounded-lg border px-4 py-3 text-sm'>
+                <div className='aegisone-surface rounded-lg border px-4 py-3 text-sm'>
                     <p className='font-medium'>{t('webSpaces.overview.transferInProgress')}</p>
                     <p className='text-muted-foreground mt-1'>
                         {transfer?.message || t('webSpaces.overview.transferInProgressHelp')}
@@ -396,7 +396,7 @@ export default function WebSpaceConsolePage() {
                     {!canConsole && (
                         <div
                             role='status'
-                            className='fp-surface-inset flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-sm'
+                            className='aegisone-surface-inset flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-sm'
                         >
                             <AlertTriangle
                                 className='h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400'
@@ -411,7 +411,7 @@ export default function WebSpaceConsolePage() {
                             <Suspense
                                 fallback={
                                     <div
-                                        className='fp-surface h-80 w-full animate-pulse rounded-lg border'
+                                        className='aegisone-surface h-80 w-full animate-pulse rounded-lg border'
                                         aria-hidden
                                     />
                                 }

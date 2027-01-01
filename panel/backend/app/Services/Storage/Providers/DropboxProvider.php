@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ use Psr\Http\Message\ResponseInterface;
 use App\Services\Storage\StorageException;
 
 /**
- * Dropbox ("App folder" access): backups go to /FeatherPanel Backups inside the app's own folder.
+ * Dropbox ("App folder" access): backups go to /AegisOne Backups inside the app's own folder.
  *
  * Wings uploads with an upload session the panel starts (upload_session/start), appending
  * with upload_session/append_v2 and committing with upload_session/finish. Dropbox has no
@@ -32,7 +32,7 @@ class DropboxProvider extends OAuthProvider
 {
     public const API = 'https://api.dropboxapi.com/2';
     public const CONTENT = 'https://content.dropboxapi.com/2';
-    public const ROOT = '/FeatherPanel Backups';
+    public const ROOT = '/AegisOne Backups';
 
     /** 64 MiB: append_v2 takes up to 150 MiB; a multiple of 4 MiB keeps Dropbox's fast path. */
     public const CHUNK = 67108864;
@@ -97,7 +97,7 @@ class DropboxProvider extends OAuthProvider
 
     /**
      * Compare Dropbox's content_hash of the committed file with the one Wings computed.
-     * An empty $expected (older FeatherWings) keeps the size-only check.
+     * An empty $expected (older AegisOneWings) keeps the size-only check.
      */
     public function verifyContentHash(array $dest, array $server, array $backup, string $expected): void
     {

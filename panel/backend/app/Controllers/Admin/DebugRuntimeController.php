@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -29,7 +29,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Read-only runtime facts for the developer debug console (##icanhasfeatherpanel).
+ * Read-only runtime facts for the developer debug console (##icanhasaegisone).
  * Never returns secrets: only versions, flags, counts and on/off states.
  */
 class DebugRuntimeController
@@ -107,10 +107,10 @@ class DebugRuntimeController
             'frankenphp' => [
                 'active' => $isFranken,
                 'max_threads' => $env('FRANKENPHP_MAX_THREADS'),
-                'workers' => $env('FEATHERPANEL_WORKERS'),
-                'worker_max_threads' => $env('FEATHERPANEL_WORKER_MAX_THREADS'),
-                'worker_max_memory' => $env('FEATHERPANEL_WORKER_MAX_MEMORY'),
-                'worker_max_requests' => $env('FEATHERPANEL_WORKER_MAX_REQUESTS'),
+                'workers' => $env('AEGISONE_WORKERS'),
+                'worker_max_threads' => $env('AEGISONE_WORKER_MAX_THREADS'),
+                'worker_max_memory' => $env('AEGISONE_WORKER_MAX_MEMORY'),
+                'worker_max_requests' => $env('AEGISONE_WORKER_MAX_REQUESTS'),
             ],
             'mercure' => [
                 'enabled' => Mercure::isEnabled(),

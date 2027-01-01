@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 /**
- * @deprecated Import from `@/components/featherui/Button` instead.
- * Re-exports the canonical featherui Button for backward compatibility.
+ * @deprecated Import from `@/components/aegisoneui/Button` instead.
+ * Re-exports the canonical aegisoneui Button for backward compatibility.
  */
-export { Button, type ButtonProps } from '@/components/featherui/Button';
+export { Button, type ButtonProps } from '@/components/aegisoneui/Button';

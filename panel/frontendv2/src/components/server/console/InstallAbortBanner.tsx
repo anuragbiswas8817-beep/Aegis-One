@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { OctagonX, Loader2 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
@@ -51,7 +51,7 @@ export function InstallAbortBanner({ uuidShort, onAborted }: InstallAbortBannerP
 
     return (
         <div
-            className='fp-surface-inset flex flex-wrap items-center gap-3 rounded-lg border px-4 py-3'
+            className='aegisone-surface-inset flex flex-wrap items-center gap-3 rounded-lg border px-4 py-3'
             data-testid='install-abort-banner'
         >
             <Loader2 className='h-4 w-4 shrink-0 animate-spin text-amber-600 dark:text-amber-400' />

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -14,7 +14,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
 import { FileObject } from '@/types/server';
-import { filterSelectableFiles } from '@/lib/feather-trash';
+import { filterSelectableFiles } from '@/lib/aegisone-trash';
 import { FileRow } from './FileRow';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ArrowDown, ArrowUp, FolderOpen, SearchX, UploadCloud } from 'lucide-react';
@@ -142,7 +142,7 @@ export function FileList({
     };
 
     const header = (
-        <div className='text-muted-foreground flex min-h-11 items-center gap-3 border-b border-[var(--fp-surface-border)] px-4 py-1.5 text-xs font-medium'>
+        <div className='text-muted-foreground flex min-h-11 items-center gap-3 border-b border-[var(--aegisone-surface-border)] px-4 py-1.5 text-xs font-medium'>
             <div className='flex shrink-0 items-center'>
                 <Checkbox
                     checked={allSelected}
@@ -176,10 +176,10 @@ export function FileList({
 
     if (initialLoading) {
         return (
-            <div className='fp-surface overflow-hidden rounded-lg border' aria-busy='true'>
+            <div className='aegisone-surface overflow-hidden rounded-lg border' aria-busy='true'>
                 {header}
                 <span className='sr-only'>{t('files.list.loading')}</span>
-                <div className='divide-y divide-[var(--fp-surface-border)]'>
+                <div className='divide-y divide-[var(--aegisone-surface-border)]'>
                     {Array.from({ length: 6 }).map((_, i) => (
                         <div key={i} className='flex min-h-14 items-center gap-3 px-4'>
                             <div className='bg-muted h-4 w-4 animate-pulse rounded' />
@@ -197,7 +197,7 @@ export function FileList({
 
     if (files.length === 0) {
         return (
-            <div className='fp-surface overflow-hidden rounded-lg border'>
+            <div className='aegisone-surface overflow-hidden rounded-lg border'>
                 {header}
                 <div className='flex flex-col items-center justify-center gap-3 px-6 py-16 text-center'>
                     {isSearching ? (
@@ -228,7 +228,7 @@ export function FileList({
     }
 
     const footer = (
-        <div className='text-muted-foreground border-t border-[var(--fp-surface-border)] px-4 py-2.5 text-xs'>
+        <div className='text-muted-foreground border-t border-[var(--aegisone-surface-border)] px-4 py-2.5 text-xs'>
             <span>
                 {t('files.footer.summary', {
                     folders: String(folderCount),
@@ -240,14 +240,14 @@ export function FileList({
     );
 
     return (
-        <div className='fp-surface overflow-hidden rounded-lg border'>
+        <div className='aegisone-surface overflow-hidden rounded-lg border'>
             {header}
 
             <div
                 className={
                     view === 'grid'
                         ? 'grid grid-cols-2 gap-3 p-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6'
-                        : 'divide-y divide-[var(--fp-surface-border)]'
+                        : 'divide-y divide-[var(--aegisone-surface-border)]'
                 }
             >
                 {files.map((file) => (

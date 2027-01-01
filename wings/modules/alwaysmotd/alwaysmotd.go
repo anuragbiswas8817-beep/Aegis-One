@@ -22,9 +22,9 @@ import (
 	"github.com/apex/log"
 	"golang.org/x/sync/semaphore"
 
-	"github.com/mythicalltd/featherwings/environment"
-	"github.com/mythicalltd/featherwings/modules"
-	wserver "github.com/mythicalltd/featherwings/server"
+	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/mythicalltd/aegisonewings/modules"
+	wserver "github.com/mythicalltd/aegisonewings/server"
 )
 
 // AlwaysMOTD is the main module implementation
@@ -59,7 +59,7 @@ type ServerStatus struct {
 var _ modules.Module = (*AlwaysMOTD)(nil)
 
 // iptablesRuleComment tags AlwaysMOTD NAT rules so cleanup never flushes Docker's PREROUTING chain.
-const iptablesRuleComment = "featherwings-alwaysmotd"
+const iptablesRuleComment = "aegisonewings-alwaysmotd"
 
 // PortUnbinderFunc is a function type for unbinding ports
 // This allows registration without import cycles
@@ -428,7 +428,7 @@ func (a *AlwaysMOTD) loadServerIcon(source string) (string, error) {
 			return "", errors.Wrap(err, "failed to create request")
 		}
 
-		req.Header.Set("User-Agent", "FeatherWings/1.0")
+		req.Header.Set("User-Agent", "AegisOneWings/1.0")
 
 		client := &http.Client{Timeout: 10 * time.Second}
 		resp, err := client.Do(req)

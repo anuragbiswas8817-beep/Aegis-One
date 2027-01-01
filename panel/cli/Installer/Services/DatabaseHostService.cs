@@ -2,20 +2,20 @@ using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Security.Cryptography;
-using FeatherCli.Installer.Core;
+using AegisOneCli.Installer.Core;
 
-namespace FeatherCli.Installer.Services;
+namespace AegisOneCli.Installer.Services;
 
 /// <summary>
-/// One database engine FeatherPanel can hand out databases from. <see cref="PanelType"/> is the value for
+/// One database engine AegisOne can hand out databases from. <see cref="PanelType"/> is the value for
 /// Admin → Database Hosts; <see cref="Port"/> is what the panel connects to (ClickHouse is spoken over HTTP).
 /// </summary>
 public sealed record DbEngine(
     string Id, string Title, string Image, int Port, string DataPath, string PanelType, string Hint,
     string PasswordEnv, string UserEnv, string DefaultUser)
 {
-    public string Container => $"featherdb-{Id}";
-    public string Volume => $"featherdb-{Id}-data";
+    public string Container => $"aegisonedb-{Id}";
+    public string Volume => $"aegisonedb-{Id}-data";
 }
 
 /// <summary>A database host container this tool created (found by its label, so `docker ps` is the only state).</summary>
@@ -33,20 +33,20 @@ public sealed record DbHostCredentials(string Type, string Host, int Port, strin
 /// </summary>
 public static class DatabaseHostService
 {
-    public const string Label = "featherpanel.dbhost";
+    public const string Label = "aegisone.dbhost";
 
     public static readonly DbEngine[] Engines =
     {
         new("mariadb", "MariaDB", "mariadb:11", 3306, "/var/lib/mysql", "mariadb", "MySQL-compatible; the usual choice for game servers",
-            "MARIADB_PASSWORD", "MARIADB_USER", "featherworker"),
+            "MARIADB_PASSWORD", "MARIADB_USER", "aegisoneworker"),
         new("mysql", "MySQL", "mysql:8.4", 3306, "/var/lib/mysql", "mysql", "Oracle MySQL 8.4 LTS",
-            "MYSQL_PASSWORD", "MYSQL_USER", "featherworker"),
+            "MYSQL_PASSWORD", "MYSQL_USER", "aegisoneworker"),
         new("postgresql", "PostgreSQL", "postgres:17", 5432, "/var/lib/postgresql/data", "postgresql", "for apps that want Postgres",
-            "POSTGRES_PASSWORD", "POSTGRES_USER", "featherworker"),
+            "POSTGRES_PASSWORD", "POSTGRES_USER", "aegisoneworker"),
         new("mongodb", "MongoDB", "mongo:8", 27017, "/data/db", "mongodb", "document store; needs a CPU with AVX",
-            "MONGO_INITDB_ROOT_PASSWORD", "MONGO_INITDB_ROOT_USERNAME", "featherworker"),
+            "MONGO_INITDB_ROOT_PASSWORD", "MONGO_INITDB_ROOT_USERNAME", "aegisoneworker"),
         new("clickhouse", "ClickHouse", "clickhouse/clickhouse-server:latest", 8123, "/var/lib/clickhouse", "clickhouse", "analytics; the panel talks HTTP on 8123",
-            "CLICKHOUSE_PASSWORD", "CLICKHOUSE_USER", "featherworker"),
+            "CLICKHOUSE_PASSWORD", "CLICKHOUSE_USER", "aegisoneworker"),
         new("redis", "Redis", "redis:7", 6379, "/data", "redis", "key-value cache with a password",
             "REDIS_PASSWORD", "", "default"),
     };
@@ -234,7 +234,7 @@ public static class DatabaseHostService
     public static async Task<string?> PanelNetworkAsync()
     {
         if (!Shell.CommandExists("docker")) return null;
-        var r = await Shell.RunAsync("docker", new[] { "network", "ls", "--filter", "label=com.docker.compose.network=featherpanel_network", "--format", "{{.Name}}" });
+        var r = await Shell.RunAsync("docker", new[] { "network", "ls", "--filter", "label=com.docker.compose.network=aegisone_network", "--format", "{{.Name}}" });
         return r.Ok ? r.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault()?.Trim() : null;
     }
 

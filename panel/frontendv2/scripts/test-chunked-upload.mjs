@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -109,5 +109,5 @@ test('discard sends DELETE through the given client', async () => {
     const { client, state } = fakeServer();
     await lib.discardChunkedUpload('webspace:ws1', '/', new File(['a'], 'a'), target, client);
     assert.equal(state.deleted, true);
-    assert.ok(state.calls[0][1].includes('upload_id=fp-'));
+    assert.ok(state.calls[0][1].includes('upload_id=aegisone-'));
 });

@@ -9,10 +9,10 @@ import (
 
 	"github.com/apex/log"
 
-	"github.com/mythicalltd/featherwings/events"
-	"github.com/mythicalltd/featherwings/system"
+	"github.com/mythicalltd/aegisonewings/events"
+	"github.com/mythicalltd/aegisonewings/system"
 
-	"github.com/mythicalltd/featherwings/environment"
+	"github.com/mythicalltd/aegisonewings/environment"
 )
 
 var dockerEvents = []string{

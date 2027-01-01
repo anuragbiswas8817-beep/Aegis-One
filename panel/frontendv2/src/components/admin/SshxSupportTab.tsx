@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
+import { PageCard } from '@/components/aegisoneui/PageCard';
 import { SupportCommandBlock } from '@/components/admin/SupportCommandBlock';
 import { copyToClipboard } from '@/lib/utils';
 import { AlertTriangle, ExternalLink, ShieldAlert, Terminal } from 'lucide-react';
@@ -35,7 +35,7 @@ export function SshxSupportTab() {
     return (
         <div className='space-y-6'>
             <div
-                className='text-foreground fp-surface-inset flex items-start gap-3 rounded-lg border p-4 [&_svg]:text-amber-500'
+                className='text-foreground aegisone-surface-inset flex items-start gap-3 rounded-lg border p-4 [&_svg]:text-amber-500'
                 role='alert'
             >
                 <ShieldAlert className='mt-0.5 h-5 w-5 shrink-0' aria-hidden />
@@ -76,10 +76,10 @@ export function SshxSupportTab() {
                         />
                     </div>
 
-                    <div className='space-y-3 border-t border-[var(--fp-surface-border)] pt-6'>
+                    <div className='space-y-3 border-t border-[var(--aegisone-surface-border)] pt-6'>
                         <p className='text-foreground text-xs font-semibold'>{t('admin.support.sshx.output_title')}</p>
                         <p className='text-muted-foreground text-sm'>{t('admin.support.sshx.output_help')}</p>
-                        <pre className='fp-surface-inset rounded-lg border p-4 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap text-zinc-300'>
+                        <pre className='aegisone-surface-inset rounded-lg border p-4 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap text-zinc-300'>
                             {SSHX_EXAMPLE_OUTPUT}
                         </pre>
                         <p className='text-muted-foreground text-xs'>{t('admin.support.sshx.output_share')}</p>

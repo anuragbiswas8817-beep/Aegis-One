@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,13 +20,13 @@ import React, { useEffect, useState } from 'react';
 import api from '@/lib/api';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { RankedList, SimpleBarChart, SimplePieChart } from '@/components/admin/analytics/SharedCharts';
 import { TrendChart } from '@/components/admin/analytics/UserCharts';
 import { Boxes, Server, Archive, Activity, LayoutTemplate, ListTodo, Users, Network } from 'lucide-react';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 
 interface NamedCount {
     name: string;
@@ -168,7 +168,7 @@ export default function VdsAnalyticsPage() {
                             subtitle={card.subtitle}
                             description={card.description}
                             icon={card.icon}
-                            className='fp-surface border'
+                            className='aegisone-surface border'
                         />
                     ))}
                 </div>

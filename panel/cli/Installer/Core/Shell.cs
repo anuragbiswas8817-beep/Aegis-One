@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Text;
 
-namespace FeatherCli.Installer.Core;
+namespace AegisOneCli.Installer.Core;
 
 public sealed record ShellResult(int ExitCode, string Output)
 {

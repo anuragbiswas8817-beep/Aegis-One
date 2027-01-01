@@ -9,23 +9,23 @@ case "${1:-}" in
     ;;
 esac
 
-name="${DPKG_MAINTSCRIPT_PACKAGE:-feathercli}"
+name="${DPKG_MAINTSCRIPT_PACKAGE:-aegisonecli}"
 
-# The nightly package installs feathercli-dev. Give it the plain `feathercli` name too, unless the stable
+# The nightly package installs aegisonecli-dev. Give it the plain `aegisonecli` name too, unless the stable
 # package owns that file (a later install of the stable package replaces this link).
-if [ "$name" = "feathercli-dev" ] && [ -x /usr/local/bin/feathercli-dev ]; then
-  if [ -L /usr/local/bin/feathercli ] || [ ! -e /usr/local/bin/feathercli ]; then
-    ln -sfn /usr/local/bin/feathercli-dev /usr/local/bin/feathercli
-    echo "Linked /usr/local/bin/feathercli -> feathercli-dev"
+if [ "$name" = "aegisonecli-dev" ] && [ -x /usr/local/bin/aegisonecli-dev ]; then
+  if [ -L /usr/local/bin/aegisonecli ] || [ ! -e /usr/local/bin/aegisonecli ]; then
+    ln -sfn /usr/local/bin/aegisonecli-dev /usr/local/bin/aegisonecli
+    echo "Linked /usr/local/bin/aegisonecli -> aegisonecli-dev"
   fi
   completions=/usr/share/bash-completion/completions
-  if [ -f "$completions/feathercli-dev" ] && { [ -L "$completions/feathercli" ] || [ ! -e "$completions/feathercli" ]; }; then
-    ln -sfn "$completions/feathercli-dev" "$completions/feathercli"
+  if [ -f "$completions/aegisonecli-dev" ] && { [ -L "$completions/aegisonecli" ] || [ ! -e "$completions/aegisonecli" ]; }; then
+    ln -sfn "$completions/aegisonecli-dev" "$completions/aegisonecli"
   fi
 fi
 
 if [ -x "/usr/local/bin/$name" ]; then
-  echo "FeatherCLI installed at /usr/local/bin/$name"
+  echo "AegisOneCLI installed at /usr/local/bin/$name"
   echo "Run: $name config setup"
 fi
 

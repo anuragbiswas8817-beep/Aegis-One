@@ -10,16 +10,16 @@ import (
 	"github.com/apex/log"
 	"github.com/spf13/cobra"
 
-	"github.com/mythicalltd/featherwings/loggers/cli"
-	"github.com/mythicalltd/featherwings/system/nodebackup"
+	"github.com/mythicalltd/aegisonewings/loggers/cli"
+	"github.com/mythicalltd/aegisonewings/system/nodebackup"
 )
 
 func newNodeBackupCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "node-backup",
 		Short: "Create, list, restore, and migrate whole-node Wings backups.",
-		Long: `Manage node-level FeatherWings backups stored under system.node_backup_directory
-(default /var/lib/featherpanel/wings_backup). Prefer stopping the featherwings
+		Long: `Manage node-level AegisOneWings backups stored under system.node_backup_directory
+(default /var/lib/aegisone/wings_backup). Prefer stopping the aegisonewings
 service before full or volumes backups for consistent archives.`,
 	}
 	cmd.AddCommand(newNodeBackupCreateCommand())
@@ -103,7 +103,7 @@ func newNodeBackupRestoreCommand() *cobra.Command {
 				fmt.Fprintln(os.Stderr, err)
 				os.Exit(1)
 			}
-			fmt.Println("Restore completed. Restart featherwings to apply config changes.")
+			fmt.Println("Restore completed. Restart aegisonewings to apply config changes.")
 		},
 	}
 }
@@ -148,7 +148,7 @@ func newNodeBackupExportCommand() *cobra.Command {
 					fmt.Fprintln(os.Stderr, err)
 					os.Exit(1)
 				}
-				dest := filepath.Join(outDir, fmt.Sprintf("featherwings_migration_%s.tar.gz", info.CreatedAt.Format("20060102_150405")))
+				dest := filepath.Join(outDir, fmt.Sprintf("aegisonewings_migration_%s.tar.gz", info.CreatedAt.Format("20060102_150405")))
 				data, err := os.ReadFile(info.Path)
 				if err != nil {
 					fmt.Fprintln(os.Stderr, err)
@@ -163,7 +163,7 @@ func newNodeBackupExportCommand() *cobra.Command {
 			fmt.Printf("Completed: %s (%d bytes)\n", info.Path, info.Bytes)
 		},
 	}
-	cmd.Flags().StringVar(&outDir, "out", "/var/lib/featherpanel/wings_migrations", "optional directory to copy a named migration artifact into")
+	cmd.Flags().StringVar(&outDir, "out", "/var/lib/aegisone/wings_migrations", "optional directory to copy a named migration artifact into")
 	return cmd
 }
 
@@ -184,9 +184,9 @@ func newNodeBackupImportCommand() *cobra.Command {
 				fmt.Fprintln(os.Stderr, err)
 				os.Exit(1)
 			}
-			fmt.Println("Import completed. Restart featherwings and verify the node in FeatherPanel.")
+			fmt.Println("Import completed. Restart aegisonewings and verify the node in AegisOne.")
 		},
 	}
-	cmd.Flags().StringVar(&file, "file", "", "path to featherwings_*.tar.gz archive")
+	cmd.Flags().StringVar(&file, "file", "", "path to aegisonewings_*.tar.gz archive")
 	return cmd
 }

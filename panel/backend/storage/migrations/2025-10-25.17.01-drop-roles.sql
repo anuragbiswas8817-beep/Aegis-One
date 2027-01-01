@@ -1,1 +1,1 @@
-ALTER TABLE `featherpanel_users` DROP COLUMN IF EXISTS `role`;
+ALTER TABLE `aegisone_users` DROP COLUMN IF EXISTS `role`;

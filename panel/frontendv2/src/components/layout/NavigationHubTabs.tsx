@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -63,7 +63,7 @@ export function NavigationHubTabs({ className }: { className?: string }) {
     ];
 
     return (
-        <nav aria-label={hub.name} className={cn('border-b border-[var(--fp-surface-border)]', className)}>
+        <nav aria-label={hub.name} className={cn('border-b border-[var(--aegisone-surface-border)]', className)}>
             <ul className='-mb-px flex items-center gap-x-5 overflow-x-auto [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden'>
                 {tabs.map((tab) => {
                     const current = tab.url === hub.hubOverviewUrl ? pathname === tab.url : tab.url === currentUrl;

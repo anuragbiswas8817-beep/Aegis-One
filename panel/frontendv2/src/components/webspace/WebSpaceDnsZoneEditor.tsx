@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
  */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,8 +24,8 @@ import axios from 'axios';
 import { toast } from 'sonner';
 import { Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select-native';
 import { Dialog, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
@@ -246,7 +246,7 @@ export function WebSpaceDnsZoneEditor({ apiBase, canRead = true, canManage = tru
             </div>
 
             {delegation && (
-                <div className='fp-surface-inset space-y-1 rounded-lg border p-3 text-xs'>
+                <div className='aegisone-surface-inset space-y-1 rounded-lg border p-3 text-xs'>
                     <p className='font-medium'>{t('webSpaces.dns.delegationTitle')}</p>
                     <p>
                         {t('webSpaces.dns.delegationNameservers', { nameservers: delegation.nameservers.join(', ') })}

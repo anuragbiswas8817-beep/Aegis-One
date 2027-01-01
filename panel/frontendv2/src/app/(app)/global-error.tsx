@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -20,7 +20,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { reportPanelInteraction } from '@/lib/panel-analytics';
 import { captureClientException } from '@/lib/client-error-reporting';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { useTheme } from '@/contexts/ThemeContext';
 import { backgroundFitToCssSize } from '@/lib/backgroundImageFit';
 import ThemeCustomizer from '@/components/layout/ThemeCustomizer';
@@ -123,7 +123,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
                     </div>
 
                     <div className='relative z-10 w-full max-w-md'>
-                        <div className='fp-surface rounded-lg border p-8'>
+                        <div className='aegisone-surface rounded-lg border p-8'>
                             <div className='flex flex-col items-center text-center'>
                                 <div className='bg-destructive/10 text-destructive border-destructive/20 mb-6 flex h-10 w-10 items-center justify-center rounded-lg border'>
                                     <AlertTriangle className='h-5 w-5' strokeWidth={1.5} />
@@ -142,7 +142,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
                                 </p>
 
                                 {!staleVersion && error.digest && (
-                                    <p className='fp-surface-inset text-muted-foreground mb-6 rounded-lg border px-3 py-1.5 font-mono text-xs'>
+                                    <p className='aegisone-surface-inset text-muted-foreground mb-6 rounded-lg border px-3 py-1.5 font-mono text-xs'>
                                         Error ID: {error.digest}
                                     </p>
                                 )}
@@ -173,9 +173,9 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
                         </div>
 
                         <div className='text-muted-foreground mt-8 text-center text-xs'>
-                            <p className='mb-2 font-medium'>Running on FeatherPanel {version ? `v${version}` : ''}</p>
+                            <p className='mb-2 font-medium'>Running on AegisOne {version ? `v${version}` : ''}</p>
                             <a
-                                href='https://featherpanel.com'
+                                href='https://aegisone.com'
                                 target='_blank'
                                 rel='noopener noreferrer'
                                 className='text-primary hover:text-primary/80 inline-flex items-center gap-1.5 font-medium underline-offset-4 transition-all duration-200 hover:underline'

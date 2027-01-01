@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -46,7 +46,7 @@ import { SupportTicketsWidget } from '@/components/admin/SupportTicketsWidget';
 import { DonationNudge } from '@/components/admin/DonationNudge';
 import { CloudHubWidget } from '@/components/admin/CloudHubWidget';
 import { AdminWidgetFrame } from '@/components/admin/AdminWidgetFrame';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { NavigationHubTabs } from '@/components/layout/NavigationHubTabs';
 import styles from './dashboard.module.css';
 
@@ -89,7 +89,7 @@ export default function AdminDashboardPage() {
     }, [fetchWidgets]);
 
     useEffect(() => {
-        const defaultUrl = 'https://featherpanel.mythical.systems';
+        const defaultUrl = 'https://aegisone.mythical.systems';
         const isDefault = settings?.app_url === defaultUrl;
         const isDismissed = localStorage.getItem('app-url-warning-dismissed');
 
@@ -192,7 +192,7 @@ export default function AdminDashboardPage() {
 
             {/* Section tabs (Dashboard, Analytics) with the page tools on the same line. Clearing the
                 cache and the global settings stay one click away in Quick links and the sidebar. */}
-            <div className='flex items-end justify-between gap-3 border-b border-[var(--fp-surface-border)]'>
+            <div className='flex items-end justify-between gap-3 border-b border-[var(--aegisone-surface-border)]'>
                 <NavigationHubTabs className='min-w-0 flex-1 border-b-0' />
                 <div className='flex shrink-0 items-center gap-1 pb-1.5'>
                     <Button
@@ -231,7 +231,7 @@ export default function AdminDashboardPage() {
             {error && (
                 <div
                     role='alert'
-                    className='fp-surface flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-500/30 p-4'
+                    className='aegisone-surface flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-500/30 p-4'
                 >
                     <p className='text-sm text-red-700 dark:text-red-400'>{error}</p>
                     <Button
@@ -249,7 +249,7 @@ export default function AdminDashboardPage() {
             {showAppUrlWarning && (
                 <div
                     role='alert'
-                    className='fp-surface rounded-lg border border-red-500/30 p-4 text-red-700 dark:text-red-400'
+                    className='aegisone-surface rounded-lg border border-red-500/30 p-4 text-red-700 dark:text-red-400'
                 >
                     <div className='relative z-10 flex flex-col justify-between gap-4 md:flex-row md:items-center md:gap-6'>
                         <div className='flex min-w-0 flex-1 items-start gap-3 md:gap-4'>
@@ -283,7 +283,7 @@ export default function AdminDashboardPage() {
             )}
 
             {updateAvailable && latestVersion && !showAppUrlWarning && (
-                <div role='status' className='fp-surface text-foreground rounded-lg border p-4'>
+                <div role='status' className='aegisone-surface text-foreground rounded-lg border p-4'>
                     <div className='relative z-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-center'>
                         <div className='flex min-w-0 items-start gap-3'>
                             <div className='flex h-10 w-6 shrink-0 items-center justify-center'>

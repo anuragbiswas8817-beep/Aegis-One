@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ use App\Chat\Database;
  */
 class PluginDB extends Database
 {
-    public const PLUGIN_TABLE = 'featherpanel_addons';
+    public const PLUGIN_TABLE = 'aegisone_addons';
 
     /**
      * Get all the plugins.
@@ -68,7 +68,7 @@ class PluginDB extends Database
             }
 
             $stmt = $conn->prepare('
-                INSERT INTO featherpanel_addons 
+                INSERT INTO aegisone_addons 
                 (name) 
                 VALUES (:name)
             ');
@@ -106,7 +106,7 @@ class PluginDB extends Database
 
             $stmt = $conn->prepare("
                 SELECT id 
-                FROM featherpanel_addons 
+                FROM aegisone_addons 
                 WHERE name = :name 
                 AND deleted = 'false'
                 LIMIT 1
@@ -136,7 +136,7 @@ class PluginDB extends Database
             $conn = Database::getPdoConnection();
 
             $stmt = $conn->prepare('
-                UPDATE featherpanel_addons 
+                UPDATE aegisone_addons 
                 SET enabled = :enabled,
                     date = CURRENT_TIMESTAMP
                 WHERE name = :name
@@ -167,7 +167,7 @@ class PluginDB extends Database
 
             $stmt = $conn->prepare("
                 SELECT enabled 
-                FROM featherpanel_addons 
+                FROM aegisone_addons 
                 WHERE name = :name 
                 AND deleted = 'false'
                 LIMIT 1
@@ -197,7 +197,7 @@ class PluginDB extends Database
             $conn = Database::getPdoConnection();
 
             $stmt = $conn->prepare("
-                UPDATE featherpanel_addons 
+                UPDATE aegisone_addons 
                 SET deleted = 'true',
                     date = CURRENT_TIMESTAMP
                 WHERE name = :name
@@ -225,7 +225,7 @@ class PluginDB extends Database
 
             $stmt = $conn->prepare("
                 SELECT name, enabled, locked 
-                FROM featherpanel_addons 
+                FROM aegisone_addons 
                 WHERE name = :name 
                 AND deleted = 'false'
                 LIMIT 1
@@ -258,7 +258,7 @@ class PluginDB extends Database
 
             $sql = "
                 SELECT name, enabled, locked 
-                FROM featherpanel_addons 
+                FROM aegisone_addons 
                 WHERE deleted = 'false'
             ";
 
@@ -290,7 +290,7 @@ class PluginDB extends Database
     {
         try {
             $conn = Database::getPdoConnection();
-            $stmt = $conn->prepare('SELECT name FROM featherpanel_addons WHERE id = :id');
+            $stmt = $conn->prepare('SELECT name FROM aegisone_addons WHERE id = :id');
             $stmt->execute([':id' => $id]);
 
             return $stmt->fetch(\PDO::FETCH_ASSOC)['name'];

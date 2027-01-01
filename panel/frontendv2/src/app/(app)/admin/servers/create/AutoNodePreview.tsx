@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -127,7 +127,7 @@ export function AutoNodePreview({ state, detailed = false }: AutoNodePreviewProp
     return (
         <div className='space-y-4'>
             {node ? (
-                <div className='fp-surface-inset rounded-lg border p-4'>
+                <div className='aegisone-surface-inset rounded-lg border p-4'>
                     <div className='flex flex-wrap items-center justify-between gap-2'>
                         <div className='flex items-center gap-2'>
                             <Server className='text-primary h-4 w-4' />
@@ -150,7 +150,7 @@ export function AutoNodePreview({ state, detailed = false }: AutoNodePreviewProp
                     </p>
                 </div>
             ) : (
-                <div className='fp-surface-inset flex items-start gap-2 rounded-lg border p-4 text-sm'>
+                <div className='aegisone-surface-inset flex items-start gap-2 rounded-lg border p-4 text-sm'>
                     <TriangleAlert className='mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400' />
                     <p>{t('admin.servers.form.auto_node.none')}</p>
                 </div>

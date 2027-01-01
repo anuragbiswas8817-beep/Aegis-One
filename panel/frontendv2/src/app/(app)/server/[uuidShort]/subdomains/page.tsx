@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -15,18 +15,18 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 'use client';
 
-import { BlockedState } from '@/components/featherui/BlockedState';
+import { BlockedState } from '@/components/aegisoneui/BlockedState';
 import * as React from 'react';
 import { useParams, useRouter, usePathname } from 'next/navigation';
 import axios, { AxiosError } from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { ResourceCard, ResourceTable } from '@/components/featherui/ResourceCard';
+import { ResourceCard, ResourceTable } from '@/components/aegisoneui/ResourceCard';
 import { Globe, Plus, Trash2, RefreshCw, AlertTriangle } from 'lucide-react';
 
 import { ServerPageHeader } from '@/components/server/ServerPageHeader';
-import { ErrorState } from '@/components/featherui/ErrorState';
-import { EmptyState } from '@/components/featherui/EmptyState';
-import { Button } from '@/components/featherui/Button';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
+import { Button } from '@/components/aegisoneui/Button';
 import { Dialog, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { useServerPermissions } from '@/hooks/useServerPermissions';
@@ -36,7 +36,7 @@ import { WidgetRenderer } from '@/components/server/WidgetRenderer';
 import { cn, formatDate, isEnabled } from '@/lib/utils';
 import type { SubdomainOverview, SubdomainEntry } from '@/types/server';
 import { safeBack } from '@/lib/safe-back';
-import { PageLoading } from '@/components/featherui/PageLoading';
+import { PageLoading } from '@/components/aegisoneui/PageLoading';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import { useQueryDialog } from '@/hooks/useQueryDialog';
 import { SubdomainCreateDialog } from './SubdomainCreateDialog';
@@ -192,7 +192,7 @@ export default function ServerSubdomainsPage() {
             <WidgetRenderer widgets={getWidgets('server-subdomains', 'after-header')} />
 
             {limitReached && (
-                <div className='fp-surface-inset flex items-start gap-3 rounded-lg border px-4 py-3'>
+                <div className='aegisone-surface-inset flex items-start gap-3 rounded-lg border px-4 py-3'>
                     <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400' />
                     <div className='space-y-0.5 text-sm'>
                         <p className='text-foreground font-medium'>{t('serverSubdomains.limitReached')}</p>

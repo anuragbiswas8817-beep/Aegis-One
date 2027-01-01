@@ -1,12 +1,12 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 */
 
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,9 +24,9 @@ import api from '@/lib/api';
 import { formatBucketLabel } from '@/lib/kpi-overview';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { usePluginWidgets } from '@/hooks/usePluginWidgets';
-import { PageHeader } from '@/components/featherui/PageHeader';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
 import { WidgetRenderer } from '@/components/server/WidgetRenderer';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
 import { SimplePieChart, SimpleBarChart } from '@/components/admin/analytics/SharedCharts';
 import { Ticket, MessageSquare, Paperclip, TrendingUp } from 'lucide-react';
 
@@ -85,28 +85,28 @@ export default function TicketsAnalyticsPage() {
                 />
                 <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-4'>
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={String(data.tickets.tickets ?? 0)}
                         subtitle={t('admin.analytics.tickets.tickets')}
                         description={t('admin.analytics.tickets.total_tickets')}
                         icon={Ticket}
                     />
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={String(data.tickets.messages ?? 0)}
                         subtitle={t('admin.analytics.tickets.ticket_messages')}
                         description={t('admin.analytics.tickets.conversation_volume')}
                         icon={MessageSquare}
                     />
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={String(data.tickets.attachments ?? 0)}
                         subtitle={t('admin.analytics.tickets.ticket_attachments')}
                         description={t('admin.analytics.tickets.uploaded_files')}
                         icon={Paperclip}
                     />
                     <ResourceCard
-                        className='fp-surface border'
+                        className='aegisone-surface border'
                         title={`${data.velocity.weekly_growth_percent > 0 ? '+' : ''}${data.velocity.weekly_growth_percent}%`}
                         subtitle={t('admin.analytics.tickets.weekly_growth')}
                         description={t('admin.analytics.tickets.weekly_comparison', {

@@ -1,8 +1,8 @@
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,9 +19,9 @@ import { useState } from 'react';
 import axios from 'axios';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
-import { Textarea } from '@/components/featherui/Textarea';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
+import { Textarea } from '@/components/aegisoneui/Textarea';
 import { Label } from '@/components/ui/label';
 import { SheetFooter } from '@/components/ui/sheet';
 import { toast } from 'sonner';
@@ -104,7 +104,7 @@ export function RealmCreateForm({ onCreated, onCancel, showFooter = true }: Real
                         type='button'
                         onClick={() => void handleSubmit()}
                         loading={submitting}
-                        data-fp-save-shortcut
+                        data-aegisone-save-shortcut
                     >
                         {t('admin.realms.form.submit_create')}
                     </Button>

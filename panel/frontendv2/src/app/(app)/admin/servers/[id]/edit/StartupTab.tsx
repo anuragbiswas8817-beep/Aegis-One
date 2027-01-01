@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -17,10 +17,10 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import type { Dispatch, SetStateAction } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
-import { PageCard } from '@/components/featherui/PageCard';
-import { Input } from '@/components/featherui/Input';
+import { PageCard } from '@/components/aegisoneui/PageCard';
+import { Input } from '@/components/aegisoneui/Input';
 import { Label } from '@/components/ui/label';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Plus, Trash2, Lock } from 'lucide-react';
 import { DockerImageField, DockerImageOption } from '@/components/admin/DockerImageField';
 import { CustomVariable, TabProps } from './types';
@@ -83,7 +83,7 @@ export function StartupTab({
                     {errors.startup && <p className='text-xs text-red-500'>{errors.startup}</p>}
                     <p className='text-muted-foreground text-xs'>{t('admin.servers.form.startup_help')}</p>
 
-                    <div className='fp-surface-inset mt-4 rounded-lg border p-4'>
+                    <div className='aegisone-surface-inset mt-4 rounded-lg border p-4'>
                         <p className='mb-2 text-sm font-medium'>
                             {t('admin.servers.edit.startup.available_variables')}
                         </p>
@@ -119,7 +119,7 @@ export function StartupTab({
                             {customVariables.map((variable) => (
                                 <div
                                     key={variable.id}
-                                    className='fp-surface-inset flex items-center justify-between gap-3 rounded-lg border p-3'
+                                    className='aegisone-surface-inset flex items-center justify-between gap-3 rounded-lg border p-3'
                                 >
                                     <div className='min-w-0'>
                                         <div className='flex items-center gap-2'>
@@ -206,7 +206,7 @@ export function StartupTab({
                                 }))
                             }
                             disabled={customVariableSaving}
-                            className='bg-foreground/[0.02] mt-0.5 h-4 w-4 rounded border-[var(--fp-surface-border)]'
+                            className='bg-foreground/[0.02] mt-0.5 h-4 w-4 rounded border-[var(--aegisone-surface-border)]'
                         />
                         <span>{t('serverStartup.customEnv.encrypt')}</span>
                     </label>

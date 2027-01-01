@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,14 +20,14 @@ namespace App\Chat;
 use App\App;
 
 /**
- * Backup service/model for CRUD operations on the featherpanel_server_backups table.
+ * Backup service/model for CRUD operations on the aegisone_server_backups table.
  */
 class Backup
 {
     /**
      * @var string The backups table name
      */
-    private static string $table = 'featherpanel_server_backups';
+    private static string $table = 'aegisone_server_backups';
 
     /**
      * Create a new backup.
@@ -602,7 +602,7 @@ class Backup
                 $params[$k] = $like;
             }
         }
-        $from = ' FROM ' . self::$table . ' b LEFT JOIN featherpanel_servers s ON s.id = b.server_id WHERE ' . implode(' AND ', $where);
+        $from = ' FROM ' . self::$table . ' b LEFT JOIN aegisone_servers s ON s.id = b.server_id WHERE ' . implode(' AND ', $where);
         $pdo = Database::getPdoConnection();
         $count = $pdo->prepare('SELECT COUNT(*)' . $from);
         $count->execute($params);

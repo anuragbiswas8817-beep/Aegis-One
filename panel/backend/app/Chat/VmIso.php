@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,7 @@ class VmIso
 
     private const COLUMNS = ['kind', 'vm_node_id', 'pve_node', 'storage', 'volid', 'name', 'description', 'category', 'visible', 'sort_order', 'user_id', 'vm_instance_id', 'source', 'source_url', 'size_bytes', 'status', 'approval', 'upid', 'error'];
 
-    private static string $table = 'featherpanel_vm_isos';
+    private static string $table = 'aegisone_vm_isos';
 
     public static function create(array $data): ?int
     {
@@ -144,9 +144,9 @@ class VmIso
         $stmt = Database::getPdoConnection()->prepare(
             'SELECT i.*, u.username AS owner_username, u.uuid AS owner_uuid, n.name AS node_name, vi.hostname AS vm_hostname
              FROM ' . self::$table . ' i
-             LEFT JOIN featherpanel_users u ON u.id = i.user_id
-             LEFT JOIN featherpanel_vm_nodes n ON n.id = i.vm_node_id
-             LEFT JOIN featherpanel_vm_instances vi ON vi.id = i.vm_instance_id
+             LEFT JOIN aegisone_users u ON u.id = i.user_id
+             LEFT JOIN aegisone_vm_nodes n ON n.id = i.vm_node_id
+             LEFT JOIN aegisone_vm_instances vi ON vi.id = i.vm_instance_id
              WHERE ' . implode(' AND ', $where) . '
              ORDER BY i.sort_order ASC, i.created_at DESC
              LIMIT 500'

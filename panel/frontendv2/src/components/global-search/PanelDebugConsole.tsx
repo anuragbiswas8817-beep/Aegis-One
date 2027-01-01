@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -40,7 +40,7 @@ import {
     XCircle,
     Zap,
 } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { Dialog } from '@/components/ui/dialog';
 import { PanelDebugLogsSection } from '@/components/global-search/PanelDebugLogsSection';
 import { PanelDebugApiSection } from '@/components/global-search/PanelDebugApiSection';
@@ -290,7 +290,7 @@ export default function PanelDebugConsole() {
 
     const clearPanelStorage = useCallback(() => {
         if (typeof window === 'undefined') return;
-        const keys = Object.keys(localStorage).filter((key) => key.startsWith('featherpanel'));
+        const keys = Object.keys(localStorage).filter((key) => key.startsWith('aegisone'));
         keys.forEach((key) => localStorage.removeItem(key));
         refreshStorage();
         toast.success(t('globalSearch.debug.storageCleared', { count: String(keys.length) }));
@@ -336,7 +336,7 @@ export default function PanelDebugConsole() {
         >
             <div className='flex h-[calc(100dvh-5rem)] flex-col sm:h-[min(88vh,52rem)]'>
                 <header className='border-border/60 flex shrink-0 items-center gap-3 border-b px-4 py-3 sm:px-5'>
-                    <div className='fp-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-md'>
+                    <div className='aegisone-icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-md'>
                         <Terminal className='h-4 w-4' />
                     </div>
                     <div className='min-w-0 flex-1'>
@@ -501,7 +501,7 @@ export default function PanelDebugConsole() {
                                         <div className='grid gap-3 sm:grid-cols-2'>
                                             {Object.entries(snapshot.client as Record<string, unknown>).map(
                                                 ([key, value]) => (
-                                                    <div key={key} className='fp-surface rounded-lg border p-3'>
+                                                    <div key={key} className='aegisone-surface rounded-lg border p-3'>
                                                         <p className='text-muted-foreground text-xs font-medium'>
                                                             {key}
                                                         </p>
@@ -697,7 +697,7 @@ export default function PanelDebugConsole() {
                                                 {storageRows.map((row) => (
                                                     <li
                                                         key={`${row.store}-${row.key}`}
-                                                        className='fp-surface rounded-lg border px-3 py-2.5'
+                                                        className='aegisone-surface rounded-lg border px-3 py-2.5'
                                                     >
                                                         <div className='flex items-center justify-between gap-2'>
                                                             <div className='min-w-0'>
@@ -764,7 +764,7 @@ export default function PanelDebugConsole() {
                                                 className='h-auto justify-start py-3'
                                                 onClick={() =>
                                                     window.open(
-                                                        '/icanhasfeatherpanel/',
+                                                        '/icanhasaegisone/',
                                                         '_blank',
                                                         'noopener,noreferrer',
                                                     )

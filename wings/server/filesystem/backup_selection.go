@@ -10,7 +10,7 @@ import (
 	"emperror.dev/errors"
 	ignore "github.com/sabhiram/go-gitignore"
 
-	"github.com/mythicalltd/featherwings/internal/ufs"
+	"github.com/mythicalltd/aegisonewings/internal/ufs"
 )
 
 // BackupSelection describes which entries of a server directory a snapshot

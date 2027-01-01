@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -305,7 +305,7 @@ class InboxNotifier
     }
 
     /**
-     * A FeatherQuilld event for a WebSpace (install result, backup, limit or malware).
+     * A AegisOneQuilld event for a WebSpace (install result, backup, limit or malware).
      * Unknown events are ignored. Each user can opt out per event in their notification settings.
      */
     public static function webspaceEvent(array $space, string $event, array $metadata = []): void
@@ -545,7 +545,7 @@ class InboxNotifier
      */
     private static function withLock(string $name, callable $work): void
     {
-        $lock = 'fp_inbox_' . substr(hash('sha256', $name), 0, 32);
+        $lock = 'aegisone_inbox_' . substr(hash('sha256', $name), 0, 32);
         $pdo = null;
         try {
             $pdo = Database::getPdoConnection();

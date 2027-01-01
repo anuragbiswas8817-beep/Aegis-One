@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,9 +19,9 @@ use App\App;
 use App\Realtime\Events;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RouteCollection;
-use App\Controllers\Quilld\FeatherQuilldConfigController;
-use App\Controllers\Quilld\FeatherQuilldHealthController;
-use App\Controllers\Quilld\FeatherQuilldWebSpaceController;
+use App\Controllers\Quilld\AegisOneQuilldConfigController;
+use App\Controllers\Quilld\AegisOneQuilldHealthController;
+use App\Controllers\Quilld\AegisOneQuilldWebSpaceController;
 
 return function (RouteCollection $routes): void {
     App::getInstance(true)->registerQuilldRoute(
@@ -29,7 +29,7 @@ return function (RouteCollection $routes): void {
         'quilld-remote-config',
         '/api/quilld-remote/config',
         function (Request $request) {
-            return (new FeatherQuilldConfigController())->getConfig($request);
+            return (new AegisOneQuilldConfigController())->getConfig($request);
         },
         ['GET']
     );
@@ -39,7 +39,7 @@ return function (RouteCollection $routes): void {
         'quilld-remote-health',
         '/api/quilld-remote/health',
         function (Request $request) {
-            return (new FeatherQuilldHealthController())->getHealth($request);
+            return (new AegisOneQuilldHealthController())->getHealth($request);
         },
         ['GET']
     );
@@ -54,7 +54,7 @@ return function (RouteCollection $routes): void {
                 return \App\Helpers\ApiResponse::error('Missing WebSpace UUID', 'MISSING_UUID', 400);
             }
 
-            return (new FeatherQuilldWebSpaceController())->getWebSpace($request, (string) $uuid);
+            return (new AegisOneQuilldWebSpaceController())->getWebSpace($request, (string) $uuid);
         },
         ['GET']
     );
@@ -69,7 +69,7 @@ return function (RouteCollection $routes): void {
                 return \App\Helpers\ApiResponse::error('Missing WebSpace UUID', 'MISSING_UUID', 400);
             }
 
-            return (new FeatherQuilldWebSpaceController())->patchWebSpace($request, (string) $uuid);
+            return (new AegisOneQuilldWebSpaceController())->patchWebSpace($request, (string) $uuid);
         },
         ['PATCH']
     );
@@ -84,7 +84,7 @@ return function (RouteCollection $routes): void {
                 return \App\Helpers\ApiResponse::error('Missing WebSpace UUID', 'MISSING_UUID', 400);
             }
 
-            return (new FeatherQuilldWebSpaceController())->getInstall($request, (string) $uuid);
+            return (new AegisOneQuilldWebSpaceController())->getInstall($request, (string) $uuid);
         },
         ['GET']
     );
@@ -100,7 +100,7 @@ return function (RouteCollection $routes): void {
             }
 
             return Events::onSuccess(
-                (new FeatherQuilldWebSpaceController())->postInstall($request, (string) $uuid),
+                (new AegisOneQuilldWebSpaceController())->postInstall($request, (string) $uuid),
                 static fn () => Events::webspaceChanged((string) $uuid)
             );
         },
@@ -117,7 +117,7 @@ return function (RouteCollection $routes): void {
                 return \App\Helpers\ApiResponse::error('Missing WebSpace UUID', 'MISSING_UUID', 400);
             }
 
-            return (new FeatherQuilldWebSpaceController())->acmeDns($request, (string) $uuid);
+            return (new AegisOneQuilldWebSpaceController())->acmeDns($request, (string) $uuid);
         },
         ['POST']
     );
@@ -143,7 +143,7 @@ return function (RouteCollection $routes): void {
             }
 
             return Events::onSuccess(
-                (new \App\Controllers\Quilld\FeatherQuilldTransferController())->postStatus($request, (string) $uuid),
+                (new \App\Controllers\Quilld\AegisOneQuilldTransferController())->postStatus($request, (string) $uuid),
                 static fn () => Events::webspaceChanged((string) $uuid)
             );
         },

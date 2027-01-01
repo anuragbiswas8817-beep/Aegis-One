@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -24,12 +24,12 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { isEnabledUnlessExplicitlyFalse } from '@/lib/utils';
 import { getApiErrorCode, getApiErrorMessage, getApiErrorMessageFromPayload } from '@/lib/api-errors';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { Button } from '@/components/featherui/Button';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { Button } from '@/components/aegisoneui/Button';
 import { Tabs, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { ScrollableTabsList } from '@/components/ui/scrollable-tabs-list';
 import { Sheet, SheetHeader, SheetTitle, SheetDescription, SheetContent } from '@/components/ui/sheet';
-import { Input } from '@/components/featherui/Input';
+import { Input } from '@/components/aegisoneui/Input';
 import { toast } from 'sonner';
 import {
     Server,
@@ -77,10 +77,10 @@ import {
     supportsDaemonFeature,
     type DaemonType,
 } from '@/lib/daemonCapabilities';
-import { UnsavedChangesBar } from '@/components/featherui/UnsavedChangesBar';
+import { UnsavedChangesBar } from '@/components/aegisoneui/UnsavedChangesBar';
 import { useFormBaseline } from '@/hooks/useFormBaseline';
 import { NodeSetupChecklist } from './NodeSetupChecklist';
-import { ListPagination } from '@/components/featherui/ListPagination';
+import { ListPagination } from '@/components/aegisoneui/ListPagination';
 
 export interface NodeForm {
     name: string;
@@ -174,8 +174,8 @@ export default function EditNodePage() {
         wings_cpu_shares: 1024,
         allocation_firewall_enabled: 'false',
         allocation_firewall_backend: 'auto',
-        daemonBase: '/var/lib/featherpanel/volumes',
-        daemon_type: 'featherwings',
+        daemonBase: '/var/lib/aegisone/volumes',
+        daemon_type: 'aegisonewings',
         public_ip_v4: '',
         public_ip_v6: '',
         sftp_subdomain: '',
@@ -422,7 +422,7 @@ export default function EditNodePage() {
     enabled: false
     bind_port: ${form.fastdl_port || 80}
     public_hostname: ${form.fqdn || 'localhost'}
-    nginx_config_path: /etc/nginx/sites-available/featherwings-fastdl
+    nginx_config_path: /etc/nginx/sites-available/aegisonewings-fastdl
 `
             : '';
         const nodeCaps = nodeData.capabilities ?? capabilitiesForType(form.daemon_type);
@@ -672,7 +672,7 @@ remote: '${typeof window !== 'undefined' ? window.location.origin : 'https://pan
                                 {t('admin.node.mass_transfer.button')}
                             </Button>
                         ) : null}
-                        <Button onClick={() => handleSubmit()} loading={saving} data-fp-save-shortcut>
+                        <Button onClick={() => handleSubmit()} loading={saving} data-aegisone-save-shortcut>
                             <Save className='mr-2 h-4 w-4' />
                             {t('admin.node.form.submit_save')}
                         </Button>
@@ -868,7 +868,7 @@ remote: '${typeof window !== 'undefined' ? window.location.origin : 'https://pan
                             'self-update',
                         ].includes(activeTab) && (
                             <div className='flex justify-end'>
-                                <Button onClick={() => handleSubmit()} loading={saving} data-fp-save-shortcut>
+                                <Button onClick={() => handleSubmit()} loading={saving} data-aegisone-save-shortcut>
                                     <Save className='mr-2 h-4 w-4' />
                                     {t('admin.node.form.submit_save')}
                                 </Button>

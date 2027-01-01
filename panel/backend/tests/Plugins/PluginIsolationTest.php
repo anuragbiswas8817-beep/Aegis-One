@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -52,10 +52,10 @@ class PluginIsolationTest extends TestCase
         if (!defined('SYSTEM_OS_NAME')) {
             define('SYSTEM_OS_NAME', 'test');
         }
-        $this->addonsDir = sys_get_temp_dir() . '/fp-iso-addons-' . uniqid('', true);
-        $this->healthDir = sys_get_temp_dir() . '/fp-iso-health-' . uniqid('', true);
-        $this->lintDir = sys_get_temp_dir() . '/fp-iso-lint-' . uniqid('', true);
-        $this->safeModeFile = sys_get_temp_dir() . '/fp-iso-safe-' . uniqid('', true) . '.flag';
+        $this->addonsDir = sys_get_temp_dir() . '/aegisone-iso-addons-' . uniqid('', true);
+        $this->healthDir = sys_get_temp_dir() . '/aegisone-iso-health-' . uniqid('', true);
+        $this->lintDir = sys_get_temp_dir() . '/aegisone-iso-lint-' . uniqid('', true);
+        $this->safeModeFile = sys_get_temp_dir() . '/aegisone-iso-safe-' . uniqid('', true) . '.flag';
         mkdir($this->addonsDir, 0777, true);
         mkdir($this->healthDir, 0777, true);
         mkdir($this->lintDir, 0777, true);
@@ -643,7 +643,7 @@ YML;
     {
         try {
             $pdo = \App\Chat\Database::getPdoConnection();
-            $pdo->exec("DELETE FROM featherpanel_addons WHERE name LIKE 'broken%' OR name IN ('safeskip', 'retryme', 'repeatfail', 'brokenecho')");
+            $pdo->exec("DELETE FROM aegisone_addons WHERE name LIKE 'broken%' OR name IN ('safeskip', 'retryme', 'repeatfail', 'brokenecho')");
         } catch (Throwable $e) {
         }
         PluginState::resetCache();

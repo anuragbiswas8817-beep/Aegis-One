@@ -1,6 +1,6 @@
 using Newtonsoft.Json;
 
-namespace FeatherCli.Core.Models;
+namespace AegisOneCli.Core.Models;
 
 public class PaginatedListResponse<T>
 {

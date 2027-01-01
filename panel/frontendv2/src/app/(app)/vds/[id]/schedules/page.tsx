@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -32,17 +32,17 @@ import {
     RotateCw,
     Trash2,
 } from 'lucide-react';
-import { StatBand, type StatBandItem } from '@/components/featherui/StatBand';
+import { StatBand, type StatBandItem } from '@/components/aegisoneui/StatBand';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useDateFormatOptions } from '@/contexts/PreferencesContext';
 import { useVmInstance } from '@/contexts/VmInstanceContext';
 import { formatDateTimeInTz, formatRelativeTime, parseApiDate } from '@/lib/dateUtils';
 import { cn } from '@/lib/utils';
 import { getApiErrorMessage } from '@/lib/api-errors';
-import { Button } from '@/components/featherui/Button';
+import { Button } from '@/components/aegisoneui/Button';
 import { StatusBadge } from '@/components/servers/StatusBadge';
-import { Input } from '@/components/featherui/Input';
-import { EmptyState } from '@/components/featherui/EmptyState';
+import { Input } from '@/components/aegisoneui/Input';
+import { EmptyState } from '@/components/aegisoneui/EmptyState';
 import { VdsPageHeader } from '@/components/vds/VdsPageHeader';
 import { VdsPageLoading } from '@/components/vds/VdsPageLoading';
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -246,7 +246,7 @@ export default function VdsSchedulesPage() {
                     }
                 />
             ) : (
-                <div className='fp-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
+                <div className='aegisone-surface divide-border/60 divide-y overflow-hidden rounded-lg border'>
                     {schedules.map((s) => {
                         const Icon = s.action === 'snapshot' ? Camera : RotateCw;
                         return (
@@ -257,7 +257,7 @@ export default function VdsSchedulesPage() {
                                     !s.enabled && 'opacity-70',
                                 )}
                             >
-                                <span className='fp-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
+                                <span className='aegisone-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border'>
                                     <Icon className='h-4 w-4' />
                                 </span>
                                 <div className='min-w-0 flex-1'>

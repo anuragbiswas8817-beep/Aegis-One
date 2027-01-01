@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -60,7 +60,7 @@ class WebSpaceChatbotService
         if ($enabled !== 'true') {
             return [
                 'response' => 'The AI chatbot is currently disabled by the administrator.',
-                'model'    => 'FeatherPanel WebSpace AI (Disabled)',
+                'model'    => 'AegisOne WebSpace AI (Disabled)',
             ];
         }
 
@@ -140,7 +140,7 @@ class WebSpaceChatbotService
 
             return [
                 'response' => $errorMessage,
-                'model'    => 'FeatherPanel WebSpace AI (Error)',
+                'model'    => 'AegisOne WebSpace AI (Error)',
             ];
         }
 
@@ -160,7 +160,7 @@ class WebSpaceChatbotService
         $toolExecutions = []; // Store tool execution results for frontend
         $toolActivity = [];
         $usageItems = [];
-        $result = ['response' => '', 'model' => 'FeatherPanel WebSpace AI'];
+        $result = ['response' => '', 'model' => 'AegisOne WebSpace AI'];
         $allowedSingleExecutionTools = $this->detectAllowedSingleExecutionTools($message, $history);
         $lastToolResultsText = '';
         $toolOutcomeFallbacks = [];
@@ -319,7 +319,7 @@ class WebSpaceChatbotService
 
         return [
             'response'        => trim($finalResponse),
-            'model'           => $result['model'] ?? 'FeatherPanel WebSpace AI',
+            'model'           => $result['model'] ?? 'AegisOne WebSpace AI',
             'tool_executions' => $toolExecutions,
             'tool_activity'   => $toolActivity,
             'usage'           => TokenUsage::aggregate($usageItems),

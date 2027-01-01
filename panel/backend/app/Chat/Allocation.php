@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,7 @@ class Allocation
     /** Longest note a server user can keep on an allocation (matches the column size). */
     public const SERVER_NOTES_MAX_LENGTH = 255;
 
-    private static string $table = 'featherpanel_allocations';
+    private static string $table = 'aegisone_allocations';
 
     /**
      * Get all allocations with optional filtering and pagination.
@@ -41,7 +41,7 @@ class Allocation
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT a.*, s.name as server_name, s.uuid as server_uuid 
                 FROM ' . self::$table . ' a 
-                LEFT JOIN featherpanel_servers s ON a.server_id = s.id';
+                LEFT JOIN aegisone_servers s ON a.server_id = s.id';
         $params = [];
         $conditions = [];
 
@@ -1003,7 +1003,7 @@ class Allocation
         $stmt = $pdo->prepare('
             SELECT a.*, n.name as node_name, n.fqdn as node_fqdn 
             FROM ' . self::$table . ' a 
-            LEFT JOIN featherpanel_nodes n ON a.node_id = n.id 
+            LEFT JOIN aegisone_nodes n ON a.node_id = n.id 
             WHERE a.id = :id LIMIT 1
         ');
         $stmt->execute(['id' => $id]);
@@ -1020,7 +1020,7 @@ class Allocation
         $stmt = $pdo->prepare('
             SELECT a.*, s.name as server_name, s.uuid as server_uuid 
             FROM ' . self::$table . ' a 
-            LEFT JOIN featherpanel_servers s ON a.server_id = s.id 
+            LEFT JOIN aegisone_servers s ON a.server_id = s.id 
             WHERE a.id = :id LIMIT 1
         ');
         $stmt->execute(['id' => $id]);
@@ -1037,8 +1037,8 @@ class Allocation
         $stmt = $pdo->prepare('
             SELECT a.*, n.name as node_name, n.fqdn as node_fqdn, s.name as server_name, s.uuid as server_uuid 
             FROM ' . self::$table . ' a 
-            LEFT JOIN featherpanel_nodes n ON a.node_id = n.id 
-            LEFT JOIN featherpanel_servers s ON a.server_id = s.id 
+            LEFT JOIN aegisone_nodes n ON a.node_id = n.id 
+            LEFT JOIN aegisone_servers s ON a.server_id = s.id 
             WHERE a.id = :id LIMIT 1
         ');
         $stmt->execute(['id' => $id]);
@@ -1082,7 +1082,7 @@ class Allocation
         $pdo = Database::getPdoConnection();
         // Update allocations where server_id is set but the server does not exist
         $sql = 'UPDATE ' . self::$table . ' a 
-                LEFT JOIN featherpanel_servers s ON a.server_id = s.id 
+                LEFT JOIN aegisone_servers s ON a.server_id = s.id 
                 SET a.server_id = NULL, a.server_notes = NULL 
                 WHERE a.server_id IS NOT NULL AND s.id IS NULL';
 

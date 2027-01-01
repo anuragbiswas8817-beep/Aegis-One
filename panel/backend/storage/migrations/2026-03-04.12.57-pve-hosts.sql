@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `featherpanel_vm_nodes` (
+CREATE TABLE IF NOT EXISTS `aegisone_vm_nodes` (
 	`id` int(11) NOT NULL AUTO_INCREMENT,
 	`name` varchar(255) NOT NULL,
 	`description` text DEFAULT NULL,
@@ -16,6 +16,6 @@ CREATE TABLE IF NOT EXISTS `featherpanel_vm_nodes` (
 	`created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	`updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (`id`),
-	KEY `featherpanel_vm_nodes_location_id_foreign` (`location_id`),
-	CONSTRAINT `featherpanel_vm_nodes_location_id_foreign` FOREIGN KEY (`location_id`) REFERENCES `featherpanel_locations` (`id`) ON DELETE CASCADE
+	KEY `aegisone_vm_nodes_location_id_foreign` (`location_id`),
+	CONSTRAINT `aegisone_vm_nodes_location_id_foreign` FOREIGN KEY (`location_id`) REFERENCES `aegisone_locations` (`id`) ON DELETE CASCADE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

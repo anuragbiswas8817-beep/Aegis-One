@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -45,12 +45,12 @@ class VmReinstallBridgeTest extends TestCase
     {
         $this->pdo->exec('SET FOREIGN_KEY_CHECKS=0');
         foreach ($this->vmIds as $id) {
-            $this->pdo->prepare('DELETE FROM featherpanel_vm_instance_ips WHERE vm_instance_id = :id')->execute(['id' => $id]);
-            $this->pdo->prepare('DELETE FROM featherpanel_vm_instance_activities WHERE vm_instance_id = :id')->execute(['id' => $id]);
-            $this->pdo->prepare('DELETE FROM featherpanel_vm_instances WHERE id = :id')->execute(['id' => $id]);
+            $this->pdo->prepare('DELETE FROM aegisone_vm_instance_ips WHERE vm_instance_id = :id')->execute(['id' => $id]);
+            $this->pdo->prepare('DELETE FROM aegisone_vm_instance_activities WHERE vm_instance_id = :id')->execute(['id' => $id]);
+            $this->pdo->prepare('DELETE FROM aegisone_vm_instances WHERE id = :id')->execute(['id' => $id]);
         }
         foreach ($this->ipIds as $id) {
-            $this->pdo->prepare('DELETE FROM featherpanel_vm_ips WHERE id = :id')->execute(['id' => $id]);
+            $this->pdo->prepare('DELETE FROM aegisone_vm_ips WHERE id = :id')->execute(['id' => $id]);
         }
         $this->pdo->exec('SET FOREIGN_KEY_CHECKS=1');
     }
@@ -207,7 +207,7 @@ class VmReinstallBridgeTest extends TestCase
     private function vm(array $networks, string $vmType = 'qemu'): array
     {
         $row = ['user_uuid' => 'reinstall-bridge-test', 'vmid' => random_int(100000, 899999), 'vm_type' => $vmType];
-        foreach ($this->pdo->query('SHOW COLUMNS FROM featherpanel_vm_instances')->fetchAll(\PDO::FETCH_ASSOC) as $col) {
+        foreach ($this->pdo->query('SHOW COLUMNS FROM aegisone_vm_instances')->fetchAll(\PDO::FETCH_ASSOC) as $col) {
             if (isset($row[$col['Field']]) || $col['Null'] === 'YES' || $col['Default'] !== null || str_contains((string) $col['Extra'], 'auto')) {
                 continue;
             }
@@ -221,23 +221,23 @@ class VmReinstallBridgeTest extends TestCase
         }
         $this->pdo->exec('SET FOREIGN_KEY_CHECKS=0');
         $columns = implode(',', array_map(static fn (string $c): string => '`' . $c . '`', array_keys($row)));
-        $this->pdo->prepare('INSERT INTO featherpanel_vm_instances (' . $columns . ') VALUES (' . implode(',', array_fill(0, count($row), '?')) . ')')->execute(array_values($row));
+        $this->pdo->prepare('INSERT INTO aegisone_vm_instances (' . $columns . ') VALUES (' . implode(',', array_fill(0, count($row), '?')) . ')')->execute(array_values($row));
         $id = (int) $this->pdo->lastInsertId();
         $this->vmIds[] = $id;
 
         foreach ($networks as $index => [$key, $bridge]) {
             $octet = random_int(1, 250);
-            $this->pdo->prepare('INSERT INTO featherpanel_vm_ips (vm_node_id, ip, cidr, gateway) VALUES (1, :ip, 24, :gw)')
+            $this->pdo->prepare('INSERT INTO aegisone_vm_ips (vm_node_id, ip, cidr, gateway) VALUES (1, :ip, 24, :gw)')
                 ->execute(['ip' => '198.51.' . random_int(1, 250) . '.' . $octet, 'gw' => '198.51.100.1']);
             $ipId = (int) $this->pdo->lastInsertId();
             $this->ipIds[] = $ipId;
-            $this->pdo->prepare('INSERT INTO featherpanel_vm_instance_ips (vm_instance_id, vm_ip_id, network_key, bridge, interface_name, is_primary, sort_order) VALUES (:i, :ip, :k, :b, :n, :p, :o)')
+            $this->pdo->prepare('INSERT INTO aegisone_vm_instance_ips (vm_instance_id, vm_ip_id, network_key, bridge, interface_name, is_primary, sort_order) VALUES (:i, :ip, :k, :b, :n, :p, :o)')
                 ->execute(['i' => $id, 'ip' => $ipId, 'k' => $key, 'b' => $bridge, 'n' => 'eth' . $index, 'p' => $index === 0 ? 1 : 0, 'o' => $index]);
         }
-        $this->pdo->exec('UPDATE featherpanel_vm_instances SET vm_ip_id = ' . (int) $this->ipIds[count($this->ipIds) - count($networks)] . ' WHERE id = ' . $id);
+        $this->pdo->exec('UPDATE aegisone_vm_instances SET vm_ip_id = ' . (int) $this->ipIds[count($this->ipIds) - count($networks)] . ' WHERE id = ' . $id);
         $this->pdo->exec('SET FOREIGN_KEY_CHECKS=1');
 
-        $vm = $this->pdo->query('SELECT * FROM featherpanel_vm_instances WHERE id = ' . $id)->fetch(\PDO::FETCH_ASSOC);
+        $vm = $this->pdo->query('SELECT * FROM aegisone_vm_instances WHERE id = ' . $id)->fetch(\PDO::FETCH_ASSOC);
         $this->assertIsArray($vm);
 
         return $vm;
@@ -248,7 +248,7 @@ class VmReinstallBridgeTest extends TestCase
      */
     private function storedBridge(array $vm, string $networkKey): ?string
     {
-        $stmt = $this->pdo->prepare('SELECT bridge FROM featherpanel_vm_instance_ips WHERE vm_instance_id = :id AND network_key = :key');
+        $stmt = $this->pdo->prepare('SELECT bridge FROM aegisone_vm_instance_ips WHERE vm_instance_id = :id AND network_key = :key');
         $stmt->execute(['id' => $vm['id'], 'key' => $networkKey]);
         $value = $stmt->fetchColumn();
 

@@ -1,5 +1,5 @@
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_ticket_categories` (
+	IF NOT EXISTS `aegisone_ticket_categories` (
 		`id` INT (11) NOT NULL AUTO_INCREMENT,
     `name` VARCHAR(255) NOT NULL,
 	`icon` TEXT DEFAULT NULL,
@@ -14,7 +14,7 @@ CREATE TABLE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;
 
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_ticket_priorities` (
+	IF NOT EXISTS `aegisone_ticket_priorities` (
 		`id` INT (11) NOT NULL AUTO_INCREMENT,
     `name` VARCHAR(255) NOT NULL,
     `color` VARCHAR(255) NOT NULL DEFAULT '#000000',
@@ -25,14 +25,14 @@ CREATE TABLE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;
 
 INSERT INTO
-	`featherpanel_ticket_priorities` (`name`, `color`)
+	`aegisone_ticket_priorities` (`name`, `color`)
 VALUES
 ('Low', '#00FF00'),
 ('Medium', '#FFFF00'),
 ('High', '#FF0000');
 
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_ticket_statuses` (
+	IF NOT EXISTS `aegisone_ticket_statuses` (
 		`id` INT (11) NOT NULL AUTO_INCREMENT,
     `name` VARCHAR(255) NOT NULL,
     `color` VARCHAR(255) NOT NULL DEFAULT '#000000',
@@ -43,14 +43,14 @@ CREATE TABLE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;
 
 INSERT INTO
-	`featherpanel_ticket_statuses` (`name`, `color`)
+	`aegisone_ticket_statuses` (`name`, `color`)
 VALUES
 ('Open', '#00FF00'),
 ('In Progress', '#FFFF00'),
 ('Closed', '#FF0000');
 
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_tickets` (
+	IF NOT EXISTS `aegisone_tickets` (
 		`id` INT (11) NOT NULL AUTO_INCREMENT,
 		`uuid` CHAR(36) NOT NULL,
     `user_uuid` CHAR(36) NOT NULL,
@@ -72,15 +72,15 @@ CREATE TABLE
 		KEY `tickets_status_id_foreign` (`status_id`),
 		KEY `tickets_created_at_index` (`created_at`),
 		KEY `tickets_updated_at_index` (`updated_at`),
-		CONSTRAINT `tickets_category_id_foreign` FOREIGN KEY (`category_id`) REFERENCES `featherpanel_ticket_categories` (`id`) ON DELETE RESTRICT,
-		CONSTRAINT `tickets_priority_id_foreign` FOREIGN KEY (`priority_id`) REFERENCES `featherpanel_ticket_priorities` (`id`) ON DELETE RESTRICT,
-		CONSTRAINT `tickets_status_id_foreign` FOREIGN KEY (`status_id`) REFERENCES `featherpanel_ticket_statuses` (`id`) ON DELETE RESTRICT,
-		CONSTRAINT `tickets_user_uuid_foreign` FOREIGN KEY (`user_uuid`) REFERENCES `featherpanel_users` (`uuid`) ON DELETE CASCADE,
-		CONSTRAINT `tickets_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `featherpanel_servers` (`id`) ON DELETE SET NULL
+		CONSTRAINT `tickets_category_id_foreign` FOREIGN KEY (`category_id`) REFERENCES `aegisone_ticket_categories` (`id`) ON DELETE RESTRICT,
+		CONSTRAINT `tickets_priority_id_foreign` FOREIGN KEY (`priority_id`) REFERENCES `aegisone_ticket_priorities` (`id`) ON DELETE RESTRICT,
+		CONSTRAINT `tickets_status_id_foreign` FOREIGN KEY (`status_id`) REFERENCES `aegisone_ticket_statuses` (`id`) ON DELETE RESTRICT,
+		CONSTRAINT `tickets_user_uuid_foreign` FOREIGN KEY (`user_uuid`) REFERENCES `aegisone_users` (`uuid`) ON DELETE CASCADE,
+		CONSTRAINT `tickets_server_id_foreign` FOREIGN KEY (`server_id`) REFERENCES `aegisone_servers` (`id`) ON DELETE SET NULL
 	) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;
 
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_ticket_messages` (
+	IF NOT EXISTS `aegisone_ticket_messages` (
 		`id` INT (11) NOT NULL AUTO_INCREMENT,
 		`ticket_id` INT (11) NOT NULL,
 		`user_uuid` CHAR(36) DEFAULT NULL,
@@ -93,12 +93,12 @@ CREATE TABLE
 		KEY `ticket_messages_user_uuid_foreign` (`user_uuid`),
 		KEY `ticket_messages_is_internal_index` (`is_internal`),
 		KEY `ticket_messages_created_at_index` (`created_at`),
-		CONSTRAINT `ticket_messages_ticket_id_foreign` FOREIGN KEY (`ticket_id`) REFERENCES `featherpanel_tickets` (`id`) ON DELETE CASCADE,
-		CONSTRAINT `ticket_messages_user_uuid_foreign` FOREIGN KEY (`user_uuid`) REFERENCES `featherpanel_users` (`uuid`) ON DELETE SET NULL
+		CONSTRAINT `ticket_messages_ticket_id_foreign` FOREIGN KEY (`ticket_id`) REFERENCES `aegisone_tickets` (`id`) ON DELETE CASCADE,
+		CONSTRAINT `ticket_messages_user_uuid_foreign` FOREIGN KEY (`user_uuid`) REFERENCES `aegisone_users` (`uuid`) ON DELETE SET NULL
 	) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;
 
 CREATE TABLE
-	IF NOT EXISTS `featherpanel_ticket_attachments` (
+	IF NOT EXISTS `aegisone_ticket_attachments` (
 		`id` INT (11) NOT NULL AUTO_INCREMENT,
 		`ticket_id` INT (11) DEFAULT NULL,
 		`message_id` INT (11) DEFAULT NULL,
@@ -113,6 +113,6 @@ CREATE TABLE
 		KEY `ticket_attachments_ticket_id_foreign` (`ticket_id`),
 		KEY `ticket_attachments_message_id_foreign` (`message_id`),
 		KEY `ticket_attachments_user_downloadable_index` (`user_downloadable`),
-		CONSTRAINT `ticket_attachments_ticket_id_foreign` FOREIGN KEY (`ticket_id`) REFERENCES `featherpanel_tickets` (`id`) ON DELETE CASCADE,
-		CONSTRAINT `ticket_attachments_message_id_foreign` FOREIGN KEY (`message_id`) REFERENCES `featherpanel_ticket_messages` (`id`) ON DELETE CASCADE
+		CONSTRAINT `ticket_attachments_ticket_id_foreign` FOREIGN KEY (`ticket_id`) REFERENCES `aegisone_tickets` (`id`) ON DELETE CASCADE,
+		CONSTRAINT `ticket_attachments_message_id_foreign` FOREIGN KEY (`message_id`) REFERENCES `aegisone_ticket_messages` (`id`) ON DELETE CASCADE
 	) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci;

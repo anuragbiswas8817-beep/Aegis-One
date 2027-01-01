@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -31,7 +31,7 @@ export function WebHostingAlphaNotice({ accepted, onAcceptedChange }: WebHosting
     const checkboxId = useId();
 
     return (
-        <div role='note' className='fp-surface-inset flex gap-3 rounded-lg border p-4'>
+        <div role='note' className='aegisone-surface-inset flex gap-3 rounded-lg border p-4'>
             <AlertTriangle className='mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400' aria-hidden='true' />
             <div className='min-w-0 space-y-1'>
                 <p className='text-foreground text-sm font-semibold'>

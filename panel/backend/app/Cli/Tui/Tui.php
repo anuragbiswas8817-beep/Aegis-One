@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -309,7 +309,7 @@ class Tui
     {
         $tabs = array_sum(array_map(static fn (Section $section): int => mb_strwidth($section->title()) + 4, $this->sections));
         // The tabs matter more than the name when both do not fit.
-        $x = $canvas->area->width >= $tabs + 16 ? $canvas->text(1, 0, 'FeatherPanel', Theme::accent(), 14) + 2 : 0;
+        $x = $canvas->area->width >= $tabs + 16 ? $canvas->text(1, 0, 'AegisOne', Theme::accent(), 14) + 2 : 0;
         foreach ($this->sections as $index => $section) {
             $style = $index === $this->active ? Theme::selected() : Theme::muted();
             $x = $canvas->text($x, 0, ' ' . ($index + 1) . ' ' . $section->title() . ' ', $style, $canvas->area->width - $x);

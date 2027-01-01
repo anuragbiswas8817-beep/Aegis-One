@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -166,7 +166,7 @@ class PluginMigrations
 
                 try {
                     self::executeSql($pdo, $sql);
-                    $ins = $pdo->prepare('INSERT INTO featherpanel_migrations (script, migrated) VALUES (:script, :migrated)');
+                    $ins = $pdo->prepare('INSERT INTO aegisone_migrations (script, migrated) VALUES (:script, :migrated)');
                     $ins->execute(['script' => $key, 'migrated' => 'true']);
                     $ins->closeCursor();
                     $lines[] = 'Executed: ' . $file;
@@ -244,7 +244,7 @@ class PluginMigrations
 
         if ($removeMigrations) {
             try {
-                $stmt = $pdo->prepare("DELETE FROM featherpanel_migrations WHERE script LIKE :prefix ESCAPE '!'");
+                $stmt = $pdo->prepare("DELETE FROM aegisone_migrations WHERE script LIKE :prefix ESCAPE '!'");
                 $stmt->execute([':prefix' => self::SCRIPT_PREFIX . self::likeEscape($identifier) . ':%']);
                 $migrations = $stmt->rowCount();
                 $stmt->closeCursor();
@@ -307,7 +307,7 @@ class PluginMigrations
 
     private static function ensureMigrationsTable(\PDO $pdo): void
     {
-        $pdo->exec("CREATE TABLE IF NOT EXISTS `featherpanel_migrations` (
+        $pdo->exec("CREATE TABLE IF NOT EXISTS `aegisone_migrations` (
             `id` INT NOT NULL AUTO_INCREMENT COMMENT 'The id of the migration!',
             `script` TEXT NOT NULL COMMENT 'The script to be migrated!',
             `migrated` ENUM('true','false') NOT NULL DEFAULT 'true' COMMENT 'Did we migrate this already?',
@@ -318,7 +318,7 @@ class PluginMigrations
 
     private static function hasRun(\PDO $pdo, string $scriptKey): bool
     {
-        $stmt = $pdo->prepare("SELECT COUNT(*) FROM featherpanel_migrations WHERE script = :script AND migrated = 'true'");
+        $stmt = $pdo->prepare("SELECT COUNT(*) FROM aegisone_migrations WHERE script = :script AND migrated = 'true'");
         $stmt->execute(['script' => $scriptKey]);
         $ran = (int) $stmt->fetchColumn() > 0;
         $stmt->closeCursor();
@@ -344,7 +344,7 @@ class PluginMigrations
 
     private static function lockName(string $identifier): string
     {
-        return substr('fp_plugin_mig_' . $identifier, 0, 64);
+        return substr('aegisone_plugin_mig_' . $identifier, 0, 64);
     }
 
     private static function acquireLock(\PDO $pdo, string $name, int $timeout = 10): bool

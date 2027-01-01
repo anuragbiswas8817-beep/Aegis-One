@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,9 +19,9 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getApiErrorMessage } from '@/lib/api-errors';
 import api from '@/lib/api';
-import { PageHeader } from '@/components/featherui/PageHeader';
-import { ResourceCard } from '@/components/featherui/ResourceCard';
-import { ErrorState } from '@/components/featherui/ErrorState';
+import { PageHeader } from '@/components/aegisoneui/PageHeader';
+import { ResourceCard } from '@/components/aegisoneui/ResourceCard';
+import { ErrorState } from '@/components/aegisoneui/ErrorState';
 import { RankedList, SimplePieChart } from '@/components/admin/analytics/SharedCharts';
 import { formatBucketLabel } from '@/lib/kpi-overview';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -122,14 +122,14 @@ export default function LanguageAnalyticsPage() {
                     subtitle={t('admin.analytics.languages.total_users')}
                     description={t('admin.analytics.languages.total_users_desc')}
                     icon={Users}
-                    className='fp-surface border'
+                    className='aegisone-surface border'
                 />
                 <ResourceCard
                     title={String(languages.length)}
                     subtitle={t('admin.analytics.languages.total_languages')}
                     description={t('admin.analytics.languages.languages_desc')}
                     icon={Languages}
-                    className='fp-surface border'
+                    className='aegisone-surface border'
                 />
                 <ResourceCard
                     title={top?.name ?? '-'}
@@ -138,14 +138,14 @@ export default function LanguageAnalyticsPage() {
                         percentage: String(top?.percentage ?? 0),
                     })}
                     icon={TrendingUp}
-                    className='fp-surface border'
+                    className='aegisone-surface border'
                 />
                 <ResourceCard
                     title={newInYear.toLocaleString()}
                     subtitle={t('admin.analytics.languages.new_12m')}
                     description={t('admin.analytics.languages.new_12m_desc')}
                     icon={UserPlus}
-                    className='fp-surface border'
+                    className='aegisone-surface border'
                 />
             </div>
 
@@ -168,7 +168,7 @@ export default function LanguageAnalyticsPage() {
                 />
             </div>
 
-            <Card className='fp-surface min-w-0 border'>
+            <Card className='aegisone-surface min-w-0 border'>
                 <CardHeader>
                     <CardTitle>{t('admin.analytics.languages.trends')}</CardTitle>
                     <CardDescription>{t('admin.analytics.languages.trends_desc')}</CardDescription>

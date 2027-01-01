@@ -1,6 +1,6 @@
 -- Add VM lifecycle email templates (created, deleted, reinstall completed)
 INSERT INTO
-	`featherpanel_mail_templates` (
+	`aegisone_mail_templates` (
 		`name`,
 		`subject`,
 		`body`,

@@ -7,7 +7,7 @@ import (
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
 
-	docsSwagger "github.com/mythicalltd/featherwings/docs/swagger"
+	docsSwagger "github.com/mythicalltd/aegisonewings/docs/swagger"
 )
 
 func registerDocumentationRoutes(routes gin.IRoutes) {

@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -19,8 +19,8 @@ import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import axios from 'axios';
 import { ArrowLeft, Smartphone } from 'lucide-react';
-import { Button } from '@/components/featherui/Button';
-import { Input } from '@/components/featherui/Input';
+import { Button } from '@/components/aegisoneui/Button';
+import { Input } from '@/components/aegisoneui/Input';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { useSession } from '@/contexts/SessionContext';
 import { authApi } from '@/lib/api/auth';
@@ -323,8 +323,8 @@ function LoginDeviceContent() {
             </div>
 
             <form
-                data-fp-save-shortcut
-                className='fp-surface space-y-4 rounded-lg border p-5 shadow-sm'
+                data-aegisone-save-shortcut
+                className='aegisone-surface space-y-4 rounded-lg border p-5 shadow-sm'
                 onSubmit={(e) => {
                     e.preventDefault();
                     void claimCode(userCode);

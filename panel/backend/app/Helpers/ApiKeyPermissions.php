@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * API keys v2: optional per-key panel permissions (featherpanel_apikeys_client.panel_permissions).
+ * API keys v2: optional per-key panel permissions (aegisone_apikeys_client.panel_permissions).
  *
  * panel_permissions = NULL keeps the legacy behaviour: the key has the full access of its
  * owner, exactly as every key created before v2. A JSON list makes the key "scoped": it may

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,13 +21,13 @@ use App\App;
 use App\Helpers\WebPlateDefaults;
 
 /**
- * WebPlate - web-hosting templates for FeatherQuilld (not Spells / game eggs).
+ * WebPlate - web-hosting templates for AegisOneQuilld (not Spells / game eggs).
  */
 class WebPlate
 {
     /** @var list<string> */
     public const RUNTIMES = ['static', 'php', 'node', 'python', 'custom'];
-    private static string $table = 'featherpanel_webplates';
+    private static string $table = 'aegisone_webplates';
 
     /** @var array<int, string> */
     private static array $allowedFields = [
@@ -405,7 +405,7 @@ class WebPlate
         }
 
         $pdo = Database::getPdoConnection();
-        $check = $pdo->prepare('SELECT COUNT(*) FROM featherpanel_webspaces WHERE webplate_id = :id');
+        $check = $pdo->prepare('SELECT COUNT(*) FROM aegisone_webspaces WHERE webplate_id = :id');
         $check->execute(['id' => $id]);
 
         return (int) $check->fetchColumn();
@@ -448,7 +448,7 @@ class WebPlate
     }
 
     /**
-     * Install payload for FeatherQuilld.
+     * Install payload for AegisOneQuilld.
      *
      * @param array<string, mixed> $plate
      *

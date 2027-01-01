@@ -22,7 +22,7 @@
   <component name="PhpCodeSniffer">
     <phpcs_settings>
       <PhpCSConfiguration beautifier_path="$PROJECT_DIR$/storage/packages/bin/phpcbf" tool_path="$PROJECT_DIR$/storage/packages/bin/phpcs" />
-      <phpcs_by_interpreter asDefaultInterpreter="true" interpreter_id="9725fee6-398d-492d-b8d2-a374c0699af2" beautifier_path="$PROJECT_DIR$/storage/packages/bin/phpcbf" tool_path="/var/www/featherpanel/backend/storage/packages/bin/phpcs" timeout="30000" />
+      <phpcs_by_interpreter asDefaultInterpreter="true" interpreter_id="9725fee6-398d-492d-b8d2-a374c0699af2" beautifier_path="$PROJECT_DIR$/storage/packages/bin/phpcbf" tool_path="/var/www/aegisone/backend/storage/packages/bin/phpcs" timeout="30000" />
     </phpcs_settings>
   </component>
   <component name="PhpIncludePathManager">

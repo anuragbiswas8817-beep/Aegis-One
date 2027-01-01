@@ -1,8 +1,8 @@
 /*
-This file is part of FeatherPanel.
+This file is part of AegisOne.
 
 Copyright (C) 2025 MythicalSystems Studios
-Copyright (C) 2025 FeatherPanel Contributors
+Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
 This program is free software: you can redistribute it and/or modify
@@ -56,7 +56,7 @@ function sessionEnvironment(pathname = '/server/test/console') {
         if (name === 'react') return React;
         if (name === 'react/jsx-runtime') return { jsx: (type, props) => ({ type, props }) };
         if (name === 'next/navigation') return { useRouter: () => router };
-        if (name.endsWith('/api')) return { __esModule: true, default: api, getFeatherpanelApiErrorMessage: () => null };
+        if (name.endsWith('/api')) return { __esModule: true, default: api, getAegisOneApiErrorMessage: () => null };
         if (name.endsWith('/permissions')) return { __esModule: true, default: { ADMIN_ROOT: '*' } };
         if (name.endsWith('usePluginPublicPages')) return { getCachedPluginPublicPages: async () => [] };
         if (name.endsWith('cloudflare-challenge')) return { isCloudflareChallengeAxios: () => false, isCloudflareChallengeResponseData: () => false };

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,14 +20,14 @@ namespace App\Chat;
 use App\App;
 
 /**
- * ServerVariable service/model for CRUD operations on the featherpanel_server_variables table.
+ * ServerVariable service/model for CRUD operations on the aegisone_server_variables table.
  */
 class ServerVariable
 {
     /**
      * @var string The server_variables table name
      */
-    private static string $table = 'featherpanel_server_variables';
+    private static string $table = 'aegisone_server_variables';
 
     /**
      * Whitelist of allowed field names for SQL queries to prevent injection.
@@ -161,7 +161,7 @@ class ServerVariable
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT sv.*, spv.name, spv.description, spv.env_variable, spv.default_value, spv.user_viewable, spv.user_editable, spv.rules, spv.field_type 
                 FROM ' . self::$table . ' sv 
-                LEFT JOIN featherpanel_spell_variables spv ON sv.variable_id = spv.id 
+                LEFT JOIN aegisone_spell_variables spv ON sv.variable_id = spv.id 
                 WHERE sv.server_id = :server_id 
                 ORDER BY sv.id ASC';
         $stmt = $pdo->prepare($sql);

@@ -1,10 +1,10 @@
 <?php
 
 /*
- * This file is part of FeatherPanel.
+ * This file is part of AegisOne.
  *
  * Copyright (C) 2025 MythicalSystems Studios
- * Copyright (C) 2025 FeatherPanel Contributors
+ * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,14 +20,14 @@ namespace App\Chat;
 use App\App;
 
 /**
- * Task service/model for CRUD operations on the featherpanel_server_schedules_tasks table.
+ * Task service/model for CRUD operations on the aegisone_server_schedules_tasks table.
  */
 class Task
 {
     /**
      * @var string The tasks table name
      */
-    private static string $table = 'featherpanel_server_schedules_tasks';
+    private static string $table = 'aegisone_server_schedules_tasks';
 
     /**
      * Create a new task.
@@ -533,7 +533,7 @@ class Task
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT t.*, s.name as schedule_name, s.cron_minute, s.cron_hour, s.cron_day_of_month, s.cron_month, s.cron_day_of_week 
                 FROM ' . self::$table . ' t 
-                LEFT JOIN featherpanel_server_schedules s ON t.schedule_id = s.id 
+                LEFT JOIN aegisone_server_schedules s ON t.schedule_id = s.id 
                 WHERE t.id = :id LIMIT 1';
         $stmt = $pdo->prepare($sql);
         $stmt->execute(['id' => $id]);
@@ -552,7 +552,7 @@ class Task
         $pdo = Database::getPdoConnection();
         $sql = 'SELECT t.*, s.name as schedule_name, s.cron_minute, s.cron_hour, s.cron_day_of_month, s.cron_month, s.cron_day_of_week 
                 FROM ' . self::$table . ' t 
-                LEFT JOIN featherpanel_server_schedules s ON t.schedule_id = s.id 
+                LEFT JOIN aegisone_server_schedules s ON t.schedule_id = s.id 
                 WHERE t.schedule_id = :schedule_id 
                 ORDER BY t.sequence_id ASC';
         $stmt = $pdo->prepare($sql);
