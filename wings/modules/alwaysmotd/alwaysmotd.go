@@ -22,9 +22,9 @@ import (
 	"github.com/apex/log"
 	"golang.org/x/sync/semaphore"
 
-	"github.com/mythicalltd/aegisonewings/environment"
-	"github.com/mythicalltd/aegisonewings/modules"
-	wserver "github.com/mythicalltd/aegisonewings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/modules"
+	wserver "github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
 )
 
 // AlwaysMOTD is the main module implementation

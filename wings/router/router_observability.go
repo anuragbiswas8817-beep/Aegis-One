@@ -20,11 +20,11 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"golang.org/x/sys/unix"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/environment"
-	"github.com/mythicalltd/aegisonewings/internal/metrics"
-	wserver "github.com/mythicalltd/aegisonewings/server"
-	"github.com/mythicalltd/aegisonewings/server/transfer"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/metrics"
+	wserver "github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/transfer"
 )
 
 // observedManager is the server manager the metrics collector reads at scrape

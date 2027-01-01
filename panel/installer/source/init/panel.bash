@@ -10,7 +10,7 @@ APT_RETRY_COUNT="${APT_RETRY_COUNT:-5}"
 APT_RETRY_DELAY="${APT_RETRY_DELAY:-5}"
 
 PANEL_DIR="${PANEL_DIR:-/var/www/aegisone}"
-PANEL_REPO="${PANEL_REPO:-https://github.com/mythicalltd/aegisone.git}"
+PANEL_REPO="${PANEL_REPO:-https://github.com/${AEGISONE_GITHUB_OWNER:-anuragbiswas8817-beep}/${AEGISONE_GITHUB_REPO:-Aegis-One}.git}"
 PANEL_GIT_REF_TYPE="${PANEL_GIT_REF_TYPE:-branch}"
 PANEL_GIT_REF="${PANEL_GIT_REF:-develop}"
 BACKEND_DIR="${BACKEND_DIR:-${PANEL_DIR}/backend}"
@@ -227,6 +227,19 @@ set_runtime_permissions() {
 
 sync_repo() {
     mkdir -p /var/www
+    # Local checkout fast-path (offline/IPv6-only): copy the panel tree
+    # straight from AEGISONE_LOCAL_DIR instead of cloning.
+    if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "${AEGISONE_LOCAL_DIR}/panel/backend/composer.json" ]; then
+        echo "Using local AegisOne checkout: ${AEGISONE_LOCAL_DIR}"
+        mkdir -p "$PANEL_DIR"
+        if command -v rsync >/dev/null 2>&1; then
+            rsync -a --exclude=.git --exclude=node_modules --exclude=.next --exclude=vendor --exclude=dist "${AEGISONE_LOCAL_DIR}/panel/" "${PANEL_DIR}/" || exit 1
+        else
+            (cd "${AEGISONE_LOCAL_DIR}/panel" && tar --exclude=node_modules --exclude=.next --exclude=vendor --exclude=dist -cf - .) | (cd "$PANEL_DIR" && tar -xf -) || exit 1
+        fi
+        chown -R root:root "$PANEL_DIR"
+        return 0
+    fi
     if [ -d "${PANEL_DIR}/.git" ]; then
         git -C "$PANEL_DIR" fetch --all --prune
         if [ "$PANEL_GIT_REF_TYPE" = "tag" ]; then
@@ -252,6 +265,13 @@ sync_repo() {
             git -C "$PANEL_DIR" checkout -f -B "$PANEL_GIT_REF" "origin/$PANEL_GIT_REF"
             git -C "$PANEL_DIR" branch --set-upstream-to="origin/$PANEL_GIT_REF" "$PANEL_GIT_REF" >/dev/null
         fi
+    fi
+    # Monorepo normalization: the GitHub repo now keeps the panel under
+    # panel/; flatten it so BACKEND_DIR (${PANEL_DIR}/backend) exists.
+    if [ -f "${PANEL_DIR}/panel/backend/composer.json" ] && [ ! -f "${PANEL_DIR}/backend/composer.json" ]; then
+        echo "Detected monorepo layout; flattening panel/ into ${PANEL_DIR}."
+        (cd "${PANEL_DIR}/panel" && tar -cf - .) | (cd "$PANEL_DIR" && tar -xf -) || exit 1
+        rm -rf "${PANEL_DIR}/panel" "${PANEL_DIR}/wings"
     fi
     chown -R root:root "$PANEL_DIR"
 }

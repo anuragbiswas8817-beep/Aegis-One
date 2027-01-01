@@ -2,7 +2,7 @@ package router
 
 import (
 	"context"
-	"github.com/mythicalltd/aegisonewings/internal/metrics"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/metrics"
 	"net/http"
 	"strings"
 	"time"
@@ -10,11 +10,11 @@ import (
 	"emperror.dev/errors"
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/aegisonewings/environment"
-	"github.com/mythicalltd/aegisonewings/firewall"
-	"github.com/mythicalltd/aegisonewings/router/middleware"
-	"github.com/mythicalltd/aegisonewings/server"
-	"github.com/mythicalltd/aegisonewings/server/transfer"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/firewall"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/middleware"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/transfer"
 )
 
 // postServerTransfer handles the start of a transfer for a server.

@@ -8,10 +8,10 @@ import (
 
 	"emperror.dev/errors"
 
-	"github.com/mythicalltd/aegisonewings/internal/database"
-	"github.com/mythicalltd/aegisonewings/internal/models"
-	"github.com/mythicalltd/aegisonewings/server"
-	"github.com/mythicalltd/aegisonewings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/database"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/models"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 const (

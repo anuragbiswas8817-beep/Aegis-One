@@ -481,7 +481,7 @@ remote: '${typeof window !== 'undefined' ? window.location.origin : 'https://pan
             newErrors.fqdn = t('admin.node.form.fqdn_required');
         } else {
             const fqdnRegex =
-                /^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+                /^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*|\[?[0-9a-fA-F]{0,4}(:[0-9a-fA-F]{0,4}){2,7}\]?(%\w+)?)$/;
             if (!fqdnRegex.test(form.fqdn)) {
                 newErrors.fqdn = t('admin.node.form.fqdn_invalid');
             }

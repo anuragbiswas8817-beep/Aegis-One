@@ -121,7 +121,7 @@ public static class OobeFlow
         {
             PanelName = S("app_name", "AegisOne"),
             PanelUrl = BestUrl(url, S("app_url")),
-            SupportUrl = S("app_support_url") is { Length: > 0 } su && su != "https://discord.mythical.systems" ? su : null,
+            SupportUrl = S("app_support_url") is { Length: > 0 } su && su != "https://github.com/anuragbiswas8817-beep/Aegis-One/issues" ? su : null,
             Timezone = S("app_timezone") is { Length: > 0 } tz && tz != "UTC" ? tz : HostTimezone(),
             CreateAccount = !hasUsers,
             Registration = S("registration_enabled", "true") == "true" && hasUsers,

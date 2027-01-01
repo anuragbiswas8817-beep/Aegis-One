@@ -18,8 +18,8 @@ import (
 	ws "github.com/gorilla/websocket"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/aegisonewings/router/tokens"
-	"github.com/mythicalltd/aegisonewings/router/websocket"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/tokens"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/websocket"
 )
 
 // api sends an authenticated request for the server.

@@ -7,8 +7,8 @@ import (
 	"github.com/gbrlsnchs/jwt/v3"
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/aegisonewings/router/tokens"
-	"github.com/mythicalltd/aegisonewings/server/filesystem"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/tokens"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem"
 )
 
 // abortUserIgnored ends a request for a path the user's ignored_files

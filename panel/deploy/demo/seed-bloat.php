@@ -1396,7 +1396,7 @@ function ensure_redirect_links(): void
         ['Discord', 'discord', 'https://discord.gg/aegisone'],
         ['Status', 'status', '/status'],
         ['Knowledgebase', 'kb', '/knowledgebase'],
-        ['GitHub', 'github', 'https://github.com/mythicalltd/aegisone'],
+        ['GitHub', 'github', 'https://github.com/anuragbiswas8817-beep/Aegis-One'],
         ['Billing FAQ', 'billing', '/knowledgebase'],
         ['Support', 'support', '/tickets'],
         ['API', 'api', 'https://aegisone.com/docs/api'],

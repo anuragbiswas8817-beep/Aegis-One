@@ -6,7 +6,7 @@ import (
 
 	"github.com/docker/go-connections/nat"
 
-	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 // DefaultAllocationMapping defines the IP and port mapping for a server

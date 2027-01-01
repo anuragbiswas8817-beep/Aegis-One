@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: AegisOneWings
 Upstream-Contact: MythicalSystems <support@mythicalsystems.org>
-Source: https://github.com/mythicalltd/aegisonewings
+Source: https://github.com/anuragbiswas8817-beep/Aegis-One/wings
 
 Files: *
 Copyright: 2018-2021 Dane Everitt <dane@daneeveritt.com> and Contributors

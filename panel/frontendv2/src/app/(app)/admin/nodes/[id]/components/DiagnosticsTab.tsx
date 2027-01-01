@@ -289,7 +289,7 @@ export function DiagnosticsTab({ nodeId, systemLogsEnabled = false }: Diagnostic
                                         type='url'
                                         value={options.uploadApiUrl}
                                         onChange={(e) => setOptions({ ...options, uploadApiUrl: e.target.value })}
-                                        placeholder='https://paste.mythicalsystems.org'
+                                        placeholder='https://your-paste-service.example (AEGISONE_PASTE_URL)'
                                         className='font-mono text-sm'
                                     />
                                     <p className='text-muted-foreground mt-1.5 text-xs'>

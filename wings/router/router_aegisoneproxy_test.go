@@ -10,7 +10,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 func TestAegisOneProxyAllowed(t *testing.T) {

@@ -46,9 +46,9 @@ interface VersionStatus {
 }
 
 const DEFAULT_OPTIONS = {
-    repoOwner: 'mythicalltd',
+    repoOwner: 'anuragbiswas8817-beep',
     repoName: 'aegisonequilld',
-    downloadUrl: 'https://github.com/mythicalltd/aegisonequilld/releases/latest/download/aegisonequilld',
+    downloadUrl: 'https://github.com/anuragbiswas8817-beep/Aegis-Onequilld/releases/latest/download/aegisonequilld',
 };
 
 export function SelfUpdateTab({ nodeId, currentVersion, onRefresh }: SelfUpdateTabProps) {

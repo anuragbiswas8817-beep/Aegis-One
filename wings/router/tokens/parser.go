@@ -6,7 +6,7 @@ import (
 
 	"github.com/gbrlsnchs/jwt/v3"
 
-	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 // ErrInvalidToken is returned by ParseToken when a token is malformed, has an

@@ -16,12 +16,12 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/internal/database"
-	"github.com/mythicalltd/aegisonewings/internal/models"
-	"github.com/mythicalltd/aegisonewings/remote"
-	"github.com/mythicalltd/aegisonewings/server"
-	"github.com/mythicalltd/aegisonewings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/database"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/models"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 const (

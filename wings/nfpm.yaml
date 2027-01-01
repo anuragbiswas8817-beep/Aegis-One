@@ -11,7 +11,7 @@ description: |-
    AegisOneWings manages game servers via Docker and exposes an HTTP API and
    built-in SFTP server for AegisOne. Includes an interactive setup wizard
    and systemd integration for production deployments.
-homepage: https://github.com/mythicalltd/aegisonewings
+homepage: https://github.com/anuragbiswas8817-beep/Aegis-One/wings
 license: MIT
 changelog: packaging/changelog.yaml
 depends:
@@ -30,9 +30,9 @@ provides:
 
 deb:
   fields:
-    Bugs: https://github.com/mythicalltd/aegisonewings/issues
-    Vcs-Browser: https://github.com/mythicalltd/aegisonewings
-    Vcs-Git: https://github.com/mythicalltd/aegisonewings.git
+    Bugs: https://github.com/anuragbiswas8817-beep/Aegis-One/wings/issues
+    Vcs-Browser: https://github.com/anuragbiswas8817-beep/Aegis-One/wings
+    Vcs-Git: https://github.com/anuragbiswas8817-beep/Aegis-One/wings.git
 
 contents:
   - src: dist/aegisonewings

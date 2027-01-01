@@ -23,11 +23,11 @@ import (
 	"github.com/docker/docker/client"
 	"github.com/docker/docker/pkg/parsers/kernel"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/environment"
-	"github.com/mythicalltd/aegisonewings/environment/docker"
-	"github.com/mythicalltd/aegisonewings/remote"
-	"github.com/mythicalltd/aegisonewings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment/docker"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 // Install executes the installation stack for a server process. Bubbles any

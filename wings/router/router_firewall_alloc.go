@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/aegisonewings/firewall/allocfw"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/firewall/allocfw"
 )
 
 // getAllocationFirewall returns the state of the firewall rules derived from

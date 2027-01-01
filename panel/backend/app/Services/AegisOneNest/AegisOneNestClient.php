@@ -26,7 +26,7 @@ use GuzzleHttp\Exception\RequestException;
 /**
  * Thin HTTP client for the AegisOneNest agent API.
  *
- * @see https://github.com/MythicalLTD/AegisOneNest
+ * @see https://github.com/anuragbiswas8817-beep/Aegis-OneNest
  */
 class AegisOneNestClient
 {

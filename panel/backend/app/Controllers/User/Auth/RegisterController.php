@@ -358,7 +358,7 @@ class RegisterController
             'last_name' => $data['last_name'],
             'username' => $data['username'],
             'password' => $tempPassword,
-            'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+            'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
             'uuid' => $userInfo['uuid'],
             'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
         ]);
@@ -373,7 +373,7 @@ class RegisterController
                 'last_name' => $data['last_name'],
                 'email' => $data['email'],
                 'username' => $data['username'],
-                'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+                'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
                 'verify_url' => $verifyUrl,
                 'uuid' => $userInfo['uuid'],
                 'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),

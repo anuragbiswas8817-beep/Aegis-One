@@ -147,7 +147,7 @@ docker exec -it aegisone_backend php cli <args…>
 Special wrapper command:
 
 \`\`\`bash
-aegisone run-script   # downloads and runs the public installer (get.aegisone.com)
+aegisone run-script   # downloads and runs the public installer (GitHub: anuragbiswas8817-beep/Aegis-One)
 \`\`\`
 
 ## Docker (explicit)

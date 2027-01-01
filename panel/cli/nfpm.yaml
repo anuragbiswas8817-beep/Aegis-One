@@ -8,7 +8,7 @@ maintainer: MythicalSystems <support@mythicalsystems.org>
 vendor: MythicalSystems
 description: |-
   AegisOneCli — AegisOne command-line client and Pterodactyl/Pelican migration agent.
-homepage: https://github.com/mythicalltd/aegisone
+homepage: https://github.com/anuragbiswas8817-beep/Aegis-One
 license: MIT
 depends:
   - ca-certificates
@@ -20,9 +20,9 @@ provides:
 
 deb:
   fields:
-    Bugs: https://github.com/mythicalltd/aegisone/issues
-    Vcs-Browser: https://github.com/mythicalltd/aegisone
-    Vcs-Git: https://github.com/mythicalltd/aegisone.git
+    Bugs: https://github.com/anuragbiswas8817-beep/Aegis-One/issues
+    Vcs-Browser: https://github.com/anuragbiswas8817-beep/Aegis-One
+    Vcs-Git: https://github.com/anuragbiswas8817-beep/Aegis-One.git
 
 contents:
   - src: "${NFPM_BINARY}"

@@ -11,8 +11,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/router/tokens"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/tokens"
 )
 
 // Invalid or expired tokens are answered with 401, not as a server error.

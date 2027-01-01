@@ -61,7 +61,7 @@ export function createAegisOneMcpServer(
     {
       name: MCP_SERVER_NAME,
       version: MCP_SERVER_VERSION,
-      websiteUrl: "https://docs.mythical.systems/docs",
+      websiteUrl: "https://github.com/anuragbiswas8817-beep/Aegis-One/docs",
     },
     { instructions: MCP_INSTRUCTIONS },
   );

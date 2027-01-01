@@ -17,7 +17,7 @@ Upstream copyright and licence notices are unchanged.
 | Path | What it is |
 | --- | --- |
 | `panel/` | The **AegisOne** panel — PHP backend (`panel/backend`), Next.js frontend (`panel/frontendv2`), the `AegisOneCli` installer/CLI (`panel/cli`), the MCP server (`panel/mcp`, `@aegisone/mcp`), the async runner (`panel/runner`) and the installer scripts (`panel/installer`, `panel/deploy`). |
-| `wings/` | **AegisOneWings** — the Go node daemon (module `github.com/mythicalltd/aegisonewings`): HTTP + SFTP API, Docker-backed server lifecycle, backups and metrics. See [`wings/README.md`](wings/README.md) for installation. |
+| `wings/` | **AegisOneWings** — the Go node daemon (module `github.com/anuragbiswas8817-beep/Aegis-One/wings`): HTTP + SFTP API, Docker-backed server lifecycle, backups and metrics. See [`wings/README.md`](wings/README.md) for installation. |
 | `assets/` | AegisOne logo (`logo.svg`, `logo.png`). |
 
 Component names inside the panel keep their suffixes under the new brand, e.g.
@@ -76,11 +76,45 @@ externally, so **upgrading an existing install is not a drop-in swap**:
   `.aegisoneperm` permission files are incompatible with FeatherPanel-era
   plugins/packages.
 
-Before publishing releases from this tree, also replace the placeholder
-owner/registries (`ghcr.io/mythicalltd/aegisone-*`,
-`github.com/mythicalltd/aegisone`, `*.aegisone.com` domains and the
-MythicalSystems APT repository references in `wings/README.md`) with your own
-organisation, domains and signing key.
+## Installation (GitHub / local checkout)
+
+All downloads point at this repository
+(`github.com/anuragbiswas8817-beep/Aegis-One`): panel compose files and source
+scripts are fetched raw from the repo, panel images from
+`ghcr.io/anuragbiswas8817-beep/aegisone-*`, and the Wings binary from the
+repo's GitHub releases (`wings_linux_amd64` / `wings_linux_arm64`). Publishing
+workflows live in the repo-root `.github/workflows/` (`panel-docker-release`,
+`panel-nightly`, `wings-release`, `wings-nightly`) — tag `v*` to publish.
+
+From a clone you can also install entirely offline/from LAN files:
+
+```bash
+git clone https://github.com/anuragbiswas8817-beep/Aegis-One.git
+cd Aegis-One
+# Panel + Wings from this checkout only (no downloads for the trees):
+panel/installer/install.bash --local            # auto-detects the checkout
+# …or an explicit path / fully non-interactive:
+AEGISONE_COMPONENT=panel panel/installer/install.bash --local-dir "$PWD"
+```
+
+`--local-node` additionally initializes a node on this host: it creates (or
+reuses) a Location in the panel, creates the Node, configures Wings with the
+returned join-data (`aegisonewings configure --join-data`), starts the daemon
+and waits until the panel reports the node online. It works on IPv6-only,
+NATed and LAN hosts — no public IPv4 is required (node FQDNs may be hostnames,
+`localhost`, IPv4 or IPv6 literals; IPv6 hosts are bracketed automatically in
+panel→wings URLs). Wings install method defaults to the GitHub release binary
+(`--wings-method=github|source|apt`); `source` builds from the checkout.
+
+Notes:
+
+- The legacy MythicalSystems APT repository (`apt.mythicalsystems.org`) is
+  kept only as an explicit opt-in (`--wings-method=apt`); it is no longer the
+  default install path.
+- Log uploads to a paste service are disabled unless `AEGISONE_PASTE_URL`
+  points at an mclo.gs-compatible endpoint.
+- Owner/repo/ref can be overridden with `AEGISONE_GITHUB_OWNER`,
+  `AEGISONE_GITHUB_REPO` and `AEGISONE_GITHUB_REF`.
 
 ## Licence
 

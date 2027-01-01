@@ -1536,7 +1536,7 @@ class SettingsController
                 'description' => 'Public URL of the source code this panel runs. AegisOne is AGPL-3.0: if you changed the code, link your own repository here so users can get your modified source. Leave empty to link the upstream AegisOne repository.',
                 'type' => 'text',
                 'required' => false,
-                'placeholder' => 'https://github.com/MythicalLTD/AegisOne',
+                'placeholder' => 'https://github.com/anuragbiswas8817-beep/Aegis-One',
                 'validation' => 'string|max:2048',
                 'options' => [],
                 'category' => 'app',
@@ -1599,12 +1599,12 @@ class SettingsController
                     ->getConfig()
                     ->getSetting(
                         ConfigInterface::APP_LOGO_WHITE,
-                        'https://github.com/mythicalltd.png',
+                        'https://github.com/anuragbiswas8817-beep.png',
                     ),
                 'description' => 'The logo of the application (sidebar & UI, light mode)',
                 'type' => 'image',
                 'required' => true,
-                'placeholder' => 'https://github.com/mythicalltd.png',
+                'placeholder' => 'https://github.com/anuragbiswas8817-beep.png',
                 'validation' => 'required|string|max:2048',
                 'options' => [],
                 'category' => 'app',

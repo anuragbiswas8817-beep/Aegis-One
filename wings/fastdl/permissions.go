@@ -9,7 +9,7 @@ import (
 	"emperror.dev/errors"
 	"github.com/apex/log"
 
-	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 // nginxUsers are common Linux users nginx workers run as.

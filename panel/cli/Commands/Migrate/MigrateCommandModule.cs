@@ -4903,7 +4903,7 @@ public class MigrateCommandModule : ICommandModule
 
         AnsiConsole.MarkupLine("[bold cyan]1. Install AegisOneWings on Your Servers[/]");
         AnsiConsole.MarkupLine("[white]   Run the AegisOneWings installation script on each node/server:[/]");
-        AnsiConsole.MarkupLine("[dim]   curl -fsSL https://get.aegisone.com/beta.sh | bash[/]");
+        AnsiConsole.MarkupLine("[dim]   curl -fsSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | bash[/]");
         AnsiConsole.WriteLine();
 
         AnsiConsole.MarkupLine("[bold cyan]2. Copy Configuration Files[/]");

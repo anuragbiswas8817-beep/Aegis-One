@@ -18,9 +18,9 @@ import (
 	"emperror.dev/errors"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/server/filesystem"
-	"github.com/mythicalltd/aegisonewings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 const (

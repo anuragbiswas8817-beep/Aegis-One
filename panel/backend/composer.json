@@ -1,8 +1,8 @@
 {
-	"name": "mythicalsystems/aegisone",
+	"name": "anuragbiswas8817-beep/aegisone",
 	"description": "The next generation of AegisOne",
 	"type": "project",
-	"homepage": "https://github.com/mythicalltd/aegisone",
+	"homepage": "https://github.com/anuragbiswas8817-beep/Aegis-One",
 	"license": "MIT",
 	"autoload": {
 		"psr-4": {
@@ -59,11 +59,11 @@
 	},
 	"prefer-stable": true,
 	"support": {
-		"wiki": "https://docs.mythical.systems",
-		"chat": "https://discord.mythical.systems",
-		"issues": "https://github.com/mythicalltd/aegisone/issues",
-		"docs": "https://docs.mythical.systems",
-		"forum": "https://discord.mythical.systems"
+		"wiki": "https://github.com/anuragbiswas8817-beep/Aegis-One",
+		"chat": "https://github.com/anuragbiswas8817-beep/Aegis-One/issues",
+		"issues": "https://github.com/anuragbiswas8817-beep/Aegis-One/issues",
+		"docs": "https://github.com/anuragbiswas8817-beep/Aegis-One",
+		"forum": "https://github.com/anuragbiswas8817-beep/Aegis-One/issues"
 	},
 	"funding": [
 		{

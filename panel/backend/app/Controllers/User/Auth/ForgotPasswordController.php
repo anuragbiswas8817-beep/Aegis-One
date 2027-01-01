@@ -182,7 +182,7 @@ class ForgotPasswordController
                 'first_name' => $userInfo['first_name'],
                 'last_name' => $userInfo['last_name'],
                 'username' => $userInfo['username'],
-                'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+                'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
                 'uuid' => $userInfo['uuid'],
                 'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
                 'reset_url' => $resetUrl,

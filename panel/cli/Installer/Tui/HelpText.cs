@@ -143,7 +143,7 @@ public static class HelpText
 
         // Logs
         ["Logs:f"] = "Follows install.log live. Ctrl+C returns here.",
-        ["Logs:u"] = "Uploads the newest part of install.log to pastes.mythicalsystems.org with tokens, keys and passwords removed, and gives you the link to send to support.",
+        ["Logs:u"] = "Uploads the newest part of install.log to the configured paste service (AEGISONE_PASTE_URL) with tokens, keys and passwords removed, and gives you the link to send to support.",
         ["Logs:r"] = "Explains how support can get a temporary shell on this server with sshx, only when you open a ticket and agree.",
         ["Logs:c"] = "Empties install.log.",
     };

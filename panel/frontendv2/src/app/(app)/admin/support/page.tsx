@@ -82,7 +82,7 @@ export default function AdminSupportPage() {
                             icon={MessageSquare}
                         >
                             <Button variant='outline' asChild>
-                                <a href='https://discord.mythical.systems' target='_blank' rel='noopener noreferrer'>
+                                <a href='https://github.com/anuragbiswas8817-beep/Aegis-One/issues' target='_blank' rel='noopener noreferrer'>
                                     {t('admin.support.resources.open_discord')}
                                 </a>
                             </Button>

@@ -1,18 +1,18 @@
 # AegisOneCli
 
-Official CLI for AegisOne. Lives in this monorepo under `cli/` (formerly [MythicalLTD/AegisOne-CLI](https://github.com/MythicalLTD/AegisOne-CLI)).
+Official CLI for AegisOne. Lives in this monorepo under `cli/` (formerly [anuragbiswas8817-beep/AegisOne-CLI](https://github.com/anuragbiswas8817-beep/Aegis-One-CLI)).
 
 ## Install
 
 | Channel | Command | Builds |
 | --- | --- | --- |
-| Stable | `aegisonecli` | [AegisOne releases](https://github.com/mythicalltd/aegisone/releases/latest) |
-| Development | `aegisonecli-dev` | [AegisOne Nightly](https://github.com/mythicalltd/aegisone/releases/tag/aegisone-nightly) |
+| Stable | `aegisonecli` | [AegisOne releases](https://github.com/anuragbiswas8817-beep/Aegis-One/releases/latest) |
+| Development | `aegisonecli-dev` | [AegisOne Nightly](https://github.com/anuragbiswas8817-beep/Aegis-One/releases/tag/aegisone-nightly) |
 
 ### macOS or Linux
 
 ```bash
-curl -fsSLo install-aegisonecli.sh https://raw.githubusercontent.com/mythicalltd/aegisone/develop/cli/scripts/install-aegisonecli.sh
+curl -fsSLo install-aegisonecli.sh https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/cli/scripts/install-aegisonecli.sh
 bash install-aegisonecli.sh stable
 bash install-aegisonecli.sh dev
 ```
@@ -22,7 +22,7 @@ Open a new terminal to use the commands. The installer puts them in `~/.local/bi
 ### Windows PowerShell
 
 ```powershell
-Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/mythicalltd/aegisone/develop/cli/scripts/Install-AegisOneCLI.ps1 -OutFile Install-AegisOneCLI.ps1
+Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/cli/scripts/Install-AegisOneCLI.ps1 -OutFile Install-AegisOneCLI.ps1
 Unblock-File .\Install-AegisOneCLI.ps1
 .\Install-AegisOneCLI.ps1 -Channel stable
 .\Install-AegisOneCLI.ps1 -Channel dev
@@ -92,9 +92,9 @@ For example `sudo aegisonecli i db` or `sudo aegisonecli installer ssl`. Tab com
 From the bash installer, which installs AegisOneCLI from the APT repository (or the GitHub binary without APT) and then starts `aegisonecli install`:
 
 ```bash
-curl -sSL https://get.aegisone.com/installer.sh | sudo AEGISONE_EXPERIMENTAL_INSTALLER=true bash
+curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | sudo AEGISONE_EXPERIMENTAL_INSTALLER=true bash
 # same thing with a flag:
-curl -sSL https://get.aegisone.com/installer.sh | sudo bash -s -- --cli-installer
+curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | sudo bash -s -- --cli-installer
 ```
 
 Put the variable on the `bash` side of the pipe (or `export` it first); `VAR=1 curl … | bash` only sets it for curl.
@@ -104,7 +104,7 @@ installs AegisOneCLI and starts `aegisonecli install`.
 ### Daemons, terms and mouse
 
 - `aegisonecli install quilld | proxy | nest | tail` install AegisOneQuilld, AegisOneProxy (WireGuard network between Wings nodes), AegisOneNest (an isolated database container per server) and AegisOneTail from the MythicalSystems apt repository. `--only` skips the setup step. Unattended: `AEGISONE_PROXY_CONFIG=/path/config.yml`, `AEGISONE_NEST_PUBLIC_HOST=db.example.com`, `AEGISONE_<NAME>_CHANNEL=stable|nightly`.
-- Before the first install the installer asks you to accept the [Terms of Service](https://www.mythicalsystems.org/terms), [Privacy Policy](https://www.mythicalsystems.org/privacy), [EULA](https://www.mythicalsystems.org/eula) and the [AegisOne license (AGPL-3.0)](https://github.com/MythicalLTD/AegisOne/blob/main/LICENSE), once per server. Pick **Read them here** to read all four inside the terminal: they are fetched live (the legal pages as Markdown through Inertia's JSON partial reload, the license from GitHub), with ↑↓/PgUp/PgDn/Home/End or the mouse wheel to scroll, ←→ or `1`–`4` to switch documents and `q` to go back. The decision is remembered in `~/.config/aegisonecli/terms-accepted` as well as `.aegisone.conf` (uninstall keeps both), so you are not asked again. Settings → `t` opens the same reader any time. Without a terminal set `AEGISONE_ACCEPT_TERMS=yes` (answers file: `accept_terms: yes`).
+- Before the first install the installer asks you to accept the [Terms of Service](https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE), [Privacy Policy](https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE), [EULA](https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE) and the [AegisOne license (AGPL-3.0)](https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE), once per server. Pick **Read them here** to read all four inside the terminal: they are fetched live as plain text from the GitHub repository, with ↑↓/PgUp/PgDn/Home/End or the mouse wheel to scroll, ←→ or `1`–`4` to switch documents and `q` to go back. The decision is remembered in `~/.config/aegisonecli/terms-accepted` as well as `.aegisone.conf` (uninstall keeps both), so you are not asked again. Settings → `t` opens the same reader any time. Without a terminal set `AEGISONE_ACCEPT_TERMS=yes` (answers file: `accept_terms: yes`).
 - The control center and the prompts take mouse clicks: sections, list rows, actions and buttons; the wheel scrolls and rows light up on hover. Hold Shift to select text, or set `AEGISONECLI_NO_MOUSE=1`.
 
 ### Control center keys
@@ -149,7 +149,7 @@ started again and pinned in `docker-compose.rollback.yml` until the next success
 
 Before a stable update it shows what the update brings: the running version (from the panel's public settings),
 the newest release and a summary of every release in between, with the full changelog one key away in the terminal
-reader. The changelog comes from [mythicalsystems.org/changelogs](https://www.mythicalsystems.org/changelogs)
+reader. The changelog comes from [GitHub releases](https://github.com/anuragbiswas8817-beep/Aegis-One/releases)
 (GitHub releases as a fallback). Panel → `n` "What's new" opens it any time, and the Overview flags a newer release
 (red when it carries security fixes).
 
@@ -182,7 +182,7 @@ is installed, and otherwise falls back to the socat updater (now bound to the Do
 | `POST /update` | `{"channel":"dev","branch":"develop","sha":"abc1234","backup":true}` → job (202); channel is `stable` or `dev` |
 | `GET /status` | channel, branch, images, auto-update schedule, running job |
 | `GET /job?since=N` | latest job with log lines after N |
-| `GET /branches` | branches of MythicalLTD/AegisOne |
+| `GET /branches` | branches of anuragbiswas8817-beep/AegisOne |
 
 All need the `X-AegisOne-Update-Token` header (`DOCKER_UPDATER_TOKEN` in `.env`).
 
@@ -205,7 +205,7 @@ For the first-run setup add `admin_username`, `admin_email`, `admin_password`, `
 `registration` (`yes`/`no`). With `admin_password` set, the setup runs without questions right after the install.
 
 When a step fails, the installer offers to upload the newest part of `install.log` to
-pastes.mythicalsystems.org (unattended runs upload unless `AEGISONE_NO_LOG_UPLOAD=1`). Tunnel tokens, API keys and
+the paste service configured via `AEGISONE_PASTE_URL` (uploads are disabled unless it is set; `AEGISONE_NO_LOG_UPLOAD=1` also opts out). Tunnel tokens, API keys and
 passwords are removed from the log, both when it is written and before upload. Set `AEGISONECLI_NO_ANIMATION=1`
 or pass `--no-animation` to turn the banner animation off.
 

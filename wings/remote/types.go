@@ -8,7 +8,7 @@ import (
 	"github.com/apex/log"
 	"github.com/goccy/go-json"
 
-	"github.com/mythicalltd/aegisonewings/parser"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/parser"
 )
 
 const (

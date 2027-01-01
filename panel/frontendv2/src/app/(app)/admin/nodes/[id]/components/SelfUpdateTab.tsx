@@ -33,9 +33,9 @@ interface SelfUpdateTabProps {
 }
 
 const DEFAULT_OPTIONS = {
-    repoOwner: 'mythicalltd',
-    repoName: 'aegisonewings',
-    downloadUrl: 'https://github.com/mythicalltd/aegisonewings/releases/latest/download/aegisonewings',
+    repoOwner: 'anuragbiswas8817-beep',
+    repoName: 'Aegis-One',
+    downloadUrl: 'https://github.com/anuragbiswas8817-beep/Aegis-One/wings/releases/latest/download/aegisonewings',
 };
 
 export function SelfUpdateTab({ nodeId, systemData, onRefresh }: SelfUpdateTabProps) {

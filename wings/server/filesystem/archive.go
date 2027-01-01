@@ -16,9 +16,9 @@ import (
 	"github.com/juju/ratelimit"
 	"github.com/klauspost/pgzip"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/internal/progress"
-	"github.com/mythicalltd/aegisonewings/internal/ufs"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/progress"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/ufs"
 )
 
 const memory = 4 * 1024

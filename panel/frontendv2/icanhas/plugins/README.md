@@ -2,7 +2,7 @@
 
 Complete reference for building AegisOne plugins (addons). Written for **humans and LLMs**.
 
-**Live:** [https://mythicalltd.github.io/AegisOne/icanhasaegisone/plugins/](https://mythicalltd.github.io/AegisOne/icanhasaegisone/plugins/)
+**Live:** [https://anuragbiswas8817-beep.github.io/Aegis-One/icanhasaegisone/plugins/](https://anuragbiswas8817-beep.github.io/Aegis-One/icanhasaegisone/plugins/)
 
 Index tip: crawl the raw `.md` files plus [`../catalog.json`](../catalog.json) / [`../llms.txt`](../llms.txt). HTML is for browsing.
 

@@ -47,7 +47,7 @@ services:
       retries: 10
 
   backend:
-    #image: ghcr.io/mythicalltd/aegisone-backend:dev
+    #image: ghcr.io/anuragbiswas8817-beep/aegisone-backend:dev
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -102,7 +102,7 @@ services:
       - aegisone_network
 
   frontendv2:
-    #image: ghcr.io/mythicalltd/aegisone-frontendv2:dev
+    #image: ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:dev
     build:
       context: ./frontendv2
       dockerfile: Dockerfile

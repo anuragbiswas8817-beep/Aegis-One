@@ -96,7 +96,7 @@ class PublicConfig extends ConfigFactory
             ConfigInterface::APP_BACKGROUND_IMAGE_FIT_DEFAULT => 'cover',
             ConfigInterface::APP_BACKGROUND_IMAGE_FIT_LOCK => 'false',
 
-            ConfigInterface::APP_SUPPORT_URL => 'https://discord.mythical.systems',
+            ConfigInterface::APP_SUPPORT_URL => 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues',
 
             // SEO Settings
             ConfigInterface::APP_SEO_TITLE => 'AegisOne',

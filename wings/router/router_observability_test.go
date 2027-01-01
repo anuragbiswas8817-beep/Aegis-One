@@ -12,10 +12,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/internal/metrics"
-	"github.com/mythicalltd/aegisonewings/remote"
-	"github.com/mythicalltd/aegisonewings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/metrics"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
 )
 
 func setObservabilityConfig(t *testing.T, mc config.MetricsConfiguration) {

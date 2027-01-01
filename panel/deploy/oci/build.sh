@@ -32,7 +32,7 @@ if [ "$1" == "--help" ] || [ "$1" == "-h" ]; then
     echo ""
     echo "Options:"
     echo "  --push              Push to registry after build"
-    echo "  --registry REGISTRY Set registry (e.g., ghcr.io/mythicalltd)"
+    echo "  --registry REGISTRY Set registry (e.g., ghcr.io/anuragbiswas8817-beep)"
     echo "  --tag TAG           Set image tag (default: latest)"
     echo "  --name NAME         Set image name (default: aegisone-oci)"
     echo "  --help, -h          Show this help"

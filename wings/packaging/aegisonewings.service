@@ -1,6 +1,6 @@
 [Unit]
 Description=AegisOneWings Daemon
-Documentation=https://github.com/mythicalltd/aegisonewings
+Documentation=https://github.com/anuragbiswas8817-beep/Aegis-One/wings
 After=docker.service network-online.target
 Wants=network-online.target
 Requires=docker.service

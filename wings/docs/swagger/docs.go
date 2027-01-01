@@ -5372,7 +5372,7 @@ const docTemplate = `{
                 "repoOwner": {
                     "description": "RepoOwner defines the default GitHub repository owner used for self-updates.",
                     "type": "string",
-                    "default": "mythicalltd"
+                    "default": "anuragbiswas8817-beep"
                 },
                 "restartCommand": {
                     "description": "RestartCommand, when set, is executed after a successful self-update.",

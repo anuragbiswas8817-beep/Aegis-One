@@ -276,7 +276,7 @@ export default function AdminMailHostsPage() {
 
                             <a
                                 className='text-primary inline-flex items-center gap-1 text-xs hover:underline'
-                                href='https://github.com/MythicalLTD/AegisOneQuilld/blob/master/docs/mail-backends.md'
+                                href='https://github.com/anuragbiswas8817-beep/Aegis-OneQuilld/blob/master/docs/mail-backends.md'
                                 target='_blank'
                                 rel='noreferrer'
                             >

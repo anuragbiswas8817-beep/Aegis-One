@@ -766,7 +766,7 @@ definitions:
           self-updates.
         type: string
       repoOwner:
-        default: mythicalltd
+        default: anuragbiswas8817-beep
         description: RepoOwner defines the default GitHub repository owner used for
           self-updates.
         type: string

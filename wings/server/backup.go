@@ -2,7 +2,7 @@ package server
 
 import (
 	"archive/tar"
-	"github.com/mythicalltd/aegisonewings/internal/metrics"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/metrics"
 	"io"
 	"io/fs"
 	"os"
@@ -13,10 +13,10 @@ import (
 	"github.com/apex/log"
 	"github.com/docker/docker/client"
 
-	"github.com/mythicalltd/aegisonewings/environment"
-	"github.com/mythicalltd/aegisonewings/remote"
-	"github.com/mythicalltd/aegisonewings/server/backup"
-	"github.com/mythicalltd/aegisonewings/server/filesystem"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/backup"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem"
 )
 
 // Notifies the panel of a backup's state and returns an error if one is encountered

@@ -127,12 +127,12 @@ class TicketNotificationService
             'username' => (string) $owner['username'],
             'app_name' => (string) $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
             'app_url' => $appUrl,
-            'app_support_url' => (string) $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+            'app_support_url' => (string) $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
             'enabled' => (string) $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
             'ticket_title' => (string) ($ticket['title'] ?? 'Support Ticket'),
             'ticket_url' => $appUrl . '/dashboard/tickets/' . ($ticket['uuid'] ?? ''),
             'dashboard_url' => $appUrl . '/dashboard',
-            'support_url' => (string) $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+            'support_url' => (string) $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
         ];
     }
 

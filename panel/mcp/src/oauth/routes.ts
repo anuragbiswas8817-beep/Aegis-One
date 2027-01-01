@@ -31,7 +31,7 @@ function buildAsMetadata(req: Request): OAuthMetadata {
     token_endpoint_auth_methods_supported: ["client_secret_post", "none"],
     revocation_endpoint_auth_methods_supported: ["client_secret_post", "none"],
     scopes_supported: SCOPES,
-    service_documentation: "https://github.com/mythicalltd/AegisOne",
+    service_documentation: "https://github.com/anuragbiswas8817-beep/AegisOne",
   };
 }
 

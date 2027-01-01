@@ -20,8 +20,8 @@ import (
 	"github.com/klauspost/pgzip"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/router/tokens"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/tokens"
 )
 
 func (d *denylistRouterTest) api(p string) string {

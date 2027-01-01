@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mythicalltd/aegisonewings/environment"
-	"github.com/mythicalltd/aegisonewings/events"
-	"github.com/mythicalltd/aegisonewings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/events"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 func newPollTestEnv() *Environment {

@@ -10,7 +10,7 @@ import (
 	"github.com/apex/log"
 	"gorm.io/gorm"
 
-	"github.com/mythicalltd/aegisonewings/internal/models"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/models"
 )
 
 // Retention is how long daily rows are kept on the node. The Panel keeps its own

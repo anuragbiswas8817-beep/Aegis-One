@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
 )
 
 type testEnv struct {

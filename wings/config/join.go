@@ -12,7 +12,7 @@ import (
 	"emperror.dev/errors"
 	"gopkg.in/yaml.v2"
 
-	"github.com/mythicalltd/aegisonewings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 // JoinBootstrap is the minimal YAML embedded in panel join-data. AegisOneWings uses

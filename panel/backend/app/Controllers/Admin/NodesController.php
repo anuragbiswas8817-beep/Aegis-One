@@ -1846,7 +1846,7 @@ class NodesController
     #[OA\Get(
         path: '/api/admin/nodes/{id}/version-status',
         summary: 'Check AegisOneWings version status',
-        description: 'Check if the node\'s AegisOneWings version matches the latest version available on GitHub. Compares the installed version with the latest release from mythicalltd/aegisonewings repository.',
+        description: 'Check if the node\'s AegisOneWings version matches the latest version available on GitHub. Compares the installed version with the latest release from anuragbiswas8817-beep/aegisonewings repository.',
         tags: ['Admin - Nodes'],
         parameters: [
             new OA\Parameter(
@@ -2229,7 +2229,7 @@ class NodesController
         // pointing the upgrade mechanism at an attacker-controlled repository.
         $allowedRepos = [
             'calagopus/wings',
-            'mythicalltd/aegisonewings',
+            'anuragbiswas8817-beep/aegisonewings',
         ];
         if (!in_array($owner . '/' . $repo, $allowedRepos, true)) {
             return [

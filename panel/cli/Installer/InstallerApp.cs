@@ -213,7 +213,7 @@ public static class InstallerApp
     private static async Task<int> SupportAsync()
     {
         Banner.Section("Support");
-        AnsiConsole.MarkupLine("[grey]The newest part of install.log is uploaded to pastes.mythicalsystems.org. Tokens, keys and passwords are removed first.[/]");
+        AnsiConsole.MarkupLine("[grey]The newest part of install.log is uploaded to the configured paste service (AEGISONE_PASTE_URL). Tokens, keys and passwords are removed first.[/]");
         if (Theme.Interactive && !Ask.Confirm("Upload now?", true)) return 0;
         try
         {

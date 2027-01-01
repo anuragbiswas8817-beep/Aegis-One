@@ -6,7 +6,7 @@ import (
 	"crypto/x509"
 	"encoding/json"
 	"encoding/pem"
-	"github.com/mythicalltd/aegisonewings/internal/metrics"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/metrics"
 	"io"
 	"net"
 	"net/netip"
@@ -25,11 +25,11 @@ import (
 	"golang.org/x/crypto/ed25519"
 	"golang.org/x/crypto/ssh"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/internal/network"
-	"github.com/mythicalltd/aegisonewings/remote"
-	"github.com/mythicalltd/aegisonewings/server"
-	"github.com/mythicalltd/aegisonewings/server/filesystem"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/network"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem"
 )
 
 // Usernames all follow the same format, so don't even bother hitting the API if the username is not

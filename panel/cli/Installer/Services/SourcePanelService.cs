@@ -27,7 +27,7 @@ public sealed class SourcePlan
 /// </summary>
 public static class SourcePanelService
 {
-    public const string DefaultRepo = "https://github.com/mythicalltd/aegisone.git";
+    public const string DefaultRepo = "https://github.com/anuragbiswas8817-beep/Aegis-One.git";
     /// <summary>AEGISONE_SOURCE_REPO installs from a fork or mirror.</summary>
     public static string Repo => InstallerOptions.Env("AEGISONE_SOURCE_REPO") ?? DefaultRepo;
     private const string NvmVersion = "v0.40.4";
@@ -64,7 +64,9 @@ public static class SourcePanelService
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("AegisOneCli-Installer");
         var json = Newtonsoft.Json.Linq.JObject.Parse(
-            await http.GetStringAsync("https://api.github.com/repos/MythicalLTD/AegisOne/releases/latest"));
+            await http.GetStringAsync(
+                $"https://api.github.com/repos/{InstallerOptions.Env("AEGISONE_GITHUB_OWNER") ?? "anuragbiswas8817-beep"}/" +
+                $"{InstallerOptions.Env("AEGISONE_GITHUB_REPO") ?? "Aegis-One"}/releases/latest"));
         plan.RefType = "tag";
         plan.Ref = json["tag_name"]?.ToString() ?? throw new InstallerException("Could not resolve the latest AegisOne release.");
     }
@@ -469,6 +471,7 @@ public static class SourcePanelService
             await GitAsync(l.PanelDir, log, "reset", "--hard", $"origin/{plan.Ref}");
         }
         await GitAsync(l.PanelDir, log, clean.ToArray());
+        await FlattenMonorepoAsync(l, log);
 
         foreach (var (src, tmp) in keep)
         {
@@ -748,6 +751,39 @@ public static class SourcePanelService
 
     /// <summary>Old source installs served PHP through an nginx php-fpm block on :8721, which FrankenPHP now owns.</summary>
     private static async Task MigrateNginxFromFpmAsync(Action<string> log)
+    {
+        if (!File.Exists(SourceTemplates.NginxSiteAvailable)) return;
+        var text = await File.ReadAllTextAsync(SourceTemplates.NginxSiteAvailable);
+        if (!SourceTemplates.HasFpmBackend(text)) return;
+        File.Copy(SourceTemplates.NginxSiteAvailable, SourceTemplates.NginxSiteAvailable + ".pre-frankenphp.bak", overwrite: true);
+        await ApplyNginxAsync(SourceTemplates.StripFpmBackend(text), log);
+        // nginx must release the port before FrankenPHP binds it.
+        await Shell.RunAsync("systemctl", new[] { "restart", "nginx" }, log);
+        log("Moved the backend from php-fpm to FrankenPHP; disable php-fpm if nothing else needs it");
+    }
+
+    /// <summary>File.Delete throws when the folder is missing; uninstall must work on partial installs.</summary>
+    private static void DeleteIfExists(string path)
+    {
+        var info = new FileInfo(path);
+        if (info.Exists || info.LinkTarget != null) info.Delete();
+    }
+
+    // ---- mode marker --------------------------------------------------------------------------
+
+    public static void MarkSource()
+    {
+        Directory.CreateDirectory(InstallerPaths.PanelRoot);
+        File.WriteAllText(InstallerPaths.InstallModeFile, "source\n");
+    }
+
+    public static string Mode()
+    {
+        if (File.Exists(InstallerPaths.InstallModeFile)) return File.ReadAllText(InstallerPaths.InstallModeFile).Trim().ToLowerInvariant();
+        return File.Exists(InstallerPaths.ComposeFile) ? "docker" : "unknown";
+    }
+}
+eNginxFromFpmAsync(Action<string> log)
     {
         if (!File.Exists(SourceTemplates.NginxSiteAvailable)) return;
         var text = await File.ReadAllTextAsync(SourceTemplates.NginxSiteAvailable);

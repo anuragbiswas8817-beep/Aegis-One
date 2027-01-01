@@ -9,22 +9,22 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 
 	"emperror.dev/errors"
 	"github.com/apex/log"
 	"github.com/gin-gonic/gin"
 
-	environmentDocker "github.com/mythicalltd/aegisonewings/environment/docker"
-	"github.com/mythicalltd/aegisonewings/firewall"
-	"github.com/mythicalltd/aegisonewings/internal/bandwidth"
-	"github.com/mythicalltd/aegisonewings/router/downloader"
-	"github.com/mythicalltd/aegisonewings/router/middleware"
-	"github.com/mythicalltd/aegisonewings/router/tokens"
-	"github.com/mythicalltd/aegisonewings/server"
-	"github.com/mythicalltd/aegisonewings/server/completion"
-	"github.com/mythicalltd/aegisonewings/server/filesystem/quotas"
-	"github.com/mythicalltd/aegisonewings/server/transfer"
+	environmentDocker "github.com/anuragbiswas8817-beep/Aegis-One/wings/environment/docker"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/firewall"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/bandwidth"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/downloader"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/middleware"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/tokens"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/completion"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem/quotas"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/transfer"
 )
 
 // getServer returns metadata for a single server in the collection.

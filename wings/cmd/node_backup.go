@@ -10,8 +10,8 @@ import (
 	"github.com/apex/log"
 	"github.com/spf13/cobra"
 
-	"github.com/mythicalltd/aegisonewings/loggers/cli"
-	"github.com/mythicalltd/aegisonewings/system/nodebackup"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/loggers/cli"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system/nodebackup"
 )
 
 func newNodeBackupCommand() *cobra.Command {

@@ -11,11 +11,11 @@ import (
 	"emperror.dev/errors"
 	"github.com/google/uuid"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/environment"
-	"github.com/mythicalltd/aegisonewings/server/backup"
-	"github.com/mythicalltd/aegisonewings/server/schedules"
-	"github.com/mythicalltd/aegisonewings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/backup"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/schedules"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 // schedulesStopTimeout bounds how long a server deletion waits for running

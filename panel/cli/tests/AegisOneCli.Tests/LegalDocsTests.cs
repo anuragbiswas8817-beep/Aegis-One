@@ -13,9 +13,9 @@ public class LegalDocsTests
     [Fact]
     public void GithubBlobBecomesRaw()
     {
-        Assert.Equal("https://raw.githubusercontent.com/MythicalLTD/AegisOne/main/LICENSE",
-            LegalDocs.RawUrl("https://github.com/MythicalLTD/AegisOne/blob/main/LICENSE"));
-        Assert.Equal("https://www.mythicalsystems.org/terms", LegalDocs.RawUrl("https://www.mythicalsystems.org/terms"));
+        Assert.Equal("https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/LICENSE",
+            LegalDocs.RawUrl("https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE"));
+        Assert.Equal("https://example.test/terms", LegalDocs.RawUrl("https://example.test/terms"));
     }
 
     [Fact]

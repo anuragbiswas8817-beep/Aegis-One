@@ -6,7 +6,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
-	"github.com/mythicalltd/aegisonewings/internal/metrics"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/metrics"
 	"io"
 	"mime"
 	"mime/multipart"
@@ -20,14 +20,14 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/firewall"
-	"github.com/mythicalltd/aegisonewings/router/middleware"
-	"github.com/mythicalltd/aegisonewings/router/tokens"
-	"github.com/mythicalltd/aegisonewings/server"
-	"github.com/mythicalltd/aegisonewings/server/filesystem/quotas"
-	"github.com/mythicalltd/aegisonewings/server/installer"
-	"github.com/mythicalltd/aegisonewings/server/transfer"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/firewall"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/middleware"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/tokens"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem/quotas"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/installer"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/transfer"
 )
 
 // incomingClaims holds the IDs of servers an incoming transfer request is working

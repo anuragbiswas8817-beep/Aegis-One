@@ -156,7 +156,7 @@ public static class WingsService
     {
         var arch = sys.IsX64 ? "amd64" : sys.IsArm64 ? "arm64"
             : throw new InstallerException($"No AegisOneWings binary is published for {sys.Machine}.");
-        var url = $"https://github.com/MythicalLTD/AegisOneWings/releases/latest/download/wings_linux_{arch}";
+        var url = $"https://github.com/anuragbiswas8817-beep/Aegis-One/releases/latest/download/wings_linux_{arch}";
         await Download.ToFileAsync(url, Binary, log, note);
         Unix.Chmod(Binary, (UnixFileMode)0b111_101_101);
 

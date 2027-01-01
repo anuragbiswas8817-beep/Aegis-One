@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 func agent(t *testing.T, token string, calls *atomic.Int32) *httptest.Server {

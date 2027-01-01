@@ -26,27 +26,27 @@ import (
 	"github.com/docker/docker/client"
 	"github.com/gammazero/workerpool"
 	"github.com/mitchellh/colorstring"
-	"github.com/mythicalltd/aegisonewings/server/filesystem/quotas"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem/quotas"
 	"github.com/spf13/cobra"
 	"golang.org/x/crypto/acme"
 	"golang.org/x/crypto/acme/autocert"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/environment"
-	"github.com/mythicalltd/aegisonewings/fastdl"
-	"github.com/mythicalltd/aegisonewings/firewall"
-	"github.com/mythicalltd/aegisonewings/firewall/allocfw"
-	"github.com/mythicalltd/aegisonewings/internal/bandwidth"
-	"github.com/mythicalltd/aegisonewings/internal/cron"
-	"github.com/mythicalltd/aegisonewings/internal/database"
-	"github.com/mythicalltd/aegisonewings/internal/network"
-	"github.com/mythicalltd/aegisonewings/loggers/cli"
-	"github.com/mythicalltd/aegisonewings/remote"
-	"github.com/mythicalltd/aegisonewings/router"
-	"github.com/mythicalltd/aegisonewings/server"
-	"github.com/mythicalltd/aegisonewings/server/backup"
-	"github.com/mythicalltd/aegisonewings/sftp"
-	"github.com/mythicalltd/aegisonewings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/fastdl"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/firewall"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/firewall/allocfw"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/bandwidth"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/cron"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/database"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/network"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/loggers/cli"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/backup"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/sftp"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 var (
@@ -741,7 +741,7 @@ func printLogo() {
 	row(`    ╱╱ │ ╲╲`, hueShaft, hueSoft.fg(m)+"  Light as a aegisone. Built for flight.")
 	row(`   ╱─╱──│──╲`, hueQuill, "")
 	row(`      ╱│╲`, hueQuill, hueMute.fg(m)+"  aegisone.com  ·  docs.aegisone.com")
-	row(`       │`, hueQuill, hueMute.fg(m)+"  github.com/mythicalltd/aegisonewings")
+	row(`       │`, hueQuill, hueMute.fg(m)+"  github.com/anuragbiswas8817-beep/Aegis-One/wings")
 
 	b.WriteByte('\n')
 	fmt.Print(b.String())

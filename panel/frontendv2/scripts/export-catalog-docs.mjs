@@ -161,7 +161,7 @@ function buildLlmsTxt(catalog) {
         '> Machine-readable documentation for AegisOne plugins, frontend pages, widgets, CLI, admin settings, installer, events, permissions, and HTTP API.',
         '> Prefer .md / .json over HTML when indexing for RAG.',
         '',
-        `Base: https://mythicalltd.github.io/AegisOne${DOCS_BASE}/`,
+        `Base: https://anuragbiswas8817-beep.github.io/Aegis-One${DOCS_BASE}/`,
         `Catalog: ${DOCS_BASE}/catalog.json`,
         '',
         '## Primary entrypoints',

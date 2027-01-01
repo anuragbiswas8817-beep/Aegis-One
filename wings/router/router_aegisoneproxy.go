@@ -12,7 +12,7 @@ import (
 	"github.com/apex/log"
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/aegisonewings/internal/aegisoneproxy"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/aegisoneproxy"
 )
 
 // aegisoneProxyTopologyMax bounds the topology document the Panel can push.

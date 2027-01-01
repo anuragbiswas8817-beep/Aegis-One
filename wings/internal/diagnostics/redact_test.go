@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 func redactTestConfig() *config.Configuration {

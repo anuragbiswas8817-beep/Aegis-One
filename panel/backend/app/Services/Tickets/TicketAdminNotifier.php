@@ -80,7 +80,7 @@ class TicketAdminNotifier
 
         $appName = $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
         $appUrl = rtrim($config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'), '/');
-        $supportUrl = $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems');
+        $supportUrl = $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues');
 
         $roleIds = Permission::getRoleIdsWithPermission(Permissions::ADMIN_TICKETS_VIEW);
         if ($roleIds === []) {

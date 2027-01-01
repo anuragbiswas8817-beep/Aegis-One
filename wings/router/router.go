@@ -10,13 +10,13 @@ import (
 	"emperror.dev/errors"
 	"github.com/apex/log"
 	"github.com/gin-gonic/gin"
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/environment/docker"
-	"github.com/mythicalltd/aegisonewings/modules"
-	"github.com/mythicalltd/aegisonewings/modules/alwaysmotd"
-	"github.com/mythicalltd/aegisonewings/remote"
-	"github.com/mythicalltd/aegisonewings/router/middleware"
-	wserver "github.com/mythicalltd/aegisonewings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment/docker"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/modules"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/modules/alwaysmotd"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/remote"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/middleware"
+	wserver "github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
 )
 
 var tokenRegex = regexp.MustCompile(`([?|&]token=)([^&]+)($|&)`)

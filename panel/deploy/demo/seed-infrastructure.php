@@ -787,7 +787,7 @@ function apply_demo_settings(): void
     $config->setSetting(ConfigInterface::TEMP_FILES_ENABLED, 'true');
 
     // Showcase social / status links on auth + footer.
-    $config->setSetting(ConfigInterface::DISCORD_URL, 'https://discord.mythical.systems');
+    $config->setSetting(ConfigInterface::DISCORD_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues');
     $config->setSetting(ConfigInterface::WEBSITE_URL, 'https://aegisone.com');
     $config->setSetting(ConfigInterface::TWITTER_URL, 'https://x.com/mythicalsystems');
     $config->setSetting(ConfigInterface::YOUTUBE_URL, 'https://youtube.com/@mythicalsystems');

@@ -80,8 +80,8 @@ public static class Banner
         lines.Add(new Markup("  " + Theme.GradientText(shown, phase, bold: true) + cursor));
         lines.Add(new Markup(
             $"  [grey]v{Markup.Escape(UpdateService.CurrentVersion)} · experimental C# installer · " +
-            "[link=https://docs.mythical.systems]docs.mythical.systems[/] · " +
-            "[link=https://discord.mythical.systems]discord.mythical.systems[/][/]"));
+            "[link=https://github.com/anuragbiswas8817-beep/Aegis-One]github.com/anuragbiswas8817-beep/Aegis-One[/] · " +
+            "[link=https://github.com/anuragbiswas8817-beep/Aegis-One/issues]github.com/anuragbiswas8817-beep/Aegis-One/issues[/][/]"));
         lines.Add(new Text(""));
         return new Rows(lines);
     }

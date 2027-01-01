@@ -9,8 +9,8 @@ import (
 	"github.com/apex/log"
 	"gorm.io/gorm"
 
-	"github.com/mythicalltd/aegisonewings/internal/database"
-	"github.com/mythicalltd/aegisonewings/internal/models"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/database"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/models"
 )
 
 // Manager handles registration and lifecycle of modules

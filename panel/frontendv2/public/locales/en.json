@@ -1366,7 +1366,7 @@
             "PROXY_DISABLED": "Proxy management is disabled",
             "PROXY_LIMIT_REACHED": "You have reached the maximum number of proxies ({$maxAllowed}) for this server",
             "PROXY_NOT_FOUND": "Proxy not found",
-            "PTERODACTYL_IMPORT_DEPRECATED": "Direct HTTP import is no longer supported. Use the Pterodactyl Migration Agent (curl -sSL https://get.aegisone.com/stable.sh | bash).",
+            "PTERODACTYL_IMPORT_DEPRECATED": "Direct HTTP import is no longer supported. Use the Pterodactyl Migration Agent (curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | bash).",
             "PUBLIC_API_KEY_NOT_ALLOWED": "The public key of this API client can't be used as a Bearer token. Use the private key.",
             "PUBLIC_KEY_EMPTY": "Public key can't be empty",
             "PUBLIC_KEY_REQUIRED": "Public key is required",
@@ -3679,7 +3679,7 @@
                 "upload_success": "Logs uploaded",
                 "upload_failed": "Couldn't upload logs",
                 "uploaded_title": "Server logs uploaded",
-                "uploaded_description": "Share this paste.mythicalsystems.org URL with support or anyone helping you debug.",
+                "uploaded_description": "Share this paste URL with support or anyone helping you debug.",
                 "url_copied": "Log URL copied to clipboard"
             },
             "terminal": {
@@ -10908,7 +10908,7 @@
                     "success": "Report generated",
                     "upload_success": "Report uploaded",
                     "upload_url": "Upload URL",
-                    "upload_url_help": "Optional URL to upload the report to (e.g. https://pastes.mythicalsystems.org).",
+                    "upload_url_help": "Optional URL to upload the report to (the panel AEGISONE_PASTE_URL).",
                     "uploaded": "Report uploaded to {url}",
                     "system_logs_title": "System logs",
                     "system_logs_description": "Fetch recent daemon system logs from this Calagopus node.",

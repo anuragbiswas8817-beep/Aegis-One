@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${ROOT}"
 
-SRC_PATH="${SRC_PATH:-github.com/mythicalltd/aegisonewings}"
+SRC_PATH="${SRC_PATH:-github.com/anuragbiswas8817-beep/Aegis-One/wings}"
 OUT_DIR="${OUT_DIR:-dist}"
 ARCHES="${ARCHES:-amd64 arm64}"
 PACKAGE_CHANNEL="${PACKAGE_CHANNEL:-prod}"

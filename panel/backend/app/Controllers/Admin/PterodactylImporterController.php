@@ -139,7 +139,7 @@ class PterodactylImporterController
     public function import(Request $request): Response
     {
         return ApiResponse::error(
-            'Direct HTTP import is no longer supported. Please use the Pterodactyl Migration Agent (curl -sSL https://get.aegisone.com/stable.sh | bash).',
+            'Direct HTTP import is no longer supported. Please use the Pterodactyl Migration Agent (curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | bash).',
             'PTERODACTYL_IMPORT_DEPRECATED',
             410
         );

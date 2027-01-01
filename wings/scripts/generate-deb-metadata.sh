@@ -108,9 +108,9 @@ mapfile -t note_lines < <(printf '%s\n' "${notes}")
   <project_license>MIT</project_license>
   <developer_name>MythicalSystems</developer_name>
   <launchable type="service-name">aegisonewings.service</launchable>
-  <url type="homepage">https://github.com/mythicalltd/aegisonewings</url>
-  <url type="bugtracker">https://github.com/mythicalltd/aegisonewings/issues</url>
-  <url type="vcs-browser">https://github.com/mythicalltd/aegisonewings</url>
+  <url type="homepage">https://github.com/anuragbiswas8817-beep/Aegis-One/wings</url>
+  <url type="bugtracker">https://github.com/anuragbiswas8817-beep/Aegis-One/wings/issues</url>
+  <url type="vcs-browser">https://github.com/anuragbiswas8817-beep/Aegis-One/wings</url>
   <icon type="local">org.mythicalsystems.AegisOneWings</icon>
   <categories>
     <category>System</category>

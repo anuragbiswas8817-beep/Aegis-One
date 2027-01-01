@@ -2,7 +2,7 @@ name: AegisOne Nightly
 
 on:
   push:
-    branches: [develop]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   aegisonecli:
     name: AegisOneCLI
-    if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,11 +30,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.nuget/packages
-          key: aegisonecli-publish-nuget-${{ hashFiles('cli/AegisOneCli.csproj') }}
+          key: aegisonecli-publish-nuget-${{ hashFiles('panel/cli/AegisOneCli.csproj') }}
           restore-keys: aegisonecli-publish-nuget-
 
       - name: Build development packages and binaries
-        working-directory: cli
+        working-directory: panel/cli
         env:
           PACKAGE_CHANNEL: dev
           ARCHES: amd64 arm64 armhf
@@ -52,20 +52,20 @@ jobs:
           if-no-files-found: error
           retention-days: 1
           path: |
-            cli/dist/aegisonecli-linux-x64
-            cli/dist/aegisonecli-linux-arm64
-            cli/dist/aegisonecli-linux-arm
-            cli/dist/aegisonecli-osx-x64
-            cli/dist/aegisonecli-osx-arm64
-            cli/dist/aegisonecli-win-x64.exe
-            cli/dist/aegisonecli-win-arm64.exe
-            cli/dist/aegisonecli-win-x86.exe
-            cli/dist/aegisonecli-version.json
-            cli/scripts/install-aegisonecli.sh
-            cli/scripts/Install-AegisOneCLI.ps1
+            panel/cli/dist/aegisonecli-linux-x64
+            panel/cli/dist/aegisonecli-linux-arm64
+            panel/cli/dist/aegisonecli-linux-arm
+            panel/cli/dist/aegisonecli-osx-x64
+            panel/cli/dist/aegisonecli-osx-arm64
+            panel/cli/dist/aegisonecli-win-x64.exe
+            panel/cli/dist/aegisonecli-win-arm64.exe
+            panel/cli/dist/aegisonecli-win-x86.exe
+            panel/cli/dist/aegisonecli-version.json
+            panel/cli/scripts/install-aegisonecli.sh
+            panel/cli/scripts/Install-AegisOneCLI.ps1
 
       - name: Upload development packages to Nexus
-        working-directory: cli
+        working-directory: panel/cli
         env:
           NEXUS_HOST: https://apt.mythicalsystems.org
           NEXUS_REPOSITORY: MythicalSystems
@@ -85,7 +85,7 @@ jobs:
 
   async-runner:
     name: Async Runner (${{ matrix.arch }})
-    if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/main'
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: true
@@ -111,7 +111,7 @@ jobs:
       - name: Build Async Runner
         uses: docker/build-push-action@v6
         with:
-          context: ./runner
+          context: ./panel/runner
           platforms: ${{ matrix.platform }}
           target: ci
           outputs: type=local,dest=dist
@@ -130,11 +130,11 @@ jobs:
 
   frontend:
     name: Frontend
-    if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: frontendv2
+        working-directory: panel/frontendv2
     steps:
       - uses: actions/checkout@v4
 
@@ -146,7 +146,7 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: frontendv2/pnpm-lock.yaml
+          cache-dependency-path: panel/frontendv2/pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -172,11 +172,11 @@ jobs:
 
   backend:
     name: Backend
-    if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: backend
+        working-directory: panel/backend
     steps:
       - uses: actions/checkout@v4
 
@@ -205,11 +205,11 @@ jobs:
 
   mcp:
     name: MCP
-    if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: mcp
+        working-directory: panel/mcp
     steps:
       - uses: actions/checkout@v4
 
@@ -221,7 +221,7 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: mcp/pnpm-lock.yaml
+          cache-dependency-path: panel/mcp/pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile

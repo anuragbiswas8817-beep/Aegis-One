@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/mythicalltd/aegisonewings/internal/models"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/models"
 
 	"emperror.dev/errors"
 	"github.com/apex/log"
@@ -20,14 +20,14 @@ import (
 	"github.com/google/uuid"
 	"github.com/gorilla/websocket"
 
-	"github.com/mythicalltd/aegisonewings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/environment"
-	"github.com/mythicalltd/aegisonewings/environment/docker"
-	"github.com/mythicalltd/aegisonewings/router/tokens"
-	"github.com/mythicalltd/aegisonewings/server"
-	"github.com/mythicalltd/aegisonewings/server/completion"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment/docker"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/tokens"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/completion"
 )
 
 const (

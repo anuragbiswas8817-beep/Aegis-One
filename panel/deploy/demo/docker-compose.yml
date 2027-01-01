@@ -78,7 +78,7 @@ services:
       retries: 10
 
   backend:
-    image: ghcr.io/mythicalltd/aegisone-backend:dev
+    image: ghcr.io/anuragbiswas8817-beep/aegisone-backend:dev
     container_name: aegisone_demo_backend
     restart: unless-stopped
     pull_policy: always
@@ -125,7 +125,7 @@ services:
       - aegisone_demo_network
 
   frontendv2:
-    image: ghcr.io/mythicalltd/aegisone-frontendv2:dev
+    image: ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:dev
     container_name: aegisone_demo_frontendv2
     restart: unless-stopped
     pull_policy: always
@@ -152,7 +152,7 @@ services:
       - aegisone_demo_network
 
   mcp:
-    image: ghcr.io/mythicalltd/aegisone-mcp:dev
+    image: ghcr.io/anuragbiswas8817-beep/aegisone-mcp:dev
     container_name: aegisone_demo_mcp
     restart: unless-stopped
     pull_policy: always
@@ -184,7 +184,7 @@ services:
       - aegisone_demo_network
 
   async-runner:
-    image: ghcr.io/mythicalltd/aegisone-async-runner:dev
+    image: ghcr.io/anuragbiswas8817-beep/aegisone-async-runner:dev
     container_name: aegisone_demo_async_runner
     restart: unless-stopped
     pull_policy: always
@@ -214,7 +214,7 @@ services:
   # Real AegisOneWings daemon - browser talks to published host ports;
   # Wings talks to the panel API at http://backend:80 on the compose network.
   wings:
-    image: ghcr.io/mythicalltd/aegisonewings:latest
+    image: ghcr.io/anuragbiswas8817-beep/aegisonewings:latest
     container_name: aegisone_demo_wings
     restart: unless-stopped
     pull_policy: always
@@ -245,7 +245,7 @@ services:
 
   # Real AegisOneQuilld - web hosting daemon (GHCR :main track).
   quilld:
-    image: ghcr.io/mythicalltd/aegisonequilld:main
+    image: ghcr.io/anuragbiswas8817-beep/aegisonequilld:main
     container_name: aegisone_demo_quilld
     restart: unless-stopped
     pull_policy: always
@@ -274,7 +274,7 @@ services:
       - aegisone_demo_network
 
   demo-reset:
-    image: ghcr.io/mythicalltd/aegisone-backend:dev
+    image: ghcr.io/anuragbiswas8817-beep/aegisone-backend:dev
     container_name: aegisone_demo_reset
     restart: unless-stopped
     pull_policy: always

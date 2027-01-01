@@ -5,7 +5,7 @@
 # Handle special "run-script" command
 if [ "$1" = "run-script" ]; then
     echo "Running aegisone installer script..."
-    curl -sSL https://get.aegisone.com/stable.sh | bash
+    curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | bash
     exit $?
 fi
 

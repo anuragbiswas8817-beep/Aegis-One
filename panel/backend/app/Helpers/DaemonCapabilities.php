@@ -404,8 +404,8 @@ class DaemonCapabilities
             'config_dir' => '/etc/aegisone',
             'config_path' => '/etc/aegisone/config.yml',
             'systemd_unit' => 'aegisonewings',
-            'github_owner' => 'mythicalltd',
-            'github_repo' => 'aegisonewings',
+            'github_owner' => 'anuragbiswas8817-beep',
+            'github_repo' => 'Aegis-One',
             'display_name' => 'AegisOneWings',
         ];
     }
@@ -451,7 +451,7 @@ class DaemonCapabilities
             ];
         }
 
-        $installCommand = 'curl -sSL https://get.aegisone.com/installer.sh | env AEGISONE_COMPONENT=wings AEGISONE_ACTION=install AEGISONE_WINGS_SKIP_CONFIGURE=true bash';
+        $installCommand = 'curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | env AEGISONE_COMPONENT=wings AEGISONE_ACTION=install AEGISONE_WINGS_SKIP_CONFIGURE=true bash';
         $joinData = '';
         if ($joinYaml !== null && $joinYaml !== '') {
             $joinData = base64_encode($joinYaml);

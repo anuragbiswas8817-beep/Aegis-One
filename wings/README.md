@@ -148,4 +148,4 @@ The APT package installs the binary to `/usr/local/bin/aegisonewings` and provid
 
 ## Reporting Issues
 
-Feel free to report any wings specific issues or feature requests in [GitHub Issues](https://github.com/mythicalltd/aegisonewings/issues/new).
+Feel free to report any wings specific issues or feature requests in [GitHub Issues](https://github.com/anuragbiswas8817-beep/Aegis-One/wings/issues/new).

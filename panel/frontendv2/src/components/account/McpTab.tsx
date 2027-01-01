@@ -234,7 +234,7 @@ export default function McpTab({}: McpTabProps) {
             <div className='aegisone-surface-inset text-muted-foreground flex flex-col gap-2 rounded-lg border p-4 text-sm sm:flex-row sm:items-center sm:justify-between'>
                 <p>{t('account.mcp.securityNote')}</p>
                 <a
-                    href='https://docs.mythical.systems/docs'
+                    href='https://github.com/anuragbiswas8817-beep/Aegis-One/docs'
                     target='_blank'
                     rel='noreferrer'
                     className='text-primary inline-flex items-center gap-1.5 text-sm font-medium hover:underline'

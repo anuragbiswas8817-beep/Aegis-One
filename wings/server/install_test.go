@@ -7,8 +7,8 @@ import (
 
 	"github.com/docker/docker/api/types/container"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/events"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/events"
 )
 
 func TestInstallationWaitError(t *testing.T) {

@@ -15,7 +15,7 @@ ARG VERSION
 ARG TARGETOS
 ARG TARGETARCH
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build \
-    -ldflags="-s -w -X github.com/mythicalltd/aegisonewings/system.Version=$VERSION" \
+    -ldflags="-s -w -X github.com/anuragbiswas8817-beep/Aegis-One/wings/system.Version=$VERSION" \
     -v \
     -trimpath \
     -o wings \

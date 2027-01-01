@@ -14,16 +14,16 @@ namespace AegisOneCli.Installer.Services;
 /// </summary>
 public static class TermsService
 {
-    public const int Version = 1;
+    public const int Version = 2;
 
     public sealed record Document(string Name, string Url, string Summary);
 
     public static readonly Document[] Documents =
     {
-        new("Terms of Service", "https://www.mythicalsystems.org/terms", "rules for using MythicalSystems software and services"),
-        new("Privacy Policy", "https://www.mythicalsystems.org/privacy", "what is collected (for example support log uploads) and how it is handled"),
-        new("End User License Agreement", "https://www.mythicalsystems.org/eula", "your rights to install and run the software"),
-        new("AegisOne License (AGPL-3.0)", "https://github.com/MythicalLTD/AegisOne/blob/main/LICENSE",
+        new("Terms of Service", "https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE", "rules for using AegisOne software and services"),
+        new("Privacy Policy", "https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE", "what is collected (for example support log uploads) and how it is handled"),
+        new("End User License Agreement", "https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE", "your rights to install and run the software"),
+        new("AegisOne License (AGPL-3.0)", "https://github.com/anuragbiswas8817-beep/Aegis-One/blob/main/panel/LICENSE",
             "if you modify AegisOne and offer it to others over a network, you share your changes"),
     };
 

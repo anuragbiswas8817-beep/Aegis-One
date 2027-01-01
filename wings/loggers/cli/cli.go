@@ -90,15 +90,15 @@ func (h *Handler) HandleLog(e *log.Entry) error {
 			// Stacktrace:
 			// readlink test: no such file or directory
 			// failed to read symlink target for 'test'
-			// github.com/mythicalltd/aegisonewings/server/filesystem.(*Archive).addToArchive
-			//         github.com/mythicalltd/aegisonewings/server/filesystem/archive.go:166
+			// github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem.(*Archive).addToArchive
+			//         github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem/archive.go:166
 			// ... (Truncated the stack for easier reading)
 			// runtime.goexit
 			//         runtime/asm_amd64.s:1374
 			// **NEW LINE INSERTED HERE**
 			// backup: error while generating server backup
-			// github.com/mythicalltd/aegisonewings/server.(*Server).Backup
-			//         github.com/mythicalltd/aegisonewings/server/backup.go:84
+			// github.com/anuragbiswas8817-beep/Aegis-One/wings/server.(*Server).Backup
+			//         github.com/anuragbiswas8817-beep/Aegis-One/wings/server/backup.go:84
 			// ... (Truncated the stack for easier reading)
 			// runtime.goexit
 			//         runtime/asm_amd64.s:1374

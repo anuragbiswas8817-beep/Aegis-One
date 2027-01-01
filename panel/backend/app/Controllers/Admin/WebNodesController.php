@@ -1058,7 +1058,7 @@ class WebNodesController
                 'latest_version' => null,
                 'is_up_to_date' => true,
                 'update_available' => false,
-                'github_owner' => 'mythicalltd',
+                'github_owner' => 'anuragbiswas8817-beep',
                 'github_repo' => 'aegisonequilld',
                 'github_error' => $status['error'] ?? 'Upstream check failed',
             ], 'OK', 200);
@@ -1071,7 +1071,7 @@ class WebNodesController
             'latest_version' => $body['latest_version'] ?? null,
             'is_up_to_date' => (bool) ($body['is_up_to_date'] ?? true),
             'update_available' => (bool) ($body['update_available'] ?? false),
-            'github_owner' => (string) ($body['github_owner'] ?? 'mythicalltd'),
+            'github_owner' => (string) ($body['github_owner'] ?? 'anuragbiswas8817-beep'),
             'github_repo' => (string) ($body['github_repo'] ?? 'aegisonequilld'),
             'github_error' => $body['github_error'] ?? null,
         ], 'OK', 200);

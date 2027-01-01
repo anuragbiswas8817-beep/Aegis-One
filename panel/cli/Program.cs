@@ -15,7 +15,7 @@ if (args.Contains("--version") || args.Contains("-v"))
     Console.WriteLine($"AegisOneCli v{UpdateService.CurrentVersion}");
     Console.WriteLine($"Channel: {UpdateService.CurrentChannel} (commit {UpdateService.CurrentCommit})");
     Console.WriteLine("Built with .NET 10.0");
-    Console.WriteLine("https://github.com/MythicalLTD/AegisOne");
+    Console.WriteLine("https://github.com/anuragbiswas8817-beep/Aegis-One");
     return 0;
 }
 
@@ -88,7 +88,7 @@ try
         AnsiConsole.MarkupLine($"[bold blue]AegisOneCli v{Markup.Escape(UpdateService.CurrentVersion)}[/]");
         AnsiConsole.MarkupLine($"[dim]Channel: {UpdateService.CurrentChannel} (commit {UpdateService.CurrentCommit})[/]");
         AnsiConsole.MarkupLine("[dim]Built with .NET 10.0[/]");
-        AnsiConsole.MarkupLine("[dim]https://github.com/MythicalLTD/AegisOne[/]");
+        AnsiConsole.MarkupLine("[dim]https://github.com/anuragbiswas8817-beep/Aegis-One[/]");
     });
     rootCommand.AddCommand(versionCommand);
     rootCommand.AddCommand(AegisOneCli.Commands.Completion.CompletionCommandModule.Create());

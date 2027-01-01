@@ -6,8 +6,8 @@ import (
 	"emperror.dev/errors"
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/aegisonewings/router/middleware"
-	"github.com/mythicalltd/aegisonewings/server/schedules"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/middleware"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/schedules"
 )
 
 type serverSchedulesRequest struct {

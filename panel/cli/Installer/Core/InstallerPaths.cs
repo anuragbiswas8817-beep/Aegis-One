@@ -39,8 +39,8 @@ public static class InstallerPaths
     public const string NginxSiteEnabled = "/etc/nginx/sites-enabled/aegisone";
     public const string ApacheSite = "/etc/apache2/sites-available/aegisone.conf";
 
-    public const string RawGitHub = "https://raw.githubusercontent.com/MythicalLTD/AegisOne/refs/heads";
-    public const string BashInstallerUrl = "https://get.aegisone.com/stable.sh";
+    public const string RawGitHub = "https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/refs/heads";
+    public const string BashInstallerUrl = "https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash";
 
     public const int DefaultPanelPort = 4831;
 }

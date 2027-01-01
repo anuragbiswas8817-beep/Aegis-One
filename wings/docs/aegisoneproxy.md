@@ -1,6 +1,6 @@
 # Private networks (AegisOneProxy)
 
-[AegisOneProxy](https://github.com/MythicalLTD/AegisOneProxy) is an agent that
+[AegisOneProxy](https://github.com/anuragbiswas8817-beep/Aegis-OneProxy) is an agent that
 runs next to Wings on every node. It builds a WireGuard mesh between nodes and
 gives servers private addresses and internal names (`lobby.mc.internal`) so
 they can talk to each other without exposing ports. The Panel decides which

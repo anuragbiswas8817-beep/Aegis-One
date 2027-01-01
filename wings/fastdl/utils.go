@@ -4,7 +4,7 @@ import (
 	"os"
 	"os/exec"
 
-	"github.com/mythicalltd/aegisonewings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
 )
 
 // IsNginxInstalled checks if nginx is installed and available on the system.

@@ -11,9 +11,9 @@ import (
 	"github.com/apex/log"
 	"github.com/gin-gonic/gin"
 
-	"github.com/mythicalltd/aegisonewings/internal/ufs"
-	"github.com/mythicalltd/aegisonewings/server"
-	"github.com/mythicalltd/aegisonewings/server/filesystem"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/ufs"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server/filesystem"
 )
 
 // RequestError is a custom error type returned when something goes wrong with

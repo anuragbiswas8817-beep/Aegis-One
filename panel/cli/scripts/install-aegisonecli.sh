@@ -30,7 +30,7 @@ mkdir -p "$bin_dir"
 download="$(mktemp "$bin_dir/.aegisonecli.XXXXXX")"
 trap 'rm -f "$download"' EXIT
 curl --fail --silent --show-error --location \
-  "https://github.com/mythicalltd/aegisone/releases/$release/aegisonecli-$rid" \
+  "https://github.com/anuragbiswas8817-beep/Aegis-One/releases/$release/aegisonecli-$rid" \
   --output "$download"
 chmod 755 "$download"
 mv -f "$download" "$bin_dir/$command_name"

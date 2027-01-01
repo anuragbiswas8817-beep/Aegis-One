@@ -49,8 +49,8 @@ jobs:
       - name: Cache Composer dependencies
         uses: actions/cache@v4
         with:
-          path: ./backend/storage/packages
-          key: ${{ runner.os }}-composer-${{ matrix.cache-key }}-${{ hashFiles('backend/composer.lock') }}
+          path: ./panel/backend/storage/packages
+          key: ${{ runner.os }}-composer-${{ matrix.cache-key }}-${{ hashFiles('panel/backend/composer.lock') }}
           restore-keys: |
             ${{ runner.os }}-composer-${{ matrix.cache-key }}-
 
@@ -73,18 +73,18 @@ jobs:
       - name: Build & Push Backend
         uses: docker/build-push-action@v5
         with:
-          context: ./backend
+          context: ./panel/backend
           platforms: ${{ matrix.platform }}
           push: true
           pull: true
           cache-from: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-backend:buildcache-${{ matrix.cache-key }}
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-backend:buildcache-${{ matrix.cache-key }}
             type=gha
           cache-to: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-backend:buildcache-${{ matrix.cache-key }},mode=max
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-backend:buildcache-${{ matrix.cache-key }},mode=max
             type=gha,mode=max
           tags: |
-            ghcr.io/mythicalltd/aegisone-backend:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
+            ghcr.io/anuragbiswas8817-beep/aegisone-backend:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
 
   manifest-backend:
     name: Create Multi-Arch Manifest - Backend
@@ -128,12 +128,12 @@ jobs:
 
       - name: Create and push manifest
         run: |
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-backend:${{ steps.version.outputs.tag }} \
-            ghcr.io/mythicalltd/aegisone-backend:${{ steps.version.outputs.tag }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-backend:${{ steps.version.outputs.tag }}-linux-arm64
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-backend:latest \
-            ghcr.io/mythicalltd/aegisone-backend:${{ steps.version.outputs.tag }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-backend:${{ steps.version.outputs.tag }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-backend:${{ steps.version.outputs.tag }} \
+            ghcr.io/anuragbiswas8817-beep/aegisone-backend:${{ steps.version.outputs.tag }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-backend:${{ steps.version.outputs.tag }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-backend:latest \
+            ghcr.io/anuragbiswas8817-beep/aegisone-backend:${{ steps.version.outputs.tag }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-backend:${{ steps.version.outputs.tag }}-linux-arm64
 
   build-frontendv2:
     name: Build & Push Frontend v2 (Release) - ${{ matrix.platform }}
@@ -172,8 +172,8 @@ jobs:
       - name: Cache pnpm dependencies
         uses: actions/cache@v4
         with:
-          path: ./frontendv2/node_modules
-          key: ${{ runner.os }}-pnpm-v2-${{ matrix.cache-key }}-${{ hashFiles('frontendv2/pnpm-lock.yaml') }}
+          path: ./panel/frontendv2/node_modules
+          key: ${{ runner.os }}-pnpm-v2-${{ matrix.cache-key }}-${{ hashFiles('panel/frontendv2/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-v2-${{ matrix.cache-key }}-
 
@@ -201,7 +201,7 @@ jobs:
           coverage: none
 
       - name: Generate OpenAPI specification
-        working-directory: backend
+        working-directory: panel/backend
         run: |
           composer install --no-interaction --no-progress --prefer-dist
           COMPOSER_ALLOW_SUPERUSER=1 composer openapi
@@ -217,10 +217,10 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: frontendv2/pnpm-lock.yaml
+          cache-dependency-path: panel/frontendv2/pnpm-lock.yaml
 
       - name: Generate developer docs (not committed; baked into image)
-        working-directory: frontendv2
+        working-directory: panel/frontendv2
         env:
           OPENAPI_JSON: ../backend/openapi.json
         run: |
@@ -232,19 +232,19 @@ jobs:
       - name: Build & Push Frontend v2
         uses: docker/build-push-action@v5
         with:
-          context: ./frontendv2
-          file: ./frontendv2/Dockerfile
+          context: ./panel/frontendv2
+          file: ./panel/frontendv2/Dockerfile
           platforms: ${{ matrix.platform }}
           push: true
           pull: true
           cache-from: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-frontendv2:buildcache-${{ matrix.cache-key }}
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:buildcache-${{ matrix.cache-key }}
             type=gha
           cache-to: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-frontendv2:buildcache-${{ matrix.cache-key }},mode=max
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:buildcache-${{ matrix.cache-key }},mode=max
             type=gha,mode=max
           tags: |
-            ghcr.io/mythicalltd/aegisone-frontendv2:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
+            ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
 
   manifest-frontendv2:
     name: Create Multi-Arch Manifest - Frontend v2
@@ -288,12 +288,12 @@ jobs:
 
       - name: Create and push manifest
         run: |
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-frontendv2:${{ steps.version.outputs.tag }} \
-            ghcr.io/mythicalltd/aegisone-frontendv2:${{ steps.version.outputs.tag }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-frontendv2:${{ steps.version.outputs.tag }}-linux-arm64
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-frontendv2:latest \
-            ghcr.io/mythicalltd/aegisone-frontendv2:${{ steps.version.outputs.tag }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-frontendv2:${{ steps.version.outputs.tag }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:${{ steps.version.outputs.tag }} \
+            ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:${{ steps.version.outputs.tag }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:${{ steps.version.outputs.tag }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:latest \
+            ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:${{ steps.version.outputs.tag }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:${{ steps.version.outputs.tag }}-linux-arm64
 
   build-async-runner:
     name: Build & Push Async Runner (Release) - ${{ matrix.platform }}
@@ -360,19 +360,19 @@ jobs:
       - name: Build & Push Async Runner
         uses: docker/build-push-action@v6
         with:
-          context: ./runner
-          file: ./runner/Dockerfile
+          context: ./panel/runner
+          file: ./panel/runner/Dockerfile
           platforms: ${{ matrix.platform }}
           push: true
           pull: true
           cache-from: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-async-runner:buildcache-${{ matrix.cache-key }}
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-async-runner:buildcache-${{ matrix.cache-key }}
             type=gha,scope=async-runner-${{ matrix.cache-key }}
           cache-to: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-async-runner:buildcache-${{ matrix.cache-key }},mode=max
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-async-runner:buildcache-${{ matrix.cache-key }},mode=max
             type=gha,mode=max,scope=async-runner-${{ matrix.cache-key }}
           tags: |
-            ghcr.io/mythicalltd/aegisone-async-runner:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
+            ghcr.io/anuragbiswas8817-beep/aegisone-async-runner:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
 
   manifest-async-runner:
     name: Create Multi-Arch Manifest - Async Runner
@@ -418,7 +418,7 @@ jobs:
         env:
           VERSION_TAG: ${{ steps.version.outputs.tag }}
         run: |
-          IMAGE=ghcr.io/mythicalltd/aegisone-async-runner
+          IMAGE=ghcr.io/anuragbiswas8817-beep/aegisone-async-runner
           SOURCE="$IMAGE:$VERSION_TAG"
           tags=(--tag "$SOURCE")
           if [[ "$VERSION_TAG" != latest ]]; then tags+=(--tag "$IMAGE:latest"); fi
@@ -478,19 +478,19 @@ jobs:
       - name: Build & Push MCP
         uses: docker/build-push-action@v5
         with:
-          context: ./mcp
-          file: ./mcp/Dockerfile
+          context: ./panel/mcp
+          file: ./panel/mcp/Dockerfile
           platforms: ${{ matrix.platform }}
           push: true
           pull: true
           cache-from: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-mcp:buildcache-${{ matrix.cache-key }}
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-mcp:buildcache-${{ matrix.cache-key }}
             type=gha,scope=mcp-${{ matrix.cache-key }}
           cache-to: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-mcp:buildcache-${{ matrix.cache-key }},mode=max
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-mcp:buildcache-${{ matrix.cache-key }},mode=max
             type=gha,mode=max,scope=mcp-${{ matrix.cache-key }}
           tags: |
-            ghcr.io/mythicalltd/aegisone-mcp:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
+            ghcr.io/anuragbiswas8817-beep/aegisone-mcp:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
 
   manifest-mcp:
     name: Create Multi-Arch Manifest - MCP
@@ -534,12 +534,12 @@ jobs:
 
       - name: Create and push manifest
         run: |
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-mcp:${{ steps.version.outputs.tag }} \
-            ghcr.io/mythicalltd/aegisone-mcp:${{ steps.version.outputs.tag }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-mcp:${{ steps.version.outputs.tag }}-linux-arm64
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-mcp:latest \
-            ghcr.io/mythicalltd/aegisone-mcp:${{ steps.version.outputs.tag }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-mcp:${{ steps.version.outputs.tag }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-mcp:${{ steps.version.outputs.tag }} \
+            ghcr.io/anuragbiswas8817-beep/aegisone-mcp:${{ steps.version.outputs.tag }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-mcp:${{ steps.version.outputs.tag }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-mcp:latest \
+            ghcr.io/anuragbiswas8817-beep/aegisone-mcp:${{ steps.version.outputs.tag }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-mcp:${{ steps.version.outputs.tag }}-linux-arm64
 
   publish-aegisonecli:
     name: Build & Publish AegisOneCli (Release)
@@ -575,11 +575,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.nuget/packages
-          key: aegisonecli-publish-nuget-${{ hashFiles('cli/AegisOneCli.csproj') }}
+          key: aegisonecli-publish-nuget-${{ hashFiles('panel/cli/AegisOneCli.csproj') }}
           restore-keys: aegisonecli-publish-nuget-
 
       - name: Build binaries and debs
-        working-directory: cli
+        working-directory: panel/cli
         env:
           VERSION: ${{ steps.version.outputs.version }}
           PACKAGE_CHANNEL: prod
@@ -596,25 +596,25 @@ jobs:
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           files: |
-            cli/dist/aegisonecli-linux-x64
-            cli/dist/aegisonecli-linux-arm64
-            cli/dist/aegisonecli-linux-arm
-            cli/dist/aegisonecli-osx-x64
-            cli/dist/aegisonecli-osx-arm64
-            cli/dist/aegisonecli-win-x64.exe
-            cli/dist/aegisonecli-win-arm64.exe
-            cli/dist/aegisonecli-win-x86.exe
-            cli/dist/aegisonecli-version.json
-            cli/scripts/install-aegisonecli.sh
-            cli/scripts/Install-AegisOneCLI.ps1
-            cli/dist/*.deb
+            panel/cli/dist/aegisonecli-linux-x64
+            panel/cli/dist/aegisonecli-linux-arm64
+            panel/cli/dist/aegisonecli-linux-arm
+            panel/cli/dist/aegisonecli-osx-x64
+            panel/cli/dist/aegisonecli-osx-arm64
+            panel/cli/dist/aegisonecli-win-x64.exe
+            panel/cli/dist/aegisonecli-win-arm64.exe
+            panel/cli/dist/aegisonecli-win-x86.exe
+            panel/cli/dist/aegisonecli-version.json
+            panel/cli/scripts/install-aegisonecli.sh
+            panel/cli/scripts/Install-AegisOneCLI.ps1
+            panel/cli/dist/*.deb
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload debs to MythicalSystems APT (Nexus)
         if: github.ref_type == 'tag' || github.event.inputs.version != ''
-        working-directory: cli
+        working-directory: panel/cli
         env:
           NEXUS_HOST: https://apt.mythicalsystems.org
           NEXUS_REPOSITORY: MythicalSystems

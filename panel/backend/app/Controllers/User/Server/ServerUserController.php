@@ -2671,7 +2671,7 @@ class ServerUserController
                     'first_name' => $owner['first_name'],
                     'last_name' => $owner['last_name'],
                     'username' => $owner['username'],
-                    'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+                    'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
                     'uuid' => $owner['uuid'],
                     'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
                     'server_name' => $server['name'],

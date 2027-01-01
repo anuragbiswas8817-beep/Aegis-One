@@ -29,7 +29,7 @@ use App\Cache\Cache;
  */
 class BuildInfo
 {
-    public const REPOSITORY = 'MythicalLTD/AegisOne';
+    public const REPOSITORY = 'anuragbiswas8817-beep/AegisOne';
     /** Tag the nightly workflow moves to every develop commit it publishes. */
     public const NIGHTLY_REF = 'aegisone-nightly';
 

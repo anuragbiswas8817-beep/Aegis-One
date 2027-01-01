@@ -29,7 +29,7 @@ public sealed class UpdateCheckResult
 public sealed class UpdateService
 {
     public const string ManifestName = "aegisonecli-version.json";
-    private const string ReleasesBase = "https://github.com/mythicalltd/aegisone/releases/";
+    private const string ReleasesBase = "https://github.com/anuragbiswas8817-beep/Aegis-One/releases/";
     private static readonly TimeSpan NoticeInterval = TimeSpan.FromHours(24);
 
     private readonly HttpClient _http;

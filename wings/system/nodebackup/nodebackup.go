@@ -18,8 +18,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/klauspost/pgzip"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 // Mode selects what is included in a node-level archive.

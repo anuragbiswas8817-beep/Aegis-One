@@ -249,7 +249,7 @@ class ServerLogsController
     #[OA\Post(
         path: '/api/user/servers/{uuidShort}/logs/upload',
         summary: 'Upload server logs to MythicalSystems Paste',
-        description: 'Upload the current server logs to pastes.mythicalsystems.org and return the shareable URL.',
+        description: 'Upload the current server logs to the configured paste service (AEGISONE_PASTE_URL) and return the shareable URL.',
         tags: ['User - Server Logs'],
         parameters: [
             new OA\Parameter(
@@ -267,7 +267,7 @@ class ServerLogsController
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: 'id', type: 'string', description: 'Paste ID'),
-                        new OA\Property(property: 'url', type: 'string', description: 'Viewer URL (paste.mythicalsystems.org)'),
+                        new OA\Property(property: 'url', type: 'string', description: 'Viewer URL from the paste service'),
                         new OA\Property(property: 'raw', type: 'string', description: 'Raw paste URL'),
                     ]
                 )
@@ -381,7 +381,7 @@ class ServerLogsController
     #[OA\Post(
         path: '/api/user/servers/{uuidShort}/install-logs/upload',
         summary: 'Upload server installation logs to MythicalSystems Paste',
-        description: 'Upload the server installation logs to pastes.mythicalsystems.org and return the shareable URL.',
+        description: 'Upload the server installation logs to the configured paste service (AEGISONE_PASTE_URL) and return the shareable URL.',
         tags: ['User - Server Logs'],
         parameters: [
             new OA\Parameter(
@@ -399,7 +399,7 @@ class ServerLogsController
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: 'id', type: 'string', description: 'Paste ID'),
-                        new OA\Property(property: 'url', type: 'string', description: 'Viewer URL (paste.mythicalsystems.org)'),
+                        new OA\Property(property: 'url', type: 'string', description: 'Viewer URL from the paste service'),
                         new OA\Property(property: 'raw', type: 'string', description: 'Raw paste URL'),
                     ]
                 )

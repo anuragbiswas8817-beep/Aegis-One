@@ -14,6 +14,9 @@ jobs:
   build-and-publish:
     name: Build aegisonewings-dev
     runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: wings
     if: "!contains(github.event.head_commit.message, 'skip nightly') && !contains(github.event.head_commit.message, 'nightly skip')"
 
     steps:
@@ -37,7 +40,7 @@ jobs:
         env:
           PACKAGE_CHANNEL: dev
           CGO_ENABLED: 0
-          SRC_PATH: github.com/mythicalltd/aegisonewings
+          SRC_PATH: github.com/anuragbiswas8817-beep/Aegis-One/wings
         run: ./scripts/build-deb.sh
 
       - name: Upload build artifacts
@@ -45,9 +48,9 @@ jobs:
         with:
           name: aegisonewings-dev-${{ github.sha }}
           path: |
-            dist/wings_linux_*
-            dist/*.deb
-            dist/checksums.txt
+            wings/dist/wings_linux_*
+            wings/dist/*.deb
+            wings/dist/checksums.txt
           if-no-files-found: error
 
       - name: Upload .deb packages to Nexus

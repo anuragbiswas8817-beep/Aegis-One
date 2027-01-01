@@ -14,9 +14,18 @@ namespace AegisOneCli.Installer.Services;
 /// </summary>
 public static partial class SupportService
 {
-    public const string PasteApi = "https://pastes.mythicalsystems.org/log";
-    public const string Discord = "https://discord.mythical.systems";
-    public const string Docs = "https://docs.mythical.systems";
+    /// <summary>Full paste endpoint: $AEGISONE_PASTE_URL with /log appended unless already present. Empty = uploads disabled.</summary>
+    public static string PasteApi
+    {
+        get
+        {
+            var baseUrl = (InstallerOptions.Env("AEGISONE_PASTE_URL") ?? "").Trim().TrimEnd('/');
+            if (baseUrl.Length == 0) return "";
+            return baseUrl.EndsWith("/log", StringComparison.OrdinalIgnoreCase) ? baseUrl : baseUrl + "/log";
+        }
+    }
+    public const string Discord = "https://github.com/anuragbiswas8817-beep/Aegis-One/issues";
+    public const string Docs = "https://github.com/anuragbiswas8817-beep/Aegis-One";
     private const int MaxBytes = 409_600;
 
     [GeneratedRegex(@"eyJ[A-Za-z0-9_\-]{20,}(\.[A-Za-z0-9_\-]+)*")]
@@ -69,6 +78,9 @@ public static partial class SupportService
 
     public static async Task<PasteResult> UploadAsync(string? context = null)
     {
+        if (string.IsNullOrWhiteSpace(PasteApi))
+            throw new InstallerException("Log upload is disabled (set AEGISONE_PASTE_URL to enable it).");
+
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
         using var form = new FormUrlEncodedContent(new Dictionary<string, string>
         {
@@ -92,7 +104,7 @@ public static partial class SupportService
         var upload = Theme.Interactive
             ? Ask.Confirm("Upload the install log for support? Secrets are removed first", false)
             : !optOut;
-        if (upload)
+        if (upload && !string.IsNullOrWhiteSpace(PasteApi))
         {
             try
             {

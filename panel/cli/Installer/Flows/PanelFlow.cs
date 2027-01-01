@@ -328,7 +328,7 @@ public static class PanelFlow
             new Text(""),
             new Markup("[grey]Manage later with:[/] aegisonecli install   [grey]·[/]   aegisone <command>"),
             new Markup($"[grey]Logs:[/] docker compose -f {InstallerPaths.ComposeFile} logs -f"),
-            new Markup("[grey]Docs:[/] https://docs.mythical.systems   [grey]Discord:[/] https://discord.mythical.systems"));
+            new Markup("[grey]Docs:[/] https://github.com/anuragbiswas8817-beep/Aegis-One   [grey]Discord:[/] https://github.com/anuragbiswas8817-beep/Aegis-One/issues"));
         if (plan.Access is AccessMethod.Nginx or AccessMethod.Apache && plan.Ssl && !ssl)
             body = new Rows(body, new Text(""), new Markup("[yellow]⚠ HTTPS could not be set up. Fix DNS / port 80, then use Certificates → Let's Encrypt.[/]"));
 

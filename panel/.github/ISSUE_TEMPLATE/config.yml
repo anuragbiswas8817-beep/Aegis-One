@@ -1,11 +1,11 @@
 blank_issues_enabled: true
 contact_links:
   - name: Installation Help
-    url: https://discord.mythical.systems
+    url: https://github.com/anuragbiswas8817-beep/Aegis-One/issues
     about: Please visit our Discord for help with your installation.
   - name: General Question
-    url: https://discord.mythical.systems
+    url: https://github.com/anuragbiswas8817-beep/Aegis-One/issues
     about: Please visit our Discord for general questions about AegisOne.
   - name: Developer Documentation
-    url: https://docs.mythical.systems
+    url: https://github.com/anuragbiswas8817-beep/Aegis-One
     about: Please visit our documentation for help with developing on AegisOne.

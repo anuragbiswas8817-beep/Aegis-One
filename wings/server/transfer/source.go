@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 // maxTransferResponseSize is the most that is read of the target's answer.

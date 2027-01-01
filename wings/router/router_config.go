@@ -10,10 +10,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"gopkg.in/yaml.v3"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/firewall/allocfw"
-	"github.com/mythicalltd/aegisonewings/internal/selfupdate"
-	"github.com/mythicalltd/aegisonewings/router/middleware"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/firewall/allocfw"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/selfupdate"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/router/middleware"
 )
 
 const configRestartTimeout = 30 * time.Second
@@ -737,7 +737,7 @@ func generateConfigSchema() []ConfigSchemaField {
 							Key:         "repo_owner",
 							Type:        "string",
 							Description: "GitHub repository owner",
-							Default:     "mythicalltd",
+							Default:     "anuragbiswas8817-beep",
 						},
 						{
 							Key:         "repo_name",

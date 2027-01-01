@@ -25,7 +25,7 @@ import (
 	"github.com/creasty/defaults"
 	"gopkg.in/yaml.v2"
 
-	"github.com/mythicalltd/aegisonewings/system"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/system"
 )
 
 const DefaultLocation = "/etc/aegisone/config.yml"
@@ -211,10 +211,10 @@ type UpdateConfiguration struct {
 	RestartCommand string `default:"systemctl restart aegisonewings" yaml:"restart_command"`
 
 	// RepoOwner defines the default GitHub repository owner used for self-updates.
-	RepoOwner string `default:"mythicalltd" yaml:"repo_owner"`
+	RepoOwner string `default:"anuragbiswas8817-beep" yaml:"repo_owner"`
 
 	// RepoName defines the default GitHub repository name used for self-updates.
-	RepoName string `default:"aegisonewings" yaml:"repo_name"`
+	RepoName string `default:"Aegis-One" yaml:"repo_name"`
 
 	// GitHubBinaryTemplate defines the asset name template (supports {arch} placeholder).
 	GitHubBinaryTemplate string `default:"wings_linux_{arch}" yaml:"github_binary_template"`

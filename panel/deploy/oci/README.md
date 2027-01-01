@@ -14,7 +14,7 @@ Docker selects the matching image from the tag. Use `latest` or a version tag fo
 Set `AEGISONE_ADMIN_PASSWORD` before first start to create the initial admin account. From the repository root:
 
 ```bash
-export AEGISONE_OCI_IMAGE=ghcr.io/mythicalltd/aegisone-oci:latest
+export AEGISONE_OCI_IMAGE=ghcr.io/anuragbiswas8817-beep/aegisone-oci:latest
 docker compose -f deploy/oci/docker-compose.yml pull
 docker compose -f deploy/oci/docker-compose.yml up -d --no-build
 ```

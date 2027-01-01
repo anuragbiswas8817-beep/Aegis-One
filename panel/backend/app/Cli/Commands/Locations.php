@@ -103,6 +103,10 @@ class Locations extends App implements CommandBuilder
             throw new CliException('Failed to create the location');
         }
         Events::emit(LocationsEvent::onLocationCreated(), ['location' => Location::getById($id), 'created_by' => null]);
+        if ($args->has('json')) {
+            Output::json(['location' => Location::getById($id)]);
+            return;
+        }
         Output::success("Created location $name (id $id)");
     }
 

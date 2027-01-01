@@ -19,8 +19,8 @@ import (
 	"github.com/tidwall/pretty"
 	"gopkg.in/ini.v1"
 
-	"github.com/mythicalltd/aegisonewings/config"
-	"github.com/mythicalltd/aegisonewings/internal/ufs"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/ufs"
 )
 
 // The file parsing options that are available for a server configuration file.

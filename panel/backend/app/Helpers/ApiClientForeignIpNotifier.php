@@ -66,7 +66,7 @@ class ApiClientForeignIpNotifier
             'first_name' => $user['first_name'],
             'last_name' => $user['last_name'],
             'username' => $user['username'],
-            'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://discord.mythical.systems'),
+            'app_support_url' => $config->getSetting(ConfigInterface::APP_SUPPORT_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues'),
             'uuid' => $user['uuid'],
             'enabled' => $config->getSetting(ConfigInterface::SMTP_ENABLED, 'false'),
             'api_client_name' => (string) ($apiClient['name'] ?? ''),

@@ -33,7 +33,7 @@ class AegisOneQuilldCapabilities
             'config_path' => '/etc/aegisonequilld/config.yml',
             'systemd_unit' => 'aegisonequilld',
             'display_name' => 'AegisOneQuilld',
-            'github_owner' => 'mythicalltd',
+            'github_owner' => 'anuragbiswas8817-beep',
             'github_repo' => 'aegisonequilld',
         ];
     }
@@ -53,7 +53,7 @@ class AegisOneQuilldCapabilities
         $unit = $defaults['systemd_unit'];
 
         // Match Wings: non-interactive daemon install only; configure/join-data is setup_command (step 2).
-        $installCommand = 'curl -sSL https://get.aegisone.com/installer.sh | env AEGISONE_COMPONENT=aegisonequilld AEGISONE_ACTION=install AEGISONE_QUILLD_SKIP_CONFIGURE=true bash';
+        $installCommand = 'curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | env AEGISONE_COMPONENT=aegisonequilld AEGISONE_ACTION=install AEGISONE_QUILLD_SKIP_CONFIGURE=true bash';
 
         $joinData = '';
         if ($configYaml !== null && $configYaml !== '') {

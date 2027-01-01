@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/charmbracelet/huh"
-	"github.com/mythicalltd/aegisonewings/config"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
 )
 
 const configureOAuthTimeout = 10 * time.Minute

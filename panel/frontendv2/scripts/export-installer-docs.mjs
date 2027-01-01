@@ -172,7 +172,7 @@ Docker-first installer/uninstaller for Ubuntu/Debian. Source: \`${meta.source_fi
 
 \`\`\`bash
 # Public one-liner (stable)
-curl -sSL https://get.aegisone.com/stable.sh | bash
+curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | bash
 
 # Or via the global wrapper after a prior install
 aegisone run-script
@@ -216,7 +216,7 @@ sudo bash installer/install.bash --wings-install-only
 \`\`\`bash
 sudo bash installer/install.bash --quilld-install-only
 # or: sudo bash installer/install.bash aegisonequilld
-# or: curl -sSL https://get.aegisone.com/installer.sh | env AEGISONE_COMPONENT=aegisonequilld AEGISONE_ACTION=install AEGISONE_QUILLD_SKIP_CONFIGURE=true bash
+# or: curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | env AEGISONE_COMPONENT=aegisonequilld AEGISONE_ACTION=install AEGISONE_QUILLD_SKIP_CONFIGURE=true bash
 \`\`\`
 
 ### Configuration manager only
@@ -289,7 +289,7 @@ Script version: **${meta.script_version}**
 Quick start:
 
 \`\`\`bash
-curl -sSL https://get.aegisone.com/stable.sh | bash
+curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | bash
 # or
 sudo bash installer/install.bash --help
 \`\`\`
@@ -316,7 +316,7 @@ function generatePage(meta) {
     })}
 <section class="aegisone-section aegisone-card">
   <h2>One-liners</h2>
-  <pre><code>curl -sSL https://get.aegisone.com/stable.sh | bash
+  <pre><code>curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | bash
 sudo bash installer/install.bash --help
 aegisone run-script</code></pre>
 </section>
@@ -357,7 +357,7 @@ writeJson(path.join(INSTALLER_DOCS_DIR, 'all.json'), {
     generated_at: new Date().toISOString(),
     ...meta,
     public_urls: {
-        stable: 'https://get.aegisone.com/stable.sh',
+        stable: 'https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash',
         docs_cli: `${DOCS_BASE}/cli/usage.md`,
         docs_settings: `${DOCS_BASE}/settings/guide.md`,
     },

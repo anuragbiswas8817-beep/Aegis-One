@@ -684,7 +684,7 @@ public static class Ops
 
     public static async Task SupportUploadAsync()
     {
-        AnsiConsole.MarkupLine("[grey]The newest part of install.log goes to pastes.mythicalsystems.org. Tokens, keys and passwords are removed first.[/]");
+        AnsiConsole.MarkupLine("[grey]The newest part of install.log goes to the configured paste service (AEGISONE_PASTE_URL). Tokens, keys and passwords are removed first.[/]");
         if (!Ask.Confirm("Upload now?", true)) return;
         SupportService.PasteResult? paste = null;
         await AnsiConsole.Status().Spinner(Spinner.Known.Dots12).StartAsync("Uploading…", async _ => paste = await SupportService.UploadAsync("control center"));

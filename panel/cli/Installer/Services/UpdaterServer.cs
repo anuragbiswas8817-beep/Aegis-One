@@ -101,7 +101,7 @@ public static class UpdateJobs
 ///   POST /update     {"channel":"stable|dev","branch":"develop","sha":"abc1234","backup":true} → job
 ///   GET  /status     channel, branch, images, schedule, running job
 ///   GET  /job        latest job (or ?id=), with log lines from ?since=N
-///   GET  /branches   branches of MythicalLTD/AegisOne (cached)
+///   GET  /branches   branches of anuragbiswas8817-beep/AegisOne (cached)
 /// </summary>
 public static class UpdaterServer
 {
@@ -440,7 +440,7 @@ public static class UpdaterServer
         var config = InstallerConfig.Load();
         var images = new JObject();
         if (File.Exists(InstallerPaths.ComposeFile))
-            foreach (Match m in Regex.Matches(File.ReadAllText(InstallerPaths.ComposeFile), @"image:\s*(\S*mythicalltd/(aegisone-[\w-]+):(\S+))"))
+            foreach (Match m in Regex.Matches(File.ReadAllText(InstallerPaths.ComposeFile), @"image:\s*(\S*anuragbiswas8817-beep/(aegisone-[\w-]+):(\S+))"))
                 images[m.Groups[2].Value] = m.Groups[3].Value;
         var job = await UpdateJobs.RefreshAsync(UpdateJobs.Latest());
         return new JObject
@@ -464,7 +464,7 @@ public static class UpdaterServer
         if (DateTime.UtcNow - _branches.At < TimeSpan.FromMinutes(10) && _branches.Branches.Count > 0) return _branches.Branches;
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("aegisonecli-updater");
-        var json = JArray.Parse(await http.GetStringAsync("https://api.github.com/repos/MythicalLTD/AegisOne/branches?per_page=100"));
+        var json = JArray.Parse(await http.GetStringAsync("https://api.github.com/repos/anuragbiswas8817-beep/Aegis-One/branches?per_page=100"));
         var names = json.Select(b => b["name"]?.ToString()).Where(n => !string.IsNullOrEmpty(n)).ToList();
         // develop first: that is where the nightly images come from.
         var ordered = names.OrderBy(n => n switch { "develop" => 0, "main" => 1, _ => 2 }).ThenBy(n => n, StringComparer.Ordinal);

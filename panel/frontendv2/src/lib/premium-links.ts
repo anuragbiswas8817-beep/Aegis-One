@@ -14,7 +14,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 */
 
 /** AegisOne GitHub repository (star it to get free community Premium). */
-export const AEGISONE_REPO_URL = 'https://github.com/MythicalLTD/AegisOne';
+export const AEGISONE_REPO_URL = 'https://github.com/anuragbiswas8817-beep/Aegis-One';
 
 /** Donations to MythicalSystems through Hack Club HCB (AegisOne is a non-profit project). */
 export const AEGISONE_DONATE_URL = 'https://hcb.hackclub.com/donations/start/mythicalsystems';

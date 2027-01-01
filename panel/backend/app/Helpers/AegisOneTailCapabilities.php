@@ -35,7 +35,7 @@ class AegisOneTailCapabilities
             'systemd_unit' => 'aegisonetail',
             'display_name' => 'AegisOneTail',
             'default_port' => 8686,
-            'github_owner' => 'mythicalltd',
+            'github_owner' => 'anuragbiswas8817-beep',
             'github_repo' => 'aegisonetail',
         ];
     }
@@ -92,7 +92,7 @@ class AegisOneTailCapabilities
         $bindQ = self::shellSingleQuote($bind);
 
         return implode("\n", [
-            'curl -sSL https://get.aegisone.com/installer.sh | \\',
+            'curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | \\',
             '  env \\',
             '    AEGISONE_COMPONENT=aegisonetail \\',
             '    AEGISONE_ACTION=install \\',

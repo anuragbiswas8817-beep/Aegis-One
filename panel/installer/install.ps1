@@ -254,9 +254,9 @@ function Show-Banner {
 ╚════════════════════════════════════════════════════════╝
 
   Website:  www.mythical.systems
-  Github:   github.com/mythicalltd/aegisone
-  Discord:  discord.mythical.systems
-  Docs:     docs.mythical.systems
+  Github:   github.com/anuragbiswas8817-beep/Aegis-One
+  Discord:  github.com/anuragbiswas8817-beep/Aegis-One/issues
+  Docs:     github.com/anuragbiswas8817-beep/Aegis-One
 
 "@ -ForegroundColor Cyan
 }
@@ -380,8 +380,8 @@ function Update-ComposeForDev {
     }
     
     $content = Get-Content $Script:ComposeFile -Raw
-    $content = $content -replace 'image: ghcr\.io/mythicalltd/aegisone-backend:[^\s]+', "image: ghcr.io/mythicalltd/aegisone-backend:$BackendTag"
-    $content = $content -replace 'image: ghcr\.io/mythicalltd/aegisone-frontend:[^\s]+', "image: ghcr.io/mythicalltd/aegisone-frontend:$FrontendTag"
+    $content = $content -replace 'image: ghcr\.io/anuragbiswas8817-beep/aegisone-backend:[^\s]+', "image: ghcr.io/anuragbiswas8817-beep/aegisone-backend:$BackendTag"
+    $content = $content -replace 'image: ghcr\.io/anuragbiswas8817-beep/aegisone-frontend:[^\s]+', "image: ghcr.io/anuragbiswas8817-beep/aegisone-frontend:$FrontendTag"
     
     Set-Content -Path $Script:ComposeFile -Value $content -NoNewline
     Write-LogSuccess "docker-compose.yml modified for dev images"
@@ -567,7 +567,7 @@ function New-Backup {
         $version = "unknown"
         if (Test-Path $Script:ComposeFile) {
             $composeContent = Get-Content $Script:ComposeFile -Raw
-            if ($composeContent -match 'image: ghcr\.io/mythicalltd/aegisone-backend:([^\s]+)') {
+            if ($composeContent -match 'image: ghcr\.io/anuragbiswas8817-beep/aegisone-backend:([^\s]+)') {
                 $version = $matches[1]
             }
         }
@@ -814,7 +814,7 @@ function Install-Panel {
     
     # Download docker-compose.yml
     Write-LogInfo "Downloading docker-compose.yml..."
-    $composeUrl = "https://raw.githubusercontent.com/MythicalLTD/AegisOne/refs/heads/main/docker-compose.yml"
+    $composeUrl = "https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/refs/heads/main/panel/docker-compose.yml"
     try {
         Invoke-WebRequest -Uri $composeUrl -OutFile $Script:ComposeFile -UseBasicParsing
         Write-LogSuccess "docker-compose.yml downloaded"
@@ -1046,7 +1046,7 @@ function Update-Panel {
     
     # Refresh docker-compose.yml
     Write-LogInfo "Refreshing docker-compose.yml..."
-    $composeUrl = "https://raw.githubusercontent.com/MythicalLTD/AegisOne/refs/heads/main/docker-compose.yml"
+    $composeUrl = "https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/refs/heads/main/panel/docker-compose.yml"
     try {
         Invoke-WebRequest -Uri $composeUrl -OutFile $Script:ComposeFile -UseBasicParsing
         Write-LogSuccess "docker-compose.yml refreshed"
@@ -1284,7 +1284,7 @@ function Export-Migration {
         $version = "unknown"
         if (Test-Path $Script:ComposeFile) {
             $composeContent = Get-Content $Script:ComposeFile -Raw
-            if ($composeContent -match 'image: ghcr\.io/mythicalltd/aegisone-backend:([^\s]+)') {
+            if ($composeContent -match 'image: ghcr\.io/anuragbiswas8817-beep/aegisone-backend:([^\s]+)') {
                 $version = $matches[1]
             }
         }
@@ -1514,7 +1514,7 @@ function Import-Migration {
                 Write-LogInfo "Using docker-compose.yml from migration package"
             } else {
                 Write-LogInfo "Downloading docker-compose.yml..."
-                $composeUrl = "https://raw.githubusercontent.com/MythicalLTD/AegisOne/refs/heads/main/docker-compose.yml"
+                $composeUrl = "https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/refs/heads/main/panel/docker-compose.yml"
                 try {
                     Invoke-WebRequest -Uri $composeUrl -OutFile $Script:ComposeFile -UseBasicParsing
                     Write-LogSuccess "docker-compose.yml downloaded"
@@ -1655,7 +1655,7 @@ function Install-CLI {
     
     # Download Windows binary
     $binaryName = "aegisonecli-win-${archName}.exe"
-    $downloadUrl = "https://github.com/mythicalltd/aegisone/releases/latest/download/${binaryName}"
+    $downloadUrl = "https://github.com/anuragbiswas8817-beep/Aegis-One/releases/latest/download/${binaryName}"
     
     Write-LogInfo "Downloading: $binaryName"
     
@@ -1686,7 +1686,7 @@ function Install-CLI {
     } catch {
         Write-LogError "Failed to download AegisOne CLI binary: $_"
         Write-LogInfo "Please check the GitHub releases page for available binaries:"
-        Write-LogInfo "https://github.com/mythicalltd/aegisone/releases"
+        Write-LogInfo "https://github.com/anuragbiswas8817-beep/Aegis-One/releases"
         return $false
     }
     
@@ -1867,7 +1867,7 @@ param(
 # Handle special "run-script" command
 if ($Arguments.Count -gt 0 -and $Arguments[0] -eq "run-script") {
     Write-Host "Running aegisone installer script..." -ForegroundColor Cyan
-    Invoke-WebRequest -Uri "https://get.aegisone.com/stable.ps1" -UseBasicParsing | Invoke-Expression
+    Invoke-WebRequest -Uri "https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.ps1" -UseBasicParsing | Invoke-Expression
     exit $LASTEXITCODE
 }
 

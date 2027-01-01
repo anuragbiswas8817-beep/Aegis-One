@@ -329,7 +329,7 @@ class LogViewerController
     #[OA\Post(
         path: '/api/admin/log-viewer/upload',
         summary: 'Upload logs to MythicalSystems Paste',
-        description: 'Upload recent web and app logs to pastes.mythicalsystems.org and get shareable URLs. Requires ADMIN_ROOT permissions.',
+        description: 'Upload recent web and app logs to the configured paste service (AEGISONE_PASTE_URL) and get shareable URLs. Requires ADMIN_ROOT permissions.',
         tags: ['Admin - Log Viewer'],
         responses: [
             new OA\Response(

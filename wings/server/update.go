@@ -3,9 +3,9 @@ package server
 import (
 	"time"
 
-	"github.com/mythicalltd/aegisonewings/environment/docker"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment/docker"
 
-	"github.com/mythicalltd/aegisonewings/environment"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/environment"
 )
 
 // SyncWithEnvironment updates the environment for the server to match any of

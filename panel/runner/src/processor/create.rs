@@ -1390,7 +1390,7 @@ pub(super) async fn send_vm_email(pool: &MySqlPool, instance_id: i64, meta: &Val
     // App config
     placeholders.insert("app_name".to_string(), get_config_value(pool, "app_name").await.unwrap_or_else(|_| "AegisOne".to_string()));
     placeholders.insert("app_url".to_string(), get_config_value(pool, "app_url").await.unwrap_or_else(|_| "https://aegisone.mythical.systems".to_string()));
-    placeholders.insert("support_url".to_string(), get_config_value(pool, "app_support_url").await.unwrap_or_else(|_| "https://discord.mythical.systems".to_string()));
+    placeholders.insert("support_url".to_string(), get_config_value(pool, "app_support_url").await.unwrap_or_else(|_| "https://github.com/anuragbiswas8817-beep/Aegis-One/issues".to_string()));
     
     // User details
     placeholders.insert("first_name".to_string(), user.try_get("first_name").unwrap_or_else(|_| String::new()));

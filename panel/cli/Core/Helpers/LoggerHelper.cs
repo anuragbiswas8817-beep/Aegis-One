@@ -6,13 +6,17 @@ using Newtonsoft.Json.Linq;
 namespace AegisOneCli.Core.Helpers;
 
 /// <summary>
-/// Upload logs to MythicalSystems Paste API (mclo.gs-compatible).
-/// API: https://pastes.mythicalsystems.org — viewer: https://paste.mythicalsystems.org
+/// Upload logs to a paste API (mclo.gs-compatible). Disabled by default for
+/// this fork: set AEGISONE_PASTE_URL (API base) and optionally
+/// AEGISONE_PASTE_VIEWER_URL to enable uploads.
 /// </summary>
 public static class LoggerHelper
 {
-    public const string PasteApiBase = "https://pastes.mythicalsystems.org";
-    public const string PasteViewerBase = "https://paste.mythicalsystems.org";
+    public static string PasteApiBase =>
+        (Environment.GetEnvironmentVariable("AEGISONE_PASTE_URL") ?? "").Trim().TrimEnd('/');
+
+    public static string PasteViewerBase =>
+        (Environment.GetEnvironmentVariable("AEGISONE_PASTE_VIEWER_URL") ?? "").Trim().TrimEnd('/');
 
     private const int MaxPasteBytes = 10_485_760; // 10 MiB
     private const int MaxPasteLines = 25_000;
@@ -51,6 +55,12 @@ public static class LoggerHelper
         string source = "aegisonecli",
         CancellationToken cancellationToken = default)
     {
+        if (string.IsNullOrWhiteSpace(PasteApiBase))
+        {
+            return PasteUploadResult.Fail(
+                "Log upload is disabled. Set AEGISONE_PASTE_URL to an mclo.gs-compatible paste API base URL to enable it.");
+        }
+
         content = TruncateForPaste(content);
 
         using var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
@@ -107,7 +117,7 @@ public static class LoggerHelper
         {
             Success = true,
             Id = id,
-            Url = data.Value<string>("url") ?? $"{PasteViewerBase}/p/{id}",
+            Url = data.Value<string>("url") ?? (PasteViewerBase.Length > 0 ? $"{PasteViewerBase}/p/{id}" : ""),
             Raw = data.Value<string>("raw") ?? $"{PasteApiBase}/raw/{id}",
             Token = data.Value<string>("token"),
         };

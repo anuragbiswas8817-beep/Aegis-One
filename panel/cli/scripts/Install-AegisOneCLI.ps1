@@ -27,7 +27,7 @@ $destination = Join-Path $binDir "$commandName.exe"
 $download = Join-Path $binDir ([System.IO.Path]::GetRandomFileName())
 
 try {
-    Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/mythicalltd/aegisone/releases/$release/aegisonecli-$rid.exe" -OutFile $download
+    Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/anuragbiswas8817-beep/Aegis-One/releases/$release/aegisonecli-$rid.exe" -OutFile $download
     Move-Item -LiteralPath $download -Destination $destination -Force
 } finally {
     if (Test-Path -LiteralPath $download) { Remove-Item -LiteralPath $download }

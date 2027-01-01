@@ -9,8 +9,8 @@ import (
 	"github.com/charmbracelet/huh"
 	"github.com/spf13/cobra"
 
-	"github.com/mythicalltd/aegisonewings/internal/diagnostics"
-	"github.com/mythicalltd/aegisonewings/loggers/cli"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/diagnostics"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/loggers/cli"
 )
 
 const (
@@ -39,7 +39,7 @@ func newDiagnosticsCommand() *cobra.Command {
 		Run: diagnosticsCmdRun,
 	}
 
-	command.Flags().StringVar(&diagnosticsArgs.PasteAPIURL, "paste-api-url", diagnostics.DefaultPasteAPIURL, "the MythicalSystems pastes (mclo.gs-compatible) API endpoint to use for uploads")
+	command.Flags().StringVar(&diagnosticsArgs.PasteAPIURL, "paste-api-url", diagnostics.DefaultPasteAPIURL, "the paste (mclo.gs-compatible) API endpoint to use for uploads; defaults to $AEGISONE_PASTE_URL (uploads disabled when unset)")
 	command.Flags().StringVar(&diagnosticsArgs.PasteAPIURL, "mclogs-api-url", diagnostics.DefaultPasteAPIURL, "deprecated: use --paste-api-url")
 	_ = command.Flags().MarkDeprecated("mclogs-api-url", "use --paste-api-url instead")
 	command.Flags().IntVar(&diagnosticsArgs.LogLines, "log-lines", DefaultLogLines, "the number of log lines to include in the report")

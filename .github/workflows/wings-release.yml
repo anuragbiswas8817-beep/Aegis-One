@@ -18,6 +18,9 @@ jobs:
     name: Build and Create Release
     if: github.event_name == 'push'
     runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: wings
     permissions:
       contents: write
       packages: write
@@ -59,7 +62,7 @@ jobs:
           REF: ${{ github.ref }}
           VERSION: ${{ github.ref_name }}
           DEB_VERSION: ${{ steps.deb_version.outputs.version }}
-          SRC_PATH: github.com/mythicalltd/aegisonewings
+          SRC_PATH: github.com/anuragbiswas8817-beep/Aegis-One/wings
         run: |
           VERSION="${DEB_VERSION#v}" ./scripts/generate-deb-metadata.sh
           mkdir -p dist
@@ -133,7 +136,7 @@ jobs:
         with:
           draft: true
           prerelease: ${{ contains(github.ref, 'rc') || contains(github.ref, 'beta') || contains(github.ref, 'alpha') }}
-          body_path: ./RELEASE_CHANGELOG
+          body_path: wings/RELEASE_CHANGELOG
 
       - name: Upload amd64 binary
         uses: actions/upload-release-asset@v1
@@ -141,7 +144,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: dist/wings_linux_amd64
+          asset_path: wings/dist/wings_linux_amd64
           asset_name: wings_linux_amd64
           asset_content_type: application/octet-stream
 
@@ -151,7 +154,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: dist/wings_linux_arm64
+          asset_path: wings/dist/wings_linux_arm64
           asset_name: wings_linux_arm64
           asset_content_type: application/octet-stream
 
@@ -161,7 +164,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: dist/aegisonewings_${{ steps.deb_version.outputs.version }}_amd64.deb
+          asset_path: wings/dist/aegisonewings_${{ steps.deb_version.outputs.version }}_amd64.deb
           asset_name: aegisonewings_${{ steps.deb_version.outputs.version }}_amd64.deb
           asset_content_type: application/vnd.debian.binary-package
 
@@ -171,7 +174,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: dist/aegisonewings_${{ steps.deb_version.outputs.version }}_arm64.deb
+          asset_path: wings/dist/aegisonewings_${{ steps.deb_version.outputs.version }}_arm64.deb
           asset_name: aegisonewings_${{ steps.deb_version.outputs.version }}_arm64.deb
           asset_content_type: application/vnd.debian.binary-package
 
@@ -181,7 +184,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: ./checksums.txt
+          asset_path: wings/checksums.txt
           asset_name: checksums.txt
           asset_content_type: text/plain
 
@@ -200,6 +203,9 @@ jobs:
   upload-to-nexus:
     name: Upload to Nexus APT Repository
     needs: [build-and-release]
+    defaults:
+      run:
+        working-directory: wings
     # build-and-release is skipped on release/workflow_dispatch; always() lets this job still run.
     if: |
       always() && !cancelled() && (

@@ -1,6 +1,6 @@
 services:
   wings:
-    image: ghcr.io/mythicalltd/aegisonewings:latest
+    image: ghcr.io/anuragbiswas8817-beep/aegisonewings:latest
     restart: always
     networks:
       - wings0

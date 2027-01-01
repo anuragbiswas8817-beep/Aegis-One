@@ -771,7 +771,7 @@ class RemoteDatabaseProvisioner
         if (!extension_loaded('mongodb')) {
             throw new \RuntimeException('PHP mongodb extension is not available on the panel host');
         }
-        $host = (string) ($databaseHost['database_host'] ?? '');
+        $host = WingsUrlHelper::formatHost((string) ($databaseHost['database_host'] ?? ''));
         $port = (int) ($databaseHost['database_port'] ?? 27017);
         $user = rawurlencode((string) ($databaseHost['database_username'] ?? ''));
         $pass = rawurlencode((string) ($databaseHost['database_password'] ?? ''));

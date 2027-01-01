@@ -282,7 +282,7 @@ export function validateWebNodeForm(
         newErrors.fqdn = t('admin.webNodes.form.fqdn_required');
     } else if (options?.validateFqdnFormat) {
         const fqdnRegex =
-            /^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+            /^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*|\[?[0-9a-fA-F]{0,4}(:[0-9a-fA-F]{0,4}){2,7}\]?(%\w+)?)$/;
         if (!fqdnRegex.test(form.fqdn)) {
             newErrors.fqdn = t('admin.webNodes.form.fqdn_invalid');
         }

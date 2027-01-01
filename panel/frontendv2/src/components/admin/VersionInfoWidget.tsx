@@ -47,7 +47,7 @@ import type { PanelBuildInfo } from '@/hooks/useAdminDashboard';
 
 const UPDATE_PROGRESS_STORAGE_KEY = 'aegisone:update_in_progress';
 const UPDATE_PROGRESS_TTL_MS = 10 * 60 * 1000;
-const REPOSITORY_URL = 'https://github.com/MythicalLTD/AegisOne';
+const REPOSITORY_URL = 'https://github.com/anuragbiswas8817-beep/Aegis-One';
 
 interface VersionDetails {
     version: string;

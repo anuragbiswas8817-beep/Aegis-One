@@ -9,7 +9,7 @@ import (
 	"emperror.dev/errors"
 	. "github.com/franela/goblin"
 
-	"github.com/mythicalltd/aegisonewings/internal/ufs"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/ufs"
 )
 
 func TestFilesystem_Path(t *testing.T) {

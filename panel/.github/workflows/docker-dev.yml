@@ -89,13 +89,13 @@ jobs:
           push: true
           pull: true
           cache-from: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-backend:buildcache-${{ matrix.cache-key }}
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-backend:buildcache-${{ matrix.cache-key }}
             type=gha
           cache-to: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-backend:buildcache-${{ matrix.cache-key }},mode=max
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-backend:buildcache-${{ matrix.cache-key }},mode=max
             type=gha,mode=max
           tags: |
-            ghcr.io/mythicalltd/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-${{ steps.platform-tag.outputs.tag }}
+            ghcr.io/anuragbiswas8817-beep/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-${{ steps.platform-tag.outputs.tag }}
 
   manifest-backend:
     name: Create Multi-Arch Manifest - Backend
@@ -141,15 +141,15 @@ jobs:
 
       - name: Create and push manifest
         run: |
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-backend:dev \
-            ghcr.io/mythicalltd/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-backend:dev-${{ steps.tags.outputs.branch }} \
-            ghcr.io/mythicalltd/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }} \
-            ghcr.io/mythicalltd/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-backend:dev \
+            ghcr.io/anuragbiswas8817-beep/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-backend:dev-${{ steps.tags.outputs.branch }} \
+            ghcr.io/anuragbiswas8817-beep/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }} \
+            ghcr.io/anuragbiswas8817-beep/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-backend:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
 
   build-frontendv2:
     name: Build & Push Frontend v2 (Dev) - ${{ matrix.platform }}
@@ -258,13 +258,13 @@ jobs:
           push: true
           pull: true
           cache-from: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-frontendv2:buildcache-${{ matrix.cache-key }}
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:buildcache-${{ matrix.cache-key }}
             type=gha
           cache-to: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-frontendv2:buildcache-${{ matrix.cache-key }},mode=max
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:buildcache-${{ matrix.cache-key }},mode=max
             type=gha,mode=max
           tags: |
-            ghcr.io/mythicalltd/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-${{ steps.platform-tag.outputs.tag }}
+            ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-${{ steps.platform-tag.outputs.tag }}
 
   manifest-frontendv2:
     name: Create Multi-Arch Manifest - Frontend v2
@@ -310,15 +310,15 @@ jobs:
 
       - name: Create and push manifest
         run: |
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-frontendv2:dev \
-            ghcr.io/mythicalltd/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }} \
-            ghcr.io/mythicalltd/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }} \
-            ghcr.io/mythicalltd/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:dev \
+            ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }} \
+            ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }} \
+            ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
 
   build-async-runner:
     name: Build & Push Async Runner (Dev) - ${{ matrix.platform }}
@@ -395,13 +395,13 @@ jobs:
           push: true
           pull: true
           cache-from: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-async-runner:buildcache-${{ matrix.cache-key }}
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-async-runner:buildcache-${{ matrix.cache-key }}
             type=gha,scope=async-runner-${{ matrix.cache-key }}
           cache-to: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-async-runner:buildcache-${{ matrix.cache-key }},mode=max
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-async-runner:buildcache-${{ matrix.cache-key }},mode=max
             type=gha,mode=max,scope=async-runner-${{ matrix.cache-key }}
           tags: |
-            ghcr.io/mythicalltd/aegisone-async-runner:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-${{ steps.platform-tag.outputs.tag }}
+            ghcr.io/anuragbiswas8817-beep/aegisone-async-runner:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-${{ steps.platform-tag.outputs.tag }}
 
   manifest-async-runner:
     name: Create Multi-Arch Manifest - Async Runner
@@ -450,7 +450,7 @@ jobs:
           BRANCH: ${{ steps.tags.outputs.branch }}
           SHA: ${{ steps.tags.outputs.sha }}
         run: |
-          IMAGE=ghcr.io/mythicalltd/aegisone-async-runner
+          IMAGE=ghcr.io/anuragbiswas8817-beep/aegisone-async-runner
           SOURCE="$IMAGE:dev-$BRANCH-$SHA"
           docker buildx imagetools create \
             --tag "$IMAGE:dev" --tag "$IMAGE:dev-$BRANCH" --tag "$SOURCE" \
@@ -518,13 +518,13 @@ jobs:
           push: true
           pull: true
           cache-from: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-mcp:buildcache-${{ matrix.cache-key }}
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-mcp:buildcache-${{ matrix.cache-key }}
             type=gha,scope=mcp-${{ matrix.cache-key }}
           cache-to: |
-            type=registry,ref=ghcr.io/mythicalltd/aegisone-mcp:buildcache-${{ matrix.cache-key }},mode=max
+            type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-mcp:buildcache-${{ matrix.cache-key }},mode=max
             type=gha,mode=max,scope=mcp-${{ matrix.cache-key }}
           tags: |
-            ghcr.io/mythicalltd/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-${{ steps.platform-tag.outputs.tag }}
+            ghcr.io/anuragbiswas8817-beep/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-${{ steps.platform-tag.outputs.tag }}
 
   manifest-mcp:
     name: Create Multi-Arch Manifest - MCP
@@ -569,12 +569,12 @@ jobs:
 
       - name: Create and push manifest
         run: |
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-mcp:dev \
-            ghcr.io/mythicalltd/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-mcp:dev-${{ steps.tags.outputs.branch }} \
-            ghcr.io/mythicalltd/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
-          docker buildx imagetools create --tag ghcr.io/mythicalltd/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }} \
-            ghcr.io/mythicalltd/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
-            ghcr.io/mythicalltd/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-mcp:dev \
+            ghcr.io/anuragbiswas8817-beep/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-mcp:dev-${{ steps.tags.outputs.branch }} \
+            ghcr.io/anuragbiswas8817-beep/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64
+          docker buildx imagetools create --tag ghcr.io/anuragbiswas8817-beep/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }} \
+            ghcr.io/anuragbiswas8817-beep/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-amd64 \
+            ghcr.io/anuragbiswas8817-beep/aegisone-mcp:dev-${{ steps.tags.outputs.branch }}-${{ steps.tags.outputs.sha }}-linux-arm64

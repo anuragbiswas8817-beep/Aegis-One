@@ -544,7 +544,7 @@ export default function PterodactylImporterPage() {
                             >
                                 <div className='border-primary/20 bg-primary/5 rounded-lg border p-4'>
                                     <code className='text-primary-foreground block font-mono text-sm whitespace-pre-wrap'>
-                                        curl -sSL https://get.aegisone.com/stable.sh | bash
+                                        curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | bash
                                     </code>
                                 </div>
                             </PageCard>
@@ -651,7 +651,7 @@ export default function PterodactylImporterPage() {
                     >
                         <div className='space-y-3'>
                             <a
-                                href='https://docs.mythical.systems/docs/aegisone/migration'
+                                href='https://github.com/anuragbiswas8817-beep/Aegis-One/docs/aegisone/migration'
                                 target='_blank'
                                 rel='noopener noreferrer'
                                 className='hover:bg-foreground/[0.04] flex items-center gap-3 rounded-lg border border-transparent p-3 transition-colors hover:border-[var(--aegisone-surface-border)]'
@@ -670,7 +670,7 @@ export default function PterodactylImporterPage() {
                             </a>
 
                             <a
-                                href='https://discord.mythical.systems'
+                                href='https://github.com/anuragbiswas8817-beep/Aegis-One/issues'
                                 target='_blank'
                                 rel='noopener noreferrer'
                                 className='hover:bg-foreground/[0.04] flex items-center gap-3 rounded-lg border border-transparent p-3 transition-colors hover:border-[var(--aegisone-surface-border)]'

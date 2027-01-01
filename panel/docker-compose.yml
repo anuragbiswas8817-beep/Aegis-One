@@ -47,7 +47,7 @@ services:
       retries: 10
 
   backend:
-    image: ghcr.io/mythicalltd/aegisone-backend:latest
+    image: ghcr.io/anuragbiswas8817-beep/aegisone-backend:latest
     container_name: aegisone_backend
     restart: unless-stopped
     environment:
@@ -98,7 +98,7 @@ services:
       - aegisone_network
 
   frontendv2:
-    image: ghcr.io/mythicalltd/aegisone-frontendv2:latest
+    image: ghcr.io/anuragbiswas8817-beep/aegisone-frontendv2:latest
     container_name: aegisone_frontendv2
     restart: unless-stopped
     environment:
@@ -129,7 +129,7 @@ services:
       - aegisone_network
 
   mcp:
-    image: ghcr.io/mythicalltd/aegisone-mcp:latest
+    image: ghcr.io/anuragbiswas8817-beep/aegisone-mcp:latest
     container_name: aegisone_mcp
     restart: unless-stopped
     environment:
@@ -158,7 +158,7 @@ services:
       - aegisone_network
 
   async-runner:
-    image: ghcr.io/mythicalltd/aegisone-async-runner:latest
+    image: ghcr.io/anuragbiswas8817-beep/aegisone-async-runner:latest
     container_name: aegisone_async_runner
     restart: unless-stopped
     sysctls:

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mythicalltd/aegisonewings/internal/ufs"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/ufs"
 )
 
 func TestFillFileStatFromSys(t *testing.T) {

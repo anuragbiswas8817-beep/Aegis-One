@@ -19,9 +19,9 @@ import (
 	"github.com/apex/log"
 	"github.com/goccy/go-json"
 	"github.com/google/uuid"
-	"github.com/mythicalltd/aegisonewings/config"
-	wnet "github.com/mythicalltd/aegisonewings/internal/network"
-	"github.com/mythicalltd/aegisonewings/server"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/config"
+	wnet "github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/network"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/server"
 )
 
 var client *http.Client

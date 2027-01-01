@@ -10,7 +10,7 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"github.com/mythicalltd/aegisonewings/internal/ufs"
+	"github.com/anuragbiswas8817-beep/Aegis-One/wings/internal/ufs"
 )
 
 func TestWalkDiratStopsAtMaximumDepth(t *testing.T) {

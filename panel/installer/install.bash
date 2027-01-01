@@ -24,6 +24,9 @@ REFRESH_DOCKER_UPDATER_ONLY=false
 INSTALL_PANEL_COMMAND_ONLY=false
 USE_CLI_INSTALLER=false
 SYSTEM_CLEANUP=false
+LOCAL_DIR_CLI=""
+LOCAL_NODE=false
+WINGS_METHOD_CLI=""
 SCRIPT_VERSION="2.1.17-dev"
 
 while [[ $# -gt 0 ]]; do
@@ -54,6 +57,25 @@ while [[ $# -gt 0 ]]; do
 		# Not run by default - risky on shared/production hosts with orphaned-but-in-use libs.
 		SYSTEM_CLEANUP=true
 		shift
+		;;
+	--local-dir)
+		# Install panel/wings files from a local AegisOne checkout (offline/LAN/IPv6-only friendly).
+		LOCAL_DIR_CLI="$2"
+		shift 2
+		;;
+	--local)
+		# Auto-detect a local checkout around this script (panel/installer/install.bash).
+		LOCAL_DIR_CLI="__AUTO__"
+		shift
+		;;
+	--local-node)
+		# After install, create a local Location + Node in the panel and configure/online this Wings.
+		LOCAL_NODE=true
+		shift
+		;;
+	--wings-method)
+		WINGS_METHOD_CLI="$2"
+		shift 2
 		;;
 	--dev)
 		USE_DEV=true
@@ -143,7 +165,12 @@ while [[ $# -gt 0 ]]; do
 		echo "                         AEGISONE_CLI_METHOD = apt|direct  AEGISONE_CLI_CHANNEL = stable|nightly"
 		echo "                         AEGISONE_SYSTEM_UPGRADE = yes|no  (optional full apt upgrade at start; default: ask / no if non-interactive)"
 		echo "                         AEGISONE_COMPONENT=aegisonequilld AEGISONE_ACTION=install AEGISONE_QUILLD_SKIP_CONFIGURE=true"
-		echo "  --dev                  Use latest dev release images"
+		echo "  --local-dir DIR        Install panel + Wings files from a local checkout at DIR (no download)"
+	echo "  --local                Auto-detect a local checkout around this script (panel/installer/install.bash)"
+	echo "  --local-node           Also initialize a local node: create Location + Node in the panel," 
+	echo "                         configure this Wings with join-data, start it and wait until it is online"
+	echo "  --wings-method M       Wings install method: github (release binary, default) | source (build) | apt (legacy upstream APT)"
+	echo "  --dev                  Use latest dev release images"
 		echo "  --dev-branch BRANCH    Use dev images for specific branch (e.g., develop, main)"
 		echo "  --dev-sha SHA          Use dev images for specific commit SHA (requires --dev-branch)"
 		echo "  --config, -c           Open configuration manager"
@@ -174,8 +201,48 @@ while [[ $# -gt 0 ]]; do
 	esac
 done
 
+
+# Local checkout detection (before any package-manager work): when this script
+# runs from a file inside an AegisOne checkout, panel/ + wings/ are available
+# locally and the installer can install from them without downloading - which
+# also makes IPv6-only / NATed / offline-LAN hosts work. curl|bash has no
+# script file, so detection only applies to file runs (or --local-dir).
+AEGISONE_LOCAL_DIR="${AEGISONE_LOCAL_DIR:-}"
+if [ -n "$LOCAL_DIR_CLI" ] && [ "$LOCAL_DIR_CLI" != "__AUTO__" ]; then
+	AEGISONE_LOCAL_DIR="$LOCAL_DIR_CLI"
+fi
+_aegisone_script_dir=""
+if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
+	_aegisone_script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || true)"
+fi
+if [ -z "$AEGISONE_LOCAL_DIR" ] && [ -n "$_aegisone_script_dir" ]; then
+	for _aegisone_cand in "$_aegisone_script_dir/../../.." "$_aegisone_script_dir/../.." "$_aegisone_script_dir/.."; do
+		_aegisone_cand="$(cd "$_aegisone_cand" 2>/dev/null && pwd || true)"
+		if [ -n "$_aegisone_cand" ] && [ -f "$_aegisone_cand/panel/docker-compose.yml" ] && [ -f "$_aegisone_cand/wings/go.mod" ] && [ -f "$_aegisone_cand/panel/backend/composer.json" ]; then
+			AEGISONE_LOCAL_DIR="$_aegisone_cand"
+			break
+		fi
+	done
+fi
+if [ "$LOCAL_DIR_CLI" = "__AUTO__" ] && [ -z "$AEGISONE_LOCAL_DIR" ]; then
+	echo "Error: --local given but no AegisOne checkout found around this script." >&2
+	echo "Run it from a clone (panel/installer/install.bash) or pass --local-dir /path/to/Aegis-One." >&2
+	exit 1
+fi
+if [ -n "$AEGISONE_LOCAL_DIR" ] && [ ! -f "$AEGISONE_LOCAL_DIR/panel/docker-compose.yml" ]; then
+	echo "Error: AEGISONE_LOCAL_DIR=$AEGISONE_LOCAL_DIR does not look like an AegisOne checkout (panel/docker-compose.yml missing)." >&2
+	exit 1
+fi
+[ -n "$AEGISONE_LOCAL_DIR" ] && export AEGISONE_LOCAL_DIR
+if [ -n "$WINGS_METHOD_CLI" ]; then
+	export AEGISONE_WINGS_METHOD="$WINGS_METHOD_CLI"
+fi
+case "$(printf '%s' "${AEGISONE_LOCAL_NODE:-}" | tr '[:upper:]' '[:lower:]')" in
+1 | true | yes | on) LOCAL_NODE=true ;;
+esac
+
 # Experimental C# installer, also switchable from the environment so `curl | bash` needs no flags:
-#   curl -sSL https://get.aegisone.com/installer.sh | AEGISONE_EXPERIMENTAL_INSTALLER=true bash
+#   curl -sSL https://raw.githubusercontent.com/anuragbiswas8817-beep/Aegis-One/main/panel/installer/install.bash | AEGISONE_EXPERIMENTAL_INSTALLER=true bash
 # (the variable must be on the bash side of the pipe, or exported before).
 case "$(printf '%s' "${AEGISONE_EXPERIMENTAL_INSTALLER:-${AEGISONE_CLI_INSTALLER:-}}" | tr '[:upper:]' '[:lower:]')" in
 1 | true | yes | on) USE_CLI_INSTALLER=true ;;
@@ -229,6 +296,158 @@ WINGS_VOLUMES_DEFAULT="/var/lib/aegisone/volumes"
 WINGS_BACKUPS_DEFAULT="/var/lib/aegisone/backups"
 CONFIG_FILE="/var/www/aegisone/.aegisone.conf"
 COMPOSE_FILE_PATH="$LOG_DIR/docker-compose.yml"
+
+# --- GitHub / local checkout source ---------------------------------------
+# Canonical upstream for this fork. Override with AEGISONE_GITHUB_OWNER /
+# AEGISONE_GITHUB_REPO / AEGISONE_GITHUB_REF (branch, tag or SHA).
+AEGISONE_GITHUB_OWNER="${AEGISONE_GITHUB_OWNER:-anuragbiswas8817-beep}"
+AEGISONE_GITHUB_REPO="${AEGISONE_GITHUB_REPO:-Aegis-One}"
+export AEGISONE_GITHUB_OWNER AEGISONE_GITHUB_REPO
+
+aegisone_github_url() {
+	echo "https://github.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}"
+}
+
+aegisone_github_raw_url() {
+	# $1 = path suffix after the repo, e.g. refs/heads/main/panel/installer/install.bash
+	echo "https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/$1"
+}
+
+aegisone_github_ref() {
+	if [ -n "${AEGISONE_GITHUB_REF:-}" ]; then
+		echo "$AEGISONE_GITHUB_REF"
+		return 0
+	fi
+	if [ -n "${DEV_SHA:-}" ]; then
+		echo "$DEV_SHA"
+		return 0
+	fi
+	if [ "${USE_DEV:-false}" = "true" ]; then
+		echo "${DEV_BRANCH:-develop}"
+		return 0
+	fi
+	local tag=""
+	if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "${AEGISONE_LOCAL_DIR}/panel/backend/composer.json" ]; then
+		tag="$(grep -m1 '"version"' "${AEGISONE_LOCAL_DIR}/panel/backend/composer.json" | sed -E 's/.*"version"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/' | sed -E 's/^v//' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+' || true)"
+	fi
+	if [ -z "$tag" ]; then
+		tag="$(get_latest_panel_release_tag 2>/dev/null || true)"
+	fi
+	if [ -n "$tag" ]; then
+		echo "v${tag#v}"
+	else
+		echo "main"
+	fi
+}
+
+# Materialize the monorepo (panel/ + wings/) at $1: from the local checkout
+# when AEGISONE_LOCAL_DIR is set, otherwise the GitHub archive tarball.
+aegisone_fetch_repo_tree() {
+	local dest="$1"
+	mkdir -p "$dest"
+	if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "${AEGISONE_LOCAL_DIR}/panel/docker-compose.yml" ]; then
+		log_info "Using local AegisOne checkout: ${AEGISONE_LOCAL_DIR}"
+		if command -v rsync >/dev/null 2>&1; then
+			rsync -a --exclude=.git --exclude=node_modules --exclude=.next --exclude=vendor --exclude=dist "${AEGISONE_LOCAL_DIR}/" "${dest}/" || return 1
+		else
+			(cd "${AEGISONE_LOCAL_DIR}" && tar --exclude=.git --exclude=node_modules --exclude=.next --exclude=vendor --exclude=dist -cf - .) | (cd "$dest" && tar -xf -) || return 1
+		fi
+		return 0
+	fi
+	local ref url tmp extract top
+	ref="$(aegisone_github_ref)"
+	url="https://github.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/archive/${ref}.tar.gz"
+	log_info "Downloading AegisOne sources from GitHub (${ref})..."
+	tmp="$(mktemp)"
+	extract="$(mktemp -d)"
+	if ! curl -fL --retry 3 -o "$tmp" "$url"; then
+		log_error "Failed to download ${url}"
+		rm -rf "$tmp" "$extract"
+		return 1
+	fi
+	if ! tar -xzf "$tmp" -C "$extract"; then
+		log_error "Failed to extract the AegisOne tarball."
+		rm -rf "$tmp" "$extract"
+		return 1
+	fi
+	top="$(ls -A "$extract" | head -n1)"
+	if ! cp -a "${extract}/${top}/." "${dest}/"; then
+		log_error "Failed to stage the AegisOne tarball."
+		rm -rf "$tmp" "$extract"
+		return 1
+	fi
+	rm -rf "$tmp" "$extract"
+	[ -f "${dest}/panel/docker-compose.yml" ]
+}
+
+# Copy the panel/ subtree of a monorepo checkout ($1) into the panel dir
+# ($2), preserving an existing .env, install.log and .install_mode.
+aegisone_copy_panel_tree() {
+	local src="$1/panel" dest="$2" keep_dir
+	if [ ! -f "${src}/docker-compose.yml" ]; then
+		log_error "Panel tree not found under $1 (expected ${src})."
+		return 1
+	fi
+	mkdir -p "$dest"
+	keep_dir="$(mktemp -d)"
+	[ -f "${dest}/backend/storage/config/.env" ] && cp -a "${dest}/backend/storage/config/.env" "${keep_dir}/dotenv.bak" || true
+	[ -f "${dest}/install.log" ] && cp -a "${dest}/install.log" "${keep_dir}/install.log.bak" || true
+	[ -f "${dest}/.install_mode" ] && cp -a "${dest}/.install_mode" "${keep_dir}/install_mode.bak" || true
+	if ! cp -a "${src}/." "${dest}/"; then
+		rm -rf "$keep_dir"
+		return 1
+	fi
+	[ -f "${keep_dir}/dotenv.bak" ] && cp -a "${keep_dir}/dotenv.bak" "${dest}/backend/storage/config/.env" || true
+	[ -f "${keep_dir}/install.log.bak" ] && cp -a "${keep_dir}/install.log.bak" "${dest}/install.log" || true
+	[ -f "${keep_dir}/install_mode.bak" ] && cp -a "${keep_dir}/install_mode.bak" "${dest}/.install_mode" || true
+	rm -rf "$keep_dir"
+}
+
+aegisone_bracket_host() {
+	case "$1" in
+	\[*\]) echo "$1" ;;
+	*:*) echo "[$1]" ;;
+	*) echo "$1" ;;
+	esac
+}
+
+# Print a dotted-path scalar from JSON on stdin: jq, then python3, then php,
+# then a sed fallback for plain string values.
+aegisone_json_str() {
+	local path="$1"
+	if command -v jq >/dev/null 2>&1; then
+		jq -r --arg p "$path" 'reduce($p | split(".")[]; .; .[.] // empty)' 2>/dev/null
+		return 0
+	fi
+	if command -v python3 >/dev/null 2>&1; then
+		python3 -c 'import json,sys; from functools import reduce; d=json.load(sys.stdin); v=reduce(lambda a,k: a[k] if isinstance(a,dict) else None, sys.argv[1].split("."), d); print("" if v is None else v)' "$path" 2>/dev/null
+		return 0
+	fi
+	if command -v php >/dev/null 2>&1; then
+		AEGISONE_JSON_PATH="$path" php -r '$d=json_decode(file_get_contents("php://stdin"),true); $v=$d; foreach(explode(".", getenv("AEGISONE_JSON_PATH")) as $k){ $v=is_array($v)?($v[$k]??null):null; } echo is_scalar($v)?(string)$v:"";' 2>/dev/null
+		return 0
+	fi
+	local last="${path##*.}"
+	sed -n "s/.*\"${last}\"[[:space:]]*:[[:space:]]*\"\([^\"]*\)\".*/\1/p" | head -n1
+}
+
+# Print the id of the first object with .name == $1 in a JSON array on stdin.
+aegisone_json_id_by_name() {
+	local wanted="$1"
+	if command -v jq >/dev/null 2>&1; then
+		jq -r --arg n "$wanted" '[.[] | select(type == "object") | select(.name == $n) | .id][0] // empty' 2>/dev/null
+		return 0
+	fi
+	if command -v python3 >/dev/null 2>&1; then
+		python3 -c 'import json,sys; d=json.load(sys.stdin); print(next((str(x.get("id","")) for x in d if isinstance(x,dict) and x.get("name")==sys.argv[1]), ""), end="")' "$wanted" 2>/dev/null
+		return 0
+	fi
+	if command -v php >/dev/null 2>&1; then
+		AEGISONE_JSON_NAME="$wanted" php -r '$d=json_decode(file_get_contents("php://stdin"),true); foreach((array)$d as $x){ if(is_array($x)&&($x["name"]??null)===getenv("AEGISONE_JSON_NAME")){ echo $x["id"]; break; } }' 2>/dev/null
+		return 0
+	fi
+	grep -o ""id"[[:space:]]*:[[:space:]]*"*[0-9]*"*[^}]*"name"[[:space:]]*:[[:space:]]*"${wanted}"" | head -n1 | grep -o '[0-9][0-9]*' | head -n1
+}
 
 mkdir -p "$LOG_DIR"
 touch "$LOG_FILE" 2>/dev/null || true
@@ -332,7 +551,7 @@ run_with_spinner() {
 }
 
 support_hint() {
-	echo -e "${YELLOW}Need help?${NC} Join Discord: ${BLUE}https://discord.mythical.systems${NC}  Docs: ${BLUE}https://docs.mythical.systems${NC}"
+	echo -e "${YELLOW}Need help?${NC} Join Discord: ${BLUE}https://github.com/anuragbiswas8817-beep/Aegis-One/issues${NC}  Docs: ${BLUE}https://github.com/anuragbiswas8817-beep/Aegis-One${NC}"
 }
 
 # Remote shell via sshx - only for users actively in a AegisOne dev support ticket.
@@ -355,14 +574,22 @@ show_sshx_support_hint() {
 ERROR_HANDLER_ACTIVE=0
 
 upload_logs_on_fail() {
+	# Log upload is opt-in for this fork: set AEGISONE_PASTE_URL to an
+	# mclo.gs-compatible paste endpoint to enable it. By default logs stay local.
+	if [ -z "${AEGISONE_PASTE_URL:-}" ]; then
+		log_warn "Log upload is disabled (set AEGISONE_PASTE_URL to enable). Full log: $LOG_FILE"
+		support_hint
+		show_sshx_support_hint
+		return 0
+	fi
 	if command -v curl >/dev/null 2>&1; then
-		log_info "Uploading logs to MythicalSystems Paste for diagnostics..."
+		log_info "Uploading logs to ${AEGISONE_PASTE_URL} for diagnostics..."
 		# Build a bounded excerpt from the *end* of the log file:
 		# - Line-based tails (e.g. last 4000 lines) drop the newest output when a few lines are huge
 		#   (docker/build spam), so the failure never appears in the upload.
 		# - Form-encoded POSTs can be truncated by limits; putting newest lines first (tac) keeps the
 		#   actual error at the top of the paste if the body is cut off.
-		# Paste API: https://pastes.mythicalsystems.org/log (mclo.gs-compatible; max ~10 MiB / 25k lines)
+		# Paste API: $AEGISONE_PASTE_URL (mclo.gs-compatible; max ~10 MiB / 25k lines)
 		TAIL_FILE="${LOG_FILE}.tail.tmp"
 		rm -f "$TAIL_FILE" 2>/dev/null || true
 		if [ -f "$LOG_FILE" ] && [ -r "$LOG_FILE" ]; then
@@ -394,7 +621,7 @@ upload_logs_on_fail() {
 		RESPONSE=$(curl -s --max-time 60 -X POST \
 			--data-urlencode "content@${TAIL_FILE}" \
 			--data-urlencode "source=aegisone-installer" \
-			"https://pastes.mythicalsystems.org/log")
+			"${AEGISONE_PASTE_URL}")
 		rm -f "$TAIL_FILE" 2>/dev/null || true
 
 		# Parse JSON response
@@ -659,7 +886,8 @@ refresh_host_updater_scripts() {
 
 	tmp="${cache_dir}/install.bash.tmp.$$"
 	# Canonical installer is on GitHub; VMs often have no local installer path.
-	if curl -fsSL -o "$tmp" "https://raw.githubusercontent.com/MythicalLTD/AegisOne/refs/heads/${branch}/installer/install.bash"; then
+	local installer_url="https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER:-anuragbiswas8817-beep}/${AEGISONE_GITHUB_REPO:-Aegis-One}/refs/heads/${branch}/panel/installer/install.bash"
+	if curl -fsSL -o "$tmp" "$installer_url"; then
 		bash "$tmp" --refresh-docker-updater-only >>"$log_file" 2>&1 || true
 		rm -f "$tmp"
 		return 0
@@ -684,7 +912,7 @@ refresh_compose_from_upstream() {
 		fi
 	fi
 
-	local url="https://raw.githubusercontent.com/MythicalLTD/AegisOne/refs/heads/${branch}/${upstream_name}"
+	local url="https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER:-anuragbiswas8817-beep}/${AEGISONE_GITHUB_REPO:-Aegis-One}/refs/heads/${branch}/panel/${upstream_name}"
 	log "aegisone-docker-updater: fetching ${url}"
 	if curl -fsSL -o "${COMPOSE_FILE}.new" "$url"; then
 		mv -f "${COMPOSE_FILE}.new" "$COMPOSE_FILE"
@@ -1485,9 +1713,9 @@ print_banner() {
 
 	echo -e "${CYAN}${BOLD}┌────────────────────────────────────────────────────────────┐${NC}"
 	echo -e "${CYAN}${BOLD}${NC}  🌐 Website:  ${BLUE}www.mythical.systems${NC}           ${CYAN}${BOLD}${NC}"
-	echo -e "${CYAN}${BOLD}${NC}  💻 Github:   ${BLUE}github.com/mythicalltd/aegisone${NC}    ${CYAN}${BOLD}${NC}"
-	echo -e "${CYAN}${BOLD}${NC}  💬 Discord:  ${BLUE}discord.mythical.systems${NC}                ${CYAN}${BOLD}${NC}"
-	echo -e "${CYAN}${BOLD}${NC}  📚 Docs:     ${BLUE}docs.mythical.systems${NC}                   ${CYAN}${BOLD}${NC}"
+	echo -e "${CYAN}${BOLD}${NC}  💻 Github:   ${BLUE}github.com/anuragbiswas8817-beep/Aegis-One${NC}    ${CYAN}${BOLD}${NC}"
+	echo -e "${CYAN}${BOLD}${NC}  💬 Discord:  ${BLUE}github.com/anuragbiswas8817-beep/Aegis-One/issues${NC}                ${CYAN}${BOLD}${NC}"
+	echo -e "${CYAN}${BOLD}${NC}  📚 Docs:     ${BLUE}github.com/anuragbiswas8817-beep/Aegis-One${NC}                   ${CYAN}${BOLD}${NC}"
 	echo -e "${CYAN}${BOLD}└────────────────────────────────────────────────────────────┘${NC}"
 }
 
@@ -1625,7 +1853,7 @@ get_source_scripts_branch() {
 
 get_latest_panel_release_tag() {
 	local latest_tag=""
-	latest_tag=$(curl -fsSL "https://api.github.com/repos/MythicalLTD/AegisOne/releases/latest" | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1 || true)
+	latest_tag=$(curl -fsSL "https://api.github.com/repos/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/releases/latest" | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1 || true)
 	echo "$latest_tag"
 }
 
@@ -1704,13 +1932,19 @@ run_source_subscript_from_github() {
 	local tmp_script
 
 	branch="$(get_source_scripts_branch)"
-	script_url="https://raw.githubusercontent.com/MythicalLTD/AegisOne/refs/heads/${branch}/installer/source/init/${subscript}.bash"
+	script_url="https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/refs/heads/${branch}/panel/installer/source/init/${subscript}.bash"
 	tmp_script="/tmp/aegisone-source-${subscript}.bash"
+	local local_script="${AEGISONE_LOCAL_DIR:-}/panel/installer/source/init/${subscript}.bash"
 
-	log_info "Fetching source ${subscript} script from GitHub (${branch})"
-	if ! curl -fsSL "$script_url" -o "$tmp_script"; then
-		log_error "Failed to download source script: $script_url"
-		return 1
+	if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "$local_script" ]; then
+		log_info "Using local source ${subscript} script: ${local_script}"
+		cp -f "$local_script" "$tmp_script"
+	else
+		log_info "Fetching source ${subscript} script from GitHub (${branch})"
+		if ! curl -fsSL "$script_url" -o "$tmp_script"; then
+			log_error "Failed to download source script: $script_url"
+			return 1
+		fi
 	fi
 	chmod +x "$tmp_script"
 	if ! set_source_target_ref_env; then
@@ -1735,13 +1969,19 @@ run_source_prereq_script_from_github() {
 	local tmp_script
 
 	branch="$(get_source_scripts_branch)"
-	script_url="https://raw.githubusercontent.com/MythicalLTD/AegisOne/refs/heads/${branch}/installer/source/${script_name}.bash"
+	script_url="https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/refs/heads/${branch}/panel/installer/source/${script_name}.bash"
 	tmp_script="/tmp/aegisone-source-${script_name}.bash"
+	local local_script="${AEGISONE_LOCAL_DIR:-}/panel/installer/source/${script_name}.bash"
 
-	log_info "Fetching source prereq script from GitHub (${branch}): ${script_name}.bash"
-	if ! curl -fsSL "$script_url" -o "$tmp_script"; then
-		log_error "Failed to download source prereq script: $script_url"
-		return 1
+	if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "$local_script" ]; then
+		log_info "Using local source prereq script: ${local_script}"
+		cp -f "$local_script" "$tmp_script"
+	else
+		log_info "Fetching source prereq script from GitHub (${branch}): ${script_name}.bash"
+		if ! curl -fsSL "$script_url" -o "$tmp_script"; then
+			log_error "Failed to download source prereq script: $script_url"
+			return 1
+		fi
 	fi
 	chmod +x "$tmp_script"
 	log_info "Running source prereq script: ${script_name}.bash"
@@ -1866,6 +2106,7 @@ show_main_menu() {
 	echo -e "  ${GREEN}${BOLD}[8]${NC} ${BOLD}Configuration${NC} ${CYAN}Settings & Preferences${NC}"
 	echo ""
 	echo -e "  ${BLUE}Tip:${NC} ${YELLOW}Choose ${BOLD}8${NC}${YELLOW} to set defaults like panel port and prefer-dev behavior.${NC}"
+	echo -e "  ${GREEN}Local install:${NC} ${YELLOW}run from a checkout with ${BOLD}--local --local-node${NC}${YELLOW} to install panel + wings and bring a local node online (IPv6/LAN friendly).${NC}"
 	draw_hr
 }
 
@@ -2624,8 +2865,8 @@ show_wings_menu() {
 	draw_hr
 	echo ""
 	echo -e "  ${GREEN}${BOLD}[1]${NC} ${BOLD}Install Wings${NC}"
-	echo -e "     ${GREEN}→ Recommended: MythicalSystems ${BOLD}APT repo${NC}${GREEN} (cleaner upgrades & easy migration)${NC}"
-	echo -e "     ${BLUE}→ Direct GitHub binary still available if you prefer${NC}"
+	echo -e "     ${GREEN}→ Recommended: ${BOLD}GitHub release binary${NC}${GREEN} (from anuragbiswas8817-beep/Aegis-One)${NC}"
+	echo -e "     ${BLUE}→ Or build from a local checkout (--local / --wings-method=source)${NC}"
 	echo -e "     ${BLUE}→ Installs Docker and required directories${NC}"
 	echo -e "     ${BLUE}→ Launches ${BOLD}aegisonewings configure${NC} to finish setup (node, SSL, service)${NC}"
 	echo ""
@@ -2635,8 +2876,12 @@ show_wings_menu() {
 	echo -e "     ${BLUE}→ Removes Wings binary and data (optional)${NC}"
 	echo ""
 	echo -e "  ${YELLOW}${BOLD}[3]${NC} ${BOLD}Update Wings${NC}"
-	echo -e "     ${GREEN}→ APT (recommended): ${BOLD}apt upgrade${NC}${GREEN} - clean, supports stable ↔ nightly switches${NC}"
-	echo -e "     ${BLUE}→ Direct installs: download latest binary and restart${NC}"
+	echo -e "     ${GREEN}→ GitHub installs: download the latest release binary and restart${NC}"
+	echo -e "     ${BLUE}→ Source installs: rebuild from the local checkout${NC}"
+	echo ""
+	echo -e "  ${GREEN}${BOLD}[5]${NC} ${BOLD}Initialize Local Node${NC}"
+	echo -e "     ${GREEN}→ Creates a Location + Node in the local panel, configures this Wings${NC}"
+	echo -e "     ${BLUE}→ Brings the node online (installs Wings first if missing)${NC}"
 	echo ""
 	echo -e "  ${CYAN}${BOLD}[4]${NC} ${BOLD}Backup Manager${NC}"
 	echo -e "     ${BLUE}→ Create, list, restore, and manage Wings backups${NC}"
@@ -3524,6 +3769,10 @@ prompt_daemon_install_method() {
 	local method="" channel=""
 	local apt_ok=false
 
+	# GitHub release binary is the default for this fork (the upstream APT repo
+	# at apt.mythicalsystems.org belongs to the original project). APT stays
+	# opt-in via an explicit method/channel choice; apt_ok only records whether
+	# an explicit APT choice can be honored on this OS.
 	if mythicalsystems_apt_supported; then
 		apt_ok=true
 	fi
@@ -3536,6 +3785,7 @@ prompt_daemon_install_method() {
 	case "$method" in
 	apt | repo | package) method="apt" ;;
 	direct | binary | github | manual) method="direct" ;;
+	source | build | checkout) method="source" ;;
 	*) method="" ;;
 	esac
 
@@ -3561,31 +3811,44 @@ prompt_daemon_install_method() {
 
 	if [ -z "$method" ]; then
 		if [ ! -t 0 ] && [ ! -t 1 ]; then
-			if [ "$apt_ok" = true ]; then
-				method="apt"
+			if [ -n "${AEGISONE_LOCAL_DIR:-}" ]; then
+				method="source"
 			else
 				method="direct"
 			fi
 		else
 			echo ""
 			echo -e "${BOLD}${CYAN}${component_label} install method${NC}"
-			if [ "$apt_ok" = true ]; then
-				echo -e "  ${GREEN}${BOLD}We strongly recommend APT${NC}${GREEN} - cleaner upgrades, package-managed systemd,${NC}"
-				echo -e "  ${GREEN}and easy migration between stable/nightly (or from a direct install).${NC}"
-				echo ""
-				echo -e "  ${GREEN}[1]${NC} ${BOLD}APT repository${NC} ${GREEN}(recommended)${NC}"
-				echo -e "  ${YELLOW}[2]${NC} ${BOLD}Direct binary${NC} ${CYAN}(GitHub download - manual updates)${NC}"
+			if [ -n "${AEGISONE_LOCAL_DIR:-}" ]; then
+				echo -e "  ${GREEN}${BOLD}A local AegisOne checkout was detected (${AEGISONE_LOCAL_DIR}).${NC}"
+				echo -e "  ${GREEN}[1]${NC} ${BOLD}Build from local checkout${NC} ${GREEN}(recommended, no download)${NC}"
+				echo -e "  ${YELLOW}[2]${NC} ${BOLD}GitHub release binary${NC} ${CYAN}(download, manual updates)${NC}"
+				echo -e "  ${CYAN}[3]${NC} ${BOLD}APT repository${NC} ${CYAN}(legacy upstream packages)${NC}"
 				method_choice=""
-				prompt "${BOLD}Select method${NC} ${BLUE}(1 recommended / 2)${NC}: " method_choice
+				prompt "${BOLD}Select method${NC} ${BLUE}(1 recommended / 2 / 3)${NC}: " method_choice
 				case "$method_choice" in
 				2) method="direct" ;;
-				*) method="apt" ;;
+				3) method="apt" ;;
+				*) method="source" ;;
 				esac
 			else
-				log_info "APT is not available on this OS - using direct binary install."
-				method="direct"
+				echo -e "  ${GREEN}[1]${NC} ${BOLD}GitHub release binary${NC} ${GREEN}(recommended)${NC}"
+				echo ""
+				method_choice=""
+				prompt "${BOLD}Select method${NC} ${BLUE}(1 recommended / 2 / 3)${NC}: " method_choice
+				case "$method_choice" in
+				2) method="source" ;;
+				3) method="apt" ;;
+				*) method="direct" ;;
+				esac
 			fi
 		fi
+	fi
+
+	# Interactive APT choice on a host without apt support: fall back cleanly.
+	if [ "$method" = "apt" ] && [ "$apt_ok" != true ] && [ "$force_apt_only" != "apt_only" ]; then
+		log_warn "APT is not available on this OS; falling back to the GitHub release binary."
+		method="direct"
 	fi
 
 	if [ "$method" = "apt" ]; then
@@ -3676,11 +3939,8 @@ wings_apt_package_name() {
 	fi
 }
 
-install_wings_direct() {
-	log_info "Downloading AegisOneWings binary..."
-	curl -L -o /usr/local/bin/aegisonewings "https://github.com/MythicalLTD/AegisOneWings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
-	chmod +x /usr/local/bin/aegisonewings
-
+# Write the systemd unit for a direct/source wings install.
+write_wings_systemd_unit() {
 	cat <<EOF | tee /etc/systemd/system/aegisonewings.service >/dev/null
 [Unit]
 Description=AegisOneWings Daemon
@@ -3702,9 +3962,53 @@ StandardError=journal
 [Install]
 WantedBy=multi-user.target
 EOF
+}
 
-	systemctl daemon-reload
-	systemctl enable aegisonewings
+# Download the AegisOneWings binary from the GitHub repo releases (or build
+# it when AEGISONE_LOCAL_DIR is set). Returns 1 on failure.
+download_wings_binary_from_github() {
+	local arch tmp
+	arch="$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
+	if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "${AEGISONE_LOCAL_DIR}/wings/go.mod" ]; then
+		log_info "Building AegisOneWings from local checkout: ${AEGISONE_LOCAL_DIR}/wings"
+		if ! command -v go >/dev/null 2>&1; then
+			log_error "Go is not installed; cannot build Wings from source. Install Go or unset AEGISONE_LOCAL_DIR to download the release binary."
+			return 1
+		fi
+		tmp="$(mktemp -d)"
+		if (cd "${AEGISONE_LOCAL_DIR}/wings" && CGO_ENABLED=0 go build -trimpath -o "$tmp/aegisonewings" .) >>"$LOG_FILE" 2>&1; then
+			install -m 0755 "$tmp/aegisonewings" /usr/local/bin/aegisonewings
+			rm -rf "$tmp"
+			return 0
+		fi
+		log_error "Failed to build AegisOneWings (see log)."
+		rm -rf "$tmp"
+		return 1
+	fi
+	local url="https://github.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/releases/latest/download/wings_linux_${arch}"
+	log_info "Downloading AegisOneWings from ${url}..."
+	tmp="$(mktemp)"
+	if ! curl -fL --retry 3 -o "$tmp" "$url"; then
+		log_error "Failed to download ${url}. Check the GitHub release exists and this host has network access (or build from a local checkout with --local)."
+		rm -f "$tmp"
+		return 1
+	fi
+	install -m 0755 "$tmp" /usr/local/bin/aegisonewings
+	rm -f "$tmp"
+}
+
+install_wings_direct() {
+	if ! download_wings_binary_from_github; then
+		return 1
+	fi
+	write_wings_systemd_unit
+	systemctl daemon-reload >/dev/null 2>&1 || true
+	systemctl enable aegisonewings >/dev/null 2>&1 || true
+}
+
+install_wings_source() {
+	# Same artifact as direct, but built from the local/GitHub checkout.
+	install_wings_direct
 }
 
 install_wings_apt() {
@@ -3746,6 +4050,8 @@ install_wings() {
 		if ! install_wings_apt; then
 			return 1
 		fi
+	elif [ "$DAEMON_INSTALL_METHOD" = "source" ]; then
+		install_wings_source
 	else
 		install_wings_direct
 	fi
@@ -3854,10 +4160,12 @@ update_wings() {
 	fi
 
 	systemctl stop aegisonewings >/dev/null 2>&1 || true
-	log_info "Downloading latest AegisOneWings binary..."
-	curl -L -o /usr/local/bin/aegisonewings "https://github.com/MythicalLTD/AegisOneWings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
-	chmod +x /usr/local/bin/aegisonewings
-	systemctl start aegisonewings
+	log_info "Updating AegisOneWings binary (GitHub release / local checkout)..."
+	if ! download_wings_binary_from_github; then
+		log_error "AegisOneWings binary update failed."
+		return 1
+	fi
+	systemctl start aegisonewings >/dev/null 2>&1 || true
 
 	log_success "AegisOneWings daemon updated successfully."
 }
@@ -4834,7 +5142,7 @@ install_aegisonecli_direct() {
 	log_info "Detected architecture: $ARCH ($ARCH_NAME)"
 
 	local binary_name="aegisonecli-linux-${ARCH_NAME}"
-	local url="https://github.com/mythicalltd/aegisone/releases/${release}/${binary_name}"
+	local url="https://github.com/anuragbiswas8817-beep/Aegis-One/releases/${release}/${binary_name}"
 	local target="/usr/local/bin/${name}"
 
 	log_info "Downloading: ${binary_name} (${name})"
@@ -5670,7 +5978,7 @@ render_reverse_proxy_template() {
 	local domain="$2"
 	local dest="$3"
 	local local_file="/var/www/aegisone/${relative_path}"
-	local remote_url="https://raw.githubusercontent.com/MythicalLTD/AegisOne/refs/heads/main/${relative_path}"
+	local remote_url="https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/refs/heads/main/${relative_path}"
 	local tmp
 
 	if [ -z "$domain" ]; then
@@ -5858,7 +6166,7 @@ install_aegisone_command() {
 # Handle special "run-script" command
 if [ "$1" = "run-script" ]; then
     echo "Running aegisone installer script..."
-    curl -sSL https://get.aegisone.com/stable.sh | bash
+    curl -sSL https://raw.githubusercontent.com/__AEGISONE_GITHUB_OWNER__/__AEGISONE_GITHUB_REPO__/main/panel/installer/install.bash | bash
     exit $?
 fi
 
@@ -5915,6 +6223,9 @@ else
     docker exec -i "${CONTAINER_NAME}" php cli "$@"
 fi
 EOF
+
+	# Substitute the configured GitHub owner/repo into the generated wrapper
+	sed -i "s#__AEGISONE_GITHUB_OWNER__#${AEGISONE_GITHUB_OWNER}#; s#__AEGISONE_GITHUB_REPO__#${AEGISONE_GITHUB_REPO}#" /usr/local/bin/aegisone 2>/dev/null || true
 
 	# Make it executable
 	chmod +x /usr/local/bin/aegisone
@@ -6244,7 +6555,7 @@ create_backup() {
 AegisOne Backup
 Created: $(date)
 Backup Name: $BACKUP_NAME
-Version: $(grep -oP 'image: ghcr.io/mythicalltd/aegisone-backend:\K[^\s]+' /var/www/aegisone/docker-compose.yml 2>/dev/null || echo "unknown")
+Version: $(grep -oP "image: ghcr.io/${AEGISONE_GITHUB_OWNER:-anuragbiswas8817-beep}/aegisone-backend:\\K[^\\s]+" /var/www/aegisone/docker-compose.yml 2>/dev/null || echo "unknown")
 Backup Method: Volume-only backup (safest and most reliable)
 Volumes Backed Up: $VOLUMES_FOUND
 Database: Backed up via mariadb_data volume (raw files)
@@ -6752,7 +7063,7 @@ Created: $(date)
 Migration Name: $MIGRATION_NAME
 Source Server: $(hostname)
 Source IP: $(curl -s ifconfig.me 2>/dev/null || echo "Unknown")
-Version: $(grep -oP 'image: ghcr.io/mythicalltd/aegisone-backend:\K[^\s]+' /var/www/aegisone/docker-compose.yml 2>/dev/null || echo "unknown")
+Version: $(grep -oP "image: ghcr.io/${AEGISONE_GITHUB_OWNER:-anuragbiswas8817-beep}/aegisone-backend:\\K[^\\s]+" /var/www/aegisone/docker-compose.yml 2>/dev/null || echo "unknown")
 Backup Method: Volume-only backup (safest and most reliable)
 
 IMPORTANT: This is a migration package for moving AegisOne to another server.
@@ -7031,7 +7342,7 @@ import_migration() {
 				log_info "Downloading docker-compose.yml..."
 				COMPOSE_URL=$(get_compose_file_url)
 				if ! run_with_spinner "Downloading docker-compose.yml" "docker-compose.yml downloaded." \
-					curl -fsSL -o /var/www/aegisone/docker-compose.yml "$COMPOSE_URL"; then
+					fetch_compose_file_from_github /var/www/aegisone/docker-compose.yml; then
 					log_error "Failed to download docker-compose.yml"
 					return 1
 				fi
@@ -7203,7 +7514,7 @@ ghcr_tag_exists() {
 resolve_published_image_tag() {
 	local image_name="$1"
 	local preferred_tag="$2"
-	local repo="mythicalltd/${image_name}"
+	local repo="${AEGISONE_GITHUB_OWNER}/${image_name}"
 
 	# Stable / floating tags - trust as-is
 	case "$preferred_tag" in
@@ -7265,24 +7576,24 @@ modify_compose_for_dev() {
 
 	# Use sed to replace image tags
 	# Replace backend image
-	sed -i "s|image: .*mythicalltd/aegisone-backend:latest|image: ${registry_base}/mythicalltd/aegisone-backend:${resolved_backend}|g" "$compose_file"
-	sed -i "s|image: .*mythicalltd/aegisone-backend:.*|image: ${registry_base}/mythicalltd/aegisone-backend:${resolved_backend}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-backend:latest|image: ${registry_base}/anuragbiswas8817-beep/aegisone-backend:${resolved_backend}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-backend:.*|image: ${registry_base}/anuragbiswas8817-beep/aegisone-backend:${resolved_backend}|g" "$compose_file"
 
 	# Replace legacy frontend image (pre-frontendv2 compose files)
-	sed -i "s|image: .*mythicalltd/aegisone-frontend:latest|image: ${registry_base}/mythicalltd/aegisone-frontend:${resolved_frontend}|g" "$compose_file"
-	sed -i "s|image: .*mythicalltd/aegisone-frontend:.*|image: ${registry_base}/mythicalltd/aegisone-frontend:${resolved_frontend}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-frontend:latest|image: ${registry_base}/anuragbiswas8817-beep/aegisone-frontend:${resolved_frontend}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-frontend:.*|image: ${registry_base}/anuragbiswas8817-beep/aegisone-frontend:${resolved_frontend}|g" "$compose_file"
 
 	# Replace frontendv2 image (current 1.4+ compose)
-	sed -i "s|image: .*mythicalltd/aegisone-frontendv2:latest|image: ${registry_base}/mythicalltd/aegisone-frontendv2:${resolved_frontendv2}|g" "$compose_file"
-	sed -i "s|image: .*mythicalltd/aegisone-frontendv2:.*|image: ${registry_base}/mythicalltd/aegisone-frontendv2:${resolved_frontendv2}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-frontendv2:latest|image: ${registry_base}/anuragbiswas8817-beep/aegisone-frontendv2:${resolved_frontendv2}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-frontendv2:.*|image: ${registry_base}/anuragbiswas8817-beep/aegisone-frontendv2:${resolved_frontendv2}|g" "$compose_file"
 
 	# Replace MCP image
-	sed -i "s|image: .*mythicalltd/aegisone-mcp:latest|image: ${registry_base}/mythicalltd/aegisone-mcp:${resolved_mcp}|g" "$compose_file"
-	sed -i "s|image: .*mythicalltd/aegisone-mcp:.*|image: ${registry_base}/mythicalltd/aegisone-mcp:${resolved_mcp}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-mcp:latest|image: ${registry_base}/anuragbiswas8817-beep/aegisone-mcp:${resolved_mcp}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-mcp:.*|image: ${registry_base}/anuragbiswas8817-beep/aegisone-mcp:${resolved_mcp}|g" "$compose_file"
 
 	# Replace async-runner image
-	sed -i "s|image: .*mythicalltd/aegisone-async-runner:latest|image: ${registry_base}/mythicalltd/aegisone-async-runner:${resolved_runner}|g" "$compose_file"
-	sed -i "s|image: .*mythicalltd/aegisone-async-runner:.*|image: ${registry_base}/mythicalltd/aegisone-async-runner:${resolved_runner}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-async-runner:latest|image: ${registry_base}/anuragbiswas8817-beep/aegisone-async-runner:${resolved_runner}|g" "$compose_file"
+	sed -i "s|image: .*anuragbiswas8817-beep/aegisone-async-runner:.*|image: ${registry_base}/anuragbiswas8817-beep/aegisone-async-runner:${resolved_runner}|g" "$compose_file"
 
 	log_success "docker-compose.yml modified for dev images"
 }
@@ -7319,7 +7630,276 @@ get_compose_file_url() {
 		branch="${DEV_BRANCH:-develop}"
 	fi
 
-	echo "https://raw.githubusercontent.com/MythicalLTD/AegisOne/refs/heads/${branch}/${compose_file}"
+	echo "https://raw.githubusercontent.com/${AEGISONE_GITHUB_OWNER}/${AEGISONE_GITHUB_REPO}/refs/heads/${branch}/panel/${compose_file}"
+}
+
+# Download a compose file from the GitHub monorepo (raw), or copy it from a
+# local checkout. Returns 1 when neither source produced the file.
+fetch_compose_file_from_github() {
+	local dest="$1"
+	local compose_name=""
+	compose_name="$(basename "$(get_compose_file_url)")"
+	if [ -n "${AEGISONE_LOCAL_DIR:-}" ] && [ -f "${AEGISONE_LOCAL_DIR}/panel/${compose_name}" ]; then
+		log_info "Using docker-compose file from local checkout: ${AEGISONE_LOCAL_DIR}/panel/${compose_name}"
+		cp -f "${AEGISONE_LOCAL_DIR}/panel/${compose_name}" "$dest"
+		return 0
+	fi
+	curl -fsSL -o "$dest" "$(get_compose_file_url)"
+}
+
+# Resolve per-release image tags from git tags (composer.json "version").
+get_git_image_tag() {
+	local tag_dir="${1:-/var/www/aegisone}"
+	if [ -f "${tag_dir}/backend/composer.json" ]; then
+		grep -m1 '"version"' "${tag_dir}/backend/composer.json" | sed -E 's/.*"version"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/' | sed -E 's/^v//' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+' || true
+		return 0
+	fi
+	true
+}
+
+# Install the panel tree into /var/www/aegisone from the GitHub monorepo
+# tarball (or the local checkout), preserving an existing .env.
+stage_panel_tree_from_github() {
+	local dest="${1:-/var/www/aegisone}"
+	local stage
+	stage="$(mktemp -d)"
+	log_step "Fetching panel files from GitHub..."
+	if ! aegisone_fetch_repo_tree "$stage"; then
+		rm -rf "$stage"
+		log_error "Could not fetch the panel files (see log). Set AEGISONE_LOCAL_DIR to a checkout to install offline."
+		return 1
+	fi
+	if ! aegisone_copy_panel_tree "$stage" "$dest"; then
+		rm -rf "$stage"
+		return 1
+	fi
+	rm -rf "$stage"
+	log_success "Panel files installed to ${dest}."
+}
+
+# --- Panel CLI helpers (docker or source install) -------------------------
+aegisone_panel_cli() {
+	if [ -f /var/www/aegisone/.install_mode ] && grep -qi source /var/www/aegisone/.install_mode; then
+		(cd /var/www/aegisone/backend && php cli "$@")
+	elif docker ps --format '{{.Names}}' 2>/dev/null | grep -qx aegisone_backend; then
+		docker exec -i aegisone_backend php cli "$@"
+	elif [ -f /var/www/aegisone/backend/cli ]; then
+		(cd /var/www/aegisone/backend && php cli "$@")
+	else
+		return 127
+	fi
+}
+
+# Run the panel CLI and print ONLY its stdout. Human-readable CLI output
+# (panels, banners) goes to stderr and is kept in the log.
+aegisone_panel_cli_json() {
+	local out rc
+	out="$(aegisone_panel_cli "$@" 2>>"$LOG_FILE")"
+	rc=$?
+	if [ $rc -ne 0 ]; then
+		printf '%s' "$out" >&2
+		return $rc
+	fi
+	printf '%s' "$out"
+}
+
+# stdin: JSON array of nodes -> print id of first node whose .fqdn == $1
+aegisone_json_node_id_by_fqdn() {
+	local wanted="$1"
+	if command -v jq >/dev/null 2>&1; then
+		jq -r --arg f "$wanted" '[.[] | select(type == "object") | select(.fqdn == $f) | .id][0] // empty' 2>/dev/null
+		return 0
+	fi
+	if command -v python3 >/dev/null 2>&1; then
+		python3 -c 'import json,sys; d=json.load(sys.stdin); print(next((str(x.get("id","")) for x in d if isinstance(x,dict) and x.get("fqdn")==sys.argv[1]), ""), end="")' "$wanted" 2>/dev/null
+		return 0
+	fi
+	if command -v php >/dev/null 2>&1; then
+		AEGISONE_JSON_FQDN="$wanted" php -r '$d=json_decode(file_get_contents("php://stdin"),true); foreach((array)$d as $x){ if(is_array($x)&&($x["fqdn"]??null)===getenv("AEGISONE_JSON_FQDN")){ echo $x["id"]; break; } }' 2>/dev/null
+		return 0
+	fi
+	grep -o "\"id\"[[:space:]]*:[[:space:]]*\"*[0-9]*\"*[^}]*\"fqdn\"[[:space:]]*:[[:space:]]*\"${wanted}\"" | head -n1 | grep -o '[0-9][0-9]*' | head -n1
+}
+
+# stdin: nodes health JSON -> print .status of the node with .id == $1
+aegisone_json_node_status() {
+	local wanted="$1"
+	if command -v jq >/dev/null 2>&1; then
+		jq -r --argjson id "$wanted" '[.[] | select(type == "object") | select(.id == $id) | .status][0] // empty' 2>/dev/null
+		return 0
+	fi
+	if command -v python3 >/dev/null 2>&1; then
+		python3 -c 'import json,sys; d=json.load(sys.stdin); print(next((str(x.get("status","")) for x in d if isinstance(x,dict) and str(x.get("id"))==sys.argv[1]), ""), end="")' "$wanted" 2>/dev/null
+		return 0
+	fi
+	if command -v php >/dev/null 2>&1; then
+		AEGISONE_JSON_ID="$wanted" php -r '$d=json_decode(file_get_contents("php://stdin"),true); foreach((array)$d as $x){ if(is_array($x)&&(string)($x["id"]??"")===getenv("AEGISONE_JSON_ID")){ echo $x["status"]??""; break; } }' 2>/dev/null
+		return 0
+	fi
+	grep -o "\"id\"[[:space:]]*:[[:space:]]*\"${wanted}\"[^}]*\"status\"[[:space:]]*:[[:space:]]*\"[^\"]*\"" | grep -o '"status"[[:space:]]*:[[:space:]]*"[^"]*"' | sed 's/.*:"//;s/"$//' | head -n1
+}
+
+# --- Local node initializer ------------------------------------------------
+# Creates (or reuses) a Location + Node in the panel via the panel CLI,
+# configures this host's Wings with the returned join-data, starts the
+# daemon and waits until the panel sees it online. Idempotent unless
+# --force is given (then fresh daemon credentials are minted).
+initialize_local_node() {
+	local force="${1:-}"
+	log_step "Initializing local node (location + node + wings configure)..."
+
+	# The panel backend may still be booting after a fresh install.
+	local _wait_ready=false _ready_attempt
+	for _ready_attempt in $(seq 1 30); do
+		if aegisone_panel_cli_json locations list --type=game --json >/dev/null 2>&1; then
+			_wait_ready=true
+			break
+		fi
+		sleep 5
+	done
+	if [ "$_wait_ready" != true ]; then
+		log_error "Panel CLI is not reachable on this host (backend not running yet?)."
+		log_error "Wait for the panel to finish starting, then re-run with --local-node."
+		return 1
+	fi
+
+	local panel_url="" candidate_ip="" bracketed=""
+	panel_url="${AEGISONE_PANEL_URL:-}"
+	if [ -z "$panel_url" ]; then
+		candidate_ip="${PUBLIC_IPV6:-${PUBLIC_IPV4:-}}"
+		if [ -z "$candidate_ip" ]; then
+			candidate_ip="$(hostname -I 2>/dev/null | awk '{print $1}')"
+		fi
+		candidate_ip="$(printf '%s' "$candidate_ip" | tr -d '[:space:]')"
+		if [ -n "$candidate_ip" ]; then
+			bracketed="$(aegisone_bracket_host "$candidate_ip")"
+			panel_url="http://${bracketed}:${AEGISONE_PANEL_PORT:-4831}"
+		fi
+	fi
+
+	local location_name="${AEGISONE_LOCAL_LOCATION_NAME:-Local}"
+	local node_name="${AEGISONE_LOCAL_NODE_NAME:-Local Wings}"
+	local fqdn="${AEGISONE_LOCAL_FQDN:-}"
+	local scheme="${AEGISONE_LOCAL_SCHEME:-http}"
+	local panel_scheme="${scheme}"
+	if [ -n "$panel_url" ]; then
+		case "$panel_url" in
+		https://*) panel_scheme="https" ;;
+		http://*) panel_scheme="http" ;;
+		*) panel_url="http://${panel_url}" ;;
+		esac
+		if [ -z "$fqdn" ]; then
+			fqdn="$(printf '%s' "$panel_url" | sed -E 's#^[a-zA-Z]+://##; s#/.*##; s#:[0-9]+$##; s#^\[##; s#\]$##')"
+		fi
+	fi
+	if [ -z "$fqdn" ]; then
+		fqdn="localhost"
+	fi
+	if [ "${#fqdn}" -gt 255 ] || [ "${fqdn}" != "${fqdn//[[:space:]]/}" ]; then
+		log_error "Invalid node FQDN: '${fqdn}'"
+		return 1
+	fi
+
+	log_info "Panel URL: ${panel_url:-<unset>} (node fqdn: ${fqdn}, scheme: ${scheme})"
+
+	# 1. Location (create unless a game location with that name exists)
+	local location_id=""
+	location_id="$(aegisone_panel_cli_json locations list --type=game --json 2>/dev/null | aegisone_json_id_by_name "$location_name" || true)"
+	if [ -z "$location_id" ] || ! [[ "$location_id" =~ ^[0-9]+$ ]]; then
+		log_info "Creating location '${location_name}'..."
+		location_id="$(aegisone_panel_cli_json locations create "$location_name" --type=game --json 2>/dev/null | aegisone_json_str "location.id" || true)"
+	fi
+	if [ -z "$location_id" ] || ! [[ "$location_id" =~ ^[0-9]+$ ]]; then
+		log_error "Could not determine the location id for '${location_name}'."
+		return 1
+	fi
+	log_info "Location '${location_name}' ready (id ${location_id})."
+
+	# 2. Node (create unless one already exists for this fqdn)
+	local existing_id=""
+	if [ "$force" != "force" ]; then
+		existing_id="$(aegisone_panel_cli_json nodes list --search="$fqdn" --type=game --json 2>/dev/null | aegisone_json_node_id_by_fqdn "$fqdn" || true)"
+	fi
+	if [ -n "$existing_id" ] && [[ "$existing_id" =~ ^[0-9]+$ ]]; then
+		log_warn "Node for ${fqdn} already exists (id ${existing_id}); reusing it."
+		log_warn "Its join credentials are only printed once at creation; re-run with --force to mint fresh ones,"
+		log_warn "or configure this Wings manually from the panel node page."
+		return 1
+	fi
+
+	local node_json=""
+	log_info "Creating node '${node_name}' for ${fqdn}..."
+	node_json="$(aegisone_panel_cli_json nodes create "$node_name" --json --location-id="$location_id" --fqdn="$fqdn" --scheme="$scheme" --daemon-port="${AEGISONE_LOCAL_DAEMON_PORT:-8080}" --sftp-port="${AEGISONE_LOCAL_SFTP_PORT:-2022}" --public-ip-v4="${PUBLIC_IPV4:-}" --public-ip-v6="${PUBLIC_IPV6:-}" --description="Auto: ${panel_url:-local}" 2>/dev/null || true)"
+	local node_id node_uuid node_token_id node_token daemon_port sftp_port
+	node_id="$(printf '%s' "$node_json" | aegisone_json_str "node.id")"
+	node_uuid="$(printf '%s' "$node_json" | aegisone_json_str "node.uuid")"
+	node_token_id="$(printf '%s' "$node_json" | aegisone_json_str "node.daemon_token_id")"
+	node_token="$(printf '%s' "$node_json" | aegisone_json_str "node.daemon_token")"
+	daemon_port="$(printf '%s' "$node_json" | aegisone_json_str "node.daemonListen")"
+	sftp_port="$(printf '%s' "$node_json" | aegisone_json_str "node.daemonSFTP")"
+	if [ -z "$node_id" ] || [ -z "$node_uuid" ] || [ -z "$node_token_id" ] || [ -z "$node_token" ]; then
+		log_error "Node creation did not return join credentials (see log): ${node_json}"
+		return 1
+	fi
+	log_success "Node created (id ${node_id}, uuid ${node_uuid})."
+
+	# 3. Configure this host's Wings with the join-data
+	local join_data join_file
+	detect_public_ips >/dev/null 2>&1 || true
+	if [ -z "$panel_url" ]; then
+		candidate_ip="${PUBLIC_IPV6:-${PUBLIC_IPV4:-}}"
+		candidate_ip="$(printf '%s' "$candidate_ip" | tr -d '[:space:]')"
+		if [ -n "$candidate_ip" ]; then
+			bracketed="$(aegisone_bracket_host "$candidate_ip")"
+			panel_url="http://${bracketed}:${AEGISONE_PANEL_PORT:-4831}"
+		fi
+	fi
+	if [ -z "$panel_url" ]; then
+		panel_url="http://localhost:${AEGISONE_PANEL_PORT:-4831}"
+	fi
+	if [ -z "$daemon_port" ]; then
+		daemon_port="${AEGISONE_LOCAL_DAEMON_PORT:-8080}"
+	fi
+	if [ -z "$sftp_port" ]; then
+		sftp_port="${AEGISONE_LOCAL_SFTP_PORT:-2022}"
+	fi
+	# Remote query port mirrors the daemon port in this initializer.
+	join_data="$(printf 'uuid: %s\ntoken_id: %s\ntoken: %s\nremote: %s\napi:\n  port: %s\nremote_query:\n  timeout: 30\n' \
+		"$node_uuid" "$node_token_id" "$node_token" "$panel_url" "$daemon_port")"
+	join_file="$(mktemp)"
+	printf '%s' "$join_data" >"$join_file"
+	chmod 600 "$join_file"
+
+	log_info "Configuring AegisOneWings with panel join-data (${panel_url})..."
+	if ! aegisonewings configure --join-data "$join_file" --install-service >>"$LOG_FILE" 2>&1; then
+		log_error "Wings configure failed; see ${LOG_FILE}."
+		rm -f "$join_file"
+		return 1
+	fi
+	rm -f "$join_file"
+
+	# 4. Start the daemon and wait until the panel sees the node online
+	systemctl daemon-reload >/dev/null 2>&1 || true
+	systemctl restart aegisonewings >/dev/null 2>&1 || systemctl start aegisonewings >/dev/null 2>&1 || true
+	log_info "Waiting for the node to come online..."
+	local attempt online=false
+	for attempt in $(seq 1 30); do
+		local health_status=""
+		health_status="$(aegisone_panel_cli_json nodes health --json 2>/dev/null | aegisone_json_node_status "$node_id" || true)"
+		if [ "$health_status" = "ok" ] || [ "$health_status" = "online" ]; then
+			online=true
+			break
+		fi
+		sleep 2
+	done
+	if [ "$online" = true ]; then
+		log_success "Local node '${node_name}' is online (panel sees node ${node_id} healthy)."
+		log_info "Panel: ${panel_url}"
+	else
+		log_warn "Node created and Wings configured, but the panel has not reported it online yet."
+		log_warn "Check: systemctl status aegisonewings; aegisone nodes health"
+	fi
+	return 0
 }
 
 # Docker-only flow
@@ -8077,14 +8657,14 @@ if [ -f /etc/os-release ]; then
 		fi
 	elif [ "$COMPONENT_TYPE" = "2" ]; then
 		# Wings operations
-		while [[ ! "$INST_TYPE" =~ ^[1-4]$ ]]; do
+		while [[ ! "$INST_TYPE" =~ ^[1-5]$ ]]; do
 			show_wings_menu
 			echo ""
-			prompt "${BOLD}${CYAN}Select operation${NC} ${BLUE}(1/2/3/4)${NC}: " INST_TYPE
-			if [[ ! "$INST_TYPE" =~ ^[1-4]$ ]]; then
+			prompt "${BOLD}${CYAN}Select operation${NC} ${BLUE}(1/2/3/4/5)${NC}: " INST_TYPE
+			if [[ ! "$INST_TYPE" =~ ^[1-5]$ ]]; then
 				echo ""
 				echo -e "${RED}${BOLD}✗ Invalid input!${NC}"
-				echo -e "${YELLOW}Please enter ${BOLD}1${NC} (Install), ${BOLD}2${NC} (Uninstall), ${BOLD}3${NC} (Update), or ${BOLD}4${NC} (Backup Manager)${NC}"
+				echo -e "${YELLOW}Please enter ${BOLD}1${NC} (Install), ${BOLD}2${NC} (Uninstall), ${BOLD}3${NC} (Update), ${BOLD}4${NC} (Backup Manager), or ${BOLD}5${NC} (Initialize Local Node)${NC}"
 				echo ""
 				sleep 2
 			fi
@@ -8638,9 +9218,15 @@ if [ -f /etc/os-release ]; then
 		setup_host_docker_updater
 
 		if [ ! -f /var/www/aegisone/docker-compose.yml ]; then
+			# GitHub/local checkout: fetch the whole panel tree into /var/www/aegisone
+			# first (compose, backend, frontend assets). Skipped when a compose
+			# file already exists (update/repair flows keep their own copy).
+			stage_panel_tree_from_github "/var/www/aegisone" || exit 1
+		fi
+		if [ ! -f /var/www/aegisone/docker-compose.yml ]; then
 			COMPOSE_URL=$(get_compose_file_url)
 			if ! run_with_spinner "Downloading docker-compose.yml for AegisOne" "docker-compose.yml downloaded." \
-				curl -fsSL -o /var/www/aegisone/docker-compose.yml "$COMPOSE_URL"; then
+				fetch_compose_file_from_github /var/www/aegisone/docker-compose.yml; then
 				exit 1
 			fi
 		fi
@@ -9050,6 +9636,15 @@ if [ -f /etc/os-release ]; then
 		echo ""
 
 		log_success "Panel installation completed successfully!"
+
+		if [ "$LOCAL_NODE" = true ]; then
+			if ! wings_is_installed; then
+				install_wings || log_warn "Wings install failed; skipping local node initialization."
+			fi
+			if wings_is_installed; then
+				initialize_local_node || log_warn "Local node initialization failed; see log at $LOG_FILE"
+			fi
+		fi
 		if [ "$USE_DEV" = true ]; then
 			log_warn "DEVELOPMENT RELEASE: This is a dev build and may be unstable."
 		fi
@@ -9325,13 +9920,13 @@ if [ -f /etc/os-release ]; then
 		COMPOSE_URL=$(get_compose_file_url)
 		if [ ! -f /var/www/aegisone/docker-compose.yml ]; then
 			if ! run_with_spinner "Downloading docker-compose.yml for AegisOne" "docker-compose.yml downloaded." \
-				curl -fsSL -o /var/www/aegisone/docker-compose.yml "$COMPOSE_URL"; then
+				fetch_compose_file_from_github /var/www/aegisone/docker-compose.yml; then
 				upload_logs_on_fail
 				exit 1
 			fi
 		else
 			if ! run_with_spinner "Refreshing docker-compose.yml from upstream" "docker-compose.yml refreshed." \
-				curl -fsSL -o /var/www/aegisone/docker-compose.yml "$COMPOSE_URL"; then
+				fetch_compose_file_from_github /var/www/aegisone/docker-compose.yml; then
 				log_warn "Could not refresh compose file; keeping existing copy."
 			fi
 		fi
@@ -9578,7 +10173,9 @@ if [ -f /etc/os-release ]; then
 		fi
 		log_success "Wings installation finished. See log at $LOG_FILE"
 
-		if [ "${AEGISONE_WINGS_SKIP_CONFIGURE:-}" = "true" ]; then
+		if [ "$LOCAL_NODE" = true ]; then
+			initialize_local_node || exit 1
+		elif [ "${AEGISONE_WINGS_SKIP_CONFIGURE:-}" = "true" ]; then
 			log_info "AegisOneWings binary is ready. Run ${BOLD}aegisonewings configure${NC} on this server to finish setup."
 		else
 			run_aegisonewings_configure_wizard "${AEGISONE_PANEL_URL:-}"
@@ -9610,6 +10207,17 @@ if [ -f /etc/os-release ]; then
 			exit 1
 		fi
 		exit 0
+	elif [ "$COMPONENT_TYPE" = "2" ] && [ "$INST_TYPE" = "5" ]; then
+		# Local Node Initializer (location -> node -> configure -> online)
+		if ! wings_is_installed; then
+			install_wings || { log_error "Wings installation failed. See log at $LOG_FILE"; exit 1; }
+		fi
+		if initialize_local_node; then
+			log_success "Local node initialized. See log at $LOG_FILE"
+		else
+			log_error "Local node initialization failed. See log at $LOG_FILE"
+			exit 1
+		fi
 	elif [ "$COMPONENT_TYPE" = "2" ] && [ "$INST_TYPE" = "4" ]; then
 		# Wings Backup Manager
 		WINGS_BACKUP_ACTION=""

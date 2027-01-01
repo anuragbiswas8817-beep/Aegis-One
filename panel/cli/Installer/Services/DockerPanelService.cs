@@ -198,9 +198,9 @@ public static class DockerPanelService
         var rewritten = 0;
         foreach (var image in Images)
         {
-            var pattern = $@"^(?<key>[ \t]+image:[ \t]*)[""']?(?:[^\s""'#]+/)?mythicalltd/{Regex.Escape(image)}(?::[^\s""'#@]+)?(?:@[^\s""'#]+)?[""']?(?=[ \t]*(?:#|\r?$))";
+            var pattern = $@"^(?<key>[ \t]+image:[ \t]*)[""']?(?:[^\s""'#]+/)?anuragbiswas8817-beep/{Regex.Escape(image)}(?::[^\s""'#@]+)?(?:@[^\s""'#]+)?[""']?(?=[ \t]*(?:#|\r?$))";
             if (!Regex.IsMatch(text, pattern, RegexOptions.Multiline)) continue;
-            text = Regex.Replace(text, pattern, match => $"{match.Groups["key"].Value}{registry}/mythicalltd/{image}:{requested}", RegexOptions.Multiline);
+            text = Regex.Replace(text, pattern, match => $"{match.Groups["key"].Value}{registry}/anuragbiswas8817-beep/{image}:{requested}", RegexOptions.Multiline);
             rewritten++;
             log($"{image} → {requested}");
         }

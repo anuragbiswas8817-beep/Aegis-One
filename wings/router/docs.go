@@ -16,7 +16,7 @@ package router
 // @in query
 // @name token
 // @contact.name Mythical Ltd
-// @contact.url https://github.com/mythicalltd/aegisonewings
+// @contact.url https://github.com/anuragbiswas8817-beep/Aegis-One/wings
 // @produce json
 // @produce text/plain
 type docStub struct{}

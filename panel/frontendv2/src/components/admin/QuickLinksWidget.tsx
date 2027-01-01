@@ -184,7 +184,7 @@ export function QuickLinksWidget({ onClearCache, isClearingCache }: QuickLinksWi
             name: t('admin.quick_links.support_discord'),
             description: t('admin.quick_links.support_discord_desc'),
             icon: MessageSquare,
-            href: 'https://discord.mythical.systems',
+            href: 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues',
             color: 'text-primary',
             bg: 'bg-primary/10',
             border: 'border-primary/20',
