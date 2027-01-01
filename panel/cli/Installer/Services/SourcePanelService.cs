@@ -484,6 +484,27 @@ public static class SourcePanelService
         }
     }
 
+    /// <summary>
+    /// The GitHub repo is a monorepo (panel/ + wings/ + Quilld/); after a checkout/reset the
+    /// panel files sit under PanelDir/panel. Flatten them into PanelDir so BackendDir
+    /// (PanelDir/backend) exists, mirroring installer/source/init/panel.bash. No-op for
+    /// legacy flat checkouts where backend/composer.json is already at the panel root.
+    /// </summary>
+    private static async Task FlattenMonorepoAsync(SourceLayout l, Action<string> log)
+    {
+        var nested = Path.Combine(l.PanelDir, "panel");
+        if (!File.Exists(Path.Combine(nested, "backend", "composer.json"))) return;
+        if (File.Exists(Path.Combine(l.BackendDir, "composer.json"))) return;
+        log("Detected monorepo layout; flattening panel/ into the panel folder.");
+        // tar pipe preserves modes/symlinks, like the bash installer.
+        var flat = await Shell.RunAsync("bash", new[] { "-c", $"cd {Quote(nested)} && tar -cf - . | tar -xf - -C {Quote(l.PanelDir)}" }, log);
+        if (!flat.Ok) throw new InstallerException("Flattening the monorepo layout failed.", $"See {InstallLog.Path}");
+        foreach (var dir in new[] { nested, Path.Combine(l.PanelDir, "wings"), Path.Combine(l.PanelDir, "Quilld") })
+        {
+            if (Directory.Exists(dir)) Directory.Delete(dir, true);
+        }
+    }
+
     /// <summary>www-data owns what the panel writes; the rest stays readable.</summary>
     public static async Task FixPermissionsAsync(SourceLayout l)
     {
