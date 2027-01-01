@@ -1,3 +1,4 @@
+using System.Text.Json;
 using AegisOneCli.Installer.Core;
 using AegisOneCli.Installer.Platform;
 
@@ -156,7 +157,9 @@ public static class WingsService
     {
         var arch = sys.IsX64 ? "amd64" : sys.IsArm64 ? "arm64"
             : throw new InstallerException($"No AegisOneWings binary is published for {sys.Machine}.");
-        var url = $"https://github.com/anuragbiswas8817-beep/Aegis-One/releases/latest/download/wings_linux_{arch}";
+        var asset = $"wings_linux_{arch}";
+        var url = await LatestWingsUrlAsync(asset, log)
+            ?? $"https://github.com/anuragbiswas8817-beep/Aegis-One/releases/latest/download/{asset}";
         await Download.ToFileAsync(url, Binary, log, note);
         Unix.Chmod(Binary, (UnixFileMode)0b111_101_101);
 
@@ -184,6 +187,43 @@ public static class WingsService
             """);
         await Shell.RunAsync("systemctl", new[] { "daemon-reload" }, log);
         await Shell.RunAsync("systemctl", new[] { "enable", "aegisonewings" }, log);
+    }
+
+    /// <summary>
+    /// Wings binaries are published on wings-vX.Y.Z releases, not on the panel's
+    /// latest release, so releases/latest/download/… 404s for them. Resolve the
+    /// newest stable wings-v* release that carries the asset.
+    /// </summary>
+    private static async Task<string?> LatestWingsUrlAsync(string asset, Action<string> log)
+    {
+        const string repo = "anuragbiswas8817-beep/Aegis-One";
+        try
+        {
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+            http.DefaultRequestHeaders.UserAgent.ParseAdd("aegisonecli");
+            var json = await http.GetStringAsync($"https://api.github.com/repos/{repo}/releases?per_page=100");
+            using var doc = JsonDocument.Parse(json);
+            foreach (var rel in doc.RootElement.EnumerateArray())
+            {
+                var tag = rel.GetProperty("tag_name").GetString() ?? "";
+                if (!tag.StartsWith("wings-v", StringComparison.Ordinal)) continue;
+                if (rel.GetProperty("prerelease").GetBoolean()) continue;
+                foreach (var a in rel.GetProperty("assets").EnumerateArray())
+                {
+                    if (a.GetProperty("name").GetString() == asset)
+                    {
+                        var resolved = $"https://github.com/{repo}/releases/download/{tag}/{asset}";
+                        log($"Using {resolved}");
+                        return resolved;
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            log($"Could not resolve the latest Wings release ({ex.Message}); falling back to latest/download.");
+        }
+        return null;
     }
 
     public static async Task UpdateAsync(SystemInfo sys, Action<string> log, Action<string> note)
