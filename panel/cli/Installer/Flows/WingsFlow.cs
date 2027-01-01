@@ -92,11 +92,16 @@ public static class WingsFlow
             _ when !Apt.Available => InstallMethod.Direct,
             _ => Ask.Select("Install method", new List<Choice<InstallMethod>>
             {
-                new(InstallMethod.Apt, "APT repository", "(recommended: package-managed updates)"),
-                new(InstallMethod.Direct, "Direct binary", "(GitHub download, manual updates)"),
+                new(InstallMethod.Direct, "Direct binary", "(recommended: GitHub download)"),
+                new(InstallMethod.Apt, "APT repository", "(package-managed updates; needs apt.aegisone.org)"),
             }),
         };
         if (method == InstallMethod.Apt && !Apt.Available) method = InstallMethod.Direct;
+        if (method == InstallMethod.Apt && !await Apt.RepoReachableAsync())
+        {
+            AnsiConsole.MarkupLine("[yellow]The AegisOne APT repository (apt.aegisone.org) is not reachable yet; using the GitHub binary instead.[/]");
+            method = InstallMethod.Direct;
+        }
 
         var channelEnv = (InstallerOptions.Env("AEGISONE_WINGS_CHANNEL") ?? InstallerOptions.Env("AEGISONE_DAEMON_CHANNEL"))?.ToLowerInvariant();
         var nightly = method == InstallMethod.Apt && (channelEnv switch

@@ -9,6 +9,13 @@ public static class Apt
 
     public static bool Available => Shell.CommandExists("apt-get") && Shell.CommandExists("dpkg");
 
+    /// <summary>True when apt.aegisone.org resolves. The repo is not live yet, so APT installs must fall back to GitHub binaries instead of failing on the key import.</summary>
+    public static async Task<bool> RepoReachableAsync()
+    {
+        if (!Shell.CommandExists("getent")) return true; // cannot tell; let apt try
+        return await Shell.SucceedsAsync("getent", "hosts", "apt.aegisone.org");
+    }
+
     public static async Task<bool> IsInstalledAsync(string package)
     {
         var r = await Shell.RunAsync("dpkg-query", new[] { "-W", "-f=${Status}", package });
