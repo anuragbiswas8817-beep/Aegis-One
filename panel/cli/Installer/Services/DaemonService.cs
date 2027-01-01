@@ -68,6 +68,9 @@ public static class DaemonService
     public static async Task InstallAsync(Daemon d, bool nightly, Action<string> log)
     {
         if (!Apt.Available) throw new InstallerException($"{d.Title} is distributed through APT and needs Debian/Ubuntu.");
+        if (!await Apt.RepoReachableAsync())
+            throw new InstallerException("The AegisOne APT repository (apt.aegisone.org) is not reachable yet.",
+                $"Install {d.Title} with the bash installer and choose its GitHub download method, then re-run.");
         if (d == Daemon.Tail && !IsProxmoxHost())
             throw new InstallerException("AegisOneTail must run on a Proxmox VE node.", "Run the installer on the Proxmox host itself, not inside a guest.");
 
