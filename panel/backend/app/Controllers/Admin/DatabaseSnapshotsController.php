@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -1028,7 +1028,7 @@ class DatabaseSnapshotsController
             }
 
             // Write SQL to temporary file and use mysql command to import
-            // This properly handles multi-line statements, comments, and all SQL (like MythicalDash)
+            // This properly handles multi-line statements, comments, and all SQL (like AegisOneDash)
             $tempFile = sys_get_temp_dir() . '/aegisone_restore_' . uniqid() . '.sql';
             if (file_put_contents($tempFile, $sql) === false) {
                 throw new \Exception('Failed to write temporary SQL file');

@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -39,7 +39,7 @@ import {
     extractInstalledPlugins,
     formatPrice,
     hasPluginUpdate,
-    mythicCloudErrorMessage,
+    aegisoneCloudErrorMessage,
     parseBlobError,
     pluginIdentifier,
     resolveInstallVersion,
@@ -100,7 +100,7 @@ export default function ProductDetailPage() {
                 setItem(null);
             }
         } catch (err) {
-            toast.error(mythicCloudErrorMessage(err, t('admin.marketplace.plugins.detail.load_failed'), t));
+            toast.error(aegisoneCloudErrorMessage(err, t('admin.marketplace.plugins.detail.load_failed'), t));
             setItem(null);
         } finally {
             setLoading(false);
@@ -182,7 +182,7 @@ export default function ProductDetailPage() {
             setTab('reviews');
             await load();
         } catch (err) {
-            toast.error(mythicCloudErrorMessage(err, t('admin.marketplace.plugins.detail.review_failed'), t));
+            toast.error(aegisoneCloudErrorMessage(err, t('admin.marketplace.plugins.detail.review_failed'), t));
         } finally {
             setSavingReview(false);
         }
@@ -203,7 +203,7 @@ export default function ProductDetailPage() {
             setTab('questions');
             await load();
         } catch (err) {
-            toast.error(mythicCloudErrorMessage(err, t('admin.marketplace.plugins.detail.question_failed'), t));
+            toast.error(aegisoneCloudErrorMessage(err, t('admin.marketplace.plugins.detail.question_failed'), t));
         } finally {
             setSavingQuestion(false);
         }

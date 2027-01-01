@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -60,7 +60,7 @@ class PluginSettingsApiTest extends TestCase
             'email' => 'fpsettings' . $suffix . '@example.com',
             'password' => password_hash('TestPassword123', PASSWORD_BCRYPT),
             'role_id' => 4,
-            'avatar' => 'https://cdn.mythical.systems/aegisone/logo.png',
+            'avatar' => 'https://cdn.example.com/aegisone/logo.png',
             'remember_token' => bin2hex(random_bytes(16)),
         ]);
 

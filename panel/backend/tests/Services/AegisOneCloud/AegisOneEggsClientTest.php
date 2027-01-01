@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -18,34 +18,34 @@
 namespace App\Tests\Services\AegisOneCloud;
 
 use PHPUnit\Framework\TestCase;
-use App\Services\AegisOneCloud\MythicEggsClient;
+use App\Services\AegisOneCloud\AegisOneEggsClient;
 
-class MythicEggsClientTest extends TestCase
+class AegisOneEggsClientTest extends TestCase
 {
     public function testConstructorTrimsTrailingSlashFromInjectedBaseUrl(): void
     {
-        $client = new MythicEggsClient('https://eggs.example.org/');
+        $client = new AegisOneEggsClient('https://eggs.example.org/');
         $this->assertSame('https://eggs.example.org', $client->getBaseUrl());
     }
 
     public function testDefaultProdAndDevBaseUrlConstants(): void
     {
-        $this->assertSame('https://eggs.mythicalsystems.org', MythicEggsClient::DEFAULT_PROD_BASE_URL);
-        $this->assertSame('https://eggs-dev.mythicalsystems.org', MythicEggsClient::DEFAULT_DEV_BASE_URL);
+        $this->assertSame('https://eggs.mythicalsystems.org', AegisOneEggsClient::DEFAULT_PROD_BASE_URL);
+        $this->assertSame('https://eggs-dev.mythicalsystems.org', AegisOneEggsClient::DEFAULT_DEV_BASE_URL);
     }
 
     public function testEggResourcePathEncodesIdAndSuffix(): void
     {
-        $this->assertSame('eggs/42', MythicEggsClient::eggResourcePath(42));
-        $this->assertSame('eggs/my%2Fegg', MythicEggsClient::eggResourcePath('my/egg'));
-        $this->assertSame('eggs/42/download', MythicEggsClient::eggResourcePath(42, 'download'));
-        $this->assertSame('eggs/abc/reviews', MythicEggsClient::eggResourcePath('abc', '/reviews'));
+        $this->assertSame('eggs/42', AegisOneEggsClient::eggResourcePath(42));
+        $this->assertSame('eggs/my%2Fegg', AegisOneEggsClient::eggResourcePath('my/egg'));
+        $this->assertSame('eggs/42/download', AegisOneEggsClient::eggResourcePath(42, 'download'));
+        $this->assertSame('eggs/abc/reviews', AegisOneEggsClient::eggResourcePath('abc', '/reviews'));
     }
 
     public function testPaginateCatalogListFiltersSortsAndPages(): void
     {
-        $client = new MythicEggsClient('https://eggs.example.org');
-        $method = new \ReflectionMethod(MythicEggsClient::class, 'paginateCatalogList');
+        $client = new AegisOneEggsClient('https://eggs.example.org');
+        $method = new \ReflectionMethod(AegisOneEggsClient::class, 'paginateCatalogList');
 
         $eggs = [
             ['id' => 'a', 'name' => 'Alpha', 'category' => 'minecraft', 'channel' => 'stable', 'downloadCount' => 1, 'description' => ''],
@@ -74,8 +74,8 @@ class MythicEggsClientTest extends TestCase
 
     public function testPaginateCatalogListClampsPerPageAndEmptyQuery(): void
     {
-        $client = new MythicEggsClient('https://eggs.example.org');
-        $method = new \ReflectionMethod(MythicEggsClient::class, 'paginateCatalogList');
+        $client = new AegisOneEggsClient('https://eggs.example.org');
+        $method = new \ReflectionMethod(AegisOneEggsClient::class, 'paginateCatalogList');
 
         $eggs = [
             ['id' => '1', 'name' => 'One', 'downloadCount' => 0],

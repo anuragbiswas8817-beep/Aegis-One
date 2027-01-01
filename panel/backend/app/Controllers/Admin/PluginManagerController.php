@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -2380,7 +2380,7 @@ not the plugin manager hence that won't add the symlinks!";
  *
  * MIT License
  *
- * Copyright (c) 2025 MythicalSystems
+ * Copyright (c) 2025 AegisOne
  * Copyright (c) 2025 Cassian Gherman (NaysKutzu)
  * Copyright (c) 2018 - 2021 Dane Everitt <dane@daneeveritt.com> and Contributors
  *
@@ -2429,7 +2429,7 @@ return function (RouteCollection \$routes): void {
  *
  * MIT License
  *
- * Copyright (c) 2025 MythicalSystems
+ * Copyright (c) 2025 AegisOne
  * Copyright (c) 2025 Cassian Gherman (NaysKutzu)
  * Copyright (c) 2018 - 2021 Dane Everitt <dane@daneeveritt.com> and Contributors
  *
@@ -2489,7 +2489,7 @@ class ExampleController
  *
  * MIT License
  *
- * Copyright (c) 2025 MythicalSystems
+ * Copyright (c) 2025 AegisOne
  * Copyright (c) 2025 Cassian Gherman (NaysKutzu)
  * Copyright (c) 2018 - 2021 Dane Everitt <dane@daneeveritt.com> and Contributors
  *
@@ -2731,7 +2731,7 @@ HTML;
  *
  * MIT License
  *
- * Copyright (c) 2025 MythicalSystems
+ * Copyright (c) 2025 AegisOne
  * Copyright (c) 2025 Cassian Gherman (NaysKutzu)
  * Copyright (c) 2018 - 2021 Dane Everitt <dane@daneeveritt.com> and Contributors
  *

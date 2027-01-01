@@ -5,7 +5,7 @@ This file is part of AegisOne.
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -120,8 +120,8 @@ export function WebSpaceHostingSetupWizard({ webNodeId, className }: WebSpaceHos
     }
 
     const docUrl = step.doc_anchor
-        ? `https://github.com/MythicalSystems/AegisOne/blob/main/${data.doc_path}#${step.doc_anchor}`
-        : `https://github.com/MythicalSystems/AegisOne/blob/main/${data.doc_path}`;
+        ? `https://github.com/AegisOne/AegisOne/blob/main/${data.doc_path}#${step.doc_anchor}`
+        : `https://github.com/AegisOne/AegisOne/blob/main/${data.doc_path}`;
 
     return (
         <div className={cn('border-border/50 bg-card/60 overflow-hidden rounded-lg border shadow-sm', className)}>

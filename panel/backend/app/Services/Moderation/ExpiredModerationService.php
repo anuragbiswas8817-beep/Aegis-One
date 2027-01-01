@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -262,7 +262,7 @@ class ExpiredModerationService
 
     private static function appUrl(): string
     {
-        return (string) App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
+        return (string) App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com');
     }
 
     private static function logger(): \App\Logger\LoggerFactory

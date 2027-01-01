@@ -3,7 +3,7 @@ using System.Net;
 namespace AegisOneCli.Installer.Services;
 
 /// <summary>
-/// Reads data from mythicalsystems.org, a Laravel + Inertia app, the way its own frontend does: a GET with
+/// Reads data from aegisone.org, a Laravel + Inertia app, the way its own frontend does: a GET with
 /// <c>X-Inertia: true</c> and a partial reload header, so the answer is JSON with only the props asked for instead of
 /// the whole HTML page. Inertia answers 409 when the asset version is unknown and names the current one in
 /// <c>X-Inertia-Version</c>; that is learned once per run and reused.

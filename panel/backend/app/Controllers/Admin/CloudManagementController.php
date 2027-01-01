@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -29,7 +29,7 @@ use Symfony\Component\HttpFoundation\Response;
 use App\Services\AegisOneCloud\AegisOneCloudClient;
 use App\Services\AegisOneCloud\AegisOnePremium;
 use App\Plugins\Events\Events\CloudManagementEvent;
-use App\Services\AegisOneCloud\MythicMemberResolver;
+use App\Services\AegisOneCloud\AegisOneMemberResolver;
 use App\Services\AegisOneCloud\AegisOneCloudException;
 
 #[OA\Schema(
@@ -315,14 +315,14 @@ class CloudManagementController
             $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_LAST_ROTATED, $timestamp);
 
             // AegisOneCloud-issued API keys must come from OAuth; never substitute random values here
-            // Mythic-issued callback keys must come from OAuth; never invent them here.
+            // AegisOne-issued callback keys must come from OAuth; never invent them here.
             $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, null);
             $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, null);
             $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_LAST_ROTATED, null);
             $config->setSetting(ConfigInterface::AEGISONECLOUD_LAST_SYNCED_AT, null);
 
             $user = $request->attributes->get('user');
-            MythicMemberResolver::clearLinkState();
+            AegisOneMemberResolver::clearLinkState();
             AegisOnePremium::clear();
             $this->logCloudActivity(
                 $request,
@@ -383,12 +383,12 @@ class CloudManagementController
             // Get panel information
             $panelName = $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
             // app_url may exist in DB as an empty string, which bypasses the default argument to getSetting()
-            $panelUrl = trim((string) ($config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems') ?? ''));
+            $panelUrl = trim((string) ($config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com') ?? ''));
             if ($panelUrl === '') {
                 $panelUrl = rtrim($request->getSchemeAndHttpHost() . $request->getBasePath(), '/');
             }
             if ($panelUrl === '') {
-                $panelUrl = 'https://aegisone.mythical.systems';
+                $panelUrl = 'https://aegisone.example.com';
             }
             $logoUrl = $config->getSetting(ConfigInterface::APP_LOGO_WHITE, 'https://github.com/aegisone-com.png');
 
@@ -419,7 +419,7 @@ class CloudManagementController
                 );
             }
 
-            // OAuth lives on my.mythicalsystems.org Panel API is panels.mythicalsystems.org
+            // OAuth lives on my.aegisone.org Panel API is panels.aegisone.org
             $callbackUrl = rtrim($panelUrl, '/') . '/admin/cloud-management/finish';
             $oauth2BaseUrl = AegisOneCloudClient::resolveOAuthUrl();
             $params = [
@@ -500,10 +500,10 @@ class CloudManagementController
             );
         }
 
-        // Mythic finish contract:
+        // AegisOne finish contract:
         // public_identity_key + private_key = panel FCPUB/FCPRIV (X-Panel-* auth)
-        // cloud_api_key + cloud_api_secret = optional Mythic→panel ACCESS keys
-        // mythic_user_id / user_uuid + team_uuid = required identity linkage
+        // cloud_api_key + cloud_api_secret = optional AegisOne→panel ACCESS keys
+        // aegisone_user_id / user_uuid + team_uuid = required identity linkage
         $identityPublic = trim((string) (
             $payload['public_identity_key']
             ?? $payload['panel_public_key']
@@ -514,7 +514,7 @@ class CloudManagementController
             ?? ''
         ));
 
-        // Prefer explicit private_key as identity when Mythic sent public_identity_key,
+        // Prefer explicit private_key as identity when AegisOne sent public_identity_key,
         // or when the value is clearly an FCPRIV key.
         $rawPrivate = trim((string) ($payload['private_key'] ?? ''));
         if ($identityPrivate === '' && $rawPrivate !== '') {
@@ -539,8 +539,8 @@ class CloudManagementController
             }
         }
 
-        $mythicUserId = trim((string) (
-            $payload['mythic_user_id']
+        $aegisoneUserId = trim((string) (
+            $payload['aegisone_user_id']
             ?? $payload['user_uuid']
             ?? $payload['authorizer_user_id']
             ?? $payload['user_id']
@@ -573,9 +573,9 @@ class CloudManagementController
             );
         }
 
-        if ($mythicUserId === '' || $teamUuid === '') {
+        if ($aegisoneUserId === '' || $teamUuid === '') {
             return ApiResponse::error(
-                'Missing required OAuth params: mythic_user_id (or user_uuid) and team_uuid.',
+                'Missing required OAuth params: aegisone_user_id (or user_uuid) and team_uuid.',
                 'MISSING_LINK_IDENTITY',
                 400
             );
@@ -622,13 +622,13 @@ class CloudManagementController
             $user = $request->attributes->get('user');
             $aegisoneUuid = is_array($user) ? trim((string) ($user['uuid'] ?? '')) : '';
 
-            MythicMemberResolver::persistLinkIdentity(
+            AegisOneMemberResolver::persistLinkIdentity(
                 $teamUuid,
-                $mythicUserId,
+                $aegisoneUserId,
                 $aegisoneUuid !== '' ? $aegisoneUuid : null,
                 [
-                    'mythic_user_email' => $payload['mythic_user_email'] ?? null,
-                    'mythic_user_name' => $payload['mythic_user_name'] ?? null,
+                    'aegisone_user_email' => $payload['aegisone_user_email'] ?? null,
+                    'aegisone_user_name' => $payload['aegisone_user_name'] ?? null,
                     'team_name' => $payload['team_name'] ?? null,
                     'team_slug' => $payload['team_slug'] ?? null,
                     'cloud_id' => $payload['cloud_id'] ?? null,
@@ -640,34 +640,34 @@ class CloudManagementController
             try {
                 $client = new AegisOneCloudClient();
                 if ($client->isConfigured()) {
-                    $sync = MythicMemberResolver::syncTeamMembers(
+                    $sync = AegisOneMemberResolver::syncTeamMembers(
                         $client,
                         $aegisoneUuid !== '' ? $aegisoneUuid : null
                     );
                     $membersSynced = (int) ($sync['synced'] ?? 0);
 
                     try {
-                        $summaryClient = $mythicUserId !== ''
-                            ? $client->withMemberUserUuid($mythicUserId)
+                        $summaryClient = $aegisoneUserId !== ''
+                            ? $client->withMemberUserUuid($aegisoneUserId)
                             : $client;
                         AegisOnePremium::persistFromSummary($summaryClient->getSummary());
                     } catch (\Throwable $premiumException) {
                         AegisOnePremium::retainOnUpstreamFailure($premiumException);
                         $this->app->getLogger()->warning(
-                            'Mythic OAuth save succeeded but Premium entitlement sync failed: ' . $premiumException->getMessage()
+                            'AegisOne OAuth save succeeded but Premium entitlement sync failed: ' . $premiumException->getMessage()
                         );
                     }
                 }
             } catch (\Throwable $syncException) {
                 $this->app->getLogger()->warning(
-                    'Mythic OAuth save succeeded but member sync failed: ' . $syncException->getMessage()
+                    'AegisOne OAuth save succeeded but member sync failed: ' . $syncException->getMessage()
                 );
             }
 
             $this->logCloudActivity(
                 $request,
                 'oauth2_cloud_credentials_saved',
-                'Mythic Cloud OAuth finish identity keys + mythic_user_id + team_uuid saved'
+                'AegisOne Cloud OAuth finish identity keys + aegisone_user_id + team_uuid saved'
             );
 
             global $eventManager;
@@ -683,7 +683,7 @@ class CloudManagementController
                         'stored_by' => $user,
                         'source' => 'oauth2_callback',
                         'team_uuid' => $teamUuid,
-                        'mythic_user_id' => $mythicUserId,
+                        'aegisone_user_id' => $aegisoneUserId,
                     ]
                 );
             }
@@ -693,7 +693,7 @@ class CloudManagementController
                 'timestamp' => $timestamp,
                 'linked' => true,
                 'team_uuid' => $teamUuid,
-                'mythic_user_id' => $mythicUserId,
+                'aegisone_user_id' => $aegisoneUserId,
                 'members_synced' => $membersSynced,
                 'access_keys_stored' => $accessPublic !== '' && $accessPrivate !== '',
             ], 'Cloud credentials saved successfully', 200);
@@ -706,8 +706,8 @@ class CloudManagementController
 
     #[OA\Post(
         path: '/api/admin/cloud/disconnect',
-        summary: 'Disconnect Mythic Cloud link',
-        description: 'Fully clear Mythic link state (identity keys, access keys, team, authorizer, member map) so the panel acts as never linked.',
+        summary: 'Disconnect AegisOne Cloud link',
+        description: 'Fully clear AegisOne link state (identity keys, access keys, team, authorizer, member map) so the panel acts as never linked.',
         tags: ['Admin - AegisOneCloud'],
         requestBody: new OA\RequestBody(
             required: false,
@@ -736,7 +736,7 @@ class CloudManagementController
         try {
             $config = $this->app->getConfig();
 
-            // Full wipe act as if Mythic was never linked.
+            // Full wipe act as if AegisOne was never linked.
             $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, null);
             $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, null);
             $config->setSetting(ConfigInterface::AEGISONECLOUD_ACCESS_LAST_ROTATED, null);
@@ -745,13 +745,13 @@ class CloudManagementController
             $config->setSetting(ConfigInterface::AEGISONECLOUD_CLOUD_LAST_ROTATED, null);
             $config->setSetting(ConfigInterface::AEGISONECLOUD_LAST_SYNCED_AT, null);
             $config->setSetting(ConfigInterface::AEGISONECLOUD_RELINK_PENDING_AT, null);
-            MythicMemberResolver::clearLinkState();
+            AegisOneMemberResolver::clearLinkState();
             AegisOnePremium::clear();
 
             $this->logCloudActivity(
                 $request,
                 'disconnect_cloud',
-                'Mythic Cloud fully disconnected (identity + access + link metadata wiped)'
+                'AegisOne Cloud fully disconnected (identity + access + link metadata wiped)'
             );
 
             return ApiResponse::success([
@@ -766,18 +766,18 @@ class CloudManagementController
                     'private_key' => '',
                     'last_rotated_at' => null,
                 ],
-            ], 'Mythic Cloud disconnected', 200);
+            ], 'AegisOne Cloud disconnected', 200);
         } catch (\Throwable $exception) {
-            $this->app->getLogger()->error('Failed to disconnect Mythic Cloud: ' . $exception->getMessage());
+            $this->app->getLogger()->error('Failed to disconnect AegisOne Cloud: ' . $exception->getMessage());
 
-            return ApiResponse::error('Failed to disconnect Mythic Cloud', 'CLOUD_DISCONNECT_FAILED', 500);
+            return ApiResponse::error('Failed to disconnect AegisOne Cloud', 'CLOUD_DISCONNECT_FAILED', 500);
         }
     }
 
     #[OA\Put(
         path: '/api/admin/cloud/settings',
-        summary: 'Update Mythic Cloud client settings',
-        description: 'Configure Panel API base URL, OAuth URL, and module flags. Mythic member ids are resolved automatically never collected from admins.',
+        summary: 'Update AegisOne Cloud client settings',
+        description: 'Configure Panel API base URL, OAuth URL, and module flags. AegisOne member ids are resolved automatically never collected from admins.',
         tags: ['Admin - AegisOneCloud'],
         requestBody: new OA\RequestBody(
             required: true,
@@ -808,11 +808,11 @@ class CloudManagementController
             return ApiResponse::error('Invalid JSON payload provided.', 'INVALID_JSON_PAYLOAD', 400);
         }
 
-        // Reject manual Mythic user-id writes mapping is automatic via OAuth + email sync.
+        // Reject manual AegisOne user-id writes mapping is automatic via OAuth + email sync.
         if (array_key_exists('member_user_uuid', $payload)) {
             return ApiResponse::error(
-                MythicMemberResolver::UNMAPPED_MESSAGE,
-                'MANUAL_MYTHIC_USER_ID_REJECTED',
+                AegisOneMemberResolver::UNMAPPED_MESSAGE,
+                'MANUAL_AEGISONE_USER_ID_REJECTED',
                 400
             );
         }
@@ -849,17 +849,17 @@ class CloudManagementController
                 }
             }
 
-            return ApiResponse::success($this->settingsPayload($request), 'Mythic Cloud settings updated', 200);
+            return ApiResponse::success($this->settingsPayload($request), 'AegisOne Cloud settings updated', 200);
         } catch (\Throwable $exception) {
-            $this->app->getLogger()->error('Failed to update Mythic Cloud settings: ' . $exception->getMessage());
+            $this->app->getLogger()->error('Failed to update AegisOne Cloud settings: ' . $exception->getMessage());
 
-            return ApiResponse::error('Failed to update Mythic Cloud settings', 'CLOUD_SETTINGS_UPDATE_FAILED', 500);
+            return ApiResponse::error('Failed to update AegisOne Cloud settings', 'CLOUD_SETTINGS_UPDATE_FAILED', 500);
         }
     }
 
     #[OA\Get(
         path: '/api/admin/cloud/settings',
-        summary: 'Get Mythic Cloud client settings',
+        summary: 'Get AegisOne Cloud client settings',
         tags: ['Admin - AegisOneCloud'],
         responses: [
             new OA\Response(response: 200, description: 'Settings fetched'),
@@ -874,15 +874,15 @@ class CloudManagementController
                 'cloud_disabled' => true,
                 'has_access_keys' => false,
                 'has_identity_keys' => false,
-            ], 'Mythic Cloud is disabled on demo instances', 200);
+            ], 'AegisOne Cloud is disabled on demo instances', 200);
         }
 
-        return ApiResponse::success($this->settingsPayload($request), 'Mythic Cloud settings fetched', 200);
+        return ApiResponse::success($this->settingsPayload($request), 'AegisOne Cloud settings fetched', 200);
     }
 
     #[OA\Post(
         path: '/api/admin/cloud/members/sync',
-        summary: 'Sync Mythic team members for email → id mapping',
+        summary: 'Sync AegisOne team members for email → id mapping',
         tags: ['Admin - AegisOneCloud'],
         responses: [
             new OA\Response(response: 200, description: 'Members synced'),
@@ -898,7 +898,7 @@ class CloudManagementController
             $client = new AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return ApiResponse::error(
-                    'Mythic Cloud credentials are not configured. Connect Mythic Cloud first.',
+                    'AegisOne Cloud credentials are not configured. Connect AegisOne Cloud first.',
                     'CLOUD_CREDENTIALS_NOT_CONFIGURED',
                     503
                 );
@@ -906,7 +906,7 @@ class CloudManagementController
 
             $user = $request->attributes->get('user');
             $aegisoneUuid = is_array($user) ? trim((string) ($user['uuid'] ?? '')) : '';
-            $result = MythicMemberResolver::syncTeamMembers(
+            $result = AegisOneMemberResolver::syncTeamMembers(
                 $client,
                 $aegisoneUuid !== '' ? $aegisoneUuid : null
             );
@@ -914,17 +914,17 @@ class CloudManagementController
             return ApiResponse::success([
                 'synced' => $result['synced'],
                 'synced_at' => $result['map']['synced_at'] ?? gmdate('c'),
-            ], 'Mythic team members synced', 200);
+            ], 'AegisOne team members synced', 200);
         } catch (\Throwable $exception) {
-            $this->app->getLogger()->error('Failed to sync Mythic team members: ' . $exception->getMessage());
+            $this->app->getLogger()->error('Failed to sync AegisOne team members: ' . $exception->getMessage());
 
-            return ApiResponse::error('Failed to sync Mythic team members', 'CLOUD_MEMBER_SYNC_FAILED', 500);
+            return ApiResponse::error('Failed to sync AegisOne team members', 'CLOUD_MEMBER_SYNC_FAILED', 500);
         }
     }
 
     #[OA\Post(
         path: '/api/admin/cloud/sync',
-        summary: 'Sync Mythic summary and purchases',
+        summary: 'Sync AegisOne summary and purchases',
         description: 'Pulls /panel/summary and /panel/products using stored FCPUB/FCPRIV and refreshes local cache.',
         tags: ['Admin - AegisOneCloud']
     )]
@@ -958,15 +958,15 @@ class CloudManagementController
     private function settingsPayload(?Request $request = null): array
     {
         $config = $this->app->getConfig();
-        $mappedMythicId = MythicMemberResolver::resolveFromRequest($request);
+        $mappedAegisOneId = AegisOneMemberResolver::resolveFromRequest($request);
         $linkedAt = $config->getSetting(ConfigInterface::AEGISONECLOUD_LINKED_AT, null);
         $teamUuid = $config->getSetting(ConfigInterface::AEGISONECLOUD_TEAM_UUID, '') ?: null;
-        $mythicUserId = $config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_MYTHIC_USER_ID, '') ?: null;
+        $aegisoneUserId = $config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_AEGISONE_USER_ID, '') ?: null;
         $hasIdentity = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, '') ?? '')) !== ''
             && trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PRIVATE_KEY, '') ?? '')) !== '';
         $hasAccess = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, '') ?? '')) !== ''
             && trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, '') ?? '')) !== '';
-        $linked = $hasIdentity && ($linkedAt || ($teamUuid && $mythicUserId));
+        $linked = $hasIdentity && ($linkedAt || ($teamUuid && $aegisoneUserId));
 
         return [
             'api_base_url' => AegisOneCloudClient::resolveBaseUrl(),
@@ -980,11 +980,11 @@ class CloudManagementController
             'team_slug' => $config->getSetting(ConfigInterface::AEGISONECLOUD_TEAM_SLUG, '') ?: null,
             'cloud_id' => $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_ID, '') ?: null,
             'cloud_name' => $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_NAME, '') ?: null,
-            'mythic_user_id' => $mythicUserId,
-            'mythic_user_email' => $config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_EMAIL, '') ?: null,
-            'mythic_user_name' => $config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_NAME, '') ?: null,
-            'current_user_mapped' => $mappedMythicId !== null,
-            'current_user_mythic_id' => $mappedMythicId,
+            'aegisone_user_id' => $aegisoneUserId,
+            'aegisone_user_email' => $config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_EMAIL, '') ?: null,
+            'aegisone_user_name' => $config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_NAME, '') ?: null,
+            'current_user_mapped' => $mappedAegisOneId !== null,
+            'current_user_aegisone_id' => $mappedAegisOneId,
             'marketplace_enabled' => ($config->getSetting(ConfigInterface::AEGISONECLOUD_MARKETPLACE_ENABLED, 'true') ?? 'true') === 'true',
             'eggs_enabled' => ($config->getSetting(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED, 'true') ?? 'true') === 'true',
             'pastes_enabled' => ($config->getSetting(ConfigInterface::AEGISONECLOUD_PASTES_ENABLED, 'true') ?? 'true') === 'true',

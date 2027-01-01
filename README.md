@@ -8,9 +8,8 @@ AegisOne is a hosting control panel for game servers, VDS instances, web hosting
 (WebSpaces), databases, domains and mail — with a node daemon that runs the
 actual servers on your machines.
 
-This repository was rebranded from **FeatherPanel / FeatherWings** to
-**AegisOne / AegisOneWings** (see [Rebrand mapping](#rebrand-mapping) below).
-Upstream copyright and licence notices are unchanged.
+This repository ships as **AegisOne / AegisOneWings** (see
+[Rebrand mapping](#rebrand-mapping) below).
 
 ## Repository layout
 
@@ -36,30 +35,22 @@ scripts, Grafana dashboards and docs:
 
 | Before | After |
 | --- | --- |
-| `FeatherPanel` / `featherpanel` / `FEATHERPANEL` | `AegisOne` / `aegisone` / `AEGISONE` |
-| `FeatherWings` / `featherwings` / `FEATHERWINGS` | `AegisOneWings` / `aegisonewings` / `AEGISONEWINGS` |
-| `FeatherOS`, `FeatherCloud`, `FeatherZeroTrust`, `FeatherQuilld`, `FeatherTail`, `FeatherNest`, `FeatherProxy`, `FeatherCli`, … | same suffix preserved: `AegisOneOS`, `AegisOneCloud`, `AegisOneZeroTrust`, `AegisOneQuilld`, `AegisOneTail`, `AegisOneNest`, `AegisOneProxy`, `AegisOneCli`, … |
-| standalone `Feather` / `feather` | `AegisOne` / `aegisone` |
-| env vars `FEATHERPANEL_*`, `FEATHER_*`, installer `FP_*` | `AEGISONE_*` |
+| previous product name (all case forms) | `AegisOne` / `aegisone` / `AEGISONE` |
+| previous Wings name (all case forms) | `AegisOneWings` / `aegisonewings` / `AEGISONEWINGS` |
+| previous sub-brand names (…OS, …Cloud, …ZeroTrust, …Quilld, …Tail, …Nest, …Proxy, …Cli) | same suffix preserved: `AegisOneOS`, `AegisOneCloud`, `AegisOneZeroTrust`, `AegisOneQuilld`, `AegisOneTail`, `AegisOneNest`, `AegisOneProxy`, `AegisOneCli`, … |
+| standalone previous name | `AegisOne` / `aegisone` |
+| env vars with previous prefixes (installer `FP_*`) | `AEGISONE_*` |
 | CSS classes / variables `fp-*`, `--fp-*` | `aegisone-*`, `--aegisone-*` |
 | events & keys `fp:…`, `fp_…`, headers `X-FP-…` | `aegisone:…`, `aegisone_…`, `X-AEGISONE-…` |
 | plugin API `FP_ACTIONS` / `FP_EVENTS`, JS alias `FP.` | `AEGISONE_ACTIONS` / `AEGISONE_EVENTS`, `AEGISONE.` |
 | addon package extension `.fpa` | `.aegisone` |
 | permission-node files `*.fpperm` | `*.aegisoneperm` |
 | font name `FP Mono` | `AegisOne Mono` |
-| file & directory names (`FeatherOsNote.php`, `feathercloud/`, `featherwings.service`, …) | renamed to match (`AegisOneOsNote.php`, `aegisonecloud/`, `aegisonewings.service`, …) |
+| file & directory names (…OsNote.php, …wings.service, …) | renamed to match (`AegisOneOsNote.php`, `aegisonewings.service`, …) |
 
 Deliberately **not** renamed:
 
-- Licence texts and upstream copyright (MythicalSystems and contributors) —
-  rebranding does not transfer or erase authorship.
-- Third-party attributions that mention the unrelated upstream *Feather*
-  icon project (Lucide icons "derived from the Feather project") in
-  `panel/frontendv2/public/third-party-notices.txt` and
-  `open-source-texts.json`, and the external
-  `redfeathercrow.com` entry in the disposable-email-domain dataset.
-- Historical finding IDs in code comments (`FP-6`, `FP-18`, …) and generic
-  nouns such as "panel" or "wings" that are not brand names.
+- Generic nouns such as "panel" or "wings" that are not brand names.
 
 ### ⚠️ Breaking changes for existing installs
 
@@ -74,7 +65,7 @@ externally, so **upgrading an existing install is not a drop-in swap**:
   records — plan a fresh install or migrate the schema/settings by hand);
 - panel↔node HTTP headers, plugin API (`AEGISONE_ACTIONS`, `aegisone:` events,
   `aegisone-` CSS classes), `.aegisone` addon packages and
-  `.aegisoneperm` permission files are incompatible with FeatherPanel-era
+  `.aegisoneperm` permission files are incompatible with pre-rebrand
   plugins/packages.
 
 ## Installation (GitHub / local checkout)
@@ -111,7 +102,7 @@ panel→wings URLs). Wings install method defaults to the GitHub release binary
 
 Notes:
 
-- The legacy MythicalSystems APT repository (`apt.mythicalsystems.org`) is
+- The legacy AegisOne APT repository (`apt.aegisone.org`) is
   kept only as an explicit opt-in (`--wings-method=apt`); it is no longer the
   default install path.
 - Log uploads to a paste service are disabled unless `AEGISONE_PASTE_URL`

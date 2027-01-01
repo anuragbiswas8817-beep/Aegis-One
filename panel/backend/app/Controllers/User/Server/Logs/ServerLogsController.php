@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -248,7 +248,7 @@ class ServerLogsController
 
     #[OA\Post(
         path: '/api/user/servers/{uuidShort}/logs/upload',
-        summary: 'Upload server logs to MythicalSystems Paste',
+        summary: 'Upload server logs to AegisOne Paste',
         description: 'Upload the current server logs to the configured paste service (AEGISONE_PASTE_URL) and return the shareable URL.',
         tags: ['User - Server Logs'],
         parameters: [
@@ -372,7 +372,7 @@ class ServerLogsController
                 'raw' => $uploadResult['raw'],
             ], 'Logs uploaded successfully', 200);
         } catch (\Exception $e) {
-            App::getInstance(true)->getLogger()->error('Failed to upload logs to MythicalSystems Paste: ' . $e->getMessage());
+            App::getInstance(true)->getLogger()->error('Failed to upload logs to AegisOne Paste: ' . $e->getMessage());
 
             return ApiResponse::error('Failed to upload logs: ' . $e->getMessage(), 'UPLOAD_ERROR', 500);
         }
@@ -380,7 +380,7 @@ class ServerLogsController
 
     #[OA\Post(
         path: '/api/user/servers/{uuidShort}/install-logs/upload',
-        summary: 'Upload server installation logs to MythicalSystems Paste',
+        summary: 'Upload server installation logs to AegisOne Paste',
         description: 'Upload the server installation logs to the configured paste service (AEGISONE_PASTE_URL) and return the shareable URL.',
         tags: ['User - Server Logs'],
         parameters: [
@@ -494,7 +494,7 @@ class ServerLogsController
                 'raw' => $uploadResult['raw'],
             ], 'Installation logs uploaded successfully', 200);
         } catch (\Exception $e) {
-            App::getInstance(true)->getLogger()->error('Failed to upload installation logs to MythicalSystems Paste: ' . $e->getMessage());
+            App::getInstance(true)->getLogger()->error('Failed to upload installation logs to AegisOne Paste: ' . $e->getMessage());
 
             return ApiResponse::error('Failed to upload installation logs: ' . $e->getMessage(), 'UPLOAD_ERROR', 500);
         }

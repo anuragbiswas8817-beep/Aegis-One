@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -21,18 +21,18 @@ use App\App;
 use App\Config\ConfigInterface;
 
 /**
- * Team-scoped AegisOne Premium entitlement from Mythic GET /panel/summary.
+ * Team-scoped AegisOne Premium entitlement from AegisOne GET /panel/summary.
  *
- * Authoritative Mythic responses update the cache immediately.
+ * Authoritative AegisOne responses update the cache immediately.
  * Upstream outages keep the last successful grant until expires_at (grace cache).
  * Disconnect / rotate always clears.
  */
 class AegisOnePremium
 {
-    public const MYTHIC_APP_BASE = 'https://my.mythicalsystems.org';
+    public const AEGISONE_APP_BASE = 'https://my.aegisone.org';
 
     /**
-     * How long a successful active grant stays valid if Mythic cannot be reached.
+     * How long a successful active grant stays valid if AegisOne cannot be reached.
      * Refreshed on every successful active sync.
      */
     public const CACHE_GRACE_SECONDS = 7 * 24 * 60 * 60;
@@ -67,7 +67,7 @@ class AegisOnePremium
     }
 
     /**
-     * Persist entitlement from a Mythic /panel/summary payload.
+     * Persist entitlement from a AegisOne /panel/summary payload.
      * Missing entitlement object is treated as an authoritative inactive.
      *
      * @param array<string, mixed> $summary
@@ -98,7 +98,7 @@ class AegisOnePremium
     }
 
     /**
-     * Mythic unreachable or refresh failed: keep cached grant until expires_at.
+     * AegisOne unreachable or refresh failed: keep cached grant until expires_at.
      * Expired grants are retired here so outages past the grace window still fail closed.
      */
     public static function retainOnUpstreamFailure(?\Throwable $error = null): void
@@ -210,7 +210,7 @@ class AegisOnePremium
 
     /**
      * UI customization (AI rename/avatar, remove powered-by, hide version, custom sidebar) is gated on active for now.
-     * Mythic feature flags are reserved; AND them in later when Mythic enables them.
+     * AegisOne feature flags are reserved; AND them in later when AegisOne enables them.
      */
     public static function canCustomizeUi(): bool
     {
@@ -227,10 +227,10 @@ class AegisOnePremium
         $config = App::getInstance(true)->getConfig();
         $slug = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_TEAM_SLUG, '') ?? ''));
         if ($slug !== '') {
-            return self::MYTHIC_APP_BASE . '/' . rawurlencode($slug) . '/aegisone-premium';
+            return self::AEGISONE_APP_BASE . '/' . rawurlencode($slug) . '/aegisone-premium';
         }
 
-        return self::MYTHIC_APP_BASE . '/clouds';
+        return self::AEGISONE_APP_BASE . '/clouds';
     }
 
     /**

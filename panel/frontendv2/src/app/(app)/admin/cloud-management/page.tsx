@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -58,7 +58,7 @@ const GRANTED_SCOPES = [
     'Read linked cloud connection details',
     'Read linked team profile, members, and credit balance',
     'Read team marketplace purchases / licenses and download allowed .aegisone releases',
-    'Browse Mythic egg catalog and download eggs',
+    'Browse AegisOne egg catalog and download eggs',
     'Create pastes/logs under the team paste quota; delete team pastes via API',
     'List issue tracker projects; read/create issues; comment on issues (as mapped team members)',
     'Submit/update/delete product & egg reviews as mapped team members',
@@ -66,12 +66,12 @@ const GRANTED_SCOPES = [
 ] as const;
 
 const NOT_GRANTED_SCOPES = [
-    'Cannot log into Mythic as the user',
+    'Cannot log into AegisOne as the user',
     'Cannot change team billing methods, remove members, or manage invoices',
-    'Cannot read Mythic account passwords / 2FA / session cookies',
+    'Cannot read AegisOne account passwords / 2FA / session cookies',
     'Cannot access unrelated teams',
     'Cannot wipe or take over the AegisOne database outside approved cloud scopes',
-    'Connection can be revoked anytime from here and from Mythic team cloud connections',
+    'Connection can be revoked anytime from here and from AegisOne team cloud connections',
 ] as const;
 
 interface CloudLinkSettings {
@@ -85,9 +85,9 @@ interface CloudLinkSettings {
     team_name?: string | null;
     team_slug?: string | null;
     cloud_name?: string | null;
-    mythic_user_id?: string | null;
-    mythic_user_email?: string | null;
-    mythic_user_name?: string | null;
+    aegisone_user_id?: string | null;
+    aegisone_user_email?: string | null;
+    aegisone_user_name?: string | null;
     current_user_mapped?: boolean;
     last_synced_at?: string | null;
     premium?: {
@@ -227,8 +227,8 @@ export default function CloudManagementPage() {
             const count = response.data?.data?.purchases_count;
             toast.success(
                 typeof count === 'number'
-                    ? `Synced ${count} purchase(s) from Mythic`
-                    : t('ui.admin.cloudManagement.syncedWithMythicCloud'),
+                    ? `Synced ${count} purchase(s) from AegisOne`
+                    : t('ui.admin.cloudManagement.syncedWithAegisOneCloud'),
             );
             await loadStatus();
         } catch (err) {
@@ -238,8 +238,8 @@ export default function CloudManagementPage() {
         }
     };
 
-    const openMythicClouds = () => {
-        window.open('https://my.mythicalsystems.org/clouds', '_blank', 'noopener,noreferrer');
+    const openAegisOneClouds = () => {
+        window.open('https://my.aegisone.org/clouds', '_blank', 'noopener,noreferrer');
     };
 
     const displayTeam =
@@ -295,17 +295,17 @@ export default function CloudManagementPage() {
                                             {t('admin.cloud_management.connection_status.connected_desc')}
                                         </p>
                                         <div className='flex flex-wrap gap-2 pt-1'>
-                                            {linkInfo.mythic_user_email && (
+                                            {linkInfo.aegisone_user_email && (
                                                 <span className='bg-muted text-muted-foreground rounded-md border px-2 py-1 text-xs'>
-                                                    {linkInfo.mythic_user_name
-                                                        ? `${linkInfo.mythic_user_name} · ${linkInfo.mythic_user_email}`
-                                                        : linkInfo.mythic_user_email}
+                                                    {linkInfo.aegisone_user_name
+                                                        ? `${linkInfo.aegisone_user_name} · ${linkInfo.aegisone_user_email}`
+                                                        : linkInfo.aegisone_user_email}
                                                 </span>
                                             )}
-                                            {linkInfo.mythic_user_id && (
+                                            {linkInfo.aegisone_user_id && (
                                                 <span className='bg-muted text-muted-foreground rounded-md border px-2 py-1 font-mono text-xs'>
-                                                    {t('ui.admin.cloudManagement.mythicIDMythicUserId', {
-                                                        mythic_user_id: String(linkInfo.mythic_user_id),
+                                                    {t('ui.admin.cloudManagement.aegisoneIDAegisOneUserId', {
+                                                        aegisone_user_id: String(linkInfo.aegisone_user_id),
                                                     })}
                                                 </span>
                                             )}
@@ -334,7 +334,7 @@ export default function CloudManagementPage() {
                                         )}
                                         {linkInfo.has_access_keys === false && (
                                             <p className='mt-2 text-sm text-amber-600 dark:text-amber-400'>
-                                                {t('ui.admin.cloudManagement.mythicPanelCredentialsCloudApiKey')}
+                                                {t('ui.admin.cloudManagement.aegisonePanelCredentialsCloudApiKey')}
                                             </p>
                                         )}
                                         {linkInfo.last_synced_at && (
@@ -374,7 +374,7 @@ export default function CloudManagementPage() {
                                                 onClick={() =>
                                                     window.open(
                                                         linkInfo.premium?.manage_url ||
-                                                            'https://my.mythicalsystems.org/clouds',
+                                                            'https://my.aegisone.org/clouds',
                                                         '_blank',
                                                         'noopener,noreferrer',
                                                     )
@@ -393,9 +393,9 @@ export default function CloudManagementPage() {
                                                 {t('admin.cloud_management.premium.get_free')}
                                             </Button>
                                         )}
-                                        <Button variant='outline' size='sm' onClick={openMythicClouds}>
+                                        <Button variant='outline' size='sm' onClick={openAegisOneClouds}>
                                             <ExternalLink className='mr-2 h-4 w-4' />
-                                            {t('ui.admin.cloudManagement.openMythicClouds')}
+                                            {t('ui.admin.cloudManagement.openAegisOneClouds')}
                                         </Button>
                                         <Button
                                             variant='outline'

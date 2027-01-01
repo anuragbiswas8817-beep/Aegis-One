@@ -4,8 +4,8 @@ platform: linux
 version: "${NFPM_VERSION}"
 section: admin
 priority: optional
-maintainer: MythicalSystems <support@mythicalsystems.org>
-vendor: MythicalSystems
+maintainer: AegisOne <support@aegisone.org>
+vendor: AegisOne
 description: |-
   AegisOneWings server control plane for AegisOne.
    AegisOneWings manages game servers via Docker and exposes an HTTP API and
@@ -44,7 +44,7 @@ contents:
     file_info:
       mode: 0644
   - src: packaging/aegisonewings.metainfo.xml
-    dst: /usr/share/metainfo/org.mythicalsystems.AegisOneWings.metainfo.xml
+    dst: /usr/share/metainfo/org.aegisone.AegisOneWings.metainfo.xml
     file_info:
       mode: 0644
   - src: packaging/icons/hicolor/

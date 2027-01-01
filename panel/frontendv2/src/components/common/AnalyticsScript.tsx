@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -27,7 +27,7 @@ import {
 import { PANEL_ANALYTICS_EVENT, PANEL_ANALYTICS_UI_EVENT, analyticsPage } from '@/lib/panel-analytics';
 import AnalyticsConsentBanner from '@/components/common/AnalyticsConsentBanner';
 
-export const UMAMI_SCRIPT_URL = 'https://dynhost.mythical.systems/script.js';
+export const UMAMI_SCRIPT_URL = 'https://dynhost.example.com/script.js';
 export const UMAMI_WEBSITE_ID = '71281b01-8c95-4fac-9f58-6d68aac179d7';
 export const UMAMI_TRACKER_ID = 'aegisone-umami-tracker';
 

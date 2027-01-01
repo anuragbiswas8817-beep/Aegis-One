@@ -4,9 +4,9 @@
 
 ### Changed (rebrand to AegisOne)
 
-- The product was renamed from FeatherPanel to **AegisOne**, and Wings from FeatherWings to **AegisOneWings**. Sub-brand suffixes are preserved, e.g. FeatherOS → AegisOneOS, FeatherCloud → AegisOneCloud, FeatherZeroTrust → AegisOneZeroTrust, FeatherQuilld → AegisOneQuilld, FeatherTail → AegisOneTail, FeatherCli → AegisOneCli.
-- **Breaking for existing installs:** environment variables (`FEATHERPANEL_*`/`FEATHER_*` → `AEGISONE_*`, installer `FP_*` → `AEGISONE_*`), database tables/columns/settings keys, HTTP headers (`X-AegisOne-*`, `X-AegisOne-UI-*`), plugin API (`FP_ACTIONS`/`FP_EVENTS` → `AEGISONE_*`, `fp:` events → `aegisone:`, `fp-` CSS classes → `aegisone-`, `.fpa` packages → `.aegisone`, permission files `.fpperm` → `.aegisoneperm`), Docker image/service names and domains were renamed to match. Fresh installs are unaffected; see the rebrand mapping in the repository root `README.md` before upgrading an existing deployment.
-- New emblem logo (repository `assets/logo.png`) replaces the feather artwork everywhere — default panel/PWA logo (`/logo.png`, `/assets/logo.png`), favicons and Apple touch icon, Wings packaging icons and the installer banner.
+- The product now ships as **AegisOne**, and Wings as **AegisOneWings**. Sub-brand suffixes are preserved, e.g. AegisOneOS, AegisOneCloud, AegisOneZeroTrust, AegisOneQuilld, AegisOneTail, AegisOneCli.
+- **Breaking for existing installs:** environment variables (previous env prefixes → `AEGISONE_*`, installer `FP_*` → `AEGISONE_*`), database tables/columns/settings keys, HTTP headers (`X-AegisOne-*`, `X-AegisOne-UI-*`), plugin API (`FP_ACTIONS`/`FP_EVENTS` → `AEGISONE_*`, `fp:` events → `aegisone:`, `fp-` CSS classes → `aegisone-`, `.fpa` packages → `.aegisone`, permission files `.fpperm` → `.aegisoneperm`), Docker image/service names and domains were renamed to match. Fresh installs are unaffected; see the rebrand mapping in the repository root `README.md` before upgrading an existing deployment.
+- New emblem logo (repository `assets/logo.png`) replaces the previous artwork everywhere — default panel/PWA logo (`/logo.png`, `/assets/logo.png`), favicons and Apple touch icon, Wings packaging icons and the installer banner.
 
 ## v1.6.1 STABLE
 
@@ -484,7 +484,7 @@
 - Widget rendering system was improved to more fit the responsive design. by @nayskutzu
 - The api key encryption system was improved to use the new encryption system. by @nayskutzu & @Crackhead-gsk
 - Rewrote how the plugins settings ui works added releams and moved to a full ui rather than a modal! by @nayskutzu
-- The entire telemetry system was reworked to enhance privacy, ensure GDPR compliance, and provide secure error reporting to Mythical. by @nayskutzu
+- The entire telemetry system was reworked to enhance privacy, ensure GDPR compliance, and provide secure error reporting to AegisOne. by @nayskutzu
 - Enhanced handling of Pterodactyl egg file formats with expanded support for additional egg features. by @nayskutzu
 - Redesigned the VDS console to look better on more devices. by @nayskutzu
 - The documentation was improved to be more accurate and up to date on how to create plugins, widgets, events, permissions, and more. by @nayskutzu
@@ -499,7 +499,7 @@
 - Security: block admin privilege escalation via UsersController::update() (role/2FA/session fields require ADMIN_ROOT) and stop leaking daemon tokens from node list/detail responses; harden Node::searchNodes() sort allowlist. by @Crackhead-gsk
 - WebSpace schedule create/update no longer deadlocks MySQL (transaction used a second PDO connection) or hangs the UI waiting on daemon sync. by @nayskutzu
 - Fixed: Missing authorization in ServerUserController::updateServer allowed a low-privilege subuser to perform server reinstalls, wipe files, and change the server egg/spell without the proper subuser permissions. by @nayskutzu
-- Fixed: AegisOneCloud OAuth2 callback previously ran without middleware and skipped the conditional identity check, allowing a single unauthenticated POST to overwrite Mythic-credential integration keys. by @nayskutzu
+- Fixed: AegisOneCloud OAuth2 callback previously ran without middleware and skipped the conditional identity check, allowing a single unauthenticated POST to overwrite AegisOne-credential integration keys. by @nayskutzu
 - Multiple text validation issues were fixed. by @nayskutzu
 - Fixed an issue where the Schedules tab was incorrectly hidden when the `server_allow_schedules` setting was unset; it now defaults to visible as intended. by @nayskutzu
 - Fixed: Schedule creation no longer fails with a 500 error when `is_active` is submitted as a boolean; boolean values are handled correctly.
@@ -567,7 +567,7 @@
 
 ### Added
 
-- **AegisOne Premium** entitlement from Mythic by @nayskutzu
+- **AegisOne Premium** entitlement from AegisOne by @nayskutzu
 - **Share files via temp uploads** from the server file manager. by @nayskutzu
 - Admin **Force Reconcile** for Docker/containerd desync (AegisOne#199): Actions tab shows live Wings runtime health and can call Wings `POST /api/servers/{uuid}/reconcile`. Panel accepts Wings process state `error`, badges/labels it as Runtime Error, and allows Start from `error` like offline.
 - Allocation **notes** are shown in node allocation lists, admin server allocation lists, and allocation pickers so admins can document port usage (e.g. Velocity, Dynmap, Geyser) without overloading IP Alias. by @nayskutzu
@@ -602,7 +602,7 @@
 ### Added
 
 - Optional **Wings Remote URL** (`wings_remote_url`) under Admin → Settings → App so AegisOneWings can call the panel via a DNS-only hostname when Cloudflare Prenayskutzu / Under Attack Mode blocks daemon traffic to App URL (fixes SFTP “wrong password” when Maximize Security is on). Re-fetch node config after changing. by @nayskutzu
-- Mythic Cloud (Panels API) integration updates: OAuth link via `https://my.mythicalsystems.org/oauth2`, Panel API client defaulting to `https://panels.mythicalsystems.org` (configurable / `panels-dev`), handshake + finish routes, marketplace/eggs/pastes/issues client surfaces, and admin issue reporter. by @nayskutzu
+- AegisOne Cloud (Panels API) integration updates: OAuth link via `https://my.aegisone.org/oauth2`, Panel API client defaulting to `https://panels.aegisone.org` (configurable / `panels-dev`), handshake + finish routes, marketplace/eggs/pastes/issues client surfaces, and admin issue reporter. by @nayskutzu
 - User self-service **account deletion** with admin-configurable verification (2FA and/or email OTP) and deletion modes (instant, delayed with cancellable grace period, or after active services expire). by @nayskutzu
 - **Proxmox Backup Server (PBS)** destination for Docker server backups: when Wings has `system.backups.pbs` enabled, new backups stream via `proxmox-backup-client` (pxar) instead of local tar.gz - no zip/archive on the Wings backup folder, with PBS chunk deduplication. Restore/delete use PBS snapshots; file download is disabled for PBS backups. by @nayskutzu
 - AbuseIPDB integration: configure an API key under Admin → Settings → Security, check registering IPs (block / log / auto-ban), scan existing users for reported IPs, and optionally report a user's IP to AbuseIPDB when banning (with official category dropdown). by @nayskutzu
@@ -629,7 +629,7 @@
 ### Fixed
 
 - Cloudflare Under Attack Mode / challenge HTML no longer clears the panel session or empties permissions (admin appearing as a normal user, owned-server access errors, console JWT failures). by @nayskutzu
-- Marketplace/cloud `.aegisone` installs failing with `ADDON_EXTRACT_FAILED`: Mythic packages use AES-256 (PKZIP 5.1) while Info-ZIP `unzip` only supports ZipCrypto - extraction now uses PHP `ZipArchive` (with unzip fallback). by @nayskutzu
+- Marketplace/cloud `.aegisone` installs failing with `ADDON_EXTRACT_FAILED`: AegisOne packages use AES-256 (PKZIP 5.1) while Info-ZIP `unzip` only supports ZipCrypto - extraction now uses PHP `ZipArchive` (with unzip fallback). by @nayskutzu
 - Admin area stats were not loading correctly. by @nayskutzu
 - Fixed the issue with unlimited backup limit. by @nayskutzu
 - Issues related to port allocation were fixed. by @nayskutzu

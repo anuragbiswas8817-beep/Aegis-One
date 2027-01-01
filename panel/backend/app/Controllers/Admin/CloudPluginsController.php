@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -119,7 +119,7 @@ class CloudPluginsController
     #[OA\Get(
         path: '/api/admin/plugins/online/list',
         summary: 'Get online addons list',
-        description: 'Retrieve a paginated list of Mythic marketplace products available to the linked team (GET /panel/products).',
+        description: 'Retrieve a paginated list of AegisOne marketplace products available to the linked team (GET /panel/products).',
         tags: ['Admin - Cloud Plugins'],
         parameters: [
             new OA\Parameter(
@@ -208,9 +208,9 @@ class CloudPluginsController
             $sortBy = trim((string) ($request->query->get('sort_by') ?? 'created_at'));
             $sortOrder = strtoupper(trim((string) ($request->query->get('sort_order') ?? 'DESC')));
 
-            $addons = $this->listMythicAddons($client);
-            $addons = $this->filterMythicAddons($addons, $q, $verifiedOnly, $tags !== '' ? array_map('trim', explode(',', $tags)) : []);
-            $addons = $this->sortMythicAddons($addons, $sortBy, $sortOrder);
+            $addons = $this->listAegisOneAddons($client);
+            $addons = $this->filterAegisOneAddons($addons, $q, $verifiedOnly, $tags !== '' ? array_map('trim', explode(',', $tags)) : []);
+            $addons = $this->sortAegisOneAddons($addons, $sortBy, $sortOrder);
 
             $total = count($addons);
             $offset = ($page - 1) * $perPage;
@@ -229,7 +229,7 @@ class CloudPluginsController
                 ],
             ], 'Online addons fetched', 200);
         } catch (AegisOneCloudException $e) {
-            return $this->mythicErrorResponse($e);
+            return $this->aegisoneErrorResponse($e);
         } catch (\Exception $e) {
             App::getInstance(true)->getLogger()->error('Failed to fetch online addons: ' . $e->getMessage());
 
@@ -281,7 +281,7 @@ class CloudPluginsController
     #[OA\Get(
         path: '/api/admin/plugins/online/popular',
         summary: 'Get popular packages',
-        description: 'Retrieve Mythic team products sorted for the popular addons carousel.',
+        description: 'Retrieve AegisOne team products sorted for the popular addons carousel.',
         tags: ['Admin - Cloud Plugins'],
         parameters: [
             new OA\Parameter(
@@ -327,13 +327,13 @@ class CloudPluginsController
                 $limit = 50;
             }
 
-            $addons = $this->listMythicAddons($client);
-            $addons = $this->sortMythicAddons($addons, 'downloads', 'DESC');
+            $addons = $this->listAegisOneAddons($client);
+            $addons = $this->sortAegisOneAddons($addons, 'downloads', 'DESC');
             $addons = array_slice($addons, 0, $limit);
 
             return ApiResponse::success(['addons' => array_values($addons)], 'Popular packages fetched', 200);
         } catch (AegisOneCloudException $e) {
-            return $this->mythicErrorResponse($e);
+            return $this->aegisoneErrorResponse($e);
         } catch (\Exception $e) {
             App::getInstance(true)->getLogger()->error('Failed to fetch popular packages: ' . $e->getMessage());
 
@@ -344,7 +344,7 @@ class CloudPluginsController
     #[OA\Get(
         path: '/api/admin/plugins/online/{identifier}',
         summary: 'Get package details',
-        description: 'Retrieve Mythic product details and downloadable releases for a product slug.',
+        description: 'Retrieve AegisOne product details and downloadable releases for a product slug.',
         tags: ['Admin - Cloud Plugins'],
         parameters: [
             new OA\Parameter(
@@ -384,7 +384,7 @@ class CloudPluginsController
                 return $this->credentialsRequiredResponse();
             }
 
-            $resolved = $this->resolveMythicProduct($client, $identifier);
+            $resolved = $this->resolveAegisOneProduct($client, $identifier);
             if ($resolved === null) {
                 return ApiResponse::error('Package not found', 'PACKAGE_NOT_FOUND', 404);
             }
@@ -398,7 +398,7 @@ class CloudPluginsController
                 'versions' => $formattedVersions,
             ], 'Package details fetched', 200);
         } catch (AegisOneCloudException $e) {
-            return $this->mythicErrorResponse($e);
+            return $this->aegisoneErrorResponse($e);
         } catch (\Exception $e) {
             App::getInstance(true)->getLogger()->error('Failed to fetch package details for ' . $identifier . ': ' . $e->getMessage());
 
@@ -409,7 +409,7 @@ class CloudPluginsController
     #[OA\Get(
         path: '/api/admin/plugins/online/tag/{tag}',
         summary: 'Search packages by tag',
-        description: 'Filter Mythic team products by tag.',
+        description: 'Filter AegisOne team products by tag.',
         tags: ['Admin - Cloud Plugins'],
         parameters: [
             new OA\Parameter(
@@ -466,7 +466,7 @@ class CloudPluginsController
             $page = max(1, (int) ($request->query->get('page') ?? 1));
             $perPage = max(1, (int) ($request->query->get('per_page') ?? 20));
 
-            $addons = $this->filterMythicAddons($this->listMythicAddons($client), '', false, [$tag]);
+            $addons = $this->filterAegisOneAddons($this->listAegisOneAddons($client), '', false, [$tag]);
             $total = count($addons);
             $offset = ($page - 1) * $perPage;
             $pageItems = array_slice($addons, $offset, $perPage);
@@ -485,7 +485,7 @@ class CloudPluginsController
                 ],
             ], 'Packages by tag fetched', 200);
         } catch (AegisOneCloudException $e) {
-            return $this->mythicErrorResponse($e);
+            return $this->aegisoneErrorResponse($e);
         } catch (\Exception $e) {
             App::getInstance(true)->getLogger()->error('Failed to fetch packages by tag ' . $tag . ': ' . $e->getMessage());
 
@@ -543,7 +543,7 @@ class CloudPluginsController
                 return $this->credentialsRequiredResponse();
             }
 
-            $resolved = $this->resolveMythicProduct($client, $identifier);
+            $resolved = $this->resolveAegisOneProduct($client, $identifier);
             if ($resolved === null) {
                 return ApiResponse::error('Package not found', 'PACKAGE_NOT_FOUND', 404);
             }
@@ -681,7 +681,7 @@ class CloudPluginsController
                 ],
             ], 'Requirements check completed', 200);
         } catch (AegisOneCloudException $e) {
-            return $this->mythicErrorResponse($e);
+            return $this->aegisoneErrorResponse($e);
         } catch (\Exception $e) {
             App::getInstance(true)->getLogger()->error('Failed to check requirements for ' . $identifier . ': ' . $e->getMessage());
 
@@ -692,7 +692,7 @@ class CloudPluginsController
     #[OA\Post(
         path: '/api/admin/plugins/online/install',
         summary: 'Install addon from online registry',
-        description: 'Download and install an addon from Mythic marketplace releases (GET /panel/products/{slug}/releases/{version}/download).',
+        description: 'Download and install an addon from AegisOne marketplace releases (GET /panel/products/{slug}/releases/{version}/download).',
         tags: ['Admin - Cloud Plugins'],
         requestBody: new OA\RequestBody(
             required: true,
@@ -778,7 +778,7 @@ class CloudPluginsController
                 return ApiResponse::error('Failed to prepare addons directory', 'ADDONS_DIR_CREATE_FAILED', 500);
             }
 
-            // Fetch product metadata + releases from Mythic Panel API
+            // Fetch product metadata + releases from AegisOne Panel API
             $client = new AegisOneCloudClient();
             if (!$client->isConfigured()) {
                 return $this->credentialsRequiredResponse([
@@ -788,9 +788,9 @@ class CloudPluginsController
             }
 
             try {
-                $resolved = $this->resolveMythicProduct($client, (string) $identifier);
+                $resolved = $this->resolveAegisOneProduct($client, (string) $identifier);
             } catch (AegisOneCloudException $e) {
-                return $this->mythicErrorResponse($e);
+                return $this->aegisoneErrorResponse($e);
             }
 
             if ($resolved === null) {
@@ -1396,7 +1396,7 @@ class CloudPluginsController
     }
 
     /**
-     * Download a Mythic product release and read conf.yml dependency lines.
+     * Download a AegisOne product release and read conf.yml dependency lines.
      *
      * @return array{checks: list<array<string, mixed>>, all_met: bool, missing: list<string>}
      */
@@ -1408,13 +1408,13 @@ class CloudPluginsController
             return $this->evaluateConfDependencyChecksFromBinary($fileContent);
         } catch (AegisOneCloudException $e) {
             App::getInstance(true)->getLogger()->warning(
-                'Mythic dependency check download failed for ' . $slug . '@' . $version . ': ' . $e->getMessage()
+                'AegisOne dependency check download failed for ' . $slug . '@' . $version . ': ' . $e->getMessage()
             );
 
             return ['checks' => [], 'all_met' => true, 'missing' => []];
         } catch (\Throwable $e) {
             App::getInstance(true)->getLogger()->warning(
-                'Mythic dependency check failed for ' . $slug . '@' . $version . ': ' . $e->getMessage()
+                'AegisOne dependency check failed for ' . $slug . '@' . $version . ': ' . $e->getMessage()
             );
 
             return ['checks' => [], 'all_met' => true, 'missing' => []];
@@ -1517,7 +1517,7 @@ class CloudPluginsController
     /**
      * @return list<array<string, mixed>>
      */
-    private function listMythicAddons(AegisOneCloudClient $client): array
+    private function listAegisOneAddons(AegisOneCloudClient $client): array
     {
         $rows = $this->fetchAllPurchases($client);
         $bySlug = [];
@@ -1540,7 +1540,7 @@ class CloudPluginsController
                     continue;
                 }
                 App::getInstance(true)->getLogger()->debug(
-                    'Mythic releases unavailable for ' . $slug . ': ' . $e->getErrorCode()
+                    'AegisOne releases unavailable for ' . $slug . ': ' . $e->getErrorCode()
                 );
                 continue;
             }
@@ -1555,7 +1555,7 @@ class CloudPluginsController
                 $product = array_merge($product, $productFromReleases);
             }
 
-            $addon = self::normalizeMythicProductForResponse($product, $row);
+            $addon = self::normalizeAegisOneProductForResponse($product, $row);
             $addon['latest_version'] = self::normalizeReleaseAsLatest($releases[0]);
             $bySlug[$slug] = $addon;
         }
@@ -1566,7 +1566,7 @@ class CloudPluginsController
     /**
      * @return array{addon: array<string, mixed>, product: array<string, mixed>, releases: list<array<string, mixed>>}|null
      */
-    private function resolveMythicProduct(AegisOneCloudClient $client, string $identifier): ?array
+    private function resolveAegisOneProduct(AegisOneCloudClient $client, string $identifier): ?array
     {
         $product = null;
         foreach ($this->fetchAllPurchases($client) as $row) {
@@ -1618,7 +1618,7 @@ class CloudPluginsController
             ];
         }
 
-        $addon = self::normalizeMythicProductForResponse($product);
+        $addon = self::normalizeAegisOneProductForResponse($product);
         $addon['latest_version'] = self::normalizeReleaseAsLatest($releases[0]);
 
         return [
@@ -1718,7 +1718,7 @@ class CloudPluginsController
     }
 
     /**
-     * Marketplace product slug used for Mythic download/release API paths.
+     * Marketplace product slug used for AegisOne download/release API paths.
      *
      * @param array<string, mixed> $product
      */
@@ -1817,7 +1817,7 @@ class CloudPluginsController
      *
      * @return list<array<string, mixed>>
      */
-    private function filterMythicAddons(array $addons, string $q, bool $verifiedOnly, array $tags): array
+    private function filterAegisOneAddons(array $addons, string $q, bool $verifiedOnly, array $tags): array
     {
         $qLower = mb_strtolower($q);
         $tagSet = array_values(array_filter(array_map(static fn (string $t): string => mb_strtolower(trim($t)), $tags), static fn (string $t): bool => $t !== ''));
@@ -1853,7 +1853,7 @@ class CloudPluginsController
      *
      * @return list<array<string, mixed>>
      */
-    private function sortMythicAddons(array $addons, string $sortBy, string $sortOrder): array
+    private function sortAegisOneAddons(array $addons, string $sortBy, string $sortOrder): array
     {
         $field = in_array($sortBy, ['created_at', 'downloads', 'updated_at'], true) ? $sortBy : 'created_at';
         $desc = strtoupper($sortOrder) !== 'ASC';
@@ -1874,14 +1874,14 @@ class CloudPluginsController
     }
 
     /**
-     * Map a Mythic product to the panel online-addon shape.
+     * Map a AegisOne product to the panel online-addon shape.
      *
      * @param array<string, mixed> $product
      * @param array<string, mixed>|null $purchaseRow
      *
      * @return array<string, mixed>
      */
-    private static function normalizeMythicProductForResponse(array $product, ?array $purchaseRow = null): array
+    private static function normalizeAegisOneProductForResponse(array $product, ?array $purchaseRow = null): array
     {
         $storeSlug = '';
         foreach (['slug', 'store_slug'] as $key) {
@@ -1925,7 +1925,7 @@ class CloudPluginsController
         } elseif (isset($product['url']) && is_string($product['url'])) {
             $premiumLink = $product['url'];
         } elseif ($storeSlug !== '') {
-            $premiumLink = 'https://my.mythicalsystems.org/market/' . rawurlencode($storeSlug);
+            $premiumLink = 'https://my.aegisone.org/market/' . rawurlencode($storeSlug);
         }
 
         $iconUrl = $product['icon_url'] ?? ($product['icon'] ?? ($product['image'] ?? null));
@@ -2008,14 +2008,14 @@ class CloudPluginsController
     private function credentialsRequiredResponse(?array $extra = null): Response
     {
         return ApiResponse::error(
-            'Mythic Cloud credentials are not configured. Link your panel in Cloud Management to browse and download marketplace products.',
+            'AegisOne Cloud credentials are not configured. Link your panel in Cloud Management to browse and download marketplace products.',
             'CLOUD_CREDENTIALS_NOT_CONFIGURED',
             503,
             $extra
         );
     }
 
-    private function mythicErrorResponse(AegisOneCloudException $e): Response
+    private function aegisoneErrorResponse(AegisOneCloudException $e): Response
     {
         $status = $e->getHttpStatusCode();
         $code = $e->getErrorCode();
@@ -2026,11 +2026,11 @@ class CloudPluginsController
         }
 
         $message = match ($code) {
-            'PANEL_DOWNLOADS_DISABLED' => 'This product does not allow MythicalCloud panel downloads.',
-            'ACCESS_DENIED' => 'Access denied for this Mythic marketplace action.',
-            'INVALID_USER_UUID' => 'Your panel user is not mapped to a Mythic team member. Re-link Cloud Connections with a matching email.',
-            'MEMBER_UUID_REQUIRED' => 'Your panel user is not mapped to a Mythic team member. Re-link Cloud Connections with a matching email.',
-            'CREDENTIALS_NOT_CONFIGURED' => 'Mythic Cloud credentials are not configured. Link your panel in Cloud Management.',
+            'PANEL_DOWNLOADS_DISABLED' => 'This product does not allow AegisOneCloud panel downloads.',
+            'ACCESS_DENIED' => 'Access denied for this AegisOne marketplace action.',
+            'INVALID_USER_UUID' => 'Your panel user is not mapped to a AegisOne team member. Re-link Cloud Connections with a matching email.',
+            'MEMBER_UUID_REQUIRED' => 'Your panel user is not mapped to a AegisOne team member. Re-link Cloud Connections with a matching email.',
+            'CREDENTIALS_NOT_CONFIGURED' => 'AegisOne Cloud credentials are not configured. Link your panel in Cloud Management.',
             default => $message,
         };
 

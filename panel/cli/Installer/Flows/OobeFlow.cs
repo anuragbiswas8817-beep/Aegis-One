@@ -531,7 +531,7 @@ public static class OobeFlow
     /// <summary>The install's address wins over the stored default (which is a placeholder on a new panel).</summary>
     public static string BestUrl(string? fromInstall, string stored)
     {
-        static bool Placeholder(string u) => string.IsNullOrWhiteSpace(u) || u.Contains("aegisone.mythical.systems")
+        static bool Placeholder(string u) => string.IsNullOrWhiteSpace(u) || u.Contains("aegisone.example.com")
                                              || u.Contains("localhost") || u.Contains("127.0.0.1") || u.Contains("example.com");
         if (!string.IsNullOrWhiteSpace(fromInstall) && !fromInstall.Contains('<')) return fromInstall.TrimEnd('/');
         if (!Placeholder(stored)) return stored.TrimEnd('/');

@@ -381,7 +381,7 @@ $pmaPostLoadScript = $pmaPostLoadScript ?? '';
 
             // Never send users to the seeded demo host from the auth interstitial.
             if (!branding.appUrl
-                || branding.appUrl.indexOf('aegisone.mythical.systems') !== -1) {
+                || branding.appUrl.indexOf('aegisone.example.com') !== -1) {
                 branding.appUrl = '/';
             }
 

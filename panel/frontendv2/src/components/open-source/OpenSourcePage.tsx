@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -160,7 +160,7 @@ export default function OpenSourcePage() {
                         <Fact label={t('openSource.license.software')}>AegisOne</Fact>
                         <Fact label={t('openSource.license.version')}>{version ? `v${version}` : '—'}</Fact>
                         <Fact label={t('openSource.license.licenseLabel')}>AGPL-3.0-or-later</Fact>
-                        <Fact label={t('openSource.license.copyright')}>MythicalSystems Studios</Fact>
+                        <Fact label={t('openSource.license.copyright')}>AegisOne</Fact>
                     </dl>
 
                     <div className='aegisone-surface-inset space-y-2 rounded-lg border p-4'>

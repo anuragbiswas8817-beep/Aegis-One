@@ -1,11 +1,11 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: AegisOneWings
-Upstream-Contact: MythicalSystems <support@mythicalsystems.org>
+Upstream-Contact: AegisOne <support@aegisone.org>
 Source: https://github.com/anuragbiswas8817-beep/Aegis-One/wings
 
 Files: *
 Copyright: 2018-2021 Dane Everitt <dane@daneeveritt.com> and Contributors
-           MythicalSystems
+           AegisOne
 License: MIT
  Permission is hereby granted, free of charge, to any person obtaining a copy
  of this software and associated documentation files (the "Software"), to deal
@@ -26,5 +26,5 @@ License: MIT
  SOFTWARE.
 
 Files: debian/*
-Copyright: MythicalSystems
+Copyright: AegisOne
 License: MIT

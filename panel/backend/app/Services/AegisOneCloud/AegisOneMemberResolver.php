@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -22,16 +22,16 @@ use App\Config\ConfigInterface;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * Resolves the Mythic team member id for X-Panel-User-Uuid.
+ * Resolves the AegisOne team member id for X-Panel-User-Uuid.
  *
- * Never asks humans to paste Mythic user ids. Preferred match order:
+ * Never asks humans to paste AegisOne user ids. Preferred match order:
  * 1) AegisOne user uuid map
  * 2) Email (case-insensitive) from last /panel/team/members sync
  * 3) Stored OAuth authorizer for the linking admin
  */
-class MythicMemberResolver
+class AegisOneMemberResolver
 {
-    public const UNMAPPED_MESSAGE = 'Link your Mythic account or ask your team owner to invite a matching email. Member actions run as your Mythic identity automatically you never need to enter a Mythic user id.';
+    public const UNMAPPED_MESSAGE = 'Link your AegisOne account or ask your team owner to invite a matching email. Member actions run as your AegisOne identity automatically you never need to enter a AegisOne user id.';
 
     /**
      * @param array<string, mixed>|null $user AegisOne user row from auth middleware
@@ -49,17 +49,17 @@ class MythicMemberResolver
         $map = self::readMemberMap($config);
 
         if ($aegisoneUuid !== '' && isset($map['by_aegisone_uuid'][$aegisoneUuid])) {
-            return self::normalizeMythicId($map['by_aegisone_uuid'][$aegisoneUuid]);
+            return self::normalizeAegisOneId($map['by_aegisone_uuid'][$aegisoneUuid]);
         }
 
         if ($email !== '' && isset($map['by_email'][$email])) {
-            return self::normalizeMythicId($map['by_email'][$email]);
+            return self::normalizeAegisOneId($map['by_email'][$email]);
         }
 
-        $authorizerMythic = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_MYTHIC_USER_ID, '') ?? ''));
+        $authorizerAegisOne = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_AEGISONE_USER_ID, '') ?? ''));
         $linkingAegisOne = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_AEGISONE_UUID, '') ?? ''));
-        if ($authorizerMythic !== '' && $aegisoneUuid !== '' && $linkingAegisOne !== '' && hash_equals($linkingAegisOne, $aegisoneUuid)) {
-            return self::normalizeMythicId($authorizerMythic);
+        if ($authorizerAegisOne !== '' && $aegisoneUuid !== '' && $linkingAegisOne !== '' && hash_equals($linkingAegisOne, $aegisoneUuid)) {
+            return self::normalizeAegisOneId($authorizerAegisOne);
         }
 
         return null;
@@ -79,11 +79,11 @@ class MythicMemberResolver
     /**
      * Persist OAuth authorizer + team metadata after a successful link.
      *
-     * @param array<string, mixed> $meta Optional Mythic finish metadata
+     * @param array<string, mixed> $meta Optional AegisOne finish metadata
      */
     public static function persistLinkIdentity(
         ?string $teamUuid,
-        ?string $mythicUserId,
+        ?string $aegisoneUserId,
         ?string $linkingAegisOneUuid,
         array $meta = [],
     ): void {
@@ -94,9 +94,9 @@ class MythicMemberResolver
             $config->setSetting(ConfigInterface::AEGISONECLOUD_TEAM_UUID, $team);
         }
 
-        $mythicId = self::normalizeMythicId($mythicUserId);
-        if ($mythicId !== null) {
-            $config->setSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_MYTHIC_USER_ID, $mythicId);
+        $aegisoneId = self::normalizeAegisOneId($aegisoneUserId);
+        if ($aegisoneId !== null) {
+            $config->setSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_AEGISONE_USER_ID, $aegisoneId);
         }
 
         $aegisoneUuid = trim((string) ($linkingAegisOneUuid ?? ''));
@@ -104,12 +104,12 @@ class MythicMemberResolver
             $config->setSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_AEGISONE_UUID, $aegisoneUuid);
         }
 
-        $email = strtolower(trim((string) ($meta['mythic_user_email'] ?? $meta['email'] ?? '')));
+        $email = strtolower(trim((string) ($meta['aegisone_user_email'] ?? $meta['email'] ?? '')));
         if ($email !== '') {
             $config->setSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_EMAIL, $email);
         }
 
-        $name = trim((string) ($meta['mythic_user_name'] ?? $meta['name'] ?? ''));
+        $name = trim((string) ($meta['aegisone_user_name'] ?? $meta['name'] ?? ''));
         if ($name !== '') {
             $config->setSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_NAME, $name);
         }
@@ -135,19 +135,19 @@ class MythicMemberResolver
         }
 
         $map = self::readMemberMap($config);
-        if ($mythicId !== null) {
+        if ($aegisoneId !== null) {
             if ($aegisoneUuid !== '') {
-                $map['by_aegisone_uuid'][$aegisoneUuid] = $mythicId;
+                $map['by_aegisone_uuid'][$aegisoneUuid] = $aegisoneId;
             }
             if ($email !== '') {
-                $map['by_email'][$email] = $mythicId;
+                $map['by_email'][$email] = $aegisoneId;
             }
         }
         self::writeMemberMap($config, $map);
     }
 
     /**
-     * Sync Mythic team members and rebuild the email / uuid map.
+     * Sync AegisOne team members and rebuild the email / uuid map.
      *
      * @return array{synced: int, map: array<string, mixed>}
      */
@@ -166,14 +166,14 @@ class MythicMemberResolver
             }
 
             foreach ($members as $member) {
-                $mythicId = self::extractMemberMythicId($member);
-                if ($mythicId === null) {
+                $aegisoneId = self::extractMemberAegisOneId($member);
+                if ($aegisoneId === null) {
                     continue;
                 }
 
                 $memberEmail = strtolower(trim((string) ($member['email'] ?? $member['user']['email'] ?? '')));
                 if ($memberEmail !== '') {
-                    $map['by_email'][$memberEmail] = $mythicId;
+                    $map['by_email'][$memberEmail] = $aegisoneId;
                 }
 
                 ++$synced;
@@ -184,8 +184,8 @@ class MythicMemberResolver
         } while ($hasMore && $page <= 20);
 
         if ($linkingAegisOneUuid !== null && $linkingAegisOneUuid !== '') {
-            $authorizer = self::normalizeMythicId(
-                $config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_MYTHIC_USER_ID, '')
+            $authorizer = self::normalizeAegisOneId(
+                $config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_AEGISONE_USER_ID, '')
             );
             if ($authorizer !== null) {
                 $map['by_aegisone_uuid'][$linkingAegisOneUuid] = $authorizer;
@@ -199,7 +199,7 @@ class MythicMemberResolver
     }
 
     /**
-     * Wipe all Mythic link state (team, authorizer, member map, display metadata).
+     * Wipe all AegisOne link state (team, authorizer, member map, display metadata).
      * Does not touch panel identity / access keys caller clears those separately.
      */
     public static function clearLinkState(): void
@@ -208,7 +208,7 @@ class MythicMemberResolver
         $config->setSetting(ConfigInterface::AEGISONECLOUD_TEAM_UUID, null);
         $config->setSetting(ConfigInterface::AEGISONECLOUD_TEAM_NAME, null);
         $config->setSetting(ConfigInterface::AEGISONECLOUD_TEAM_SLUG, null);
-        $config->setSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_MYTHIC_USER_ID, null);
+        $config->setSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_AEGISONE_USER_ID, null);
         $config->setSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_AEGISONE_UUID, null);
         $config->setSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_EMAIL, null);
         $config->setSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_NAME, null);
@@ -253,7 +253,7 @@ class MythicMemberResolver
         ], JSON_THROW_ON_ERROR));
     }
 
-    private static function normalizeMythicId(mixed $value): ?string
+    private static function normalizeAegisOneId(mixed $value): ?string
     {
         if ($value === null) {
             return null;
@@ -295,11 +295,11 @@ class MythicMemberResolver
     /**
      * @param array<string, mixed> $member
      */
-    private static function extractMemberMythicId(array $member): ?string
+    private static function extractMemberAegisOneId(array $member): ?string
     {
-        foreach (['id', 'user_id', 'mythic_user_id', 'uuid'] as $key) {
+        foreach (['id', 'user_id', 'aegisone_user_id', 'uuid'] as $key) {
             if (isset($member[$key])) {
-                $normalized = self::normalizeMythicId($member[$key]);
+                $normalized = self::normalizeAegisOneId($member[$key]);
                 if ($normalized !== null) {
                     return $normalized;
                 }
@@ -307,7 +307,7 @@ class MythicMemberResolver
         }
 
         if (isset($member['user']) && is_array($member['user'])) {
-            return self::extractMemberMythicId($member['user']);
+            return self::extractMemberAegisOneId($member['user']);
         }
 
         return null;

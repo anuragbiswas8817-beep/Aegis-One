@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -84,11 +84,11 @@ class VerifyEmailController
             return ApiResponse::success([], 'If email verification is needed, a new verification email will be sent.', 200);
         }
 
-        $verifyUrl = rtrim($config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'), '/') . '/auth/verify-email?token=' . urlencode((string) $user['mail_verify']);
+        $verifyUrl = rtrim($config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com'), '/') . '/auth/verify-email?token=' . urlencode((string) $user['mail_verify']);
         VerifyEmail::send([
             'subject' => 'Verify your email for ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
             'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
-            'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
+            'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com'),
             'first_name' => (string) ($user['first_name'] ?? ''),
             'last_name' => (string) ($user['last_name'] ?? ''),
             'email' => (string) ($user['email'] ?? ''),

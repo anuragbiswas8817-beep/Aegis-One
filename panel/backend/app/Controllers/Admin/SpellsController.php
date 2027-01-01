@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -1535,9 +1535,9 @@ class SpellsController
             $channel = trim((string) (self::scalarQuery($request, 'channel') ?? ''));
             $sort = trim((string) (self::scalarQuery($request, 'sort') ?? ''));
 
-            $mythicResult = $this->tryMythicEggsList($q, $page, $perPage, $category, $channel, $sort);
-            if ($mythicResult !== null) {
-                return $mythicResult;
+            $aegisoneResult = $this->tryAegisOneEggsList($q, $page, $perPage, $category, $channel, $sort);
+            if ($aegisoneResult !== null) {
+                return $aegisoneResult;
             }
 
             // Fallback: Pterodactyl eggs API
@@ -1691,22 +1691,22 @@ class SpellsController
             $match = null;
             $installedFromCloud = false;
 
-            // Prefer Mythic Eggs API download when available
+            // Prefer AegisOne Eggs API download when available
             try {
                 $config = App::getInstance(true)->getConfig();
                 if (($config->getSetting(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED, 'true') ?? 'true') === 'true') {
-                    $client = new \App\Services\AegisOneCloud\MythicEggsClient();
+                    $client = new \App\Services\AegisOneCloud\AegisOneEggsClient();
                     $fileContent = $client->downloadEgg($identifier);
                     $installedFromCloud = true;
                     $match = [
                         'id' => $identifier,
                         'display_name' => $identifier,
-                        'author' => 'Mythic',
+                        'author' => 'AegisOne',
                         'description' => '',
                     ];
                 }
             } catch (\Throwable $e) {
-                App::getInstance(true)->getLogger()->debug('Mythic egg download unavailable, falling back: ' . $e->getMessage());
+                App::getInstance(true)->getLogger()->debug('AegisOne egg download unavailable, falling back: ' . $e->getMessage());
             }
 
             if ($fileContent === null) {
@@ -2013,9 +2013,9 @@ class SpellsController
     }
 
     /**
-     * Prefer Mythic Panel API /eggs when the eggs module is enabled.
+     * Prefer AegisOne Panel API /eggs when the eggs module is enabled.
      */
-    private function tryMythicEggsList(string $q, int $page, int $perPage, string $category, string $channel, string $sort = ''): ?Response
+    private function tryAegisOneEggsList(string $q, int $page, int $perPage, string $category, string $channel, string $sort = ''): ?Response
     {
         try {
             $config = App::getInstance(true)->getConfig();
@@ -2032,7 +2032,7 @@ class SpellsController
                 'sort' => $sort !== '' ? $sort : null,
             ], static fn ($v) => $v !== null && $v !== '');
 
-            $client = new \App\Services\AegisOneCloud\MythicEggsClient();
+            $client = new \App\Services\AegisOneCloud\AegisOneEggsClient();
             $payload = $client->listEggs($query);
             $eggs = is_array($payload['data'] ?? null) ? $payload['data'] : [];
 
@@ -2048,7 +2048,7 @@ class SpellsController
                     'description' => $egg['description'] ?? null,
                     'icon' => $egg['icon'] ?? null,
                     'website' => $egg['webUrl'] ?? ($egg['repo'] ?? null),
-                    'author' => $egg['author'] ?? ($egg['channelLabel'] ?? ($egg['channel'] ?? 'Mythic')),
+                    'author' => $egg['author'] ?? ($egg['channelLabel'] ?? ($egg['channel'] ?? 'AegisOne')),
                     'author_email' => null,
                     'maintainers' => [],
                     'tags' => is_string($category) ? [$category] : [],
@@ -2066,7 +2066,7 @@ class SpellsController
                         'file_size' => null,
                         'created_at' => $egg['lastUpdated'] ?? null,
                     ],
-                    'source' => 'mythic',
+                    'source' => 'aegisone',
                     'hasCatalogContent' => (bool) ($egg['hasCatalogContent'] ?? true),
                 ];
             }, $eggs);
@@ -2087,10 +2087,10 @@ class SpellsController
                     'has_next' => $currentPage < $totalPages,
                     'has_prev' => $currentPage > 1,
                 ],
-                'source' => 'mythic',
-            ], 'Online spells fetched from Mythic', 200);
+                'source' => 'aegisone',
+            ], 'Online spells fetched from AegisOne', 200);
         } catch (\Throwable $e) {
-            App::getInstance(true)->getLogger()->warning('Mythic eggs list unavailable, falling back: ' . $e->getMessage());
+            App::getInstance(true)->getLogger()->warning('AegisOne eggs list unavailable, falling back: ' . $e->getMessage());
 
             return null;
         }

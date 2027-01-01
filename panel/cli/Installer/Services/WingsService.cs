@@ -37,7 +37,7 @@ public static class WingsService
     public static async Task InstallAptAsync(bool nightly, Action<string> log)
     {
         var pkg = nightly ? "aegisonewings-dev" : "aegisonewings";
-        await Apt.EnsureMythicalRepoAsync(log);
+        await Apt.EnsureAegisOneRepoAsync(log);
 
         // The package ships its own unit; a leftover hand-written one from a direct install would shadow it.
         await Shell.RunAsync("systemctl", new[] { "stop", "aegisonewings" });
@@ -47,7 +47,7 @@ public static class WingsService
         await Shell.RunAsync("systemctl", new[] { "daemon-reload" });
 
         var r = await Shell.RunAsync("apt-get", new[] { "install", "-y", pkg }, log, Shell.AptEnv);
-        if (!r.Ok) throw new InstallerException($"Could not install {pkg} from the MythicalSystems repository.");
+        if (!r.Ok) throw new InstallerException($"Could not install {pkg} from the AegisOne repository.");
         await Shell.RunAsync("systemctl", new[] { "enable", "aegisonewings" }, log);
     }
 
@@ -79,7 +79,7 @@ public static class WingsService
         var wasEnabled = await Shell.SucceedsAsync("systemctl", "is-enabled", "--quiet", oldService);
 
         var pkg = nightly ? "aegisonewings-dev" : "aegisonewings";
-        await Apt.EnsureMythicalRepoAsync(log);
+        await Apt.EnsureAegisOneRepoAsync(log);
         var download = await Shell.RunAsync("apt-get", new[] { "install", "--download-only", "--no-remove", "-y", pkg }, log, Shell.AptEnv);
         if (!download.Ok) throw new InstallerException($"Could not prepare {pkg}. The running service was not changed.");
 

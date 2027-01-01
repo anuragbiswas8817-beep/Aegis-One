@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -35,14 +35,14 @@ export const AEGISONE_CATEGORY_SLUG = 'aegisone-plugins';
 export interface StoreProduct {
     id?: number | string;
     name?: string;
-    /** Marketplace product slug use for Mythic API / detail routes. */
+    /** Marketplace product slug use for AegisOne API / detail routes. */
     slug?: string;
     /**
-     * Panel-facing plugin id from Mythic (`aegisone_plugin_identifier` or slug fallback).
+     * Panel-facing plugin id from AegisOne (`aegisone_plugin_identifier` or slug fallback).
      * Matches local conf.yml / addons folder identifier when possible.
      */
     identifier?: string;
-    /** Explicit AegisOne plugin identifier when MythicalCloud downloads are enabled. */
+    /** Explicit AegisOne plugin identifier when AegisOneCloud downloads are enabled. */
     aegisone_plugin_identifier?: string | null;
     tagline?: string;
     description?: string;
@@ -54,7 +54,7 @@ export interface StoreProduct {
     effective_price?: number | string;
     currency?: { code?: string; symbol?: string };
     is_free?: boolean;
-    allow_mythicalcloud_download?: boolean;
+    allow_aegisonecloud_download?: boolean;
     category?: { name?: string; slug?: string };
     seller?: { name?: string; profile_photo_url?: string | null };
     average_rating?: number;
@@ -120,7 +120,7 @@ export type DetailTab = 'overview' | 'versions' | 'reviews' | 'questions';
 
 export type TranslateFn = (key: string, params?: Record<string, string>) => string;
 
-const MYTHIC_ERROR_KEYS: Record<string, string> = {
+const AEGISONE_ERROR_KEYS: Record<string, string> = {
     PANEL_DOWNLOADS_DISABLED: 'admin.marketplace.plugins.errors.panel_downloads_disabled',
     ACCESS_DENIED: 'admin.marketplace.plugins.errors.access_denied',
     INVALID_USER_UUID: 'admin.marketplace.plugins.errors.invalid_user_uuid',
@@ -131,7 +131,7 @@ const MYTHIC_ERROR_KEYS: Record<string, string> = {
     REVIEW_NOT_FOUND: 'admin.marketplace.plugins.errors.review_not_found',
 };
 
-export function mythicCloudErrorFromPayload(
+export function aegisoneCloudErrorFromPayload(
     payload: { error_code?: string; message?: string; error?: string } | null | undefined,
     fallback: string,
     t?: TranslateFn,
@@ -140,10 +140,10 @@ export function mythicCloudErrorFromPayload(
     const rawMessage = payload?.message || (typeof payload?.error === 'string' ? payload.error : null) || null;
 
     if (t && code) {
-        const mythicKey = MYTHIC_ERROR_KEYS[code];
-        if (mythicKey) {
-            const translated = t(mythicKey);
-            if (translated !== mythicKey) return translated;
+        const aegisoneKey = AEGISONE_ERROR_KEYS[code];
+        if (aegisoneKey) {
+            const translated = t(aegisoneKey);
+            if (translated !== aegisoneKey) return translated;
         }
         const codeKey = `errors.codes.${code}`;
         const translated = t(codeKey);
@@ -155,12 +155,12 @@ export function mythicCloudErrorFromPayload(
     return rawMessage || 'Error';
 }
 
-export function mythicCloudErrorMessage(err: unknown, fallback: string, t?: TranslateFn): string {
+export function aegisoneCloudErrorMessage(err: unknown, fallback: string, t?: TranslateFn): string {
     if (!axios.isAxiosError(err)) return fallback;
-    return mythicCloudErrorFromPayload(err.response?.data, fallback, t);
+    return aegisoneCloudErrorFromPayload(err.response?.data, fallback, t);
 }
 
-/** Marketplace slug for store detail URLs and Mythic download/release APIs. */
+/** Marketplace slug for store detail URLs and AegisOne download/release APIs. */
 export function productSlug(product?: StoreProduct | null): string {
     if (!product) return '';
     const slug = String(product.slug || '').trim();
@@ -190,7 +190,7 @@ export function canInstallItem(item: StoreItem): boolean {
     if (item.kind === 'bundle') return false;
     if (!isAegisOnePlugin(item.product)) return false;
     if (item.can_download !== true) return false;
-    if (item.product?.allow_mythicalcloud_download === false) return false;
+    if (item.product?.allow_aegisonecloud_download === false) return false;
     return productSlug(item.product) !== '';
 }
 
@@ -306,7 +306,7 @@ export function storeLatestVersion(product?: StoreProduct | null): string {
     return String(product.latest_version?.version || product.versions?.[0]?.version || '').trim();
 }
 
-/** True when the product is installed and Mythic has a newer release. */
+/** True when the product is installed and AegisOne has a newer release. */
 export function hasPluginUpdate(
     product: StoreProduct | null | undefined,
     installed: ReadonlySet<string> | readonly string[] | ReadonlyMap<string, InstalledPluginInfo>,
@@ -343,12 +343,12 @@ export async function parseBlobError(err: unknown, fallback: string, t?: Transla
     const data = err.response?.data;
     if (data instanceof Blob) {
         try {
-            return mythicCloudErrorFromPayload(JSON.parse(await data.text()), fallback, t);
+            return aegisoneCloudErrorFromPayload(JSON.parse(await data.text()), fallback, t);
         } catch {
             return fallback;
         }
     }
-    return mythicCloudErrorMessage(err, fallback, t);
+    return aegisoneCloudErrorMessage(err, fallback, t);
 }
 
 export function MarkdownBody({ content, className }: { content: string; className?: string }) {

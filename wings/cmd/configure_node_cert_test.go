@@ -15,15 +15,15 @@ func TestSummarizeCertbotErrorPort80(t *testing.T) {
 
 func TestSummarizeCertbotErrorChallengeFailure(t *testing.T) {
 	output := `Certbot failed to authenticate some domains (authenticator: standalone). The Certificate Authority reported these problems:
-  Domain: cacapipi.mythical.systems
+  Domain: cacapipi.example.com
   Type:   unauthorized
-  Detail: 207.120.37.170: Invalid response from http://cacapipi.mythical.systems/.well-known/acme-challenge/test: 409
+  Detail: 207.120.37.170: Invalid response from http://cacapipi.example.com/.well-known/acme-challenge/test: 409
 
 Hint: The Certificate Authority failed to download the challenge files from the temporary standalone webserver started by Certbot on port 80.
 
 Ask for help or search for solutions at https://community.letsencrypt.org. See the logfile /var/log/letsencrypt/letsencrypt.log or re-run Certbot with -v for more details.`
 	got := summarizeCertbotError(output, fmtExitStatus())
-	if !strings.Contains(got, "Invalid response from http://cacapipi.mythical.systems") {
+	if !strings.Contains(got, "Invalid response from http://cacapipi.example.com") {
 		t.Fatalf("unexpected summary: %q", got)
 	}
 	if strings.Contains(got, "community.letsencrypt.org") {

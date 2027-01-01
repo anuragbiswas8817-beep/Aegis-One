@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -2667,7 +2667,7 @@ class ServerUserController
                     'email' => $owner['email'],
                     'subject' => 'Server deleted on ' . $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
                     'app_name' => $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne'),
-                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems'),
+                    'app_url' => $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com'),
                     'first_name' => $owner['first_name'],
                     'last_name' => $owner['last_name'],
                     'username' => $owner['username'],

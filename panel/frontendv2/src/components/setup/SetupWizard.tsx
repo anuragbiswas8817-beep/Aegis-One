@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -243,7 +243,7 @@ export function SetupWizard() {
                 setInitial(next);
                 // Fresh installs still carry the placeholder URL; suggest the address the admin is using now.
                 const stored = next.app_url || '';
-                const placeholder = !stored || stored.includes('aegisone.mythical.systems');
+                const placeholder = !stored || stored.includes('aegisone.example.com');
                 setValues({ ...next, app_url: placeholder ? window.location.origin : stored });
                 setOptions(opts);
             } catch (error) {

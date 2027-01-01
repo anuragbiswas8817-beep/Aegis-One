@@ -15,7 +15,7 @@ package router
 // @description Signed JWTs issued by the Panel for server-scoped operations (uploads, downloads, websockets). Pass in the `token` query parameter.
 // @in query
 // @name token
-// @contact.name Mythical Ltd
+// @contact.name AegisOne Ltd
 // @contact.url https://github.com/anuragbiswas8817-beep/Aegis-One/wings
 // @produce json
 // @produce text/plain

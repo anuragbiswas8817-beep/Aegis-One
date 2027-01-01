@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -109,9 +109,9 @@ function panelLangKey(code: string): string {
     return code.trim().toLowerCase().replace(/_/g, '-');
 }
 
-const MYTHIC_TRANSLATE_URL = 'https://translate.mythicalsystems.org/aegisone';
+const AEGISONE_TRANSLATE_URL = 'https://translate.aegisone.org/aegisone';
 
-export default function MythicTranslationsPage() {
+export default function AegisOneTranslationsPage() {
     const router = useRouter();
     const { t } = useTranslation();
     const [project, setProject] = useState('aegisone');
@@ -317,7 +317,7 @@ export default function MythicTranslationsPage() {
                         </Button>
                         <Button
                             size='sm'
-                            onClick={() => window.open(MYTHIC_TRANSLATE_URL, '_blank', 'noopener,noreferrer')}
+                            onClick={() => window.open(AEGISONE_TRANSLATE_URL, '_blank', 'noopener,noreferrer')}
                         >
                             <ExternalLink className='mr-2 h-4 w-4' />
                             {t('admin.aegisonecloud.translations.contribute')}
@@ -368,10 +368,10 @@ export default function MythicTranslationsPage() {
                     <Button
                         size='sm'
                         variant='outline'
-                        onClick={() => window.open(MYTHIC_TRANSLATE_URL, '_blank', 'noopener,noreferrer')}
+                        onClick={() => window.open(AEGISONE_TRANSLATE_URL, '_blank', 'noopener,noreferrer')}
                     >
                         <ExternalLink className='mr-2 h-4 w-4' />
-                        {t('admin.aegisonecloud.translations.open_on_mythic')}
+                        {t('admin.aegisonecloud.translations.open_on_aegisone')}
                     </Button>
                     {projectInfo.githubRepoUrl ? (
                         <Button
@@ -448,9 +448,9 @@ export default function MythicTranslationsPage() {
                     description={t('admin.aegisonecloud.translations.empty_description')}
                     icon={Languages}
                     action={
-                        <Button onClick={() => window.open(MYTHIC_TRANSLATE_URL, '_blank', 'noopener,noreferrer')}>
+                        <Button onClick={() => window.open(AEGISONE_TRANSLATE_URL, '_blank', 'noopener,noreferrer')}>
                             <ExternalLink className='mr-2 h-4 w-4' />
-                            {t('admin.aegisonecloud.translations.open_mythic')}
+                            {t('admin.aegisonecloud.translations.open_aegisone')}
                         </Button>
                     }
                 />

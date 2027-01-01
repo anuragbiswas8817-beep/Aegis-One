@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -27,7 +27,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use App\Services\AegisOneCloud\AegisOneCloudClient;
 use App\Services\AegisOneCloud\AegisOnePremium;
-use App\Services\AegisOneCloud\MythicMemberResolver;
+use App\Services\AegisOneCloud\AegisOneMemberResolver;
 use App\Services\AegisOneCloud\AegisOneCloudException;
 
 class CloudV1Controller
@@ -37,8 +37,8 @@ class CloudV1Controller
 
     #[OA\Get(
         path: '/api/cloud/v1/status',
-        summary: 'Mythic Cloud link status',
-        tags: ['System - Mythic Cloud'],
+        summary: 'AegisOne Cloud link status',
+        tags: ['System - AegisOne Cloud'],
         security: [['PanelAccess' => []]]
     )]
     public function status(Request $request): Response
@@ -52,7 +52,7 @@ class CloudV1Controller
                 'has_access_keys' => false,
                 'team_uuid' => null,
                 'team_name' => null,
-                'mythic_user_id' => null,
+                'aegisone_user_id' => null,
                 'cloud_id' => null,
                 'cloud_name' => null,
                 'linked_at' => null,
@@ -64,7 +64,7 @@ class CloudV1Controller
         $config = App::getInstance(true)->getConfig();
 
         $teamUuid = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_TEAM_UUID, '') ?? ''));
-        $mythicUserId = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_MYTHIC_USER_ID, '') ?? ''));
+        $aegisoneUserId = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_AEGISONE_USER_ID, '') ?? ''));
         $linkedAt = $config->getSetting(ConfigInterface::AEGISONECLOUD_LINKED_AT, null);
         $lastSyncedAt = $config->getSetting(ConfigInterface::AEGISONECLOUD_LAST_SYNCED_AT, null);
         $hasIdentity = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_PUBLIC_KEY, '') ?? '')) !== ''
@@ -72,7 +72,7 @@ class CloudV1Controller
         $hasAccess = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PUBLIC_KEY, '') ?? '')) !== ''
             && trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_ACCESS_PRIVATE_KEY, '') ?? '')) !== '';
 
-        $linked = $hasIdentity && ($linkedAt || ($teamUuid !== '' && $mythicUserId !== ''));
+        $linked = $hasIdentity && ($linkedAt || ($teamUuid !== '' && $aegisoneUserId !== ''));
 
         return ApiResponse::success([
             'linked' => $linked,
@@ -80,7 +80,7 @@ class CloudV1Controller
             'has_access_keys' => $hasAccess,
             'team_uuid' => $teamUuid !== '' ? $teamUuid : null,
             'team_name' => $config->getSetting(ConfigInterface::AEGISONECLOUD_TEAM_NAME, '') ?: null,
-            'mythic_user_id' => $mythicUserId !== '' ? $mythicUserId : null,
+            'aegisone_user_id' => $aegisoneUserId !== '' ? $aegisoneUserId : null,
             'cloud_id' => $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_ID, '') ?: null,
             'cloud_name' => $config->getSetting(ConfigInterface::AEGISONECLOUD_CLOUD_NAME, '') ?: null,
             'linked_at' => $linkedAt,
@@ -91,8 +91,8 @@ class CloudV1Controller
 
     #[OA\Post(
         path: '/api/cloud/v1/sync',
-        summary: 'Pull Mythic summary + purchases into panel cache',
-        tags: ['System - Mythic Cloud'],
+        summary: 'Pull AegisOne summary + purchases into panel cache',
+        tags: ['System - AegisOne Cloud'],
         security: [['PanelAccess' => []]]
     )]
     public function sync(Request $request): Response
@@ -109,14 +109,14 @@ class CloudV1Controller
 
             return ApiResponse::error($e->getMessage(), $e->getErrorCode(), $status);
         } catch (\Throwable $e) {
-            App::getInstance(true)->getLogger()->error('Mythic cloud sync failed: ' . $e->getMessage());
+            App::getInstance(true)->getLogger()->error('AegisOne cloud sync failed: ' . $e->getMessage());
 
             return ApiResponse::error('Cloud sync failed: ' . $e->getMessage(), 'CLOUD_SYNC_FAILED', 500);
         }
     }
 
     /**
-     * Shared sync used by Mythic → panel and admin UI.
+     * Shared sync used by AegisOne → panel and admin UI.
      *
      * @throws AegisOneCloudException
      *
@@ -131,22 +131,22 @@ class CloudV1Controller
 
         if (!$client->isConfigured()) {
             throw new AegisOneCloudException(
-                'Mythic Panel API identity keys (FCPUB/FCPRIV) are not configured.',
+                'AegisOne Panel API identity keys (FCPUB/FCPRIV) are not configured.',
                 'CLOUD_CREDENTIALS_NOT_CONFIGURED',
                 503
             );
         }
 
-        $mythicUserId = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_MYTHIC_USER_ID, '') ?? ''));
-        if ($mythicUserId !== '') {
-            $client = $client->withMemberUserUuid($mythicUserId);
+        $aegisoneUserId = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_AUTHORIZER_AEGISONE_USER_ID, '') ?? ''));
+        if ($aegisoneUserId !== '') {
+            $client = $client->withMemberUserUuid($aegisoneUserId);
         }
 
         try {
             $summary = $client->getSummary();
             AegisOnePremium::persistFromSummary($summary);
         } catch (AegisOneCloudException $e) {
-            // Keep cached Premium through Mythic outages until expires_at.
+            // Keep cached Premium through AegisOne outages until expires_at.
             AegisOnePremium::retainOnUpstreamFailure($e);
             throw $e;
         }
@@ -156,10 +156,10 @@ class CloudV1Controller
         Cache::put(self::CACHE_SUMMARY, $summary, 600);
         Cache::put(self::CACHE_PRODUCTS, $products, 600);
 
-        // Refresh email→Mythic member map when possible.
+        // Refresh email→AegisOne member map when possible.
         $membersSynced = 0;
         try {
-            $syncResult = MythicMemberResolver::syncTeamMembers($client);
+            $syncResult = AegisOneMemberResolver::syncTeamMembers($client);
             $membersSynced = (int) ($syncResult['synced'] ?? 0);
         } catch (\Throwable) {
             $membersSynced = 0;
@@ -184,7 +184,7 @@ class CloudV1Controller
             'purchases_count' => $purchaseCount,
             'members_synced' => $membersSynced,
             'team_uuid' => $config->getSetting(ConfigInterface::AEGISONECLOUD_TEAM_UUID, '') ?: null,
-            'mythic_user_id' => $mythicUserId !== '' ? $mythicUserId : null,
+            'aegisone_user_id' => $aegisoneUserId !== '' ? $aegisoneUserId : null,
             'premium' => AegisOnePremium::statusPayload(),
         ];
     }

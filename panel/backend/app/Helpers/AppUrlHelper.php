@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -24,12 +24,12 @@ use App\Config\ConfigInterface;
  * Builds public panel URLs from APP_URL instead of the inbound request host.
  *
  * Required for Wings/daemon clients behind reverse proxies where PHP may see localhost.
- * The seeded demo host (aegisone.mythical.systems) is treated as "unset" so installs
+ * The seeded demo host (aegisone.example.com) is treated as "unset" so installs
  * that never changed APP_URL still get links on the request host (phpMyAdmin, OAuth, etc.).
  */
 class AppUrlHelper
 {
-    public const PLACEHOLDER_HOST = 'aegisone.mythical.systems';
+    public const PLACEHOLDER_HOST = 'aegisone.example.com';
 
     /**
      * True when APP_URL is empty or still the demo/placeholder value from PublicConfig.
@@ -67,7 +67,7 @@ class AppUrlHelper
 
         // Prefer the inbound request host over the demo placeholder so browser-facing
         // links (phpMyAdmin, OAuth returns, attachments) never bounce users to
-        // aegisone.mythical.systems when APP_URL is still the seeded default.
+        // aegisone.example.com when APP_URL is still the seeded default.
         try {
             $fromRequest = rtrim(App::getInstance(true)->getBaseUrl(), '/');
         } catch (\Throwable $e) {

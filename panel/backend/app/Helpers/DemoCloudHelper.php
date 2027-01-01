@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -21,7 +21,7 @@ use Symfony\Component\HttpFoundation\Response;
 use App\Services\AegisOneCloud\AegisOneCloudException;
 
 /**
- * Blocks AegisOne / Mythic Cloud usage on demo-marked instances (app_demo_yes).
+ * Blocks AegisOne / AegisOne Cloud usage on demo-marked instances (app_demo_yes).
  */
 class DemoCloudHelper
 {

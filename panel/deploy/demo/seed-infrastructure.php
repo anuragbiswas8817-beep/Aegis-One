@@ -789,9 +789,9 @@ function apply_demo_settings(): void
     // Showcase social / status links on auth + footer.
     $config->setSetting(ConfigInterface::DISCORD_URL, 'https://github.com/anuragbiswas8817-beep/Aegis-One/issues');
     $config->setSetting(ConfigInterface::WEBSITE_URL, 'https://aegisone.com');
-    $config->setSetting(ConfigInterface::TWITTER_URL, 'https://x.com/mythicalsystems');
-    $config->setSetting(ConfigInterface::YOUTUBE_URL, 'https://youtube.com/@mythicalsystems');
-    $config->setSetting(ConfigInterface::TELEGRAM_URL, 'https://t.me/mythicalsystems');
+    $config->setSetting(ConfigInterface::TWITTER_URL, 'https://x.com/aegisone');
+    $config->setSetting(ConfigInterface::YOUTUBE_URL, 'https://youtube.com/@aegisone');
+    $config->setSetting(ConfigInterface::TELEGRAM_URL, 'https://t.me/aegisone');
     $config->setSetting(ConfigInterface::STATUS_PAGE_URL, '/status');
 
     $appUrl = env_str('AEGISONE_APP_URL', '');
@@ -830,7 +830,7 @@ function apply_demo_settings(): void
     $config->setSetting(ConfigInterface::LOGIN_METHODS_ORDER, 'local,passkey,ldap,email_code,discord,oidc');
     $config->setSetting(ConfigInterface::LOGIN_DEFAULT_METHOD, 'local');
 
-    // AegisOneCloud modules (UI visible; live Mythic calls still need a linked panel).
+    // AegisOneCloud modules (UI visible; live AegisOne calls still need a linked panel).
     $config->setSetting(ConfigInterface::AEGISONECLOUD_MARKETPLACE_ENABLED, 'true');
     $config->setSetting(ConfigInterface::AEGISONECLOUD_EGGS_ENABLED, 'true');
     $config->setSetting(ConfigInterface::AEGISONECLOUD_PASTES_ENABLED, 'true');

@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -125,7 +125,7 @@ class LdapController
             return ApiResponse::error('LDAP provider is disabled', 'PROVIDER_DISABLED', 403);
         }
 
-        // FP-14: per-account throttle/lockout for LDAP logins, exactly like the
+        // per-account throttle/lockout for LDAP logins, exactly like the
         // password login (the route rate limit is not enough, it can be bypassed
         // by rotating IPs). Never denies the account owner, it only delays.
         $lockoutId = 'ldap-login:' . $providerUuid . ':' . strtolower($username);

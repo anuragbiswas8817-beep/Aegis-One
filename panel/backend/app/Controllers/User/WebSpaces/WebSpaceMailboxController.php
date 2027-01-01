@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -780,7 +780,7 @@ class WebSpaceMailboxController
         }
 
         $app = \App\App::getInstance(true);
-        $appUrl = $app->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
+        $appUrl = $app->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com');
         if (!preg_match('/^https?:\/\//', $appUrl)) {
             $appUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http')
                 . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost');

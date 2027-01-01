@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -24,15 +24,15 @@ use App\Helpers\DemoCloudHelper;
 use GuzzleHttp\Exception\RequestException;
 
 /**
- * Public HTTP client for Mythic Translations API (translate.mythicalsystems.org).
+ * Public HTTP client for AegisOne Translations API (translate.aegisone.org).
  * No panel keys required.
  *
  * Source of truth: GET {base}/docs
  */
-class MythicTranslationsClient
+class AegisOneTranslationsClient
 {
-    public const DEFAULT_PROD_BASE_URL = 'https://translate.mythicalsystems.org';
-    public const DEFAULT_DEV_BASE_URL = 'https://translate-dev.mythicalsystems.org';
+    public const DEFAULT_PROD_BASE_URL = 'https://translate.aegisone.org';
+    public const DEFAULT_DEV_BASE_URL = 'https://translate-dev.aegisone.org';
     public const DEFAULT_PROJECT = 'aegisone';
 
     private Client $client;
@@ -55,7 +55,7 @@ class MythicTranslationsClient
             'http_errors' => false,
             'headers' => [
                 'Accept' => 'application/json',
-                'User-Agent' => 'AegisOne-MythicTranslationsClient/1.0',
+                'User-Agent' => 'AegisOne-AegisOneTranslationsClient/1.0',
             ],
         ]);
     }
@@ -125,7 +125,7 @@ class MythicTranslationsClient
             $body = $response->getBody()->getContents();
 
             if ($status === 429) {
-                throw new AegisOneCloudException('Mythic Translations API rate limit exceeded', 'RATE_LIMITED', 429);
+                throw new AegisOneCloudException('AegisOne Translations API rate limit exceeded', 'RATE_LIMITED', 429);
             }
 
             if ($status < 200 || $status >= 300) {
@@ -146,9 +146,9 @@ class MythicTranslationsClient
         } catch (AegisOneCloudException $e) {
             throw $e;
         } catch (RequestException $e) {
-            throw new AegisOneCloudException('Mythic Translations request failed: ' . $e->getMessage(), 'REQUEST_FAILED', 502);
+            throw new AegisOneCloudException('AegisOne Translations request failed: ' . $e->getMessage(), 'REQUEST_FAILED', 502);
         } catch (\Throwable $e) {
-            throw new AegisOneCloudException('Mythic Translations error: ' . $e->getMessage(), 'INTERNAL_ERROR', 500);
+            throw new AegisOneCloudException('AegisOne Translations error: ' . $e->getMessage(), 'INTERNAL_ERROR', 500);
         }
     }
 
@@ -170,16 +170,16 @@ class MythicTranslationsClient
             $body = $response->getBody()->getContents();
 
             if ($status === 429) {
-                throw new AegisOneCloudException('Mythic Translations API rate limit exceeded', 'RATE_LIMITED', 429);
+                throw new AegisOneCloudException('AegisOne Translations API rate limit exceeded', 'RATE_LIMITED', 429);
             }
 
             if ($body === '') {
-                throw new AegisOneCloudException('Empty response from Mythic Translations API', 'EMPTY_RESPONSE', $status);
+                throw new AegisOneCloudException('Empty response from AegisOne Translations API', 'EMPTY_RESPONSE', $status);
             }
 
             $data = json_decode($body, true);
             if (!is_array($data)) {
-                throw new AegisOneCloudException('Invalid JSON from Mythic Translations API', 'INVALID_JSON', $status);
+                throw new AegisOneCloudException('Invalid JSON from AegisOne Translations API', 'INVALID_JSON', $status);
             }
 
             if ($status >= 400 || (($data['error'] ?? false) === true) || (($data['success'] ?? true) === false)) {
@@ -193,9 +193,9 @@ class MythicTranslationsClient
         } catch (AegisOneCloudException $e) {
             throw $e;
         } catch (RequestException $e) {
-            throw new AegisOneCloudException('Mythic Translations request failed: ' . $e->getMessage(), 'REQUEST_FAILED', 502);
+            throw new AegisOneCloudException('AegisOne Translations request failed: ' . $e->getMessage(), 'REQUEST_FAILED', 502);
         } catch (\Throwable $e) {
-            throw new AegisOneCloudException('Mythic Translations error: ' . $e->getMessage(), 'INTERNAL_ERROR', 500);
+            throw new AegisOneCloudException('AegisOne Translations error: ' . $e->getMessage(), 'INTERNAL_ERROR', 500);
         }
     }
 }

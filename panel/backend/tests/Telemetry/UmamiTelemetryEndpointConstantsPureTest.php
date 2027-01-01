@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -37,7 +37,7 @@ final class UmamiTelemetryEndpointConstantsPureTest extends TestCase
         $endpoint = $ref->getConstant('ENDPOINT');
         $websiteId = $ref->getConstant('WEBSITE_ID');
 
-        self::assertSame('https://dynhost.mythical.systems', $endpoint);
+        self::assertSame('https://dynhost.example.com', $endpoint);
         self::assertTrue(UmamiTelemetry::validEndpoint($endpoint));
         self::assertTrue(UmamiTelemetry::validWebsiteId($websiteId));
     }
@@ -66,7 +66,7 @@ final class UmamiTelemetryEndpointConstantsPureTest extends TestCase
             self::assertTrue($opts['enabled']);
             self::assertFalse($opts['environment_disabled']);
             self::assertTrue($opts['configured']);
-            self::assertSame('https://dynhost.mythical.systems', $opts['endpoint']);
+            self::assertSame('https://dynhost.example.com', $opts['endpoint']);
 
             putenv('UMAMI_ENABLED=false');
             $_ENV['UMAMI_ENABLED'] = 'false';

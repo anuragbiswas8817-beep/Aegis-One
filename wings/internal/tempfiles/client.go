@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	DefaultBaseURL = "https://www.mythicalsystems.org"
+	DefaultBaseURL = "https://www.aegisone.org"
 
 	PartSizeBytes      = 67108864
 	AnonymousMaxBytes  = 16106127360

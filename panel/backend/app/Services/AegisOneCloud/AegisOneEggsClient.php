@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -24,14 +24,15 @@ use App\Helpers\DemoCloudHelper;
 use GuzzleHttp\Exception\RequestException;
 
 /**
- * Public HTTP client for Mythic Egg Catalog API (eggs.mythicalsystems.org).
+ * Public HTTP client for the upstream Egg Catalog API (eggs.mythicalsystems.org).
+ * The catalog is served by MythicalSystems; everything else is AegisOne.
  *
  * Read routes do NOT use CloudApiResponse. Prefer this host for catalog/download/list-reviews.
- * Egg review writes stay on AegisOneCloudClient (panels.mythicalsystems.org).
+ * Egg review writes stay on AegisOneCloudClient (panels.aegisone.org).
  *
  * Source of truth: GET {base}/docs
  */
-class MythicEggsClient
+class AegisOneEggsClient
 {
     public const DEFAULT_PROD_BASE_URL = 'https://eggs.mythicalsystems.org';
     public const DEFAULT_DEV_BASE_URL = 'https://eggs-dev.mythicalsystems.org';
@@ -56,7 +57,7 @@ class MythicEggsClient
             'http_errors' => false,
             'headers' => [
                 'Accept' => 'application/json',
-                'User-Agent' => 'AegisOne-MythicEggsClient/1.0',
+                'User-Agent' => 'AegisOne-AegisOneEggsClient/1.0',
             ],
         ]);
     }
@@ -159,7 +160,7 @@ class MythicEggsClient
             $contentType = $response->getHeaderLine('Content-Type');
 
             if ($status === 429) {
-                throw new AegisOneCloudException('Mythic Eggs API rate limit exceeded', 'RATE_LIMITED', 429);
+                throw new AegisOneCloudException('AegisOne Eggs API rate limit exceeded', 'RATE_LIMITED', 429);
             }
 
             if ($status >= 400) {
@@ -181,9 +182,9 @@ class MythicEggsClient
         } catch (AegisOneCloudException $e) {
             throw $e;
         } catch (RequestException $e) {
-            throw new AegisOneCloudException('Mythic Eggs request failed: ' . $e->getMessage(), 'REQUEST_FAILED', 502);
+            throw new AegisOneCloudException('AegisOne Eggs request failed: ' . $e->getMessage(), 'REQUEST_FAILED', 502);
         } catch (\Throwable $e) {
-            throw new AegisOneCloudException('Mythic Eggs error: ' . $e->getMessage(), 'INTERNAL_ERROR', 500);
+            throw new AegisOneCloudException('AegisOne Eggs error: ' . $e->getMessage(), 'INTERNAL_ERROR', 500);
         }
     }
 
@@ -313,16 +314,16 @@ class MythicEggsClient
             $body = $response->getBody()->getContents();
 
             if ($status === 429) {
-                throw new AegisOneCloudException('Mythic Eggs API rate limit exceeded', 'RATE_LIMITED', 429);
+                throw new AegisOneCloudException('AegisOne Eggs API rate limit exceeded', 'RATE_LIMITED', 429);
             }
 
             if ($body === '') {
-                throw new AegisOneCloudException('Empty response from Mythic Eggs API', 'EMPTY_RESPONSE', $status);
+                throw new AegisOneCloudException('Empty response from AegisOne Eggs API', 'EMPTY_RESPONSE', $status);
             }
 
             $decoded = json_decode($body, true);
             if (!is_array($decoded)) {
-                throw new AegisOneCloudException('Invalid JSON from Mythic Eggs API', 'INVALID_JSON', $status);
+                throw new AegisOneCloudException('Invalid JSON from AegisOne Eggs API', 'INVALID_JSON', $status);
             }
 
             if ($status >= 400) {
@@ -335,9 +336,9 @@ class MythicEggsClient
         } catch (AegisOneCloudException $e) {
             throw $e;
         } catch (RequestException $e) {
-            throw new AegisOneCloudException('Mythic Eggs request failed: ' . $e->getMessage(), 'REQUEST_FAILED', 502);
+            throw new AegisOneCloudException('AegisOne Eggs request failed: ' . $e->getMessage(), 'REQUEST_FAILED', 502);
         } catch (\Throwable $e) {
-            throw new AegisOneCloudException('Mythic Eggs error: ' . $e->getMessage(), 'INTERNAL_ERROR', 500);
+            throw new AegisOneCloudException('AegisOne Eggs error: ' . $e->getMessage(), 'INTERNAL_ERROR', 500);
         }
     }
 }

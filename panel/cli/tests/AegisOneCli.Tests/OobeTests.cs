@@ -151,7 +151,7 @@ public class OobeTests
     [Fact]
     public void InstallAddressBeatsThePlaceholder()
     {
-        Assert.Equal("https://my.host", OobeFlow.BestUrl("https://my.host/", "https://aegisone.mythical.systems"));
+        Assert.Equal("https://my.host", OobeFlow.BestUrl("https://my.host/", "https://aegisone.example.com"));
         Assert.Equal("https://real.host", OobeFlow.BestUrl("http://<server-ip>:4831", "https://real.host/"));
     }
 

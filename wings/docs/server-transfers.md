@@ -21,7 +21,7 @@ This document explains how server transfers work in AegisOneWings, including the
   - `transfers.download_limit`: limit incoming transfer bandwidth (0 = unlimited).
   - `transfers.perform_checksum_checks`: **enable SHA-256 checksum validation on incoming transfers** (default: `false`).
   - `allowed_origins`: ensure Panel/UI origins are allowed for websockets and CORS, e.g.
-    - `- https://aegisone.mythical.systems`
+    - `- https://aegisone.example.com`
 
 ### High-level architecture
 

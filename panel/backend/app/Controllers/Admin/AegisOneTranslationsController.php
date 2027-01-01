@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -25,21 +25,21 @@ use App\Config\ConfigInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use App\Services\AegisOneCloud\AegisOneCloudException;
-use App\Services\AegisOneCloud\MythicTranslationsClient;
+use App\Services\AegisOneCloud\AegisOneTranslationsClient;
 
-class MythicTranslationsController
+class AegisOneTranslationsController
 {
-    #[OA\Get(path: '/api/admin/cloud/translations/projects', summary: 'List Mythic translation projects', tags: ['Admin - AegisOneCloud Translations'])]
+    #[OA\Get(path: '/api/admin/cloud/translations/projects', summary: 'List AegisOne translation projects', tags: ['Admin - AegisOneCloud Translations'])]
     public function listProjects(Request $request): Response
     {
-        return $this->proxy(static fn (MythicTranslationsClient $client): array => $client->listProjects(), 'Translation projects retrieved');
+        return $this->proxy(static fn (AegisOneTranslationsClient $client): array => $client->listProjects(), 'Translation projects retrieved');
     }
 
-    #[OA\Get(path: '/api/admin/cloud/translations/projects/{slug}', summary: 'Get Mythic translation project', tags: ['Admin - AegisOneCloud Translations'])]
+    #[OA\Get(path: '/api/admin/cloud/translations/projects/{slug}', summary: 'Get AegisOne translation project', tags: ['Admin - AegisOneCloud Translations'])]
     public function getProject(Request $request, string $slug): Response
     {
         return $this->proxy(
-            static fn (MythicTranslationsClient $client): array => $client->getProject($slug),
+            static fn (AegisOneTranslationsClient $client): array => $client->getProject($slug),
             'Translation project retrieved'
         );
     }
@@ -48,7 +48,7 @@ class MythicTranslationsController
     public function listLocales(Request $request, string $slug): Response
     {
         return $this->proxy(
-            static fn (MythicTranslationsClient $client): array => $client->listLocales($slug),
+            static fn (AegisOneTranslationsClient $client): array => $client->listLocales($slug),
             'Translation locales retrieved'
         );
     }
@@ -61,7 +61,7 @@ class MythicTranslationsController
         }
 
         return $this->proxy(
-            static fn (MythicTranslationsClient $client): array => $client->getLocale($slug, $locale),
+            static fn (AegisOneTranslationsClient $client): array => $client->getLocale($slug, $locale),
             'Translation locale retrieved'
         );
     }
@@ -78,7 +78,7 @@ class MythicTranslationsController
         }
 
         try {
-            $client = new MythicTranslationsClient();
+            $client = new AegisOneTranslationsClient();
             $content = $client->downloadLocale($slug, $locale);
             $response = new Response($content, 200);
             $response->headers->set('Content-Type', 'application/json');
@@ -94,7 +94,7 @@ class MythicTranslationsController
 
     #[OA\Post(
         path: '/api/admin/cloud/translations/projects/{slug}/locales/{locale}/install',
-        summary: 'Download Mythic locale and install into panel translations',
+        summary: 'Download AegisOne locale and install into panel translations',
         tags: ['Admin - AegisOneCloud Translations']
     )]
     public function installLocale(Request $request, string $slug, string $locale): Response
@@ -104,7 +104,7 @@ class MythicTranslationsController
         }
 
         try {
-            $client = new MythicTranslationsClient();
+            $client = new AegisOneTranslationsClient();
             $content = $client->downloadLocale($slug, $locale);
             $decoded = json_decode($content, true);
             if (!is_array($decoded)) {
@@ -170,36 +170,36 @@ class MythicTranslationsController
         } catch (AegisOneCloudException $e) {
             return ApiResponse::error($e->getMessage(), $e->getErrorCode(), $e->getHttpStatusCode());
         } catch (\Throwable $e) {
-            App::getInstance(true)->getLogger()->error('Mythic translation install failed: ' . $e->getMessage());
+            App::getInstance(true)->getLogger()->error('AegisOne translation install failed: ' . $e->getMessage());
 
             return ApiResponse::error('Failed to install locale: ' . $e->getMessage(), 'INTERNAL_ERROR', 500);
         }
     }
 
-    #[OA\Get(path: '/api/admin/cloud/translations/settings', summary: 'Get Mythic translations client settings', tags: ['Admin - AegisOneCloud Translations'])]
+    #[OA\Get(path: '/api/admin/cloud/translations/settings', summary: 'Get AegisOne translations client settings', tags: ['Admin - AegisOneCloud Translations'])]
     public function getSettings(Request $request): Response
     {
         $config = App::getInstance(true)->getConfig();
         $project = trim((string) ($config->getSetting(ConfigInterface::AEGISONECLOUD_TRANSLATE_PROJECT, '') ?? ''));
 
         return ApiResponse::success([
-            'base_url' => MythicTranslationsClient::resolveBaseUrl(),
-            'project' => $project !== '' ? $project : MythicTranslationsClient::DEFAULT_PROJECT,
+            'base_url' => AegisOneTranslationsClient::resolveBaseUrl(),
+            'project' => $project !== '' ? $project : AegisOneTranslationsClient::DEFAULT_PROJECT,
             'defaults' => [
-                'base_url_prod' => MythicTranslationsClient::DEFAULT_PROD_BASE_URL,
-                'base_url_dev' => MythicTranslationsClient::DEFAULT_DEV_BASE_URL,
-                'project' => MythicTranslationsClient::DEFAULT_PROJECT,
+                'base_url_prod' => AegisOneTranslationsClient::DEFAULT_PROD_BASE_URL,
+                'base_url_dev' => AegisOneTranslationsClient::DEFAULT_DEV_BASE_URL,
+                'project' => AegisOneTranslationsClient::DEFAULT_PROJECT,
             ],
-        ], 'Mythic translations settings fetched', 200);
+        ], 'AegisOne translations settings fetched', 200);
     }
 
     /**
-     * @param callable(MythicTranslationsClient): array $callback
+     * @param callable(AegisOneTranslationsClient): array $callback
      */
     private function proxy(callable $callback, string $successMessage): Response
     {
         try {
-            $data = $callback(new MythicTranslationsClient());
+            $data = $callback(new AegisOneTranslationsClient());
 
             return ApiResponse::success($data, $successMessage, 200);
         } catch (AegisOneCloudException $e) {

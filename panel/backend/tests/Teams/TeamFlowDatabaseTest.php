@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -71,7 +71,7 @@ final class TeamFlowDatabaseTest extends TestCase
                 'email' => $username . '@example.com',
                 'password' => password_hash('Passw0rd!x', PASSWORD_BCRYPT),
                 'role_id' => 1,
-                'avatar' => 'https://cdn.mythical.systems/aegisone/logo.png',
+                'avatar' => 'https://cdn.example.com/aegisone/logo.png',
                 'remember_token' => bin2hex(random_bytes(16)),
             ]);
             $user = User::getUserByUsername($username);

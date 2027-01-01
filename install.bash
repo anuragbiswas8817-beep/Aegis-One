@@ -256,6 +256,7 @@ if [ "$USE_CLI_INSTALLER" = false ] && { [ -t 0 ] || { [ -t 1 ] && { : </dev/tty
 	echo ""
 	echo "AegisOne has a new experimental C# installer."
 	echo "Would you like to try it? It may be less stable than this Bash installer."
+	echo "Answering y skips the Bash installer menu and runs the experimental C# installer instead."
 	printf "Use the experimental C# installer? (y/N): "
 	CLI_INSTALLER_CHOICE=""
 	if [ -t 0 ]; then
@@ -1861,7 +1862,7 @@ print_banner() {
 	echo -e "${CYAN}${BOLD}Script Version: ${BLUE}${SCRIPT_VERSION}${NC}"
 
 	echo -e "${CYAN}${BOLD}┌────────────────────────────────────────────────────────────┐${NC}"
-	echo -e "${CYAN}${BOLD}${NC}  🌐 Website:  ${BLUE}www.mythical.systems${NC}           ${CYAN}${BOLD}${NC}"
+	echo -e "${CYAN}${BOLD}${NC}  🌐 Website:  ${BLUE}www.example.com${NC}           ${CYAN}${BOLD}${NC}"
 	echo -e "${CYAN}${BOLD}${NC}  💻 Github:   ${BLUE}github.com/anuragbiswas8817-beep/Aegis-One${NC}    ${CYAN}${BOLD}${NC}"
 	echo -e "${CYAN}${BOLD}${NC}  💬 Discord:  ${BLUE}github.com/anuragbiswas8817-beep/Aegis-One/issues${NC}                ${CYAN}${BOLD}${NC}"
 	echo -e "${CYAN}${BOLD}${NC}  📚 Docs:     ${BLUE}github.com/anuragbiswas8817-beep/Aegis-One${NC}                   ${CYAN}${BOLD}${NC}"
@@ -3395,7 +3396,7 @@ prompt() {
 	local __input=""
 	if [ -t 0 ]; then
 		read -r -p "$message" __input || true
-	elif [ -r /dev/tty ]; then
+	elif { : </dev/tty; } 2>/dev/null; then
 		# Read from the real terminal
 		read -r -p "$message" __input </dev/tty || true
 	fi
@@ -3409,7 +3410,7 @@ prompt_secret() {
 	if [ -t 0 ]; then
 		read -r -s -p "$message" __input || true
 		echo
-	elif [ -r /dev/tty ]; then
+	elif { : </dev/tty; } 2>/dev/null; then
 		# Read from the real terminal
 		read -r -s -p "$message" __input </dev/tty || true
 		echo
@@ -3834,25 +3835,25 @@ setup_cloudflare_tunnel_client() {
 	fi
 }
 
-# MythicalSystems APT repository (AegisOneWings / AegisOneQuilld / AegisOneTail / AegisOneCli packages)
-mythicalsystems_apt_supported() {
+# AegisOne APT repository (AegisOneWings / AegisOneQuilld / AegisOneTail / AegisOneCli packages)
+aegisone_apt_supported() {
 	command -v apt-get >/dev/null 2>&1 && command -v dpkg >/dev/null 2>&1
 }
 
-mythicalsystems_apt_package_installed() {
+aegisone_apt_package_installed() {
 	local pkg="$1"
 	dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "install ok installed"
 }
 
-setup_mythicalsystems_apt_repo() {
-	if ! mythicalsystems_apt_supported; then
+setup_aegisone_apt_repo() {
+	if ! aegisone_apt_supported; then
 		log_error "APT repository installs require Debian/Ubuntu (apt-get + dpkg)."
 		return 1
 	fi
 
-	local repo="https://apt.mythicalsystems.org/repository/MythicalSystems/"
-	local keyring="/etc/apt/keyrings/mythicalsystems.gpg"
-	local list="/etc/apt/sources.list.d/mythicalsystems.list"
+	local repo="https://apt.aegisone.org/repository/AegisOne/"
+	local keyring="/etc/apt/keyrings/aegisone.gpg"
+	local list="/etc/apt/sources.list.d/aegisone.list"
 	local target_format="\$(REPO_URI) \$(RELEASE) \$(COMPONENT) \$(IDENTIFIER) \$(ARCHITECTURE)"
 	local arch targets source repo_configured=false
 	if ! arch="$(dpkg --print-architecture 2>>"$LOG_FILE")" ||
@@ -3866,9 +3867,9 @@ setup_mythicalsystems_apt_repo() {
 	fi
 
 	if [ "$repo_configured" = true ]; then
-		log_info "Using the existing MythicalSystems APT repository."
+		log_info "Using the existing AegisOne APT repository."
 	else
-		log_step "Configuring MythicalSystems APT repository..."
+		log_step "Configuring AegisOne APT repository..."
 	fi
 
 	if [ ! -s "$keyring" ] && { [ "$repo_configured" = false ] || grep -Fxq "$source" "$list" 2>/dev/null; }; then
@@ -3878,12 +3879,12 @@ setup_mythicalsystems_apt_repo() {
 				install -d -m 0755 /etc/apt/keyrings || exit 1
 			tmp_keyring="$(mktemp "${keyring}.XXXXXX")" || exit 1
 			trap 'rm -f -- "$tmp_keyring"' EXIT
-			curl -fsSL https://apt.mythicalsystems.org/repository/keys/public.gpg |
+			curl -fsSL --connect-timeout 15 --max-time 60 https://apt.aegisone.org/repository/keys/public.gpg |
 				gpg --batch --dearmor >"$tmp_keyring" &&
 				chmod 0644 "$tmp_keyring" &&
 				mv -fT -- "$tmp_keyring" "$keyring"
 		) >>"$LOG_FILE" 2>&1; then
-			log_error "Failed to import the MythicalSystems APT key. See $LOG_FILE."
+			log_error "Failed to import the AegisOne APT key. See $LOG_FILE."
 			return 1
 		fi
 	fi
@@ -3895,16 +3896,16 @@ setup_mythicalsystems_apt_repo() {
 			chmod 0644 "$tmp_list" &&
 			mv -fT -- "$tmp_list" "$list"
 	) >>"$LOG_FILE" 2>&1; then
-		log_error "Failed to write the MythicalSystems APT source. See $LOG_FILE."
+		log_error "Failed to write the AegisOne APT source. See $LOG_FILE."
 		return 1
 	fi
 
-	if ! apt-get update -qq >>"$LOG_FILE" 2>&1; then
+	if ! apt-get update -qq -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Acquire::Retries=2 >>"$LOG_FILE" 2>&1; then
 		log_error "Failed to refresh APT. See $LOG_FILE."
 		return 1
 	fi
 
-	log_success "MythicalSystems APT repository ready."
+	log_success "AegisOne APT repository ready."
 }
 
 # Sets DAEMON_INSTALL_METHOD (apt|direct) and DAEMON_APT_CHANNEL (stable|nightly).
@@ -3920,10 +3921,10 @@ prompt_daemon_install_method() {
 	local apt_ok=false
 
 	# GitHub release binary is the default for this fork (the upstream APT repo
-	# at apt.mythicalsystems.org belongs to the original project). APT stays
+	# at apt.aegisone.org belongs to the original project). APT stays
 	# opt-in via an explicit method/channel choice; apt_ok only records whether
 	# an explicit APT choice can be honored on this OS.
-	if mythicalsystems_apt_supported; then
+	if aegisone_apt_supported; then
 		apt_ok=true
 	fi
 
@@ -4080,9 +4081,9 @@ create_wings_directories() {
 }
 
 wings_apt_package_name() {
-	if mythicalsystems_apt_package_installed aegisonewings-dev; then
+	if aegisone_apt_package_installed aegisonewings-dev; then
 		echo "aegisonewings-dev"
-	elif mythicalsystems_apt_package_installed aegisonewings; then
+	elif aegisone_apt_package_installed aegisonewings; then
 		echo "aegisonewings"
 	else
 		echo ""
@@ -4167,7 +4168,7 @@ install_wings_apt() {
 		pkg="aegisonewings-dev"
 	fi
 
-	if ! setup_mythicalsystems_apt_repo; then
+	if ! setup_aegisone_apt_repo; then
 		return 1
 	fi
 
@@ -4179,7 +4180,7 @@ install_wings_apt() {
 
 	log_info "Installing APT package: ${pkg}"
 	if ! apt-get install -y "$pkg" >>"$LOG_FILE" 2>&1; then
-		log_error "Failed to install ${pkg} from MythicalSystems APT repository."
+		log_error "Failed to install ${pkg} from AegisOne APT repository."
 		return 1
 	fi
 
@@ -4294,7 +4295,7 @@ update_wings() {
 
 	if [ -n "$apt_pkg" ]; then
 		log_info "Updating via APT package: ${apt_pkg}"
-		if ! setup_mythicalsystems_apt_repo; then
+		if ! setup_aegisone_apt_repo; then
 			return 1
 		fi
 		if ! apt-get install --only-upgrade -y "$apt_pkg" >>"$LOG_FILE" 2>&1; then
@@ -4796,9 +4797,9 @@ create_aegisonequilld_directories() {
 }
 
 aegisonequilld_apt_package_name() {
-	if mythicalsystems_apt_package_installed aegisonequilld-dev; then
+	if aegisone_apt_package_installed aegisonequilld-dev; then
 		echo "aegisonequilld-dev"
-	elif mythicalsystems_apt_package_installed aegisonequilld; then
+	elif aegisone_apt_package_installed aegisonequilld; then
 		echo "aegisonequilld"
 	else
 		echo ""
@@ -4818,7 +4819,7 @@ install_aegisonequilld_apt() {
 		pkg="aegisonequilld-dev"
 	fi
 
-	if ! setup_mythicalsystems_apt_repo; then
+	if ! setup_aegisone_apt_repo; then
 		return 1
 	fi
 
@@ -4830,7 +4831,7 @@ install_aegisonequilld_apt() {
 
 	log_info "Installing APT package: ${pkg}"
 	if ! apt-get install -y "$pkg" >>"$LOG_FILE" 2>&1; then
-		log_error "Failed to install ${pkg} from MythicalSystems APT repository."
+		log_error "Failed to install ${pkg} from AegisOne APT repository."
 		return 1
 	fi
 
@@ -5094,7 +5095,7 @@ update_aegisonequilld() {
 		return 0
 	fi
 
-	if ! mythicalsystems_apt_supported; then
+	if ! aegisone_apt_supported; then
 		log_error "AegisOneQuilld updates require either a direct binary install or Debian/Ubuntu with apt-get."
 		return 1
 	fi
@@ -5115,7 +5116,7 @@ update_aegisonequilld() {
 	fi
 
 	log_info "Updating via APT package: ${apt_pkg}"
-	if ! setup_mythicalsystems_apt_repo; then
+	if ! setup_aegisone_apt_repo; then
 		return 1
 	fi
 	if ! apt-get install --only-upgrade -y "$apt_pkg" >>"$LOG_FILE" 2>&1; then
@@ -5136,7 +5137,7 @@ show_aegisonetail_menu() {
 	draw_hr
 	echo ""
 	echo -e "  ${GREEN}${BOLD}[1]${NC} ${BOLD}Install AegisOneTail${NC}"
-	echo -e "     ${GREEN}→ ${BOLD}APT only${NC}${GREEN} via MythicalSystems repo (stable or nightly)${NC}"
+	echo -e "     ${GREEN}→ ${BOLD}APT only${NC}${GREEN} via AegisOne repo (stable or nightly)${NC}"
 	echo -e "     ${BLUE}→ Requires Proxmox VE (${BOLD}pve-manager${NC}${BLUE}) - run on the Proxmox node${NC}"
 	echo -e "     ${BLUE}→ DHCP + Proxmox API agent; installs noVNC helper assets on start${NC}"
 	echo ""
@@ -5150,9 +5151,9 @@ show_aegisonetail_menu() {
 }
 
 aegisonetail_apt_package_name() {
-	if mythicalsystems_apt_package_installed aegisonetail-dev; then
+	if aegisone_apt_package_installed aegisonetail-dev; then
 		echo "aegisonetail-dev"
-	elif mythicalsystems_apt_package_installed aegisonetail; then
+	elif aegisone_apt_package_installed aegisonetail; then
 		echo "aegisonetail"
 	else
 		echo ""
@@ -5169,7 +5170,7 @@ aegisonetail_require_proxmox_host() {
 	if [ -d /etc/pve ] && { [ -x /usr/bin/pvesh ] || [ -x /bin/pvesh ] || command -v pveversion >/dev/null 2>&1; }; then
 		return 0
 	fi
-	if mythicalsystems_apt_supported && dpkg-query -W -f='${Status}' pve-manager 2>/dev/null | grep -q "install ok installed"; then
+	if aegisone_apt_supported && dpkg-query -W -f='${Status}' pve-manager 2>/dev/null | grep -q "install ok installed"; then
 		return 0
 	fi
 	log_error "AegisOneTail must be installed on a Proxmox VE node (pve-manager / /etc/pve missing)."
@@ -5241,7 +5242,7 @@ install_aegisonetail_apt() {
 		pkg="aegisonetail-dev"
 	fi
 
-	if ! setup_mythicalsystems_apt_repo; then
+	if ! setup_aegisone_apt_repo; then
 		return 1
 	fi
 
@@ -5253,7 +5254,7 @@ install_aegisonetail_apt() {
 
 	log_info "Installing APT package: ${pkg}"
 	if ! apt-get install -y "$pkg" >>"$LOG_FILE" 2>&1; then
-		log_error "Failed to install ${pkg} from MythicalSystems APT repository."
+		log_error "Failed to install ${pkg} from AegisOne APT repository."
 		log_info "AegisOneTail Depends on pve-manager - confirm Proxmox apt repos are enabled on this host."
 		return 1
 	fi
@@ -5360,7 +5361,7 @@ update_aegisonetail() {
 		return 1
 	fi
 
-	if ! mythicalsystems_apt_supported; then
+	if ! aegisone_apt_supported; then
 		log_error "AegisOneTail updates are APT-only and require Debian/Ubuntu with apt-get."
 		return 1
 	fi
@@ -5386,7 +5387,7 @@ update_aegisonetail() {
 	fi
 
 	log_info "Updating via APT package: ${apt_pkg}"
-	if ! setup_mythicalsystems_apt_repo; then
+	if ! setup_aegisone_apt_repo; then
 		return 1
 	fi
 	if ! apt-get install --only-upgrade -y "$apt_pkg" >>"$LOG_FILE" 2>&1; then
@@ -5401,9 +5402,9 @@ update_aegisonetail() {
 
 # CLI installation functions
 aegisonecli_apt_package_name() {
-	if mythicalsystems_apt_package_installed aegisonecli-dev; then
+	if aegisone_apt_package_installed aegisonecli-dev; then
 		echo "aegisonecli-dev"
-	elif mythicalsystems_apt_package_installed aegisonecli; then
+	elif aegisone_apt_package_installed aegisonecli; then
 		echo "aegisonecli"
 	else
 		echo ""
@@ -5416,13 +5417,13 @@ install_aegisonecli_apt() {
 		pkg="aegisonecli-dev"
 	fi
 
-	if ! setup_mythicalsystems_apt_repo; then
+	if ! setup_aegisone_apt_repo; then
 		return 1
 	fi
 
 	log_info "Installing APT package: ${pkg}"
 	if ! apt-get install -y "$pkg" >>"$LOG_FILE" 2>&1; then
-		log_error "Failed to install ${pkg} from MythicalSystems APT repository."
+		log_error "Failed to install ${pkg} from AegisOne APT repository."
 		return 1
 	fi
 
@@ -5465,7 +5466,7 @@ install_aegisonecli_direct() {
 	if ! (
 		tmp_binary="$(mktemp "${target}.XXXXXX")" || exit 1
 		trap 'rm -f -- "$tmp_binary"' EXIT
-		curl -fL -o "$tmp_binary" "$url" &&
+		curl -fL --connect-timeout 20 --max-time 900 -o "$tmp_binary" "$url" &&
 			file -b "$tmp_binary" | grep -q '^ELF ' &&
 			chmod 0755 "$tmp_binary" &&
 			mv -fT -- "$tmp_binary" "$target"
@@ -5539,7 +5540,7 @@ update_aegisonecli() {
 	apt_pkg="$(aegisonecli_apt_package_name)"
 
 	if [ -n "$apt_pkg" ]; then
-		if ! setup_mythicalsystems_apt_repo; then
+		if ! setup_aegisone_apt_repo; then
 			return 1
 		fi
 		CURRENT_VERSION=$(aegisonecli --version 2>/dev/null || aegisonecli version 2>/dev/null || echo "unknown")
@@ -8396,10 +8397,10 @@ fi
 
 install_aegisonecli_icu() {
 	local package
-	mythicalsystems_apt_supported || return 1
+	aegisone_apt_supported || return 1
 	package="$(LC_ALL=C apt-cache depends libicu-dev 2>>"$LOG_FILE" |
 		sed -nE 's/^[[:space:]]*Depends: (libicu[0-9]+)$/\1/p')"
-	if [[ ! "$package" =~ ^libicu[0-9]+$ ]] || mythicalsystems_apt_package_installed "$package"; then
+	if [[ ! "$package" =~ ^libicu[0-9]+$ ]] || aegisone_apt_package_installed "$package"; then
 		return 1
 	fi
 
@@ -8436,7 +8437,7 @@ install_aegisonecli_for_channel() {
 	local channel="$1" method="$2" pkg="aegisonecli" bin installed=false
 	[ "$channel" != "nightly" ] || pkg="aegisonecli-dev"
 	bin="$(command -v "$pkg" 2>/dev/null || printf '%s\n' "/usr/local/bin/${pkg}")"
-	if [ "$method" = "apt" ] && mythicalsystems_apt_package_installed "$pkg"; then
+	if [ "$method" = "apt" ] && aegisone_apt_package_installed "$pkg"; then
 		installed=true
 	fi
 	if [ "$installed" = false ] && aegisonecli_installer_bin "$bin"; then
@@ -8453,7 +8454,7 @@ install_aegisonecli_for_channel() {
 }
 
 ensure_aegisonecli_installer() {
-	local channel="${AEGISONE_CLI_CHANNEL:-}" method="${AEGISONE_CLI_METHOD:-apt}"
+	local channel="${AEGISONE_CLI_CHANNEL:-}" method="${AEGISONE_CLI_METHOD:-direct}"
 	case "${channel,,}" in
 	nightly | dev | development) channel="nightly" ;;
 	stable | release) channel="stable" ;;
@@ -8468,9 +8469,9 @@ ensure_aegisonecli_installer() {
 	direct | binary | github | manual) method="direct" ;;
 	*) method="apt" ;;
 	esac
-	mythicalsystems_apt_supported || method="direct"
+	aegisone_apt_supported || method="direct"
 
-	if [ "$method" = "apt" ]; then
+	if aegisone_apt_supported; then
 		install_packages curl ca-certificates file
 	fi
 	if install_aegisonecli_for_channel "$channel" "$method"; then
@@ -8498,8 +8499,8 @@ if [ "$USE_CLI_INSTALLER" = true ]; then
 		fi
 		exec "$AEGISONECLI_BIN" install "${CLI_SUBCOMMAND[@]}" "${CLI_FORWARD_ARGS[@]}"
 	fi
-	log_error "Could not start the AegisOneCLI installer. See $LOG_FILE for details. The Bash installer was not started."
-	exit 1
+	log_warn "Could not start the AegisOneCLI installer (see $LOG_FILE for details). Falling back to the Bash installer."
+	USE_CLI_INSTALLER=false
 fi
 
 if [ -f /etc/os-release ]; then
@@ -8621,10 +8622,8 @@ if [ -f /etc/os-release ]; then
 
 	log_success "Supported OS detected: $OS $OS_VERSION"
 
-	# Update system and ensure essential packages (sudo, curl, etc.) are installed
-	ensure_system_ready || {
-		log_warn "System preparation had issues. Installation may fail. Continuing..."
-	}
+	# (ensure_system_ready runs after menu selection below, so the
+	# component/operation options are shown immediately.)
 
 	# Check if Docker is already installed
 	check_existing_docker() {
@@ -8702,7 +8701,7 @@ if [ -f /etc/os-release ]; then
 			draw_hr
 			echo -e "${RED}${BOLD}Important Notice:${NC}"
 			echo ""
-			echo -e "${YELLOW}${BOLD}AegisOne and MythicalSystems are NOT obligated to provide${NC}"
+			echo -e "${YELLOW}${BOLD}AegisOne and AegisOne are NOT obligated to provide${NC}"
 			echo -e "${YELLOW}${BOLD}support for installations on systems with existing Docker installations.${NC}"
 			echo ""
 			echo -e "${BLUE}${BOLD}We strongly recommend installing AegisOne on a clean VM${NC}"
@@ -8862,7 +8861,7 @@ if [ -f /etc/os-release ]; then
 			echo ""
 			draw_hr
 			echo ""
-			echo -e "${RED}${BOLD}AegisOne and MythicalSystems are NOT obligated to provide${NC}"
+			echo -e "${RED}${BOLD}AegisOne and AegisOne are NOT obligated to provide${NC}"
 			echo -e "${RED}${BOLD}support for installations on incompatible virtualization platforms.${NC}"
 			echo ""
 			draw_hr
@@ -8916,6 +8915,10 @@ if [ -f /etc/os-release ]; then
 	while [[ ! "$COMPONENT_TYPE" =~ ^[1-9]$ ]]; do
 		show_main_menu
 		prompt "${BOLD}Enter component${NC} ${BLUE}(1/2/3/4/5/6/7/8/9)${NC}: " COMPONENT_TYPE
+		if [ -z "${COMPONENT_TYPE:-}" ] && [ ! -t 0 ] && ! { : </dev/tty; } 2>/dev/null; then
+			log_error "No terminal available to choose from the menu. Re-run in a terminal, or set AEGISONE_COMPONENT=panel|wings|cli|ssl|db|proxmox|aegisonequilld|config|update-all and AEGISONE_ACTION=install|update|uninstall."
+			exit 1
+		fi
 		if [[ ! "$COMPONENT_TYPE" =~ ^[1-9]$ ]]; then
 			echo -e "${RED}Invalid input.${NC} Please enter ${YELLOW}1${NC}, ${YELLOW}2${NC}, ${YELLOW}3${NC}, ${YELLOW}4${NC}, ${YELLOW}5${NC}, ${YELLOW}6${NC}, ${YELLOW}7${NC}, ${YELLOW}8${NC}, or ${YELLOW}9${NC}."
 			sleep 1
@@ -9164,6 +9167,12 @@ if [ -f /etc/os-release ]; then
 	panel_domain=""
 	PANEL_SSL_CHOICE=""
 	ALLOW_BROKEN_STACK=false
+
+	# Update system and ensure essential packages (sudo, curl, etc.) are
+	# installed — after menu selection, so options appear immediately.
+	ensure_system_ready || {
+		log_warn "System preparation had issues. Installation may fail. Continuing..."
+	}
 
 	# Handle operations based on component and action
 	if [ "$COMPONENT_TYPE" = "1" ] && [ "$INST_TYPE" = "1" ]; then

@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -55,7 +55,7 @@ import {
     comparePluginVersions,
     downloadAndInstall,
     extractStoreItems,
-    mythicCloudErrorMessage,
+    aegisoneCloudErrorMessage,
     parseBlobError,
     pluginIdentifier,
     productSlug,
@@ -298,7 +298,7 @@ export default function AdminUpdatesPage() {
                         return;
                     }
                 }
-                setStoreError(mythicCloudErrorMessage(err, t('admin_updates.messages.store_check_failed'), t));
+                setStoreError(aegisoneCloudErrorMessage(err, t('admin_updates.messages.store_check_failed'), t));
                 setPluginUpdates({});
             }
         },
@@ -923,8 +923,8 @@ export default function AdminUpdatesPage() {
                         : pluginUpdateCount > 0
                           ? t(
                                 pluginUpdateCount === 1
-                                    ? 'admin_updates.plugins.can_update_from_mythic_one'
-                                    : 'admin_updates.plugins.can_update_from_mythic',
+                                    ? 'admin_updates.plugins.can_update_from_aegisone_one'
+                                    : 'admin_updates.plugins.can_update_from_aegisone',
                                 { count: String(pluginUpdateCount) },
                             )
                           : t('admin_updates.plugins.up_to_date')

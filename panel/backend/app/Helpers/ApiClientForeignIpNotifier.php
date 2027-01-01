@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -54,7 +54,7 @@ class ApiClientForeignIpNotifier
 
         Cache::put($cacheKey, '1', self::THROTTLE_MINUTES);
 
-        $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
+        $appUrl = $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com');
         if (!preg_match('#^https?://#i', $appUrl)) {
             $appUrl = 'https://' . ltrim($appUrl, '/');
         }

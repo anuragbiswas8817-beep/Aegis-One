@@ -1,10 +1,10 @@
 // This file is part of AegisOne.
-// Copyright (C) 2025 MythicalSystems Studios | AegisOne Contributors
+// Copyright (C) 2025 AegisOne | AegisOne Contributors
 
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 

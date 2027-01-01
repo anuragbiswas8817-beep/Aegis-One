@@ -3,7 +3,7 @@ using AegisOneCli.Installer.Platform;
 
 namespace AegisOneCli.Installer.Services;
 
-/// <summary>An APT-packaged MythicalSystems component (stable package + "-dev" nightly package).</summary>
+/// <summary>An APT-packaged AegisOne component (stable package + "-dev" nightly package).</summary>
 public sealed record Daemon(
     string Id,
     string Title,
@@ -71,7 +71,7 @@ public static class DaemonService
         if (d == Daemon.Tail && !IsProxmoxHost())
             throw new InstallerException("AegisOneTail must run on a Proxmox VE node.", "Run the installer on the Proxmox host itself, not inside a guest.");
 
-        await Apt.EnsureMythicalRepoAsync(log);
+        await Apt.EnsureAegisOneRepoAsync(log);
         if (d.Unit != null)
         {
             // A hand-written unit from an old direct install would shadow the packaged one.
@@ -117,7 +117,7 @@ public static class DaemonService
         }
         else
         {
-            await Apt.EnsureMythicalRepoAsync(log);
+            await Apt.EnsureAegisOneRepoAsync(log);
             var r = await Shell.RunAsync("apt-get", new[] { "install", "--only-upgrade", "-y", pkg }, log, Shell.AptEnv);
             if (!r.Ok) throw new InstallerException($"apt upgrade of {pkg} failed.");
         }

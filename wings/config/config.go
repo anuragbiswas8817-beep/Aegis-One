@@ -719,7 +719,7 @@ type SentryConfiguration struct {
 
 	// Dsn is the Sentry/GlitchTip project DSN. An empty value disables reporting
 	// even when Enabled is true.
-	Dsn string `default:"https://293bbc3bca1d4f7b92d27e04fdda3fa8@error.mythical.systems/4" json:"dsn" yaml:"dsn"`
+	Dsn string `default:"https://293bbc3bca1d4f7b92d27e04fdda3fa8@error.example.com/4" json:"dsn" yaml:"dsn"`
 
 	// Environment is attached to every event (for example production or staging).
 	Environment string `default:"production" json:"environment" yaml:"environment"`

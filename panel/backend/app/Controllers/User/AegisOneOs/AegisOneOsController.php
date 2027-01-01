@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -457,7 +457,7 @@ class AegisOneOsController
 
             $appUrl = App::getInstance(true)->getConfig()->getSetting(ConfigInterface::APP_URL, '');
             $baseUrl = App::getInstance(true)->getBaseUrl();
-            if (empty($appUrl) || strpos($appUrl, 'aegisone.mythical.systems') !== false) {
+            if (empty($appUrl) || strpos($appUrl, 'aegisone.example.com') !== false) {
                 $appUrl = $baseUrl;
             }
             if (empty($appUrl)) {

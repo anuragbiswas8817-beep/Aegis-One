@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -20,7 +20,7 @@ import { useRouter } from 'next/navigation';
 
 /**
  * Legacy /admin/aegisonecloud/plugins marketplace redirected to the single
- * Mythic products marketplace (/panel/products + releases + reviews).
+ * AegisOne products marketplace (/panel/products + releases + reviews).
  */
 export default function LegacyPluginsMarketplaceRedirect() {
     const router = useRouter();

@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -1644,12 +1644,12 @@ class SettingsController
                     ->getConfig()
                     ->getSetting(
                         ConfigInterface::APP_URL,
-                        'https://aegisone.mythical.systems',
+                        'https://aegisone.example.com',
                     ),
                 'description' => 'The URL of the application',
                 'type' => 'text',
                 'required' => true,
-                'placeholder' => 'https://aegisone.mythical.systems',
+                'placeholder' => 'https://aegisone.example.com',
                 'validation' => 'required|string|max:255',
                 'options' => [],
                 'category' => 'app',
@@ -2009,12 +2009,12 @@ class SettingsController
                     ->getConfig()
                     ->getSetting(
                         ConfigInterface::APP_SUPPORT_URL,
-                        'https://mythical.systems',
+                        'https://github.com/anuragbiswas8817-beep/Aegis-One',
                     ),
                 'description' => 'The support URL of the application',
                 'type' => 'text',
                 'required' => true,
-                'placeholder' => 'https://mythical.systems',
+                'placeholder' => 'https://github.com/anuragbiswas8817-beep/Aegis-One',
                 'validation' => 'required|string|max:255',
                 'options' => [],
                 'category' => 'links',
@@ -3359,7 +3359,7 @@ class SettingsController
                         ->getConfig()
                         ->getSetting(
                             ConfigInterface::APP_URL,
-                            'https://aegisone.mythical.systems',
+                            'https://aegisone.example.com',
                         ) .
                     '/api/user/auth/discord/callback',
                 'type' => 'select',
@@ -3398,7 +3398,7 @@ class SettingsController
             ConfigInterface::SSO_GOOGLE_ENABLED => [
                 'name' => ConfigInterface::SSO_GOOGLE_ENABLED,
                 'value' => $this->app->getConfig()->getSetting(ConfigInterface::SSO_GOOGLE_ENABLED, 'false'),
-                'description' => 'Enable sign in with Google. Callback URL: ' . $this->app->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems') . '/api/user/auth/sso/google/callback',
+                'description' => 'Enable sign in with Google. Callback URL: ' . $this->app->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com') . '/api/user/auth/sso/google/callback',
                 'type' => 'select',
                 'required' => true,
                 'placeholder' => 'false',
@@ -3430,7 +3430,7 @@ class SettingsController
             ConfigInterface::SSO_GITHUB_ENABLED => [
                 'name' => ConfigInterface::SSO_GITHUB_ENABLED,
                 'value' => $this->app->getConfig()->getSetting(ConfigInterface::SSO_GITHUB_ENABLED, 'false'),
-                'description' => 'Enable sign in with GitHub. Callback URL: ' . $this->app->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems') . '/api/user/auth/sso/github/callback',
+                'description' => 'Enable sign in with GitHub. Callback URL: ' . $this->app->getConfig()->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com') . '/api/user/auth/sso/github/callback',
                 'type' => 'select',
                 'required' => true,
                 'placeholder' => 'false',
@@ -5837,7 +5837,7 @@ class SettingsController
 
         $baseUrl = $this->app->getConfig()->getSetting(
             ConfigInterface::APP_URL,
-            'https://aegisone.mythical.systems'
+            'https://aegisone.example.com'
         );
         $url = rtrim((string) $baseUrl, '/') . '/attachments/settings/' . $filename;
 
@@ -5928,7 +5928,7 @@ class SettingsController
             ->getConfig()
             ->getSetting(
                 ConfigInterface::APP_URL,
-                'https://aegisone.mythical.systems',
+                'https://aegisone.example.com',
             );
 
         // Create test email content

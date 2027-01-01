@@ -240,10 +240,10 @@ func (dl *Download) Execute() error {
 			return errors.WrapIf(err, "downloader: failed to create request")
 		}
 
-		// Mythic /f/{id} (and similar) only redirect to the binary for curl/wget-style agents.
+		// AegisOne /f/{id} (and similar) only redirect to the binary for curl/wget-style agents.
 		// A "browser" UA gets the HTML file page (no Content-Length) and pull fails.
 		// Prefer a curl-compatible UA so hosts that only special-case curl/wget
-		// (e.g. Mythic /f/{id}) return the binary instead of an HTML file page.
+		// (e.g. AegisOne /f/{id}) return the binary instead of an HTML file page.
 		req.Header.Set("User-Agent", "curl/8.5.0 AegisOneWings (+https://aegisone.com)")
 		res, err = client.Do(req)
 		if err != nil {

@@ -5,7 +5,7 @@ using AegisOneCli.Installer.Core;
 
 namespace AegisOneCli.Installer.Services;
 
-/// <summary>One AegisOne release with its changelog, grouped the way mythicalsystems.org/changelogs shows it.</summary>
+/// <summary>One AegisOne release with its changelog, grouped the way aegisone.org/changelogs shows it.</summary>
 public sealed record PanelRelease(
     string Version,
     DateTime? Published,

@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -20,7 +20,7 @@ namespace App\Helpers;
 /**
  * Helpers for password reset tokens that are stored in `aegisone_users.mail_verify`.
  *
- * FP-18: `mail_verify` is overloaded. An empty/NULL value means "email verified",
+ * `mail_verify` is overloaded. An empty/NULL value means "email verified",
  * every other value is either a pending email-verification token or a password
  * reset token. Without a schema change both can only be told apart by the shape of
  * the stored value, so reset tokens are now written with a "fpreset:" prefix while

@@ -9,7 +9,7 @@ namespace AegisOneCli.Installer.Services;
 public sealed record LegalText(string Title, string? Subtitle, string Body, bool Markdown, string Url, string? Error = null);
 
 /// <summary>
-/// Fetches the terms, privacy policy, EULA and license so they can be read in the terminal. mythicalsystems.org is a
+/// Fetches the terms, privacy policy, EULA and license so they can be read in the terminal. aegisone.org is a
 /// Laravel + Inertia app, so the documents come from <see cref="Inertia"/> as JSON (the <c>page</c> prop: title,
 /// subtitle, Markdown body). If that ever stops working, the full HTML page is read instead (the same data sits in
 /// its embedded page JSON). The license comes as plain text from GitHub. Results are kept for

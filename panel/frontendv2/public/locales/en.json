@@ -532,20 +532,20 @@
             "CLOUDFLARE_ZONE_ERROR": "Couldn't resolve Cloudflare zone for domain",
             "CLOUDINIT_NOT_RESTORED": "Cloud-init seed ISO wasn't restored after ISO unmount",
             "CLOUD_CREDENTIALS_INVALID": "Invalid AegisOneCloud credentials.",
-            "CLOUD_CREDENTIALS_NOT_CONFIGURED": "Mythic Cloud isn't linked. Connect under Cloud Connections.",
+            "CLOUD_CREDENTIALS_NOT_CONFIGURED": "AegisOne Cloud isn't linked. Connect under Cloud Connections.",
             "CLOUD_CREDENTIALS_REQUIRED": "Missing AegisOneCloud authentication headers.",
             "CLOUD_CREDENTIALS_ROTATION_FAILED": "Couldn't rotate AegisOneCloud credentials",
             "CLOUD_DISABLED_IN_DEMO": "Cloud features aren't available on demo instances.",
-            "CLOUD_DISCONNECT_FAILED": "Couldn't disconnect Mythic Cloud",
+            "CLOUD_DISCONNECT_FAILED": "Couldn't disconnect AegisOne Cloud",
             "CLOUD_AEGISONECLOUD_CREDENTIALS_FAILED": "Couldn't store AegisOneCloud credentials",
             "CLOUD_INTEGRATION_NOT_CONFIGURED": "AegisOneCloud integration isn't configured on this panel.",
-            "CLOUD_MEMBER_SYNC_FAILED": "Couldn't sync Mythic team members",
+            "CLOUD_MEMBER_SYNC_FAILED": "Couldn't sync AegisOne team members",
             "CLOUD_MODULE_DISABLED": "Eggs module is disabled",
             "CLOUD_PANEL_CREDENTIALS_FAILED": "Couldn't store panel credentials",
-            "CLOUD_REMOTE_CREDENTIALS_INVALID": "Invalid Mythic→panel credentials.",
-            "CLOUD_REMOTE_CREDENTIALS_MISSING": "Mythic cloud_api_key/secret aren't configured on this panel. Complete OAuth finish first.",
-            "CLOUD_REMOTE_CREDENTIALS_REQUIRED": "Incomplete Mythic→panel credentials.",
-            "CLOUD_SETTINGS_UPDATE_FAILED": "Couldn't update Mythic Cloud settings",
+            "CLOUD_REMOTE_CREDENTIALS_INVALID": "Invalid AegisOne→panel credentials.",
+            "CLOUD_REMOTE_CREDENTIALS_MISSING": "AegisOne cloud_api_key/secret aren't configured on this panel. Complete OAuth finish first.",
+            "CLOUD_REMOTE_CREDENTIALS_REQUIRED": "Incomplete AegisOne→panel credentials.",
+            "CLOUD_SETTINGS_UPDATE_FAILED": "Couldn't update AegisOne Cloud settings",
             "CODE_ALREADY_USED": "You have already used this code",
             "CODE_EXISTS": "Code already exists",
             "CODE_EXPIRED": "Code has expired. Request a new code.",
@@ -1088,7 +1088,7 @@
             "LDAP_ALREADY_LINKED": "This LDAP account is already linked to another user.",
             "LDAP_LINK_FAILED": "Couldn't link LDAP account.",
             "LDAP_UNLINK_FAILED": "Couldn't unlink LDAP account",
-            "LEGACY_ICON_CDN_GONE": "Legacy icon CDN (api.aegisone.com) is offline. Use absolute Mythic CDN icon URLs.",
+            "LEGACY_ICON_CDN_GONE": "Legacy icon CDN (api.aegisone.com) is offline. Use absolute AegisOne CDN icon URLs.",
             "LIBRARY_FAILED": "Couldn't load library",
             "LINK_FAILED": "Couldn't link Discord account",
             "LIST_ERROR": "Couldn't list directory",
@@ -1119,7 +1119,7 @@
             "MAIL_SMTP_HOST_REQUIRED": "SMTP host is required when mail transport is smtp",
             "MAIL_TYPE_REQUIRED": "This email is required and can't be turned off",
             "MAX_OPEN_TICKETS_REACHED": "You have reached the maximum number of open tickets ({$maxOpenTickets}). Close or wait for resolution of existing tickets before creating a new one.",
-            "MEMBER_UUID_REQUIRED": "Your panel user isn't mapped to a Mythic team member. Re-link Cloud Connections with a matching email.",
+            "MEMBER_UUID_REQUIRED": "Your panel user isn't mapped to a AegisOne team member. Re-link Cloud Connections with a matching email.",
             "MESSAGE_MISMATCH": "Message doesn't belong to this ticket",
             "MESSAGE_NOT_FOUND": "Message not found",
             "METHOD_NOT_ALLOWED": "Method not allowed",
@@ -1157,7 +1157,7 @@
             "MISSING_IP": "IP address is required",
             "MISSING_KEY": "Missing key parameter",
             "MISSING_LANG": "Missing language code",
-            "MISSING_LINK_IDENTITY": "Missing required OAuth params: mythic_user_id (or user_uuid) and team_uuid.",
+            "MISSING_LINK_IDENTITY": "Missing required OAuth params: aegisone_user_id (or user_uuid) and team_uuid.",
             "MISSING_LOCATION_ID": "Missing location_id",
             "MISSING_MESSAGE": "Message is required",
             "MISSING_NAME": "Name is required",
@@ -3675,7 +3675,7 @@
                 "cpu_load": "CPU load"
             },
             "logs": {
-                "uploading": "Uploading server logs to MythicalSystems Paste…",
+                "uploading": "Uploading server logs to AegisOne Paste…",
                 "upload_success": "Logs uploaded",
                 "upload_failed": "Couldn't upload logs",
                 "uploaded_title": "Server logs uploaded",
@@ -4525,7 +4525,7 @@
         "usage": {
             "title": "Anonymous usage stats",
             "text": "Only if you accept, your browser sends {panel} anonymous stats about which pages and features are used. Pages are sent as templates such as /server/[id]/files, and actions as fixed names such as \"backup created\".",
-            "never": "Names, email addresses, server IDs, file names, console output and anything you type are never sent. Stats are processed with Umami, a cookie-free analytics service hosted by MythicalSystems, the makers of the panel software. Your IP address is only used for an approximate country and is not stored."
+            "never": "Names, email addresses, server IDs, file names, console output and anything you type are never sent. Stats are processed with Umami, a cookie-free analytics service hosted by AegisOne, the makers of the panel software. Your IP address is only used for an approximate country and is not stored."
         },
         "installation": {
             "title": "Installation statistics",
@@ -5057,12 +5057,12 @@
             "up_to_date": "All plugins are up to date",
             "no_plugins": "No plugins installed.",
             "update_available_badge": "Update available",
-            "can_update_from_mythic": "{count} plugins can be updated from Mythic",
-            "can_update_from_mythic_one": "{count} plugin can be updated from Mythic",
+            "can_update_from_aegisone": "{count} plugins can be updated from AegisOne",
+            "can_update_from_aegisone_one": "{count} plugin can be updated from AegisOne",
             "filter_needs_update": "Needs update",
             "filter_all": "All installed",
             "checking": "Checking plugin versions…",
-            "up_to_date_description": "Installed plugins match the latest Mythic releases we could resolve.",
+            "up_to_date_description": "Installed plugins match the latest AegisOne releases we could resolve.",
             "current_suffix": "current",
             "not_in_store": "not in store",
             "status_up_to_date": "Up to date",
@@ -5087,8 +5087,8 @@
             "bulk_starting": "Starting bulk updates…",
             "bulk_started": "Bulk update started.",
             "bulk_failed": "Some updates failed to start.",
-            "cloud_not_linked": "Mythic Cloud isn't linked. Connect under Cloud Connections to check plugin updates.",
-            "store_check_failed": "Couldn't check Mythic store for plugin updates"
+            "cloud_not_linked": "AegisOne Cloud isn't linked. Connect under Cloud Connections to check plugin updates.",
+            "store_check_failed": "Couldn't check AegisOne store for plugin updates"
         },
         "column_version": "Version",
         "column_status": "Status",
@@ -9114,7 +9114,7 @@
             "hide_this": "Hide this",
             "hide_confirm": "Hide this section permanently on this browser?",
             "hide_cancel_title": "Okay :(((",
-            "hide_cancel_description": "Just know that affiliates or sponsorships help us keep this project fully free. We would really appreciate if you buy from our affiliates or support us via my.mythicalsystems.org, GitHub Sponsors, PayPal, or Stripe.",
+            "hide_cancel_description": "Just know that affiliates or sponsorships help us keep this project fully free. We would really appreciate if you buy from our affiliates or support us via my.aegisone.org, GitHub Sponsors, PayPal, or Stripe.",
             "load_failed": "Couldn't load affiliate partners.",
             "no_results": "No affiliate partners are available right now.",
             "visit_partner": "Visit partner",
@@ -9136,7 +9136,7 @@
             "ddos_protection": "DDoS Protection",
             "features": "Features",
             "support_title": "Support AegisOne",
-            "support_description": "Affiliate purchases and sponsorships help us keep AegisOne free. You can support us with partner purchases, addons at my.mythicalsystems.org, or direct donations.",
+            "support_description": "Affiliate purchases and sponsorships help us keep AegisOne free. You can support us with partner purchases, addons at my.aegisone.org, or direct donations.",
             "support_cloud": "Buy addons",
             "support_github": "GitHub Sponsors",
             "support_paypal": "PayPal",
@@ -12045,7 +12045,7 @@
             "cache_failed": "Couldn't clear cache.",
             "app_url_warning": {
                 "title": "APP_URL mismatch detected",
-                "message": "Your panel is currently using the default aegisone.mythical.systems URL. This will cause security issues and breaks authentication.",
+                "message": "Your panel is currently using the default aegisone.example.com URL. This will cause security issues and breaks authentication.",
                 "remind_me": "Remind me later",
                 "update_settings": "Update settings"
             },
@@ -12210,8 +12210,8 @@
                 "pull_title": "Newer development image available",
                 "view_compare": "Compare on GitHub"
             },
-            "unlisted_update_server_badge": "Not registered on the MythicalSystems update server",
-            "unlisted_update_server_hint": "This build's version string isn't listed on update.mythicalsystems.org. That is normal for development images, custom builds, or forks. Release metadata and comparisons to \"latest stable\" may be limited.",
+            "unlisted_update_server_badge": "Not registered on the AegisOne update server",
+            "unlisted_update_server_hint": "This build's version string isn't listed on update.aegisone.org. That is normal for development images, custom builds, or forks. Release metadata and comparisons to \"latest stable\" may be limited.",
             "update_description": "Security patches and performance optimizations",
             "update_now": "Update system now",
             "recommended_php": "Supported PHP: ",
@@ -12918,7 +12918,7 @@
             "index": {
                 "plugins": {
                     "title": "Plugins",
-                    "description": "Mythic marketplace addons linked to this panel browse team products and install .aegisone releases",
+                    "description": "AegisOne marketplace addons linked to this panel browse team products and install .aegisone releases",
                     "available": "Available"
                 },
                 "spells": {
@@ -12962,19 +12962,19 @@
             "plugins": {
                 "title": "Plugins",
                 "installed": "Installed",
-                "subtitle": "AegisOne plugins from Mythic marketplace browse, review, and install.",
+                "subtitle": "AegisOne plugins from AegisOne marketplace browse, review, and install.",
                 "back": "Back to marketplace",
                 "marketplace": "Marketplace",
                 "refresh": "Refresh",
-                "loading_error": "Couldn't load Mythic store",
-                "credentials_error": "Mythic Cloud isn't linked. Connect under MyAegisOne → Cloud Connections.",
+                "loading_error": "Couldn't load AegisOne store",
+                "credentials_error": "AegisOne Cloud isn't linked. Connect under MyAegisOne → Cloud Connections.",
                 "not_linked": {
                     "title": "Not linked",
                     "action": "Open Cloud connections"
                 },
                 "cloud_missing": {
                     "title": "Cloud account missing",
-                    "description": "Mythic Cloud credentials aren't configured. Link your panel in Cloud Management to browse and download marketplace products.",
+                    "description": "AegisOne Cloud credentials aren't configured. Link your panel in Cloud Management to browse and download marketplace products.",
                     "action": "Configure Cloud account"
                 },
                 "cloud_connected": {
@@ -12999,7 +12999,7 @@
                 "loading_catalog": "Loading catalog…",
                 "empty": {
                     "title": "No plugins found",
-                    "no_products": "Mythic returned no AegisOne plugins for this cloud. Re-link Cloud Connections if curl shows products.",
+                    "no_products": "AegisOne returned no AegisOne plugins for this cloud. Re-link Cloud Connections if curl shows products.",
                     "no_match": "No plugins match your search or price filter."
                 },
                 "labels": {
@@ -13010,7 +13010,7 @@
                     "update_available": "Update available",
                     "no_ratings": "No ratings",
                     "by_author": "by {author}",
-                    "default_seller": "MythicalSystems",
+                    "default_seller": "AegisOne",
                     "installed_version": "Installed v{version}",
                     "store_version": "Store v{version}",
                     "latest_version": "Latest v{version}",
@@ -13045,13 +13045,13 @@
                 },
                 "detail": {
                     "fallback_title": "Plugin",
-                    "fallback_description": "Mythic marketplace plugin details",
+                    "fallback_description": "AegisOne marketplace plugin details",
                     "back": "Back to plugins",
                     "loading": "Loading product…",
                     "refreshing": "Refreshing…",
                     "load_failed": "Couldn't load product details",
                     "not_found_title": "Product not found",
-                    "not_found_description": "This plugin couldn't be loaded from the Mythic store.",
+                    "not_found_description": "This plugin couldn't be loaded from the AegisOne store.",
                     "return_catalog": "Return to catalog",
                     "tabs": {
                         "overview": "Overview",
@@ -13085,12 +13085,12 @@
                 },
                 "errors": {
                     "panel_downloads_disabled": "Panel downloads are disabled for this product.",
-                    "access_denied": "Access denied for this Mythic marketplace action.",
-                    "invalid_user_uuid": "Missing or invalid Mythic user id. Re-link Cloud Connections.",
-                    "user_not_team_member": "This panel user isn't a member of the linked Mythic team.",
-                    "member_uuid_required": "Your panel user isn't mapped to a Mythic team member. Re-link Cloud Connections with a matching email.",
+                    "access_denied": "Access denied for this AegisOne marketplace action.",
+                    "invalid_user_uuid": "Missing or invalid AegisOne user id. Re-link Cloud Connections.",
+                    "user_not_team_member": "This panel user isn't a member of the linked AegisOne team.",
+                    "member_uuid_required": "Your panel user isn't mapped to a AegisOne team member. Re-link Cloud Connections with a matching email.",
                     "no_releases": "No downloadable releases for this product.",
-                    "product_not_found": "Product not found on Mythic store.",
+                    "product_not_found": "Product not found on AegisOne store.",
                     "review_not_found": "Review not found.",
                     "download_failed": "Download failed"
                 },
@@ -13254,9 +13254,9 @@
                     "egg_downloaded": "Egg JSON downloaded",
                     "egg_download_failed": "Download failed",
                     "fetch_failed": "Couldn't load installed spells",
-                    "panel_downloads_disabled": "This product doesn't allow MythicalCloud panel downloads.",
-                    "access_denied": "Access denied for this Mythic marketplace action.",
-                    "member_uuid_required": "Your panel user isn't mapped to a Mythic team member. Re-link Cloud Connections with a matching email."
+                    "panel_downloads_disabled": "This product doesn't allow AegisOneCloud panel downloads.",
+                    "access_denied": "Access denied for this AegisOne marketplace action.",
+                    "member_uuid_required": "Your panel user isn't mapped to a AegisOne team member. Re-link Cloud Connections with a matching email."
                 },
                 "dialog": {
                     "title": "Install game server egg",
@@ -13300,14 +13300,14 @@
                 "not_linked_title": "Not linked",
                 "open_cloud_connections": "Open Cloud connections",
                 "checking_connection": "Checking connection",
-                "checking_link": "Checking Mythic Cloud link…",
-                "credentials_error": "Mythic Cloud isn't linked. Connect under MyAegisOne → Cloud Connections first.",
-                "not_linked_short": "Mythic Cloud isn't linked.",
-                "member_uuid_required": "Link your Mythic account or ask your team owner to invite a matching email."
+                "checking_link": "Checking AegisOne Cloud link…",
+                "credentials_error": "AegisOne Cloud isn't linked. Connect under MyAegisOne → Cloud Connections first.",
+                "not_linked_short": "AegisOne Cloud isn't linked.",
+                "member_uuid_required": "Link your AegisOne account or ask your team owner to invite a matching email."
             },
             "translations": {
                 "title": "Translations",
-                "subtitle": "Install community locales here, or contribute on Mythic Translate.",
+                "subtitle": "Install community locales here, or contribute on AegisOne Translate.",
                 "marketplace": "Marketplace",
                 "local_files": "Local files",
                 "contribute": "Contribute",
@@ -13326,9 +13326,9 @@
                 "bulk_failed_other": "{count} installs failed",
                 "search_placeholder": "Search locales…",
                 "empty_title": "No locales",
-                "empty_description": "No published locales match your search or filter. Contribute missing languages on Mythic Translate.",
-                "open_mythic": "Open Mythic Translate",
-                "open_on_mythic": "Open on Mythic Translate",
+                "empty_description": "No published locales match your search or filter. Contribute missing languages on AegisOne Translate.",
+                "open_aegisone": "Open AegisOne Translate",
+                "open_on_aegisone": "Open on AegisOne Translate",
                 "github": "GitHub",
                 "install": "Install",
                 "update": "Update",
@@ -13357,7 +13357,7 @@
             },
             "suggestions": {
                 "title": "Suggest a new thing",
-                "subtitle": "Ideas land on the Mythic suggestions board for aegisone (not GitHub until accepted). We attach basic environment details automatically (no logs).",
+                "subtitle": "Ideas land on the AegisOne suggestions board for aegisone (not GitHub until accepted). We attach basic environment details automatically (no logs).",
                 "title_required": "Add a short title for your idea",
                 "progress": "Collecting environment info…",
                 "success": "Suggestion sent",
@@ -13398,7 +13398,7 @@
                 "expected": "Expected",
                 "actual": "Actual",
                 "sending": "Collecting & sending…",
-                "send": "Send issue to Mythic"
+                "send": "Send issue to AegisOne"
             }
         },
         "aegisone_premium": {
@@ -13411,7 +13411,7 @@
             "premium_required": "These extras are part of AegisOne Premium. Donate monthly, or get it for free by starring the repo or spreading the word.",
             "open_cloud": "Open Cloud connections",
             "get_premium": "Support AegisOne",
-            "manage_on_mythic": "Manage on Mythic",
+            "manage_on_aegisone": "Manage on AegisOne",
             "free_path": {
                 "title": "Can't donate? Get Premium for free",
                 "description": "Money shouldn't stand in the way. Star AegisOne on GitHub or spread the word (post about it, share it with a friend, mention it in your community), then claim it below. Free Premium lasts 30 days; renew it any time by starring or sharing again.",
@@ -13437,13 +13437,13 @@
                 "card_title": "Premium status",
                 "active": "Premium is active",
                 "inactive": "Premium isn't active, and that is completely fine",
-                "not_linked": "Link Mythic Cloud first so this panel can read your team's Premium entitlement.",
+                "not_linked": "Link AegisOne Cloud first so this panel can read your team's Premium entitlement.",
                 "active_desc": "Premium is active for {team}. Thanks for supporting AegisOne. Customize your AI assistant and branding below.",
                 "inactive_desc": "AegisOne is free and stays free, and every feature works without Premium. Premium is an optional monthly donation that helps pay for development, hosting and support. As a thank you, it lets you rename the AI assistant, customize the sidebar, and hide the powered-by footer and panel version.",
-                "higher_limits": "Premium limits are active on Mythic (paste, temp files, and Panel API).",
+                "higher_limits": "Premium limits are active on AegisOne (paste, temp files, and Panel API).",
                 "checked_at": "Last checked",
                 "expires_at": "Cache valid until",
-                "using_cache": "Mythic couldn't be reached. Using cached Premium entitlement until {expires}."
+                "using_cache": "AegisOne couldn't be reached. Using cached Premium entitlement until {expires}."
             },
             "customize": {
                 "card_title": "Premium thank-you extras",
@@ -13489,11 +13489,11 @@
         },
         "cloud_management": {
             "title": "Cloud connections",
-            "subtitle": "Connect Mythic Cloud in a couple of clicks no API keys or user ids to paste.",
+            "subtitle": "Connect AegisOne Cloud in a couple of clicks no API keys or user ids to paste.",
             "refresh_status": "Refresh",
             "rotate_keys": "Rotate keys",
-            "connect_cta": "Connect Mythic Cloud",
-            "link": "Connect Mythic Cloud",
+            "connect_cta": "Connect AegisOne Cloud",
+            "link": "Connect AegisOne Cloud",
             "relink": "Re-connect",
             "linking": "Connecting…",
             "disconnect": "Disconnect",
@@ -13513,37 +13513,37 @@
             },
             "connection_status": {
                 "card_title": "Connection",
-                "connected": "Connected to Mythic Cloud",
+                "connected": "Connected to AegisOne Cloud",
                 "connected_to": "Connected to {team}",
                 "not_connected": "Not connected",
-                "connected_desc": "This panel can use Mythic marketplace, eggs, issues, pastes, and team cloud features.",
-                "not_connected_desc": "Authorize Mythic once. We'll store the link and map your team members by email automatically.",
+                "connected_desc": "This panel can use AegisOne marketplace, eggs, issues, pastes, and team cloud features.",
+                "not_connected_desc": "Authorize AegisOne once. We'll store the link and map your team members by email automatically.",
                 "active": "Active",
                 "inactive": "Inactive",
                 "identity_only_hint": "Identity keys are present. Re-connect if marketplace callbacks are missing.",
                 "summary_ok": "Panel API summary is reachable."
             },
             "consent": {
-                "title": "About to connect Mythic Cloud",
-                "intro": "Mythic Cloud ↔ this panel. After you authorize, the panel can use the Mythic Panel API with the scopes below.",
+                "title": "About to connect AegisOne Cloud",
+                "intro": "AegisOne Cloud ↔ this panel. After you authorize, the panel can use the AegisOne Panel API with the scopes below.",
                 "granted_title": "This panel will be able to:",
                 "denied_title": "This panel will NOT be able to:",
-                "acting_note": "Member actions (issues, reviews) run as your Mythic identity automatically via email match. Nobody ever types a Mythic user id.",
+                "acting_note": "Member actions (issues, reviews) run as your AegisOne identity automatically via email match. Nobody ever types a AegisOne user id.",
                 "cancel": "Cancel",
                 "authorize": "Authorize"
             },
             "disconnect_dialog": {
-                "title": "Disconnect Mythic Cloud?",
-                "description": "This fully removes the Mythic link identity keys, team mapping, and authorizer identity. The panel will act as if it was never connected."
+                "title": "Disconnect AegisOne Cloud?",
+                "description": "This fully removes the AegisOne link identity keys, team mapping, and authorizer identity. The panel will act as if it was never connected."
             },
             "mapping": {
-                "unmapped_hint": "Your panel account email isn't matched to a Mythic team member yet. Ask your team owner to invite that email, then refresh never enter a Mythic user id."
+                "unmapped_hint": "Your panel account email isn't matched to a AegisOne team member yet. Ask your team owner to invite that email, then refresh never enter a AegisOne user id."
             },
             "credentials": {
                 "title": "Credential information",
                 "description": "Last rotation timestamps for your cloud credentials",
-                "cloud_to_panel": "Mythic → Panel",
-                "panel_to_cloud": "Panel → Mythic",
+                "cloud_to_panel": "AegisOne → Panel",
+                "panel_to_cloud": "Panel → AegisOne",
                 "never_rotated": "Never rotated"
             },
             "features": {
@@ -13594,11 +13594,11 @@
             },
             "oauth2": {
                 "title": "OAuth2 Integration",
-                "description": "Securely link your panel with Mythic Cloud using OAuth2 authentication",
+                "description": "Securely link your panel with AegisOne Cloud using OAuth2 authentication",
                 "how_it_works": "How it works:",
-                "step1": "You'll be redirected to Mythic's OAuth2 authorization page",
+                "step1": "You'll be redirected to AegisOne's OAuth2 authorization page",
                 "step2": "Your panel information (name, logo, URL) will be securely shared",
-                "step3": "Mythic will authorize the connection and return credentials",
+                "step3": "AegisOne will authorize the connection and return credentials",
                 "step4": "You'll be redirected back to your panel once the connection is established"
             },
             "rotate_dialog": {
@@ -13615,11 +13615,11 @@
             },
             "messages": {
                 "credentials_load_failed": "Couldn't load cloud connection status",
-                "credentials_rotated": "Keys rotated. Connect Mythic Cloud again to restore access.",
+                "credentials_rotated": "Keys rotated. Connect AegisOne Cloud again to restore access.",
                 "credentials_rotate_failed": "Couldn't rotate cloud credentials",
                 "cloud_credentials_empty": "Cloud credentials are empty until you finish OAuth.",
-                "oauth_link_failed": "Couldn't start the Mythic Cloud connection",
-                "disconnected": "Disconnected from Mythic Cloud",
+                "oauth_link_failed": "Couldn't start the AegisOne Cloud connection",
+                "disconnected": "Disconnected from AegisOne Cloud",
                 "disconnect_failed": "Couldn't disconnect"
             },
             "finish": {
@@ -13627,16 +13627,16 @@
                 "success": "Connected",
                 "failed": "Connection failed",
                 "cancelled": "Cancelled",
-                "processing_desc": "Saving your Mythic Cloud link…",
-                "success_desc": "Your panel is linked. Member actions will use your Mythic identity automatically.",
-                "cancelled_desc": "You cancelled Mythic authorization. Nothing was changed.",
-                "linked_toast": "Mythic Cloud connected",
+                "processing_desc": "Saving your AegisOne Cloud link…",
+                "success_desc": "Your panel is linked. Member actions will use your AegisOne identity automatically.",
+                "cancelled_desc": "You cancelled AegisOne authorization. Nothing was changed.",
+                "linked_toast": "AegisOne Cloud connected",
                 "save_failed": "Couldn't save cloud credentials",
-                "missing_params": "Missing OAuth return parameters (public_identity_key, private_key, mythic_user_id, team_uuid). Try connecting again.",
+                "missing_params": "Missing OAuth return parameters (public_identity_key, private_key, aegisone_user_id, team_uuid). Try connecting again.",
                 "whats_next": "What's next?",
                 "next_step1": "Open the marketplace to see purchased products",
                 "next_step2": "Report issues or suggest features under MyAegisOne",
-                "next_step3": "Browse and import Mythic eggs",
+                "next_step3": "Browse and import AegisOne eggs",
                 "error_desc": "Try connecting again from Cloud connections.",
                 "go_to_cloud": "Back to Cloud connections",
                 "return": "Back to Cloud connections",
@@ -14304,7 +14304,7 @@
                 "logs_description": "Upload web, app, and runner logs from Settings and share the paste URLs with support.",
                 "open_settings": "Open settings",
                 "discord_title": "Community Discord",
-                "discord_description": "Ask questions and get help from the community and MythicalSystems team.",
+                "discord_description": "Ask questions and get help from the community and AegisOne team.",
                 "open_discord": "Join Discord",
                 "docs_title": "Documentation",
                 "docs_description": "Official AegisOne guides, API reference, and troubleshooting docs.",
@@ -15891,7 +15891,7 @@
                     "description": "Complete guide and tutorial for migrating from Pterodactyl"
                 },
                 "discord": {
-                    "title": "MythicalSystems Discord",
+                    "title": "AegisOne Discord",
                     "description": "Get support from our community and team"
                 }
             },
@@ -17018,8 +17018,8 @@
                 "spells_load_failed": "Couldn't load spells",
                 "up_to_date": "{plugin} is up to date",
                 "update_check_failed": "Couldn't check for update",
-                "cloud_not_linked": "Mythic Cloud isn't linked. Connect Cloud Connections to check updates.",
-                "store_check_failed": "Couldn't check Mythic store for updates",
+                "cloud_not_linked": "AegisOne Cloud isn't linked. Connect Cloud Connections to check updates.",
+                "store_check_failed": "Couldn't check AegisOne store for updates",
                 "no_release": "No downloadable release found.",
                 "assets_resynced": "Plugin assets resynced",
                 "assets_resync_failed": "Couldn't resync plugin assets",
@@ -22663,14 +22663,14 @@
                 "knowledgebaseKPIsForCategoriesArticlesTags": "Knowledge base KPIs for categories, articles, tags, and attachments."
             },
             "cloudManagement": {
-                "syncedWithMythicCloud": "Synced with Mythic Cloud",
-                "mythicIDMythicUserId": "Mythic ID {mythic_user_id}",
-                "mythicPanelCredentialsCloudApiKey": "Mythic→panel credentials (cloud_api_key/secret) weren't stored. Mythic may show Pending until you re-link or complete OAuth with those params.",
+                "syncedWithAegisOneCloud": "Synced with AegisOne Cloud",
+                "aegisoneIDAegisOneUserId": "AegisOne ID {aegisone_user_id}",
+                "aegisonePanelCredentialsCloudApiKey": "AegisOne→panel credentials (cloud_api_key/secret) weren't stored. AegisOne may show Pending until you re-link or complete OAuth with those params.",
                 "lastSyncLastSyncedAt": "Last sync: {last_synced_at}",
                 "syncNow": "Sync now",
-                "openMythicClouds": "Open Mythic Clouds",
+                "openAegisOneClouds": "Open AegisOne Clouds",
                 "finish": {
-                    "pendingUntilCredentials": "Linked. Mythic may stay Pending until cloud_api_key/secret are present on the OAuth redirect."
+                    "pendingUntilCredentials": "Linked. AegisOne may stay Pending until cloud_api_key/secret are present on the OAuth redirect."
                 }
             },
             "databases": {
@@ -22707,7 +22707,7 @@
             },
             "aegisonecloud": {
                 "marketplace": {
-                    "teamMythicMarketplaceProductsReleasesFpa": "Team Mythic marketplace products releases, .aegisone downloads, and reviews."
+                    "teamAegisOneMarketplaceProductsReleasesFpa": "Team AegisOne marketplace products releases, .aegisone downloads, and reviews."
                 },
                 "products": {
                     "shared": {
@@ -22726,7 +22726,7 @@
                     "name": "Name",
                     "verified": "Verified",
                     "noRatings": "No ratings",
-                    "communityRatingOnMythic": "Community rating on Mythic",
+                    "communityRatingOnAegisOne": "Community rating on AegisOne",
                     "yourRating": "Your rating",
                     "comment": "Comment",
                     "shareYourExperience51000Characters": "Share your experience (5-1000 characters)",
@@ -22839,7 +22839,7 @@
             },
             "translations": {
                 "uploading": "Uploading…",
-                "mythicTranslateInstall": "Mythic Translate install",
+                "aegisoneTranslateInstall": "AegisOne Translate install",
                 "modified": "Modified:"
             },
             "updates": {

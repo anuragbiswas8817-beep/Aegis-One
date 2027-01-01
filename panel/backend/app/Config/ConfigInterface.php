@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -78,9 +78,9 @@ interface ConfigInterface
     public const APP_UI_PACK_LOCK = 'app_ui_pack_lock';
     public const APP_BACKGROUND_TYPE_DEFAULT = 'app_background_type_default';
     public const APP_BACKGROUND_TYPE_LOCK = 'app_background_type_lock';
-    /** When false, hide AegisOne "powered by" branding (AegisOne Premium / Mythic entitlement). */
+    /** When false, hide AegisOne "powered by" branding (AegisOne Premium / AegisOne entitlement). */
     public const BRANDING_SHOW_POWERED_BY = 'branding_show_powered_by';
-    /** When false, hide the panel version badge in the sidebar (AegisOne Premium / Mythic entitlement). */
+    /** When false, hide the panel version badge in the sidebar (AegisOne Premium / AegisOne entitlement). */
     public const BRANDING_SHOW_VERSION = 'branding_show_version';
     public const APP_BACKDROP_BLUR_DEFAULT = 'app_backdrop_blur_default';
     public const APP_BACKDROP_BLUR_LOCK = 'app_backdrop_blur_lock';
@@ -450,10 +450,10 @@ interface ConfigInterface
     public const SUBDOMAIN_MAX_PER_SERVER = 'subdomain_max_per_server';
 
     /**
-     * AegisOneCloud / Mythic Panel API access.
+     * AegisOneCloud / AegisOne Panel API access.
      *
-     * CLOUD_* = panel identity keys (FCPUB-/FCPRIV-) used as X-Panel-* when calling panels.mythicalsystems.org
-     * ACCESS_* = Mythic-issued callback keys (cloud_api_key/secret) for Mythic → panel auth
+     * CLOUD_* = panel identity keys (FCPUB-/FCPRIV-) used as X-Panel-* when calling panels.aegisone.org
+     * ACCESS_* = AegisOne-issued callback keys (cloud_api_key/secret) for AegisOne → panel auth
      */
     public const AEGISONECLOUD_ACCESS_PUBLIC_KEY = 'aegisonecloud_access_public_key';
     public const AEGISONECLOUD_ACCESS_PRIVATE_KEY = 'aegisonecloud_access_private_key';
@@ -461,21 +461,21 @@ interface ConfigInterface
     public const AEGISONECLOUD_CLOUD_PUBLIC_KEY = 'aegisonecloud_cloud_public_key';
     public const AEGISONECLOUD_CLOUD_PRIVATE_KEY = 'aegisonecloud_cloud_private_key';
     public const AEGISONECLOUD_CLOUD_LAST_ROTATED = 'aegisonecloud_cloud_last_rotated';
-    /** Mythic Panel API base (prod: https://panels.mythicalsystems.org, dev: https://panels-dev.mythicalsystems.org) */
+    /** AegisOne Panel API base (prod: https://panels.aegisone.org, dev: https://panels-dev.aegisone.org) */
     public const AEGISONECLOUD_API_BASE_URL = 'aegisonecloud_api_base_url';
-    /** Mythic OAuth link page (https://my.mythicalsystems.org/oauth2) not www, not panels */
+    /** AegisOne OAuth link page (https://my.aegisone.org/oauth2) not www, not panels */
     public const AEGISONECLOUD_OAUTH_URL = 'aegisonecloud_oauth_url';
     /** @deprecated Use AEGISONECLOUD_MEMBER_MAP / authorizer settings never collect this in UI */
     public const AEGISONECLOUD_MEMBER_USER_UUID = 'aegisonecloud_member_user_uuid';
-    /** Linked Mythic team uuid from OAuth / handshake */
+    /** Linked AegisOne team uuid from OAuth / handshake */
     public const AEGISONECLOUD_TEAM_UUID = 'aegisonecloud_team_uuid';
-    /** Mythic numeric user id of the admin who authorized the OAuth link */
-    public const AEGISONECLOUD_AUTHORIZER_MYTHIC_USER_ID = 'aegisonecloud_authorizer_mythic_user_id';
+    /** AegisOne numeric user id of the admin who authorized the OAuth link */
+    public const AEGISONECLOUD_AUTHORIZER_AEGISONE_USER_ID = 'aegisonecloud_authorizer_aegisone_user_id';
     /** AegisOne user uuid of the admin who completed OAuth */
     public const AEGISONECLOUD_AUTHORIZER_AEGISONE_UUID = 'aegisonecloud_authorizer_aegisone_uuid';
     /** JSON map: { by_email: {}, by_aegisone_uuid: {}, synced_at } for X-Panel-User-Uuid */
     public const AEGISONECLOUD_MEMBER_MAP = 'aegisonecloud_member_map';
-    /** ISO timestamp when OAuth finish successfully linked Mythic */
+    /** ISO timestamp when OAuth finish successfully linked AegisOne */
     public const AEGISONECLOUD_LINKED_AT = 'aegisonecloud_linked_at';
     /** ISO timestamp when an admin intentionally started an OAuth relink flow */
     public const AEGISONECLOUD_RELINK_PENDING_AT = 'aegisonecloud_relink_pending_at';
@@ -487,26 +487,26 @@ interface ConfigInterface
     public const AEGISONECLOUD_AUTHORIZER_NAME = 'aegisonecloud_authorizer_name';
     public const AEGISONECLOUD_MARKETPLACE_ENABLED = 'aegisonecloud_marketplace_enabled';
     public const AEGISONECLOUD_EGGS_ENABLED = 'aegisonecloud_eggs_enabled';
-    /** Mythic Eggs API base (prod: https://eggs.mythicalsystems.org, dev: https://eggs-dev.mythicalsystems.org) */
+    /** AegisOne Eggs API base (prod: https://eggs.mythicalsystems.org, dev: https://eggs-dev.mythicalsystems.org) */
     public const AEGISONECLOUD_EGGS_BASE_URL = 'aegisonecloud_eggs_base_url';
     public const AEGISONECLOUD_PASTES_ENABLED = 'aegisonecloud_pastes_enabled';
     public const AEGISONECLOUD_ISSUES_ENABLED = 'aegisonecloud_issues_enabled';
     public const AEGISONECLOUD_LAST_SYNCED_AT = 'aegisonecloud_last_synced_at';
-    /** Mythic Translations API base (https://translate.mythicalsystems.org) public, no panel keys */
+    /** AegisOne Translations API base (https://translate.aegisone.org) public, no panel keys */
     public const AEGISONECLOUD_TRANSLATE_BASE_URL = 'aegisonecloud_translate_base_url';
-    /** Default Mythic translation project slug */
+    /** Default AegisOne translation project slug */
     public const AEGISONECLOUD_TRANSLATE_PROJECT = 'aegisonecloud_translate_project';
 
     /**
-     * AegisOne Premium (team-scoped Mythic entitlement from GET /panel/summary).
+     * AegisOne Premium (team-scoped AegisOne entitlement from GET /panel/summary).
      */
     public const AEGISONE_PREMIUM_ACTIVE = 'aegisone_premium_active';
     /** JSON object of entitlement feature flags */
     public const AEGISONE_PREMIUM_FEATURES = 'aegisone_premium_features';
     public const AEGISONE_PREMIUM_CHECKED_AT = 'aegisone_premium_checked_at';
-    /** ISO timestamp when the cached active grant expires if Mythic cannot be reached */
+    /** ISO timestamp when the cached active grant expires if AegisOne cannot be reached */
     public const AEGISONE_PREMIUM_EXPIRES_AT = 'aegisone_premium_expires_at';
-    /** ISO timestamp of the last failed Mythic entitlement refresh (grace cache in use) */
+    /** ISO timestamp of the last failed AegisOne entitlement refresh (grace cache in use) */
     public const AEGISONE_PREMIUM_LAST_FAILURE_AT = 'aegisone_premium_last_failure_at';
     /** Free community Premium (star the repo or spread the word): ISO timestamps and claim method. Expires after 30 days, renewable. */
     public const AEGISONE_PREMIUM_FREE_CLAIMED_AT = 'aegisone_premium_free_claimed_at';

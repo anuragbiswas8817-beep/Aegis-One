@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -1130,7 +1130,7 @@ class ApiClientController
     #[OA\Post(
         path: '/api/user/api-clients/validate',
         summary: 'Validate API client',
-        description: 'Validate an API client by public key. This endpoint does not require authentication and only reports whether the key belongs to a valid API client (`valid`); no owner data is returned (FP-19).',
+        description: 'Validate an API client by public key. This endpoint does not require authentication and only reports whether the key belongs to a valid API client (`valid`); no owner data is returned .',
         tags: ['User - API Clients'],
         requestBody: new OA\RequestBody(
             required: true,
@@ -1162,7 +1162,7 @@ class ApiClientController
         // Find the API client by public key
         $apiClient = ApiClient::getApiClientByPublicKey($publicKey);
         if (!$apiClient) {
-            // FP-19: this endpoint is reachable without authentication, so the
+            // this endpoint is reachable without authentication, so the
             // answer is reduced to a boolean. The status code (404) stays as it
             // was to not break external apps that only look at it.
             return ApiResponse::error('Invalid API client', 'INVALID_API_CLIENT', 404, [
@@ -1178,7 +1178,7 @@ class ApiClientController
             ]);
         }
 
-        // FP-19: no owner data (id/name/uuid/username/email) is returned any more.
+        // no owner data (id/name/uuid/username/email) is returned any more.
         return ApiResponse::success([
             'valid' => true,
         ], 'API client validated successfully', 200);

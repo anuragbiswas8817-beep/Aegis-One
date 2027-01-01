@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -333,7 +333,7 @@ class ServerManager
         try {
             $config = App::getInstance(true)->getConfig();
             $appName = (string) $config->getSetting(ConfigInterface::APP_NAME, 'AegisOne');
-            $appUrl = (string) $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.mythical.systems');
+            $appUrl = (string) $config->getSetting(ConfigInterface::APP_URL, 'https://aegisone.example.com');
             $template::send([
                 'email' => $user['email'],
                 'subject' => sprintf($subject, $appName),

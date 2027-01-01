@@ -3,7 +3,7 @@
 /*
  * This file is part of AegisOne.
  *
- * Copyright (C) 2025 MythicalSystems Studios
+ * Copyright (C) 2025 AegisOne
  * Copyright (C) 2025 AegisOne Contributors
  * Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
  *
@@ -25,7 +25,7 @@ use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Exception\RequestException;
 
 /**
- * HTTP client for the Mythic Panel API (panels.mythicalsystems.org).
+ * HTTP client for the AegisOne Panel API (panels.aegisone.org).
  *
  * Auth: X-Panel-Public-Key / X-Panel-Private-Key (FCPUB-… / FCPRIV-…).
  * Member actions also send X-Panel-User-Uuid when provided.
@@ -34,9 +34,9 @@ use GuzzleHttp\Exception\RequestException;
  */
 class AegisOneCloudClient
 {
-    public const DEFAULT_PROD_BASE_URL = 'https://panels.mythicalsystems.org';
-    public const DEFAULT_DEV_BASE_URL = 'https://panels-dev.mythicalsystems.org';
-    public const DEFAULT_OAUTH_URL = 'https://my.mythicalsystems.org/oauth2';
+    public const DEFAULT_PROD_BASE_URL = 'https://panels.aegisone.org';
+    public const DEFAULT_DEV_BASE_URL = 'https://panels-dev.aegisone.org';
+    public const DEFAULT_OAUTH_URL = 'https://my.aegisone.org/oauth2';
 
     private Client $client;
     private string $baseUrl;
@@ -99,7 +99,7 @@ class AegisOneCloudClient
     }
 
     /**
-     * OAuth link page on my.mythicalsystems.org (not www, not panels).
+     * OAuth link page on my.aegisone.org (not www, not panels).
      */
     public static function resolveOAuthUrl(): string
     {
@@ -118,7 +118,7 @@ class AegisOneCloudClient
     }
 
     /**
-     * Set Mythic team member user id for review/issue actions.
+     * Set AegisOne team member user id for review/issue actions.
      */
     public function withMemberUserUuid(?string $userUuid): self
     {
@@ -167,7 +167,7 @@ class AegisOneCloudClient
     }
 
     /**
-     * Mythic marketplace catalog for the linked panel (GET /panel/store).
+     * AegisOne marketplace catalog for the linked panel (GET /panel/store).
      *
      * Response data shape:
      * { items: [{ kind, owned, can_download, product|bundle }], pagination, filters }
@@ -456,8 +456,8 @@ class AegisOneCloudClient
     }
 
     /**
-     * Community suggestions board on Mythic (/suggestions/{project}).
-     * Does NOT open a GitHub issue until a Mythic admin accepts it.
+     * Community suggestions board on AegisOne (/suggestions/{project}).
+     * Does NOT open a GitHub issue until a AegisOne admin accepts it.
      *
      * @param array{title: string, body: string} $body
      */
@@ -491,7 +491,7 @@ class AegisOneCloudClient
         DemoCloudHelper::assertAllowed();
 
         if ($requireAuth && !$this->isConfigured()) {
-            throw new AegisOneCloudException('Mythic Panel API credentials are not configured', 'CREDENTIALS_NOT_CONFIGURED', 503);
+            throw new AegisOneCloudException('AegisOne Panel API credentials are not configured', 'CREDENTIALS_NOT_CONFIGURED', 503);
         }
 
         try {
@@ -507,7 +507,7 @@ class AegisOneCloudClient
             $body = $response->getBody()->getContents();
 
             if ($statusCode === 429) {
-                throw new AegisOneCloudException('Mythic Panel API rate limit exceeded', 'RATE_LIMITED', 429);
+                throw new AegisOneCloudException('AegisOne Panel API rate limit exceeded', 'RATE_LIMITED', 429);
             }
 
             if ($statusCode >= 400 || (str_contains($contentType, 'application/json') && $body !== '')) {
@@ -543,9 +543,9 @@ class AegisOneCloudClient
 
             throw new AegisOneCloudException($message, $errorCode, $statusCode);
         } catch (GuzzleException $e) {
-            throw new AegisOneCloudException('Failed to download from Mythic Panel API: ' . $e->getMessage(), 'CONNECTION_FAILED', 503);
+            throw new AegisOneCloudException('Failed to download from AegisOne Panel API: ' . $e->getMessage(), 'CONNECTION_FAILED', 503);
         } catch (\Exception $e) {
-            throw new AegisOneCloudException('Failed to download from Mythic Panel API: ' . $e->getMessage(), 'UNEXPECTED_ERROR', 500);
+            throw new AegisOneCloudException('Failed to download from AegisOne Panel API: ' . $e->getMessage(), 'UNEXPECTED_ERROR', 500);
         }
     }
 
@@ -568,12 +568,12 @@ class AegisOneCloudClient
         DemoCloudHelper::assertAllowed();
 
         if ($requireAuth && !$this->isConfigured()) {
-            throw new AegisOneCloudException('Mythic Panel API credentials are not configured', 'CREDENTIALS_NOT_CONFIGURED', 503);
+            throw new AegisOneCloudException('AegisOne Panel API credentials are not configured', 'CREDENTIALS_NOT_CONFIGURED', 503);
         }
 
         if ($requireMemberUuid && ($this->memberUserUuid === null || $this->memberUserUuid === '')) {
             throw new AegisOneCloudException(
-                MythicMemberResolver::UNMAPPED_MESSAGE,
+                AegisOneMemberResolver::UNMAPPED_MESSAGE,
                 'MEMBER_UUID_REQUIRED',
                 422
             );
@@ -598,24 +598,24 @@ class AegisOneCloudClient
             $body = $response->getBody()->getContents();
 
             if ($statusCode === 429) {
-                throw new AegisOneCloudException('Mythic Panel API rate limit exceeded (~120/min)', 'RATE_LIMITED', 429);
+                throw new AegisOneCloudException('AegisOne Panel API rate limit exceeded (~120/min)', 'RATE_LIMITED', 429);
             }
 
             if ($body === '') {
-                throw new AegisOneCloudException('Empty response from Mythic Panel API', 'EMPTY_RESPONSE', $statusCode);
+                throw new AegisOneCloudException('Empty response from AegisOne Panel API', 'EMPTY_RESPONSE', $statusCode);
             }
 
             $data = json_decode($body, true);
             if (json_last_error() !== JSON_ERROR_NONE) {
                 throw new AegisOneCloudException(
-                    'Invalid JSON response from Mythic Panel API: ' . json_last_error_msg(),
+                    'Invalid JSON response from AegisOne Panel API: ' . json_last_error_msg(),
                     'INVALID_JSON',
                     $statusCode
                 );
             }
 
             if (!is_array($data)) {
-                throw new AegisOneCloudException('Unexpected response shape from Mythic Panel API', 'INVALID_RESPONSE', $statusCode);
+                throw new AegisOneCloudException('Unexpected response shape from AegisOne Panel API', 'INVALID_RESPONSE', $statusCode);
             }
 
             if (!isset($data['success']) || $data['success'] !== true) {
@@ -672,7 +672,7 @@ class AegisOneCloudClient
             throw new AegisOneCloudException($message, $errorCode, $statusCode);
         } catch (GuzzleException $e) {
             $this->log('Connection failed: ' . $e->getMessage() . ' (endpoint: ' . $endpoint . ')', true);
-            throw new AegisOneCloudException('Failed to connect to Mythic Panel API: ' . $e->getMessage(), 'CONNECTION_FAILED', 503);
+            throw new AegisOneCloudException('Failed to connect to AegisOne Panel API: ' . $e->getMessage(), 'CONNECTION_FAILED', 503);
         } catch (\Exception $e) {
             $this->log('Unexpected error: ' . $e->getMessage() . ' (endpoint: ' . $endpoint . ')', true);
             throw new AegisOneCloudException('Unexpected error: ' . $e->getMessage(), 'UNEXPECTED_ERROR', 500);
@@ -687,7 +687,7 @@ class AegisOneCloudClient
         $headers = [
             'Content-Type' => 'application/json',
             'Accept' => 'application/json',
-            'User-Agent' => 'AegisOne-MythicPanelClient/1.0',
+            'User-Agent' => 'AegisOne-AegisOnePanelClient/1.0',
         ];
 
         if ($this->panelPublicKey !== '') {
@@ -709,7 +709,7 @@ class AegisOneCloudClient
     {
         $headers = [
             'Accept' => 'application/json',
-            'User-Agent' => 'AegisOne-MythicPanelClient/1.0',
+            'User-Agent' => 'AegisOne-AegisOnePanelClient/1.0',
         ];
 
         if ($includeAuth) {
@@ -732,7 +732,7 @@ class AegisOneCloudClient
             return;
         }
 
-        $prefix = '[MythicPanelAPI] ';
+        $prefix = '[AegisOnePanelAPI] ';
         if ($asError) {
             $this->app->getLogger()->error($prefix . $message);
         } else {

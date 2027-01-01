@@ -1,7 +1,7 @@
 /*
 This file is part of AegisOne.
 
-Copyright (C) 2025 MythicalSystems Studios
+Copyright (C) 2025 AegisOne
 Copyright (C) 2025 AegisOne Contributors
 Copyright (C) 2025 Cassian Gherman (aka NaysKutzu)
 
@@ -437,7 +437,7 @@ export function VersionInfoWidget({ version, loading }: VersionInfoWidgetProps) 
                                 href={
                                     (version?.update_available ? latest?.github_html_url : current?.github_html_url) ||
                                     version?.project?.github_url ||
-                                    'https://github.com/MythicaLTD/AegisOne'
+                                    'https://github.com/AegisOneaLTD/AegisOne'
                                 }
                                 target='_blank'
                                 rel='noopener noreferrer'

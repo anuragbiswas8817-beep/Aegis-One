@@ -5,7 +5,7 @@ using Spectre.Console;
 namespace AegisOneCli.Installer.Services;
 
 /// <summary>
-/// One-time agreement to the MythicalSystems terms, privacy policy and EULA and the AegisOne license,
+/// One-time agreement to the AegisOne terms, privacy policy and EULA and the AegisOne license,
 /// asked before the installer changes anything. The documents can be read right here (fetched and shown in a
 /// scrolling reader). Recorded in .aegisone.conf (TERMS_ACCEPTED_VERSION / _AT) and in <see cref="StateFile"/>,
 /// which an uninstall leaves alone, so the question comes once per machine.

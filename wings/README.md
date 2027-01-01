@@ -9,7 +9,7 @@ dependencies, and allowing users to authenticate with the same credentials they 
 
 ## Installation via APT (Debian/Ubuntu)
 
-AegisOneWings is available from the MythicalSystems APT repository in two channels:
+AegisOneWings is available from the AegisOne APT repository in two channels:
 
 | Package | Channel | When |
 |---------|---------|------|
@@ -59,17 +59,17 @@ If you previously installed `docker.io` or other unofficial Docker packages, rem
 sudo apt-get update
 sudo apt-get install -y ca-certificates curl gnupg
 sudo install -d -m 0755 /etc/apt/keyrings
-curl -fsSL https://apt.mythicalsystems.org/repository/keys/public.gpg \
-  | sudo gpg --dearmor -o /etc/apt/keyrings/mythicalsystems.gpg
-sudo chmod a+r /etc/apt/keyrings/mythicalsystems.gpg
+curl -fsSL https://apt.aegisone.org/repository/keys/public.gpg \
+  | sudo gpg --dearmor -o /etc/apt/keyrings/aegisone.gpg
+sudo chmod a+r /etc/apt/keyrings/aegisone.gpg
 ```
 
 3. Add the repository:
 
 ```bash
 ARCH="$(dpkg --print-architecture)"
-echo "deb [arch=${ARCH} signed-by=/etc/apt/keyrings/mythicalsystems.gpg] https://apt.mythicalsystems.org/repository/MythicalSystems/ stable main" \
-  | sudo tee /etc/apt/sources.list.d/mythicalsystems.list
+echo "deb [arch=${ARCH} signed-by=/etc/apt/keyrings/aegisone.gpg] https://apt.aegisone.org/repository/AegisOne/ stable main" \
+  | sudo tee /etc/apt/sources.list.d/aegisone.list
 ```
 
 4. Install AegisOneWings (stable):
@@ -97,7 +97,7 @@ sudo systemctl enable --now aegisonewings
 Install Docker from Docker's official repository first (step 1 above), then:
 
 ```bash
-sudo apt-get update && sudo apt-get install -y ca-certificates curl gnupg && sudo install -d -m 0755 /etc/apt/keyrings && curl -fsSL https://apt.mythicalsystems.org/repository/keys/public.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/mythicalsystems.gpg && sudo chmod a+r /etc/apt/keyrings/mythicalsystems.gpg && ARCH="$(dpkg --print-architecture)" && echo "deb [arch=${ARCH} signed-by=/etc/apt/keyrings/mythicalsystems.gpg] https://apt.mythicalsystems.org/repository/MythicalSystems/ stable main" | sudo tee /etc/apt/sources.list.d/mythicalsystems.list && sudo apt-get update && sudo apt-get install -y aegisonewings
+sudo apt-get update && sudo apt-get install -y ca-certificates curl gnupg && sudo install -d -m 0755 /etc/apt/keyrings && curl -fsSL https://apt.aegisone.org/repository/keys/public.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/aegisone.gpg && sudo chmod a+r /etc/apt/keyrings/aegisone.gpg && ARCH="$(dpkg --print-architecture)" && echo "deb [arch=${ARCH} signed-by=/etc/apt/keyrings/aegisone.gpg] https://apt.aegisone.org/repository/AegisOne/ stable main" | sudo tee /etc/apt/sources.list.d/aegisone.list && sudo apt-get update && sudo apt-get install -y aegisonewings
 ```
 
 To upgrade later:
