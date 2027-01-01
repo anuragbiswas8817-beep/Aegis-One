@@ -783,36 +783,3 @@ public static class SourcePanelService
         return File.Exists(InstallerPaths.ComposeFile) ? "docker" : "unknown";
     }
 }
-eNginxFromFpmAsync(Action<string> log)
-    {
-        if (!File.Exists(SourceTemplates.NginxSiteAvailable)) return;
-        var text = await File.ReadAllTextAsync(SourceTemplates.NginxSiteAvailable);
-        if (!SourceTemplates.HasFpmBackend(text)) return;
-        File.Copy(SourceTemplates.NginxSiteAvailable, SourceTemplates.NginxSiteAvailable + ".pre-frankenphp.bak", overwrite: true);
-        await ApplyNginxAsync(SourceTemplates.StripFpmBackend(text), log);
-        // nginx must release the port before FrankenPHP binds it.
-        await Shell.RunAsync("systemctl", new[] { "restart", "nginx" }, log);
-        log("Moved the backend from php-fpm to FrankenPHP; disable php-fpm if nothing else needs it");
-    }
-
-    /// <summary>File.Delete throws when the folder is missing; uninstall must work on partial installs.</summary>
-    private static void DeleteIfExists(string path)
-    {
-        var info = new FileInfo(path);
-        if (info.Exists || info.LinkTarget != null) info.Delete();
-    }
-
-    // ---- mode marker --------------------------------------------------------------------------
-
-    public static void MarkSource()
-    {
-        Directory.CreateDirectory(InstallerPaths.PanelRoot);
-        File.WriteAllText(InstallerPaths.InstallModeFile, "source\n");
-    }
-
-    public static string Mode()
-    {
-        if (File.Exists(InstallerPaths.InstallModeFile)) return File.ReadAllText(InstallerPaths.InstallModeFile).Trim().ToLowerInvariant();
-        return File.Exists(InstallerPaths.ComposeFile) ? "docker" : "unknown";
-    }
-}
