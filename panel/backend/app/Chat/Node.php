@@ -967,6 +967,11 @@ class Node
         $token = $node['daemon_token'] ?? '';
         $port = (int) ($node['daemonListen'] ?? 8443);
         $scheme = ($node['scheme'] ?? 'https') === 'https';
+        // Behind a reverse proxy (Cloudflare Tunnel/nginx) the proxy terminates
+        // TLS, so Wings itself must serve plain HTTP locally even though the
+        // panel-facing scheme is https. Without this, fetched configs enable
+        // SSL with nonexistent certs and Wings crash-loops on startup.
+        $behindProxy = filter_var($node['behind_proxy'] ?? false, FILTER_VALIDATE_BOOLEAN);
         $fqdn = $node['fqdn'] ?? 'localhost';
         $uploadLimit = (int) ($node['upload_size'] ?? 100);
         $dataPath = $node['daemonBase'] ?? $defaults['daemon_base'];
@@ -986,7 +991,7 @@ class Node
         $yaml .= "  host: 0.0.0.0\n";
         $yaml .= '  port: ' . $port . "\n";
         $yaml .= "  ssl:\n";
-        $yaml .= '    enabled: ' . ($scheme ? 'true' : 'false') . "\n";
+        $yaml .= '    enabled: ' . (!$behindProxy && $scheme ? 'true' : 'false') . "\n";
         $yaml .= '    cert: /etc/letsencrypt/live/' . $fqdn . "/fullchain.pem\n";
         $yaml .= '    key: /etc/letsencrypt/live/' . $fqdn . "/privkey.pem\n";
         $yaml .= '  upload_limit: ' . $uploadLimit . "\n";
