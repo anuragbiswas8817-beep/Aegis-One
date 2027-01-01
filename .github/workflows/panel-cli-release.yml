@@ -1,0 +1,127 @@
+name: AegisOneCLI Release (Panel Tags)
+
+# Panel releases are tagged panel-v* (e.g. panel-v2.0.14), which the
+# v*-triggered panel-docker-release workflow does not cover. This workflow builds AegisOneCLI and attaches the release
+# binaries to the panel tag's GitHub release so the installer can download
+# them from releases/latest/download/.
+# Manual run: Actions -> this workflow -> Run workflow -> tag=panel-v2.0.14
+# attaches the CLI binaries to that existing release.
+
+on:
+  push:
+    tags:
+      - "panel-v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing panel release tag to attach CLI binaries to (e.g. panel-v2.0.14)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish-aegisonecli:
+    name: Build & Publish AegisOneCli (Panel Release)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: Set version tag
+        id: version
+        run: |
+          if [ -n "${{ github.event.inputs.tag }}" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+          else
+            TAG=latest
+          fi
+          VERSION="${TAG#panel-}"
+          VERSION="${VERSION#v}"
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Tag: $TAG  Version: $VERSION"
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: aegisonecli-publish-nuget-${{ hashFiles('panel/cli/AegisOneCli.csproj') }}
+          restore-keys: aegisonecli-publish-nuget-
+
+      - name: Build packages and Linux binaries
+        working-directory: panel/cli
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          PACKAGE_CHANNEL: prod
+          ARCHES: amd64 arm64 armhf
+        run: |
+          if [ "$VERSION" = latest ]; then unset VERSION; fi
+          bash scripts/build-deb.sh
+
+      - name: Publish Windows/macOS binaries
+        working-directory: panel/cli
+        env:
+          PACKAGE_CHANNEL: prod
+        run: VERSION="$(cat dist/.deb-version)" bash scripts/publish-binaries.sh
+
+      - name: Write update manifest
+        working-directory: panel/cli
+        run: bash scripts/write-update-manifest.sh stable "$(cat dist/.deb-version)" "$(git rev-parse HEAD)"
+
+      - name: Upload GitHub Release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          files: |
+            panel/cli/dist/aegisonecli-linux-x64
+            panel/cli/dist/aegisonecli-linux-arm64
+            panel/cli/dist/aegisonecli-linux-arm
+            panel/cli/dist/aegisonecli-osx-x64
+            panel/cli/dist/aegisonecli-osx-arm64
+            panel/cli/dist/aegisonecli-win-x64.exe
+            panel/cli/dist/aegisonecli-win-arm64.exe
+            panel/cli/dist/aegisonecli-win-x86.exe
+            panel/cli/dist/aegisonecli-version.json
+            panel/cli/scripts/install-aegisonecli.sh
+            panel/cli/scripts/Install-AegisOneCLI.ps1
+            panel/cli/dist/*.deb
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload debs to AegisOne APT (Nexus)
+        working-directory: panel/cli
+        env:
+          NEXUS_HOST: https://apt.aegisone.org
+          NEXUS_REPOSITORY: AegisOne
+          NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
+          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
+        run: |
+          if [ -z "$NEXUS_USERNAME" ] || [ -z "$NEXUS_PASSWORD" ]; then
+            echo "NEXUS_USERNAME/NEXUS_PASSWORD secrets missing; skipping APT upload."
+            exit 0
+          fi
+          shopt -s nullglob
+          for deb in dist/aegisonecli_*.deb; do
+            bash scripts/nexus-upload-deb.sh "$deb" || {
+              code=$?
+              if [ "$code" -eq 2 ]; then
+                echo "Already present: $deb"
+              else
+                exit "$code"
+              fi
+            }
+          done
