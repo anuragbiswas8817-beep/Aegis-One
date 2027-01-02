@@ -1,14 +1,16 @@
-"""Collects panel, node and Wings data for the live status messages."""
+"""Collects panel and node data for the live status messages.
+
+Node utilization comes from the panel itself (GET /api/admin/nodes/status/global),
+which probes each Wings daemon server-side. The bot never dials a node directly:
+behind a tunnel/reverse proxy, Wings' :8443 port is usually plain HTTP locally
+with TLS terminated at the edge, so direct calls fail even though the node is up.
+"""
 import asyncio
 import time
 
-import aiohttp
-
 from core.panel import api, PanelError
 
-TOKEN_TTL = 600  # node tokens are kept in memory only, and re-read every 10 minutes
-_tokens = {}
-_last_nodes = []  # lets Wings still be checked while the panel is down
+_last_nodes = []  # lets the board keep node rows while the panel is unreachable
 _locations = {}  # location id -> short name, refreshed with the node list
 
 
@@ -37,19 +39,13 @@ async def _total(kind):
         return None
 
 
-async def _token(node_id):
-    cached = _tokens.get(node_id)
-    if cached and time.time() - cached[1] < TOKEN_TTL:
-        return cached[0]
+async def _status_map():
+    """node id -> status entry from the panel's global probe ({} when unavailable)."""
     try:
-        config = (await api("GET", f"admin/nodes/{node_id}/wings/config")).get("config") or {}
-        token = config.get("token") if isinstance(config, dict) else None
+        rows = (await api("GET", "admin/nodes/status/global")).get("nodes") or []
     except PanelError:
-        return cached[0] if cached else None
-    if not token:
-        return cached[0] if cached else None
-    _tokens[node_id] = (token, time.time())
-    return token
+        return {}
+    return {row["id"]: row for row in rows if isinstance(row, dict) and "id" in row}
 
 
 async def _alloc_counts(node_id):
@@ -65,53 +61,44 @@ async def _alloc_counts(node_id):
         return "N/A", "N/A"
 
 
-async def _wings(web, node, listen, path, token):
-    url = f"{node.get('scheme') or 'https'}://{node['fqdn']}:{listen}/api/{path}"
-    async with web.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/json"}) as r:
-        if r.status != 200:
-            if r.status in (401, 403):
-                _tokens.pop(node["id"], None)
-            raise ValueError(f"HTTP {r.status}")
-        return await r.json(content_type=None)
+def _server_state(entry):
+    resources = entry.get("resources") if isinstance(entry, dict) else None
+    if isinstance(resources, dict) and resources.get("state"):
+        return resources["state"]
+    return entry.get("status") or "offline"
 
 
-async def _node(web, node):
-    listen = node.get("daemonListen") or node.get("daemon_listen") or 8080
+async def _node(node, status):
     info = {
         "id": node["id"], "name": node["name"], "fqdn": node["fqdn"],
-        "location": _locations.get(node.get("location_id")) or "N/A",
+        "location": (status or {}).get("location_name") or _locations.get(node.get("location_id")) or "N/A",
         "memory_limit": (node.get("memory") or 0) * 1048576, "disk_limit": (node.get("disk") or 0) * 1048576,
         "allocations": "N/A",
         "allocations_used": "N/A",
         "online": False, "problem": "", "version": "N/A", "cores": None, "cpu": 0.0,
-        "memory": 0, "disk": 0, "tx": 0, "rx": 0, "running": 0, "servers": [],
+        "memory": 0, "disk": 0, "tx": None, "rx": None, "running": 0, "servers": [],
     }
     info["allocations_used"], info["allocations"] = await _alloc_counts(node["id"])
-    token = await _token(node["id"])
-    if not token:
-        info["problem"] = "no node token"
+    if not status:
+        info["problem"] = "no panel status"
         return info
-    try:
-        system, servers = await asyncio.gather(_wings(web, node, listen, "system", token),
-                                               _wings(web, node, listen, "servers", token))
-    except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as error:
-        info["problem"] = str(error) or type(error).__name__
+    if status.get("status") != "healthy":
+        info["problem"] = status.get("error") or "unhealthy"
         return info
-    info.update(online=True, version=system.get("version", "N/A"), cores=system.get("cpu_count"))
-    for s in servers:
-        use = s.get("utilization") or {}
-        network = use.get("network") or {}
-        state = s.get("state") or use.get("state") or "offline"
-        info["cpu"] += use.get("cpu_absolute") or 0
-        info["memory"] += use.get("memory_bytes") or 0
-        info["disk"] += use.get("disk_bytes") or 0
-        info["tx"] += network.get("tx_bytes") or 0
-        info["rx"] += network.get("rx_bytes") or 0
+
+    use = status.get("utilization") or {}
+    info["online"] = True
+    info["cpu"] = float(use.get("cpu_percent") or 0)
+    if use.get("memory_total"):
+        info["memory_limit"] = use["memory_total"]
+    info["memory"] = use.get("memory_used") or 0
+    if use.get("disk_total"):
+        info["disk_limit"] = use["disk_total"]
+    info["disk"] = use.get("disk_used") or 0
+    for entry in status.get("servers") or []:
+        state = _server_state(entry)
         info["running"] += state == "running"
-        name = s.get("configuration", {}).get("meta", {}).get("name") or "unnamed"
-        info["servers"].append((name, state))
-    if info["cores"]:  # Wings reports 100% per core
-        info["cpu"] /= info["cores"]
+        info["servers"].append((entry.get("name") or "unnamed", state))
     return info
 
 
@@ -125,7 +112,7 @@ async def snapshot():
     except PanelError as error:
         state = "offline" if not error.status or error.status >= 500 else "error"
         problem = str(error)
-    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=6)) as web:
-        nodes = await asyncio.gather(*(_node(web, n) for n in _last_nodes))
+    statuses = await _status_map() if state == "online" else {}
+    nodes = await asyncio.gather(*(_node(n, statuses.get(n["id"])) for n in _last_nodes))
     return {"panel": state, "problem": problem, "users": users, "servers": servers,
             "nodes": nodes, "time": int(time.time())}
