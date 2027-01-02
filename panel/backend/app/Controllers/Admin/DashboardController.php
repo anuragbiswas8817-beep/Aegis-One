@@ -381,7 +381,7 @@ class DashboardController
 
             // Get version information with caching (15 minutes). Keyed on the version too, so a
             // version bump is not shown with the previous version's result.
-            $versionCacheKey = "dashboard_version_info_v3_{$upstream}_{$version}";
+            $versionCacheKey = "dashboard_version_info_v4_{$upstream}_{$version}";
             $versionInfo = Cache::get($versionCacheKey);
 
             if ($versionInfo === null) {
@@ -559,7 +559,7 @@ class DashboardController
             'wings_latest' => null,
         ];
 
-        $currentListedOnUpdateServer = false;
+        $currentListedOnGitHub = false;
         $projectMeta = null;
 
         try {
@@ -578,7 +578,7 @@ class DashboardController
             $currentRelease = GitHubUpdateService::panelReleaseByVersion($currentVersion);
             if ($currentRelease !== null) {
                 $versionInfo['current'] = $this->mapUpdateReleasePayload($currentRelease);
-                $currentListedOnUpdateServer = true;
+                $currentListedOnGitHub = true;
                 $logger->debug(
                     'Successfully fetched current version details: ' . $currentVersion,
                 );
@@ -607,7 +607,7 @@ class DashboardController
             );
         }
 
-        // Dev images and builds not listed on the update server still expose APP_VERSION in the UI.
+        // Dev images and builds not published as a GitHub release still expose APP_VERSION in the UI.
         if ($versionInfo['current'] === null) {
             $norm = $this->normalizeVersionString($currentVersion);
             if ($norm === '' || strcasecmp($norm, 'unknown') === 0) {
@@ -622,6 +622,13 @@ class DashboardController
 
             // Plain dotted numeric versions only anything else is treated as a development-style build.
             $isPlainSemver = (bool) preg_match('/^\d+(\.\d+)*$/', $norm);
+
+            // Development-style builds (unbaked/dev version, git checkout, nightly) are
+            // never expected to match a panel-v* GitHub release, so don't flag them as
+            // "not listed" — that warning is only for release-style versions.
+            if ($isDevChannel || !$isPlainSemver) {
+                $currentListedOnGitHub = true;
+            }
 
             $type = 'Stable';
             if ($upstream !== 'stable' && $upstream !== '') {
@@ -666,7 +673,7 @@ class DashboardController
             }
         }
 
-        $versionInfo['current_listed_on_update_server'] = $currentListedOnUpdateServer;
+        $versionInfo['current_listed_on_github'] = $currentListedOnGitHub;
 
         $wingsLatest = GitHubUpdateService::latestWings();
         $versionInfo['wings_latest'] = $wingsLatest !== null

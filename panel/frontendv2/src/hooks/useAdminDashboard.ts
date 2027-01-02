@@ -97,7 +97,7 @@ interface AdminDashboardData {
         update_available: boolean;
         last_checked: string | null;
         runtime_php?: string;
-        current_listed_on_update_server?: boolean;
+        current_listed_on_github?: boolean;
         project?: {
             name?: string;
             slug?: string;
