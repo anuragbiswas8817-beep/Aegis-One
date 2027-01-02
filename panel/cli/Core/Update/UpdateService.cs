@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace AegisOneCli.Core.Update;
 
@@ -59,7 +60,9 @@ public sealed class UpdateService
             .GetCustomAttributes<AssemblyMetadataAttribute>()
             .FirstOrDefault(a => a.Key == key)?.Value;
 
-    public static string ReleaseUrl(string channel, string file)
+    private string? _stableTag;
+
+    public async Task<string> ReleaseUrlAsync(string channel, string file, CancellationToken ct = default)
     {
         // AEGISONECLI_UPDATE_URL points at a mirror laid out as <url>/<channel>/<file>.
         var mirror = Environment.GetEnvironmentVariable("AEGISONECLI_UPDATE_URL");
@@ -67,7 +70,38 @@ public sealed class UpdateService
         {
             return $"{mirror.TrimEnd('/')}/{channel}/{file}";
         }
-        return ReleasesBase + (channel == "dev" ? "download/aegisone-nightly/" : "latest/download/") + file;
+        if (channel == "dev")
+        {
+            return ReleasesBase + "download/aegisone-nightly/" + file;
+        }
+        // NOT releases/latest/download/...: the newest GitHub release overall is
+        // often a wings-v* daemon release, which carries no CLI assets (404).
+        // Resolve the newest stable panel-v* tag and download from that release.
+        return ReleasesBase + "download/" + await ResolveStableTagAsync(ct) + "/" + file;
+    }
+
+    private async Task<string> ResolveStableTagAsync(CancellationToken ct)
+    {
+        if (_stableTag != null) return _stableTag;
+        var json = await _http.GetStringAsync(
+            "https://api.github.com/repos/anuragbiswas8817-beep/Aegis-One/releases?per_page=50", ct);
+        string? bestTag = null;
+        Version? bestVersion = null;
+        foreach (var release in JArray.Parse(json))
+        {
+            var tag = release["tag_name"]?.ToString() ?? "";
+            if (!tag.StartsWith("panel-v", StringComparison.OrdinalIgnoreCase)) continue;
+            if (release["draft"]?.Value<bool>() == true || release["prerelease"]?.Value<bool>() == true) continue;
+            var version = ParseVersion(tag);
+            if (version == null) continue;
+            if (bestVersion == null || version > bestVersion)
+            {
+                bestVersion = version;
+                bestTag = tag;
+            }
+        }
+        _stableTag = bestTag ?? throw new InvalidOperationException("No stable panel-v* release found on GitHub.");
+        return _stableTag;
     }
 
     /// <summary>Release asset name for the running OS and CPU, e.g. aegisonecli-linux-x64 or aegisonecli-win-arm64.exe.</summary>
@@ -105,7 +139,7 @@ public sealed class UpdateService
 
     public async Task<UpdateCheckResult> CheckAsync(string channel, CancellationToken ct = default)
     {
-        var json = await _http.GetStringAsync(ReleaseUrl(channel, ManifestName), ct);
+        var json = await _http.GetStringAsync(await ReleaseUrlAsync(channel, ManifestName, ct), ct);
         var manifest = JsonConvert.DeserializeObject<UpdateManifest>(json)
             ?? throw new InvalidOperationException("Release manifest is empty.");
         return new UpdateCheckResult { Manifest = manifest, UpdateAvailable = IsNewer(manifest, channel) };
@@ -132,7 +166,9 @@ public sealed class UpdateService
 
     private static Version? ParseVersion(string value)
     {
-        var core = value.TrimStart('v').Split('+', '-', '~')[0];
+        var core = value.Trim();
+        if (core.StartsWith("panel-", StringComparison.OrdinalIgnoreCase)) core = core["panel-".Length..];
+        core = core.TrimStart('v').Split('+', '-', '~')[0];
         return Version.TryParse(core, out var v) ? v : null;
     }
 
@@ -152,7 +188,7 @@ public sealed class UpdateService
 
         try
         {
-            await using (var response = await _http.GetStreamAsync(ReleaseUrl(channel, asset), ct))
+            await using (var response = await _http.GetStreamAsync(await ReleaseUrlAsync(channel, asset, ct), ct))
             await using (var file = File.Create(download))
             {
                 await response.CopyToAsync(file, ct);
