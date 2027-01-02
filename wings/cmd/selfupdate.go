@@ -136,7 +136,7 @@ func selfupdateCmdRun(_ *cobra.Command, _ []string) {
 		return
 	}
 
-	releaseInfo, err := selfupdate.FetchLatestReleaseInfo(ctx, repoOwner, repoName)
+	releaseInfo, err := selfupdate.FetchLatestReleaseInfoForPrefix(ctx, repoOwner, repoName, "wings-v")
 	if err != nil {
 		fmt.Printf("Failed to fetch latest release metadata: %v\n", err)
 		return
@@ -148,17 +148,12 @@ func selfupdateCmdRun(_ *cobra.Command, _ []string) {
 		return
 	}
 
-	currentVersionTag := "v" + currentVersion
-	if currentVersion == "develop" {
-		currentVersionTag = currentVersion
-	}
-
-	if latestVersionTag == currentVersionTag && !updateArgs.force {
+	if selfupdate.CompareVersions(latestVersionTag, currentVersion) <= 0 && !updateArgs.force {
 		fmt.Printf("You are running the latest version: %s\n", currentVersion)
 		return
 	}
 
-	fmt.Printf("Updating from %s to %s\n", currentVersionTag, latestVersionTag)
+	fmt.Printf("Updating from %s to %s\n", currentVersion, latestVersionTag)
 
 	assetName, err := selfupdate.UpdateFromGitHub(ctx, repoOwner, repoName, releaseInfo, cfg.System.Updates.GitHubBinaryTemplate, skipChecksumGitHub)
 	if err != nil {

@@ -16,7 +16,7 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AlertTriangle, CheckCircle2, Download, GitBranch, Loader2, RotateCcw, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Download, GitBranch, Loader2, RotateCcw, Tag, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { FormDialog, FormField } from '@/components/aegisoneui/FormDialog';
 import { Button } from '@/components/aegisoneui/Button';
@@ -247,6 +247,29 @@ export function PanelUpdateDialog({ open, onOpenChange, onStarted }: PanelUpdate
                         channel: status.channel,
                         image: status.images['aegisone-backend'] ?? '?',
                     })}
+                </p>
+            ) : null}
+
+            {status?.latest ? (
+                <p className='flex items-center gap-1.5 text-xs'>
+                    <Tag className={status.update_available ? 'text-amber-500' : 'text-muted-foreground'} />
+                    {status.latest.url ? (
+                        <a href={status.latest.url} target='_blank' rel='noreferrer' className='hover:underline'>
+                            {status.update_available
+                                ? t('admin_updates.updater.update_available', {
+                                      current: status.current_version ?? 'latest',
+                                      latest: status.latest.version,
+                                  })
+                                : t('admin_updates.updater.up_to_date_version', { version: status.latest.version })}
+                        </a>
+                    ) : status.update_available ? (
+                        t('admin_updates.updater.update_available', {
+                            current: status.current_version ?? 'latest',
+                            latest: status.latest.version,
+                        })
+                    ) : (
+                        t('admin_updates.updater.up_to_date_version', { version: status.latest.version })
+                    )}
                 </p>
             ) : null}
         </FormDialog>

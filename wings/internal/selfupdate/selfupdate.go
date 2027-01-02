@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -32,8 +33,10 @@ var (
 )
 
 type ReleaseInfo struct {
-	TagName string         `json:"tag_name"`
-	Assets  []ReleaseAsset `json:"assets"`
+	TagName    string         `json:"tag_name"`
+	Draft      bool           `json:"draft"`
+	Prerelease bool           `json:"prerelease"`
+	Assets     []ReleaseAsset `json:"assets"`
 }
 
 type ReleaseAsset struct {
@@ -90,6 +93,143 @@ func FetchReleaseByTag(ctx context.Context, owner string, repo string, tag strin
 	}
 	apiURL := fmt.Sprintf("https://api.github.com/repos/%s/%s/releases/tags/%s", owner, repo, tag)
 	return fetchRelease(ctx, apiURL)
+}
+
+// FetchLatestReleaseInfoForPrefix returns the newest stable release whose tag
+// starts with prefix (e.g. "wings-v"), scanning the releases list. The
+// /releases/latest endpoint cannot be used here: it returns the newest
+// release overall, which may belong to another component of the repository
+// (panel-v* Docker releases share the repository with wings-v* binaries).
+func FetchLatestReleaseInfoForPrefix(ctx context.Context, owner string, repo string, prefix string) (ReleaseInfo, error) {
+	list, err := fetchReleases(ctx, fmt.Sprintf("https://api.github.com/repos/%s/%s/releases?per_page=50", owner, repo))
+	if err != nil {
+		return ReleaseInfo{}, err
+	}
+
+	var best *ReleaseInfo
+	for i := range list {
+		r := &list[i]
+		if r.Draft || r.Prerelease || !strings.HasPrefix(r.TagName, prefix) {
+			continue
+		}
+		if best == nil || CompareVersions(r.TagName, best.TagName) > 0 {
+			best = r
+		}
+	}
+	if best == nil {
+		return ReleaseInfo{}, fmt.Errorf("selfupdate: no stable release with tag prefix %q found for %s/%s", prefix, owner, repo)
+	}
+
+	return *best, nil
+}
+
+// FetchReleaseByVersion resolves a user-supplied version ("1.12.7", "v1.12.7"
+// or a full tag) to a release, trying the component prefix first.
+func FetchReleaseByVersion(ctx context.Context, owner string, repo string, version string, prefix string) (ReleaseInfo, error) {
+	version = strings.TrimSpace(version)
+	if version == "" {
+		return ReleaseInfo{}, errors.New("selfupdate: release version is required")
+	}
+
+	candidates := []string{}
+	add := func(tag string) {
+		tag = strings.TrimSpace(tag)
+		if tag == "" {
+			return
+		}
+		for _, existing := range candidates {
+			if existing == tag {
+				return
+			}
+		}
+		candidates = append(candidates, tag)
+	}
+
+	stripped := strings.TrimPrefix(strings.TrimPrefix(version, prefix), "v")
+	add(prefix + stripped)
+	add("v" + stripped)
+	add(version)
+
+	var lastErr error
+	for _, tag := range candidates {
+		info, err := FetchReleaseByTag(ctx, owner, repo, tag)
+		if err == nil {
+			return info, nil
+		}
+		lastErr = err
+	}
+
+	return ReleaseInfo{}, lastErr
+}
+
+func fetchReleases(ctx context.Context, apiURL string) ([]ReleaseInfo, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, apiURL, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	res, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer res.Body.Close()
+
+	if res.StatusCode != http.StatusOK {
+		return nil, &HTTPError{StatusCode: res.StatusCode, URL: req.URL.String()}
+	}
+
+	var releases []ReleaseInfo
+	if err := json.NewDecoder(res.Body).Decode(&releases); err != nil {
+		return nil, err
+	}
+
+	return releases, nil
+}
+
+// CompareVersions compares two version-ish strings ("wings-v1.12.6", "v1.12.6",
+// "1.12.6"): known component prefixes are stripped and dotted numbers compared.
+// Returns -1, 0 or 1.
+func CompareVersions(a string, b string) int {
+	ka, kb := versionKey(a), versionKey(b)
+	for i := 0; i < len(ka) || i < len(kb); i++ {
+		var x, y int
+		if i < len(ka) {
+			x = ka[i]
+		}
+		if i < len(kb) {
+			y = kb[i]
+		}
+		if x != y {
+			if x < y {
+				return -1
+			}
+			return 1
+		}
+	}
+	return 0
+}
+
+func versionKey(v string) []int {
+	v = strings.TrimSpace(v)
+	for _, prefix := range []string{"wings-", "panel-", "aegisone-"} {
+		v = strings.TrimPrefix(v, prefix)
+	}
+	v = strings.TrimPrefix(v, "v")
+	if idx := strings.IndexAny(v, "-+"); idx >= 0 {
+		v = v[:idx]
+	}
+
+	parts := strings.Split(v, ".")
+	key := make([]int, 0, len(parts))
+	for _, part := range parts {
+		n, err := strconv.Atoi(part)
+		if err != nil {
+			break
+		}
+		key = append(key, n)
+	}
+
+	return key
 }
 
 func fetchRelease(ctx context.Context, apiURL string) (ReleaseInfo, error) {

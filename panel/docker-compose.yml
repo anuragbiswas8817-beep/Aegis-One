@@ -65,6 +65,9 @@ services:
       - FRANKENPHP_WORKER=${FRANKENPHP_WORKER:-true}
       - DOCKER_UPDATER_URL=http://host.docker.internal:9418/update
       - DOCKER_UPDATER_TOKEN=${DOCKER_UPDATER_TOKEN:-}
+      # GitHub Releases update checks (optional token raises the API rate limit)
+      - GITHUB_UPDATE_REPO=${GITHUB_UPDATE_REPO:-anuragbiswas8817-beep/Aegis-One}
+      - GITHUB_UPDATE_TOKEN=${GITHUB_UPDATE_TOKEN:-}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:

@@ -443,10 +443,23 @@ public static class UpdaterServer
             foreach (Match m in Regex.Matches(File.ReadAllText(InstallerPaths.ComposeFile), @"image:\s*(\S*anuragbiswas8817-beep/(aegisone-[\w-]+):(\S+))"))
                 images[m.Groups[2].Value] = m.Groups[3].Value;
         var job = await UpdateJobs.RefreshAsync(UpdateJobs.Latest());
+        var pinned = DockerPanelService.PinnedReleaseVersion();
+        var releases = await ChangelogService.ReleasesAsync();
+        var latest = releases.FirstOrDefault();
         return new JObject
         {
             ["updater"] = "aegisonecli",
             ["updater_version"] = typeof(UpdaterServer).Assembly.GetName().Version?.ToString(3),
+            ["current_version"] = pinned,
+            ["latest"] = latest == null ? (JObject?)null : new JObject
+            {
+                ["version"] = latest.Version.TrimStart('v', 'V'),
+                ["tag"] = DockerPanelService.ReleaseImageTag(latest.Version),
+                ["published_at"] = latest.Published?.ToUniversalTime().ToString("o"),
+                ["url"] = latest.Url,
+                ["security"] = latest.Security,
+            },
+            ["update_available"] = pinned != null && latest != null && !ChangelogService.IsLatest(releases, pinned),
             ["channel"] = DockerPanelService.ComposeUsesDev() ? "dev" : "stable",
             ["branch"] = DockerPanelService.ComposeDevBranch(),
             ["images"] = images,

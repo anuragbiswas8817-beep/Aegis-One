@@ -209,4 +209,16 @@ export interface DockerUpdaterStatus {
     rollback_pinned: boolean;
     busy: boolean;
     job?: DockerUpdateJob | null;
+    /** Release version pinned in compose (panel-vX.Y.Z → X.Y.Z); null on :latest/dev installs. */
+    current_version?: string | null;
+    /** Latest stable GitHub release as reported by the host updater. */
+    latest?: {
+        version: string;
+        tag: string;
+        published_at?: string | null;
+        url?: string | null;
+        security?: boolean;
+    } | null;
+    /** Pinned version is behind the latest GitHub release. */
+    update_available?: boolean;
 }

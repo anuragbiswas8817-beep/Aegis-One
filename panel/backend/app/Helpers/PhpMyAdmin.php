@@ -242,8 +242,16 @@ class PhpMyAdmin
                 "\$cfg['AllowArbitraryServer'] = false;",
                 $configContent
             );
-            if (is_string($updated) && $updated !== $configContent) {
-                @file_put_contents($configPath, $updated);
+            $finalContent = is_string($updated) ? $updated : $configContent;
+            // Older installs never got the signon port: phpMyAdmin then always
+            // dials 3306 even when the database host uses another port, which
+            // makes signon hang/bounce. Append the session-based port once.
+            if (!str_contains($finalContent, 'PMA_single_signon_port')) {
+                $finalContent .= "\n\$cfg['Servers'][\$i]['port'] = isset(\$_SESSION['PMA_single_signon_port']) ? (int) \$_SESSION['PMA_single_signon_port'] : 3306;";
+                $finalContent .= "\n\$cfg['Servers'][\$i]['connect_type'] = 'tcp';";
+            }
+            if ($finalContent !== $configContent) {
+                @file_put_contents($configPath, $finalContent);
             }
         }
 
@@ -495,6 +503,12 @@ class PhpMyAdmin
                 // Add host configuration if not found
                 $configContent .= "\$cfg['Servers'][\$i]['host'] = isset(\$_SESSION['PMA_single_signon_host']) ? \$_SESSION['PMA_single_signon_host'] : 'localhost';\n";
             }
+
+            // Port also comes from the signon session (custom database hosts
+            // are not always on 3306); force TCP so a socket path can never
+            // be picked up instead of the panel-side host.
+            $configContent .= "\n\$cfg['Servers'][\$i]['port'] = isset(\$_SESSION['PMA_single_signon_port']) ? (int) \$_SESSION['PMA_single_signon_port'] : 3306;";
+            $configContent .= "\n\$cfg['Servers'][\$i]['connect_type'] = 'tcp';";
         } else {
             // Servers array doesn't exist, add it
             $signonConfig = "\n\n// Signon authentication configuration\n";
@@ -502,6 +516,8 @@ class PhpMyAdmin
             $signonConfig .= "\$cfg['Servers'][\$i]['SignonSession'] = 'TokenSession';\n";
             $signonConfig .= "\$cfg['Servers'][\$i]['SignonURL'] = 'token.php';\n";
             $signonConfig .= "\$cfg['Servers'][\$i]['LogoutURL'] = 'token-logout.php';\n";
+            $signonConfig .= "\$cfg['Servers'][\$i]['port'] = isset(\$_SESSION['PMA_single_signon_port']) ? (int) \$_SESSION['PMA_single_signon_port'] : 3306;\n";
+            $signonConfig .= "\$cfg['Servers'][\$i]['connect_type'] = 'tcp';\n";
             $configContent .= $signonConfig;
         }
 

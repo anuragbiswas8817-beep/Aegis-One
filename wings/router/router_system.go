@@ -633,14 +633,15 @@ func postSystemSelfUpdate(c *gin.Context) {
 		repoName = "Aegis-One"
 	}
 
+	// Wings releases live alongside the panel's (wings-v* tags next to
+	// panel-v* Docker releases), so always resolve by the wings- prefix.
+	const tagPrefix = "wings-v"
+
 	targetVersion := strings.TrimSpace(req.Version)
-	if targetVersion != "" && !strings.HasPrefix(targetVersion, "v") && targetVersion != "develop" {
-		targetVersion = "v" + targetVersion
-	}
 
 	var releaseInfo selfupdate.ReleaseInfo
 	if targetVersion == "" {
-		info, err := selfupdate.FetchLatestReleaseInfo(ctx, repoOwner, repoName)
+		info, err := selfupdate.FetchLatestReleaseInfoForPrefix(ctx, repoOwner, repoName, tagPrefix)
 		if err != nil {
 			middleware.CaptureAndAbort(c, err)
 			return
@@ -652,7 +653,7 @@ func postSystemSelfUpdate(c *gin.Context) {
 			return
 		}
 	} else {
-		info, err := selfupdate.FetchReleaseByTag(ctx, repoOwner, repoName, targetVersion)
+		info, err := selfupdate.FetchReleaseByVersion(ctx, repoOwner, repoName, targetVersion, tagPrefix)
 		if err != nil {
 			if respondSelfUpdateError(c, err) {
 				return
@@ -661,14 +662,10 @@ func postSystemSelfUpdate(c *gin.Context) {
 			return
 		}
 		releaseInfo = info
+		targetVersion = info.TagName
 	}
 
-	currentVersionTag := "v" + currentVersion
-	if currentVersion == "develop" {
-		currentVersionTag = currentVersion
-	}
-
-	if !req.Force && targetVersion == currentVersionTag {
+	if !req.Force && selfupdate.CompareVersions(targetVersion, currentVersion) <= 0 {
 		c.JSON(http.StatusOK, SelfUpdateResponse{
 			Message:        "Already running target version.",
 			Source:         "github",

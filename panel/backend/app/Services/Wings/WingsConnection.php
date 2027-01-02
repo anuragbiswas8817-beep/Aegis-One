@@ -290,6 +290,17 @@ class WingsConnection
 
                 throw new WingsConnectionException('Request failed: ' . $e->getMessage());
             } catch (WingsRequestException | WingsAuthenticationException $e) {
+                // Transient 5xx from the edge/tunnel (e.g. a Cloudflare 502
+                // while Wings reconnects) - retry this idempotent GET.
+                $status = (int) $e->getCode();
+                if ($attempt < $maxRetries && in_array($status, [500, 502, 503, 504], true)) {
+                    $lastException = $e;
+                    $delay = $this->calculateRetryDelay($attempt);
+                    App::getInstance(true)->getLogger()->warning('Wings returned HTTP ' . $status . ' for ' . $url . ', retrying in ' . $delay . 's (attempt ' . ($attempt + 1) . '/' . $maxRetries . ')');
+                    usleep((int) ($delay * 1000000));
+                    continue;
+                }
+
                 throw $e;
             } catch (\Exception $e) {
                 $lastException = $e;
@@ -609,7 +620,22 @@ class WingsConnection
 
                 throw new WingsConnectionException('Request failed: ' . $e->getMessage());
             } catch (WingsRequestException | WingsAuthenticationException $e) {
-                // HTTP-level errors (404, 401, 403, etc.) should never be retried.
+                // HTTP-level errors (404, 401, 403, etc.) should never be retried,
+                // but transient 5xx from the edge/tunnel (e.g. a Cloudflare 502
+                // while Wings reconnects) are safe to retry for idempotent
+                // methods — a single tunnel blip should not fail the request.
+                $status = (int) $e->getCode();
+                if ($attempt < $maxRetries
+                    && in_array($status, [500, 502, 503, 504], true)
+                    && in_array(strtoupper($method), ['GET', 'HEAD'], true)
+                ) {
+                    $lastException = $e;
+                    $delay = $this->calculateRetryDelay($attempt);
+                    App::getInstance(true)->getLogger()->warning('Wings returned HTTP ' . $status . ' for ' . $url . ', retrying in ' . $delay . 's (attempt ' . ($attempt + 1) . '/' . $maxRetries . ')');
+                    usleep((int) ($delay * 1000000));
+                    continue;
+                }
+
                 throw $e;
             } catch (\Exception $e) {
                 $lastException = $e;

@@ -32,13 +32,13 @@ use App\Routing\RouteCache;
 use App\Helpers\ApiResponse;
 use OpenApi\Attributes as OA;
 use App\Services\NodeVisibilityService;
+use App\Services\Updater\GitHubUpdateService;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class DashboardController
 {
-    private const UPDATE_SERVER_BASE = 'https://update.aegisone.org';
-    private const UPDATE_PROJECT_SLUG = 'aegisone';
+    // Update checks run against GitHub Releases (panel-v*/wings-v* tags) via GitHubUpdateService.
 
     #[OA\Get(
         path: '/api/admin/dashboard',
@@ -534,14 +534,14 @@ class DashboardController
     }
 
     /**
-     * Fetch version information from the AegisOne Update Server.
+     * Fetch version information from GitHub releases.
      *
      * @param string $upstream The upstream type (stable/beta/canary)
      * @param string $currentVersion The current application version
      *
      * @return array Version information
      *
-     * @see https://update.aegisone.org/docs
+     * @see \App\Services\Updater\GitHubUpdateService
      */
     private function fetchVersionInfo(
         string $upstream,
@@ -556,26 +556,26 @@ class DashboardController
             'last_checked' => date('c'),
             'runtime_php' => PHP_VERSION,
             'project' => null,
+            'wings_latest' => null,
         ];
 
         $currentListedOnUpdateServer = false;
         $projectMeta = null;
 
         try {
-            $projectMeta = $this->fetchUpdateServerJson('/' . self::UPDATE_PROJECT_SLUG);
-            if (is_array($projectMeta) && !isset($projectMeta['error'])) {
-                $versionInfo['project'] = [
-                    'name' => $projectMeta['name'] ?? 'AegisOne',
-                    'slug' => $projectMeta['slug'] ?? self::UPDATE_PROJECT_SLUG,
-                    'description' => $projectMeta['description'] ?? '',
-                    'github_url' => $projectMeta['github_url'] ?? null,
-                    'default_type' => $projectMeta['default_type'] ?? 'stable',
-                    'min_supported_php' => $projectMeta['min_supported_php'] ?? null,
-                    'max_supported_php' => $projectMeta['max_supported_php'] ?? null,
-                ];
-            }
+            // Project metadata comes from the GitHub repository itself (no update server).
+            $projectMeta = [
+                'name' => 'AegisOne',
+                'slug' => 'aegisone',
+                'description' => '',
+                'github_url' => 'https://github.com/' . GitHubUpdateService::repo(),
+                'default_type' => 'stable',
+                'min_supported_php' => null,
+                'max_supported_php' => null,
+            ];
+            $versionInfo['project'] = $projectMeta;
 
-            $currentRelease = $this->fetchUpdateServerRelease($currentVersion);
+            $currentRelease = GitHubUpdateService::panelReleaseByVersion($currentVersion);
             if ($currentRelease !== null) {
                 $versionInfo['current'] = $this->mapUpdateReleasePayload($currentRelease);
                 $currentListedOnUpdateServer = true;
@@ -668,6 +668,11 @@ class DashboardController
 
         $versionInfo['current_listed_on_update_server'] = $currentListedOnUpdateServer;
 
+        $wingsLatest = GitHubUpdateService::latestWings();
+        $versionInfo['wings_latest'] = $wingsLatest !== null
+            ? $this->mapUpdateReleasePayload($wingsLatest)
+            : null;
+
         return $versionInfo;
     }
 
@@ -682,138 +687,14 @@ class DashboardController
         string $upstream,
         ?array $projectMeta,
     ): ?array {
-        $upstream = strtolower(trim($upstream)) ?: 'stable';
-
-        if (
-            is_array($projectMeta)
-            && isset($projectMeta['latest'])
-            && is_array($projectMeta['latest'])
-            && isset($projectMeta['latest']['version'])
-        ) {
-            $embedded = $projectMeta['latest'];
-            $embeddedType = strtolower((string) ($embedded['type'] ?? 'stable'));
-            if ($upstream === 'stable' || $embeddedType === $upstream) {
-                return $embedded;
-            }
-        }
-
-        $latest = $this->fetchUpdateServerJson(
-            '/' . self::UPDATE_PROJECT_SLUG . '/latest',
-        );
-        if (
-            is_array($latest)
-            && !isset($latest['error'])
-            && isset($latest['version'])
-        ) {
-            $latestType = strtolower((string) ($latest['type'] ?? 'stable'));
-            if ($upstream === 'stable' || $latestType === $upstream) {
-                return $latest;
-            }
-        }
-
-        // Non-stable channels: scan recent releases for the matching type.
-        if ($upstream !== 'stable') {
-            $releases = $this->fetchUpdateServerJson(
-                '/' . self::UPDATE_PROJECT_SLUG . '/releases?per_page=50',
-            );
-            if (is_array($releases) && isset($releases['data']) && is_array($releases['data'])) {
-                foreach ($releases['data'] as $release) {
-                    if (!is_array($release) || !isset($release['version'])) {
-                        continue;
-                    }
-                    if (strtolower((string) ($release['type'] ?? '')) === $upstream) {
-                        return $release;
-                    }
-                }
-            }
-        }
-
-        return is_array($latest) && isset($latest['version']) && !isset($latest['error'])
-            ? $latest
-            : null;
+        // Latest GitHub release for the channel (panel-v* tags; prereleases
+        // only on non-stable channels). $projectMeta is accepted for
+        // signature compatibility and no longer carries release data.
+        return GitHubUpdateService::latestPanel($upstream);
     }
 
     /**
-     * Fetch a single release by version, trying common tag variants.
-     *
-     * @return array<string, mixed>|null
-     */
-    private function fetchUpdateServerRelease(string $version): ?array
-    {
-        $normalized = $this->normalizeVersionString($version);
-        if ($normalized === '' || strcasecmp($normalized, 'unknown') === 0) {
-            return null;
-        }
-
-        $candidates = array_values(array_unique(array_filter([
-            $version,
-            'v' . $normalized,
-            $normalized,
-        ])));
-
-        foreach ($candidates as $candidate) {
-            $payload = $this->fetchUpdateServerJson(
-                '/' . self::UPDATE_PROJECT_SLUG . '/releases/' . rawurlencode($candidate),
-            );
-            if (
-                is_array($payload)
-                && !isset($payload['error'])
-                && isset($payload['version'])
-            ) {
-                return $payload;
-            }
-        }
-
-        return null;
-    }
-
-    /**
-     * GET JSON from the AegisOne Update Server.
-     *
-     * @return array<string, mixed>|null
-     */
-    private function fetchUpdateServerJson(string $path): ?array
-    {
-        $logger = App::getInstance(true)->getLogger();
-        $url = self::UPDATE_SERVER_BASE . $path;
-        $userAgent = 'AegisOne/' . (defined('APP_VERSION') ? APP_VERSION : 'unknown');
-
-        $context = stream_context_create([
-            'http' => [
-                'timeout' => 10,
-                'user_agent' => $userAgent,
-                'header' => "Accept: application/json\r\n",
-                'ignore_errors' => true,
-            ],
-        ]);
-
-        $logger->debug('Fetching update server: ' . $url);
-        $response = @file_get_contents($url, false, $context);
-        if ($response === false) {
-            $error = error_get_last();
-            $logger->warning(
-                'Failed to fetch update server URL ' . $url . ': ' .
-                    ($error['message'] ?? 'Unknown error'),
-            );
-
-            return null;
-        }
-
-        $decoded = json_decode($response, true);
-        if (!is_array($decoded)) {
-            $logger->warning(
-                'Invalid JSON from update server URL ' . $url . ': ' .
-                    substr($response, 0, 200),
-            );
-
-            return null;
-        }
-
-        return $decoded;
-    }
-
-    /**
-     * Map an update-server release payload into the dashboard version shape.
+     * Map a GitHub release payload into the dashboard version shape.
      *
      * @param array<string, mixed> $release
      *
@@ -869,7 +750,9 @@ class DashboardController
 
     private function normalizeVersionString(string $version): string
     {
-        return ltrim(trim($version), 'vV');
+        $version = (string) preg_replace('/^(panel|wings)-/i', '', trim($version));
+
+        return ltrim($version, 'vV');
     }
 
     private function isVersionOlder(string $current, string $latest): bool

@@ -143,7 +143,7 @@ def node_card(data, node_id, show_servers, icon=None):
             (f"{em('cpu')}CPU Usage{cores}", live(f"{n['cpu']:.2f}%")),
             (f"{em('ram')}Memory Usage", f"{live(size(n['memory']))} / {limit(n['memory_limit'])}"),
             (f"{em('disk')}Disk Usage", f"{live(size(n['disk']))} / {limit(n['disk_limit'])}"),
-            (f"{em('ping')}Network ↑", live(size(n["tx"]))), (f"{em('ping')}Network ↓", live(size(n["rx"]))),
+            (f"{em('ping')}Network ↑", live(size(n["tx"])) if n["tx"] is not None else "N/A"), (f"{em('ping')}Network ↓", live(size(n["rx"])) if n["rx"] is not None else "N/A"),
             (f"{em('ip')}Location", n["location"]),
             (f"{em('allservers')}Allocations", f"{n['allocations_used']} / {n['allocations']}"),
             (f"{em('servers')}Servers Running", live(f"{n['running']} / {len(n['servers'])}")),

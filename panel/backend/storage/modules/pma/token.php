@@ -94,13 +94,20 @@ if (isset($_GET['token']) && preg_match('/^[a-f0-9]{64}$/D', (string) $_GET['tok
     exit;
 }
 
-$pmaPageMode = isset($_SESSION['PMA_single_signon_error_message']) ? 'error' : 'connect';
+// Bare hits (no ?token=) only happen when phpMyAdmin bounced an expired or
+// rejected signon session back to its SignonURL. There is no valid exchange
+// to wait for, so always show the error page — the previous 'connect'
+// interstitial never redirected anywhere and spun forever.
+$pmaPageMode = 'error';
 $pmaErrorMessage = isset($_SESSION['PMA_single_signon_error_message'])
-    ? htmlspecialchars($_SESSION['PMA_single_signon_error_message'])
-    : null;
+    ? htmlspecialchars((string) $_SESSION['PMA_single_signon_error_message'], ENT_QUOTES, 'UTF-8')
+    : 'This phpMyAdmin link is invalid or has expired. Open phpMyAdmin again from the panel.';
+unset($_SESSION['PMA_single_signon_error_message']);
+@session_write_close();
 $pmaRedirectUrl = null;
 $pmaRedirectDelay = 0;
 $pmaPostLoadScript = '';
 
 header('Content-Type: text/html; charset=utf-8');
+http_response_code(403);
 require __DIR__ . '/auth-page.php';

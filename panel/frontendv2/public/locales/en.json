@@ -5147,6 +5147,8 @@
             "backup": "Back up first",
             "backup_hint": "Saves the database and files to /var/www/aegisone/backups before updating.",
             "running_now": "Running now: {channel} ({image})",
+            "update_available": "v{current} → v{latest} available on GitHub",
+            "up_to_date_version": "Up to date (v{version})",
             "legacy_notice": "This server uses the old host updater: it can only update to the latest build of the current channel and shows no progress. Run \"aegisonecli install updater setup\" on the server for channel switching and live progress.",
             "rollback_pinned": "The last update failed and was rolled back. The panel runs the previous version until an update succeeds.",
             "status_failed": "Couldn't read the updater status.",
