@@ -114,7 +114,12 @@ const nextConfig: NextConfig = {
     },
 
     // Proxy API + MCP like production Caddy (api → PHP, /mcp → MCP service)
+    // Rewrites are baked into routes-manifest.json at build time. The Docker
+    // frontend build passes INTERNAL_API_URL=http://backend:80 (see Dockerfile
+    // ARG) so /api* reaches the backend service inside the compose network;
+    // source/dev builds fall back to the PHP server on localhost:8721.
     async rewrites() {
+        const backendOrigin = process.env.INTERNAL_API_URL?.replace(/\/+$/, '') || 'http://localhost:8721';
         const mcpOrigin = process.env.MCP_DEV_URL?.replace(/\/+$/, '') || 'http://127.0.0.1:3001';
 
         // Prefer nginx/Caddy in front for /vnc-proxy (WebSocket upgrades).
@@ -128,23 +133,23 @@ const nextConfig: NextConfig = {
             },
             {
                 source: '/api/:path*',
-                destination: 'http://localhost:8721/api/:path*',
+                destination: `${backendOrigin}/api/:path*`,
             },
             {
                 source: '/attachments/:path*',
-                destination: 'http://localhost:8721/attachments/:path*',
+                destination: `${backendOrigin}/attachments/:path*`,
             },
             {
                 source: '/addons/:path*',
-                destination: 'http://localhost:8721/addons/:path*',
+                destination: `${backendOrigin}/addons/:path*`,
             },
             {
                 source: '/components/:path*',
-                destination: 'http://localhost:8721/components/:path*',
+                destination: `${backendOrigin}/components/:path*`,
             },
             {
                 source: '/pma/:path*',
-                destination: 'http://localhost:8721/pma/:path*',
+                destination: `${backendOrigin}/pma/:path*`,
             },
             {
                 source: '/mcp',

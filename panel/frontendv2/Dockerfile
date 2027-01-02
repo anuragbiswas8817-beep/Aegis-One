@@ -19,6 +19,15 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
 COPY . .
 
 # Build the application in standalone mode
+# Rewrites are baked at build time: point them at the compose service names
+# (not localhost) so any request reaching Next directly still finds the APIs.
+# Caddy normally intercepts these paths first (see Caddyfile).
+ARG INTERNAL_API_URL=http://backend:80
+ARG MCP_DEV_URL=http://mcp:3001
+ARG VNC_PROXY_DEV_URL=http://async-runner:9100
+ENV INTERNAL_API_URL=$INTERNAL_API_URL \
+    MCP_DEV_URL=$MCP_DEV_URL \
+    VNC_PROXY_DEV_URL=$VNC_PROXY_DEV_URL
 ENV NODE_OPTIONS=--max-old-space-size=8192
 RUN pnpm build
 
