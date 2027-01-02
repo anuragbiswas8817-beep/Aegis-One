@@ -75,7 +75,7 @@ interface VersionInfoWidgetProps {
         update_available: boolean;
         last_checked: string | null;
         runtime_php?: string;
-        current_listed_on_update_server?: boolean;
+        current_listed_on_github?: boolean;
         project?: {
             name?: string;
             slug?: string;
@@ -307,7 +307,7 @@ export function VersionInfoWidget({ version, loading }: VersionInfoWidgetProps) 
                 ) : null}
 
                 {!isDevelopmentBuild &&
-                version?.current_listed_on_update_server === false &&
+                version?.current_listed_on_github === false &&
                 Boolean(current?.version) ? (
                     <div
                         className='text-foreground aegisone-surface-inset flex items-start gap-3 rounded-lg border p-3 md:rounded-lg md:p-4 [&_svg]:text-amber-500'
@@ -315,9 +315,9 @@ export function VersionInfoWidget({ version, loading }: VersionInfoWidgetProps) 
                     >
                         <AlertTriangle className='mt-0.5 h-5 w-5 shrink-0' aria-hidden />
                         <div className='min-w-0 space-y-1'>
-                            <p className='text-xs font-medium'>{t('admin.version.unlisted_update_server_badge')}</p>
+                            <p className='text-xs font-medium'>{t('admin.version.unlisted_github_release_badge')}</p>
                             <p className='text-xs leading-relaxed font-medium opacity-90 md:text-xs'>
-                                {t('admin.version.unlisted_update_server_hint')}
+                                {t('admin.version.unlisted_github_release_hint')}
                             </p>
                         </div>
                     </div>

@@ -729,9 +729,9 @@ export default function AdminUpdatesPage() {
                                         {t('admin.version.security_release')}
                                     </span>
                                 ) : null}
-                                {panelVersion?.current_listed_on_update_server === false ? (
+                                {panelVersion?.current_listed_on_github === false ? (
                                     <span className='text-foreground inline-flex h-6 items-center rounded-md border border-amber-500/25 bg-amber-500/[0.06] px-2 text-xs font-medium [&_svg]:text-amber-500'>
-                                        {t('admin.version.unlisted_update_server_badge')}
+                                        {t('admin.version.unlisted_github_release_badge')}
                                     </span>
                                 ) : null}
                             </div>
