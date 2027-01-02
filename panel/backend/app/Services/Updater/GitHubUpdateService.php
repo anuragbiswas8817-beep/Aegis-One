@@ -33,6 +33,12 @@ final class GitHubUpdateService
     private const DEFAULT_REPO = 'anuragbiswas8817-beep/Aegis-One';
     private const CACHE_MINUTES = 60;
     private const FAILURE_CACHE_MINUTES = 5;
+    /**
+     * Last successful response, kept for a week so a GitHub outage or an
+     * unauthenticated API rate-limit never blanks the version UI once
+     * releases are known (stale data beats "Unknown" everywhere).
+     */
+    private const LASTGOOD_CACHE_MINUTES = 10080;
 
     public static function repo(): string
     {
@@ -58,6 +64,9 @@ final class GitHubUpdateService
      * Raw GitHub release objects for the repository, newest first.
      * Cached for an hour; failures are negatively cached for five minutes so
      * a GitHub outage cannot turn every dashboard load into an API call.
+     * When a fetch fails, the last successful response (kept for a week) is
+     * served instead of nothing, so transient rate-limits/outages degrade
+     * to slightly stale versions rather than "Unknown".
      *
      * @return list<array<string, mixed>>
      */
@@ -65,13 +74,18 @@ final class GitHubUpdateService
     {
         $perPage = max(1, min(100, $perPage));
         $cacheKey = 'github_releases_' . md5(self::repo()) . '_' . $perPage;
+        $lastGoodKey = $cacheKey . '_lastgood';
 
         $cached = Cache::get($cacheKey);
         if (is_array($cached)) {
             return $cached;
         }
+
+        $lastGood = Cache::get($lastGoodKey);
+        $lastGood = is_array($lastGood) ? $lastGood : [];
+
         if (Cache::get($cacheKey . '_failed') !== null) {
-            return [];
+            return $lastGood;
         }
 
         $decoded = self::fetchJson('/repos/' . self::repo() . '/releases?per_page=' . $perPage);
@@ -86,9 +100,12 @@ final class GitHubUpdateService
 
         if ($list !== []) {
             Cache::put($cacheKey, $list, self::CACHE_MINUTES);
+            Cache::put($lastGoodKey, $list, self::LASTGOOD_CACHE_MINUTES);
             Cache::forget($cacheKey . '_failed');
         } else {
             Cache::put($cacheKey . '_failed', 1, self::FAILURE_CACHE_MINUTES);
+
+            return $lastGood;
         }
 
         return $list;
