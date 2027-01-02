@@ -1020,9 +1020,61 @@ class Node
         }
         $allowedMounts = Mount::getAllowedSourcesForNode((int) ($node['id'] ?? 0));
         $yaml .= rtrim(Yaml::dump(['allowed_mounts' => $allowedMounts], 3, 2, Yaml::DUMP_EMPTY_ARRAY_AS_SEQUENCE)) . "\n";
+        // Browsers connect to the Wings websocket directly from the public
+        // panel origin. Wings' CheckOrigin only auto-allows the exact remote
+        // (daemon-facing) panel URL, which is often a private IP used to
+        // bypass Cloudflare challenges - that mismatches the browser Origin
+        // (public domain) and every console websocket dies with a 403
+        // handshake. Emit allowed_origins so the public panel origin (and the
+        // remote origin, for completeness) pass the check.
+        $allowedOrigins = [];
+        foreach ([self::originOf($remote), self::publicPanelOrigin()] as $candidate) {
+            if ($candidate !== '' && !in_array($candidate, $allowedOrigins, true)) {
+                $allowedOrigins[] = $candidate;
+            }
+        }
+        if ($allowedOrigins !== []) {
+            $yaml .= rtrim(Yaml::dump(['allowed_origins' => $allowedOrigins], 3, 2)) . "\n";
+        }
         $yaml .= "remote: '" . $remote . "'\n";
 
         return $yaml;
+    }
+
+    /**
+     * Public panel origin (scheme://host[:port]) browsers send as Origin, or
+     * '' when APP_URL is unset/placeholder (no distinct public origin known).
+     */
+    private static function publicPanelOrigin(): string
+    {
+        try {
+            $base = \App\Helpers\AppUrlHelper::baseUrl();
+        } catch (\Throwable) {
+            return '';
+        }
+        if (\App\Helpers\AppUrlHelper::isUnsetOrPlaceholder($base)) {
+            return '';
+        }
+        return self::originOf($base);
+    }
+
+    /**
+     * Origin (scheme://host[:port]) of a URL, or '' when unparseable.
+     */
+    private static function originOf(string $url): string
+    {
+        $parts = parse_url(trim($url));
+        if (!is_array($parts) || empty($parts['scheme']) || empty($parts['host'])) {
+            return '';
+        }
+        $host = str_contains($parts['host'], ':') && $parts['host'][0] !== '['
+            ? '[' . $parts['host'] . ']'
+            : $parts['host'];
+        $origin = $parts['scheme'] . '://' . $host;
+        if (!empty($parts['port'])) {
+            $origin .= ':' . $parts['port'];
+        }
+        return $origin;
     }
 
     /**
