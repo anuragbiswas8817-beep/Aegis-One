@@ -24,6 +24,7 @@ import { cn } from '@/lib/utils';
 import { PoweredByAegisOne } from '@/components/branding/PoweredByAegisOne';
 import { ConfiguredLinks } from '@/components/branding/ConfiguredLinks';
 import { usePluginPublicPages } from '@/hooks/usePluginPublicPages';
+import { resolveLogoUrl } from '@/lib/logo-url';
 
 interface PublicSiteShellProps {
     children: React.ReactNode;
@@ -46,7 +47,7 @@ export default function PublicSiteShell({ children, fillViewport = false }: Publ
         settings?.app_seo_description?.trim() ||
         settings?.app_pwa_description?.trim() ||
         t('public_portal.description');
-    const logo = settings?.app_logo_dark?.trim() || settings?.app_logo_white?.trim() || '/assets/logo.png';
+    const logo = resolveLogoUrl(settings?.app_logo_dark || settings?.app_logo_white, '/assets/logo.png');
     const homeHref = settings?.website_url?.trim() || settings?.app_url?.trim() || '/';
 
     const isPluginPublicPath = pluginPublicPages.some(
