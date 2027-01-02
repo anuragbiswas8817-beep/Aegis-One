@@ -23,6 +23,7 @@ import { PanelBrandingFooter } from '@/components/branding/PanelBrandingFooter';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { parseAuthFooterStyle, parseAuthTemplate, parseAuthVisualPreset } from '@/lib/authPageConfig';
+import { resolveLogoUrl } from '@/lib/logo-url';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { Gauge, Server, ShieldCheck } from 'lucide-react';
@@ -39,10 +40,12 @@ export default function AuthShell({ children }: { children: ReactNode }) {
     const { t } = useTranslation();
 
     const appName = settings?.app_name || 'Panel';
-    const logoUrl =
+    const logoUrl = resolveLogoUrl(
         theme === 'dark'
-            ? settings?.app_logo_dark || settings?.app_logo_white || '/assets/logo.png'
-            : settings?.app_logo_white || settings?.app_logo_dark || '/assets/logo.png';
+            ? settings?.app_logo_dark || settings?.app_logo_white
+            : settings?.app_logo_white || settings?.app_logo_dark,
+        '/assets/logo.png',
+    );
 
     const showThemeCustomizer = settings?.auth_show_theme_customizer !== 'false';
     const footerStyle = parseAuthFooterStyle(settings?.auth_footer_style);

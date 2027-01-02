@@ -5835,11 +5835,10 @@ class SettingsController
             return ApiResponse::error('Failed to save file: ' . $e->getMessage(), 'SAVE_FAILED', 500);
         }
 
-        $baseUrl = $this->app->getConfig()->getSetting(
-            ConfigInterface::APP_URL,
-            'https://aegisone.example.com'
-        );
-        $url = rtrim((string) $baseUrl, '/') . '/attachments/settings/' . $filename;
+        // Store a same-origin path, not an APP_URL-absolute URL: APP_URL may
+        // be a private IP used only for daemon traffic, which browsers on the
+        // public panel domain cannot load (mixed content / unreachable host).
+        $url = '/attachments/settings/' . $filename;
 
         $admin = $request->attributes->get('user');
         Activity::createActivity([

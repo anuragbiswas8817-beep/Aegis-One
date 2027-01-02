@@ -49,6 +49,7 @@ import { getDesktopSidebarPanelClass, getDesktopSidebarShellClass, getSidebarSur
 import { runPluginJs } from '@/lib/run-plugin-js';
 import { PoweredByAegisOne } from '@/components/branding/PoweredByAegisOne';
 import { shouldShowVersion } from '@/lib/branding';
+import { resolveLogoUrl } from '@/lib/logo-url';
 import { SidebarBottomDock } from '@/components/sidebar/SidebarBottomDock';
 import { SidebarCollapseToggle } from '@/components/sidebar/SidebarCollapseToggle';
 import { SidebarCollapsedTooltipLayer, sidebarTooltipProps } from '@/components/sidebar/SidebarCollapsedTooltipLayer';
@@ -271,7 +272,7 @@ function SidebarContent({
         return translated;
     };
 
-    const logoUrl = theme === 'dark' ? settings?.app_logo_dark || '/logo.png' : settings?.app_logo_white || '/logo.png';
+    const logoUrl = resolveLogoUrl(theme === 'dark' ? settings?.app_logo_dark : settings?.app_logo_white, '/logo.png');
 
     const isClassicChrome = chromeLayout === 'classic';
     const isCompact = sidebarDensity === 'compact';

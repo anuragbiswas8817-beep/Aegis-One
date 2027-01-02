@@ -15,10 +15,10 @@ See the LICENSE file or <https://www.gnu.org/licenses/>.
 
 import type { MetadataRoute } from 'next';
 import { settingsApi } from '@/lib/settings-api';
+import { resolveLogoUrl } from '@/lib/logo-url';
 
 function resolveIcon(primary?: string, fallback?: string): string {
-    const value = (primary || fallback || '/assets/logo.png').trim();
-    return value || '/assets/logo.png';
+    return resolveLogoUrl(primary || fallback, '/assets/logo.png');
 }
 
 function guessImageType(url: string): string {

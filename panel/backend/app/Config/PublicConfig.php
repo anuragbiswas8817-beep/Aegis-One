@@ -51,8 +51,8 @@ class PublicConfig extends ConfigFactory
             ConfigInterface::APP_URL => 'https://aegisone.example.com',
             ConfigInterface::APP_DEVELOPER_MODE => 'false',
             ConfigInterface::APP_TIMEZONE => 'UTC',
-            ConfigInterface::APP_LOGO_WHITE => 'https://github.com/aegisone-com.png',
-            ConfigInterface::APP_LOGO_DARK => 'https://github.com/aegisone-com.png',
+            ConfigInterface::APP_LOGO_WHITE => '/assets/logo.png',
+            ConfigInterface::APP_LOGO_DARK => '/assets/logo.png',
             ConfigInterface::APP_SSO_REDIRECT_PATH => '/',
             ConfigInterface::APP_SSO_TOKEN_LIFETIME_MINUTES => '5',
             // Appearance defaults (safe, non-sensitive)
