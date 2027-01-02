@@ -41,7 +41,9 @@ define('APP_DEBUG', false);
 define('SYSTEM_OS_NAME', gethostname() . '/' . PHP_OS_FAMILY);
 define('SYSTEM_KERNEL_NAME', php_uname('s'));
 define('TELEMETRY', true);
-define('APP_VERSION', 'v1.6.0');
+// Baked into Docker images at build time from the GitHub release tag (panel-vX.Y.Z);
+// source/dev installs fall back to v0.0.0 (shown as a development build).
+define('APP_VERSION', (string) (getenv('AEGISONE_VERSION') ?: 'v0.0.0-dev'));
 define('APP_UPSTREAM', 'stable');
 
 if (APP_DEBUG) {

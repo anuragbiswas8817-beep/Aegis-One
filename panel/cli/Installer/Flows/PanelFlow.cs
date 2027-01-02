@@ -363,6 +363,19 @@ public static class PanelFlow
         // Stable updates show what they bring first; dev builds have no changelog entry to compare against.
         if (!images.UseDev) await ChangelogFlow.ReviewBeforeUpdateAsync(config, interactive: !unattended && Theme.Interactive);
 
+        // Stable updates pin the exact GitHub release (panel-v* tag) resolved here,
+        // so the pull below installs a known version instead of floating :latest.
+        PanelRelease? latestRelease = null;
+        if (!images.UseDev)
+        {
+            var releases = await ChangelogService.ReleasesAsync();
+            latestRelease = releases.FirstOrDefault();
+            if (latestRelease != null)
+                InstallLog.Info($"Latest AegisOne release on GitHub: {ChangelogService.Display(latestRelease.Version)}");
+            else
+                InstallLog.Warn("Could not resolve the latest GitHub release; falling back to the :latest images.");
+        }
+
         var backupDefault = config.Get("BACKUP_BEFORE_UPDATE", "yes") == "yes";
         bool backup;
         if (o.Backup is { } forced) backup = forced;
@@ -390,8 +403,10 @@ public static class PanelFlow
             {
                 await DockerPanelService.RefreshComposeAsync(images, ctx.Log, ctx.Warn);
                 if (images.UseDev) await DockerPanelService.ApplyDevImagesAsync(images, config.RegistryBase, ctx.Log);
+                else if (latestRelease != null)
+                    await DockerPanelService.ApplyReleaseImagesAsync(DockerPanelService.ReleaseImageTag(latestRelease.Version), config.RegistryBase, ctx.Log);
                 DockerPanelService.ApplyPanelPort(config.PanelPort, ctx.Log);
-                ctx.Note(images.UseDev ? DockerPanelService.DevImageTag(images) : "stable");
+                ctx.Note(images.UseDev ? DockerPanelService.DevImageTag(images) : latestRelease != null ? DockerPanelService.ReleaseImageTag(latestRelease.Version) : "stable (:latest)");
             }),
             new("Host updater service", async ctx =>
             {

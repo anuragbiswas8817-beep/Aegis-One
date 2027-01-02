@@ -37,6 +37,7 @@ use App\Chat\NodeMetricsSetting;
 use App\Helpers\DaemonCapabilities;
 use App\CloudFlare\CloudFlareRealIP;
 use App\Services\NodeVisibilityService;
+use App\Services\Updater\GitHubUpdateService;
 use App\Plugins\Events\Events\NodesEvent;
 use App\Helpers\AegisOneWingsConfigBuilder;
 use Symfony\Component\HttpFoundation\Request;
@@ -1911,42 +1912,11 @@ class NodesController
             $githubOwner = $defaults['github_owner'];
             $githubRepo = $defaults['github_repo'];
 
-            // Fetch latest version from GitHub (with caching)
-            $latestVersion = null;
-            $githubError = null;
-            $cacheKey = $githubOwner . ':' . $githubRepo . ':latest_version';
-
-            // Try to get from cache first (cache for 1 hour)
-            $cachedVersion = Cache::get($cacheKey);
-            if ($cachedVersion !== null && is_string($cachedVersion) && !empty($cachedVersion)) {
-                $latestVersion = $cachedVersion;
-            } else {
-                // Cache miss or invalid cache - fetch from GitHub
-                try {
-                    $client = new Client([
-                        'timeout' => 5,
-                        'verify' => true,
-                        'headers' => [
-                            'User-Agent' => 'AegisOne',
-                            'Accept' => 'application/vnd.github.v3+json',
-                        ],
-                    ]);
-
-                    $response = $client->get('https://api.github.com/repos/' . $githubOwner . '/' . $githubRepo . '/releases/latest');
-                    $releaseData = json_decode($response->getBody()->getContents(), true);
-
-                    if (isset($releaseData['tag_name']) && is_string($releaseData['tag_name'])) {
-                        $latestVersion = ltrim($releaseData['tag_name'], 'v');
-                        // Only cache if we got a valid version
-                        if (!empty($latestVersion)) {
-                            // Cache for 1 hour (60 minutes)
-                            Cache::put($cacheKey, $latestVersion, 60);
-                        }
-                    }
-                } catch (\Exception $e) {
-                    $githubError = 'Failed to fetch latest version from GitHub: ' . $e->getMessage();
-                    App::getInstance(true)->getLogger()->warning('GitHub version check failed for node ' . $id . ': ' . $e->getMessage());
-                }
+            // Latest Wings version from GitHub releases (wings-v* tags, cached by the service).
+            $latestVersion = GitHubUpdateService::latestWingsVersion();
+            if ($latestVersion === null) {
+                $githubError = 'Failed to fetch latest version from GitHub';
+                App::getInstance(true)->getLogger()->warning('GitHub version check failed for node ' . $id);
             }
 
             // Compare versions

@@ -223,6 +223,43 @@ public static class DockerPanelService
         await File.WriteAllTextAsync(InstallerPaths.ComposeFile, $"{DevBranchHeader}{branch}\n{text}");
     }
 
+    /// <summary>Manifest image tag for a stable release version ("2.0.14" → "panel-v2.0.14"), as published by the release workflow.</summary>
+    public static string ReleaseImageTag(string version) => $"panel-v{version.Trim().TrimStart('v', 'V')}";
+
+    /// <summary>Release version pinned in the current compose file (panel-vX.Y.Z → X.Y.Z), or null on :latest/dev.</summary>
+    public static string? PinnedReleaseVersion()
+    {
+        if (!File.Exists(InstallerPaths.ComposeFile)) return null;
+        var m = Regex.Match(File.ReadAllText(InstallerPaths.ComposeFile), @"aegisone-backend:panel-v([0-9]+(?:\.[0-9]+)*)");
+        return m.Success ? m.Groups[1].Value : null;
+    }
+
+    /// <summary>Pins every panel image to a release tag, so a stable update installs exactly
+    /// the GitHub release resolved beforehand instead of whatever :latest points at.</summary>
+    public static async Task ApplyReleaseImagesAsync(string tag, string registry, Action<string> log)
+    {
+        if (!Regex.IsMatch(tag, @"\Apanel-v[0-9]+(?:\.[0-9]+)*\z"))
+            throw new InstallerException($"Invalid release image tag: {tag}");
+
+        var text = await File.ReadAllTextAsync(InstallerPaths.ComposeFile);
+        var rewritten = 0;
+        foreach (var image in Images)
+        {
+            var pattern = $@"^(?<key>[ \t]+image:[ \t]*)[""']?(?:[^\s""'#]+/)?anuragbiswas8817-beep/{Regex.Escape(image)}(?::[^\s""'#@]+)?(?:@[^\s""'#]+)?[""']?(?=[ \t]*(?:#|\r?$))";
+            if (!Regex.IsMatch(text, pattern, RegexOptions.Multiline)) continue;
+            text = Regex.Replace(text, pattern, match => $"{match.Groups["key"].Value}{registry}/anuragbiswas8817-beep/{image}:{tag}", RegexOptions.Multiline);
+            rewritten++;
+            log($"{image} → {tag}");
+        }
+        if (rewritten == 0)
+            throw new InstallerException("No AegisOne images were found in docker-compose.yml to pin to a release.");
+
+        File.Copy(InstallerPaths.ComposeFile, InstallerPaths.ComposeFile + ".backup", overwrite: true);
+        // A known release pin supersedes any dev-branch marker.
+        text = Regex.Replace(text, $@"^{Regex.Escape(DevBranchHeader)}[^\r\n]*\r?\n", "", RegexOptions.Multiline);
+        await File.WriteAllTextAsync(InstallerPaths.ComposeFile, text);
+    }
+
     /// <summary>compose down, then stop stray aegisone_* containers left by v1 installs.</summary>
     public static async Task StopExistingAsync(Action<string> log)
     {

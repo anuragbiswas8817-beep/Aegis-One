@@ -12,6 +12,11 @@ ENV TERM=xterm
 # Disable HTTPS in container (reverse proxy handles TLS)
 ENV SERVER_NAME=:80
 
+# Panel version baked at build time from the GitHub release tag (panel-vX.Y.Z);
+# the in-panel updater compares it against newer GitHub releases.
+ARG AEGISONE_VERSION=
+ENV AEGISONE_VERSION=$AEGISONE_VERSION
+
 # Install system dependencies (no nginx; supervisor for frankenphp + cron, plus unzip for addons)
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \

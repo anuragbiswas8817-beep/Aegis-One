@@ -84,6 +84,8 @@ jobs:
           cache-to: |
             type=registry,ref=ghcr.io/anuragbiswas8817-beep/aegisone-backend:buildcache-${{ matrix.cache-key }},mode=max
             type=gha,mode=max
+          build-args: |
+            AEGISONE_VERSION=${{ steps.version.outputs.tag }}
           tags: |
             ghcr.io/anuragbiswas8817-beep/aegisone-backend:${{ steps.version.outputs.tag }}-${{ steps.platform-tag.outputs.tag }}
 

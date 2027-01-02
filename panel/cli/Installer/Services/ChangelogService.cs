@@ -107,9 +107,10 @@ public static class ChangelogService
             if (r.TryGetProperty("draft", out var d) && d.ValueKind == JsonValueKind.True) continue;
             if (r.TryGetProperty("prerelease", out var p) && p.ValueKind == JsonValueKind.True) continue;
             var tag = Str(r, "tag_name");
-            if (tag == null) continue;
+            // Panel changelogs only: wings-v* binaries share this repository.
+            if (tag == null || !tag.StartsWith("panel-v", StringComparison.OrdinalIgnoreCase)) continue;
             var body = Str(r, "body");
-            result.Add(new PanelRelease(tag, Date(Str(r, "published_at")), body?.Contains("security", StringComparison.OrdinalIgnoreCase) == true, null,
+            result.Add(new PanelRelease(tag["panel-".Length..], Date(Str(r, "published_at")), body?.Contains("security", StringComparison.OrdinalIgnoreCase) == true, null,
                 Array.Empty<string>(), Array.Empty<string>(), Array.Empty<string>(), Array.Empty<string>(), Array.Empty<string>(),
                 Str(r, "html_url"), body));
         }
@@ -126,7 +127,10 @@ public static class ChangelogService
     public static (Version Version, int Suffix)? Key(string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) return null;
-        var t = text.Trim().TrimStart('v', 'V');
+        var t = text.Trim();
+        if (t.StartsWith("panel-", StringComparison.OrdinalIgnoreCase)) t = t["panel-".Length..];
+        else if (t.StartsWith("wings-", StringComparison.OrdinalIgnoreCase)) t = t["wings-".Length..];
+        t = t.TrimStart('v', 'V');
         var cut = t.IndexOfAny(new[] { '-', '+', ' ' });
         var core = cut < 0 ? t : t[..cut];
         var suffix = cut < 0 ? "" : t[(cut + 1)..].ToLowerInvariant();
