@@ -73,14 +73,13 @@ class Panel(discord.ui.LayoutView):
     async def render(self, i):
         """Reads fresh data (and re-checks ownership), then rebuilds the panel."""
         s = await owned(i, self.server)
-        info = (await api("GET", f"client/servers/{self.server}", CLIENT_KEY))["attributes"]
-        res = (await api("GET", f"client/servers/{self.server}/resources", CLIENT_KEY))["attributes"]
-        use, lim = res["resources"], s["limits"]
-        self.state = res["current_state"]
-        ram, disk = use["memory_bytes"] / 1048576, use["disk_bytes"] / 1048576
-        main = next((a["attributes"] for a in info.get("relationships", {}).get("allocations", {}).get("data", [])
-                     if a["attributes"]["is_default"]), None)
-        address = f"{main['ip_alias'] or main['ip']}:{main['port']}" if main else "not assigned"
+        info = await api("GET", f"user/servers/{s['uuid_short']}", CLIENT_KEY)
+        res = await api("GET", f"user/servers/{s['uuid_short']}/resources", CLIENT_KEY)
+        use, lim = res, s["limits"]
+        self.state = res.get("state") or "offline"
+        ram, disk = (use.get("memory_bytes") or 0) / 1048576, (use.get("disk_bytes") or 0) / 1048576
+        main = info.get("allocation") if isinstance(info.get("allocation"), dict) else s.get("allocations")
+        address = f"{main.get('ip_alias') or main.get('ip')}:{main.get('port')}" if main else "not assigned"
         colour = {"running": GREEN, "offline": RED}.get(self.state, AMBER)
         mark = emoji.get({"running": "online", "offline": "offline"}.get(self.state, "starting"))
         until = expiry.get(str(s["id"]), {}).get("until")
@@ -88,7 +87,7 @@ class Panel(discord.ui.LayoutView):
         up = f" • up {uptime(use.get('uptime', 0))}" if self.state == "running" else ""
 
         head = discord.ui.TextDisplay(f"## Managing {s['name']}\n{mark} `{self.state.upper()}`"
-                                      f" • {info.get('node', 'node')}{up}\n`{address}`")
+                                      f" • {((info.get('node') or s.get('node') or {}).get('name') or 'node')}{up}\n`{address}`")
         c = discord.ui.Container(accent_color=colour)
         c.add_item(discord.ui.Section(head, accessory=discord.ui.Thumbnail(self.avatar)))
         c.add_item(discord.ui.Separator())
@@ -97,7 +96,7 @@ class Panel(discord.ui.LayoutView):
             f"{emoji.get('cpu')} `{lim.get('cpu') or '∞'}%` CPU\n"
             f"{emoji.get('disk')} `{lim['disk'] or '∞'} MB` disk"))
         c.add_item(discord.ui.TextDisplay(
-            f"**RIGHT NOW**\nCPU {meter(use['cpu_absolute'], lim.get('cpu'))}\n"
+            f"**RIGHT NOW**\nCPU {meter(use.get('cpu_absolute') or 0, lim.get('cpu'))}\n"
             f"RAM {meter(ram, lim['memory'])} {ram:.0f} MB\n"
             f"Disk {meter(disk, lim['disk'])} {disk:.0f} MB"))
         c.add_item(discord.ui.TextDisplay(f"**LIFETIME**\n{emoji.get('time')} {life}\n`#{s['id']}` `{self.server}`"))
@@ -141,7 +140,7 @@ class Panel(discord.ui.LayoutView):
             pick.callback = switch
             c.add_item(discord.ui.ActionRow(pick))
         live = " • LIVE" if self.live else ""
-        c.add_item(discord.ui.TextDisplay(f"-# {BRAND} • Feather Manager • updated <t:{int(time.time())}:R>{live}"))
+        c.add_item(discord.ui.TextDisplay(f"-# {BRAND} • updated <t:{int(time.time())}:R>{live}"))
         self.clear_items()
         self.add_item(c)
 
@@ -215,8 +214,8 @@ class Panel(discord.ui.LayoutView):
             if text.lower() == "stop":
                 break
             try:
-                await owned(i, server)  # access can change while chat mode is on
-                await api("POST", f"client/servers/{server}/command", CLIENT_KEY, json={"command": text})
+                s = await owned(i, server)  # access can change while chat mode is on
+                await api("POST", f"user/servers/{s['uuid_short']}/command", CLIENT_KEY, json={"command": text})
             except PanelError as error:
                 result = f"Chat CMD ended: {error}"
                 break

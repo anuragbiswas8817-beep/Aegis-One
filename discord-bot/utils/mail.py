@@ -12,7 +12,8 @@ import asyncio, html, re, smtplib, ssl, time
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 from core.panel import api
-from utils.store import links
+from core.services import panel_user
+from utils.store import links, panel_id
 from config import PREFIX, BRAND, PANEL, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM
 
 ENABLED = bool(SMTP_HOST and SMTP_USER and SMTP_PASS)
@@ -79,7 +80,7 @@ async def send_code(to, code):
 async def send_reset_page(to):
     await send(to, "Reset your password", template(
         "Reset your password", "Press the button, enter your email address and the panel will send your secure reset link.",
-        button=("Reset password", f"{PANEL}/auth/password"),
+        button=("Reset password", f"{PANEL}/auth/forgot-password"),
         note="If you didn't ask for this, ignore this email. Your password has not changed."))
 
 INTROS = {"Your server is ready": "Thank you for your order. Here are your server details.",
@@ -88,11 +89,10 @@ INTROS = {"Your server is ready": "Thank you for your order. Here are your serve
 
 async def notify(discord_id, subject, rows):
     """Emails the member's panel address. A mail problem never stops the action itself."""
-    pid = links.get(str(discord_id))
-    if not ENABLED or pid is None:
+    if not ENABLED or panel_id(discord_id) is None:
         return
     try:
-        user = (await api("GET", f"application/users/{pid}"))["attributes"]
+        user = await panel_user(discord_id)
         await send(user["email"], subject, template(subject, INTROS.get(subject, subject), rows))
     except Exception as error:
         print(f"Notification email failed: {type(error).__name__}: {error}")

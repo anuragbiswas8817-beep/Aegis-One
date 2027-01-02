@@ -119,7 +119,7 @@ def board(data, icon=None):
         shown += 1
     if not data["nodes"]:
         nodes.description = "No node data right now."
-    footer = f"Feather Manager | {BRAND}"
+    footer = BRAND
     if shown < len(data["nodes"]):
         footer += f" | {len(data['nodes']) - shown} more nodes not shown"
     nodes.set_footer(text=footer, icon_url=icon)
@@ -162,7 +162,7 @@ def node_card(data, node_id, show_servers, icon=None):
             lines.append(line)
             length += len(line) + 1
         e.add_field(name=f"{em('servers')}Servers", value="\n".join(lines), inline=False)
-    e.set_footer(text=f"Feather Manager | {BRAND}", icon_url=icon)
+    e.set_footer(text=BRAND, icon_url=icon)
     e.timestamp = discord.utils.utcnow()
     return [e]
 
@@ -230,12 +230,12 @@ async def node_choices(i, current):
     if i.user.id not in ADMINS:
         return []
     try:
-        nodes = (await api("GET", "application/nodes?per_page=100"))["data"]
+        nodes = (await api("GET", "admin/nodes?limit=100")).get("nodes") or []
     except PanelError:
         return []
-    return [app_commands.Choice(name=f"{n['attributes']['name']} (ID {n['attributes']['id']})"[:100],
-                                value=n["attributes"]["id"])
-            for n in nodes if current.lower() in n["attributes"]["name"].lower()][:25]
+    return [app_commands.Choice(name=f"{n['name']} (ID {n['id']})"[:100],
+                                value=n["id"])
+            for n in nodes if current.lower() in n["name"].lower()][:25]
 
 
 @app_commands.command(description="[Staff] Post the live panel and node board here")
@@ -255,7 +255,7 @@ async def livestatus(i: discord.Interaction):
 async def nodestatus(i: discord.Interaction, node: int, servers: Optional[bool] = False):
     await i.response.defer(ephemeral=True)
     try:
-        await api("GET", f"application/nodes/{node}")
+        await api("GET", f"admin/nodes/{node}")
     except PanelError as error:
         if error.status == 404:
             raise PanelError("No node has that ID. Check /nodes or pick one from the list.")

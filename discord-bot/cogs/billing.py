@@ -4,6 +4,8 @@
 # ║   discord  ──  https://discord.gg/C8qEjd9aCJ                     ║
 # ║   youtube  ──  https://youtube.com/@TigerXDevs                   ║
 # ║   github   ──  https://github.com/TigerXDev                      ║
+# ║   Adapted for the AegisOne panel API (/api/admin/*,            ║
+# ║   /api/user/servers/{uuidShort}/*)                              ║
 # ╚══════════════════════════════════════════════════════════════════╝
 
 import asyncio, time
@@ -11,7 +13,7 @@ from discord import app_commands
 from discord.ext import tasks
 from config import BRAND
 from core.panel import api, PanelError
-from utils.store import expiry, links, dump, EXPIRY
+from utils.store import expiry, links, dump, EXPIRY, panel_id
 from utils.ui import *
 from utils import mail
 
@@ -28,12 +30,12 @@ async def myexpiry(i: discord.Interaction):
 async def renew(i: discord.Interaction, server_id: int, days: app_commands.Range[int, 1, 365] = 30):
     await i.response.defer(ephemeral=True)
     async with LOCK:
-        server = (await api("GET", f"application/servers/{server_id}"))["attributes"]
-        owner = next((int(d) for d, p in links.items() if p == server.get("user")), 0)
+        server = await api("GET", f"admin/servers/{server_id}")
+        owner = next((int(d) for d in links if panel_id(d) == server.get("owner_id")), 0)
         entry = dict(expiry.get(str(server_id)) or {"until": 0, "suspended": False, "owner": owner})
         entry["until"] = max(entry["until"], time.time()) + days * 86400
         if entry["suspended"]:  # only lift suspensions that expiry caused
-            await api("POST", f"application/servers/{server_id}/unsuspend")
+            await api("POST", f"admin/servers/{server_id}/unsuspend")
             entry["suspended"] = False
         expiry[str(server_id)] = entry  # saved only after the panel call worked
         dump(EXPIRY, expiry)
@@ -64,7 +66,8 @@ async def setup(bot):
                             pass
                     continue
                 try:
-                    await api("POST", f"application/servers/{sid}/suspend")
+                    await api("POST", f"admin/servers/{sid}/suspend",
+                              json={"reason": "Plan expired; auto-suspended by the bot until renewed."})
                 except PanelError as error:
                     print(f"Could not suspend {sid}: {error}")
                     if error.status == 404:  # server was deleted on the panel

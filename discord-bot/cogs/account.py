@@ -4,6 +4,8 @@
 # ║   discord  ──  https://discord.gg/C8qEjd9aCJ                     ║
 # ║   youtube  ──  https://youtube.com/@TigerXDevs                   ║
 # ║   github   ──  https://github.com/TigerXDev                      ║
+# ║   Adapted for the AegisOne panel API (/api/admin/*,            ║
+# ║   /api/user/servers/{uuidShort}/*)                              ║
 # ╚══════════════════════════════════════════════════════════════════╝
 
 import secrets, time
@@ -12,8 +14,8 @@ import discord
 from discord import app_commands
 from config import *
 from core.panel import api, PanelError, send_reset_link
-from core.services import user_servers, owned, server_choices, new_account
-from utils.store import links, save_link, dump, expiry, LINKS, EXPIRY
+from core.services import user_servers, owned, server_choices, new_account, panel_user, user_by_id
+from utils.store import links, save_link, dump, expiry, LINKS, EXPIRY, panel_id
 from utils.ui import *
 from utils import mail
 from config import PREFIX
@@ -111,20 +113,18 @@ async def verify(i: discord.Interaction, code: str):
 @app_commands.command(description="Show your panel account")
 async def account(i: discord.Interaction):
     await i.response.defer(ephemeral=True)
-    pid = links.get(str(i.user.id))
-    if pid is None:
+    if panel_id(i.user.id) is None:
         raise PanelError("You don't have an account yet. Use /register.")
-    u = (await api("GET", f"application/users/{pid}"))["attributes"]
+    u = await panel_user(i.user.id)
     await reply(i, f"**Username:** `{u['username']}`\n**Email:** {u['email']}\n**Panel:** {PANEL}", "Your account")
 
 @app_commands.checks.cooldown(1, 60)
 @app_commands.command(description="Email yourself a password reset link")
 async def resetpassword(i: discord.Interaction):
     await i.response.defer(ephemeral=True)
-    pid = links.get(str(i.user.id))
-    if pid is None:
+    if panel_id(i.user.id) is None:
         raise PanelError("You don't have an account yet. Use /register.")
-    u = (await api("GET", f"application/users/{pid}"))["attributes"]
+    u = await panel_user(i.user.id)
     try:
         await send_reset_link(u["email"])
         text = "A reset link is on its way to your account's email. Check spam too."
@@ -143,10 +143,10 @@ async def resetpassword(i: discord.Interaction):
 @is_admin()
 async def link(i: discord.Interaction, member: discord.User, panel_user_id: int):
     await i.response.defer(ephemeral=True)
-    u = (await api("GET", f"application/users/{panel_user_id}"))["attributes"]
-    if any(pid == panel_user_id and did != str(member.id) for did, pid in links.items()):
+    u = await user_by_id(panel_user_id)
+    if any(panel_id(did) == panel_user_id and did != str(member.id) for did in links):
         raise PanelError("That panel account is already linked to another member.")
-    save_link(member.id, panel_user_id)
+    save_link(member.id, u["id"], u.get("uuid"))
     await reply(i, f"Linked {member.mention} to `{u['username']}`.")
 
 @app_commands.command(description="[Staff] Remove a member's panel link")
@@ -175,7 +175,7 @@ async def userinfo(i: discord.Interaction, member: discord.User):
     await i.response.defer(ephemeral=True)
     items = await user_servers(member.id)
     lines = [f"ID {s['id']}: {s['name']}" + (" [suspended]" if s.get("suspended") else "") for s in items]
-    await reply(i, (f"Panel user ID {links[str(member.id)]}\n" + "\n".join(lines))[:2000])
+    await reply(i, (f"Panel user ID {panel_id(member.id)}\n" + "\n".join(lines))[:2000])
 
 
 

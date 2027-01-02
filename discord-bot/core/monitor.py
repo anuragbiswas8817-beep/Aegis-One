@@ -9,23 +9,31 @@ from core.panel import api, PanelError
 TOKEN_TTL = 600  # node tokens are kept in memory only, and re-read every 10 minutes
 _tokens = {}
 _last_nodes = []  # lets Wings still be checked while the panel is down
+_locations = {}  # location id -> short name, refreshed with the node list
 
 
 async def _node_list():
+    global _locations
     nodes, page = [], 1
     while True:
-        data = await api("GET", f"application/nodes?include=location,allocations&per_page=100&page={page}")
-        nodes += [n["attributes"] for n in data["data"]]
-        if page >= data.get("meta", {}).get("pagination", {}).get("total_pages", 1):
-            return nodes
+        data = await api("GET", f"admin/nodes?limit=100&page={page}")
+        nodes += data.get("nodes") or []
+        if page >= (data.get("pagination") or {}).get("total_pages", 1):
+            break
         page += 1
+    try:
+        locs = (await api("GET", "admin/locations?limit=100")).get("locations") or []
+        _locations = {loc["id"]: loc.get("short") or loc.get("name") for loc in locs}
+    except PanelError:
+        pass
+    return nodes
 
 
 async def _total(kind):
     try:
-        data = await api("GET", f"application/{kind}?per_page=1")
-        return data["meta"]["pagination"]["total"]
-    except (PanelError, KeyError):
+        data = await api("GET", f"admin/{kind}?limit=1")
+        return (data.get("pagination") or {}).get("total_records")
+    except PanelError:
         return None
 
 
@@ -34,15 +42,31 @@ async def _token(node_id):
     if cached and time.time() - cached[1] < TOKEN_TTL:
         return cached[0]
     try:
-        token = (await api("GET", f"application/nodes/{node_id}/configuration"))["token"]
-    except (PanelError, KeyError):
+        config = (await api("GET", f"admin/nodes/{node_id}/wings/config")).get("config") or {}
+        token = config.get("token") if isinstance(config, dict) else None
+    except PanelError:
+        return cached[0] if cached else None
+    if not token:
         return cached[0] if cached else None
     _tokens[node_id] = (token, time.time())
     return token
 
 
-async def _wings(web, node, path, token):
-    url = f"{node.get('scheme', 'https')}://{node['fqdn']}:{node.get('daemon_listen', 8080)}/api/{path}"
+async def _alloc_counts(node_id):
+    try:
+        total = (await api("GET", f"admin/allocations?node_id={node_id}&limit=1")) \
+            .get("pagination", {}).get("total_records")
+        free = (await api("GET", f"admin/allocations?node_id={node_id}&not_used=true&limit=1")) \
+            .get("pagination", {}).get("total_records")
+        if total is None or free is None:
+            return "N/A", "N/A"
+        return total - free, total
+    except PanelError:
+        return "N/A", "N/A"
+
+
+async def _wings(web, node, listen, path, token):
+    url = f"{node.get('scheme') or 'https'}://{node['fqdn']}:{listen}/api/{path}"
     async with web.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/json"}) as r:
         if r.status != 200:
             if r.status in (401, 403):
@@ -52,25 +76,24 @@ async def _wings(web, node, path, token):
 
 
 async def _node(web, node):
-    rel = node.get("relationships", {})
-    allocations = rel.get("allocations", {}).get("data", [])
-    location = rel.get("location", {}).get("attributes", {})
+    listen = node.get("daemonListen") or node.get("daemon_listen") or 8080
     info = {
         "id": node["id"], "name": node["name"], "fqdn": node["fqdn"],
-        "location": location.get("short") or "N/A",
-        "memory_limit": node.get("memory", 0) * 1048576, "disk_limit": node.get("disk", 0) * 1048576,
-        "allocations": len(allocations),
-        "allocations_used": sum(1 for a in allocations if a["attributes"].get("assigned")),
+        "location": _locations.get(node.get("location_id")) or "N/A",
+        "memory_limit": (node.get("memory") or 0) * 1048576, "disk_limit": (node.get("disk") or 0) * 1048576,
+        "allocations": "N/A",
+        "allocations_used": "N/A",
         "online": False, "problem": "", "version": "N/A", "cores": None, "cpu": 0.0,
         "memory": 0, "disk": 0, "tx": 0, "rx": 0, "running": 0, "servers": [],
     }
+    info["allocations_used"], info["allocations"] = await _alloc_counts(node["id"])
     token = await _token(node["id"])
     if not token:
         info["problem"] = "no node token"
         return info
     try:
-        system, servers = await asyncio.gather(_wings(web, node, "system", token),
-                                               _wings(web, node, "servers", token))
+        system, servers = await asyncio.gather(_wings(web, node, listen, "system", token),
+                                               _wings(web, node, listen, "servers", token))
     except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as error:
         info["problem"] = str(error) or type(error).__name__
         return info
