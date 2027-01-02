@@ -4,9 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"net"
 	"net/http"
 	"sync"
 	"time"
+
+	stdErrors "errors"
 
 	"emperror.dev/errors"
 	"github.com/gin-gonic/gin"
@@ -157,7 +160,14 @@ func handleServerWebsocket(c *gin.Context, maxConnections int, authTimeout time.
 		case <-ctx.Done():
 			handler.Logger().Debug("closing connection to server websocket")
 			if err := handler.Connection.Close(); err != nil {
-				handler.Logger().WithError(err).Info("failed to close websocket connection")
+				// The peer (often the tunnel in front of Wings) already closed the
+				// socket: expected on every console disconnect, so keep it at debug
+				// instead of flooding the logs at info level.
+				if stdErrors.Is(err, net.ErrClosed) {
+					handler.Logger().WithError(err).Debug("websocket connection already closed")
+				} else {
+					handler.Logger().WithError(err).Info("failed to close websocket connection")
+				}
 			}
 			break
 		}
