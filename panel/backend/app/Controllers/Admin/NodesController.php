@@ -1904,8 +1904,12 @@ class NodesController
                 return ApiResponse::error('Failed to retrieve Wings version', 'VERSION_RETRIEVAL_FAILED', 500);
             }
 
-            // Remove 'v' prefix if present for comparison
-            $currentVersionClean = ltrim($currentVersion, 'v');
+            // Strip component prefixes (wings-v1.12.7, v1.12.7, panel-v2.0.16) so the
+            // comparison against the latest GitHub release is purely numeric. A bare
+            // ltrim(..., 'v') leaves "wings-v1.12.7" untouched, and version_compare()
+            // then judges a current daemon as older than the release it is running
+            // (false "Update ready" badge on the node self-update page).
+            $currentVersionClean = preg_replace('/^(?:wings-|panel-)?v?/i', '', trim($currentVersion)) ?? trim($currentVersion);
 
             $caps = DaemonCapabilities::fromNode($node);
             $defaults = $caps->defaults();
@@ -1924,8 +1928,10 @@ class NodesController
             $updateAvailable = false;
 
             if ($latestVersion !== null) {
-                // Simple version comparison (semantic versioning)
-                $isUpToDate = version_compare($currentVersionClean, $latestVersion, '>=');
+                // Simple version comparison (semantic versioning); normalize the
+                // latest side too in case a prefixed tag ever reaches this point.
+                $latestVersionClean = preg_replace('/^(?:wings-|panel-)?v?/i', '', trim($latestVersion)) ?? trim($latestVersion);
+                $isUpToDate = version_compare($currentVersionClean, $latestVersionClean, '>=');
                 $updateAvailable = !$isUpToDate;
             }
 
